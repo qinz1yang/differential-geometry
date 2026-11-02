@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.GluingHNN
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoComponentVanKampen
 import DifferentialGeometry.Topology.VanKampen.InclusionInjective
 
 set_option autoImplicit false

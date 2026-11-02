@@ -581,7 +581,7 @@ theorem coordCommAt
         intro y X slots
         exact (derivs (t : Real)).first X y slots
       have h20 :
-          DifferentialGeometry.Tensor.RicciIdentity.Nabla20SRealizesAt (I := I) 2
+          DifferentialGeometry.Tensor.RicciIdentity.SecondNablaRealizesAt (I := I) 2
             (S.family.connection (t : Real)) (S.ricci (t : Real))
             (derivs (t : Real)).nablaA x (nabla2Tensor (t : Real) x) := by
         constructor

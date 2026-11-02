@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBallNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarJet0
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.G3bTracedRegion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
 import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength

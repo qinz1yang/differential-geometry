@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainBGR
+import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ContributorSlot
 
 set_option autoImplicit false
@@ -39,7 +39,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg)
 
 theorem stageRadius_cmp (st : Fin 3) (hsg : 0 ≤ Sg st)
-    {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st)
+    {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ Φ.stageCloud st)
     {q : W.pieceInterior ⊤} (hq : Φ.stageProj st (S.boundaryOriginalMap q.val) = x) :
     3 / 5 * (Sg st * S.rho q) ≤ DP.stageRadius st (Sg st) x ∧
       DP.stageRadius st (Sg st) x ≤ 5 / 3 * (Sg st * S.rho q) := by
@@ -61,16 +61,16 @@ theorem contributor_zero_window {Ξs : ℝ} (hΞ : 0 < Ξs) (st : Fin 3) (hsg : 
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     {q : W.pieceInterior ⊤} (hρq : 20 * rd < S.rho q)
-    {x y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {x y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hx : x ∈ Φ.stageCloud st) (hqx : Φ.stageProj st (S.boundaryOriginalMap q.val) = x)
     (hy : y ∈ Φ.stageCloud st)
     (hwin : (closedBall y (80 * Ξs⁻¹ * DP.stageRadius st (Sg st) y) ∩
       ball x (8 * Ξs⁻¹ * DP.stageRadius st (Sg st) x)).Nonempty)
-    (i : Fin S.packet.cusp.count) :
+    (i : Fin S.boundaryCollar.cusp.count) :
     S.boundaryBlockCLM i y = 0 ∧
       DP.stagePlane st y ≤ LinearMap.ker ((S.boundaryBlockCLM i :
-        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
+        BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ]
             WithLp 2 (ℝ² × ℝ)) := by
   have hΛC := lambda_mul_stageDomain_le hΛ hΔ hΛΔ st
   fin_cases st
@@ -86,27 +86,27 @@ theorem contributor_marker_window {Ξs : ℝ} (hΞ : 0 < Ξs) (st : Fin 3) (hsg 
     (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
-    {i : Fin S.packet.cusp.count} {q : W.pieceInterior ⊤}
-    (hp : q.val ∈ S.packet.toBoundaryCollar.safeBand i) (hρq : S.rho q < rd)
-    {x y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {i : Fin S.boundaryCollar.cusp.count} {q : W.pieceInterior ⊤}
+    (hp : q.val ∈ S.boundaryCollar.toBoundaryCollar.safeBand i) (hρq : S.rho q < rd)
+    {x y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hx : x ∈ Φ.stageCloud st) (hqx : Φ.stageProj st (S.boundaryOriginalMap q.val) = x)
     (hy : y ∈ Φ.stageCloud st)
     (hwin : (closedBall y (80 * Ξs⁻¹ * DP.stageRadius st (Sg st) y) ∩
       ball x (8 * Ξs⁻¹ * DP.stageRadius st (Sg st) x)).Nonempty) :
     S.boundaryMarkerCLM i y = 1 ∧
       DP.stagePlane st y ≤ LinearMap.ker ((S.boundaryMarkerCLM i :
-        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ) :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ) := by
+        BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ) :
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ) := by
   have hΛC := lambda_mul_stageDomain_le hΛ hΔ hΛΔ st
   fin_cases st
   · exact DP.circle.contributor_marker_window DP.circle_spec
-      (fun _ ha _ hi y hy => S.circleRow_BIF_value ha hi y hy) _ hΞ hsg hsgΞ hθ hrd hrd4
+      (fun _ ha _ hi y hy => S.circleRow_value_bound ha hi y hy) _ hΞ hsg hsgΞ hθ hrd hrd4
       hprem hΛ hΛC hp hρq hx hqx hy hwin
   · exact DP.edge.contributor_marker_window DP.edge_spec
-      (fun _ ha _ hi y hy => (S.edgeRow_BIF_value_deriv ha hi).1 y hy) _ hΞ hsg hsgΞ hθ hrd
+      (fun _ ha _ hi y hy => (S.edgeRow_value_and_deriv_bounds ha hi).1 y hy) _ hΞ hsg hsgΞ hθ hrd
       hrd4 hprem hΛ hΛC hp hρq hx hqx hy hwin
   · exact DP.slim.contributor_marker_window DP.slim_spec
-      (fun _ ha _ hi y hy => (S.slimRow_BIF_value_deriv ha hi).1 y hy) _ hΞ hsg hsgΞ hθ hrd
+      (fun _ ha _ hi y hy => (S.slimRow_value_and_deriv_bounds ha hi).1 y hy) _ hΞ hsg hsgΞ hθ hrd
       hrd4 hprem hΛ hΛC hp hρq hx hqx hy hwin
 
 end BoundaryAugmentedPlaneModel
@@ -125,7 +125,7 @@ private theorem stage_dist_le_V3_BGR {H : Type*} [NormedAddCommGroup H] [InnerPr
   exact Submodule.norm_starProjection_apply_le _ _
 
 private theorem stage_radius_bounds_V3_BGR {st : Fin 3} (hsg : 0 < Sg st) {p : W.Carrier}
-    {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
       Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
     (hz0 : z ∈ tsupport (Φ.cutoff st)) :
@@ -150,7 +150,7 @@ private theorem stage_step_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     (sl : BoundaryStageSlot DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st)
     (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
-    (p : W.Carrier) (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (p : W.Carrier) (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
       Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
     (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p)) :
@@ -186,8 +186,8 @@ private theorem stage_step_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
           ball (Φ.stageProj st (S.boundaryOriginalMap p))
             (DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p))) :=
         lt_of_le_of_lt hdist (lt_of_lt_of_le hz hb.1)
-      have hv := Cfs15StageOutput.adjust_value_le
-        (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      have hv := CloudManifold.adjust_value_le
+        (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
         O (Φ.stageQ st) (Φ.cutoff st) hψ hx hw
       have h2 : Ξs * DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ≤
           Ξs * (5 / 3 * (Sg st * S.rho p)) :=
@@ -210,8 +210,8 @@ private theorem stage_step_iso_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
-    (i : Fin S.packet.cusp.count) (p : W.Carrier)
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier)
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
       Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
     (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p)) :
@@ -246,8 +246,8 @@ private theorem stage_step_iso_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
       rw [hq] at hc
       exact hc
     intro hρ hJ
-    have h := Cfs15StageOutput.stage_step_cmp_generic
-      (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) O (Φ.stageQ st)
+    have h := CloudManifold.adjustmentMap_step_estimates_of_radius_comparison
+      (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) O (Φ.stageQ st)
       (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
       (S.boundaryBlockCLM i) (Φ.orthogonal_stageQ_le_ker st i)
       (S.boundaryOriginalMap p) z 0 hloc' hrx hz
@@ -266,8 +266,8 @@ theorem adjustment_step {st : Fin 3} {Ξs cws : ℝ}
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hSgΞ : Sg st ≤ Ξs / 10000)
     (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (i : Fin S.packet.cusp.count)
-    (p : W.Carrier) (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (i : Fin S.boundaryCollar.cusp.count)
+    (p : W.Carrier) (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
       Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
     (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p)) :
@@ -283,9 +283,9 @@ theorem adjustment_marker_eq_one (hθ : θ < 1 / 100) {st : Fin 3} {Ξs cws : �
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hSgΞ : Sg st ≤ Ξs / 10000)
     (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) {i : Fin S.packet.cusp.count}
-    {p : W.Carrier} (hp : p ∈ S.packet.toBoundaryCollar.safeBand i)
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) {i : Fin S.boundaryCollar.cusp.count}
+    {p : W.Carrier} (hp : p ∈ S.boundaryCollar.toBoundaryCollar.safeBand i)
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
       Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
     (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p))
@@ -318,21 +318,21 @@ theorem adjustment_marker_eq_one (hθ : θ < 1 / 100) {st : Fin 3} {Ξs cws : �
       have hc := DP.stageRadius_cmp st hsg.le hx (q := q) (by rw [hq])
       rw [hq] at hc
       exact hc
-    have hne : S.packet.toBoundaryCollar.block i p ≠ 0 := fun h0 => by
-      have h1 := S.packet.toBoundaryCollar.block_eq_of_mem_safeBand i hp
+    have hne : S.boundaryCollar.toBoundaryCollar.block i p ≠ 0 := fun h0 => by
+      have h1 := S.boundaryCollar.toBoundaryCollar.block_eq_of_mem_safeBand i hp
       rw [h0] at h1
       exact zero_ne_one (congrArg Prod.snd h1)
     have hρp : S.rho p < rd := S.toBoundarySupplyCore.rho_lt_of_mem_tsupport_block hrd hprem
-      (i := i) (subset_tsupport (S.packet.toBoundaryCollar.block i)
+      (i := i) (subset_tsupport (S.boundaryCollar.toBoundaryCollar.block i)
         (Function.mem_support.mpr hne))
-    have h := Cfs15StageOutput.stage_step_cmp_generic
-      (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) O (Φ.stageQ st)
+    have h := CloudManifold.adjustmentMap_step_estimates_of_radius_comparison
+      (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) O (Φ.stageQ st)
       (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
       (S.boundaryMarkerCLM i) (Φ.orthogonal_stageQ_le_ker_marker st i)
       (S.boundaryOriginalMap p) z 1 hloc' hrx hz
       (fun h0 y hyI hwin => by
         obtain ⟨q, hq, hx⟩ := hloc h0
-        have hpq : q.val ∈ S.packet.toBoundaryCollar.safeBand i := by
+        have hpq : q.val ∈ S.boundaryCollar.toBoundaryCollar.safeBand i := by
           rw [hq]
           exact hp
         have hρq : S.rho q < rd := by
@@ -345,12 +345,12 @@ theorem adjustment_marker_eq_one (hθ : θ < 1 / 100) {st : Fin 3} {Ξs cws : �
 
 end BoundaryStageSlot
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg} {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
 include C in
 theorem stagePre_zero
@@ -387,7 +387,7 @@ theorem stagePre_two
   let _ := S.completion.complete
   have h' : Φ.adjust 1 (C.slot 1).map (Φ.adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)) ∈
       tsupport (Φ.cutoff 2) := by
-    simpa only [BoundaryGaf02Chain.g₂, BoundaryGaf02Chain.g₁, BoundaryGaf02Chain.Ψ,
+    simpa only [BoundaryStageChain.g₂, BoundaryStageChain.g₁, BoundaryStageChain.Ψ,
       Function.comp_apply] using h
   obtain ⟨q, hq, -⟩ := C.cutoff_bindings.2.2.2.2.2.1 p h'
   exact ⟨q, hq, C.stageCloud_two_of_tsupport hcore p h⟩
@@ -417,7 +417,7 @@ theorem chain_error_and_isolation
       S.markerCore7 m ⊆ Φ.stageCore st) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
-    (i : Fin S.packet.cusp.count) (p : W.Carrier) :
+    (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier) :
     ‖C.g₁ p - S.boundaryOriginalMap p‖ < c 0 * S.rho p ∧
       ‖C.g₂ p - S.boundaryOriginalMap p‖ < c 1 * S.rho p ∧
       ‖C.E p - S.boundaryOriginalMap p‖ < c 2 * S.rho p ∧
@@ -489,30 +489,30 @@ theorem kernel
       S.markerCore7 m ⊆ Φ.stageCore st) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
-    (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
+    (∀ (k : Fin 4) (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
-    (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
+        S.boundaryCollar.toBoundaryCollar.block i p = (0, 0)) ∧
+    (∀ (k : Fin 4) (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier),
       |(augmentedBoundaryCoord i (C.stage k p)).1 -
-          (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
+          (S.boundaryCollar.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
       |(augmentedBoundaryCoord i (C.stage k p)).2 -
-          (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd) ∧
-    ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
+          (S.boundaryCollar.toBoundaryCollar.block i p).2| < 20 * c 2 * rd) ∧
+    ∀ (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier),
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.E p),
-      |(augmentedBoundaryCoord i z).1 - (S.packet.toBoundaryCollar.block i p).1| <
+      |(augmentedBoundaryCoord i z).1 - (S.boundaryCollar.toBoundaryCollar.block i p).1| <
           20 * c 2 * rd ∧
-      |(augmentedBoundaryCoord i z).2 - (S.packet.toBoundaryCollar.block i p).2| <
+      |(augmentedBoundaryCoord i z).2 - (S.boundaryCollar.toBoundaryCollar.block i p).2| <
           20 * c 2 * rd := by
   obtain ⟨hc0, hc01, hc12⟩ := C.c_pos_mono
   have hc2 : 0 < c 2 := by linarith only [hc0, hc01, hc12]
   have hsteps := fun i p => C.chain_error_and_isolation hcore hrd hprem hΛ hΔ hΛΔ i p
-  have hblock : ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      S.packet.toBoundaryCollar.block i p =
+  have hblock : ∀ (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier),
+      S.boundaryCollar.toBoundaryCollar.block i p =
         augmentedBoundaryCoord i (S.boundaryOriginalMap p) := fun i p =>
     (S.augmentedBoundaryCoord_boundaryOriginalMap p i).symm
-  have cl1 : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
+  have cl1 : ∀ (k : Fin 4) (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollar.block i p = (0, 0) := by
+        S.boundaryCollar.toBoundaryCollar.block i p = (0, 0) := by
     intro k i p hρ
     have hρ' : rd ≤ S.rho p := by linarith only [hρ, hrd]
     have hb := S.toBoundarySupplyCore.block_eq_zero_of_le_rho hrd hprem i hρ'
@@ -524,7 +524,7 @@ theorem kernel
     · exact augmentedBoundaryCoord_eq_zero hJ1
     · exact augmentedBoundaryCoord_eq_zero hJ2
     · exact augmentedBoundaryCoord_eq_zero hJ3
-  have hdist : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), S.rho p ≤ 20 * rd →
+  have hdist : ∀ (k : Fin 4) (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier), S.rho p ≤ 20 * rd →
       ‖C.stage k p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd := by
     intro k i p hρ
     have hρp := S.rho_pos p
@@ -544,11 +544,11 @@ theorem kernel
       linarith only [he1, hm1, hm]
     · change ‖C.E p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd
       linarith only [he2, hm]
-  have cl2 : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
+  have cl2 : ∀ (k : Fin 4) (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier),
       |(augmentedBoundaryCoord i (C.stage k p)).1 -
-          (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
+          (S.boundaryCollar.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
       |(augmentedBoundaryCoord i (C.stage k p)).2 -
-          (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd := by
+          (S.boundaryCollar.toBoundaryCollar.block i p).2| < 20 * c 2 * rd := by
     intro k i p
     have hpos : 0 < 20 * c 2 * rd := by positivity
     by_cases hρ : 20 * rd < S.rho p
@@ -564,48 +564,48 @@ theorem kernel
   obtain ⟨a, bb, ha, hbb, hab, rfl⟩ := hz
   have h3 := cl2 3 i p
   change |(augmentedBoundaryCoord i (C.E p)).1 -
-      (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
+      (S.boundaryCollar.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
     |(augmentedBoundaryCoord i (C.E p)).2 -
-      (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd at h3
+      (S.boundaryCollar.toBoundaryCollar.block i p).2| < 20 * c 2 * rd at h3
   rw [hblock] at h3 ⊢
-  have key : ∀ L : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ,
+  have key : ∀ L : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ,
       L (a • S.boundaryOriginalMap p + bb • C.E p) - L (S.boundaryOriginalMap p) =
         bb * (L (C.E p) - L (S.boundaryOriginalMap p)) := by
     intro L
     rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, show a = 1 - bb by linarith]
     ring
-  have hU := key (chainBoundaryUCLM i)
-  have hV := key (blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+  have hU := key (chainBoundaryUContinuousLinearMap i)
+  have hV := key (blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (Sum.inr i))
   have hb1 : bb ≤ 1 := by linarith
   refine ⟨?_, ?_⟩
-  · change |chainBoundaryUCLM i (a • S.boundaryOriginalMap p + bb • C.E p) -
-      chainBoundaryUCLM i (S.boundaryOriginalMap p)| < 20 * c 2 * rd
+  · change |chainBoundaryUContinuousLinearMap i (a • S.boundaryOriginalMap p + bb • C.E p) -
+      chainBoundaryUContinuousLinearMap i (S.boundaryOriginalMap p)| < 20 * c 2 * rd
     rw [hU, abs_mul, abs_of_nonneg hbb]
-    have h31 : |chainBoundaryUCLM i (C.E p) -
-        chainBoundaryUCLM i (S.boundaryOriginalMap p)| < 20 * c 2 * rd := h3.1
-    calc bb * |chainBoundaryUCLM i (C.E p) -
-          chainBoundaryUCLM i (S.boundaryOriginalMap p)| ≤
-          1 * |chainBoundaryUCLM i (C.E p) -
-            chainBoundaryUCLM i (S.boundaryOriginalMap p)| :=
+    have h31 : |chainBoundaryUContinuousLinearMap i (C.E p) -
+        chainBoundaryUContinuousLinearMap i (S.boundaryOriginalMap p)| < 20 * c 2 * rd := h3.1
+    calc bb * |chainBoundaryUContinuousLinearMap i (C.E p) -
+          chainBoundaryUContinuousLinearMap i (S.boundaryOriginalMap p)| ≤
+          1 * |chainBoundaryUContinuousLinearMap i (C.E p) -
+            chainBoundaryUContinuousLinearMap i (S.boundaryOriginalMap p)| :=
           mul_le_mul_of_nonneg_right hb1 (abs_nonneg _)
       _ < 20 * c 2 * rd := by rw [one_mul]; exact h31
-  · change |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+  · change |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
         (Sum.inr i) (a • S.boundaryOriginalMap p + bb • C.E p) -
-      blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+      blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
         (Sum.inr i) (S.boundaryOriginalMap p)| < 20 * c 2 * rd
     rw [hV, abs_mul, abs_of_nonneg hbb]
-    have h32 : |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    have h32 : |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
         (Sum.inr i) (C.E p) - blockMarkerCLM
-          (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i)
+          (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) (Sum.inr i)
           (S.boundaryOriginalMap p)| < 20 * c 2 * rd := h3.2
-    calc bb * |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    calc bb * |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
           (Sum.inr i) (C.E p) - blockMarkerCLM
-            (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i)
+            (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) (Sum.inr i)
             (S.boundaryOriginalMap p)| ≤
-          1 * |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+          1 * |blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
             (Sum.inr i) (C.E p) - blockMarkerCLM
-              (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inr i)
+              (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) (Sum.inr i)
               (S.boundaryOriginalMap p)| :=
           mul_le_mul_of_nonneg_right hb1 (abs_nonneg _)
       _ < 20 * c 2 * rd := by rw [one_mul]; exact h32
@@ -616,11 +616,11 @@ theorem augmentedBoundaryCoord_end_sub_block_abs_lt
       S.markerCore7 m ⊆ Φ.stageCore st) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
-    (i : Fin S.packet.cusp.count) (p : W.Carrier) :
+    (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier) :
     |(augmentedBoundaryCoord i (C.E p)).1 -
-        (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
+        (S.boundaryCollar.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
       |(augmentedBoundaryCoord i (C.E p)).2 -
-        (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd :=
+        (S.boundaryCollar.toBoundaryCollar.block i p).2| < 20 * c 2 * rd :=
   (C.kernel hcore hrd hprem hΛ hΔ hΛΔ).2.1 3 i p
 
 include C in
@@ -629,7 +629,7 @@ theorem boundary_block_norm_lt
       S.markerCore7 m ⊆ Φ.stageCore st) {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
-    ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
+    ∀ (k : Fin 4) (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier),
       ‖S.boundaryBlockCLM i (C.stage k p - S.boundaryOriginalMap p)‖ < 20 * c 2 * rd := by
   intro k i p
   obtain ⟨hc0, hc01, hc12⟩ := C.c_pos_mono
@@ -675,8 +675,8 @@ theorem augmentedBoundaryCoord_stage_snd_eq_one_on_safeBand
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
-    ∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-      ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
+    ∀ (k : Fin 4) (i : Fin S.boundaryCollar.cusp.count),
+      ∀ p ∈ S.boundaryCollar.toBoundaryCollar.safeBand i,
         (augmentedBoundaryCoord i (C.stage k p)).2 = 1 := by
   intro k i p hp
   obtain ⟨hj, -, -, -, -, hc01, -, -, -, -, hc12, -, -, -⟩ := C.numbers
@@ -701,7 +701,7 @@ theorem augmentedBoundaryCoord_stage_snd_eq_one_on_safeBand
   have hv0 : S.boundaryMarkerCLM i (S.boundaryOriginalMap p) = 1 := by
     change (S.boundaryOriginalMap p (Sum.inr i)).snd = 1
     rw [BoundarySupplyCore.boundaryOriginalMap_boundary_block, planeBlockEmbed_snd,
-      S.packet.toBoundaryCollar.block_eq_of_mem_safeBand i hp]
+      S.boundaryCollar.toBoundaryCollar.block_eq_of_mem_safeBand i hp]
   have hv1 : S.boundaryMarkerCLM i (C.g₁ p) = 1 :=
     (C.slot 0).adjustment_marker_eq_one hθ hΞ0 hS0 hSΞ0 hψ0 hrd hrd4 hprem hΛ hΔ hΛΔ hp
       (S.boundaryOriginalMap p) (C.stagePre_zero hcore p) hz0 hv0
@@ -723,50 +723,50 @@ theorem boundary_marker_eq_one_on_safe_band
       S.markerCore7 m ⊆ Φ.stageCore st) (hθ : θ < 1 / 100) {rd : ℝ}
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (i : Fin S.packet.cusp.count) :
-    ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (i : Fin S.boundaryCollar.cusp.count) :
+    ∀ p ∈ S.boundaryCollar.toBoundaryCollar.safeBand i,
       (augmentedBoundaryCoord i (C.E p)).2 = 1 :=
   C.augmentedBoundaryCoord_stage_snd_eq_one_on_safeBand hcore hθ hrd hrd4 hprem hΛ hΔ hΛΔ 3 i
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
-theorem BoundaryGaf02Chain.actualSlots
+theorem BoundaryStageChain.actualSlots
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
     {DP : BoundaryAugmentedPlaneModel S (Collapse.actualSlots S) Γ Sg eg} {Kj : ℕ}
     {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-    (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ) {rd : ℝ}
+    (C : BoundaryStageChain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ) {rd : ℝ}
     (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
-    (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
+    (∀ (k : Fin 4) (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
-    (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
+        S.boundaryCollar.toBoundaryCollar.block i p = (0, 0)) ∧
+    (∀ (k : Fin 4) (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier),
       |(augmentedBoundaryCoord i (C.stage k p)).1 -
-          (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
+          (S.boundaryCollar.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
       |(augmentedBoundaryCoord i (C.stage k p)).2 -
-          (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd) ∧
-    ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
+          (S.boundaryCollar.toBoundaryCollar.block i p).2| < 20 * c 2 * rd) ∧
+    ∀ (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier),
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.E p),
-      |(augmentedBoundaryCoord i z).1 - (S.packet.toBoundaryCollar.block i p).1| <
+      |(augmentedBoundaryCoord i z).1 - (S.boundaryCollar.toBoundaryCollar.block i p).1| <
           20 * c 2 * rd ∧
-      |(augmentedBoundaryCoord i z).2 - (S.packet.toBoundaryCollar.block i p).2| <
+      |(augmentedBoundaryCoord i z).2 - (S.boundaryCollar.toBoundaryCollar.block i p).2| <
           20 * c 2 * rd :=
   C.kernel (fun _ _ hx => hx) hrd hprem hΛ hΔ
     hΛΔ
 
-theorem BoundaryGaf02Chain.boundary_marker_eq_one
+theorem BoundaryStageChain.boundary_marker_eq_one
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
     {DP : BoundaryAugmentedPlaneModel S (Collapse.actualSlots S) Γ Sg eg} {Kj : ℕ}
     {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-    (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
+    (C : BoundaryStageChain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
     (hθ : θ < 1 / 100) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
-    ∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-      ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
+    ∀ (k : Fin 4) (i : Fin S.boundaryCollar.cusp.count),
+      ∀ p ∈ S.boundaryCollar.toBoundaryCollar.safeBand i,
         (augmentedBoundaryCoord i (C.stage k p)).2 = 1 :=
   C.augmentedBoundaryCoord_stage_snd_eq_one_on_safeBand (fun _ _ hx => hx) hθ hrd hrd4
     hprem hΛ hΔ hΛΔ

@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem native_boundedBall_of_SL1_radial (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem radialBall_boundedRm_or_capWindow_of_uniformBirthConstants (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rmod : ℝ) (mmod : ℕ)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,

@@ -30,14 +30,14 @@ theorem derivWithin_tower_eq_of_genuine {times : Set ℝ} (htimes : UniqueDiffOn
 universe u v uE uH
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {J : ModelWithCorners ℝ E H} [J.Boundaryless]
   {N : Type v} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-private local instance comparisonTimeSourceC1 : IsManifold I3 1 M :=
+private local instance comparisonTimeSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance comparisonTimeLimitC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
@@ -83,7 +83,7 @@ private theorem comparisonMetric_time_contDiff
 
 theorem metricComparison_hasDerivWithinAt
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I3) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)
     (T : SolutionOn (I := J) (M := N) D) (hT : IsSolutionOn T)
     (hcarrier : D.carrier = Iic (0 : ℝ)) (hregular : D.regular = Iio (0 : ℝ))
     {f : N → M} {K : Set N} {a b epsilon : ℝ} {order : ℕ}
@@ -92,10 +92,10 @@ theorem metricComparison_hasDerivWithinAt
     (q : ℕ) (t : ℝ) (ht : t ∈ Icc a b) (x : N) (hx : x ∈ K)
     (v : Fin 2 → TangentSpace J x) :
     HasDerivWithinAt (fun s => C.jet q s x v) (C.jet (q + 1) t x v) (Icc a b) t := by
-  let w : Fin 2 → TangentSpace I3 (f x) := fun j => mfderiv J I3 f x (v j)
+  let w : Fin 2 → TangentSpace ThreeSpaceModel (f x) := fun j => mfderiv J ThreeSpaceModel f x (v j)
   have hsource : ContDiffOn ℝ ∞
       (fun s => (S.base.metric s).inner (f x) (w 0) (w 1)) (Icc a b) := by
-    have hh := (tensor0SEvalCLM (I := I3) (x := f x) w).contDiff.comp_contDiffOn
+    have hh := (tensor0SEvalCLM (I := ThreeSpaceModel) (x := f x) w).contDiff.comp_contDiffOn
       (comparisonMetric_time_contDiff S hS hcarrier hregular hab hb (f x))
     change ContDiffOn ℝ ∞ (fun s => metricTensorField (S.base.metric s) (f x) w)
       (Icc a b) at hh

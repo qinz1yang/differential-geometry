@@ -130,7 +130,7 @@ theorem lRampAct_bound
   have hAcont : ContinuousOn A (Icc (0 : Real) L) := by
     exact (chartGramOp_cont (I := I) hS.smoothMetric hJreg p hKchart).comp
       hpair (fun r hr ↦ ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩)
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hinv : ContinuousOn
       (fun r ↦ (extChartAt I p).symm (u.toFun r)) (Icc (0 : Real) L) :=
     (continuousOn_extChartAt_symm (I := I) p).comp
@@ -244,7 +244,7 @@ theorem lRampAct_slab
       (Icc A B ×ˢ (univ : Set M)) (D.carrier ×ˢ (univ : Set M)) := by
     intro q hq
     exact ⟨D.regular_subset (hreg q.1 hq.1), mem_univ _⟩
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hscalar : ContinuousOn
       (fun q : Real × M ↦ S.scalar (T - q.1 ^ 2) q.2)
       (Icc A B ×ˢ (univ : Set M)) := by

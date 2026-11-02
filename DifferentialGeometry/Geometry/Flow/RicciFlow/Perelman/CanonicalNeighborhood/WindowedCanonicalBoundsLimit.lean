@@ -28,16 +28,16 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
@@ -55,8 +55,8 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
         (2 * C2) * (S (phi i)).scalar (t (phi i)) (x (phi i)) := by
   let _ : TopologicalSpace L.M := L.topology
   let _ : ChartedSpace ThreeSpace L.M := L.charted
-  let _ : IsManifold I3 ∞ L.M := L.smooth
-  let _ : IsManifold I3 1 L.M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel ∞ L.M := L.smooth
+  let _ : IsManifold ThreeSpaceModel 1 L.M := IsManifold.of_le (n := ∞) (by decide)
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
@@ -85,7 +85,7 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
     hUc zero_lt_one 2 heta
   filter_upwards [hcompare] with i hi
   obtain ⟨hsource, ⟨cmp⟩⟩ := hi
-  let _ : IsManifold I3 1 (M (phi i)) := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 (M (phi i)) := IsManifold.of_le (n := ∞) (by decide)
   intro y hy
   have hrm : normSq0S (L.S.base.metric 0) y 4 (metricRm04At (L.S.base.metric 0) y) ≤ C2 ^ 2 := by
     have hh := K.rm_bound y hy
@@ -102,7 +102,7 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
     rw [show Module.finrank ℝ ThreeSpace = 3 from by simp [ThreeSpace]] at hric
     norm_num only at hric
     nlinarith only [hric, hrm]
-  have hRic (v w : TangentSpace I3 y) : |ricciTensor (L.S.base.metric 0) y v w| ≤
+  have hRic (v w : TangentSpace ThreeSpaceModel y) : |ricciTensor (L.S.base.metric 0) y v w| ≤
       (9 * C2) * Real.sqrt ((L.S.base.metric 0).inner y v v) *
         Real.sqrt ((L.S.base.metric 0).inner y w w) := by
     have hh := abs_apply_le_norm0S (L.S.base.metric 0) y 2
@@ -154,13 +154,13 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
   exact ⟨by simpa only [mul_comm] using hlo', by simpa only [mul_comm] using hhi'⟩
 
 theorem CanonicalWitness.eventually_volume_lower_bound_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
@@ -176,7 +176,7 @@ theorem CanonicalWitness.eventually_volume_lower_bound_of_windowed_models
       ENNReal.ofReal ((4 * C2)⁻¹ /
         ((S (phi i)).scalar (t (phi i)) (x (phi i)) *
           Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))))) ≤
-        riemannianVolumeMeasure I3 (M (phi i)) ((S (phi i)).base.metric (t (phi i)))
+        riemannianVolumeMeasure ThreeSpaceModel (M (phi i)) ((S (phi i)).base.metric (t (phi i)))
           ((partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
             K.domain.carrier) := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
@@ -186,7 +186,7 @@ theorem CanonicalWitness.eventually_volume_lower_bound_of_windowed_models
     exists_open_between_and_isCompact_closure K.domain.compact isOpen_univ (subset_univ _)
   let Psi := fun i => partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   have hmodel : ENNReal.ofReal (C2⁻¹ / ((1 : ℝ) * Real.sqrt 1)) ≤
-      riemannianVolumeMeasure I3 L.M (L.S.base.metric 0) K.domain.carrier := by
+      riemannianVolumeMeasure ThreeSpaceModel L.M (L.S.base.metric 0) K.domain.carrier := by
     simpa only [hscalar] using K.volume hv
   have hcompare := WindowedModelWitness.eventually_composed_comparison hS W hdelta
     (fun i s hs => ((W i).normalized_window (hreg i)).2 hs) L hcomplete hphi F hcmp
@@ -212,13 +212,13 @@ theorem CanonicalWitness.eventually_volume_lower_bound_of_windowed_models
     (mul_nonneg (W (phi i)).scalar_pos.le (Real.sqrt_nonneg _)))).trans hge
 
 theorem CanonicalWitness.eventually_curvature_bound_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
@@ -235,10 +235,10 @@ theorem CanonicalWitness.eventually_curvature_bound_of_windowed_models
         sourceCurvatureBound 3 C2 * (S (phi i)).scalar (t (phi i)) (x (phi i)) := by
   let _ : TopologicalSpace L.M := L.topology
   let _ : ChartedSpace ThreeSpace L.M := L.charted
-  let _ : IsManifold I3 ∞ L.M := L.smooth
+  let _ : IsManifold ThreeSpaceModel ∞ L.M := L.smooth
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
-  let _ : IsManifold I3 1 L.M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 L.M := IsManifold.of_le (n := ∞) (by decide)
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   have hrad : 1 ≤ K.radius := by simpa only [hscalar, Real.sqrt_one, inv_one] using K.radius_lower
   let R := 2 * K.radius + 1
@@ -256,7 +256,7 @@ theorem CanonicalWitness.eventually_curvature_bound_of_windowed_models
     (hc.closedEBall_isCompact L.basepoint R) zero_lt_one 2 (by norm_num : (0 : ℝ) < 1 / 4)
   filter_upwards [hcompare] with i hi
   obtain ⟨hsource, ⟨cmp⟩⟩ := hi
-  let _ : IsManifold I3 1 (M (phi i)) := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 (M (phi i)) := IsManifold.of_le (n := ∞) (by decide)
   intro y hy
   have hrm : normSq0S (L.S.base.metric 0) y 4 (metricRm04At (L.S.base.metric 0) y) ≤ C2 ^ 2 := by
     have hh := K.rm_bound y hy
@@ -285,13 +285,13 @@ theorem CanonicalWitness.eventually_curvature_bound_of_windowed_models
   simpa only [mul_comm] using hh
 
 theorem CanonicalWitness.eventually_scalar_derivative_bounds_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
@@ -303,7 +303,7 @@ theorem CanonicalWitness.eventually_scalar_derivative_bounds_of_windowed_models
     {eps C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1) :
     ∀ᶠ i in atTop,
-      (∀ v : TangentSpace I3 (x (phi i)),
+      (∀ v : TangentSpace ThreeSpaceModel (x (phi i)),
         |scalarDifferential (S (phi i)) (t (phi i)) (x (phi i)) v| ≤
           2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) *
             (S (phi i)).scalar (t (phi i)) (x (phi i)) *

@@ -458,7 +458,7 @@ theorem ricciConnectionDifferenceQuadraticCoefficient_fiberNormSq_le (g : Smooth
                 ((iteratedCovGrad (I := I) g 0 2 1 P).toSection x) ^ 2 := by
   classical
   obtain ⟨Ct, hCt0, htrace⟩ :=
-    riemannianFiberNormSq_iteratedCovGrad_ricciCometricFourTraceCastG0_diagonalProductGrid_le
+    ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGridSum
       (I := I) (M := M) g (show (1 / 2 : Real) < 1 by norm_num)
   obtain ⟨Ca, hCa0, hconn⟩ :=
     connectionDifferenceSection_riemannianFiberNormSq_le_iteratedCovGrad_of_lt_one
@@ -483,7 +483,7 @@ theorem ricciConnectionDifferenceQuadraticCoefficient_fiberNormSq_le (g : Smooth
   let Kr : Real := riemannianFiberNormSq (I := I) (M := M) g 2 4 x
     ((ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gm).toSection x)
   let Tr : Real := riemannianFiberNormSq (I := I) (M := M) g 4 2 x
-    ((ricciCometricFourTraceCastG0 (I := I) g gm).toSection x)
+    ((ricciCometricFourTraceCoefficient (I := I) g gm).toSection x)
   have hP10 : 0 ≤ P1 := riemannianFiberNormSq_nonneg
     (I := I) (M := M) g 0 3 x _
   have hAc0 : 0 ≤ Ac := riemannianFiberNormSq_nonneg
@@ -512,7 +512,7 @@ theorem ricciConnectionDifferenceQuadraticCoefficient_fiberNormSq_le (g : Smooth
       mul_one] using hraw
   have hcomp := riemannianFiberNormSq_compRS_le_mul
     (I := I) (M := M) g 2 4 2 x
-    ((ricciCometricFourTraceCastG0 (I := I) g gm).toSection x)
+    ((ricciCometricFourTraceCoefficient (I := I) g gm).toSection x)
     ((ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gm).toSection x)
   rw [ricciConnectionDifferenceQuadraticTerm, operatorFieldComposition_toSection]
   calc

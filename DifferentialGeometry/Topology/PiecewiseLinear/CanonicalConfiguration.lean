@@ -320,7 +320,7 @@ end Configuration
 
 section Statements
 
-def Moise311 : Prop :=
+def existsCanonicalConfigurationOfRevolvedTorusChain : Prop :=
   ∀ (P : Fin 4 → EuclideanSpace ℝ (Fin 3)) (D Dint : Fin 3 → Set (EuclideanSpace ℝ (Fin 3)))
     (J : Fin 4 → Set (EuclideanSpace ℝ (Fin 3)))
     (A S T : Fin 3 → Set (EuclideanSpace ℝ (Fin 3))) (N : Set (EuclideanSpace ℝ (Fin 3)))
@@ -330,7 +330,7 @@ def Moise311 : Prop :=
     ∃ S'' T'' : Fin 3 → Set (EuclideanSpace ℝ (Fin 3)),
       IsCanonicalConfiguration P D Dint J A S T N h S'' T''
 
-def Moise312 : Prop :=
+def canonicalConfigurationCircleInclusionFundamentalGroupSurjective : Prop :=
   ∀ (P : Fin 4 → EuclideanSpace ℝ (Fin 3)) (D Dint : Fin 3 → Set (EuclideanSpace ℝ (Fin 3)))
     (J : Fin 4 → Set (EuclideanSpace ℝ (Fin 3)))
     (A S T : Fin 3 → Set (EuclideanSpace ℝ (Fin 3))) (N : Set (EuclideanSpace ℝ (Fin 3)))
@@ -342,7 +342,7 @@ def Moise312 : Prop :=
       Function.Surjective (FundamentalGroup.map
         (⟨Set.inclusion hsub, continuous_inclusion hsub⟩ : C(h '' J k, S'' j)) x)
 
-def Moise313 : Prop :=
+def canonicalConfigurationSolidToriZeroTwoDisjoint : Prop :=
   ∀ (P : Fin 4 → EuclideanSpace ℝ (Fin 3)) (D Dint : Fin 3 → Set (EuclideanSpace ℝ (Fin 3)))
     (J : Fin 4 → Set (EuclideanSpace ℝ (Fin 3)))
     (A S T : Fin 3 → Set (EuclideanSpace ℝ (Fin 3))) (N : Set (EuclideanSpace ℝ (Fin 3)))
@@ -350,7 +350,7 @@ def Moise313 : Prop :=
     (S'' T'' : Fin 3 → Set (EuclideanSpace ℝ (Fin 3))),
     IsCanonicalConfiguration P D Dint J A S T N h S'' T'' → S'' 0 ∩ S'' 2 = ∅
 
-def Moise314 : Prop :=
+def plSphereOnCommonBoundarySurjectiveOrBoundsDisk : Prop :=
   ∀ (P : Fin 4 → EuclideanSpace ℝ (Fin 3)) (D Dint : Fin 3 → Set (EuclideanSpace ℝ (Fin 3)))
     (J : Fin 4 → Set (EuclideanSpace ℝ (Fin 3)))
     (A S T : Fin 3 → Set (EuclideanSpace ℝ (Fin 3))) (N : Set (EuclideanSpace ℝ (Fin 3)))

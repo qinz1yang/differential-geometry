@@ -30,8 +30,8 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hε' : ε < 1 / 11)
-    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C2)
-    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C2)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
@@ -49,7 +49,7 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hT : ∀ n, thetaF.{u} records hrcs hanti hδq hfine ha₀ hHI0 hε hε' Ctime n ≤ T₀ n)
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) :
-    DrvResF_DT_ThS F q records ε C1 C2 Ctime T₀ Qt a₀ := by
+    driverResidualWithTimeDerivativeAndThreshold F q records ε C1 C2 Ctime T₀ Qt a₀ := by
   obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial.{u} (A := (1 : ℝ)) one_pos
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
@@ -208,15 +208,15 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [hρK n]
   exact key
 
-theorem drvResF_DT_Cg_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_recentCutoff {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0}
     {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hεb : 0 < εb) (hεb' : εb < 1 / 11)
-    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} εb ≤ C1b) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} εb ≤ C2b)
-    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} εb ≤ C1b) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} εb ≤ C2b)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
@@ -234,7 +234,7 @@ theorem drvResF_DT_Cg_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hT : ∀ n, thetaF.{u} records hrcs hanti hδq hfine ha₀ hHI0 hεb hεb' Ctime n ≤ T₀ n)
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) :
-    DrvResF_DT_Cg_ThS F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
+    driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
   obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial.{u} (A := (1 : ℝ)) one_pos
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom

@@ -32,7 +32,7 @@ omit [CompactSpace M] in
 theorem lRegularized_prefix_min
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a c b : Real) (hac : a < c) (hcb : c < b)
     (gamma : Real → M)
     (hgamma : ContMDiffOn (modelWithCornersSelf Real Real) I 1 gamma
@@ -150,7 +150,7 @@ theorem lRegularizedCostC1_eq_on
       hgammaHead hgammaTail rfl
   have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   obtain ⟨alpha, _w, halpha, halphaa, halphab, _hsrcAlpha, _hrepAlpha,
       _hw, _huniform, haction⟩ :=
     lAction_c1_dense (I := I) S hMet hSc T a b t htmono ht0 htlast p eta u

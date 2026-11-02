@@ -199,7 +199,7 @@ lemma slot0SliceFib_dir_smul (x : M) (s : ℕ) (c : ℝ) (v : TangentSpace I x)
       (unitZeroSec (I := I) (M := M) x)))]
   rw [tensor0SAsRS_smul_local (I := I) (M := M) x]
 
-noncomputable def curvatureGradContractionDirLM
+noncomputable def curvatureGradContractionDirection
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (x : M) (Wx : TensorRSSpace 0 (s + 1) I x) :
@@ -227,11 +227,11 @@ noncomputable def curvatureGradContractionDirLM
     rw [smul_sub]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-@[simp] lemma gradTermDirLM_apply
+@[simp] lemma curvatureGradContractionDirection_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (x : M) (Wx : TensorRSSpace 0 (s + 1) I x) (w : TangentSpace I x) :
-    curvatureGradContractionDirLM (I := I) (M := M) g s B x Wx w =
+    curvatureGradContractionDirection (I := I) (M := M) g s B x Wx w =
       ∑ i : Fin (Module.finrank ℝ E),
         ((2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (B i x) w
             (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x) Wx) -
@@ -245,7 +245,7 @@ noncomputable def curvatureGradContractionDirCLM
     TangentSpace I x →L[ℝ] TensorRSSpace 0 s I x :=
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap (curvatureGradContractionDirLM (I := I) (M := M) g s B x Wx)
+  LinearMap.toContinuousLinearMap (curvatureGradContractionDirection (I := I) (M := M) g s B x Wx)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 @[simp] lemma gradTermDirCLM_apply

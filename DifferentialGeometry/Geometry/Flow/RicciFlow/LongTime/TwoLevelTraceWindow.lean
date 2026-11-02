@@ -29,9 +29,9 @@ theorem exists_twoLevel_time_trace_window
         pBase.modelAccuracy ≤ εsp Γ Γf → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         CanonicalLateTimeCore F Γ.epsilon
-          (C1P6.{u} p6X1std.{u} Γ)
-          (C2P6.{u} p6X2std.{u} Γ)
-          (max Γ.Ctime (C1P6.{u} p6X1std.{u} Γ).toNNReal) →
+          (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+          (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)
+          (max Γ.Ctime (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ).toNNReal) →
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 : ℝ, 4 ≤ H0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ lam0 β0 : ℝ, 0 < lam0 ∧ 0 < β0 ∧

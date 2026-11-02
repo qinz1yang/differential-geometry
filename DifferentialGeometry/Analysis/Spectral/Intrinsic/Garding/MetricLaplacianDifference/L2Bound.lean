@@ -49,9 +49,9 @@ noncomputable def lapDiff
       TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0 :=
   (scalarL2ToH0 (I := I) (M := M)
     (g_fam (T : Real))).toContinuousLinearMap.comp
-      (lapDiffA2 (I := I) (M := M) g_fam T s)
+      (lapDiffL2 (I := I) (M := M) g_fam T s)
 
-@[simp] theorem lapDiffA20_apply
+@[simp] theorem lapDiff_apply
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real)
@@ -60,32 +60,32 @@ noncomputable def lapDiff
       (tensorHsZeroEquivL2 (I := I) (M := M)
         (tensorResolventL2_isCompactOperator
           (I := I) (M := M) (g_fam (T : Real)) 0 0)).symm
-        (lapDiffA2 (I := I) (M := M) g_fam T s v) :=
+        (lapDiffL2 (I := I) (M := M) g_fam T s v) :=
   rfl
 
-theorem lapDiffA20_norm
+theorem lapDiff_norm_eq_lapDiffL2
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real) :
     ‖lapDiff (I := I) (M := M) g_fam T s‖ =
-      ‖lapDiffA2 (I := I) (M := M) g_fam T s‖ := by
+      ‖lapDiffL2 (I := I) (M := M) g_fam T s‖ := by
   unfold lapDiff
   exact (scalarL2ToH0 (I := I) (M := M)
     (g_fam (T : Real))).norm_toContinuousLinearMap_comp
 
-theorem lapDiffA20_cont_of
+theorem lapDiff_continuousOn_of_lapDiffL2
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) {S : Set Real}
     (hcont : ContinuousOn
-      (fun s : Real => lapDiffA2 (I := I) (M := M) g_fam T s) S) :
+      (fun s : Real => lapDiffL2 (I := I) (M := M) g_fam T s) S) :
     ContinuousOn
       (fun s : Real => lapDiff (I := I) (M := M) g_fam T s) S := by
   change ContinuousOn
     (fun s : Real =>
       (scalarL2ToH0 (I := I) (M := M)
         (g_fam (T : Real))).toContinuousLinearMap.comp
-          (lapDiffA2 (I := I) (M := M) g_fam T s)) S
+          (lapDiffL2 (I := I) (M := M) g_fam T s)) S
   let post :
       (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
           TensorL2 0 0 (g_fam (T : Real))) →L[Real]
@@ -99,7 +99,7 @@ theorem lapDiffA20_cont_of
         (g_fam (T : Real))).toContinuousLinearMap
   exact post.continuous.comp_continuousOn hcont
 
-theorem eventually_lapDiffA20_apply_scalarH2Core
+theorem eventually_lapDiff_apply_scalarH2Core
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
@@ -112,11 +112,11 @@ theorem eventually_lapDiffA20_apply_scalarH2Core
             (lapDiff (I := I) (M := M) g_fam T s v.1) =
           lapDiffCore (I := I) (M := M) (g_fam (T : Real))
             (g_fam ((T : Real) - s)) v := by
-  filter_upwards [eventually_lapDiffA2_apply_scalarH2Core (I := I) (M := M) g_fam hG T] with s hs
+  filter_upwards [eventually_lapDiffL2_apply_scalarH2Core (I := I) (M := M) g_fam hG T] with s hs
   intro v
-  rw [lapDiffA20_apply, LinearIsometryEquiv.apply_symm_apply, hs v]
+  rw [lapDiff_apply, LinearIsometryEquiv.apply_symm_apply, hs v]
 
-theorem lapDiffA20_graph
+theorem lapDiff_graph_mem_closure
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
@@ -138,7 +138,7 @@ theorem lapDiffA20_graph
                   lapDiffCore (I := I) (M := M)
                     (g_fam (T : Real))
                     (g_fam ((T : Real) - s)) v)) := by
-  filter_upwards [eventually_lapDiffA20_apply_scalarH2Core (I := I) (M := M) g_fam hG T] with s hs
+  filter_upwards [eventually_lapDiff_apply_scalarH2Core (I := I) (M := M) g_fam hG T] with s hs
   intro u
   let J := tensorHsZeroEquivL2 (I := I) (M := M)
     (tensorResolventL2_isCompactOperator
@@ -174,7 +174,7 @@ theorem lapDiffA20_graph
   refine ⟨v, Prod.ext rfl ?_⟩
   exact (hs v).symm
 
-theorem lapDiffA20_pairing_mem_closure
+theorem lapDiff_pairing_mem_closure
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real)
@@ -256,7 +256,7 @@ theorem lapDiffA20_pairing_mem_closure
     (lapDiffCore_pair (I := I) (M := M)
       (g_fam (T : Real)) (g_fam ((T : Real) - s)) v w).symm
 
-theorem lapDiffA20_bound
+theorem lapDiff_norm_bound
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
@@ -270,14 +270,14 @@ theorem lapDiffA20_bound
             ‖lapDiff (I := I) (M := M) g_fam T s v‖ ≤
               omega s * ‖v‖ := by
   obtain ⟨omega, homega, hbound⟩ :=
-    lapDiffA2_bound (I := I) (M := M) g_fam hG T
+    lapDiffL2_norm_bound (I := I) (M := M) g_fam hG T
   refine ⟨omega, homega, ?_⟩
   filter_upwards [hbound] with s hs
   intro v hv
-  simpa only [lapDiffA20_apply,
+  simpa only [lapDiff_apply,
     LinearIsometryEquiv.norm_map] using hs v hv
 
-theorem lapDiffA20_zero
+theorem lapDiff_norm_tendsto_zero
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
@@ -286,11 +286,11 @@ theorem lapDiffA20_zero
       (nhds 0) (nhds 0) := by
   have heq :
       (fun s : Real => ‖lapDiff (I := I) (M := M) g_fam T s‖) =
-        fun s : Real => ‖lapDiffA2 (I := I) (M := M) g_fam T s‖ := by
+        fun s : Real => ‖lapDiffL2 (I := I) (M := M) g_fam T s‖ := by
     funext s
-    exact lapDiffA20_norm (I := I) (M := M) g_fam T s
+    exact lapDiff_norm_eq_lapDiffL2 (I := I) (M := M) g_fam T s
   rw [heq]
-  exact lapDiffA2_zero (I := I) (M := M) g_fam hG T
+  exact lapDiffL2_norm_tendsto_zero (I := I) (M := M) g_fam hG T
 
 end Spectral
 end Analysis

@@ -17,21 +17,21 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem canonical_clauses_of_base_eq {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D D' : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
-    (F : SolutionOn (I := I3) (M := M) D') (hbase : S.base = F.base)
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {D D' : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+    (F : SolutionOn (I := ThreeSpaceModel) (M := M) D') (hbase : S.base = F.base)
     (hD : D.carrier ⊆ D'.carrier) {ε C1 C2 τ a t : ℝ} {Ctime Cgrad : ℝ≥0} {x : M}
     (hwit : τ ≤ S.scalar t x * (t - a) →
       ∃ W : CanonicalWitness S ε C1 C2 x t, W.capTubeHasNeckChart ε)
     (hder : |derivWithin (fun v => S.scalar v x) (Iic t) t| ≤ Ctime * S.scalar t x ^ 2)
-    (hgrad : ∀ v : TangentSpace I3 x,
+    (hgrad : ∀ v : TangentSpace ThreeSpaceModel x,
       |Perelman.CanonicalNeighborhood.scalarDifferential S t x v| ≤
         Cgrad * S.scalar t x * Real.sqrt (S.scalar t x) *
           Real.sqrt ((S.base.metric t).inner x v v)) :
     (τ ≤ F.scalar t x * (t - a) →
         ∃ W : CanonicalWitness F ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => F.scalar v x) (Iic t) t| ≤ Ctime * F.scalar t x ^ 2 ∧
-      ∀ v : TangentSpace I3 x,
+      ∀ v : TangentSpace ThreeSpaceModel x,
         |Perelman.CanonicalNeighborhood.scalarDifferential F t x v| ≤
           Cgrad * F.scalar t x * Real.sqrt (F.scalar t x) *
             Real.sqrt ((F.base.metric t).inner x v v) := by
@@ -42,21 +42,21 @@ private theorem canonical_clauses_of_base_eq {M : Type u} [TopologicalSpace M]
   exact ⟨W.timeRestrict hD, hW.timeRestrict hD⟩
 
 private theorem canonical_clauses_upgrade {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     {ε C C1 C2 τ₀ τmin a t : ℝ} {Ctime Cgrad : ℝ≥0} {x : M} (h1 : C ≤ C1) (h2 : C ≤ C2)
     (h3 : C ≤ Ctime) (h4 : C ≤ Cgrad) (hτ : τ₀ ≤ τmin)
     (hwit : τ₀ ≤ S.scalar t x * (t - a) →
       ∃ W : CanonicalWitness S ε C C x t, W.capTubeHasNeckChart ε)
     (hder : |derivWithin (fun v => S.scalar v x) (Iic t) t| ≤ C * S.scalar t x ^ 2)
-    (hgrad : ∀ v : TangentSpace I3 x,
+    (hgrad : ∀ v : TangentSpace ThreeSpaceModel x,
       |Perelman.CanonicalNeighborhood.scalarDifferential S t x v| ≤
         C * S.scalar t x * Real.sqrt (S.scalar t x) *
           Real.sqrt ((S.base.metric t).inner x v v)) :
     (τmin ≤ S.scalar t x * (t - a) →
         ∃ W : CanonicalWitness S ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => S.scalar v x) (Iic t) t| ≤ Ctime * S.scalar t x ^ 2 ∧
-      ∀ v : TangentSpace I3 x,
+      ∀ v : TangentSpace ThreeSpaceModel x,
         |Perelman.CanonicalNeighborhood.scalarDifferential S t x v| ≤
           Cgrad * S.scalar t x * Real.sqrt (S.scalar t x) *
             Real.sqrt ((S.base.metric t).inner x v v) := by
@@ -80,7 +80,7 @@ private theorem canonical_clauses_upgrade {M : Type u} [TopologicalSpace M]
 private theorem canonical_clauses_of_closedPrefixAt {K : ObservedHistory.{u}}
     {τ : Icc (0 : ℝ) K.horizon} (hlt : K.time (K.activeStage τ) < τ)
     (k : Fin (K.eventCount + 1)) (hk : K.activeStage τ = k) {D : RealTimeInterval}
-    (F : SolutionOn (I := I3) (M := (K.stage k).Carrier) D)
+    (F : SolutionOn (I := ThreeSpaceModel) (M := (K.stage k).Carrier) D)
     (hF : ∀ v, F.base.metric v = K.stageMetric k v) (hD : Icc (K.time k) (τ : ℝ) ⊆ D.carrier)
     (ŷ : (K.stage (K.activeStage τ)).Carrier) (y : (K.stage k).Carrier) (hy : HEq ŷ y)
     {ε C1 C2 τmin : ℝ} {Ctime Cgrad : ℝ≥0}
@@ -90,7 +90,7 @@ private theorem canonical_clauses_of_closedPrefixAt {K : ObservedHistory.{u}}
         W.capTubeHasNeckChart ε)
     (hder : |derivWithin (fun v => (K.closedPrefixAt τ hlt).flow.scalar v ŷ) (Iic (τ : ℝ)) τ| ≤
       Ctime * (K.closedPrefixAt τ hlt).flow.scalar τ ŷ ^ 2)
-    (hgrad : ∀ v : TangentSpace I3 ŷ,
+    (hgrad : ∀ v : TangentSpace ThreeSpaceModel ŷ,
       |Perelman.CanonicalNeighborhood.scalarDifferential (K.closedPrefixAt τ hlt).flow τ ŷ v| ≤
         Cgrad * (K.closedPrefixAt τ hlt).flow.scalar τ ŷ *
           Real.sqrt ((K.closedPrefixAt τ hlt).flow.scalar τ ŷ) *
@@ -98,7 +98,7 @@ private theorem canonical_clauses_of_closedPrefixAt {K : ObservedHistory.{u}}
     (τmin ≤ F.scalar τ y * ((τ : ℝ) - K.time k) →
         ∃ W : CanonicalWitness F ε C1 C2 y τ, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => F.scalar v y) (Iic (τ : ℝ)) τ| ≤ Ctime * F.scalar τ y ^ 2 ∧
-      ∀ v : TangentSpace I3 y,
+      ∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential F τ y v| ≤
           Cgrad * F.scalar τ y * Real.sqrt (F.scalar τ y) *
             Real.sqrt ((F.base.metric τ).inner y v v) := by
@@ -137,7 +137,7 @@ theorem RetainedCoreHistory.canonical_clauses_of_extendAt
         (H.extendAtTime hend G hG hat hts) hlt).flow.scalar v ŷ) (Iic t) t| ≤
       C * ((H.extendAt hend G hG hat hts).toHistory.closedPrefixAt
         (H.extendAtTime hend G hG hat hts) hlt).flow.scalar t ŷ ^ 2 →
-    (∀ v : TangentSpace I3 ŷ,
+    (∀ v : TangentSpace ThreeSpaceModel ŷ,
       |Perelman.CanonicalNeighborhood.scalarDifferential
           ((H.extendAt hend G hG hat hts).toHistory.closedPrefixAt
             (H.extendAtTime hend G hG hat hts) hlt).flow t ŷ v| ≤
@@ -150,7 +150,7 @@ theorem RetainedCoreHistory.canonical_clauses_of_extendAt
     (τmin ≤ G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) →
         ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace I3 y,
+      ∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
           Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
             Real.sqrt ((G.flow.base.metric t).inner y v v) := by

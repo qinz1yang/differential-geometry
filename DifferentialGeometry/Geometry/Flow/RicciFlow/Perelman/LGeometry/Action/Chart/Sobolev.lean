@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T A B : ℝ) (hAB : A ≤ B) (alpha : ℝ → M) (p : M)
     (hAC : let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace;
       AbsolutelyContinuousOnInterval alpha A B)
@@ -147,7 +147,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem exists_timeH1_extChartAt_of_absolutelyContinuousOnInterval
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T A B : ℝ) (hAB : A ≤ B) (alpha : ℝ → M) (p : M)
     (hAC : Manifold.absolutelyContinuousOnInterval I alpha A B)
     (hsrc : MapsTo alpha (Icc A B) (chartAt H p).source)

@@ -22,8 +22,8 @@ universe u
 theorem exists_cap_filling_at_crossed_cut_neck_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (epsc C1 C2 t : ℝ) (x p : M)
         (witness : CanonicalWitness S epsc C1 C2 x t), witness.capTubeHasNeckChart eps →
         ∀ (cap : LocalCap S epsc x t witness.domain.carrier)

@@ -239,7 +239,7 @@ theorem metricDifference_joint
           (metricCcTensorFib (I := I) (g_fam p.2) p.1 -
             metricCcTensorFib (I := I) q p.1)))
       ((Set.univ : Set M) ×ˢ D.regular) := by
-    refine (joint_to02 (I := I) (M := M)
+    refine (contMDiffOn_toTensor0S (I := I) (M := M)
       (fun p : M × ℝ =>
         (Tensor0SNabla.scalarFn I M (fun x : M => Y x) p.1) •
           ((g_fam p.2).inner p.1 - q.inner p.1)) hbilin).congr (fun p _ => ?_)

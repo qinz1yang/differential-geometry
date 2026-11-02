@@ -19,8 +19,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {U : TopologicalSpace.Opens M} [SigmaCompactSpace U]
   {eps kappa t : ℝ} {x : U}
 
@@ -29,7 +29,7 @@ def WindowedModelWitness.ofRestrictOpen
     (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
     WindowedModelWitness eps kappa S x.val t := by
   let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-    (I := I3) U ⟨x⟩
+    (I := ThreeSpaceModel) U ⟨x⟩
   let F := W.embedding.trans j
   have hsc : (solutionOnRestrictOpen S U).scalar t x = S.scalar t x.val :=
     scalar_restrictOpen S U t x
@@ -77,9 +77,9 @@ def WindowedModelWitness.ofRestrictOpen
   · exact congrArg Subtype.val W.base_map
   · intro v y hy V
     rw [W.comparison.pullback_eq v y hy V, hmetric]
-    have hder : mfderiv I3 I3 (F : W.model.M → M) y =
-        (mfderiv I3 I3 (Subtype.val : U → M) (W.embedding y)).comp
-          (mfderiv I3 I3 W.embedding y) :=
+    have hder : mfderiv ThreeSpaceModel ThreeSpaceModel (F : W.model.M → M) y =
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : U → M) (W.embedding y)).comp
+          (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y) :=
       mfderiv_comp y (hasMFDerivAt_subtype_val U (W.embedding y)).mdifferentiableAt
         (W.embedding.mdifferentiableAt (by decide) (hball hy))
     rw [hder]
@@ -113,7 +113,7 @@ theorem WindowedModelWitness.ofRestrictOpen_embedding
     (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
     (W.ofRestrictOpen hU).embedding = W.embedding.trans
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-        (I := I3) U ⟨x⟩) := rfl
+        (I := ThreeSpaceModel) U ⟨x⟩) := rfl
 
 theorem WindowedModelWitness.ofRestrictOpen_source
     (hU : IsClosed (U : Set M))
@@ -148,12 +148,12 @@ theorem OrientedWitness.ofRestrictOpen
   have hsrc : y ∈ W.embedding.source := by
     rwa [W.ofRestrictOpen_source hU] at hy
   obtain ⟨hf, hpres⟩ := hO y hsrc
-  have hder : mfderiv I3 I3 (W.ofRestrictOpen hU).embedding y =
-      mfderiv I3 I3 W.embedding y := by
+  have hder : mfderiv ThreeSpaceModel ThreeSpaceModel (W.ofRestrictOpen hU).embedding y =
+      mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y := by
     have hfun : ((W.ofRestrictOpen hU).embedding : W.model.M → M) =
         fun z => (W.embedding z).val := funext (W.ofRestrictOpen_embedding_apply hU)
     rw [hfun]
-    exact DifferentialGeometry.mfderiv_subtypeVal_comp (I := I3) (J := I3)
+    exact DifferentialGeometry.mfderiv_subtypeVal_comp (I := ThreeSpaceModel) (J := ThreeSpaceModel)
       (U := U) W.embedding y
   refine ⟨hder.symm ▸ hf, ?_⟩
   unfold PreservesTangentOrientationAt at hpres ⊢

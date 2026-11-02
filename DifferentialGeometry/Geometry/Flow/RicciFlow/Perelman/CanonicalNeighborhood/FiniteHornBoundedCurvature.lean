@@ -25,7 +25,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.sigmaCompact
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem finite_horn_construction_of_rmBallBoundAtSameTime_and_ricciTensorBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ} (hkappa : 0 < kappa) (hsigma : 0 < sigma)
@@ -36,7 +36,7 @@ theorem finite_horn_construction_of_rmBallBoundAtSameTime_and_ricciTensorBound
     (hric : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
         ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
-        ∀ v : TangentSpace I3 x,
+        ∀ v : TangentSpace ThreeSpaceModel x,
           0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
             (X.term i).S.ricciAt s x (vec2 v v) ≤
               ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *

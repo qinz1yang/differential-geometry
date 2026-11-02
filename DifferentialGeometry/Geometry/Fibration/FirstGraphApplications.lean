@@ -80,7 +80,7 @@ theorem cgpGlobalMap_derivative_le_of_circle_coord_le {eg ν : ℝ} (heg : 0 < e
     h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 i hi
   set ν' := Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) with hν'
   have hν0 : 0 ≤ ν' := Real.sqrt_nonneg _
-  have hdη := norm_mvfderiv_circleCoord_le P.toLocalChartPackets hi hx w
+  have hdη := norm_mvfderiv_circleCoord_le P.toLocalChartAtlas hi hx w
   have hD : ‖fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi x)
       (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
       tcpGraphConst * (2 * ν') :=

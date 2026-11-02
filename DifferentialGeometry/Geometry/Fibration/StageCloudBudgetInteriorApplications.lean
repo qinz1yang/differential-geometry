@@ -92,12 +92,12 @@ theorem row_nb_cw_interior {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 <
         vs < eg 1 / (20 * egpGraphConst) / 100 →
         ζ ≤ (eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg 1 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        ∀ sel : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+        ∀ sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
         (∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
             (sel st x) = x) →
-        ∃ plane : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+        ∃ plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           ∀ st,
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
             Module.finrank ℝ (plane st x) = gafStageDim st ∧
@@ -105,10 +105,10 @@ theorem row_nb_cw_interior {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 <
             hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
                 ball x (sg st * ρ (sel st x) / Γ st))
               ((AffineSubspace.mk' x (plane st x) :
-                  Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                 ball x (sg st * ρ (sel st x) / Γ st)) ≤
               ENNReal.ofReal (Γ st * (sg st * ρ (sel st x)))) ∧
-          ∀ (I : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+          ∀ (I : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
             (hI : I.Finite), I ⊆ gafCloud P.toLocalChartFamily P.zero st →
             I.PairwiseDisjoint (fun i => ball i (sg st * ρ (sel st i))) →
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,

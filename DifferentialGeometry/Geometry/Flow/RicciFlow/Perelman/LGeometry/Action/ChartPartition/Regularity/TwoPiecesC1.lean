@@ -88,7 +88,7 @@ theorem lRegularizedAction_minimizer_contMDiffOn_one_of_two_chart_pieces
       hrecover 1 0 ⟨le_rfl, by
         simpa only [partitionIntervalLength, hfin1c, hfin1s] using sub_nonneg.mpr (hpos 1).le⟩]
     simp only [partitionIntervalLength, hfin0c, hfin0s, hfin1c, add_sub_cancel, add_zero]
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hcmp : ∀ v : (i : Fin 2) → timeH1 E (partitionIntervalLength t i),
       (∀ i, MapsTo (v i).toFun (Icc (0 : Real) (partitionIntervalLength t i))
         (extChartAt I (p i)).target) →

@@ -453,16 +453,16 @@ theorem unitAbsBound_to_all
     {C : Real}
     (hunit :
       ∀ p : MetricUnitTangent (I := I) (M := M) g,
-        |quad02 (I := I) (M := M)
+        |tensorQuadraticForm (I := I) (M := M)
           (A (MetricUnitTangent.base (I := I) (M := M) p))
           (MetricUnitTangent.vec (I := I) (M := M) p)| ≤ C) :
     ∀ x (v : TangentSpace I x),
-      |quad02 (I := I) (M := M) (A x) v| ≤ C * g.inner x v v := by
+      |tensorQuadraticForm (I := I) (M := M) (A x) v| ≤ C * g.inner x v v := by
   intro x v
   by_cases hv : v = 0
   · subst v
     have hzero :
-        quad02 (I := I) (M := M) (A x) (0 : TangentSpace I x) = 0 := by
+        tensorQuadraticForm (I := I) (M := M) (A x) (0 : TangentSpace I x) = 0 := by
       simpa using tensor02_smul2 (I := I) (M := M) (A x)
         0 (0 : TangentSpace I x)
     simp [hzero]
@@ -498,14 +498,14 @@ theorem unitAbsBound_to_all
         have hsa : s * a = 1 := by simp [a, hsne]
         simp [hsa]
   have hscale :
-      quad02 (I := I) (M := M) (A x) v =
-        s * s * quad02 (I := I) (M := M) (A x) u := by
+      tensorQuadraticForm (I := I) (M := M) (A x) v =
+        s * s * tensorQuadraticForm (I := I) (M := M) (A x) u := by
     rw [← hv_from_u]
     exact tensor02_smul2 (I := I) (M := M) (A x) s u
   have hs2_nonneg : 0 ≤ s * s := mul_nonneg (le_of_lt hspos) (le_of_lt hspos)
   calc
-    |quad02 (I := I) (M := M) (A x) v|
-        = s * s * |quad02 (I := I) (M := M) (A x) u| := by
+    |tensorQuadraticForm (I := I) (M := M) (A x) v|
+        = s * s * |tensorQuadraticForm (I := I) (M := M) (A x) u| := by
           rw [hscale, abs_mul, abs_of_nonneg hs2_nonneg]
     _ ≤ s * s * C := mul_le_mul_of_nonneg_left hu_bound hs2_nonneg
     _ = C * g.inner x v v := by
@@ -523,18 +523,18 @@ theorem compactUnitSlab_absBound
       IsCompact (Set.univ : Set (MetricUnitTangentSlab (I := I) (M := M) G t0 t1)))
     (hcont : Continuous
       (fun p : MetricUnitTangentSlab (I := I) (M := M) G t0 t1 =>
-        |quad02 (I := I) (M := M)
+        |tensorQuadraticForm (I := I) (M := M)
           (A p.1.1 (MetricUnitTangent.base (I := I) (M := M) p.2))
           (MetricUnitTangent.vec (I := I) (M := M) p.2)|)) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ t, t ∈ Set.Icc t0 t1 ->
         ∀ x (v : TangentSpace I x),
-          |quad02 (I := I) (M := M) (A t x) v| ≤ C * (G t).inner x v v := by
+          |tensorQuadraticForm (I := I) (M := M) (A t x) v| ≤ C * (G t).inner x v v := by
   classical
   let slab := MetricUnitTangentSlab (I := I) (M := M) G t0 t1
   let f : slab -> Real :=
     fun p =>
-      |quad02 (I := I) (M := M)
+      |tensorQuadraticForm (I := I) (M := M)
         (A p.1.1 (MetricUnitTangent.base (I := I) (M := M) p.2))
         (MetricUnitTangent.vec (I := I) (M := M) p.2)|
   by_cases hne : (Set.univ : Set slab).Nonempty
@@ -571,19 +571,19 @@ theorem compactUnitTimeSlab_absBound
           Set (MetricUnitTangentTimeSlab (I := I) (M := M) G K)))
     (hcont : Continuous
       (fun p : MetricUnitTangentTimeSlab (I := I) (M := M) G K =>
-        |quad02 (I := I) (M := M)
+        |tensorQuadraticForm (I := I) (M := M)
           (A (MetricUnitTangentTimeSlab.time (I := I) (M := M) p)
             (MetricUnitTangentTimeSlab.base (I := I) (M := M) p))
           (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p)|)) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ t, t ∈ K ->
         ∀ x (v : TangentSpace I x),
-          |quad02 (I := I) (M := M) (A t x) v| ≤ C * (G t).inner x v v := by
+          |tensorQuadraticForm (I := I) (M := M) (A t x) v| ≤ C * (G t).inner x v v := by
   classical
   let slab := MetricUnitTangentTimeSlab (I := I) (M := M) G K
   let f : slab -> Real :=
     fun p =>
-      |quad02 (I := I) (M := M)
+      |tensorQuadraticForm (I := I) (M := M)
         (A (MetricUnitTangentTimeSlab.time (I := I) (M := M) p)
           (MetricUnitTangentTimeSlab.base (I := I) (M := M) p))
         (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p)|
@@ -626,7 +626,7 @@ theorem timeSlabAbsQuadCont
           (A q.1.1 q.2.proj))) :
     Continuous
       (fun p : MetricUnitTangentTimeSlab (I := I) (M := M) G K =>
-        |quad02 (I := I) (M := M)
+        |tensorQuadraticForm (I := I) (M := M)
           (A (MetricUnitTangentTimeSlab.time (I := I) (M := M) p)
             (MetricUnitTangentTimeSlab.base (I := I) (M := M) p))
           (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p)|) := by
@@ -685,7 +685,7 @@ theorem metric_lower_icc
   have hcont :
       Continuous
         (fun p : MetricUnitTangentTimeSlab (I := I) (M := M) G K =>
-          |quad02 (I := I) (M := M)
+          |tensorQuadraticForm (I := I) (M := M)
             (Tensor0SBundle.metricTensorField (I := I) gRef
               (MetricUnitTangentTimeSlab.base (I := I) (M := M) p))
             (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p)|) := by
@@ -712,7 +712,7 @@ theorem metric_lower_icc
     · exact ((G t).pos x v hv).le
   have hraw := hbound t (by simpa only [K] using ht) x v
   have href_le : gRef.inner x v v ≤ C * (G t).inner x v v := by
-    simpa [quad02, Tensor0SBundle.metricTensorField_apply,
+    simpa [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply,
       abs_of_nonneg href] using hraw
   have hratio : (C + 1)⁻¹ * C ≤ 1 :=
     (inv_mul_le_one₀ hC1).2 (by linarith)

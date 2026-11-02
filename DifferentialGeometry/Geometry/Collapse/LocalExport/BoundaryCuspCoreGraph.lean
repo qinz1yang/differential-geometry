@@ -230,10 +230,10 @@ theorem contMDiff_coreLevel {u : W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘
       rw [coreCutoff_eq_zero_of_ge (by linarith), zero_mul]
   exact (P.contMDiff_level b).add hcorr
 
-theorem notMem_cuspNbhd35 {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
-    (hz : 3501 / 100 ≤ p.2.val 0) : (P.cusp.collar b).toFun p ∉ P.cuspNbhd35 b := by
+theorem notMem_cuspNeighborhood_of_height_ge {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
+    (hz : 3501 / 100 ≤ p.2.val 0) : (P.cusp.collar b).toFun p ∉ P.cuspNeighborhood b := by
   intro hN
-  obtain ⟨q, hq, hqx, hqz⟩ := P.exists_height_lt_of_mem_cuspNbhd35 b hN
+  obtain ⟨q, hq, hqx, hqz⟩ := P.exists_height_lt_of_mem_cuspNeighborhood b hN
   have h := P.collar_bands_disjoint b hq hp hqx
   rw [h] at hqz
   linarith
@@ -303,7 +303,7 @@ theorem coreLevel_cases {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : �
     have hpd : p ∈ cuspDomain :=
       cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hp.2.le
     have hc := abs_lt.mp (P.height_contract b p hpd hp.1.le hp.2.le).1
-    have hNfar := P.notMem_cuspNbhd35 b hpd
+    have hNfar := P.notMem_cuspNeighborhood_of_height_ge b hpd
     have hQ : P.coreCorrection b (u b) ((P.cusp.collar b).toFun p) =
         coreCutoff (P.height b ((P.cusp.collar b).toFun p)) *
           (u b ((P.cusp.collar b).toFun p) - P.height b ((P.cusp.collar b).toFun p)) :=
@@ -317,7 +317,7 @@ theorem coreLevel_cases {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : �
       · have hκ : coreCutoff η = 0 := coreCutoff_eq_zero_of_le (by linarith)
         left
         refine ⟨by rw [hG, hκ]; linarith,
-          Or.inl (P.mem_cuspNbhd35_of_mem_band b hband h32), fun hH => ?_, Or.inl hband⟩
+          Or.inl (P.mem_cuspNeighborhood_of_mem_collarBand_of_height_lt b hband h32), fun hH => ?_, Or.inl hband⟩
         have := (hfront hH).2
         linarith [(abs_lt.mp this).1]
       rcases le_or_gt η 78 with h78 | h78
@@ -393,7 +393,7 @@ theorem coreLevel_cases {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : �
         linarith
       left
       refine ⟨hG,
-        Or.inl (P.mem_cuspNbhd35_of_height_le b hpd (by linarith)),
+        Or.inl (P.mem_cuspNeighborhood_of_height_le b hpd (by linarith)),
         fun hH => hband (hfront hH).1, Or.inr hlow⟩
     · right; left
       have hlev := P.level_gt_ninety_of_notMem b hband hlow
@@ -402,7 +402,7 @@ theorem coreLevel_cases {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : �
         linarith
       refine ⟨hG, ?_, fun hH => hband (hfront hH).1⟩
       rintro (hN | ⟨h9, hle⟩)
-      · obtain ⟨q, hq, hqx, hqz⟩ := P.exists_height_lt_of_mem_cuspNbhd35 b hN
+      · obtain ⟨q, hq, hqx, hqz⟩ := P.exists_height_lt_of_mem_cuspNeighborhood b hN
         rcases le_or_gt (q.2.val 0) 2 with h2 | h2
         · exact hlow ⟨q, hq, h2, hqx⟩
         · exact hband ⟨q, ⟨h2, by linarith⟩, hqx⟩

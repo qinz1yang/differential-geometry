@@ -24,7 +24,7 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-theorem hsurvive_noJ10_firstExit_windowNeck
+theorem exists_eventually_isTracedRegion_of_windowNeck
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball r : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}

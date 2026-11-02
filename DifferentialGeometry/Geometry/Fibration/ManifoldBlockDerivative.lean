@@ -167,7 +167,7 @@ theorem norm_mvfderiv_blockMap_apply_le {R ζ : κ → M → ℝ} {η : ∀ i, M
         rw [hsum, Real.sqrt_mul hS0, Real.sqrt_sq hν]
 
 open Classical in
-theorem norm_mvfderiv_blockMap_apply_le_fc02 {R ζ : κ → M → ℝ} {η : ∀ i, M → V i} {x : M}
+theorem norm_mvfderiv_blockMap_apply_le_two_blocks {R ζ : κ → M → ℝ} {η : ∀ i, M → V i} {x : M}
     (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace V) (blockMap R ζ η) x) (v : TangentSpace I x)
     {ν : ℝ} (hν : 0 ≤ ν) (iρ iE : κ) (hρE : iρ ≠ iE) {Λ B BE : ℝ}
     (hscale : ‖mvfderiv I (fun y => blockMap R ζ η y iρ) x v‖ ≤ Λ * ν)

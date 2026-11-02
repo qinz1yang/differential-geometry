@@ -91,7 +91,7 @@ theorem opp_sum_le
     (hUB : intrinsicGeodesic g hEnorm x U' (dist x (b j)) = b j) :
     |g.inner x U V + g.inner x U' V| ≤ δ := by
   have hpi : δ ≤ Real.pi := by linarith [Real.pi_gt_three]
-  have hop := packet_opposite_inner g hEnorm o hpacket hpi x hx j (hWo hx) (hao j) (hbo j)
+  have hop := inner_lt_neg_cos_of_pairedAngleComparison_opposite g hEnorm o hpacket hpi x hx j (hWo hx) (hao j) (hbo j)
     (ne_a_of_mem hbounds ha₀ hx j)
     (ne_b_of_mem hbounds ha₀ hx j)
     U U' hU hU' hUA hUB hsec
@@ -127,9 +127,9 @@ theorem cross_abs_le
   have hna := ne_a_of_mem hbounds ha₀ hx
   have hnb := ne_b_of_mem hbounds ha₀ hx
   obtain ⟨Uk', hUk', hUkB⟩ := exists_unit_dir g hEnorm x (b k) (hnb k).symm
-  have hc1 := packet_cross_inner g hEnorm o hpacket hpi2 x hx j k hjk (a j) (a k)
+  have hc1 := inner_lt_sin_of_pairedAngleComparison_cross g hEnorm o hpacket hpi2 x hx j k hjk (a j) (a k)
     (by simp) (by simp) (hWo hx) (hao j) (hao k) (hna j) (hna k) Uj Uk hUj hUk hUjA hUkA hsec
-  have hc2 := packet_cross_inner g hEnorm o hpacket hpi2 x hx j k hjk (a j) (b k)
+  have hc2 := inner_lt_sin_of_pairedAngleComparison_cross g hEnorm o hpacket hpi2 x hx j k hjk (a j) (b k)
     (by simp) (by simp) (hWo hx) (hao j) (hbo k) (hna j) (hnb k) Uj Uk' hUj hUk' hUjA hUkB hsec
   have hs := opp_sum_le g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hx k Uk Uk' Uj
     hUk hUk' hUj hUkA hUkB

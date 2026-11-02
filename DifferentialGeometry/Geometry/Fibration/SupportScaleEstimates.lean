@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Fibration
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-theorem finite_packet_support_scale_buffer {ρ : X → ℝ} {Λ : NNReal}
+theorem support_scale_buffer_of_lipschitz {ρ : X → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) {p z : X} (hp : 0 < ρ p) (hz : 0 < ρ z)
     {L C b : ℝ} (hL : 0 < L) (hC : 0 ≤ C)
     (hbudget : Λ * max L C ≤ 1 / 4) (hgap : 4 * L < b - C)
@@ -34,7 +34,7 @@ theorem finite_packet_support_scale_buffer {ρ : X → ℝ} {Λ : NNReal}
     hratio.1 hgap hS hU hmeet
   exact ⟨hratio, hdist, hball, hdomain, hmargin⟩
 
-theorem finite_packet_zero_shells {ι : Type*} {ρ : X → ℝ} {Λ : NNReal}
+theorem support_shell_subsingleton_of_disjoint_balls {ι : Type*} {ρ : X → ℝ} {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (hpos : ∀ x, 0 < ρ x)
     (z : ι → X) (R : ι → ℝ) (S : ι → Set X) (η : ι → X → ℝ)
     {p : X} {L T e : ℝ} (hL : 0 < L) (hΛ : L * Λ ≤ 1 / 4)
@@ -66,7 +66,7 @@ end DifferentialGeometry.Geometry.Fibration
 open Set Metric
 namespace DifferentialGeometry.Geometry.Fibration
 variable {X : Type*} [PseudoMetricSpace X]
-theorem finite_packet_all_weak_bottom_points :
+theorem weak_bottom_point_height_lt :
     ∃ τ : ℝ, τ ∈ Ioo 0 (1 / 100) ∧
     ∀ (p : X) (Δ δ C : ℝ), 0 < Δ → 0 < δ → δ ≤ τ * Δ → 200 * Δ < C →
     ∀ (Q : X → WithLp 2 (ℝ × ℝ)) (E : Set X)
@@ -86,7 +86,7 @@ theorem finite_packet_all_weak_bottom_points :
     (by linarith) hC Q (W z) hQp (hWz z hz) hQdist hcover (hWheight z hz)
     (hWdist z hz) hz.2
 
-theorem finite_packet_weak_edge_profile_alternative {E ι : Type*}
+theorem weak_edge_profile_alternative {E ι : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
     {P ρ : X → ℝ} {K Λ : NNReal}
     (hP : LipschitzWith K P) (hρ : LipschitzWith Λ ρ) (hK : (K : ℝ) ≤ 2)

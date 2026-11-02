@@ -26,44 +26,44 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricNA_C14KA2
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNA_C14KA2
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCA_C14KA2
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem row_unit
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : σs ∈ Icc (0 : ℝ) 1)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1) (x : X)
     (v : TangentSpace 𝓘(ℝ, E3) x) (hv : g.inner x v v = 1) :
     ‖mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x v‖ ≤
-      1000 * (fc07ActiveBound + 2) * cgpProfileBound ^ 2 := by
+      1000 * (activeSupportBound + 2) * cgpProfileBound ^ 2 := by
   have h := norm_mvfderiv_globalBlockMap_le P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr x v
   rwa [hv, Real.sqrt_one, mul_one] at h
 
 theorem row_full
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : σs ∈ Icc (0 : ℝ) 1)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         (cgpGlobalMap P.toLocalChartFamily P.zero) ∧
       1 ≤ cgpProfileBound ∧
       ∀ x (v : TangentSpace 𝓘(ℝ, E3) x),
         ‖mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x v‖ ≤
-          1000 * (fc07ActiveBound + 2) * cgpProfileBound ^ 2 * Real.sqrt (g.inner x v v) := by
+          1000 * (activeSupportBound + 2) * cgpProfileBound ^ 2 * Real.sqrt (g.inner x v v) := by
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
   exact ⟨rowE P.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ hΔΛ (by linarith),

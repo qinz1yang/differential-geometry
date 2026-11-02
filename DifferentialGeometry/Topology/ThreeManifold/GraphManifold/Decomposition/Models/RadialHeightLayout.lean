@@ -44,7 +44,7 @@ theorem radial_second_remainder :
       exact absurd hs (not_le.mpr h)
 
 theorem radial_first_remainder :
-    regionM1 radialZeros radialCuspCores =
+    zeroCuspComplement radialZeros radialCuspCores =
       {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} := by
   have hz : (⋃ i, range (radialZeros.piece i).map) = (∅ : Set carrier.Carrier) := by
     ext p
@@ -59,7 +59,7 @@ theorem radial_first_remainder :
       exact hb
     · intro hp
       exact mem_iUnion.mpr ⟨0, hp⟩
-  unfold regionM1
+  unfold zeroCuspComplement
   rw [hz, empty_union, hc, radial_cusp_interior]
   ext p
   simp only [mem_compl_iff, mem_ofPred_eq, not_lt]
@@ -74,9 +74,9 @@ theorem radial_slim_union : radialSlims.union = range slimToCarrier := by
   · intro hp
     exact mem_iUnion.mpr ⟨(0 : Fin 1), hp⟩
 
-theorem radial_M2_height : regionM2 radialSlims =
+theorem radialSlimRegion_eq_height_le : slimExcisedRegion radialSlims =
     {p : carrier.Carrier | height p ≤ -(1 / 2 : ℝ)} := by
-  unfold regionM2
+  unfold slimExcisedRegion
   rw [radial_first_remainder, radial_slim_union, radial_second_remainder]
 
 theorem radial_edge_height : radialEdgeBundle.edgePiece =
@@ -90,9 +90,9 @@ theorem radial_edge_height : radialEdgeBundle.edgePiece =
     have hn : height p < 0 := lt_of_le_of_lt hp (by norm_num)
     exact ⟨⟨p, hn⟩, ⟨mem_univ _, hp⟩, rfl⟩
 
-theorem radial_edge_relative : relInt (regionM2 radialSlims) radialEdgeBundle.edgePiece =
+theorem radial_edge_relative : relInt (slimExcisedRegion radialSlims) radialEdgeBundle.edgePiece =
     {p : carrier.Carrier | height p < -(3 / 4 : ℝ)} := by
-  rw [radial_M2_height, radial_edge_height,
+  rw [radialSlimRegion_eq_height_le, radial_edge_height,
     height_relInt_le _ _ (by norm_num) (by norm_num) (by norm_num)]
   ext p
   constructor
@@ -101,17 +101,17 @@ theorem radial_edge_relative : relInt (regionM2 radialSlims) radialEdgeBundle.ed
     change height p < -(3 / 4 : ℝ) at hp
     exact ⟨hp, le_trans hp.le (by norm_num)⟩
 
-theorem radial_M3_circle : regionM3 radialSlims radialEdgeBundle =
+theorem radialThirdRegion_eq_circleRegion : edgeExcisedRegion radialSlims radialEdgeBundle =
     radialCircleBundle.region := by
-  unfold regionM3
-  rw [radial_edge_relative, radial_M2_height, radialCircleBundle_region]
+  unfold edgeExcisedRegion
+  rw [radial_edge_relative, radialSlimRegion_eq_height_le, radialCircleBundle_region]
   ext p
   simp only [mem_sdiff, mem_ofPred_eq, not_lt]
   exact and_comm
 
-theorem radial_M2_frontier : frontier (regionM2 radialSlims) =
+theorem radialSlimRegion_frontier_eq_height : frontier (slimExcisedRegion radialSlims) =
     {p : carrier.Carrier | height p = -(1 / 2 : ℝ)} := by
-  rw [radial_M2_height]
+  rw [radialSlimRegion_eq_height_le]
   have hc : IsClosed {p : carrier.Carrier | height p ≤ -(1 / 2 : ℝ)} :=
     isClosed_le height_continuous continuous_const
   rw [frontier, hc.closure_eq, height_interior_le _ (by norm_num) (by norm_num)]

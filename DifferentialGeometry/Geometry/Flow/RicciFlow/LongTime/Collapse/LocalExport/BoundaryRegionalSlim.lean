@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
 
@@ -64,7 +64,7 @@ theorem exists_regional_slimFamily {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < 
         SectionalBoundedBelowAt g y (-((2000000 * (Δ * ρ p)) ^ 2)⁻¹)) →
       ∃ S : SlimFamilyOn X g hmetric ρ hρpos β Δ σs K U₁ U₂,
         ∀ j (hj : j ∈ S.centres),
-          let P := (S.centre j hj).packet
+          let P := (S.centre j hj).zeroLevelChart
           letI := (S.centre j hj).instZ
           let hMc : CompleteSpace X := ‹CompleteSpace X›
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
@@ -120,7 +120,7 @@ theorem exists_regional_slimFamily {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < 
       (fun x hx => hU₁ hx.1) hrlip (fun p => mul_pos hΔpos (hρpos p)) hsmall
       (fun p hp => hsecs p hp.1)
   have hscent : ∀ j ∈ Js, ∃ S : SlimCentreOn X g hmetric ρ hρpos (β 1) Δ σs K j,
-      let P := S.packet
+      let P := S.zeroLevelChart
       letI := S.instZ
       let hMc : CompleteSpace X := ‹CompleteSpace X›
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))

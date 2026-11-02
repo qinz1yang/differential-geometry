@@ -215,19 +215,19 @@ theorem heatD2_tail_time {T R : ℝ} (hT : 0 < T) (hR : 0 < R) (v w : V) :
   let F : ℝ × V → ℝ := fun z => ‖heatD2 z.1 v w z.2‖
   let μ : Measure ℝ := volume.restrict (Set.Ioc 0 T)
   let ν : Measure V := volume.restrict (d2TailSet R)
-  have hpow : IntervalIntegrable heatScale12 volume 0 T := by
-    unfold heatScale12
+  have hpow : IntervalIntegrable heatScaleHalfInv volume 0 T := by
+    unfold heatScaleHalfInv
     exact intervalIntegral.intervalIntegrable_rpow' (by norm_num)
-  have hpow' : Integrable heatScale12 μ := by
+  have hpow' : Integrable heatScaleHalfInv μ := by
     exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).1 hpow
-  have hscale : ∫ t : ℝ in 0..T, heatScale12 t =
+  have hscale : ∫ t : ℝ in 0..T, heatScaleHalfInv t =
       2 * T ^ (1 / 2 : ℝ) := by
-    unfold heatScale12
+    unfold heatScaleHalfInv
     rw [integral_rpow (Or.inl (by norm_num))]
     have hexp : -(1 : ℝ) / 2 + 1 = 1 / 2 := by ring
     rw [hexp, Real.zero_rpow (by norm_num : (1 / 2 : ℝ) ≠ 0)]
     ring
-  have hmajor : Integrable (fun t : ℝ => A * heatScale12 t) μ :=
+  have hmajor : Integrable (fun t : ℝ => A * heatScaleHalfInv t) μ :=
     hpow'.const_mul A
   have hFmeas : AEStronglyMeasurable F (μ.prod ν) := by
     apply Measurable.aestronglyMeasurable
@@ -249,8 +249,8 @@ theorem heatD2_tail_time {T R : ℝ} (hT : 0 < T) (hR : 0 < R) (v w : V) :
         rfl
       _ ≤ R⁻¹ * ‖v‖ * ‖w‖ * (heatScale t)⁻¹ * heatC2One V :=
         heatD2_tail ht0 hR v w
-      _ = A * heatScale12 t := by
-        rw [heatScale12_eq ht0]
+      _ = A * heatScaleHalfInv t := by
+        rw [heatScaleHalfInv_eq ht0]
         simp only [A]
         ring
   calc
@@ -258,16 +258,16 @@ theorem heatD2_tail_time {T R : ℝ} (hT : 0 < T) (hR : 0 < R) (v w : V) :
         ∫ x : V in d2TailSet R, ‖heatD2 t v w x‖) =
         ∫ t : ℝ, (∫ x : V, F (t, x) ∂ν) ∂μ := by
       rfl
-    _ ≤ ∫ t : ℝ, A * heatScale12 t ∂μ :=
+    _ ≤ ∫ t : ℝ, A * heatScaleHalfInv t ∂μ :=
       integral_mono_ae hleft hmajor (by
         filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
         exact heatD2_tail ht.1 hR v w |>.trans_eq (by
-          rw [heatScale12_eq ht.1]
+          rw [heatScaleHalfInv_eq ht.1]
           simp only [A]
           ring))
     _ = A * (2 * T ^ (1 / 2 : ℝ)) := by
       rw [MeasureTheory.integral_const_mul]
-      change A * (∫ t : ℝ in Set.Ioc 0 T, heatScale12 t) = _
+      change A * (∫ t : ℝ in Set.Ioc 0 T, heatScaleHalfInv t) = _
       rw [← intervalIntegral.integral_of_le hT.le, hscale]
     _ = 2 * R⁻¹ * ‖v‖ * ‖w‖ * T ^ (1 / 2 : ℝ) * heatC2One V := by
       simp only [A]

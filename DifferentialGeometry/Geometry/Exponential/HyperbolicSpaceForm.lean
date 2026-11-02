@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Exponential.HyperbolicComparisonPortHGI
+import DifferentialGeometry.Geometry.Exponential.HyperbolicComparison
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 import DifferentialGeometry.Geometry.Metric.LocalIsometry.Covering
 import DifferentialGeometry.Topology.Covering.SimplyConnected

@@ -159,7 +159,7 @@ def ChartHRegularityHypothesis
         ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (chartTargetEuclid (I := I) (M := M) α)
 
-def FChartEffectiveStepW1pHypothesis
+def fChartEffectiveStepMemW1p
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g)
     (dirs_seq : ℕ → Fin (Module.finrank ℝ E)) (M_max : ℕ) : Prop :=
@@ -194,7 +194,7 @@ def canonicalBundle
     (m : ℕ)
     (h_chart_H_seq : ChartHRegularityHypothesis (I := I) (M := M) g α u_h (m + 2))
     (h_step_propagator :
-      FChartEffectiveStepW1pHypothesis (I := I) (M := M) g α u_h dirs_seq m) :
+      fChartEffectiveStepMemW1p (I := I) (M := M) g α u_h dirs_seq m) :
     CanonicalIteratedDataBundle (I := I) (M := M) g α u_h dirs_seq m := by
   induction m with
   | zero =>
@@ -204,7 +204,7 @@ def canonicalBundle
       have h_chart_H_seq_m : ChartHRegularityHypothesis (I := I) (M := M) g α u_h (m + 2) := by
         intro k hk
         exact h_chart_H_seq k (hk.trans (by omega))
-      have h_step_propagator_m : FChartEffectiveStepW1pHypothesis
+      have h_step_propagator_m : fChartEffectiveStepMemW1p
           (I := I) (M := M) g α u_h dirs_seq m := by
         intro k hk D_k h_dirs h_W1p
         exact h_step_propagator k (hk.trans (Nat.lt_succ_self _)) D_k h_dirs h_W1p
@@ -238,7 +238,7 @@ def iteratedDiffChartBilinearDataCanonical
     (m : ℕ)
     (h_chart_H_seq : ChartHRegularityHypothesis (I := I) (M := M) g α u_h (m + 2))
     (h_step_propagator :
-      FChartEffectiveStepW1pHypothesis (I := I) (M := M) g α u_h dirs_seq m) :
+      fChartEffectiveStepMemW1p (I := I) (M := M) g α u_h dirs_seq m) :
     IteratedDiffChartBilinearData (I := I) (M := M) g α u_h m :=
   (canonicalBundle (I := I) (M := M) g α dirs_seq hu_h h_base_f_chart_memW1p
     h_base_f_chart_ae_zero m h_chart_H_seq h_step_propagator).data
@@ -264,7 +264,7 @@ theorem fChartEffective_at_level_ae_zero_off_K_alpha
     (m : ℕ)
     (h_chart_H_seq : ChartHRegularityHypothesis (I := I) (M := M) g α u_h (m + 2))
     (h_step_propagator :
-      FChartEffectiveStepW1pHypothesis (I := I) (M := M) g α u_h dirs_seq m) :
+      fChartEffectiveStepMemW1p (I := I) (M := M) g α u_h dirs_seq m) :
     (iteratedDiffChartBilinearDataCanonical (I := I) (M := M) g α
         dirs_seq hu_h h_base_f_chart_memW1p h_base_f_chart_ae_zero m
         h_chart_H_seq h_step_propagator).diffChartForcing =ᵐ[
@@ -404,7 +404,7 @@ private def canonicalBundleWithMemWkp
             (I := I) (M := M) g 1 hu_h)).fChart
         (chartTargetEuclid (I := I) (M := M) α))
     (h_chart_H_seq : ChartHRegularityHypothesis (I := I) (M := M) g α u_h (M_max + 2))
-    (h_step_W1p : FChartEffectiveStepW1pHypothesis (I := I) (M := M) g α u_h dirs_seq M_max)
+    (h_step_W1p : fChartEffectiveStepMemW1p (I := I) (M := M) g α u_h dirs_seq M_max)
     (h_step_memWkp :
       FChartEffectiveStepMemWkpHypothesis (I := I) (M := M) g α u_h dirs_seq M_max K)
     (m : ℕ) (hm : m ≤ M_max) :
@@ -466,7 +466,7 @@ def iteratedDiffChartBilinearDataCanonicalMemWkp
         (chartTargetEuclid (I := I) (M := M) α))
     (h_chart_H_seq : ChartHRegularityHypothesis (I := I) (M := M) g α u_h (m + 2))
     (h_step_propagator :
-      FChartEffectiveStepW1pHypothesis (I := I) (M := M) g α u_h dirs_seq m)
+      fChartEffectiveStepMemW1p (I := I) (M := M) g α u_h dirs_seq m)
     (h_step_memWkp :
       FChartEffectiveStepMemWkpHypothesis (I := I) (M := M) g α u_h dirs_seq m K) :
     IteratedDiffChartBilinearData (I := I) (M := M) g α u_h m :=
@@ -501,7 +501,7 @@ theorem fChartEffective_at_level_memWkp_K
         (chartTargetEuclid (I := I) (M := M) α))
     (h_chart_H_seq : ChartHRegularityHypothesis (I := I) (M := M) g α u_h (m + 2))
     (h_step_propagator :
-      FChartEffectiveStepW1pHypothesis (I := I) (M := M) g α u_h dirs_seq m)
+      fChartEffectiveStepMemW1p (I := I) (M := M) g α u_h dirs_seq m)
     (h_step_memWkp :
       FChartEffectiveStepMemWkpHypothesis (I := I) (M := M) g α u_h dirs_seq m K) :
     MemWkp (d := Module.finrank ℝ E) K 2

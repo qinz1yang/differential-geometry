@@ -30,14 +30,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_diagonal_basepoint_cap_transport
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -194,14 +194,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_diagonal_basepoint_canonical_transport
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =

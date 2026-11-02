@@ -82,7 +82,7 @@ theorem galerkinVelocity_lift_on
   have hnorm :=
     lapHs_norm_on (I := I) (M := M) S.family.metric hS.smoothMetric T hreg
   have hEq :=
-    lapHs_A20_on (I := I) (M := M) S.family.metric T hcore
+    lapDiffHs_apply_eq_lapDiff (I := I) (M := M) S.family.metric T hcore
   let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
   let K : Set Real := Icc (0 : Real) tau
   let R : Set Real := {s : Real | (T : Real) - s ∈ D.regular}

@@ -21,7 +21,7 @@ universe u
 
 open ObservedHistory
 
-theorem hpinch_core_of_HIProp {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_admissiblePinchingFunction_of_hamiltonIvey {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hinit : ∀ n, ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ x,
       InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
@@ -61,7 +61,7 @@ theorem hpinch_core_of_HIProp {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨Phi, hPhi, fun ind c hc k i' => (hK ind c hc).1 k i',
     fun ind c hc s G hG k => (hK ind c hc).2 s G hG k⟩
 
-theorem hpinch_slot_of_HIProp {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_admissiblePinchingFunction_with_eventual_slab_control_of_hamiltonIvey {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hinit : ∀ n, ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ x,
       InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
@@ -119,7 +119,7 @@ theorem hpinch_slot_of_HIProp {P : OrientedThreeStage.{u}} {g : P.Metric}
           (Ico (((F.tower.history (ind k)).rescale (c k) (hc k)).time
             (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) (s k) ∩
             Ici (1 / 2)) phi) := by
-  obtain ⟨Phi, hPhi, hev, hfin⟩ := hpinch_core_of_HIProp F hinit hrecT
+  obtain ⟨Phi, hPhi, hev, hfin⟩ := exists_admissiblePinchingFunction_of_hamiltonIvey F hinit hrecT
   refine ⟨Phi, hPhi, ?_, hfin⟩
   intro ind c hc
   intros

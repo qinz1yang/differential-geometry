@@ -15,10 +15,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
 theorem exists_transversePath_of_neg_pos [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S eps x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
@@ -35,7 +35,7 @@ theorem exists_transversePath_of_neg_pos [T2Space M] {J : RealTimeInterval}
   exact ⟨path, h1 hlpos⟩
 
 theorem exists_transversePath_of_pos_neg [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S eps x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
@@ -52,7 +52,7 @@ theorem exists_transversePath_of_pos_neg [T2Space M] {J : RealTimeInterval}
   exact ⟨path, h2 hlneg⟩
 
 theorem exists_transversePath_of_far_arms [T2Space M] :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t)
       (a b : MinimizingArm (S.base.metric t) x) (s v : ℝ),
       s ∈ Icc (0 : ℝ) a.length → v ∈ Icc (0 : ℝ) b.length →
@@ -86,7 +86,7 @@ theorem twoArmNoReturnDepth_pos [T2Space M] : 0 < twoArmNoReturnDepth (M := M) :
   (Classical.choose_spec (exists_transversePath_of_far_arms (M := M))).1
 
 theorem twoArmNoReturnDepth_spec [T2Space M]
-    {J : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
+    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S eps x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
@@ -102,7 +102,7 @@ theorem twoArmNoReturnDepth_spec [T2Space M]
     hs hv p q k l ha hb hkl hk hk' hl hl'
 
 theorem exists_transversePath_of_neck_heights [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) J} {alpha : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {alpha : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S (2 * alpha) x t) (a b : MinimizingArm (S.base.metric t) x)
     {s v : ℝ} (hs : s ∈ Set.Ioc 0 a.length) (hv : v ∈ Set.Ioc 0 b.length)
     {p q : Sphere 2} {k l : ℝ}

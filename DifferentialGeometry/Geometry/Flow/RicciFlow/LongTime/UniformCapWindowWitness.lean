@@ -141,8 +141,8 @@ theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : �
   clear hanchor A hage hbirth hbirth1 hbirth2 haq hcur hderiv hGk hcan hacc hrad hord
     hδb hdelta hHI hlow
   subst hyz
-  have hgradOut : ∀ w : TangentSpace I3 ((fun v => (Ξ v).val.val) z),
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
+  have hgradOut : ∀ w : TangentSpace ThreeSpaceModel ((fun v => (Ξ v).val.val) z),
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
           ((fun v => (Ξ v).val.val) z) w)| ≤
         C2 * metricScalarAt (Gk.flow.base.metric t) ((fun v => (Ξ v).val.val) z) *
           Real.sqrt (metricScalarAt (Gk.flow.base.metric t) ((fun v => (Ξ v).val.val) z)) *

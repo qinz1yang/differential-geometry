@@ -60,10 +60,10 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem zero_chain (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
-    (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) {p q : X}
-    {x y : BlockSpace (fun _ : CGPTag L Z => ℝ²)}
+    {x y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)}
     (hpx : cgpProjMap L Z (gafStageTags L Z st) p = x) (hx : x ∈ gafCloud L Z st)
     (hy : y ∈ gafCloud L Z st) (hqy : cgpProjMap L Z (gafStageTags L Z st) q = y)
     (hmeet : (closedBall y (80 * εc⁻¹ * (σ * ρ (sel y))) ∩
@@ -129,22 +129,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricNR_PLNz
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNR_PLNz
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCR_PLNz
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem zero_meet_absurd
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) {k : X}
     (hk : k ∈ P.zero.centres) {a z : X} {Cr : ℝ}
     (hz : z ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
@@ -173,7 +173,7 @@ theorem FirstStagePlanes.zero_block
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (k : P.zero.finite_centres.toFinset) {p : X} {x y :
-        BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) p =
       x) (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0)
     (hρp : 200 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / T < ρ p)
@@ -181,12 +181,12 @@ theorem FirstStagePlanes.zero_block
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
     blockProjCLM (V
-        := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) y = 0 ∧
+        := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) y = 0 ∧
       A.plane y ≤ LinearMap.ker ((blockProjCLM (V
-          := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
+          := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
               (ℝ² × ℝ)) :
-                  BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
+                  BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                       (ℝ² × ℝ)) := by
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hk := (Set.Finite.mem_toFinset _).mp k.2
@@ -213,18 +213,18 @@ theorem FirstStagePlanes.zero_block
   have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by
     linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
-  · have hz := original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
+  · have hz := original_zero_block P.toLocalChartAtlasWithResidual hT he hεr k hρq
     rw [blockProjCLM_apply, ← hqy']
     change blockRestrict _ (cgpGlobalMap P.toLocalChartFamily P.zero q) _ = 0
     rw [blockRestrict_apply]
     split_ifs
     · exact hz
     · rfl
-  have habs : (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero) ∉
+  have habs : (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∉
       tcpListedTags P.toLocalChartFamily P.zero a.1 := by
     intro h
     obtain ⟨z, hz, hza⟩ := (mem_tcpListedTags (i := a.1)).mp h
-    exact zero_meet_absurd P.toLocalChartPacketsR hΛ hT he hεr hk hz (mem_ball.mp hza)
+    exact zero_meet_absurd P.toLocalChartAtlasWithResidual hΛ hT he hεr hk hz (mem_ball.mp hza)
       (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
   rw [A.toStagePlaneData.plane_of_mem hy]
   refine stagePlane_le_ker_proj A.model A.prune A.coord a q _ ?_
@@ -237,7 +237,7 @@ theorem FirstStagePlanes.zero_block
     split_ifs
     · change tcpModelComponent P.toLocalChartFamily P.zero a.1
         (tcpListedTags P.toLocalChartFamily P.zero a.1) (tcpListedEdges P.toLocalChartFamily a.1)
-        (A.Ac a) (A.cc a) (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inr (.inr (.inr (.inl k)))) u = 0
+        (A.Ac a) (A.cc a) (A.scalarLinearCoefficient a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inr (.inr (.inr (.inl k)))) u = 0
       simp only [tcpModelComponent, habs, ite_false]
       rfl
     · rfl
@@ -249,20 +249,20 @@ theorem EdgeStagePlanes.zero_block
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (k : P.zero.finite_centres.toFinset) {p : X} {x y :
-        BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) p =
       x) (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1)
     (hρp : 200 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / T < ρ p)
     (hy : y ∈ gafCloud P.toLocalChartFamily P.zero 1)
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
-    blockProjCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    blockProjCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inr (.inl k)))) y = 0 ∧
       A.plane y ≤ LinearMap.ker ((blockProjCLM
-        (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
+        (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
               (ℝ² × ℝ)) :
-                  BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
+                  BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                       (ℝ² × ℝ)) := by
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hk := (Set.Finite.mem_toFinset _).mp k.2
@@ -287,7 +287,7 @@ theorem EdgeStagePlanes.zero_block
   have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by
     linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
-  · have hz := original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
+  · have hz := original_zero_block P.toLocalChartAtlasWithResidual hT he hεr k hρq
     have hqy' : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1)
         q = y := hqy
     rw [blockProjCLM_apply, ← hqy']
@@ -298,7 +298,7 @@ theorem EdgeStagePlanes.zero_block
     · rfl
   have habs : k.1 ∉ zeroMeetingList P.zero a.1 (20 * Δ) := by
     rintro ⟨hk', z, hz, hza⟩
-    exact zero_meet_absurd P.toLocalChartPacketsR hΛ hT he hεr hk' hz (mem_ball.mp hza)
+    exact zero_meet_absurd P.toLocalChartAtlasWithResidual hΛ hT he hεr hk' hz (mem_ball.mp hza)
       (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
   rw [A.toStagePlaneData.plane_of_mem hy]
   refine stagePlane_le_ker_proj A.model A.prune A.coord a q _ ?_
@@ -319,7 +319,7 @@ theorem SlimStagePlanes.zero_block
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (k : P.zero.finite_centres.toFinset) {p : X} {x y :
-        BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) p =
       x) (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2)
     (hρp : 200 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / T < ρ p)
@@ -327,12 +327,12 @@ theorem SlimStagePlanes.zero_block
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
     blockProjCLM (V
-        := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) y = 0 ∧
+        := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) y = 0 ∧
       A.plane y ≤ LinearMap.ker ((blockProjCLM (V
-          := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
+          := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
               (ℝ² × ℝ)) :
-                  BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
+                  BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                       (ℝ² × ℝ)) := by
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hk := (Set.Finite.mem_toFinset _).mp k.2
@@ -359,7 +359,7 @@ theorem SlimStagePlanes.zero_block
   have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by
     linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
-  · have hz := original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
+  · have hz := original_zero_block P.toLocalChartAtlasWithResidual hT he hεr k hρq
     rw [blockProjCLM_apply, ← hqy']
     change blockRestrict _ (cgpGlobalMap P.toLocalChartFamily P.zero q) _ = 0
     rw [blockRestrict_apply]
@@ -369,7 +369,7 @@ theorem SlimStagePlanes.zero_block
   have habs : ¬ sgpZeroMeets P.zero (Δ := Δ) (ρ := ρ) a.1 k.1
       ((Set.Finite.mem_toFinset _).mp k.2) := by
     rintro ⟨z, hz, hza⟩
-    exact zero_meet_absurd P.toLocalChartPacketsR hΛ hT he hεr hk hz (mem_ball.mp hza)
+    exact zero_meet_absurd P.toLocalChartAtlasWithResidual hΛ hT he hεr hk hz (mem_ball.mp hza)
       (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
   rw [A.toStagePlaneData.plane_of_mem hy]
   refine stagePlane_le_ker_proj A.model A.prune A.coord a q _ ?_
@@ -387,7 +387,7 @@ theorem FirstStagePlanes.small_block_zero
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg)
     (a : P.toLocalChartFamily.circle.finite_centres.toFinset)
-        (c : CGPMarkerIndex P.toLocalChartFamily)
+        (c : RetainedMarkerIndex P.toLocalChartFamily)
     (hc : ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ ρ a.1 / 2) (u : ℝ²) :
     (A.prune a ∘ A.model a) u (cgpMarkerTag P.toLocalChartFamily P.zero c) = 0 := by
   rw [Function.comp_apply, A.prune_eq a, blockRestrict_apply,
@@ -396,16 +396,16 @@ theorem FirstStagePlanes.small_block_zero
 theorem FirstStagePlanes.small_block_plane
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg)
-    {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+    {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
         (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0)
-    (c : CGPMarkerIndex P.toLocalChartFamily)
+    (c : RetainedMarkerIndex P.toLocalChartFamily)
     (hc : ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ ρ (A.ref ⟨x, hx⟩).1 / 2) :
     A.plane x ≤ LinearMap.ker ((blockProjCLM (V
-        := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero c) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
                 (ℝ² × ℝ)) :
-                    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
+                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                         (ℝ² × ℝ)) := by
   rw [A.toStagePlaneData.plane_of_mem hx]
   refine stagePlane_le_ker_proj A.model A.prune A.coord _ _ _ ?_
@@ -419,7 +419,7 @@ theorem EdgeStagePlanes.small_block_zero
       V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes P Γ sg eg) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : P.toLocalChartFamily.edge.finite_centres.toFinset)
-        (c : CGPMarkerIndex P.toLocalChartFamily)
+        (c : RetainedMarkerIndex P.toLocalChartFamily)
     (hc : ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ 99 / 100 * ρ a.1) (u : ℝ) :
     (A.prune a ∘ A.model a) u (cgpMarkerTag P.toLocalChartFamily P.zero c) = 0 := by
   classical
@@ -455,16 +455,16 @@ theorem EdgeStagePlanes.small_block_plane
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : EdgeStagePlanes P Γ sg eg) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
-    {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+    {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
         (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1)
-    (c : CGPMarkerIndex P.toLocalChartFamily)
+    (c : RetainedMarkerIndex P.toLocalChartFamily)
     (hc : ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ 99 / 100 * ρ (A.ref ⟨x, hx⟩).1) :
     A.plane x ≤ LinearMap.ker ((blockProjCLM (V
-        := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero c) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
                 (ℝ² × ℝ)) :
-                    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
+                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                         (ℝ² × ℝ)) := by
   rw [A.toStagePlaneData.plane_of_mem hx]
   refine stagePlane_le_ker_proj A.model A.prune A.coord _ _ _ ?_
@@ -478,7 +478,7 @@ theorem SlimStagePlanes.small_block_zero
       V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes P Γ sg eg) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : P.toLocalChartFamily.slim.finite_centres.toFinset)
-        (c : CGPMarkerIndex P.toLocalChartFamily)
+        (c : RetainedMarkerIndex P.toLocalChartFamily)
     (hc : ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ 99 / 100 * ρ a.1) (u : ℝ) :
     (A.prune a ∘ A.model a) u (cgpMarkerTag P.toLocalChartFamily P.zero c) = 0 := by
   classical
@@ -505,16 +505,16 @@ theorem SlimStagePlanes.small_block_plane
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : SlimStagePlanes P Γ sg eg) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
-    {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+    {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
         (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2)
-    (c : CGPMarkerIndex P.toLocalChartFamily)
+    (c : RetainedMarkerIndex P.toLocalChartFamily)
     (hc : ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ 99 / 100 * ρ (A.ref ⟨x, hx⟩).1) :
     A.plane x ≤ LinearMap.ker ((blockProjCLM (V
-        := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero c) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] WithLp 2
                 (ℝ² × ℝ)) :
-                    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
+                    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                         (ℝ² × ℝ)) := by
   rw [A.toStagePlaneData.plane_of_mem hx]
   refine stagePlane_le_ker_proj A.model A.prune A.coord _ _ _ ?_

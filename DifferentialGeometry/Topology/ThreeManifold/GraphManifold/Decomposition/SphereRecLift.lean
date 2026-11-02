@@ -13,10 +13,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskCharts_ASMSPH : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance closedCellDiskChartedSpaceLift : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmooth_ASMSPH : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance closedCellDiskIsManifoldLift : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 theorem bijective_of_injective_continuousLinearMap {V : Type*} [NormedAddCommGroup V]

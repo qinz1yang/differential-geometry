@@ -17,7 +17,7 @@ variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → 
 
 theorem IsCanonicalTower.bounds_disks_of_boundsDisk
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ) {G : Set E3}
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ) {G : Set E3}
     (hG : G ∈ traceCircles (T'' i) (T'' (i + 1)))
     (hnull : boundsDiskIn G (T'' i) ∨ boundsDiskIn G (T'' (i + 1))) :
     boundsDiskIn G (T'' i) ∧ boundsDiskIn G (T'' (i + 1)) := by
@@ -41,7 +41,7 @@ theorem IsCanonicalTower.bounds_disks_of_boundsDisk
 
 theorem IsCanonicalTower.boundsDiskIn_iff
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ) {G : Set E3}
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ) {G : Set E3}
     (hG : G ∈ traceCircles (T'' i) (T'' (i + 1))) :
     boundsDiskIn G (T'' i) ↔ boundsDiskIn G (T'' (i + 1)) :=
   ⟨fun h => (htw.bounds_disks_of_boundsDisk h314 i hG (Or.inl h)).2,

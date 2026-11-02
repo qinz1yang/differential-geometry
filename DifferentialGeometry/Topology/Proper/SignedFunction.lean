@@ -1,7 +1,7 @@
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Separation.Regular
 import Mathlib.Topology.UrysohnsLemma
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquationOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquation
 
 set_option autoImplicit false
 

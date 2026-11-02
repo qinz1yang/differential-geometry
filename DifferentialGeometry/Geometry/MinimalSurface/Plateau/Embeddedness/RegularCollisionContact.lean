@@ -16,7 +16,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval
 
-theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_height_difference_with_contact
+theorem CuspIncompressibility.morrey_regular_collision_isothermal_height_difference_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -76,7 +76,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_
   intro U p s ξ Q proj X F lift
   with_reducible
     obtain ⟨N, e₁, e₂, O, hNN, hPN, hrest1⟩ :=
-      CuspIncompressibility.ConsumerAudit.morrey_regular_collision_elliptic_height_difference
+      _root_.CuspIncompressibility.morrey_regular_collision_elliptic_height_difference
         hu hd3 ha hb hab hvalue hDa hDb hnot
     obtain ⟨hsplit, hae₁, hbe₂, he₁s, he₂s, hdisj, hrest2⟩ := hrest1
     obtain ⟨he₁, he₂, hei₁, hei₂, hOo, haO, hrest3⟩ := hrest2
@@ -140,7 +140,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_height_difference_with_contact
+theorem CuspIncompressibility.morrey_regular_collision_augmented_height_difference_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -216,7 +216,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_h
   intro U p s ξ Q proj X F lift
   with_reducible
     obtain ⟨N, e₁, e₂, O, hNN, hPN, hrest1⟩ :=
-      CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_height_difference_with_contact
+      _root_.CuspIncompressibility.morrey_regular_collision_isothermal_height_difference_with_contact
         hu hd3 ha hb hab hvalue hDa hDb hnot
     obtain ⟨hsplit, hae₁, hbe₂, he₁s, he₂s, hdisj, hrest2⟩ := hrest1
     obtain ⟨he₁, he₂, hOo, haO, hOsub, hw0, hrest3⟩ := hrest2
@@ -284,7 +284,7 @@ private theorem small_ball_pair_coefficient_data
   · exact (hK.comp measurable_subtype_coe).aestronglyMeasurable
   · exact Eventually.of_forall fun z => hbound z
 
-theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gauge_with_contact
+theorem CuspIncompressibility.morrey_regular_collision_bounded_gauge_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -386,7 +386,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gau
   intro U p s ξ Q proj X F lift
   with_reducible
     obtain ⟨N, e₁, e₂, O, hNN, hPN, hrest1⟩ :=
-      CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_height_difference_with_contact
+      _root_.CuspIncompressibility.morrey_regular_collision_augmented_height_difference_with_contact
         (E := E) (M := M) (g := g) (γ := γ) (u := u) (a := a) (b := b)
         hu hd3 ha hb hab hvalue hDa hDb hnot
     obtain ⟨hsplit, hae₁, hbe₂, he₁s, he₂s, hdisj, hrest2⟩ := hrest1
@@ -404,7 +404,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gau
   obtain ⟨R, hR, hRT, hk, hKR, hKB⟩ :=
     small_ball_pair_coefficient_data hr hC.le hrT K hKmeas hKbound
   obtain ⟨P, _, hnear, hunit, hweak⟩ :=
-    DiskRegularity.ConsumerAudit.bounded_measurable_unit_gauge_with_weak_equation
+    DiskRegularity.bounded_measurable_unit_gauge_with_weak_equation
       0 R hR (fun z : closedBall (0 : ℂ) R => K z) hKR C hC.le hKB hk
   let v : ℂ → ℝ := fun y => Q N (X (e₁.symm (e.symm y)) - X a) -
     Q N (X (e₂.symm (e.symm y)) - X a)
@@ -434,7 +434,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_weak_inverse_gauge_with_contact
+theorem CuspIncompressibility.morrey_regular_collision_weak_inverse_gauge_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -540,7 +540,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_weak_invers
   intro U p s ξ Q proj X F lift
   with_reducible
     obtain ⟨N, e₁, e₂, O, hNN, hPN, hrest1⟩ :=
-      CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gauge_with_contact
+      _root_.CuspIncompressibility.morrey_regular_collision_bounded_gauge_with_contact
         hu hd3 ha hb hab hvalue hDa hDb hnot
     obtain ⟨hsplit, hae₁, hbe₂, he₁s, he₂s, hdisj, hrest2⟩ := hrest1
     obtain ⟨he₁, he₂, hOo, haO, hOsub, hw0, hrest3⟩ := hrest2

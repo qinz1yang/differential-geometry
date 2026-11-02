@@ -60,7 +60,7 @@ private theorem bindingB_ofReal_10_lt_20 : ENNReal.ofReal (10 : ℝ) < ENNReal.o
 private theorem bindingB_ofReal_20_lt_35 : ENNReal.ofReal (20 : ℝ) < ENNReal.ofReal 35 :=
   (ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 35)).mpr (by norm_num)
 
-theorem exists_interior_chartFamilyEAB (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ) :
+theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
       ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧
@@ -209,7 +209,7 @@ theorem exists_interior_chartFamilyEAB (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ
             (∃ j ∈ L.circle.centres, x ∈ ball j (2 * ρ j)) ∨
             (∃ j ∈ L.slim.centres, x ∈ ball j (2 * (Δ * ρ j))) ∨
             ∃ j ∈ E.centres, dist x j < 2 * Δ * ρ j := by
-  obtain ⟨a₂, ha₂, h⟩ := exists_regional_chartFamilyEAB K hK
+  obtain ⟨a₂, ha₂, h⟩ := exists_regional_chartFamily_withCircleAdaptedCentresAndEdgeFamily K hK
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   specialize h γ hγ hγ1
   rcases h with ⟨β₀, hβ₀, hβ₀a, h⟩

@@ -16,7 +16,7 @@ open DifferentialGeometry.Topology.SphereSeparation (TwoSidedSeparation)
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
 private theorem isPathConnected_sphereTwo : IsPathConnected (Sphere 2) := by
   have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) := by
@@ -44,27 +44,27 @@ def TransversePath.collarStrip {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : Set M :=
   c.collar '' (univ ×ˢ Ioo (-1 : ℝ) 1)
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.strip_subset_source {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) :
     univ ×ˢ Ioo (-1 : ℝ) 1 ⊆ c.collar.source :=
   (Set.prod_mono (subset_refl _) Ioo_subset_Icc_self).trans c.collar_domain
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.negativeBand_subset_source {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) :
     univ ×ˢ Ioo (-1 : ℝ) 0 ⊆ c.collar.source :=
   (Set.prod_mono (subset_refl _) (fun x hx => (⟨by linarith [hx.1], by linarith [hx.2]⟩ :
     x ∈ Icc (-1 : ℝ) 1))).trans c.collar_domain
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.positiveBand_subset_source {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) :
     univ ×ˢ Ioo (0 : ℝ) 1 ⊆ c.collar.source :=
   (Set.prod_mono (subset_refl _) (fun x hx => (⟨by linarith [hx.1], by linarith [hx.2]⟩ :
     x ∈ Icc (-1 : ℝ) 1))).trans c.collar_domain
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.negativeBand_subset_compl {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : c.negativeBand ⊆ sphereᶜ := by
   rintro x ⟨⟨q, t⟩, ⟨-, ht⟩, rfl⟩ hx
@@ -79,7 +79,7 @@ theorem TransversePath.negativeBand_subset_compl {p z : M} {sphere : Set M}
   have htneg : t < 0 := ht.2
   exact absurd (ht0 ▸ htneg) (lt_irrefl (0 : ℝ))
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.positiveBand_subset_compl {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : c.positiveBand ⊆ sphereᶜ := by
   rintro x ⟨⟨q, t⟩, ⟨-, ht⟩, rfl⟩ hx
@@ -94,19 +94,19 @@ theorem TransversePath.positiveBand_subset_compl {p z : M} {sphere : Set M}
   have htpos : 0 < t := ht.1
   exact absurd (ht0 ▸ htpos) (lt_irrefl (0 : ℝ))
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.isConnected_negativeBand {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : IsConnected c.negativeBand :=
   (isConnected_univ_sphereTwo.prod (isConnected_Ioo (by norm_num : (-1 : ℝ) < 0))).image c.collar
     (c.collar.contMDiffOn.continuousOn.mono c.negativeBand_subset_source)
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.isConnected_positiveBand {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : IsConnected c.positiveBand :=
   (isConnected_univ_sphereTwo.prod (isConnected_Ioo (by norm_num : (0 : ℝ) < 1))).image c.collar
     (c.collar.contMDiffOn.continuousOn.mono c.positiveBand_subset_source)
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.isOpen_collarStrip {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : IsOpen c.collarStrip := by
   have h := c.collar.toOpenPartialHomeomorph.isOpen_image_of_subset_source
@@ -115,7 +115,7 @@ theorem TransversePath.isOpen_collarStrip {p z : M} {sphere : Set M}
   rw [hfun] at h
   exact h
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.sphere_subset_collarStrip {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : sphere ⊆ c.collarStrip := by
   intro x hx
@@ -125,7 +125,7 @@ theorem TransversePath.sphere_subset_collarStrip {p z : M} {sphere : Set M}
   have ht0 : t = 0 := Set.mem_singleton_iff.mp ht
   exact ⟨(q, 0), ⟨mem_univ _, ⟨by norm_num, by norm_num⟩⟩, by rw [ht0]⟩
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.collarStrip_subset_bands {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) :
     c.collarStrip ⊆ (c.negativeBand ∪ sphere) ∪ c.positiveBand := by
@@ -138,7 +138,7 @@ theorem TransversePath.collarStrip_subset_bands {p z : M} {sphere : Set M}
     simpa only [c.central_eq] using this
   · exact Or.inr ⟨(q, t), ⟨mem_univ _, ⟨h, ht.2⟩⟩, rfl⟩
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.bands_opposite_sides {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) (d : TwoSidedSeparation sphere) :
     (c.negativeBand ⊆ d.positiveSide ∧ c.positiveBand ⊆ d.negativeSide) ∨
@@ -155,7 +155,7 @@ theorem TransversePath.bands_opposite_sides {p z : M} {sphere : Set M}
   · exact Or.inl h
   · exact Or.inr h
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 private theorem exists_sign_neighborhood_of_hasDerivAt_pos {g : ℝ → ℝ} {d s : ℝ}
     (hgs : g s = 0) (hd : 0 < d) (h : HasDerivAt g d s) :
     ∃ ε : ℝ, 0 < ε ∧ (∀ t ∈ Ioo (s - ε) s, g t < 0) ∧
@@ -188,7 +188,7 @@ private theorem exists_sign_neighborhood_of_hasDerivAt_pos {g : ℝ → ℝ} {d 
     have : 0 < (t - s) * slope g s t := mul_pos (by linarith [ht.1]) (by linarith)
     rwa [hkey t] at this
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 private theorem exists_sign_neighborhood_of_hasDerivAt_neg {g : ℝ → ℝ} {d s : ℝ}
     (hgs : g s = 0) (hd : d < 0) (h : HasDerivAt g d s) :
     ∃ ε : ℝ, 0 < ε ∧ (∀ t ∈ Ioo (s - ε) s, 0 < g t) ∧
@@ -201,7 +201,7 @@ private theorem exists_sign_neighborhood_of_hasDerivAt_neg {g : ℝ → ℝ} {d 
   · intro t ht
     simpa using h2 t ht
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.exists_band_neighborhood_of_mem_crossings {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) {s : ℝ} (hs : s ∈ c.crossings) :
     (∃ ε : ℝ, 0 < ε ∧ (∀ t ∈ Ioo (s - ε) s, c.curve t ∈ c.negativeBand) ∧
@@ -466,7 +466,7 @@ private theorem zmod_two_eq_add_card_of_between (F : Finset ℝ) (a b : ℝ)
         exact hne ⟨x, Finset.mem_filter.mpr ⟨hxF, ⟨lt_of_le_of_ne hxuv.1 hxu,
           lt_of_le_of_ne hxuv.2 hxv⟩⟩⟩)).symm
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.not_mem_connectedComponentIn_of_intersection
     {p z : M} {sphere : Set M} (c : TransversePath p z sphere)
     (d : TwoSidedSeparation sphere) (hp : p ∉ sphere) (hz : z ∉ sphere)

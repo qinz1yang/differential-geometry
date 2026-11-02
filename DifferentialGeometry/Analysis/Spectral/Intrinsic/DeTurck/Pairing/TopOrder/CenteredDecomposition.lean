@@ -45,30 +45,30 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_eq_six_term_sum
     let gm := metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s
     let G := iteratedCovGrad (I := I) g 0 2 2 U
     ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-        ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s =
+        ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s =
       (s / 2) •
-        (topOrderPairingCoefficient (I := I) (M := M) g gm G (ricciDecompositionQA 1) +
-          topOrderPairingCoefficient (I := I) (M := M) g gm G (ricciDecompositionQB 1) -
-          topOrderPairingCoefficient (I := I) (M := M) g gm G (ricciDecompositionQA 3) -
-          topOrderPairingCoefficient (I := I) (M := M) g gm G (ricciDecompositionQB 3) -
+        (topOrderPairingCoefficient (I := I) (M := M) g gm G (ricciDecompositionPermutations 1) +
+          topOrderPairingCoefficient (I := I) (M := M) g gm G (ricciDecompositionPairedPermutations 1) -
+          topOrderPairingCoefficient (I := I) (M := M) g gm G (ricciDecompositionPermutations 3) -
+          topOrderPairingCoefficient (I := I) (M := M) g gm G (ricciDecompositionPairedPermutations 3) -
           topOrderPairingCoefficient (I := I) (M := M) g gm G (lieDecompositionQ 1) -
           topOrderPairingCoefficient (I := I) (M := M) g gm G
             ((lieDecompositionQ 1).trans (Equiv.swap (0 : Fin 4) 1))) := by
   classical
-  have hB0 : ricciDecompositionQB 0 = lieDecompositionQ 0 := by
+  have hB0 : ricciDecompositionPairedPermutations 0 = lieDecompositionQ 0 := by
     apply Equiv.ext
     intro i
     fin_cases i <;> rfl
-  have hA0 : ricciDecompositionQA 0 =
+  have hA0 : ricciDecompositionPermutations 0 =
       (lieDecompositionQ 0).trans (Equiv.swap (0 : Fin 4) 1) := by
     apply Equiv.ext
     intro i
     fin_cases i <;> rfl
-  have hA2 : ricciDecompositionQA 2 = lieDecompositionQ 2 := by
+  have hA2 : ricciDecompositionPermutations 2 = lieDecompositionQ 2 := by
     apply Equiv.ext
     intro i
     fin_cases i <;> rfl
-  have hB2 : ricciDecompositionQB 2 =
+  have hB2 : ricciDecompositionPairedPermutations 2 =
       (lieDecompositionQ 2).trans (Equiv.swap (0 : Fin 4) 1) := by
     apply Equiv.ext
     intro i
@@ -92,12 +92,12 @@ theorem ricciDeTurckTopOrderPairingCoefficientForJet_apply_eq_secondOrderDecompo
     (s : Real) :
     operatorFieldApply (I := I) (M := M) g 2 2
         (ricciDeTurckTopOrderPairingCoefficientForJet (I := I) (M := M) g T G hdelta hdeltaZ
-          ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s) T =
+          ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s) T =
       operatorFieldApply (I := I) (M := M) g 4 2
         (rhsDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ s) G := by
   simpa only [rhsDecomposition2, ricciDecomposition2, lieDecomposition2] using
     ricciDeTurckTopOrderPairingCoefficientForJet_apply (I := I) (M := M) g T G hdelta hdeltaZ
-      ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+      ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
 
 omit [SigmaCompactSpace M] in
 theorem ricciDeTurckTopOrderPairingCoefficientForJet_connLaplacian_identity
@@ -195,7 +195,7 @@ theorem ricciDeTurck_remainder_centered_operator_decomposition
     let LT : SmoothCcTensor g 0 2 := oneMinusConnLapSmooth (I := I) g 0 2 T
     let Q : SmoothCcTensor g 0 2 → SmoothCcTensor g 2 2 := fun U =>
       ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-        ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+        ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
     let Z : SmoothCcTensor g 0 2 := operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
     let Cross : SmoothCcTensor g 0 2 :=
       operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T +
@@ -232,10 +232,10 @@ theorem ricciDeTurck_remainder_centered_operator_decomposition
     dsimp only [Z, Q]
     change operatorFieldApply (I := I) (M := M) g 2 2
         (ricciDeTurckTopOrderPairingCoefficient (I := I) (M := M) g T hdelta hdeltaZ
-          ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s) T = _
+          ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s) T = _
     simpa only [rhsDecomposition2, ricciDecomposition2, lieDecomposition2] using
       ricciDeTurckTopOrderPairingCoefficient_apply (I := I) (M := M) g T hdelta hdeltaZ
-        ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+        ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
   have hdecomposition :
       operatorFieldApply (I := I) (M := M) g 2 2 A0 T =
         operatorFieldApply (I := I) (M := M) g 2 2 R0 T + Z := by

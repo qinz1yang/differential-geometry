@@ -49,34 +49,34 @@ theorem stage_one_blend_step
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
     {εc sg cw : ℝ} (hεc : 0 < εc) (hsg : 0 < sg) (hsgε : sg ≤ εc / 10000) (hcw : 0 ≤ cw)
-    (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
         (sel x) = x)
-    (plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hscale : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       plane x ≤ LinearMap.ker ((blockMarkerCLM (cgpScaleTag P.toLocalChartFamily P.zero) :
-        BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
-    (a : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+    (a : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hda : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg * ρ (sel x)),
       DifferentiableAt ℝ a z)
     (hmean : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg * ρ (sel x)),
-      ∀ ℓ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ,
+      ∀ ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ,
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 0,
           (closedBall i (80 * εc⁻¹ * (sg * ρ (sel i))) ∩
             ball x (8 * εc⁻¹ * (sg * ρ (sel x)))).Nonempty →
           plane i ≤ LinearMap.ker
-            (ℓ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) →
+            (ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) →
         ∀ R₀ β : ℝ,
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 0,
           (closedBall i (80 * εc⁻¹ * (sg * ρ (sel i))) ∩
             ball x (8 * εc⁻¹ * (sg * ρ (sel x)))).Nonempty → |ℓ i - R₀| ≤ β) →
         |ℓ (a z) - R₀| ≤ β ∧ ‖ℓ.comp (fderiv ℝ a z)‖ ≤ 2 * cw * β / (sg * ρ (sel x))) :
-    let χ : X → ℝ := fun p => markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
-      (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)
+    let χ : X → ℝ := fun p => markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+      (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
       (cgpGlobalMap P.toLocalChartFamily P.zero p)
     let zρ : X → ℝ := fun p =>
       blockMarkerCLM (cgpScaleTag P.toLocalChartFamily P.zero)

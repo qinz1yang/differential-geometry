@@ -135,12 +135,12 @@ theorem rampDown_add {T : ℝ} (hT : 0 < T) (z w : X) :
         (rampDown T w).deriv] with t hzw hz hw hadd
     rw [hzw, hadd, Pi.add_apply, hz, hw, smul_add]
 
-noncomputable def rampUpLM (T : ℝ) (hT : 0 < T) : X →ₗ[ℝ] timeH1 X T where
+noncomputable def rampUpLinearMap (T : ℝ) (hT : 0 < T) : X →ₗ[ℝ] timeH1 X T where
   toFun := rampUp T
   map_add' := rampUp_add hT
   map_smul' := rampUp_smul hT
 
-noncomputable def rampDownLM (T : ℝ) (hT : 0 < T) : X →ₗ[ℝ] timeH1 X T where
+noncomputable def rampDownLinearMap (T : ℝ) (hT : 0 < T) : X →ₗ[ℝ] timeH1 X T where
   toFun := rampDown T
   map_add' := rampDown_add hT
   map_smul' := rampDown_smul hT
@@ -148,12 +148,12 @@ noncomputable def rampDownLM (T : ℝ) (hT : 0 < T) : X →ₗ[ℝ] timeH1 X T w
 theorem rampUp_tendsto {T : ℝ} (hT : 0 < T) [FiniteDimensional ℝ X]
     {z : ℕ → X} {z₀ : X} (hz : Tendsto z atTop (𝓝 z₀)) :
     Tendsto (fun n => rampUp T (z n)) atTop (𝓝 (rampUp T z₀)) :=
-  (LinearMap.continuous_of_finiteDimensional (rampUpLM T hT)).continuousAt.tendsto.comp hz
+  (LinearMap.continuous_of_finiteDimensional (rampUpLinearMap T hT)).continuousAt.tendsto.comp hz
 
 theorem rampDown_tendsto {T : ℝ} (hT : 0 < T) [FiniteDimensional ℝ X]
     {z : ℕ → X} {z₀ : X} (hz : Tendsto z atTop (𝓝 z₀)) :
     Tendsto (fun n => rampDown T (z n)) atTop (𝓝 (rampDown T z₀)) :=
-  (LinearMap.continuous_of_finiteDimensional (rampDownLM T hT)).continuousAt.tendsto.comp hz
+  (LinearMap.continuous_of_finiteDimensional (rampDownLinearMap T hT)).continuousAt.tendsto.comp hz
 
 end timeH1
 

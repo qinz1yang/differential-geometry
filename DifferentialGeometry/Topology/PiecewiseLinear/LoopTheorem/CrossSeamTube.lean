@@ -596,7 +596,7 @@ theorem complexity_lt_of_tube (R : CrossSeamRegluedData T G)
     hnormal.singularSet.complexity < hD.singularSet.complexity :=
   (crossSeamResolutionDataOfTube R hnormal hGim hGD e he).complexity_lt
 
-def IsCrossSeamTubeProducer (M : Type u) [TopologicalSpace M]
+def HasCrossSeamTube (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] : Prop :=
   ∀ (D : SingularTwoCell M) (BdM B : Set M) (hD : NormalSingularCellData D BdM B)
     (c : hD.singularSet.Branch), hD.singularSet.IsBoundaryBranch c →

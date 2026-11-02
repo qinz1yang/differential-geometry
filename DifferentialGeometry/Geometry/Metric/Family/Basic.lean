@@ -386,7 +386,7 @@ theorem tensor0SFamily_quadCont
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x}
     (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K A) :
     Continuous (fun q : {t : Real // t ∈ K} × TangentBundle I M =>
-      quad02 (I := I) (M := M) (A q.1.1 q.2.proj) q.2.2) := by
+      tensorQuadraticForm (I := I) (M := M) (A q.1.1 q.2.proj) q.2.2) := by
   let P := {t : Real // t ∈ K} × TangentBundle I M
   let b : P -> M := fun q => q.2.proj
   let T : (q : P) -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
@@ -411,7 +411,7 @@ theorem tensor0SFamily_quadCont
     (𝕜 := Real) (I := I) (M := M) (P := P) (n := 2)
     b hb T hT v hv
   let h : Continuous (fun q : {t : Real // t ∈ K} × TangentBundle I M =>
-      quad02 (I := I) (M := M) (A q.1.1 q.2.proj) q.2.2) := hEval
+      tensorQuadraticForm (I := I) (M := M) (A q.1.1 q.2.proj) q.2.2) := hEval
   exact h
 
 structure MetricFamilySmoothOn

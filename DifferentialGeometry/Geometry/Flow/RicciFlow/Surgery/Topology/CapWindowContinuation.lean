@@ -59,7 +59,7 @@ theorem exists_scalar_derivative_bounds_of_scaled_localPull_witness :
       ∀ Ctime Cgrad : ℝ≥0, C ≤ Ctime → C ≤ Cgrad →
         |derivWithin (fun v => Gk.flow.scalar v (Φ z)) (Iic t) t| ≤
             Ctime * Gk.flow.scalar t (Φ z) ^ 2 ∧
-        ∀ v : TangentSpace I3 (Φ z),
+        ∀ v : TangentSpace ThreeSpaceModel (Φ z),
           |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t (Φ z) v| ≤
             Cgrad * Gk.flow.scalar t (Φ z) * Real.sqrt (Gk.flow.scalar t (Φ z)) *
               Real.sqrt ((Gk.flow.base.metric t).inner (Φ z) v v) := by
@@ -120,7 +120,7 @@ theorem exists_scalar_derivative_bounds_of_window_orientedWitness :
       ∀ Ctime Cgrad : ℝ≥0, C ≤ Ctime → C ≤ Cgrad →
         |derivWithin (fun v => Gk.flow.scalar v (Φ z)) (Iic t) t| ≤
             Ctime * Gk.flow.scalar t (Φ z) ^ 2 ∧
-        ∀ v : TangentSpace I3 (Φ z),
+        ∀ v : TangentSpace ThreeSpaceModel (Φ z),
           |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t (Φ z) v| ≤
             Cgrad * Gk.flow.scalar t (Φ z) * Real.sqrt (Gk.flow.scalar t (Φ z)) *
               Real.sqrt ((Gk.flow.base.metric t).inner (Φ z) v v) := by
@@ -281,7 +281,7 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
       (τmin ≤ Gk.flow.scalar t y * (t - H.time k) →
         ∃ W : CanonicalWitness Gk.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤ Ctime * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace I3 y,
+      ∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.base.metric t).inner y v v) := by
@@ -419,7 +419,7 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hderivClause : |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤
         Ctime * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace I3 y,
+      ∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.base.metric t).inner y v v) := by

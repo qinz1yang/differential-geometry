@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.PositiveSectionalRicci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureLine
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureScalar
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Closure
+import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureEstimates
 import DifferentialGeometry.Geometry.Thurston.FlatPrime
 import DifferentialGeometry.Geometry.Thurston.FoldDescent
 import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Descent
@@ -10,7 +10,7 @@ import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationProof
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Classification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.EquivariantRoundMetricA5Closure
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.FlatPrime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeGeometrizes
 import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled

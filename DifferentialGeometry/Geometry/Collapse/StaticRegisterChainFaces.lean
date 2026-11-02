@@ -22,7 +22,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -30,17 +30,17 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
 
-theorem edgeSet_frontier_subset_disks (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+theorem edgeSet_frontier_subset_disks (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
     (S.closedStagesAt B hT hεr A zero).cut.edgeSet ∩
         frontier (S.closedStagesAt B hT hεr A zero).cut.M₂ ⊆
-      (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+      (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).horizontalDisks := by
   rw [S.horizontal_disks_eq_image B hT hεr A zero Htail F hNb hcw]
   rintro x ⟨hxE, hxM⟩
@@ -56,6 +56,6 @@ theorem edgeSet_frontier_subset_disks (Htail : ClosedFdcFacts74 (S.goodCut B hT 
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

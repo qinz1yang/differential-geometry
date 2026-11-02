@@ -75,7 +75,7 @@ theorem eventually_scaled_ball_subset_interior_of_distanceToBoundary_gt_ten :
   have hn' : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr hn.2
   linarith only [hN, hn']
 
-theorem bcp05a_zeroBall_radius_lt_hundredth :
+theorem zeroBall_radius_lt_hundredth :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,
       boundaryVolumeCollapsed W g δ →
@@ -84,7 +84,7 @@ theorem bcp05a_zeroBall_radius_lt_hundredth :
       ∀ (i : Fin B.count) (q : CuspHalfSpace), q.2.val 0 ≤ 98 →
       ∀ (z : W.Carrier) {R₀ V : ℝ}, 0 ≤ V → 300 * V < n →
         (B.collar i).toFun q ∈ riemannianBallOf g z R₀ → R₀ ≤ V * ρ z → R₀ < 1 / 100 := by
-  obtain ⟨δS, hδS, h5⟩ := bcp05a_zeroBall_small_of_scale.{u}
+  obtain ⟨δS, hδS, h5⟩ := zeroBall_bounds_of_scale.{u}
   refine ⟨δS, hδS, ?_⟩
   intro W g K δ hK hδ0 hδ B hcoll n w' hn hδn hwn ρ hρ hρu i q hq z R₀ V hV hVn hx hR₀
   have hnpos : 0 < n := by linarith

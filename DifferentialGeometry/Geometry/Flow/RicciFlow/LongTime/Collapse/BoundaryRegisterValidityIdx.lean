@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseIndexedEstimates
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidityIdx
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalPacketsSuccessor
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalChartFamilySuccessor
 
 set_option autoImplicit false
 
@@ -27,7 +27,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem eventually_boundaryPacketsOut_succ
+theorem eventually_boundary_decomposition_succ
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -62,10 +62,10 @@ theorem eventually_boundaryPacketsOut_succ
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
-        BoundaryPacketsOut (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
+        hasBoundaryCollarLocalModel (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
             (B n) εB Λ w β Δ σs σc
           μ b s b' s' ε γc βc Lmax τ γ δ εr e T V := by
-  unfold BoundaryPacketsOut
-  exact boundaryCollapse_packet_succ hσs hσs1 K hK A hA
+  unfold hasBoundaryCollarLocalModel
+  exact eventually_exists_boundaryCollar_with_localChartFamily_successor hσs hσs1 K hK A hA
 
 end DifferentialGeometry.Geometry.Collapse

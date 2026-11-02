@@ -60,7 +60,7 @@ theorem exists_descentSequence (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.vert
         initialSurface S'' T'' P')
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h u})
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h v}))
-    (h303 : Moise303) (h286 : Moise286) (h267 : Moise267) (h314 : Moise314) :
+    (h303 : SeparationPreservingAnnularSplit) (h286 : AnnularComponentBetweenPLSpheres) (h267 : UnboundedComplementFrontierOfThreeSurfaces) (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) :
     ∃ (H B Jlo Jhi : ℤ → Set E3) (M : ℕ → Set E3),
       IsAnnularChain H B Jlo Jhi (fun i => φ '' S i) S'' T'' P' ∧
       M 0 = initialSurface S'' T'' P' ∧

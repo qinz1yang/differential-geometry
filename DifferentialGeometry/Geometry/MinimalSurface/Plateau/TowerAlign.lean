@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorR4r
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.R11StepAlignR11PL
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReparametrizedFoldCompetitor
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VertexCollisionPairsDescent
 
 set_option autoImplicit false
 noncomputable section
@@ -25,7 +25,7 @@ theorem range_subset_of_relRegularNbhd {M : Type u} [TopologicalSpace M] [Charte
   obtain ⟨⟨-, -, -, -, -, -, -, -, -, ⟨hLN, -⟩⟩, -⟩ := hN
   exact hLN
 
-theorem hR10_of_localProduct
+theorem exists_relRegularNbhd_sector_of_localProduct
     (hlp : ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
       [T2Space M] {f : C(closedDisk, M)} {F : ℂ → M}
       {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
@@ -75,7 +75,7 @@ theorem hasAmbientCollar_of_h {M : Type u} [TopologicalSpace M] {Nb : Set M}
   exact ⟨O, HO, O.isOpen, hNO, h1, h2, h3, h4, h5⟩
 
 omit [FiniteDimensional ℝ E] in
-theorem hR11_collar_of_hasAmbientCollar {M : Type u} [TopologicalSpace M] {Nb : Set M}
+theorem exists_ambientCollar_isotopy_of_hasAmbientCollar {M : Type u} [TopologicalSpace M] {Nb : Set M}
     (hcol : HasAmbientCollar Nb) :
     ∃ O : TopologicalSpace.Opens M, Nb ⊆ O ∧
       ∃ HO : unitInterval × M → M, ContinuousOn HO (univ ×ˢ (O : Set M)) ∧
@@ -176,7 +176,7 @@ theorem prepared_least_area_embedded_aligned (hdim : Module.finrank ℝ E = 3)
   prepared_least_area_embedded hdim
     (fun f F T α Nb R => IsRelRegularNbhd f Nb R ∧
       IsSectorControlledCollapse (E := E) F T α Nb R)
-    range_subset_of_relRegularNbhd (hR10_of_localProduct hlp) hcaps
+    range_subset_of_relRegularNbhd (exists_relRegularNbhd_sector_of_localProduct hlp) hcaps
     reparametrized_fold_competitor hR11 hR14 n hf hprep hcard
 
 end Align

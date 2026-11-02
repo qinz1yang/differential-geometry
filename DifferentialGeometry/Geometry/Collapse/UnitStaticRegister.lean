@@ -14,7 +14,7 @@ def unitClosedThresholdsStagedExtended : ClosedStaticThresholds unitClosedEarlyD
   Nb_nonneg := fun _ => le_rfl
   cw := fun _ => 0
   cw_nonneg := fun _ => le_rfl
-  lc18 := 1
+  threeSplittingExclusionBound := 1
   threeSplittingExclusionBound_pos := one_pos
   circleUp := fun _ _ _ _ _ => 1
   circleUp_pos := fun _ _ _ _ _ => one_pos
@@ -25,8 +25,8 @@ def unitClosedThresholdsStagedExtended : ClosedStaticThresholds unitClosedEarlyD
   errorsUp_pos := fun _ _ _ => one_pos
   sectionUp := fun _ _ _ _ => 1
   sectionUp_pos := fun _ _ _ _ => one_pos
-  lfr29W := fun _ _ _ _ _ => 1
-  lfr29W_pos := fun _ _ _ _ _ => one_pos
+  coarseBorderBound := fun _ _ _ _ _ => 1
+  coarseBorderBound_pos := fun _ _ _ _ _ => one_pos
   endpointUp := fun _ _ _ _ _ _ => 1
   endpointUp_pos := fun _ _ _ _ _ _ => one_pos
   σcolUp := fun _ _ _ _ _ _ _ => 1
@@ -42,7 +42,7 @@ def unitClosedThresholdsStagedExtended : ClosedStaticThresholds unitClosedEarlyD
   β₁Up := fun _ _ _ _ _ _ => 1
   β₁Up_pos := fun _ _ _ _ _ _ => one_pos
   T₀Low := fun _ _ _ _ _ _ _ => 0
-  lpa02V := fun _ _ _ _ _ _ _ T₀ => T₀
+  volumeScale := fun _ _ _ _ _ _ _ T₀ => T₀
   T₀_le_lpa02V := fun _ _ _ _ _ _ _ _ => le_rfl
   LmaxLow := fun _ _ _ _ _ _ => 0
   tailLow := fun _ _ _ _ _ _ _ => 0

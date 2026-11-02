@@ -580,7 +580,7 @@ end WitnessFromHgood
 section Consumers
 
 theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall
-    {θ β : ℝ} (hS : ShortSLT.{u} θ) (hθβ : θ ≤ β)
+    {θ β : ℝ} (hS : ShortTimeScalarBound.{u} θ) (hθβ : θ ≤ β)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -628,7 +628,7 @@ theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall
   exact hmain K j T₀ records hcan hRr hord hacc hpinch v hv1 hv2 w q ρ hT₀ hq hqC hΛR hΛt hΛρ
     _ (fun x hx => hx) hWG'.1 qd hqd hslab hderG hWG'.2 (hKap.mono hRpos hθβ hRad le_rfl) hcw
 
-theorem kswHU_of_pickedBall {θ₀ β Rad Rad' Cg Rn ρ κ ε C1 C2 : ℝ} {Cgrad : ℝ≥0}
+theorem capTubeHasNeckChart_scalarDifferential_and_kappa_noncollapsed_of_pickedBall {θ₀ β Rad Rad' Cg Rn ρ κ ε C1 C2 : ℝ} {Cgrad : ℝ≥0}
     {K : RetainedCoreHistory.{u}} {j : Fin K.eventCount} {v : ℝ}
     {w : (K.stage j.castSucc).Carrier} (hRn : 0 < Rn)
     (hRw : Rn ≤ (K.toHistory.event j).incoming.flow.scalar v w) (hθβ : θ₀ ≤ β)
@@ -665,7 +665,7 @@ theorem kswHU_of_pickedBall {θ₀ β Rad Rad' Cg Rn ρ κ ε C1 C2 : ℝ} {Cgra
   obtain ⟨h1, h2⟩ := hWG.mono hR hθβ hRad le_rfl
   exact ⟨h1, h2, hKap.mono hR hθβ hRad le_rfl⟩
 
-theorem ksw_of_pickedBall {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KSW.{u} θ₀) :
+theorem ksw_of_pickedBall {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KappaScalarWindow.{u} θ₀) :
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
     0 < η₃ → 0 < Lc →
@@ -740,7 +740,7 @@ theorem ksw_of_pickedBall {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KSW.{u} 
     hRad hPB
   exact h K T₀ records hcan hRr hord hacc hpinch recordsF δb hdelta hδb qcan a₀ hq0 hHI hlow hbirth
     j hslab v hv1 hv2 hder Rn ρ hRn hqR hΛRn hΛv hΛρ hT₀ k hk z sk sj hs d1 hzd zj hzj
-    (fun w h1 h2 h3 => kswHU_of_pickedBall hRn h3 hθβ hRad (hPB w h1 h2 h3).1
+    (fun w h1 h2 h3 => capTubeHasNeckChart_scalarDifferential_and_kappa_noncollapsed_of_pickedBall hRn h3 hθβ hRad (hPB w h1 h2 h3).1
       (hPB w h1 h2 h3).2)
 
 end Consumers

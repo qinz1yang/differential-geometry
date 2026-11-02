@@ -27,18 +27,18 @@ private local instance sphereTwoDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem exists_partialDiffeomorph_diagonal_projection_translate
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M) (a : ℝ) :
-    ∃ e : PartialDiffeomorph IC I3 Cylinder M ∞,
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M) (a : ℝ) :
+    ∃ e : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
       e.source = univ ×ˢ Ioi (-a) ∧
       e.target = (fun z : Cylinder => d (cylinderDiagonalQuotientMap (z.1, z.2 + a))) ''
         (univ ×ˢ Ioi (-a)) ∧
       ∀ z : Cylinder, e z = d (cylinderDiagonalQuotientMap (z.1, z.2 + a)) := by
   let j : Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation a
-  have hj : IsLocalDiffeomorph IC I3 ∞ j :=
+  have hj : IsLocalDiffeomorph CylinderModel ThreeSpaceModel ∞ j :=
     isLocalDiffeomorph_comp
       (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
       (cylinderLineTranslation a).isLocalDiffeomorph
@@ -60,8 +60,8 @@ theorem exists_partialDiffeomorph_diagonal_projection_translate
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem localPullMetric_diagonal_projection_translate
-    (g : SmoothRiemannianMetric I3 M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (a t : ℝ) (ht : t < 1)
     (hmetric : localPullMetric (Diffeomorph.pullbackMetricCross g d) cylinderDiagonalQuotientMap
       cylinderDiagonalQuotientMap_isLocalDiffeomorph = scalarOneShrinkingCylinderMetric t ht) :
@@ -88,8 +88,8 @@ theorem localPullMetric_diagonal_projection_translate
 
 omit [SigmaCompactSpace M] in
 theorem exists_strongNeck_diagonal_projection_translate
-    (S : SolutionOn (I := I3) (M := M) ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =

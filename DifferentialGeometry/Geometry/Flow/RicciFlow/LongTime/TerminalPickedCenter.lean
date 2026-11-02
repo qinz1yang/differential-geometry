@@ -97,7 +97,7 @@ end Contract
 
 section Payment
 
-theorem kswHUF_of_pickedCenter {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ}
+theorem spatialCanonicalWitness_and_gradient_and_parabolicNoncollapsing_of_pickedCenterTerminal {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ}
     {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}}
     {GF : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount))
       K.horizon}
@@ -179,7 +179,7 @@ end Payment
 
 section T1
 
-theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_terminal
+theorem ObservedHistory.slice_scalar_dichotomy_of_pickedCenterNeighborhood
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -298,7 +298,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_terminal
   have hθ : 0 < min θ₀ (1 / 2) := lt_min hθ₀ one_half_pos
   have hθle : min θ₀ (1 / 2) ≤ θ₀ := min_le_left _ _
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
-    Topology.ObservedHistory.hsliceR_lateHI_core_short (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+    Topology.ObservedHistory.slice_scalar_dichotomy_of_lateHamiltonIveyCore (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
       hθ (min_le_right _ _) hεle hκ hphi hCg hη₃ hLc hfin hG recordsF hHI hcanK hδF hacc hrad
       hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos hqR hT₀ Tn aSeed haT hsT has
       pT seedTrace L hL hwin ρV hρV A Dd hA hDd
@@ -310,7 +310,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_terminal
     have hvT : (σ n : ℝ) - -σ₁ / R n ≤ v := by
       rw [neg_div, sub_neg_eq_add]
       exact hvσ1
-    exact kswHU_of_pickedCenter hθ.le (hRpos n)
+    exact canonical_witness_and_scalar_differential_bound_and_volume_lower_bound_of_pickedCenter hθ.le (hRpos n)
       (has_picked_center_neighborhood_of_window_le hθle (hRpos n) hn.1) j' v hv1 hv2 hvT
       (by linarith) x₁ hx₁ hjσ tr w hzw hRw
   · filter_upwards [hPC] with n hn
@@ -319,11 +319,11 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_terminal
     have hvT : (σ n : ℝ) - -σ₁ / R n ≤ v := by
       rw [neg_div, sub_neg_eq_add]
       exact hvσ1
-    exact kswHUF_of_pickedCenter hθ.le (hRpos n)
+    exact spatialCanonicalWitness_and_gradient_and_parabolicNoncollapsing_of_pickedCenterTerminal hθ.le (hRpos n)
       (pickedCenterNeighborhood_mono hθle (hRpos n) hn) v hv1 hv2 hvT
       (by linarith) x₁ hx₁ hjσ tr w hzw hRw
 
-theorem ObservedHistory.shallowSliceRC_of_pickedCenter_terminal
+theorem ObservedHistory.shallow_slice_scalar_dichotomy_of_pickedCenterNeighborhood
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -399,10 +399,10 @@ theorem ObservedHistory.shallowSliceRC_of_pickedCenter_terminal
         (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
       PickedCenterNeighborhoodTerminal Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ ε C1
         C2 Cgrad (K n) (G n) (σ n) (y n)) :
-    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R := by
+    Topology.ObservedHistory.shallowSliceCurvatureDichotomy η₃ Lc (fun n => (K n).toHistory) σ y R := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
-    Topology.ObservedHistory.hsliceR_lateHI_core_pickedCenter_terminal (C1 := C1) (C2 := C2)
+    Topology.ObservedHistory.slice_scalar_dichotomy_of_pickedCenterNeighborhood (C1 := C1) (C2 := C2)
       (Cgrad := Cgrad) hθ₀ hεle hκ hphi hCg hη₃ hLc hfin hG recordsF hHI hcanK hδF hacc hrad hord
       hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos hqR hT₀ Tn aSeed haT hsT has pT
       seedTrace L hL hwin ρV hρV A Dd hA hDd

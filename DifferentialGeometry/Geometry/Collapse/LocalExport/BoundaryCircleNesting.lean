@@ -32,9 +32,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     Λz θ W g δn n B oM} {D : BoundaryAugmentedData S (actualSlots S)} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
-variable (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+variable (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
 
 theorem stageMap_eq_proj_E (st : Fin 3) (p : W.Carrier) :
     C.stageMap st p = (actualSlots S).stageProj st (C.E p) :=
@@ -54,6 +54,6 @@ theorem data_eq_of_circle_eq {p q : W.Carrier}
   · rw [C.stageMap_eq_proj_E, C.stageMap_eq_proj_E, hE]
   · exact (C.edgeData_eq_of_stageMap_zero_eq h.symm).2.symm
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 end DifferentialGeometry.Geometry.Collapse

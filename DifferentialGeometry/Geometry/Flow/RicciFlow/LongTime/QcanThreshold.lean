@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_initialHI {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ n x,
       InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧

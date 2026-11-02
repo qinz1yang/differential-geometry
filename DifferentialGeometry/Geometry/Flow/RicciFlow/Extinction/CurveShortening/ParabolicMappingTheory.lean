@@ -100,12 +100,12 @@ structure TensorNemytskiiSplit
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ) where
   L2 : ℝ≥0
   L1 : ℝ≥0
-  N2 : TensorHs (I := I) (M := M) g r s (a + 2) →
+  regularityLossTwoMap : TensorHs (I := I) (M := M) g r s (a + 2) →
     TensorHs (I := I) (M := M) g r s a
-  N1 : TensorHs (I := I) (M := M) g r s (a + 1) →
+  regularityLossOneMap : TensorHs (I := I) (M := M) g r s (a + 1) →
     TensorHs (I := I) (M := M) g r s a
-  lipschitz_regularity_loss_two : LipschitzWith L2 N2
-  lipschitz_regularity_loss_one : LipschitzWith L1 N1
+  lipschitz_regularity_loss_two : LipschitzWith L2 regularityLossTwoMap
+  lipschitz_regularity_loss_one : LipschitzWith L1 regularityLossOneMap
 
 namespace TensorNemytskiiSplit
 
@@ -116,8 +116,8 @@ def zero (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ) :
     TensorNemytskiiSplit g r s a where
   L2 := 0
   L1 := 0
-  N2 := fun _ => 0
-  N1 := fun _ => 0
+  regularityLossTwoMap := fun _ => 0
+  regularityLossOneMap := fun _ => 0
   lipschitz_regularity_loss_two := LipschitzWith.const 0
   lipschitz_regularity_loss_one := LipschitzWith.const 0
 
@@ -154,8 +154,8 @@ theorem exists_strong_solution
                 (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u0
                   force)) :=
   exists_mixed_strong_solution (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT hT1 u0 S.N2 S.lipschitz_regularity_loss_two
-    S.N1 S.lipschitz_regularity_loss_one hsmall
+    (h_compact := h_compact) (a := a) hT hT1 u0 S.regularityLossTwoMap S.lipschitz_regularity_loss_two
+    S.regularityLossOneMap S.lipschitz_regularity_loss_one hsmall
 
 end TensorNemytskiiSplit
 

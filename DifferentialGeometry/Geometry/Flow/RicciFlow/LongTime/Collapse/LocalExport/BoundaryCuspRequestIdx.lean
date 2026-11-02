@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseIndexedEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequestIdx
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalPacketsSuccessor
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalChartFamilySuccessor
 
 set_option autoImplicit false
 
@@ -29,7 +29,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem boundaryCollapse_packet_request_succ
+theorem eventually_exists_boundaryCollar_with_cuspTolerance_successor
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -90,7 +90,7 @@ theorem boundaryCollapse_packet_request_succ
               (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
             letI := inducedMetricSpace ĝ
             ∃ _ : CompleteSpace ((W n).pieceInterior ⊤),
-            ∃ F : LocalPacketsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+            ∃ F : LocalChartFamilyWithZeroModelsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
@@ -124,7 +124,7 @@ theorem boundaryCollapse_packet_request_succ
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollar.block i))))) := by
   obtain ⟨δS, hδS, a₂, ha₂, hT3⟩ :=
-    boundaryCollapse_packet_succ hσs hσs1 K hK A hA
+    eventually_exists_boundaryCollar_with_localChartFamily_successor hσs hσs1 K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hT3⟩ := hT3 γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩

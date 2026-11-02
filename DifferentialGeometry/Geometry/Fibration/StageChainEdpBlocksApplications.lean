@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 
 set_option autoImplicit false
@@ -27,24 +27,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 local instance instMetricN_EDPEa
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_EDPEa
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_EDPEa
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem height_edge_coord_smooth_and_close
     (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
-    (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) {j : X} (hj : j ∈ L.edge.centres) :
+    (C : StageChain L.toLocalChartAtlas Kj Ξ Γ S eg c cw) {j : X} (hj : j ∈ L.edge.centres) :
     let jF : L.edge.finite_centres.toFinset := ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩
     let η := L.edge.coord j
     let t : X → ℝ := fun z => L.edge.smoothing z / ρ z
@@ -73,7 +73,7 @@ theorem height_edge_coord_smooth_and_close
   refine ⟨hA.contMDiffOn, hT.contMDiffOn, (hg jF).contMDiffOn, hs, fun p hp => ?_,
     fun p hp ht => ?_, Hd, hHd, fun p hp W => ?_, fun p hp ht W => ?_⟩
   · exact ((C.edgeAxis_value jF p).2 hp.1 (by linarith [hp.2.1]) (by linarith [hp.2.2])).2
-  · have hz := edgeMarker_eq_one L.toLocalChartPackets hΔ0 hj hp.1 (by linarith [hp.2.1])
+  · have hz := edgeMarker_eq_one L.toLocalChartAtlas hΔ0 hj hp.1 (by linarith [hp.2.1])
       ht (by linarith [hp.2.2])
     have h := (C.heightAxis_value p).1
     rw [hz, one_mul] at h
@@ -84,7 +84,7 @@ theorem height_edge_coord_smooth_and_close
 theorem clauses
     (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
-    (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000) {j : X}
+    (C : StageChain L.toLocalChartAtlas Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000) {j : X}
     (hj : j ∈ L.edge.centres) :
     let jF : L.edge.finite_centres.toFinset := ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩
     let η := L.edge.coord j
@@ -110,9 +110,9 @@ theorem clauses
   linarith
 
 theorem normalized_edge_coord_close {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    (L : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (L : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
-    (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) {j : X} (hj : j ∈ L.edge.centres)
+    (C : StageChain L.toLocalChartAtlas Kj Ξ Γ S eg c cw) {j : X} (hj : j ∈ L.edge.centres)
     {p : X} (hp : p ∈ ball j (100 * Δ * ρ j)) (hη : |L.edge.coord j p| < 5 * Δ)
     (ht : L.edge.smoothing p / ρ p < 5 * Δ) :
     |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero
@@ -121,9 +121,9 @@ theorem normalized_edge_coord_close {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
   have h := height_edge_coord_smooth_and_close L.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections C hj
   exact h.2.2.2.2.1 p ⟨hp, hη, ht⟩
 
-theorem Gaf02Chain.eq_original_of_empty
-    {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
-    (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (h0 : P.circle.centres = ∅) (h1 : P.edge.centres = ∅)
+theorem StageChain.eq_original_of_empty
+    {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
+    (C : StageChain P Kj Ξ Γ S eg c cw) (h0 : P.circle.centres = ∅) (h1 : P.edge.centres = ∅)
     (h2 : P.slim.centres = ∅) :
     C.E = cgpGlobalMap P.toLocalChartFamily P.zero ∧ C.scale = ρ ∧
     (∀ p, EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) =
@@ -133,11 +133,11 @@ theorem Gaf02Chain.eq_original_of_empty
   obtain ⟨k0, k1, k2⟩ := C.empty_family_stage_id
   have hE : C.E = cgpGlobalMap P.toLocalChartFamily P.zero := by
     funext p
-    simp only [Gaf02Chain.E, Gaf02Chain.g₂, Gaf02Chain.g₁, Function.comp_apply, k0 h0, k1 h1,
+    simp only [StageChain.E, StageChain.g₂, StageChain.g₁, Function.comp_apply, k0 h0, k1 h1,
       k2 h2, id]
   have hs : C.scale = ρ := by
     funext p
-    simp only [Gaf02Chain.scale, hE]
+    simp only [StageChain.scale, hE]
     exact gafScaleMarker_globalMap P.toLocalChartFamily P.zero p
   have hA : ∀ p, EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) =

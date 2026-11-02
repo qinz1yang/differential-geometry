@@ -45,7 +45,7 @@ theorem IsCanonicalBridgeWindowReduction.exists_row_annulus [DecidableEq E3]
     {Dimg Dbdimg W I F : Set E3} {P' a b : E3} {rows : Finset ℤ}
     (h : IsCanonicalBridgeWindowReduction X Y (fun j => φ '' S j) S'' T'' I P' a b rows F)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ) (hi : i ∈ rows) :
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ) (hi : i ∈ rows) :
     ∃ J₀ J₁ : Set E3, IsPLAnnulusWithEnds (Y i).space J₀ J₁ ∧ Disjoint J₀ J₁ ∧
       J₀ ∈ traceCircles (Y i).space (T'' (2 * i)) ∧
       J₁ ∈ traceCircles (Y i).space (T'' (2 * (i + 1))) ∧

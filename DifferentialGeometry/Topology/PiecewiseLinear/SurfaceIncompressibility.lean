@@ -14,7 +14,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 open Classical in
 theorem IsCombinatorialManifold.exists_separating_surface_bettiOne_lt_of_fundamentalGroup_map_eq_one
-    (h252 : Moise252) (S : Geometry.SimplicialComplex ℝ E) [Finite S.faces]
+    (h252 : OrientableLoopTheorem) (S : Geometry.SimplicialComplex ℝ E) [Finite S.faces]
     (hS : IsCombinatorialManifold 2 S) (hdim : Module.finrank ℝ E = 3)
     (hSc : IsConnected S.space) {U H T : Set E} (hU : IsOpen U) (hSU : S.space ⊆ U)
     (hH : IsPreconnected H) (hT : IsPreconnected T) (hHU : H ⊆ Uᶜ) (hTU : T ⊆ Uᶜ)
@@ -50,7 +50,7 @@ theorem IsCombinatorialManifold.exists_separating_surface_bettiOne_lt_of_fundame
       (subset_union_right.trans hcaps)), hPsep, hβ⟩
 
 theorem IsCombinatorialManifold.fundamentalGroup_map_injective_of_bettiOne_min
-    (h252 : Moise252) (S : Geometry.SimplicialComplex ℝ E) [Finite S.faces]
+    (h252 : OrientableLoopTheorem) (S : Geometry.SimplicialComplex ℝ E) [Finite S.faces]
     (hS : IsCombinatorialManifold 2 S) (hdim : Module.finrank ℝ E = 3)
     (hSc : IsConnected S.space) {U H T : Set E} (hU : IsOpen U) (hSU : S.space ⊆ U)
     (hH : IsPreconnected H) (hT : IsPreconnected T) (hHU : H ⊆ Uᶜ) (hTU : T ⊆ Uᶜ)

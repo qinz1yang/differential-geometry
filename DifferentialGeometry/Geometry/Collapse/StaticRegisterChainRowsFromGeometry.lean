@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExitsOfRows74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRows74
+import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
 
 set_option autoImplicit false
 
@@ -18,31 +18,31 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem closed_rows_of_geometric_exports_at74 {K : ℕ}
+theorem exists_rows_link_at_choice_of_geometric_exports {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
-    (G : ClosedGeometricExports74 S B) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAt74 S B G.choice Rw :=
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+    (G : ClosedGeometricExportsWithoutCharts S B) :
+    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAtChoice S B G.choice Rw :=
   exists_rows_link_of_geometricExports_of_stageRowsLink
     (fun A D H => rows_of_smooth_stage_geometry74 A D H) S B G
 
 theorem closed_rows_of_chain_outputs74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
-    (G : ClosedGeometricExports74 S B) :
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+    (G : ClosedGeometricExportsWithoutCharts S B) :
     ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLink S B Rw :=
   closed_rows_of_chain_outputs74_of_assembler
     (fun A D H => rows_of_smooth_stage_geometry74 A D H) S B G
 
-theorem closed_rows_of_rows74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+theorem closed_rows_of_remaining_row_exits {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
-    (N : ClosedRowsNumericsAt74 S) (Htail : ClosedFdcMemberFacts74 S B)
-    (Hrows : RemainingRowExits74 S B) :
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+    (N : ClosedRowsNumerics S) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
+    (Hrows : RemainingRowExitsForAllChoices S B) :
     ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLink S B Rw :=
   closed_rows_of_stage_rows_link (fun A D H => rows_of_smooth_stage_geometry74 A D H) S B N
     Htail Hrows

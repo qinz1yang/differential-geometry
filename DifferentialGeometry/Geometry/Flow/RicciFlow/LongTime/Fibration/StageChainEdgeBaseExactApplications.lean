@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsEZ
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeFibreDiskEFE
+import DifferentialGeometry.Geometry.Fibration.EdgeFibreDisk
 import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainRowsEZ
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
 
 set_option autoImplicit false
 
@@ -41,9 +41,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz}
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
 end Kernel
 
@@ -74,15 +74,15 @@ theorem eventually_edgeBase_exact_rowsSourceZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ᶠ m in atTop,
         ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
-          ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            type_of% (S.chain.toGaf02ChainE.edgeBase_exact_row R.two_le_Δ) := by
-  have key := exists_closedChainEZRowsSource K hK A hA Wseq gseq hf hg
+          ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
+            type_of% (S.chain.toStageChainWithPlanes.edgeBase_exact_row R.two_le_Δ) := by
+  have key := exists_closedFamily_with_oriented_chain K hK A hA Wseq gseq hf hg
   obtain ⟨T, hTU, hv, h1, h2, hR⟩ := key
   refine ⟨T, hTU, hv, fun R => ?_⟩
   exact (hR R).imp fun εr h => h.imp fun δ h => h.imp fun Λz ht =>
     eventually_atTop.mpr ⟨R.later.tail, fun m hm => (ht m hm).imp fun M hM =>
       ⟨hM.1, fun x₀ => (hM.2 x₀).imp fun S hS =>
-        ⟨hS, by exact S.chain.toGaf02ChainE.edgeBase_exact_row R.two_le_Δ⟩⟩⟩
+        ⟨hS, by exact S.chain.toStageChainWithPlanes.edgeBase_exact_row R.two_le_Δ⟩⟩⟩
 
 section Dihedral
 

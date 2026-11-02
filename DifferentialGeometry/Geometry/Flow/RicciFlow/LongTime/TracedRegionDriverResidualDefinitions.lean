@@ -22,7 +22,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-def DrvResF_DT_ThS {P : OrientedThreeStage.{u}} {g : P.Metric}
+def driverResidualWithTimeDerivativeAndThreshold {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
@@ -139,7 +139,7 @@ def DrvResF_DT_ThS {P : OrientedThreeStage.{u}} {g : P.Metric}
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-def DrvResF_DT_Cg_ThS {P : OrientedThreeStage.{u}} {g : P.Metric}
+def driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=

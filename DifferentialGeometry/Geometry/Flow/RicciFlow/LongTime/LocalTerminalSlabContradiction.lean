@@ -25,7 +25,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 namespace ObservedHistory
 
 theorem false_of_jointPrefix_finalRerun8_locC
-    (hkerF8 : KernelDecCT.{u}) {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11)
+    (hkerF8 : KernelBodyWithLastSlabDecoupled.{u}) {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (hεcone : ε ≤ coneAccuracy) {C1 C2 : ℝ} {Ctime : ℝ≥0} (hC2' : 0 ≤ C2)

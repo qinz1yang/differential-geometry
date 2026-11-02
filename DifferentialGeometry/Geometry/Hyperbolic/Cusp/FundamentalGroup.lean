@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.CuspSliceTransport
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Topology.Covering.FundamentalGroup.CoveringSquareConsumers
+import DifferentialGeometry.Topology.Covering.FundamentalGroup.CoveringSquareApplications
 
 set_option autoImplicit false
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullConsumer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromChain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -215,7 +215,7 @@ theorem hasEnhancedAdmissibilityFull_iff {P : OrientedThreeStage.{u}} {g : P.Met
   ⟨hasEnhancedAdmissibility_of_full, hasEnhancedAdmissibilityFull_of_enhanced⟩
 
 theorem a12EnhancedFull_iff {P : OrientedThreeStage.{u}} {g : P.Metric} :
-    A12EnhancedFullConclusion P g ↔ A12EnhancedConclusion P g :=
+    enhancedSurgeryFullExistence P g ↔ enhancedSurgeryExistence P g :=
   ⟨a12EnhancedConclusion_of_full, fun ⟨δ, F, ha, hd, hE⟩ =>
     ⟨δ, F, ha, hd, hasEnhancedAdmissibilityFull_of_enhanced hE⟩⟩
 
@@ -240,7 +240,7 @@ theorem a12EnhancedFull_of_chain_noRFCa {pBase : CutoffParameters}
         LateLinkedRecordsSupply F q ∧ LargerBallCanonicalLateSupply F ε C1 C2 ∧
         strongCanonicalSupply F q.neckRadius ε C1 C2 ∧
         CompatibleCapsSupply F q records) :
-    A12EnhancedFullConclusion P g := by
+    enhancedSurgeryFullExistence P g := by
   obtain ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
     h13, h14, h15, h16, h17, h18, h19⟩ := hext
   exact a12EnhancedFull_of_chain hP3 hprof ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3,

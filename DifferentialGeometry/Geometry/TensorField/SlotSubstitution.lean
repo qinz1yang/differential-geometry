@@ -37,7 +37,7 @@ lemma tangentSlotCLM_other (n : ℕ) {b : M}
   unfold tangentSlotCLM
   simp [h]
 
-noncomputable def tangentCompCLMLE (n : ℕ) (b : M)
+noncomputable def tangentSlotCompositionContinuousLinearMap (n : ℕ) (b : M)
     (Φ : Fin n → (TangentSpace I b →L[ℝ] TangentSpace I b)) :
     ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ →L[ℝ]
       ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ :=
@@ -51,7 +51,7 @@ noncomputable def tensorSlotSubstCLM (n : ℕ) (b : M)
   ((tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b).symm
       : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ →L[ℝ]
           Tensor0SSpace n I b).comp
-    ((tangentCompCLMLE (I := I) (M := M) n b Φ).comp
+    ((tangentSlotCompositionContinuousLinearMap (I := I) (M := M) n b Φ).comp
       ((tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b)
           : Tensor0SSpace n I b →L[ℝ]
             ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ))
@@ -63,7 +63,7 @@ lemma tensorSlotSubstCLM_apply (n : ℕ) (b : M)
     Tensor0SSpace.eval (tensorSlotSubstCLM (I := I) n b Φ τ) m =
       Tensor0SSpace.eval τ (fun i => Φ i (m i)) := by
   classical
-  unfold tensorSlotSubstCLM tangentCompCLMLE
+  unfold tensorSlotSubstCLM tangentSlotCompositionContinuousLinearMap
   rfl
 
 end DifferentialGeometry.Geometry.Connection

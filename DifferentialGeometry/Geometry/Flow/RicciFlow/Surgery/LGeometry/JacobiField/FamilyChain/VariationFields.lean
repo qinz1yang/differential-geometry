@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedFi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.SectionOperations
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CInduction
+import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityInduction
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import Mathlib.Topology.MetricSpace.Thickening

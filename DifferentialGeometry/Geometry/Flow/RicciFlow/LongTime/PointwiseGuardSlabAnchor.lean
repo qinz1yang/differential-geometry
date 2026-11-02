@@ -35,7 +35,7 @@ def PickedBallShortWindowGuarded (β Rad qthr ρ κ ε C1 C2 : ℝ) (Ct Cgrad : 
     ∀ v' ∈ Ioo (K.time (Fin.last K.eventCount)) v,
     v - β / ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v w ≤ v' →
     qthr < ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v' x →
-    GuardKX (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v) qthr Ct v
+    ScalarBackwardTimeGuard (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v) qthr Ct v
       v' x →
     ∀ ξ : TangentSpace ThreeModel x,
       |scalarDifferential ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow v' x ξ| ≤
@@ -91,7 +91,7 @@ theorem pickedBallShortWindowGuarded_of_hgood {Cg β Rad D T κ : ℝ} {Ct Cgrad
           (K n).toHistory.time ((K n).toHistory.activeStage (σ n)) < s →
           Cg * R n < metricScalarAt
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s) x →
-          GuardKX
+          ScalarBackwardTimeGuard
             (metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)))
             (Cg * R n) Ct (σ n) s x →
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s)
@@ -199,7 +199,7 @@ theorem pickedBallShortWindowGuarded_of_hgood {Cg β Rad D T κ : ℝ} {Ct Cgrad
           x'' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) yk (Rad / Real.sqrt (R n)) →
           (K n).toHistory.time k < v' →
           Cg * R n < metricScalarAt ((K n).toHistory.stageMetric k v') x'' →
-          GuardKX (metricScalarAt ((K n).toHistory.stageMetric k (σ n))) (Cg * R n) Ct
+          ScalarBackwardTimeGuard (metricScalarAt ((K n).toHistory.stageMetric k (σ n))) (Cg * R n) Ct
             (σ n) v' x'' →
           riemannianEDistOf ((K n).toHistory.stageMetric k v') ((seedTrace n).point k h1' h2') x'' ≤
             riemannianEDistOf
@@ -221,7 +221,7 @@ theorem pickedBallShortWindowGuarded_of_hgood {Cg β Rad D T κ : ℝ} {Ct Cgrad
           (Fin.last (K n).eventCount) v') x := by
         rw [hsm]
         exact hRx
-      have hg' : GuardKX (metricScalarAt ((K n).toHistory.stageMetric
+      have hg' : ScalarBackwardTimeGuard (metricScalarAt ((K n).toHistory.stageMetric
           (Fin.last (K n).eventCount) (σ n))) (Cg * R n) Ct (σ n) v' x := by
         rw [hsm, hσ n]
         exact hg
@@ -312,7 +312,7 @@ theorem pickedBallShortWindowGuarded_seq {Cg β κ : ℝ} {Ct Cgrad : ℝ≥0}
           (K n).toHistory.time ((K n).toHistory.activeStage (σ n)) < s →
           Cg * R n < metricScalarAt
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s) x →
-          GuardKX
+          ScalarBackwardTimeGuard
             (metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)))
             (Cg * R n) Ct (σ n) s x →
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s)
@@ -388,7 +388,7 @@ theorem hlocalGuarded {β : ℝ} {s t : ℕ → ℝ}
         ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
         t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
         qthr n < (G n).flow.scalar v x →
-        GuardKX ((G n).flow.scalar (t n)) (qthr n) Ctime (t n) v x →
+        ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) (qthr n) Ctime (t n) v x →
         ∀ w : TangentSpace ThreeModel x,
           |scalarDifferential (G n).flow v x w| ≤
             Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
@@ -430,7 +430,7 @@ theorem hlocalGuarded {β : ℝ} {s t : ℕ → ℝ}
         ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
         t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
         qthr n < (G n).flow.scalar v x →
-        GuardKX ((G n).flow.scalar (t n)) (qthr n) Ctime (t n) v x →
+        ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) (qthr n) Ctime (t n) v x →
         |derivWithin (fun w => (G n).flow.scalar w x) (Iic v) v| ≤
           Ctime * (G n).flow.scalar v x ^ 2) :
     ∃ ε : ℝ, ε ≤ coneAccuracy ∧ ∃ κ C1 C2 : ℝ, 0 < κ ∧
@@ -452,19 +452,19 @@ theorem hlocalGuarded {β : ℝ} {s t : ℕ → ℝ}
           t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
           q < ((H n).toHistory.event j).incoming.flow.scalar v
             (B.point j.castSucc hf (Fin.le_last _)) →
-          GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) v z →
+          ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) v z →
           |derivWithin (fun w => ((H n).toHistory.event j).incoming.flow.scalar w
             (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
             Ctime * ((H n).toHistory.event j).incoming.flow.scalar v
               (B.point j.castSucc hf (Fin.le_last _)) ^ 2) ∧
         (∀ x ∈ U, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
           t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
-          q < (G n).flow.scalar v x → GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) v x →
+          q < (G n).flow.scalar v x → ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) v x →
           |derivWithin (fun w => (G n).flow.scalar w x) (Iic v) v| ≤
             Ctime * (G n).flow.scalar v x ^ 2) ∧
         (∀ x ∈ U, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
           t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
-          q < (G n).flow.scalar v x → GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) v x →
+          q < (G n).flow.scalar v x → ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) v x →
           ∀ w : TangentSpace ThreeModel x,
             |scalarDifferential (G n).flow v x w| ≤
               Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
@@ -481,7 +481,7 @@ theorem hlocalGuarded {β : ℝ} {s t : ℕ → ℝ}
           let B := (H n).extendHorizon T ((hend n) ▸ hT.le) ((G n).closedPrefix T hT hTs) (hGi n)
           let tm : Icc (0 : ℝ) B.horizon :=
             ⟨T, (H n).horizon_nonneg.trans ((hend n) ▸ hT.le), le_rfl⟩
-          ∀ z ∈ U, GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) T z →
+          ∀ z ∈ U, ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) T z →
           ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
           ∀ (b : ℝ), 0 < b → b ≤ ρ →
             B.toHistory.isParabolicallyRmControlledBall tm yy b →
@@ -506,7 +506,7 @@ theorem hlocalGuarded {β : ℝ} {s t : ℕ → ℝ}
   intro T hT hTs hTt hTa _ _ z hz _
   exact hkn T hT hTs hTt hTa z hz
 
-theorem hderTG_of_hgood_witness {Cg β Rad : ℝ} {Ct : ℝ≥0}
+theorem scalar_derivWithin_bound_on_terminal_slab_of_hgood_witness {Cg β Rad : ℝ} {Ct : ℝ≥0}
     (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
@@ -531,7 +531,7 @@ theorem hderTG_of_hgood_witness {Cg β Rad : ℝ} {Ct : ℝ≥0}
           (K n).toHistory.time ((K n).toHistory.activeStage (σ n)) < s →
           Cg * R n < metricScalarAt
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s) x →
-          GuardKX
+          ScalarBackwardTimeGuard
             (metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)))
             (Cg * R n) Ct (σ n) s x →
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s)
@@ -553,7 +553,7 @@ theorem hderTG_of_hgood_witness {Cg β Rad : ℝ} {Ct : ℝ≥0}
           ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) (yG n) ≤ v →
       Cg * R n < (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
           ((htl n).trans (htK n)) le_rfl).flow.scalar v x →
-      GuardKX ((((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
+      ScalarBackwardTimeGuard ((((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
           ((htl n).trans (htK n)) le_rfl).flow.scalar (t n)) (Cg * R n) Ct (t n) v x →
       |derivWithin (fun w => (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
           ((htl n).trans (htK n)) le_rfl).flow.scalar w x) (Iic v) v| ≤
@@ -596,7 +596,7 @@ theorem hderTG_of_hgood_witness {Cg β Rad : ℝ} {Ct : ℝ≥0}
       x'' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) yk (Rad / Real.sqrt (R n)) →
       (K n).toHistory.time k < v' →
       Cg * R n < metricScalarAt ((K n).toHistory.stageMetric k v') x'' →
-      GuardKX (metricScalarAt ((K n).toHistory.stageMetric k (σ n))) (Cg * R n) Ct
+      ScalarBackwardTimeGuard (metricScalarAt ((K n).toHistory.stageMetric k (σ n))) (Cg * R n) Ct
         (σ n) v' x'' →
       riemannianEDistOf ((K n).toHistory.stageMetric k v') ((seedTrace n).point k h1' h2') x'' ≤
         riemannianEDistOf
@@ -618,7 +618,7 @@ theorem hderTG_of_hgood_witness {Cg β Rad : ℝ} {Ct : ℝ≥0}
       (Fin.last (K n).eventCount) v') x := by
     rw [hsm]
     exact hRx
-  have hg' : GuardKX (metricScalarAt ((K n).toHistory.stageMetric
+  have hg' : ScalarBackwardTimeGuard (metricScalarAt ((K n).toHistory.stageMetric
       (Fin.last (K n).eventCount) (σ n))) (Cg * R n) Ct (σ n) v' x := by
     rw [hsm, hσ n]
     exact hg
@@ -647,7 +647,7 @@ theorem hderTG_of_hgood_witness {Cg β Rad : ℝ} {Ct : ℝ≥0}
   simp only [hsm] at hres
   exact hres
 
-theorem hderTG_seq {Cg β : ℝ} {Ct : ℝ≥0} (K : ℕ → RetainedCoreHistory.{u})
+theorem eventually_scalar_derivWithin_bound_on_terminal_slab {Cg β : ℝ} {Ct : ℝ≥0} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
     {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
@@ -673,7 +673,7 @@ theorem hderTG_seq {Cg β : ℝ} {Ct : ℝ≥0} (K : ℕ → RetainedCoreHistory
           (K n).toHistory.time ((K n).toHistory.activeStage (σ n)) < s →
           Cg * R n < metricScalarAt
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s) x →
-          GuardKX
+          ScalarBackwardTimeGuard
             (metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)))
             (Cg * R n) Ct (σ n) s x →
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s)
@@ -696,7 +696,7 @@ theorem hderTG_seq {Cg β : ℝ} {Ct : ℝ≥0} (K : ℕ → RetainedCoreHistory
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) (yG n) ≤ v →
         Cg * R n < (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
             ((htl n).trans (htK n)) le_rfl).flow.scalar v x →
-        GuardKX ((((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
+        ScalarBackwardTimeGuard ((((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n)) (Cg * R n) Ct (t n) v x →
         |derivWithin (fun w => (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
             ((htl n).trans (htK n)) le_rfl).flow.scalar w x) (Iic v) v| ≤
@@ -707,7 +707,7 @@ theorem hderTG_seq {Cg β : ℝ} {Ct : ℝ≥0} (K : ℕ → RetainedCoreHistory
   have hL1 : 1 ≤ L n := (le_max_right β 1).trans hLn
   have hβL : β ≤ L n ^ 2 := by nlinarith [le_max_left β 1]
   have hdiv : β / R n ≤ L n ^ 2 / R n := div_le_div_of_nonneg_right hβL (hRpos n).le
-  exact hderTG_of_hgood_witness K hgood htl htK hσ hyG hRn n ha (by linarith) hW
+  exact scalar_derivWithin_bound_on_terminal_slab_of_hgood_witness K hgood htl htK hσ hyG hRn n ha (by linarith) hW
 
 theorem topAnchorInputsGuarded_of_pickedBall {β : ℝ} (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
@@ -782,14 +782,14 @@ theorem topAnchorInputsGuarded_of_pickedBall {β : ℝ} (hβ : β ≤ 1 / 2)
         ∀ v ∈ Ioo ((K n).time (Fin.last (K n).eventCount)) (t n),
         t n - β / (G n).flow.scalar (t n) (yG n) ≤ v →
         qthr n < (G n).flow.scalar v x →
-        GuardKX ((G n).flow.scalar (t n)) (qthr n) Ctime (t n) v x →
+        ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) (qthr n) Ctime (t n) v x →
         |derivWithin (fun w => (G n).flow.scalar w x) (Iic v) v| ≤
           Ctime * (G n).flow.scalar v x ^ 2) :
     TopAnchorInputsGuarded β (fun n => (K n).prefixAt (Fin.last (K n).eventCount))
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
       (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl)
-      (fun n => (K n).final_initial ((htl n).trans (htK n))) t yG := by
+      (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) t yG := by
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
   obtain ⟨hDlim, hDrad, hord, hacc, hθ⟩ := selectionSchedule_no hβ hpar hθcap
@@ -816,10 +816,10 @@ theorem topAnchorInputsGuarded_of_pickedBall {β : ℝ} (hβ : β ≤ 1 / 2)
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl) (s := fun n => (K n).horizon) (y := yG)
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
     records hcan hscale0 hRlim hRt (hT₀ β) hDlim hDrad hord hacc hθ hnot ?_
   refine hlocalGuarded (fun n => (K n).prefixAt_time_last _)
-    (fun n => (K n).final_initial ((htl n).trans (htK n))) hε hκ hphi hpin
+    (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) hε hκ hphi hpin
     hqthr hradii (fun Rad => (hpb Rad).mono fun n h => ⟨h.1, h.2.1⟩)
     (fun Rad => (hpb Rad).mono fun n h => ?_) hderE hderT
   exact (K n).tested_noncollapse ((htl n).trans (htK n))
@@ -893,7 +893,7 @@ theorem topAnchorInputsGuarded_of_hgood {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤
           (K n).toHistory.time ((K n).toHistory.activeStage (σ n)) < s →
           Cg * R n < metricScalarAt
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s) x →
-          GuardKX
+          ScalarBackwardTimeGuard
             (metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)))
             (Cg * R n) ((Ctime + Ctg + 1 : ℝ≥0) : ℝ) (σ n) s x →
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s)
@@ -926,7 +926,7 @@ theorem topAnchorInputsGuarded_of_hgood {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
       (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl)
-      (fun n => (K n).final_initial ((htl n).trans (htK n))) t yG := by
+      (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) t yG := by
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
   have hRlim' : Tendsto (fun n => (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -944,7 +944,7 @@ theorem topAnchorInputsGuarded_of_hgood {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤
         ((htl n).trans (htK n)) le_rfl) (y := yG) hslabSel Rad).mono
       fun _ h j first hf z hz B v hv hvw hRv =>
         le_add_coe_mul_sq (le_add_coe_mul_sq (h j first hf z hz B v hv hvw hRv)))
-    (fun Rad => (hderTG_seq K hgood htl htK hσ hyG hRn hR hβ0 hwin hL hseedG
+    (fun Rad => (eventually_scalar_derivWithin_bound_on_terminal_slab K hgood htl htK hσ hyG hRn hR hβ0 hwin hL hseedG
       Rad).mono fun _ h x hx v hv hvw hRv hg =>
         le_add_coe_mul_sq (le_add_coe_mul_sq' (h x hx v hv hvw hRv hg)))
   refine hradii.congr fun n => ?_
@@ -1044,7 +1044,7 @@ theorem hdistW_finalSlab_guarded :
           (Kh n).time ((Kh n).activeStage (σ n)) < s →
           Cg * R n < metricScalarAt
             ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) x →
-          GuardKX
+          ScalarBackwardTimeGuard
             (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)))
             (Cg * R n) ((Ctime + Ctg + 1 : ℝ≥0) : ℝ) (σ n) s x →
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s)

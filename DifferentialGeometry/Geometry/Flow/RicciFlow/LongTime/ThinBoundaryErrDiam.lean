@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureBridg
 import DifferentialGeometry.Geometry.Collapse.ThinBoundary
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricTransfer
 import DifferentialGeometry.Geometry.Collapse.ThinBoundaryNaturalityFull
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryProducerBase
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryCuspLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelDiam
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

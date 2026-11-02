@@ -30,8 +30,8 @@ private local instance s16gWindowSigmaCompact (D : ℝ) : SigmaCompactSpace (sta
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
 theorem isPreconnected_frontier_of_forall_ne_neck {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {x : M}
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
     (W : SpatialCanonicalWitness g eps C1 C2 x) (h : ∀ n, W.alternative ≠ .neck n) :
     IsPreconnected (frontier W.domain.carrier) := by
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
@@ -46,8 +46,8 @@ theorem isPreconnected_frontier_of_forall_ne_neck {M : Type u} [TopologicalSpace
     exact isPreconnected_empty
 
 theorem canonicalWitness_toSpatial_ne_neck {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (K : CanonicalWitness S eps C1 C2 x t) (hK : ¬ ∃ data, K.alternative = .neck data) :
     ∀ n, K.toSpatial.alternative ≠ .neck n := by
   intro n hn
@@ -297,7 +297,7 @@ theorem exists_birth {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       (y := y) hyz (by rw [htT]; exact hkt.le) (by rw [htT]; exact hts)
       (by rw [htT]; exact hdepth)
     rwa [htT] at h
-  have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace I3 v),
+  have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace ThreeSpaceModel v),
       (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow D)).inner v w w ≤
         (S.base.metric T).inner v w w := fun v w =>
     (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ v

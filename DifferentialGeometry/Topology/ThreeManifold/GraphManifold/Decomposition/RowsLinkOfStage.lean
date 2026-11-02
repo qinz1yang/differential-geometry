@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRowsLink74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsDecompositionLink
 import DifferentialGeometry.Topology.Fiber.Preimage
 
 set_option autoImplicit false
@@ -27,13 +27,13 @@ def EdgeLinkU (ψ : X ≃ W.Carrier) (P : EdgeBundle W) (q : X → Bs) (Hs : X �
     (∀ c, P.rim c = ψ '' (U ∩ {p | q p = ι c ∧ Hs p = lvl})) ∧
     P.edgePiece = ψ '' edgeSet
 
-structure StageIdentU {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k) (q : X → Bs)
+structure StageIdentU {k : ℕ} (ψ : X ≃ W.Carrier) (Q : SmoothSubmersion W k) (q : X → Bs)
     (ι : Q.Base → Bs) (U : Set X) : Prop where
   emb : Topology.IsEmbedding ι
   proj_eq : ∀ x : Q.parent, ι (Q.proj x) = q (ψ.symm x)
   parent_eq : (Q.parent : Set W.Carrier) = ψ '' U
 
-theorem stageSetU {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q : X → Bs}
+theorem stageSetU {k : ℕ} {ψ : X ≃ W.Carrier} {Q : SmoothSubmersion W k} {q : X → Bs}
     {ι : Q.Base → Bs} {U : Set X} (h : StageIdentU ψ Q q ι U) (S : Set Q.Base) :
     {x | ∃ hx : x ∈ Q.parent, Q.proj ⟨x, hx⟩ ∈ S} = ψ '' (U ∩ q ⁻¹' (ι '' S)) := by
   exact preimage_subtype_eq_image_inter_preimage_of_isEmbedding (psi := ψ) (P := Q.parent)
@@ -41,11 +41,11 @@ theorem stageSetU {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q : X 
 
 section Edge
 
-variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A} {Rw : Rows W E} {q : X → Bs} {ι : A.edge.Base → Bs}
+variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+  {D : CutChoice A} {Rw : Rows W E} {q : X → Bs} {ι : A.edge.Base → Bs}
   {Hs : X → ℝ} {Vc Cc : Set Bs} {lvl : ℝ} {U : Set X}
 
-theorem edgeSetWU_of_stage (hid : StageIdentU ψ A.edge.toStageProj74 q ι U)
+theorem edgeSetU_of_stage (hid : StageIdentU ψ A.edge.toSmoothSubmersion q ι U)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x)) (hlvl : A.edge.level = lvl)
     (hC : ι '' D.C₂ = Cc) : D.edgeSet = ψ '' (U ∩ (q ⁻¹' Cc ∩ {p | Hs p ≤ lvl})) := by
   ext x
@@ -81,8 +81,8 @@ theorem edgeSetWU_of_stage (hid : StageIdentU ψ A.edge.toStageProj74 q ι U)
       rw [h3, hlvl]
       exact hh
 
-theorem edgeLevelSetU (L : EdgeLink74 A D Rw)
-    (hid : StageIdentU ψ A.edge.toStageProj74 q ι U)
+theorem edgeLevelSetU (L : RowsEdgeLink A D Rw)
+    (hid : StageIdentU ψ A.edge.toSmoothSubmersion q ι U)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x))
     (hV : ι '' (D.edgeBaseOpen : Set A.edge.Base) = Vc) (hlvl : A.edge.level = lvl) :
     ∃ ι' : Rw.edge.Base → Bs, Topology.IsEmbedding ι' ∧ range ι' = Vc ∧
@@ -142,8 +142,8 @@ theorem edgeLevelSetU (L : EdgeLink74 A D Rw)
     simp only [Equiv.symm_apply_apply] at hx5
     exact ⟨⟨ψ p, hmem⟩, ⟨by rw [hx5.1]; exact hP, by rw [hx5.2]; exact hφ⟩, rfl⟩
 
-theorem edgeLinkU_of_stage (L : EdgeLink74 A D Rw)
-    (hid : StageIdentU ψ A.edge.toStageProj74 q ι U)
+theorem edgeLinkU_of_stage (L : RowsEdgeLink A D Rw)
+    (hid : StageIdentU ψ A.edge.toSmoothSubmersion q ι U)
     (hH : ∀ x : A.edge.parent, A.edge.height x = Hs (ψ.symm x))
     (hV : ι '' (D.edgeBaseOpen : Set A.edge.Base) = Vc) (hlvl : A.edge.level = lvl)
     (hC : ι '' D.C₂ = Cc) (hCV : Cc ⊆ Vc) {edgeSetc : Set X}

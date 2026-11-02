@@ -68,24 +68,24 @@ theorem edgeGraph_full {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
         ∀ i ∈ P.edge.centres,
-          ∃ sgn c : CGPTag P.toLocalChartFamily P.zero → ℝ, (∀ t, |sgn t| ≤ 1) ∧
+          ∃ sgn c : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ, (∀ t, |sgn t| ≤ 1) ∧
             ContDiff ℝ ∞ (egpModelGraph P.toLocalChartFamily P.zero i sgn c) ∧
             (∀ a, ‖fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c) a‖ ≤
                 egpGraphConst ∧
               ‖fderiv ℝ (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)) a‖ ≤
                 egpGraphConst) ∧
             (∀ a v : ℝ, ‖v‖ ≤ ‖fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c) a v‖) ∧
-            (∀ a, blockRestrict (cgpQ2Tags P.toLocalChartFamily P.zero)
+            (∀ a, blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
               (egpModelGraph P.toLocalChartFamily P.zero i sgn c a) =
                 egpModelGraph P.toLocalChartFamily P.zero i sgn c a) ∧
             ∀ x ∈ ball i (100 * Δ * ρ i), |P.edge.coord i x| ≤ 8 * Δ →
               cgpHeight P.toLocalChartFamily x ≤ 8 * Δ →
               ‖(ρ i)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero
-                  (cgpQ2Tags P.toLocalChartFamily P.zero) x -
+                  (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) x -
                 egpModelGraph P.toLocalChartFamily P.zero i sgn c (P.edge.coord i x)‖ < eg ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
                 ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                    (cgpQ2Tags P.toLocalChartFamily P.zero)) x w -
+                    (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) x w -
                   fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)
                     (P.edge.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w)‖ < eg := by
   obtain ⟨Lc, η₀, hLc, hη₀, h6⟩ := exists_edge_graph_comparison hΔ hβ₂ hβ₂1 heg heg1
@@ -93,9 +93,9 @@ theorem edgeGraph_full {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr i hi
   obtain ⟨sgn, c, hsgn, hEG⟩ := h6 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
-    εr e T V vs ζ Λz P.toLocalChartPacketsRVZ hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs
+    εr e T V vs ζ Λz P.toLocalChartAtlasWithSlimValueAndZeroShell hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs
     he hT hTz hζ0 hζθ hζL hεr i hi
-  obtain ⟨hsm, -, hQ, hbd⟩ := edgeGraph_model P.toLocalChartPacketsR hΛ hΔ hLΛ hμ hτ he hT hi sgn c
+  obtain ⟨hsm, -, hQ, hbd⟩ := edgeGraph_model P.toLocalChartAtlasWithResidual hΛ hΔ hLΛ hμ hτ he hT hi sgn c
     hsgn
   exact ⟨sgn, c, hsgn, hsm, hbd,
     fun a v => egpModelGraph_lower_bound P.toLocalChartFamily P.zero hi sgn c a v, hQ, hEG⟩

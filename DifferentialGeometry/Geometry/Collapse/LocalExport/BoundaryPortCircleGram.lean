@@ -30,25 +30,25 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricNG_C14KA2_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNG_C14KA2_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCG_C14KA2_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem circleAdapted_gram_lower_local
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hβ : β 2 ≤ 1 / 10000000) {j : X} (hj : j ∈ P.circle.centres) {x : X}
     (hx : x ∈ ball j (200 * ρ j)) (ξ : ℝ²) (hξ : ‖ξ‖ = 1) :
@@ -195,7 +195,7 @@ theorem circleAdapted_gram_lower_local
     _ < γ + β 2 := add_lt_add_of_lt_of_le hT' (hkey.trans hsmall)
 
 theorem circleAdapted_gram_upper_local
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hγ : 0 ≤ γ) {j : X} (hj : j ∈ P.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j))
     (w : TangentSpace 𝓘(ℝ, E3) x) :

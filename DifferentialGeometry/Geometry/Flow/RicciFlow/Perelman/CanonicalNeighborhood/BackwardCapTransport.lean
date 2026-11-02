@@ -33,11 +33,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem tendsto_original_base_scalar_of_backward_comparisons
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval)
     (hscalar : Sm.scalar 0 P.basepoint = 1) (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
       Nonempty (MetricComparisonOn Sm.base.metric
@@ -74,12 +74,12 @@ theorem tendsto_original_base_scalar_of_backward_comparisons
   simpa only [heq, hscalar] using hlim
 
 theorem eventually_original_image_depth_of_backward_comparisons
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
     (hscalar : Sm.scalar 0 P.basepoint = 1) (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
@@ -179,12 +179,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem CanonicalWitness.eventually_image_ball_sandwich_of_backward_comparisons
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval)
     (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
     (hscalar : Sm.scalar 0 P.basepoint = 1) (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
@@ -315,11 +315,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem CanonicalWitness.eventually_image_scalar_bounds_of_backward_comparisons
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval)
     (hscalar : Sm.scalar 0 P.basepoint = 1) (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
       Nonempty (MetricComparisonOn Sm.base.metric
@@ -359,7 +359,7 @@ theorem CanonicalWitness.eventually_image_scalar_bounds_of_backward_comparisons
     ((tendsto_order.1 hlim).2 2 (by norm_num)).mono fun _ hi => hi.le
   filter_upwards [hlow, hup, eventually_ge_atTop N, hcompare _ hUc 2 eta heta] with i hli hui hi hci
   obtain ⟨cmp⟩ := hci
-  let _ : IsManifold I3 1 F.M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 F.M := IsManifold.of_le (n := ∞) (by decide)
   intro y hy
   have hrm : normSq0S (Sm.base.metric 0) y 4 (metricRm04At (Sm.base.metric 0) y) ≤ C2 ^ 2 := by
     have hh := K.rm_bound y hy
@@ -376,7 +376,7 @@ theorem CanonicalWitness.eventually_image_scalar_bounds_of_backward_comparisons
     rw [show Module.finrank ℝ ThreeSpace = 3 from by simp [ThreeSpace]] at hric
     norm_num only at hric
     nlinarith
-  have hRic (v w : TangentSpace I3 y) : |ricciTensor (Sm.base.metric 0) y v w| ≤
+  have hRic (v w : TangentSpace ThreeSpaceModel y) : |ricciTensor (Sm.base.metric 0) y v w| ≤
       (9 * C2) * Real.sqrt ((Sm.base.metric 0).inner y v v) *
         Real.sqrt ((Sm.base.metric 0).inner y w w) := by
     have hh := abs_apply_le_norm0S (Sm.base.metric 0) y 2
@@ -428,11 +428,11 @@ theorem CanonicalWitness.eventually_image_scalar_bounds_of_backward_comparisons
     nlinarith only [hh, hhi]
 
 theorem CanonicalWitness.eventually_image_volume_lower_bound_of_backward_comparisons
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval)
     (hscalar : Sm.scalar 0 P.basepoint = 1) (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
       Nonempty (MetricComparisonOn Sm.base.metric
@@ -444,7 +444,7 @@ theorem CanonicalWitness.eventually_image_volume_lower_bound_of_backward_compari
     ∀ᶠ i in atTop,
       ENNReal.ofReal ((16 * C2)⁻¹ / (F.S.scalar (-tau (rho i)) (q (rho i)) *
         Real.sqrt (F.S.scalar (-tau (rho i)) (q (rho i))))) ≤
-      riemannianVolumeMeasure I3 F.M (F.S.base.metric (-tau (rho i))) (Phi.map i '' K.domain.carrier) := by
+      riemannianVolumeMeasure ThreeSpaceModel F.M (F.S.base.metric (-tau (rho i))) (Phi.map i '' K.domain.carrier) := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   let _ : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace ThreeSpace P.M
   let _ : RegularSpace P.M := inferInstance
@@ -456,7 +456,7 @@ theorem CanonicalWitness.eventually_image_volume_lower_bound_of_backward_compari
   have hlow : ∀ᶠ i in atTop, (1 / 2 : ℝ) ≤ (tau (rho i) + b) * F.S.scalar (-tau (rho i)) (q (rho i)) :=
     ((tendsto_order.1 hlim).1 (1 / 2) (by norm_num)).mono fun _ hi => hi.le
   have hmodel : ENNReal.ofReal (C2⁻¹ / ((1 : ℝ) * Real.sqrt 1)) ≤
-      riemannianVolumeMeasure I3 P.M (Sm.base.metric 0) K.domain.carrier := by
+      riemannianVolumeMeasure ThreeSpaceModel P.M (Sm.base.metric 0) K.domain.carrier := by
     simpa only [hscalar] using K.volume hv
   filter_upwards [hlow, eventually_ge_atTop N, hcompare _ hUc 0 (1 / 2) (by norm_num)] with i hli hi hci
   obtain ⟨cmp⟩ := hci
@@ -482,7 +482,7 @@ theorem CanonicalWitness.eventually_image_volume_lower_bound_of_backward_compari
       mul_le_mul_of_nonneg_right hroot (inv_nonneg.mpr hC2.le)
   have hge' : ENNReal.ofReal ((4 * C2)⁻¹ /
       ((tau (rho i) + b)⁻¹ * Real.sqrt (tau (rho i) + b)⁻¹)) ≤
-      riemannianVolumeMeasure I3 F.M (F.S.base.metric (-tau (rho i))) (Phi.map i '' K.domain.carrier) :=
+      riemannianVolumeMeasure ThreeSpaceModel F.M (F.S.base.metric (-tau (rho i))) (Phi.map i '' K.domain.carrier) :=
     (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hconst
       (mul_nonneg (inv_pos.mpr (hsigma i)).le (Real.sqrt_nonneg _)))).trans hge
   have hQ : 0 < F.S.scalar (-tau (rho i)) (q (rho i)) := by nlinarith [hsigma i]
@@ -544,12 +544,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem CanonicalWitness.exists_eventually_image_cap_witness_of_backward_comparisons
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval)
     (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
     (hscalar : Sm.scalar 0 P.basepoint = 1) (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,

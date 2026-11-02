@@ -15,15 +15,15 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem norm_le_add_of_quad_edist
-    (g : SmoothRiemannianMetric I3 (EuclideanSpace ℝ (Fin 3))) {c : ℝ} (hc : 0 < c)
-    (hu : ∀ (x : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace I3 x),
+    (g : SmoothRiemannianMetric ThreeSpaceModel (EuclideanSpace ℝ (Fin 3))) {c : ℝ} (hc : 0 < c)
+    (hu : ∀ (x : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace ThreeSpaceModel x),
       StandardCap.metric.inner x v v ≤ c * g.inner x v v)
     {z y : EuclideanSpace ℝ (Fin 3)} {a : ℝ} (ha : 0 ≤ a)
-    (hzy : riemannianEDistOf (I := I3) g z y ≤ ENNReal.ofReal a) :
+    (hzy : riemannianEDistOf (I := ThreeSpaceModel) g z y ≤ ENNReal.ofReal a) :
     ‖y‖ ≤ ‖z‖ + Real.sqrt c * a := by
-  have hcap := edistOf_le_of_quad (I := I3) g StandardCap.metric hc hu z y
+  have hcap := edistOf_le_of_quad (I := ThreeSpaceModel) g StandardCap.metric hc hu z y
   have hrad := StandardCap.radial_difference_le_edist z y
-  have hmul : riemannianEDistOf (I := I3) StandardCap.metric z y ≤
+  have hmul : riemannianEDistOf (I := ThreeSpaceModel) StandardCap.metric z y ≤
       ENNReal.ofReal (Real.sqrt c * a) := by
     refine hcap.trans ?_
     rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]

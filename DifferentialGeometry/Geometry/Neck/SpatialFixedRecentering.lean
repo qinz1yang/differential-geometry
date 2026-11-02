@@ -28,8 +28,8 @@ open DifferentialGeometry.Geometry.Curvature Surgery.Topology
 open DifferentialGeometry.Geometry.Metric
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {p : M} {eps alpha a : ℝ}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps alpha a : ℝ}
 
 theorem SpatialNeck.exists_at_coordinate_of_tolerance
     (nk : SpatialNeck g eps p) (hsmall : alpha < 1 / 11)
@@ -37,7 +37,7 @@ theorem SpatialNeck.exists_at_coordinate_of_tolerance
     (hshift : |a| * eps ≤ 1 / 2) :
     ∃ out : SpatialNeck g alpha (nk.map (u, a)), out.center = u ∧
       out.map = partialDiffeomorphTransMixed
-        (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
+        (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
         nk.map := by
   have heps : eps < 1 := by linarith [nk.eps_small]
   have htwice : 2 * eps ≤ alpha := by linarith [nk.eps_pos]
@@ -71,7 +71,7 @@ theorem SpatialNeck.exists_at_coordinate
     (hreserve : 13000 * eps ≤ alpha) (u : Sphere 2) (ha : |a| ≤ 4) :
     ∃ out : SpatialNeck g alpha (nk.map (u, a)), out.center = u ∧
       out.map = partialDiffeomorphTransMixed
-        (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
+        (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
         nk.map := by
   apply nk.exists_at_coordinate_of_tolerance hsmall hreserve u
   have hmul := mul_le_mul_of_nonneg_right ha nk.eps_pos.le
@@ -83,7 +83,7 @@ theorem SpatialNeck.exists_at_coordinate_mul
     13000 * eps < 1 / 11 ∧
       ∃ out : SpatialNeck g (13000 * eps) (nk.map (u, a)), out.center = u ∧
         out.map = partialDiffeomorphTransMixed
-          (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2)
+          (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2)
             a 1 (by norm_num)).toPartialDiffeomorph
           nk.map := by
   have hsmall : 13000 * eps < 1 / 11 := by linarith
@@ -94,7 +94,7 @@ theorem SpatialNeck.translated_map_apply
     (nk : SpatialNeck g eps p) (u : Sphere 2)
     (out : SpatialNeck g alpha (nk.map (u, a)))
     (hmap : out.map = partialDiffeomorphTransMixed
-      (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
+      (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
       nk.map) (v : Sphere 2) (t : ℝ) :
     out.map (v, t) = nk.map (v, a + t) := by
   rw [hmap]
@@ -111,10 +111,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_spatial_neck_at_limit_of_tendsto_centers
-    (g : SmoothRiemannianMetric I3 M) {ι : Type*} {l : Filter ι} [l.NeBot]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {ι : Type*} {l : Filter ι} [l.NeBot]
     {x : ι → M} {p : M} (hx : Tendsto x l (𝓝 p))
     {eps alpha : ℝ} (hsmall : alpha < 1 / 11) (hreserve : 13000 * eps ≤ alpha)
     (hnecks : ∀ᶠ n in l, Nonempty (SpatialNeck g eps (x n))) :

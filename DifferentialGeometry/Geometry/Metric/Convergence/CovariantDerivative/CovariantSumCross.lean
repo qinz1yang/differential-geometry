@@ -163,7 +163,7 @@ theorem Dtower_nonneg (n : ℕ) {q : ℝ} (hq : 0 ≤ q) (r : ℕ) {Racc : ℕ �
       simp only [Dtower]; linarith
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem iterCovG1_le
+theorem sqrt_normSq_iterCov_le_of_metricUniformEquivalent
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) r)
@@ -300,7 +300,7 @@ private theorem telescoping_covariant_derivative_difference_accumulation_one (g�
   rw [hunfold, show telescAccum (I := I) g₁ g₂ r T 0 = 0 from rfl, covariant_derivative_step_zero, zero_add]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem iterCovG1_two
+theorem sqrt_normSq_iterCov_two_le_of_metricUniformEquivalent
     [I.Boundaryless] [CompactSpace M]
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     (T : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
@@ -327,7 +327,7 @@ theorem iterCovG1_two
   have hL''nn : (0 : ℝ) ≤ Λ'' := le_trans (Real.sqrt_nonneg _) (hJet2 x hx)
   have hCA_nn : (0 : ℝ) ≤ (r : ℝ) * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ (r + 2)) *
       (3 / 2 * Λ ^ 4 * (Λ'' + Λ * Λ' ^ 2) + (3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ')) := by positivity
-  refine iterCovG1_le (I := I) g₁ g₂ r T x
+  refine sqrt_normSq_iterCov_le_of_metricUniformEquivalent (I := I) g₁ g₂ r T x
     (fun m => if m = 1 then
       (r : ℝ) * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ (r + 2)) *
         (3 / 2 * Λ ^ 4 * (Λ'' + Λ * Λ' ^ 2) + (3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ'))

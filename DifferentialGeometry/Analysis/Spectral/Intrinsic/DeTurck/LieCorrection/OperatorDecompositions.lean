@@ -51,7 +51,7 @@ theorem lieCorrectionZeroVectorBundle_eq_field (g₀ g₁ : SmoothRiemannianMetr
   intro x
   apply ContinuousLinearMap.ext
   intro D
-  change lieCorrectionZeroVBFib (I := I) g₀ g₁ x D = _
+  change lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x D = _
   exact (lieCorrectionZero_vb_fiber (I := I) (M := M) g₀ g₁ x D).symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

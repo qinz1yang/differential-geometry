@@ -93,7 +93,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
-theorem A12_compatible_common_flows (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_compatible_common_flows (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) (ρ τ K : ℕ → ℝ)
     (h : ∀ k, H.isTracedRegion t p (ρ k) (τ k) (K k)) :
     ∃ (a : ℕ → Icc (0 : ℝ) H.horizon) (hat : ∀ k, a k ≤ t), (∀ k, (a k).val = t.val - τ k) ∧
@@ -118,7 +118,7 @@ theorem A12_compatible_common_flows (H : ObservedHistory.{u}) (t : Icc (0 : ℝ)
   exact H.restrictOpenOfSubset_eq_of_backward_maps (hat k) (hat l) (f k) (hf k) (hcross k)
     (hlast k) (f l) (hf l) (hcross l) (hlast l) _ _ (hmetric k) (hmetric l) v hv
 
-theorem A12_eventually_compatible_common_flows (H : ℕ → ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.eventually_compatible_common_flows (H : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) (p : ∀ n, ((H n).stageAt (t n)).Carrier)
     (ρ τ K : ℕ → ℝ)
     (h : ∀ k, ∀ᶠ n in atTop, (H n).isTracedRegion (t n) (p n) (ρ k) (τ k) (K k)) :

@@ -54,25 +54,25 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricNA_C14KA_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNA_C14KA_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCA_C14KA_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem active_support_packet
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem active_support_ncard_sum_le_and_local_geometry
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -83,7 +83,7 @@ theorem active_support_packet
         (tsupport (P.slim.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard +
       {j | j ∈ P.edgeB.centres ∧
         (tsupport (P.edgeB.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard +
-      (zeroMeetingList_BAUGP P.zero p 10).ncard ≤ fc07ActiveBound ∧
+      (zeroMeetingList_BAUGP P.zero p 10).ncard ≤ activeSupportBound ∧
     (∀ j ∈ P.circle.centres, (tsupport (P.circle.cutoff j) ∩ ball p (10 * ρ p)).Nonempty →
       ρ j / ρ p ∈ Icc (1 / 2) 2 ∧ dist j p ≤ (10 + 2 * 102) * ρ p ∧
         ball p (10 * ρ p) ⊆ ball j ((102 + 4 * 10) * ρ j) ∧
@@ -139,7 +139,7 @@ theorem active_support_packet
   unfold bdSlimList at hslim
   unfold bdEdgeBList at hedge
   refine ⟨?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_, ?_, hzero.2⟩
-  · unfold fc07ActiveBound
+  · unfold activeSupportBound
     linarith only [hcirc, hslim, hedge, hz']
   · exact P.circle_support_scale_buffer hΛ hj (R := 10) (by norm_num)
       (by rw [max_eq_right (by norm_num)]; linarith only [hLΛ, hΛΔ]) (by norm_num) hmeet

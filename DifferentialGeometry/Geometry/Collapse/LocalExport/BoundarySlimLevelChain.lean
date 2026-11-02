@@ -53,13 +53,13 @@ theorem isOpen_slimY (j : S.SlimIdx) : IsOpen (S.slimY j) := by
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem slim_adjusted_contMDiff (j : S.SlimIdx) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞
@@ -134,7 +134,7 @@ theorem exists_slimKappa_comp_stageMap_deriv_close (hc : c 2 < 1 / 1000) :
       fun x : W.pieceInterior ⊤ => S.slimKappa j (C.toChain.stage (2 : Fin 3).succ x.val) :=
     funext fun x => C.slimKappa_stageMap_two j x.val
   have hE : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.stage (2 : Fin 3).succ) q.val :=
     ((C.stage_smooth (2 : Fin 3).succ) q.val).mdifferentiableAt (by simp)
   have hκE : MDifferentiableAt W.model 𝓘(ℝ, ℝ)
@@ -181,6 +181,6 @@ theorem exists_slimKappa_comp_stageMap_deriv_close (hc : c 2 < 1 / 1000) :
     _ = _ := congrArg norm (map_sub _ _ _).symm
     _ ≤ _ := hmain
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

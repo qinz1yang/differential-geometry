@@ -16,11 +16,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem arbitrary_high_curvature_blowup [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle I3 M)] {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    [T2Space (TangentBundle ThreeSpaceModel M)] {T : ℝ} (hT : 0 < T)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ (x : ℕ → M) (t : ℕ → ℝ),
       (∀ i, t i ∈ Set.Ico 0 T) →

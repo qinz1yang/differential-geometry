@@ -254,7 +254,7 @@ structure IsSmoothSolutionOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) : Prop where
   isSolution : IsSolutionOn (I := I) S
-  scalarSTCont : ScalarSTContOn (I := I) (M := M) S
+  scalarContinuousOn : ScalarContinuousOn (I := I) (M := M) S
   scalarRegular : CanonicalScalarRegularOn (I := I) (M := M) S
   ricciRegular : CanonicalRicciRegularOn (I := I) (M := M) S
   scalarEvolution : ∀
@@ -327,8 +327,8 @@ theorem scalarCont
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
-    ScalarSTContOn (I := I) (M := M) S :=
-  hS.scalarSTCont
+    ScalarContinuousOn (I := I) (M := M) S :=
+  hS.scalarContinuousOn
 
 omit [SigmaCompactSpace M] in
 theorem scalarRegularity
@@ -460,7 +460,7 @@ theorem ricci_heat_mc
         (M := M) 3 (S.base.connection t) (nablaA t) (nabla2A t))
     (hdu : forall t,
       DifferentialGeometry.Geometry.Operator.DuFieldRealizes (I := I)
-        (fun y : M => DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (S.base.metric t) y
+        (fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.base.metric t) y
           (A t y))
         (du t))
     (hHess : forall t x,

@@ -40,7 +40,7 @@ private def secondCovDerivChartGlobalGradCorrectionCoeff
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
   fun y =>
     (if m = l then
-      secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y
+      secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y
      else 0) +
     (if m = k then
       covDerivLowerOrderCoeff (I := I) (M := M) g r s α l Idx I' Jdx J' y
@@ -55,7 +55,7 @@ private def secondCovDerivChartGlobalValueCorrectionCoeff
     (J' : Fin s → Fin (Module.finrank ℝ E)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
   fun y =>
-    secondCovDerivLOValueCoeff (I := I) (M := M) g r s α k l Idx I' Jdx J' y +
+    secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α k l Idx I' Jdx J' y +
     ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
           (Fin s → Fin (Module.finrank ℝ E)),
       covDerivLowerOrderCoeff (I := I) (M := M) g r s α l Idx p.1 Jdx p.2 y *
@@ -79,12 +79,12 @@ private lemma GlobalCorrection_eu_contDiffOn
   have h1 : ContDiffOn ℝ ∞
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         if m = l then
-          secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y
+          secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y
         else 0)
       (chartTargetEuclid (I := I) (M := M) α) := by
     by_cases h : m = l
     · simp only [h, ite_true]
-      exact secondCovDerivLO_gradCoeff_contDiffOn
+      exact secondCovDerivLowerOrderGradCoeff_contDiffOn
         (I := I) (M := M) g r s α k Idx I' Jdx J'
     · simp only [h, ite_false]
       exact contDiffOn_const
@@ -117,9 +117,9 @@ private lemma GlobalCorrection0_eu_contDiffOn
   classical
   unfold secondCovDerivChartGlobalValueCorrectionCoeff
   have h1 : ContDiffOn ℝ ∞
-      (secondCovDerivLOValueCoeff (I := I) (M := M) g r s α k l Idx I' Jdx J')
+      (secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α k l Idx I' Jdx J')
       (chartTargetEuclid (I := I) (M := M) α) :=
-    secondCovDerivLO_valueCoeff_contDiffOn
+    secondCovDerivLowerOrderValueCoeff_contDiffOn
       (I := I) (M := M) g r s α k l Idx I' Jdx J'
   have h2 : ContDiffOn ℝ ∞
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
@@ -579,12 +579,12 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
     have hSecVal_rewrite :
         (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
                 (Fin s → Fin (Module.finrank ℝ E)),
-          secondCovDerivLOValueCoeff (I := I) (M := M) g r s α k l
+          secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α k l
               Idx p.1 Jdx p.2 y *
             rawComponentEuclid (I := I) (M := M) g r s α T₀ p.1 p.2 y) =
         ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-          secondCovDerivLOValueCoeff (I := I) (M := M) g r s α k l
+          secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α k l
               Idx p.1 Jdx p.2 y *
             chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α p.1 p.2) y := by
@@ -593,13 +593,13 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
     have hSecGrad_rewrite :
         (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
                 (Fin s → Fin (Module.finrank ℝ E)),
-          secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k
+          secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k
               Idx p.1 Jdx p.2 y *
             euclidPartial (E := E) l
               (rawComponentEuclid (I := I) (M := M) g r s α T₀ p.1 p.2) y) =
         ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-          secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k
+          secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k
               Idx p.1 Jdx p.2 y *
             euclidPartial (E := E) l
               (chartPushedRaw I α
@@ -615,7 +615,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
             euclidPartial (E := E) m
               (chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y) =
-          secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y *
+          secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y *
             euclidPartial (E := E) l
               (chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y +
@@ -631,7 +631,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
               (chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y =
           (if m = l then
-            secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y
+            secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y
           else 0) *
             euclidPartial (E := E) m
               (chartPushedRaw I α
@@ -650,12 +650,12 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
       have hFirstSum :
           (∑ m : Fin (Module.finrank ℝ E),
             (if m = l then
-              secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y
+              secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y
             else 0) *
               euclidPartial (E := E) m
                 (chartPushedRaw I α
                   (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y) =
-          secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y *
+          secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y *
             euclidPartial (E := E) l
               (chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y := by
@@ -695,7 +695,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y) =
         (∑ I' : Fin r → Fin (Module.finrank ℝ E),
           ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          (secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y *
+          (secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y *
               euclidPartial (E := E) l
                 (chartPushedRaw I α
                   (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y +
@@ -710,7 +710,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
     have hDoubleSum_to_pair :
         (∑ I' : Fin r → Fin (Module.finrank ℝ E),
           ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          (secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y *
+          (secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y *
               euclidPartial (E := E) l
                 (chartPushedRaw I α
                   (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y +
@@ -720,7 +720,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
                   (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y)) =
         ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-          (secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k Idx p.1 Jdx p.2 y *
+          (secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α k Idx p.1 Jdx p.2 y *
               euclidPartial (E := E) l
                 (chartPushedRaw I α
                   (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α p.1 p.2)) y +
@@ -741,7 +741,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y) =
         ∑ q : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-          (secondCovDerivLOValueCoeff (I := I) (M := M) g r s α k l Idx q.1 Jdx q.2 y +
+          (secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α k l Idx q.1 Jdx q.2 y +
             ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
                   (Fin s → Fin (Module.finrank ℝ E)),
               covDerivLowerOrderCoeff (I := I) (M := M) g r s α l Idx p.1 Jdx p.2 y *
@@ -756,7 +756,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
     have hGC0_split :
         ∑ q : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-          (secondCovDerivLOValueCoeff (I := I) (M := M) g r s α k l Idx q.1 Jdx q.2 y +
+          (secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α k l Idx q.1 Jdx q.2 y +
             ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
                   (Fin s → Fin (Module.finrank ℝ E)),
               covDerivLowerOrderCoeff (I := I) (M := M) g r s α l Idx p.1 Jdx p.2 y *
@@ -765,7 +765,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α q.1 q.2) y =
         (∑ q : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-          secondCovDerivLOValueCoeff (I := I) (M := M) g r s α k l Idx q.1 Jdx q.2 y *
+          secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α k l Idx q.1 Jdx q.2 y *
             chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α q.1 q.2) y)
         + ∑ q : (Fin r → Fin (Module.finrank ℝ E)) ×

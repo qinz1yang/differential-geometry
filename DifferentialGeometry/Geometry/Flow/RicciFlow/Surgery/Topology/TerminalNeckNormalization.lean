@@ -28,15 +28,15 @@ section Scalar
 open DifferentialGeometry.Geometry.Curvature
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps δ t : ℝ} {x : M}
 
 theorem StrongNeck.scalar_upper_bound_neckBuffer (nk : StrongNeck S eps x t)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (z : neckBuffer δ) :
     S.scalar t (nk.map z.val) ≤ (1 + 4323 * eps) * S.scalar t x := by
   obtain ⟨V, Φ, hmap, hbound⟩ := nk.exists_neckBuffer_pullback_bound hfit
-  let C : Geometry.Neck.cylindricalChart I3 (M := M) :=
+  let C : Geometry.Neck.cylindricalChart ThreeSpaceModel (M := M) :=
     { domain := neckBuffer δ
       target := V
       chart := Φ
@@ -79,7 +79,7 @@ theorem SpatialNeck.exists_terminal_neckBuffer_pullback_bound
     (nk : SpatialNeck (G.flow.base.metric t) eps x.val) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hregular : ∀ z : neckBuffer δ, nk.map z.val ∈ G.terminalRegularRegion) :
     ∃ (V : TopologicalSpace.Opens G.terminalRegularOpen)
-      (Φ : neckBuffer δ ≃ₘ⟮IC, I3⟯ V),
+      (Φ : neckBuffer δ ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ V),
       (∀ z : neckBuffer δ, (Φ z).val.val = nk.map z.val) ∧
       ∀ j ≤ ⌈eps⁻¹⌉₊, ∀ z : neckBuffer δ,
         metricDerivNorm j
@@ -97,12 +97,12 @@ theorem SpatialNeck.exists_terminal_neckBuffer_pullback_bound
     exact hregular z
   let V : TopologicalSpace.Opens G.terminalRegularOpen :=
     nestedOpen (U := G.terminalRegularOpen) (V := W)
-  let Φ : neckBuffer δ ≃ₘ⟮IC, I3⟯ V := Ψ.trans (flatNestedDiffeo (I := I3) hW)
-  have hderiv (z : neckBuffer δ) : mfderiv IC I3 Φ z = mfderiv IC I3 Ψ z := by
-    have h₁ := DifferentialGeometry.mfderiv_subtypeVal_comp (I := IC) (J := I3) Φ z
-    have h₂ := DifferentialGeometry.mfderiv_subtypeVal_comp (I := IC) (J := I3)
+  let Φ : neckBuffer δ ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ V := Ψ.trans (flatNestedDiffeo (I := ThreeSpaceModel) hW)
+  have hderiv (z : neckBuffer δ) : mfderiv CylinderModel ThreeSpaceModel Φ z = mfderiv CylinderModel ThreeSpaceModel Ψ z := by
+    have h₁ := DifferentialGeometry.mfderiv_subtypeVal_comp (I := CylinderModel) (J := ThreeSpaceModel) Φ z
+    have h₂ := DifferentialGeometry.mfderiv_subtypeVal_comp (I := CylinderModel) (J := ThreeSpaceModel)
       (fun q => (Φ q).val) z
-    have h₃ := DifferentialGeometry.mfderiv_subtypeVal_comp (I := IC) (J := I3) Ψ z
+    have h₃ := DifferentialGeometry.mfderiv_subtypeVal_comp (I := CylinderModel) (J := ThreeSpaceModel) Ψ z
     rw [← h₁, ← h₂]
     exact h₃
   have hmetric : Diffeomorph.pullbackMetricCross
@@ -122,7 +122,7 @@ theorem StrongNeck.exists_terminal_neckBuffer_pullback_bound
     (nk : StrongNeck G.flow eps x.val t) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hregular : ∀ z : neckBuffer δ, nk.map z.val ∈ G.terminalRegularRegion) :
     ∃ (V : TopologicalSpace.Opens G.terminalRegularOpen)
-      (Φ : neckBuffer δ ≃ₘ⟮IC, I3⟯ V),
+      (Φ : neckBuffer δ ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ V),
       (∀ z : neckBuffer δ, (Φ z).val.val = nk.map z.val) ∧
       ∀ j ≤ ⌈eps⁻¹⌉₊, ∀ z : neckBuffer δ,
         metricDerivNorm j

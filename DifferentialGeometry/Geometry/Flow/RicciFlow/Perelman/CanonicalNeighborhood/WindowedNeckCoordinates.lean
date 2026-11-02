@@ -25,17 +25,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
-  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold I3 ∞ (M i)]
+  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
   [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem exists_frequently_original_arm_opposite_neck_coordinates
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩ (L.atTime 0) phi)
@@ -46,7 +46,7 @@ theorem exists_frequently_original_arm_opposite_neck_coordinates
     (arms : ∀ i, Fin 2 → MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
     (hlength : ∀ j, Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
       (arms i j).length) atTop atTop)
-    (e : Diffeomorph IC I3 Cylinder L.M ∞) (p : Sphere 2) (hmark : e (p, 0) = L.basepoint)
+    (e : Diffeomorph CylinderModel ThreeSpaceModel Cylinder L.M ∞) (p : Sphere 2) (hmark : e (p, 0) = L.basepoint)
     (hmetric : Diffeomorph.pullbackMetricCross (L.S.base.metric 0) e = cylinderReferenceMetric 0)
     (hnecks : ∀ beta : ℝ, 0 < beta → beta < 1 / 11 →
       ∃ nk : StrongNeck L.S beta L.basepoint 0, nk.map = e.toPartialDiffeomorph ∧ nk.center = p)

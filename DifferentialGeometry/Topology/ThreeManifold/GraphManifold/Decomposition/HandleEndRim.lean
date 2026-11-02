@@ -77,7 +77,7 @@ theorem SeamFacesLink.exists_face_eq_residualSet
   · rw [← hm₂]
     exact hx
 
-theorem SeamFacesLink.faceKind_eq_partitioned {safe : ProducerSafeNeighbourhoods Rw}
+theorem SeamFacesLink.faceKind_eq_partitioned {safe : SafeNeighbourhoods Rw}
     (sf : SeamFacesLink Rw V vlink O S F safe.shared) {f : Fin F.faceCount}
     {e : Rw.edge.EdgeEnd} (hmeet : (F.face f ∩ safe.corner e).Nonempty) :
     F.faceKind f = .partitioned := by
@@ -107,7 +107,7 @@ end Catalogue
 
 section HandleEnd
 
-variable {Pr : Prepared W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
+variable {Pr : Prepared W E} {safe : SafeNeighbourhoods Pr.rows}
   {V : VertexLayer W} {O : PortLayer W E V} {circ' : CircleRegion W} {S : SeamLayer W V circ'}
   {F : FaceLayer W E V S O}
 
@@ -136,20 +136,20 @@ def AdaptedEdgeRimData.handleEndLayer (A : AdaptedEdgeRimData Pr safe)
     exact A.labelled.endDisk_subset_residualSet h b
   endDisk_disjoint _ _ _ _ hne := A.labelled.edgeLink.endDisks_disjoint_of_components hne
 
-theorem AdaptedEdgeRimData.handleEndLayer_GHR_handleEnd (A : AdaptedEdgeRimData Pr safe)
+theorem AdaptedEdgeRimData.handleEndLayer_handleEnd (A : AdaptedEdgeRimData Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (A.handleEndLayer vlink sf).handleEnd h b =
       vlink.index.symm (A.labelled.handleEndOwner h b) :=
   rfl
 
-theorem AdaptedEdgeRimData.handleEndLayer_GHR_index (A : AdaptedEdgeRimData Pr safe)
+theorem AdaptedEdgeRimData.handleEndLayer_index_eq_handleEndOwner (A : AdaptedEdgeRimData Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
     (h : Fin A.edges.handleCount) (b : Bool) :
     vlink.index ((A.handleEndLayer vlink sf).handleEnd h b) = A.labelled.handleEndOwner h b :=
   vlink.index.apply_symm_apply _
 
-theorem AdaptedEdgeRimData.handleEndLayer_GHR_face (A : AdaptedEdgeRimData Pr safe)
+theorem AdaptedEdgeRimData.handleEndLayer_face_eq_residualSet (A : AdaptedEdgeRimData Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
     (h : Fin A.edges.handleCount) (b : Bool) :
     F.face ((A.handleEndLayer vlink sf).handleFace h b) = Pr.rows.slim.residualSet
@@ -159,13 +159,13 @@ theorem AdaptedEdgeRimData.handleEndLayer_GHR_face (A : AdaptedEdgeRimData Pr sa
 end HandleEnd
 
 theorem handleEndLayer_of_labelled (Pr : Prepared W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared) :
     ∃ HE : HandleEndLayer W V A.edges F,
       ∀ h b, vlink.index (HE.handleEnd h b) = A.labelled.handleEndOwner h b :=
-  ⟨A.handleEndLayer vlink sf, A.handleEndLayer_GHR_index vlink sf⟩
+  ⟨A.handleEndLayer vlink sf, A.handleEndLayer_index_eq_handleEndOwner vlink sf⟩
 
 section Rim
 
@@ -194,7 +194,7 @@ theorem LabelledCornerCompatibility.exists_tube_point
 end Rim
 
 theorem rimRegionLayer_of_labelled (Pr : Prepared W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     {O : PortLayer W E V} {S : SeamLayer W V A.circ} {F : FaceLayer W E V S O}
     (HE : HandleEndLayer W V A.edges F)
@@ -238,7 +238,7 @@ theorem rimRegionLayer_of_labelled (Pr : Prepared W E)
       constructor <;> nlinarith
 
 theorem exists_handleEndLayer_rimRegionLayer_of_prepared (Pr : Prepared W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared) :

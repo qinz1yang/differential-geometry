@@ -24,7 +24,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1std p6X2std p6Ctime p6BadC htransMBad)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
 
 namespace ObservedHistory
 
@@ -43,8 +43,8 @@ theorem hmargin_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -99,8 +99,8 @@ theorem hmargin_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hFF : F = F₀ := DifferentialGeometry.RicciFlow.LongTime.rawSurgery_ext (hF.trans hF₀.symm)
   subst F₀
   obtain ⟨-, hcanS, -, -⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q₀ hF hq₀
-    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling LongTime.p6X1std.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling LongTime.p6X2std.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling LongTime.firstStandardAdditionalCeiling.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling LongTime.secondStandardAdditionalCeiling.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.Ctime_le_p6Ctime.{u} Γ)
   have hΓ : Γ.epsilon < 1 / 11 := by
     have := Γ.epsilon_small
@@ -109,7 +109,7 @@ theorem hmargin_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
     (DifferentialGeometry.RicciFlow.LongTime.cap_collar_constant_le_first_ceiling Γ) (DifferentialGeometry.RicciFlow.LongTime.capCollarCeiling_le_secondCeiling Γ)
     hP5L₀ hδ₀ hcanS le_rfl le_rfl le_rfl
 
-theorem hrecords_slot_of_nCWP (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem eventually_exists_cutoffRecords_with_canonicalWindows_and_crossing_exclusion (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (hnCWPslot :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
@@ -125,8 +125,8 @@ theorem hrecords_slot_of_nCWP (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∃ ζstar : ℝ, 0 < ζstar ∧
       ∀ (Rrad ζ₀ Dcap : ℝ), 0 < ζ₀ → ζ₀ ≤ ζstar →
@@ -198,8 +198,8 @@ theorem hrecords_slot_of_nCWP (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ (Rrad ζ₀ B Dcap : ℝ), 0 < ζ₀ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),

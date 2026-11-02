@@ -28,13 +28,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_far_spatialNeck_unbounded_separated_component_of_nonnegative
     : ∃ eta0 : ℝ, 0 < eta0 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
         [ConnectedSpace M] [NoncompactSpace M],
-      ∀ (g0 : SmoothRiemannianMetric I3 M), RiemannianMetricComplete g0 →
+      ∀ (g0 : SmoothRiemannianMetric ThreeSpaceModel M), RiemannianMetricComplete g0 →
       DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g0 →
       ∀ (p : M) (A : ℝ), 0 ≤ A →
       ∃ D0 C0 : ℝ, 0 < D0 ∧ 0 < C0 ∧
-      ∀ (g : SmoothRiemannianMetric I3 M), RiemannianMetricComplete g →
+      ∀ (g : SmoothRiemannianMetric ThreeSpaceModel M), RiemannianMetricComplete g →
         DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g →
         ∀ (eta : ℝ) (x : M) (nk : SpatialNeck g eta x), eta ≤ eta0 →
           (∀ q r : M, |metricDistance g q r - metricDistance g0 q r| ≤ A) →
@@ -46,23 +46,23 @@ theorem exists_far_spatialNeck_unbounded_separated_component_of_nonnegative
   obtain ⟨eta0, heta0, hconvert⟩ := exists_spatialNeckWitness_of_spatialNeck hepsilon
   refine ⟨eta0, heta0, ?_⟩
   intro M _ _ _ _ _ _ _ g0 hcomplete0 hsec0 p A hA
-  let _ : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I3 M
+  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace ThreeSpaceModel M
   let _ : T3Space M := inferInstance
-  let _ : RiemannianBundle (fun z : M => TangentSpace I3 z) := ⟨g0.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : M => TangentSpace I3 z) :=
+  let _ : RiemannianBundle (fun z : M => TangentSpace ThreeSpaceModel z) := ⟨g0.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : M => TangentSpace ThreeSpaceModel z) :=
     ⟨⟨g0.inner, g0.contMDiff.continuous, by intro z v w; rfl⟩⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I3 M
+  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel M
   let _ : CompleteSpace M := hcomplete0.complete
   have hEnorm0 : IsMetricNorm g0 := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm g0 z v
-  let _ : MetricSpace M := riemMetricSpace (I := I3) (M := M)
+  let _ : MetricSpace M := riemMetricSpace (I := ThreeSpaceModel) (M := M)
   let _ : ProperSpace M := properSpace_riemMetric hcomplete0.complete g0 hEnorm0
-  let _ : IsRiemannianManifold I3 M := ⟨fun z w => by
-    rw [edist_dist, riemMetric_dist_eq (I := I3)]
-    exact ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top (I := I3) z w)⟩
+  let _ : IsRiemannianManifold ThreeSpaceModel M := ⟨fun z w => by
+    rw [edist_dist, riemMetric_dist_eq (I := ThreeSpaceModel)]
+    exact ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top (I := ThreeSpaceModel) z w)⟩
   have hdist0 (z w : M) : dist z w = metricDistance g0 z w := by
-    rw [riemMetric_dist_eq (I := I3), ← riemannianEDistOf_eq_riemannianEDist g0 hEnorm0]
+    rw [riemMetric_dist_eq (I := ThreeSpaceModel), ← riemannianEDistOf_eq_riemannianEDist g0 hEnorm0]
     rfl
   obtain ⟨S, _hSne, hScompact, _hconv, _hboundary, ρ, hrange, hρ, _hfix⟩ :=
     exists_soul_homotopic_retraction g0 hEnorm0 hsec0
@@ -114,20 +114,20 @@ theorem exists_far_spatialNeck_unbounded_separated_component_of_nonnegative
   have hSref (q : M) (hq : q ∈ S) : dist (e p) (e q) ≤ Rs := by
     have hh := hSbound hq
     simpa only [Metric.mem_closedBall, dist_comm, heiso.dist_eq] using hh
-  let _ : RiemannianBundle (fun z : M => TangentSpace I3 z) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : M => TangentSpace I3 z) :=
+  let _ : RiemannianBundle (fun z : M => TangentSpace ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : M => TangentSpace ThreeSpaceModel z) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro z v w; rfl⟩⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I3 M
+  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel M
   have hEnorm : IsMetricNorm g := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm g z v
-  let _ : MetricSpace M := riemMetricSpace (I := I3) (M := M)
+  let _ : MetricSpace M := riemMetricSpace (I := ThreeSpaceModel) (M := M)
   let _ : PseudoMetricSpace X := refMetric.toPseudoMetricSpace
   let _ : Dist X := refMetric.toPseudoMetricSpace.toDist
-  let _ : IsRiemannianManifold I3 M := ⟨fun z w => by
-    rw [edist_dist, riemMetric_dist_eq (I := I3)]
-    exact ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top (I := I3) z w)⟩
+  let _ : IsRiemannianManifold ThreeSpaceModel M := ⟨fun z w => by
+    rw [edist_dist, riemMetric_dist_eq (I := ThreeSpaceModel)]
+    exact ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top (I := ThreeSpaceModel) z w)⟩
   have hdist (z w : M) : dist z w = metricDistance g z w := by
-    rw [riemMetric_dist_eq (I := I3), ← riemannianEDistOf_eq_riemannianEDist g hEnorm]
+    rw [riemMetric_dist_eq (I := ThreeSpaceModel), ← riemannianEDistOf_eq_riemannianEDist g hEnorm]
     rfl
   have herr (q r : M) : |dist q r - dist (e q) (e r)| ≤ A := by
     rw [hdist, href]

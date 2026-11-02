@@ -62,11 +62,11 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 def MetricComparisonOn.mono {h : ℝ → SmoothRiemannianMetric J N}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : N → M} {U U' : Set N} {times : Set ℝ}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {U U' : Set N} {times : Set ℝ}
     {order order' : ℕ} {eps eps' : ℝ}
     (C : MetricComparisonOn h g F U times order eps)
     (hU : U' ⊆ U) (horder : order' ≤ order) (heps : eps ≤ eps') :
@@ -94,24 +94,24 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance comparisonCompositionC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance comparisonCompositionMidC1 : IsManifold I3 1 P :=
+private local instance comparisonCompositionMidC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
-structure MetricTransportedErrorTower {k : ℝ → SmoothRiemannianMetric I3 P}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : P → M} {V : Set P} {times' : Set ℝ}
+structure MetricTransportedErrorTower {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M} {V : Set P} {times' : Set ℝ}
     {order' : ℕ} {eps : ℝ} (c : MetricComparisonOn k g F V times' order' eps)
     (h : ℝ → SmoothRiemannianMetric J N) (G : N → P)
     (U : Set N) (times : Set ℝ) (order : ℕ) (K : ℝ) where
   tower : ℕ → ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
   zero_eq : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
-    tower 0 s y v = c.jet 0 s (G y) (fun q => mfderiv J I3 G y (v q))
+    tower 0 s y v = c.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q))
   succ_eq : ∀ b s, s ∈ times → ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
     tower (b + 1) s y v = derivWithin (fun a => tower b a y v) times s
   differentiableWithinAt : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s →
@@ -145,7 +145,7 @@ theorem quadratic_comparison_of_error_norm
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem MetricComparisonOn.hasDerivWithinAt_jet
-    {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (c : MetricComparisonOn h g F U times order eps) {b : ℕ} {s : ℝ} {x : N}
     (hs : s ∈ times) (hx : x ∈ U)
@@ -161,15 +161,15 @@ theorem MetricComparisonOn.hasDerivWithinAt_jet
   exact (hdiff (fun j => basis (slots j))).hasDerivWithinAt
 
 def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
-    {k : ℝ → SmoothRiemannianMetric I3 P} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {G : N → P} {F : P → M} {U : Set N} {V : Set P} {times times' : Set ℝ}
     {order order' : ℕ} {alpha eps K : ℝ}
     (c₁ : MetricComparisonOn h k G U times order alpha)
     (c₂ : MetricComparisonOn k g F V times' order' eps)
     (T : MetricTransportedErrorTower c₂ h G U times order K)
     (hGV : ∀ y ∈ U, G y ∈ V)
-    (hG : ∀ y ∈ U, MDifferentiableAt J I3 G y)
-    (hF : ∀ y ∈ U, MDifferentiableAt I3 I3 F (G y))
+    (hG : ∀ y ∈ U, MDifferentiableAt J ThreeSpaceModel G y)
+    (hF : ∀ y ∈ U, MDifferentiableAt ThreeSpaceModel ThreeSpaceModel F (G y))
     (hc₁ : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s → ∀ y ∈ U,
       ∀ v : Fin 2 → TangentSpace J y,
         DifferentiableWithinAt ℝ (fun a => c₁.jet b a y v) times s) :
@@ -178,28 +178,28 @@ def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
   pullback_eq := by
     intro s y hy v
     have h1 : c₁.pullback s y v =
-        (k s).inner (G y) (mfderiv J I3 G y (v 0)) (mfderiv J I3 G y (v 1)) :=
+        (k s).inner (G y) (mfderiv J ThreeSpaceModel G y (v 0)) (mfderiv J ThreeSpaceModel G y (v 1)) :=
       c₁.pullback_eq s y hy v
-    have h2 : T.tower 0 s y v = c₂.jet 0 s (G y) (fun q => mfderiv J I3 G y (v q)) :=
+    have h2 : T.tower 0 s y v = c₂.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) :=
       T.zero_eq s y hy v
-    have h3 : c₂.jet 0 s (G y) (fun q => mfderiv J I3 G y (v q)) =
-        c₂.pullback s (G y) (fun q => mfderiv J I3 G y (v q)) -
-          (k s).inner (G y) (mfderiv J I3 G y (v 0)) (mfderiv J I3 G y (v 1)) :=
-      c₂.jet_zero s (G y) (fun q => mfderiv J I3 G y (v q))
-    have h4 : c₂.pullback s (G y) (fun q => mfderiv J I3 G y (v q)) =
+    have h3 : c₂.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) =
+        c₂.pullback s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) -
+          (k s).inner (G y) (mfderiv J ThreeSpaceModel G y (v 0)) (mfderiv J ThreeSpaceModel G y (v 1)) :=
+      c₂.jet_zero s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q))
+    have h4 : c₂.pullback s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) =
         (g s).inner (F (G y))
-          (mfderiv I3 I3 F (G y) (mfderiv J I3 G y (v 0)))
-          (mfderiv I3 I3 F (G y) (mfderiv J I3 G y (v 1))) :=
-      c₂.pullback_eq s (G y) (hGV y hy) (fun q => mfderiv J I3 G y (v q))
+          (mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y (v 0)))
+          (mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y (v 1))) :=
+      c₂.pullback_eq s (G y) (hGV y hy) (fun q => mfderiv J ThreeSpaceModel G y (v q))
     have hchain : ∀ z : TangentSpace J y,
-        mfderiv J I3 (fun r => F (G r)) y z =
-          mfderiv I3 I3 F (G y) (mfderiv J I3 G y z) := by
+        mfderiv J ThreeSpaceModel (fun r => F (G r)) y z =
+          mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y z) := by
       intro z
       simpa only [Function.comp_def] using
-        mfderiv_comp_apply (I := J) (I' := I3) (I'' := I3) y (hF y hy) (hG y hy) z
+        mfderiv_comp_apply (I := J) (I' := ThreeSpaceModel) (I'' := ThreeSpaceModel) y (hF y hy) (hG y hy) z
     change c₁.pullback s y v + T.tower 0 s y v =
-      (g s).inner (F (G y)) (mfderiv J I3 (fun r => F (G r)) y (v 0))
-        (mfderiv J I3 (fun r => F (G r)) y (v 1))
+      (g s).inner (F (G y)) (mfderiv J ThreeSpaceModel (fun r => F (G r)) y (v 0))
+        (mfderiv J ThreeSpaceModel (fun r => F (G r)) y (v 1))
     rw [h1, h2, h3, h4, hchain (v 0), hchain (v 1)]
     ring
   jet b s := c₁.jet b s + T.tower b s

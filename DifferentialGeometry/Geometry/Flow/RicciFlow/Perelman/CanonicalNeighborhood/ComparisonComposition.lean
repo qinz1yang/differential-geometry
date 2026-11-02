@@ -63,11 +63,11 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 def MetricComparisonOn.mono {h : ℝ → SmoothRiemannianMetric J N}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : N → M} {U U' : Set N} {times : Set ℝ}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {U U' : Set N} {times : Set ℝ}
     {order order' : ℕ} {eps eps' : ℝ}
     (C : MetricComparisonOn h g F U times order eps)
     (hU : U' ⊆ U) (horder : order' ≤ order) (heps : eps ≤ eps') :
@@ -96,24 +96,24 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance comparisonCompositionC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance comparisonCompositionMidC1 : IsManifold I3 1 P :=
+private local instance comparisonCompositionMidC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
-structure TransportedErrorTower {k : ℝ → SmoothRiemannianMetric I3 P}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : P → M} {V : Set P} {times' : Set ℝ}
+structure TransportedErrorTower {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M} {V : Set P} {times' : Set ℝ}
     {order' : ℕ} {eps : ℝ} (c : MetricComparisonOn k g F V times' order' eps)
     (h : ℝ → SmoothRiemannianMetric J N) (G : N → P)
     (U : Set N) (times : Set ℝ) (order : ℕ) (K : ℝ) where
   tower : ℕ → ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
   zero_eq : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
-    tower 0 s y v = c.jet 0 s (G y) (fun q => mfderiv J I3 G y (v q))
+    tower 0 s y v = c.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q))
   succ_eq : ∀ b s, s ∈ times → ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
     tower (b + 1) s y v = derivWithin (fun a => tower b a y v) times s
   differentiableWithinAt : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s →
@@ -122,16 +122,16 @@ structure TransportedErrorTower {k : ℝ → SmoothRiemannianMetric I3 P}
   close : ∀ a b, a + 2 * b ≤ order → ∀ s ∈ times, ∀ y ∈ U,
     tensor02CovDerivNormWith (I := J) a (tower b s) (h s) (h s) y ≤ K * eps
 
-def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric I3 P}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : P → M} {V : Set P} {times : Set ℝ}
+def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M} {V : Set P} {times : Set ℝ}
     {order' : ℕ} {eps : ℝ} (c : MetricComparisonOn k g F V times order' eps)
-    (h : ℝ → SmoothRiemannianMetric J N) (Phi : N ≃ₘ⟮J, I3⟯ P)
+    (h : ℝ → SmoothRiemannianMetric J N) (Phi : N ≃ₘ⟮J, ThreeSpaceModel⟯ P)
     {U : Set N} {order : ℕ} {K : ℝ}
     (hV : ∀ y ∈ U, Phi y ∈ V) (hK : 0 ≤ K) (horder : order ≤ order')
     (hdiff : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s → ∀ y ∈ U,
       ∀ v : Fin 2 → TangentSpace J y,
         DifferentiableWithinAt ℝ
-          (fun a => c.jet b a (Phi y) (fun q => mfderiv J I3 Phi y (v q))) times s)
+          (fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q))) times s)
     (hback : ∀ a b, a + 2 * b ≤ order → ∀ s ∈ times, ∀ y ∈ U,
       tensor02CovDerivNormWith a (pullbackTensor02FieldCross Phi (c.jet b s))
           (h s) (h s) y ≤
@@ -144,7 +144,7 @@ def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric I3
   succ_eq := by
     intro b s hs y hy v
     have hfun : (fun a => pullbackTensor02FieldCross Phi (c.jet b a) y v)
-        = fun a => c.jet b a (Phi y) (fun q => mfderiv J I3 Phi y (v q)) := by
+        = fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)) := by
       funext a
       exact pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
     rw [pullbackTensor02FieldCross_apply Phi (c.jet (b + 1) s) y v, hfun]
@@ -152,7 +152,7 @@ def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric I3
   differentiableWithinAt := by
     intro b s hs hu y hy v
     have hfun : (fun a => pullbackTensor02FieldCross Phi (c.jet b a) y v)
-        = fun a => c.jet b a (Phi y) (fun q => mfderiv J I3 Phi y (v q)) := by
+        = fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)) := by
       funext a
       exact pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
     rw [hfun]
@@ -165,15 +165,15 @@ def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric I3
       (c.close a b (hab.trans horder) s hs (Phi y) (hV y hy)) hK
 
 protected def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
-    {k : ℝ → SmoothRiemannianMetric I3 P} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {G : N → P} {F : P → M} {U : Set N} {V : Set P} {times times' : Set ℝ}
     {order order' : ℕ} {alpha eps K : ℝ}
     (c₁ : MetricComparisonOn h k G U times order alpha)
     (c₂ : MetricComparisonOn k g F V times' order' eps)
     (T : TransportedErrorTower c₂ h G U times order K)
     (hGV : ∀ y ∈ U, G y ∈ V)
-    (hG : ∀ y ∈ U, MDifferentiableAt J I3 G y)
-    (hF : ∀ y ∈ U, MDifferentiableAt I3 I3 F (G y))
+    (hG : ∀ y ∈ U, MDifferentiableAt J ThreeSpaceModel G y)
+    (hF : ∀ y ∈ U, MDifferentiableAt ThreeSpaceModel ThreeSpaceModel F (G y))
     (hc₁ : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s → ∀ y ∈ U,
       ∀ v : Fin 2 → TangentSpace J y,
         DifferentiableWithinAt ℝ (fun a => c₁.jet b a y v) times s) :
@@ -182,28 +182,28 @@ protected def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
   pullback_eq := by
     intro s y hy v
     have h1 : c₁.pullback s y v =
-        (k s).inner (G y) (mfderiv J I3 G y (v 0)) (mfderiv J I3 G y (v 1)) :=
+        (k s).inner (G y) (mfderiv J ThreeSpaceModel G y (v 0)) (mfderiv J ThreeSpaceModel G y (v 1)) :=
       c₁.pullback_eq s y hy v
-    have h2 : T.tower 0 s y v = c₂.jet 0 s (G y) (fun q => mfderiv J I3 G y (v q)) :=
+    have h2 : T.tower 0 s y v = c₂.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) :=
       T.zero_eq s y hy v
-    have h3 : c₂.jet 0 s (G y) (fun q => mfderiv J I3 G y (v q)) =
-        c₂.pullback s (G y) (fun q => mfderiv J I3 G y (v q)) -
-          (k s).inner (G y) (mfderiv J I3 G y (v 0)) (mfderiv J I3 G y (v 1)) :=
-      c₂.jet_zero s (G y) (fun q => mfderiv J I3 G y (v q))
-    have h4 : c₂.pullback s (G y) (fun q => mfderiv J I3 G y (v q)) =
+    have h3 : c₂.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) =
+        c₂.pullback s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) -
+          (k s).inner (G y) (mfderiv J ThreeSpaceModel G y (v 0)) (mfderiv J ThreeSpaceModel G y (v 1)) :=
+      c₂.jet_zero s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q))
+    have h4 : c₂.pullback s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) =
         (g s).inner (F (G y))
-          (mfderiv I3 I3 F (G y) (mfderiv J I3 G y (v 0)))
-          (mfderiv I3 I3 F (G y) (mfderiv J I3 G y (v 1))) :=
-      c₂.pullback_eq s (G y) (hGV y hy) (fun q => mfderiv J I3 G y (v q))
+          (mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y (v 0)))
+          (mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y (v 1))) :=
+      c₂.pullback_eq s (G y) (hGV y hy) (fun q => mfderiv J ThreeSpaceModel G y (v q))
     have hchain : ∀ z : TangentSpace J y,
-        mfderiv J I3 (fun r => F (G r)) y z =
-          mfderiv I3 I3 F (G y) (mfderiv J I3 G y z) := by
+        mfderiv J ThreeSpaceModel (fun r => F (G r)) y z =
+          mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y z) := by
       intro z
       simpa only [Function.comp_def] using
-        mfderiv_comp_apply (I := J) (I' := I3) (I'' := I3) y (hF y hy) (hG y hy) z
+        mfderiv_comp_apply (I := J) (I' := ThreeSpaceModel) (I'' := ThreeSpaceModel) y (hF y hy) (hG y hy) z
     change c₁.pullback s y v + T.tower 0 s y v =
-      (g s).inner (F (G y)) (mfderiv J I3 (fun r => F (G r)) y (v 0))
-        (mfderiv J I3 (fun r => F (G r)) y (v 1))
+      (g s).inner (F (G y)) (mfderiv J ThreeSpaceModel (fun r => F (G r)) y (v 0))
+        (mfderiv J ThreeSpaceModel (fun r => F (G r)) y (v 1))
     rw [h1, h2, h3, h4, hchain (v 0), hchain (v 1)]
     ring
   jet b s := c₁.jet b s + T.tower b s
@@ -266,9 +266,9 @@ end PartialTrans
 
 section NeckTransport
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace P] in
@@ -278,11 +278,11 @@ theorem neck_window_subset {alpha : ℝ} (halpha : 0 < alpha) :
   have hinv : (2 * alpha)⁻¹ ≤ alpha⁻¹ := inv_anti₀ halpha (by linarith)
   exact Set.prod_mono (subset_refl _) (Set.Ioo_subset_Ioo (by linarith) hinv)
 
-def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}
-    {p : P} {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {x : M} {t : ℝ}
+def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
+    {p : P} {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {x : M} {t : ℝ}
     {alpha eps K : ℝ} {V : Set P} {times' : Set ℝ} {order' : ℕ}
     (nk : StrongNeck Sm alpha p 0) (hQ : 0 < S.scalar t x)
-    (Fmap : PartialDiffeomorph I3 I3 P M ∞)
+    (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
     (cmp : MetricComparisonOn (rescaledMetric Sm 0 (Sm.scalar 0 p) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) hQ) Fmap V times' order' eps)
     (T : TransportedErrorTower cmp nk.cylinder.metric nk.map
@@ -295,7 +295,7 @@ def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M :
     (htime : Set.Icc (t - (S.scalar t x)⁻¹) t ⊆ D.carrier)
     (hjet : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 → UniqueDiffWithinAt ℝ (Set.Icc (-1 : ℝ) 0) s →
       ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
-        ∀ v : Fin 2 → TangentSpace IC y,
+        ∀ v : Fin 2 → TangentSpace CylinderModel y,
           DifferentiableWithinAt ℝ (fun a => nk.comparison.jet b a y v)
             (Set.Icc (-1 : ℝ) 0) s) :
     StrongNeck S (2 * alpha) x t where
@@ -319,17 +319,17 @@ def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M :
     have horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈alpha⁻¹⌉₊ :=
       Nat.ceil_mono (inv_anti₀ ha (by linarith))
     have hmapdiff : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
-        MDifferentiableAt IC I3 (nk.map : Cylinder → P) y := fun y hy =>
+        MDifferentiableAt CylinderModel ThreeSpaceModel (nk.map : Cylinder → P) y := fun y hy =>
       nk.map.mdifferentiableAt (by simp) (nk.domain (hsub hy))
     exact ((nk.comparison.mono hsub horder le_rfl).trans cmp T hcore hmapdiff
       (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy))) hjet).mono
       (subset_refl _) le_rfl (by linarith)
 
-def SpatialNeck.transport {gm : SmoothRiemannianMetric I3 P} {p : P}
-    {g : SmoothRiemannianMetric I3 M} {x : M} {alpha eps K : ℝ} {V : Set P}
+def SpatialNeck.transport {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {alpha eps K : ℝ} {V : Set P}
     {times' : Set ℝ} {order' : ℕ}
     (nk : SpatialNeck gm alpha p) (hQ : 0 < metricScalarAt g x)
-    (Fmap : PartialDiffeomorph I3 I3 P M ∞)
+    (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
     (cmp : MetricComparisonOn
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt gm p) nk.Q_pos gm)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) hQ g)
@@ -360,7 +360,7 @@ def SpatialNeck.transport {gm : SmoothRiemannianMetric I3 P} {p : P}
     have horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈alpha⁻¹⌉₊ :=
       Nat.ceil_mono (inv_anti₀ ha (by linarith))
     have hmapdiff : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
-        MDifferentiableAt IC I3 (nk.map : Cylinder → P) y := fun y hy =>
+        MDifferentiableAt CylinderModel ThreeSpaceModel (nk.map : Cylinder → P) y := fun y hy =>
       nk.map.mdifferentiableAt (by simp) (nk.domain (hsub hy))
     exact ((nk.comparison.mono hsub horder le_rfl).trans cmp T hcore hmapdiff
       (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy)))

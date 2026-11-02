@@ -49,7 +49,7 @@ theorem metricGainAt_of_timeSlabQuadBound
         ∀ t, t ∈ Set.Ioc t0 (t0 + delta) ->
           ∀ x, ∀ v : TangentSpace I x,
             HasDerivWithinAt (fun s : Real => (G s).inner x v v)
-              (quad02 (I := I) (M := M) (A t x) v)
+              (tensorQuadraticForm (I := I) (M := M) (A t x) v)
               (Set.Icc t0 (t0 + delta)) t)
     (hcompact : IsCompact
       (Set.univ : Set
@@ -58,7 +58,7 @@ theorem metricGainAt_of_timeSlabQuadBound
     (hcont : Continuous
       (fun p : MetricUnitTangentTimeSlab (I := I) (M := M) G
           (Set.Icc t0 (t0 + deltaRaw)) =>
-        |quad02 (I := I) (M := M)
+        |tensorQuadraticForm (I := I) (M := M)
           (A (MetricUnitTangentTimeSlab.time (I := I) (M := M) p)
             (MetricUnitTangentTimeSlab.base (I := I) (M := M) p))
           (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p)|)) :
@@ -104,7 +104,7 @@ theorem metricGainAt_of_timeSlabQuadBound
   have hdelta_le_recip : delta ≤ 1 / (4 * C + 1) :=
     le_trans hdelta_le hdelta0_le_recip
   let metricDeriv : TensorQuadraticFormFamily (I := I) (M := M) :=
-    fun t x v => quad02 (I := I) (M := M) (A t x) v
+    fun t x v => tensorQuadraticForm (I := I) (M := M) (A t x) v
   refine ⟨metricDeriv, ?_, ?_⟩
   · intro t ht x v
     exact hderiv delta hdelta hdelta_le_raw t ht x v
@@ -145,7 +145,7 @@ theorem metricGainAt_of_totalCont
         ∀ t, t ∈ Set.Ioc t0 (t0 + delta) ->
           ∀ x, ∀ v : TangentSpace I x,
             HasDerivWithinAt (fun s : Real => (G s).inner x v v)
-              (quad02 (I := I) (M := M) (A t x) v)
+              (tensorQuadraticForm (I := I) (M := M) (A t x) v)
               (Set.Icc t0 (t0 + delta)) t)
     (hGcont :
       Continuous
@@ -197,7 +197,7 @@ theorem metricGainAt_of_metricVariationDerivAt
     (hA :
       ∀ t, t ∈ Set.Ioc t0 (t0 + deltaRaw) ->
         ∀ x, ∀ v : TangentSpace I x,
-          quad02 (I := I) (M := M) (A t x) v =
+          tensorQuadraticForm (I := I) (M := M) (A t x) v =
             (-2 : Real) * Ric t x v v)
     (hGcont :
       Continuous
@@ -258,7 +258,7 @@ theorem metricGainControl_of_metricVariation
             MetricVariationEquationDerivAt (I := I) G Ric t) ∧
           (∀ t, t ∈ Set.Ioc t0 (t0 + deltaRaw) ->
             ∀ x, ∀ v : TangentSpace I x,
-              quad02 (I := I) (M := M) (A t x) v =
+              tensorQuadraticForm (I := I) (M := M) (A t x) v =
                 (-2 : Real) * Ric t x v v) ∧
           Continuous
             (metricTimeBundleQuad (I := I) (M := M) (fun t => G.metric t)
@@ -316,7 +316,7 @@ theorem metricGainControl_of_metricVariationOn
           (∀ t, t ∈ Set.Ioc t0 (t0 + deltaRaw) -> t ∈ D.regular) ∧
           (∀ t, t ∈ Set.Ioc t0 (t0 + deltaRaw) ->
             ∀ x, ∀ v : TangentSpace I x,
-              quad02 (I := I) (M := M) (A t x) v =
+              tensorQuadraticForm (I := I) (M := M) (A t x) v =
                 (-2 : Real) * Ric t x v v) ∧
           Continuous
             (metricTimeBundleQuad (I := I) (M := M) (fun t => G.metric t)
@@ -383,7 +383,7 @@ theorem metricGainControl_of_metricVariationOn_closedOpen
     (hA :
       ∀ t, t ∈ Set.Ioc 0 T ->
         ∀ x, ∀ v : TangentSpace I x,
-          quad02 (I := I) (M := M) (A t x) v =
+          tensorQuadraticForm (I := I) (M := M) (A t x) v =
             (-2 : Real) * Ric t x v v)
     (hAcont :
       ∀ t0 deltaRaw : Real,

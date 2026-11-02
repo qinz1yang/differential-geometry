@@ -231,7 +231,7 @@ theorem eventual_scalar_bound_of_canonical_cutoff_records_at_last_event {P : Ori
     have hA0 : 0 < A := by linarith
     have h7 : (A + 7)⁻¹ ≤ A⁻¹ := inv_anti₀ hA0 (by linarith)
     exact mul_le_mul_of_nonneg_right h7 (by positivity)
-  have hS := ObservedHistory.sliceBCBD_fresh_sep_noProtC_alignedG_seq_ev
+  have hS := ObservedHistory.incomingBall_scalarComparison_of_freshSeed_noCapWindow_and_separation_terminalSlab_eventually
     (K := K)
     (t := fun n => (σ n : ℝ)) (T₀ := fun n => (Tn n : ℝ) - 1 ^ 2 / 2) (p := p)
     (recordsK := recordsK) (yG := yG) (hεcone := hεcone) (hC20 := hC2) (hphi := hphi)
@@ -248,9 +248,9 @@ theorem eventual_scalar_bound_of_canonical_cutoff_records_at_last_event {P : Ori
     (hsmall := hsmallK) (hclock := hclock) (a₀ := fun _ => 0) (ha₀ := fun _ => le_rfl)
     (hpin := fun n s x =>
       ObservedHistory.hpin_rescaled_of_records F records ind c hc n s x)
-    (hRa := hRa_of_hPN R (fun n => (aSeed n : ℝ)) hRle ha1)
+    (hRa := one_le_mul_of_natCast_add_one_le_of_one_le R (fun n => (aSeed n : ℝ)) hRle ha1)
     (T₀X := fun n => T₀o n / c n)
-    (hT₀X := hT₀X_of_hPN T₀o c (fun n => (aSeed n : ℝ)) hc hT₀o)
+    (hT₀X := div_le_of_le_mul_of_pos T₀o c (fun n => (aSeed n : ℝ)) hc hT₀o)
     (hOldX := fun _ _ _ => rfl) (hdσ := fun n => ne_top_of_lt (hyball n)) (hκ := hκ)
     (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
     (Tκ := fun n => Tf / c n) (Aκ := A + 7) (hWK := fun n => hsup ind c hc n) (hTκ := hTκ)

@@ -48,8 +48,8 @@ theorem cgpGlobalMap_edgeTag_fst_norm_bounds
     (ht : 3 / 10 * Δ ≤ cgpHeight P.toLocalChartFamily p) :
     ‖(cgpGlobalMap P.toLocalChartFamily P.zero p (cgpEdgeTag P.toLocalChartFamily P.zero)).fst‖ =
         ρ p * cgpHeight P.toLocalChartFamily p *
-          ((1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) *
-            cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily p)) ∧
+          ((1 - cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) *
+            cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily p)) ∧
       (1 - (1 + 2 * cgpProfileBound) * d) * (ρ p * cgpHeight P.toLocalChartFamily p) ≤
         ‖(cgpGlobalMap P.toLocalChartFamily P.zero p
           (cgpEdgeTag P.toLocalChartFamily P.zero)).fst‖ ∧
@@ -65,15 +65,15 @@ theorem cgpGlobalMap_edgeTag_fst_norm_bounds
   refine ⟨hnorm, ?_, ?_⟩
   · rw [hnorm]
     calc (1 - (1 + 2 * cgpProfileBound) * d) * (ρ p * cgpHeight P.toLocalChartFamily p)
-        ≤ ((1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) *
-            cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily p)) *
+        ≤ ((1 - cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) *
+            cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily p)) *
             (ρ p * cgpHeight P.toLocalChartFamily p) :=
           mul_le_mul_of_nonneg_right hEZ.le hρt
       _ = _ := by ring
   · rw [hnorm]
     calc ρ p * cgpHeight P.toLocalChartFamily p *
-          ((1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) *
-            cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily p))
+          ((1 - cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) *
+            cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily p))
         ≤ ρ p * cgpHeight P.toLocalChartFamily p * 1 := mul_le_mul_of_nonneg_left hz.2 hρt
       _ = _ := by ring
 

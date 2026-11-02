@@ -21,19 +21,19 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {J : ModelWithCorners ℝ E H} [J.Boundaryless]
 
 theorem WindowedModelWitness.exists_composed_comparison
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     (hS : IsSolutionOn S) {delta kappa : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (L : PointedFlowData.{v, uE, uH} J ancientTimeInterval)
-    (Phi : PartialDiffeomorph J I3 L.M W.model.M ∞)
+    (Phi : PartialDiffeomorph J ThreeSpaceModel L.M W.model.M ∞)
     (U : TopologicalSpace.Opens L.M) (hU : (U : Set L.M) ⊆ Phi.source)
     (himage : MapsTo Phi U (riemannianClosedBallOf (W.model.S.base.metric 0)
       W.model.basepoint (modelRadius delta)))
@@ -51,7 +51,7 @@ theorem WindowedModelWitness.exists_composed_comparison
     Icc_subset_Icc (neg_le_neg hdepth.le) le_rfl
   have hderiv (b : ℕ) {s : ℝ} (hs : s ∈ Icc (-A) 0) (y : W.model.M)
       (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
-        W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace I3 y) :
+        W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
       HasDerivWithinAt (fun r => W.comparison.jet b r y v)
         (W.comparison.jet (b + 1) s y v) (Icc (-A) 0) s :=
     (W.hasDerivWithinAt_comparison_jet hS hreg b

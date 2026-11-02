@@ -24,7 +24,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
 namespace ObservedHistory
 
-theorem hgapJF_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonical_cutoff_fourfold_gap_of_prepared_spatial_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -56,7 +56,7 @@ theorem hgapJF_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJF a₀ records hP5L hδq hanti n ≤ T₀ n)
+    (hT₀ : ∀ n, lateCanonicalCutoffThreshold a₀ records hP5L hδq hanti n ≤ T₀ n)
     (hJ11F : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -438,7 +438,7 @@ theorem hgapJF_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
-    hgapJF_no F q ε C1 C2 Ctime T₀ Qt := by
+    canonicalCutoffFourfoldGap F q ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Phi, hPhi, hphi⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
@@ -460,7 +460,7 @@ theorem hgapJF_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
       ha₀ (fun _ => 0) hP5L hδq hanti) T₀
       (fun n => by
         have h := hT₀ n
-        unfold lateThrJF at h
+        unfold lateCanonicalCutoffThreshold at h
         simp only [eq_true ha₀, dite_true] at h
         exact h) ind
   obtain ⟨hJ6, hCWS⟩ := hK p recordsK hcan hδ hacc hrad hord hJ8
@@ -483,7 +483,7 @@ theorem hgapJF_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale (c n) (hc n),
     fun n => q.rescale (c n) (hc n), fun n => (Ho n).recordsKRescale (hc n) (recordsK n),
     fun n => a₀ / c n, ⟨fun n i => (records (ind n) i).rescale (c n) (hc n)⟩, hPhi,
-    fun n => (Ho n).hHI_rescale (hc n) (hHI (ind n)),
+    fun n => (Ho n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI (ind n)),
     fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcan n),
     fun n => (Ho n).hδF_rescale (hc n) (hδ n), hacc, hrad, hord,
     fun n => (Ho n).hscaleK_rescale (hc n) (recordsK n) (hJ6 n),
@@ -516,7 +516,7 @@ theorem hgapJF_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
           _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le)
       le_rfl hpin hJ16, hclosGF⟩
 
-theorem hgapJF8_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -548,7 +548,7 @@ theorem hgapJF8_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJF a₀ records hP5L hδq hanti n ≤ T₀ n)
+    (hT₀ : ∀ n, lateCanonicalCutoffThreshold a₀ records hP5L hδq hanti n ≤ T₀ n)
     (hJ11F8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -939,7 +939,7 @@ theorem hgapJF8_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
-    hgapJF8_no F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+    canonicalCutoffEightfoldGapWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Phi, hpinching⟩ :=
@@ -965,7 +965,7 @@ theorem hgapJF8_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
       ha₀ (fun _ => 0) hP5L hδq hanti) T₀
       (fun n => by
         have h := hT₀ n
-        unfold lateThrJF at h
+        unfold lateCanonicalCutoffThreshold at h
         simp only [eq_true ha₀, dite_true] at h
         exact h) ind
   have hcan := hrecordFacts.1
@@ -1005,7 +1005,7 @@ theorem hgapJF8_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale (c n) (hc n),
     fun n => q.rescale (c n) (hc n), fun n => (Ho n).recordsKRescale (hc n) (recordsK n),
     fun n => a₀ / c n, ⟨fun n i => (records (ind n) i).rescale (c n) (hc n)⟩, hPhi,
-    fun n => (Ho n).hHI_rescale (hc n) (hHI (ind n)),
+    fun n => (Ho n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI (ind n)),
     fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcan n),
     fun n => (Ho n).hδF_rescale (hc n) (hδ n), hacc, hrad, hord,
     fun n => (Ho n).hscaleK_rescale (hc n) (recordsK n) (hJ6 n),

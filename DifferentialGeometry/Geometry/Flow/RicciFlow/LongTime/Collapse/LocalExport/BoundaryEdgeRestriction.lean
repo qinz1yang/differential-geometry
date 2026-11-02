@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RestRimConjBC3e
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimFacePartition
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelJoint
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBCF03RestRimConjBC3e
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExportsOfRim
 
 set_option autoImplicit false
 
@@ -28,7 +28,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -39,7 +39,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem exists_boundary_geometric_exports_with_edge_restriction
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
@@ -53,24 +53,24 @@ theorem exists_boundary_geometric_exports_with_edge_restriction
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (bcf02Sigma Δ)⁻¹ ≤ Lmax) (hbη : b ≤ bcf02Eta Δ)
-    (h3b : 3 * b ≤ bcf02Sigma Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ)
-    (hrim : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hrim : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆
           frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ⊆
           Kc.remainder) :
-    ∃ dec : BoundaryDecompositionV2b C.toChain,
-      BoundaryGeometricExports74V32 C.toChain dec :=
-  C.exists_boundaryGeometricExports74_A4_rim3 hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε hγc
+    ∃ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
+      BoundaryGeometricExportsWithCircleCorners C.toChain dec :=
+  C.exists_boundaryDecomposition_with_geometricExports_of_rim_without_remainder_subset hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε hγc
     hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1 hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc
     hγ0 (fun _ WF Z Kc => C.exists_boundaryRelativeEdgeRestriction WF Z hrd hrd4 hrdc hprem
       hθ Kc) hrim
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

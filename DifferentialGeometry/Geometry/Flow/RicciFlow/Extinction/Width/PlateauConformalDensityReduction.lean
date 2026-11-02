@@ -28,7 +28,7 @@ theorem hasConformalMinimizingSmoothInteriorDisk_of_conformal_harmonic_minimizin
     isSignedWeaklyMonotoneTrace_of_weaklyMonotoneCircleMap σ htrace, ?_, hmin⟩
   simpa only [hv] using v.integrable_jacobian g
 
-theorem conformal_disk_producer_of_hasConformalMinimizingSmoothInteriorDisk
+theorem exists_conformal_harmonic_minimizing_disk_of_hasConformalMinimizingSmoothInteriorDisk
     [boundarylessI : I.Boundaryless] [t2Q : T2Space Q] [compactQ : CompactSpace Q]
     (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3) (γ : RegularLoop I Q)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))
@@ -67,7 +67,7 @@ theorem exists_conformal_harmonic_minimizing_disk_iff_hasConformalMinimizingSmoo
             diskArea g u.map ≤ diskArea g v.map) ↔
       HasConformalMinimizingSmoothInteriorDisk (I := I) (Q := Q) g γ :=
   ⟨hasConformalMinimizingSmoothInteriorDisk_of_conformal_harmonic_minimizing_disk g γ,
-    conformal_disk_producer_of_hasConformalMinimizingSmoothInteriorDisk g hdim γ hγ hemb himm⟩
+    exists_conformal_harmonic_minimizing_disk_of_hasConformalMinimizingSmoothInteriorDisk g hdim γ hγ hemb himm⟩
 
 theorem hasConformalMinimizingSmoothInteriorDisk_of_nonempty_plateauSpanningFrontier
     [boundarylessI : I.Boundaryless] [t2Q : T2Space Q] [compactQ : CompactSpace Q]

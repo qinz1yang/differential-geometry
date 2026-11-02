@@ -17,7 +17,7 @@ variable [DecidableEq E3] {X : ℕ → ℤ → Geometry.SimplicialComplex ℝ E3
 
 theorem IsCanonicalTower.exists_marked_annuli_of_bridge_normalizations
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk)
     (hstep : ∀ n, IsCanonicalBridgeNormalization (X n) (X (n + 1))
       (fun i => φ '' S i) S'' T'' I P' a b {-(n : ℤ), (n : ℤ)} ∅) :
     ∃ Jlo Jhi : ℤ → Set E3, ∀ i,

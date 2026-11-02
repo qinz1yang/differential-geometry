@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientTimeControlF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalAncientLimitNoncollapse
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
 import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
 set_option autoImplicit false

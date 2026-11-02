@@ -16,16 +16,16 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surg
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric I3 M)
+theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hg : RiemannianMetricComplete g) {x y : M} (hxy : x ≠ y)
     (hfin : riemannianEDistOf g x y ≠ ⊤) :
     ∃ a : MinimizingArm g x, a.length = metricDistance g x y ∧ a.point a.length = y := by
-  let C := connectedComponentOpen (I := I3) x
+  let C := connectedComponentOpen (I := ThreeSpaceModel) x
   have hyC : y ∈ (C : Set M) := by
     apply Geometry.Metric.edistOf_ball_subset_connCompOpen g x
       ((riemannianEDistOf g x y).toReal + 1)
@@ -33,7 +33,7 @@ theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric I3 M)
     rw [ENNReal.ofReal_add ENNReal.toReal_nonneg zero_le_one, ENNReal.ofReal_toReal hfin,
       _root_.ENNReal.ofReal_one]
     exact ENNReal.lt_add_right hfin one_ne_zero
-  let _ : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := I3) x
+  let _ : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := ThreeSpaceModel) x
   let _ : SigmaCompactSpace C := (isClosed_connectedComponent (x := x)).sigmaCompactSpace
   have hC := Geometry.Metric.riemannianMetricComplete_restrictOpen_connCompOpen g x hg
   let xC : C := ⟨x, mem_connectedComponent⟩
@@ -73,7 +73,7 @@ private theorem toReal_bounds_of_ofReal_mul {E : ℝ≥0∞} {c lo hi : ℝ} (hc
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem SpatialNeck.axial_metricDistance_bounds {g : SmoothRiemannianMetric I3 M} {eps : ℝ}
+theorem SpatialNeck.axial_metricDistance_bounds {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
     {x : M} (nk : SpatialNeck g eps x) (z : Sphere 2) {H : ℝ} (hH : 0 < H)
     (hHeps : 6 * H < eps⁻¹) {a b : ℝ} (ha : |a| ≤ H) (hb : |b| ≤ H) :
     riemannianEDistOf g (nk.map (z, a)) (nk.map (z, b)) ≠ ⊤ ∧
@@ -91,14 +91,14 @@ theorem SpatialNeck.axial_metricDistance_bounds {g : SmoothRiemannianMetric I3 M
     have h2 : ((z, 0) : Cylinder).2 = 0 := rfl
     exact ⟨mem_univ _, by constructor <;> linarith [h1.1, h1.2]⟩
   have hequiv : ∀ y ∈ riemannianClosedBallOf (nk.cylinder.metric 0) ((z, 0) : Cylinder) (6 * H),
-      ∀ v : TangentSpace IC y,
+      ∀ v : TangentSpace CylinderModel y,
       (1 - eps) * (nk.cylinder.metric 0).inner y v v ≤
           (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g).inner (nk.map y)
-            (mfderiv IC I3 (nk.map : Cylinder → M) y v)
-            (mfderiv IC I3 (nk.map : Cylinder → M) y v) ∧
+            (mfderiv CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v)
+            (mfderiv CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v) ∧
         (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g).inner (nk.map y)
-            (mfderiv IC I3 (nk.map : Cylinder → M) y v)
-            (mfderiv IC I3 (nk.map : Cylinder → M) y v) ≤
+            (mfderiv CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v)
+            (mfderiv CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v) ≤
           (1 + eps) * (nk.cylinder.metric 0).inner y v v := by
     intro y hy v
     have hyU := hslab hy
@@ -211,7 +211,7 @@ private theorem axial_comparisonAngle_lower_bound {eps H a b c : ℝ}
     _ ≤ (3 * eps - 1) * (2 * (a * b)) := hB
     _ = (3 * eps - 1) * (2 * a * b) := by ring
 
-theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric I3 M}
+theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D : ℝ} (hD : 0 < D) (hDeps : 9 * D < eps⁻¹) :
     ∃ (arms : Fin 2 → MinimizingArm g x) (ell : Fin 2 → ℝ),
@@ -285,7 +285,7 @@ theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric I3 M
       (mul_pos hsQ (arms 0).length_pos) (mul_pos hsQ (arms 1).length_pos) hhi0 hhi1 hlo2
 
 theorem StrongNeck.exists_axial_minimizingArms {J : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
     (hg : RiemannianMetricComplete (S.base.metric t)) {D : ℝ} (hD : 0 < D)
     (hDeps : 9 * D < eps⁻¹) :
     ∃ (arms : Fin 2 → MinimizingArm (S.base.metric t) x) (ell : Fin 2 → ℝ),

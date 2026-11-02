@@ -49,8 +49,8 @@ theorem enhancedSurgeryProfile_of_gaps_and_collar_with_witnessCeilings (P : Orie
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} p6X1HN.{u} Γ)
-          (C2P6.{u} p6X2HN.{u} Γ) (p6CtimeHN.{u} Γ) →
+        CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ)
+          (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ) (retainedTimeCeiling.{u} Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hp :
       ∃ εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ,
@@ -68,10 +68,10 @@ theorem enhancedSurgeryProfile_of_gaps_and_collar_with_witnessCeilings (P : Orie
         pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
         2 ≤ pB.modelOrder → collarAdmitsAllOrders.{u} pB.fixed.collarLength
           pB.fixed.collar_pos →
-        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} p6X1HN.{u} Γ)
-          (C2P6.{u} p6X2HN.{u} Γ) (p6CtimeHN.{u} Γ)) :
-    A12EnhancedFullConclusion P g :=
-  a12EnhancedFull_of_gaps_v8Collar P g p6X1HN.{u} p6X2HN.{u}
-    p6CtimeHN.{u} Rn mn hspine hp
+        CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ)
+          (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ) (retainedTimeCeiling.{u} Γ)) :
+    enhancedSurgeryFullExistence P g :=
+  a12EnhancedFull_of_gaps_v8Collar P g retainedFirstParameter.{u} retainedSecondParameter.{u}
+    retainedTimeCeiling.{u} Rn mn hspine hp
 end DifferentialGeometry.RicciFlow.LongTime
 end V8Engine

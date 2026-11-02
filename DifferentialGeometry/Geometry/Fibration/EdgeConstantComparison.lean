@@ -95,22 +95,22 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_TCP03E_KA4
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP03E_KA4
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP03E_KA4
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem circle_test_of_scaled
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {j : X} (hj : j ∈ P.circle.centres) {x z : X} (hx : x ∈ ball j (200 * ρ j))
     (hz : z ∈ ball j (201 * 10000 * ρ j)) (hd : 201 * ρ j < dist x z)
     (w₀ : TangentSpace 𝓘(ℝ, E3) x) (hw₀ : g.inner x w₀ w₀ = 1)
@@ -145,7 +145,7 @@ theorem circle_test_of_scaled
     rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
   have hT := htest x hxR z hzR hdR (ρ j • w₀) hunit hgj
-  rw [circleRaw_KA3_eq P hj, circleRaw_KA3_eq P hj]
+  rw [circleRaw_eq_fst_split P hj, circleRaw_eq_fst_split P hj]
   have hlin : mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x (ρ j • w₀) =
       ρ j • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w₀ := map_smul _ _ _
   have hinv : ((ρ j)⁻¹ * dist x z)⁻¹ = ρ j / dist x z := by
@@ -384,7 +384,7 @@ theorem edge_own_side
     (by linarith [(abs_lt.mp hlift).1]) hT, (abs_nonneg _).trans hT.le⟩
 
 theorem edge_reference_side
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x y z : X} (hx : x ∈ ball i (10 * ρ i))
     (hxjd : dist x j < (14 * Δ + 4 * 10) * ρ j) (hΔ : 3 ≤ Δ) (hbinv : 1000 * Δ ≤ b⁻¹)
@@ -467,7 +467,7 @@ theorem edge_reference_side
   linarith
 
 theorem edge_component_saturation
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
     (hxj : x ∈ ball j ((14 * Δ + 4 * 10) * ρ j)) (hΔ : 3 ≤ Δ) (hb : b ≤ 1 / (1000 * Δ))
@@ -537,7 +537,7 @@ theorem smulRight_single_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace �
   simp
 
 theorem edge_derivative_comparison
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
     (hxj : x ∈ ball j ((14 * Δ + 4 * 10) * ρ j)) (hΔ : 3 ≤ Δ) (hb : b ≤ 1 / (1000 * Δ))
@@ -667,7 +667,7 @@ theorem edge_derivative_comparison
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
 theorem edge_value_comparison
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (hx100 : x ∈ ball j (100 * Δ * ρ j)) {E₀ : ℝ}
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
@@ -683,7 +683,7 @@ theorem edge_value_comparison
   have hvj := edge_coord_close_to_edgeRaw_at_edge_centre P.toLocalChartFamily hj hx100
   have hvi : ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x‖ < γ := by
     have h := (circleAdapted_physical P hγ hi).1 x hxi
-    rw [circleRaw_KA3_eq P hi]
+    rw [circleRaw_eq_fst_split P hi]
     exact h
   have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
@@ -728,7 +728,7 @@ theorem exists_edge_chart_comparison_of_circle_centre {θ ν : ℝ} (hθ : 0 < �
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-      (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
         V),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -766,7 +766,7 @@ theorem exists_edge_chart_comparison_of_circle_centre {θ ν : ℝ} (hθ : 0 < �
   have hbΔ : b ≤ 1 / (1000 * Δ) := hb.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hsec₁ := sectional P hσ₁ (by linarith only [hσ₁1]) hσL i
   have hno := circle_no_three P.circle hi hν3 hβ3
-  obtain ⟨-, -, -, hedge, -, -⟩ := input_packet P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
+  obtain ⟨-, -, -, hedge, -, -⟩ := localChartFamily_support_bounds P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
   obtain ⟨hratio, hdist, hsub1, -, -⟩ := hedge j hj hmeet
   obtain ⟨-, -, -, hE1, -⟩ := exists_comparison_list_of_circle_centre P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT hγ0 hi
   obtain ⟨hs, -⟩ := hE1 j hj hmeet
@@ -782,7 +782,7 @@ theorem exists_edge_chart_comparison_of_circle_centre {θ ν : ℝ} (hθ : 0 < �
         (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ <
         θ ^ 2 / 2000 := by
     intro x hx
-    rw [circleRaw_KA3_eq P hi, ← hf x, ← hf i]
+    rw [circleRaw_eq_fst_split P hi, ← hf x, ← hf i]
     have h := hal x hx
     rw [hf' x, hf' i] at h
     exact h

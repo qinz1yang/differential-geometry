@@ -261,7 +261,7 @@ theorem exists_kappa_volume_lower_bound_of_fresh_window
   · exact eventually_kappa_volume_lower_bound_of_fresh_window hsup hTle hκ h2 hsm hvol hnr
       haT hck seedTrace
 
-theorem hJ15_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_kappa_volume_lower_bound_of_fresh_window_fourfold {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ) {Ctime₀ : ℝ≥0} {a₀ : ℝ}
     {T₀ Qt : ℕ → ℝ}
@@ -403,7 +403,7 @@ theorem hJ15_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hprep.mono fun n hn => hn.2.2.1) (hprep.mono fun n hn => hn.2.2.2)
     haT hclock seedTrace hRr
 
-theorem hJ15_8_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_kappa_volume_lower_bound_of_fresh_window_eightfold {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ) {Ctime₀ : ℝ≥0} {a₀ : ℝ}
     {T₀ Qt : ℕ → ℝ}

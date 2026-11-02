@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.H1H2Application
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.H2H3
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldApplicationSobolevBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSobolevEstimates
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral

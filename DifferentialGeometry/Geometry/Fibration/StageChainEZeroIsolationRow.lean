@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
 import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
 
@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -41,7 +41,7 @@ theorem segment_apply_mem {κ : Type} (t : κ) {x y z : BlockSpace (fun _ : κ =
   obtain ⟨a, b, ha, hb, hab, rfl⟩ := hz
   exact ⟨a, b, ha, hb, hab, rfl⟩
 
-theorem Gaf02ChainE.delta_lt (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
+theorem StageChainWithPlanes.delta_lt (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
     200 * c 2 / T < 1 / 1000 := by
   obtain ⟨-, hΔ, -, -, -, -, -, hT, -⟩ := Ĉ.toChain.std
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := Ĉ.toChain.numbers
@@ -49,18 +49,18 @@ theorem Gaf02ChainE.delta_lt (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
   rw [div_lt_iff₀ hT0]
   nlinarith
 
-theorem Gaf02ChainE.ZI_row (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem StageChainWithPlanes.zeroBlock_eq_zero_on_stages_and_segment (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (i : P.zero.finite_centres.toFinset) {p : X}
     (hp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) :
     cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i)))) = 0 ∧
     (∀ st : Fin 3, Ĉ.toChain.stageOut st p (.inr (.inr (.inr (.inl i)))) = 0) ∧
     (∀ st : Fin 3, Ĉ.toChain.stageMap st p (.inr (.inr (.inr (.inl i)))) = 0) ∧
     ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p) (Ĉ.toChain.E p),
-      z (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0 := by
+      z (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero) = 0 := by
   obtain ⟨-, hΔ, -, -, -, -, he, hT, -, -, -, -, hεr⟩ := Ĉ.toChain.std
   have hT0 : 0 < T := by nlinarith
   have hF : cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i)))) = 0 :=
-    original_zero_block_of_large_scale P.toLocalChartPacketsR hT0 (by linarith) (by linarith [hεr.1])
+    original_zero_block_of_large_scale P.toLocalChartAtlasWithResidual hT0 (by linarith) (by linarith [hεr.1])
       i hp
   obtain ⟨h1, h2, h3⟩ := Ĉ.zeroBlock_stageOutput_eq_zero_of_chain i hp
   have hout : ∀ st : Fin 3, Ĉ.toChain.stageOut st p (.inr (.inr (.inr (.inl i)))) = 0 := by
@@ -75,11 +75,11 @@ theorem Gaf02ChainE.ZI_row (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     rw [gafStageQ_starProjection_zeroTag P st i]
     exact hout st
   · have hz' := segment_apply_mem (.inr (.inr (.inr (.inl i))) :
-      CGPTag P.toLocalChartFamily P.zero) hz
+      GlobalBlockIndex P.toLocalChartFamily P.zero) hz
     rw [hF, h3, segment_same] at hz'
     exact hz'
 
-theorem Gaf02ChainE.ZE_row (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem StageChainWithPlanes.zeroBlock_close_on_stages_and_segment (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (i : P.zero.finite_centres.toFinset) (p : X) :
     (∀ st : Fin 3, ‖Ĉ.toChain.stageOut st p (.inr (.inr (.inr (.inl i)))) -
         cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))))‖ <
@@ -88,7 +88,7 @@ theorem Gaf02ChainE.ZE_row (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
         cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))))‖ <
       200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius) ∧
     ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p) (Ĉ.toChain.E p),
-      ‖z (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) -
+      ‖z (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero) -
           cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))))‖ <
         200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius := by
   obtain ⟨h1, h2, h3, h4⟩ := Ĉ.zeroBlock_stageOutput_close_of_chain i p
@@ -107,7 +107,7 @@ theorem Gaf02ChainE.ZE_row (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   rw [gafStageQ_starProjection_zeroTag P st i]
   exact hout st
 
-theorem Gaf02ChainE.zeroBlock_isolation_row (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
+theorem StageChainWithPlanes.zeroBlock_isolation_row (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
     200 * c 2 / T < 1 / 1000 ∧
     ∀ i : P.zero.finite_centres.toFinset,
       (∀ p, 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p →
@@ -115,7 +115,7 @@ theorem Gaf02ChainE.zeroBlock_isolation_row (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c 
         (∀ st : Fin 3, Ĉ.toChain.stageOut st p (.inr (.inr (.inr (.inl i)))) = 0) ∧
         (∀ st : Fin 3, Ĉ.toChain.stageMap st p (.inr (.inr (.inr (.inl i)))) = 0) ∧
         ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p) (Ĉ.toChain.E p),
-          z (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0) ∧
+          z (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero) = 0) ∧
       ∀ p,
         (∀ st : Fin 3, ‖Ĉ.toChain.stageOut st p (.inr (.inr (.inr (.inl i)))) -
             cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))))‖ <
@@ -124,11 +124,11 @@ theorem Gaf02ChainE.zeroBlock_isolation_row (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c 
             cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))))‖ <
           200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius) ∧
         ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p) (Ĉ.toChain.E p),
-          ‖z (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) -
+          ‖z (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero) -
               cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))))‖ <
             200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius :=
   ⟨Ĉ.delta_lt, fun i =>
-    ⟨fun _ hp => Ĉ.ZI_row i hp, fun p => Ĉ.ZE_row i p⟩⟩
+    ⟨fun _ hp => Ĉ.zeroBlock_eq_zero_on_stages_and_segment i hp, fun p => Ĉ.zeroBlock_close_on_stages_and_segment i p⟩⟩
 
 end C14
 
@@ -137,9 +137,9 @@ section Final
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
 theorem zero_block_eq_zero_and_close_to_global_map
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
+    (Ĉ : StageChainWithPlanes P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (i : P.zero.finite_centres.toFinset) (p : X) :
     200 * c 2 / T < 1 / 1000 ∧
     (200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p →

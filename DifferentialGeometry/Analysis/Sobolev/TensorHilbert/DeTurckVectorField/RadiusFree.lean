@@ -51,7 +51,7 @@ private lemma cometricCastG0_radiusFree_sq_add_le
 open DifferentialGeometry.Analysis.Spectral.DeTurck in
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert in
 set_option backward.isDefEq.respectTransparency false in
-theorem cometricCastG0_order0sup_jetL2_radiusFree
+theorem cometricDoubleTraceCast_fiberNormSq_sup_and_jetL2_bound_of_pointwise_norm_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :
@@ -110,7 +110,7 @@ theorem cometricCastG0_order0sup_jetL2_radiusFree
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) with hW_def
   have hid : cometricCastG0 (I := I) g₀ g₁ =
       Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W := by
-    have h := cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+    have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
     rw [← hΦ_def, ← hW_def] at h
     exact h
   have hΛT : ∀ x : M,
@@ -663,7 +663,7 @@ theorem metricLoweredConnectionDifference_lowOrder_iteratedCovGrad_norm_sq_le
         nlinarith only [hg1, hbg_nn, hone, mul_nonneg hbg_nn hS'_nn]
     _ = (2 * Flow_cd i + 2 * ∑ q ∈ Finset.range (i + 1), FBackground q) * (1 + S') := by ring
 
-lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_antidiagonalTupleGridWindow_rf
+lemma riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiagonalTupleGridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kcg : ℕ → ℝ, (∀ l, 0 ≤ Kcg l) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -732,7 +732,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_antidiagonalTupleGrid
             mul_le_mul_of_nonneg_left h2 (sq_nonneg fr)
         _ = fr ^ 2 * C_base q * Combinatorics.antidiagonalTupleGrid bP q := by ring
     have hid : cometricCastG0 (I := I) g₀ g₁ = Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W := by
-      have h := cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+      have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
       rw [← hΦ_def, ← hW_def] at h
       exact h
     have hB : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + l) x
@@ -958,7 +958,7 @@ theorem deTurckVectorFieldCovector_lowOrder_iteratedCovGrad_norm_sq_le
   classical
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
-  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
+  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   obtain ⟨Kwx, hKwx_nn, hwx⟩ := metricLoweredConnectionDifference_iteratedCovGrad_fiber_norm_sq_bound (I := I) (M := M) g₀ g_bg hδ₀
   obtain ⟨K_rf, hK_rf_nn, hK_rf⟩ :=
     antidiagonalTupleGrid_integral_radiusFree (I := I) (M := M) g₀ hΛ₀0
@@ -1404,7 +1404,7 @@ private lemma cometricCastG0_wXi_twoTerm_radiusFree
             (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) (n + 2) := by
   classical
-  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
+  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   obtain ⟨Kwx, hKwx_nn, hwx⟩ := metricLoweredConnectionDifference_iteratedCovGrad_fiber_norm_sq_bound (I := I) (M := M) g₀ g_bg hδ₀
   refine ⟨fun n => ∑ i' ∈ Finset.range (n + 1), ∑ l ∈ Finset.range (n + 1),
       Kcg i' * Kwx l * Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1),
@@ -1500,7 +1500,7 @@ private lemma exists_riemannianFiberNormSq_wOmega_topsep_rf
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) (n + 2) := by
   classical
   obtain ⟨ΛC, FlowC, hΛC_nn, hFlowC_nn, hCg⟩ :=
-    cometricCastG0_order0sup_jetL2_radiusFree (I := I) (M := M) g₀ a hδ₀ hΛ₀0
+    cometricDoubleTraceCast_fiberNormSq_sup_and_jetL2_bound_of_pointwise_norm_bound (I := I) (M := M) g₀ a hδ₀ hΛ₀0
   obtain ⟨Klower, hKlower_nn, hfold⟩ :=
     cometricCastG0_wXi_twoTerm_radiusFree (I := I) (M := M) g₀ g_bg hδ₀
   refine ⟨2 * ΛC ^ 2, mul_nonneg (by norm_num) (sq_nonneg ΛC),

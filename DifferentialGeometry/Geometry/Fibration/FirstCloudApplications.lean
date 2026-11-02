@@ -67,14 +67,14 @@ theorem exists_first_cloud_plane_field_coherence {ν Γ sg eg : ℝ} (hΓ : 0 < 
       b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
-      ∃ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-          Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-        (∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7,
+      ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+          Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        (∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7,
           Module.finrank ℝ (plane x) = 2) ∧
         ∀ L' : ℝ, 1 ≤ L' → L' * sg ≤ 1 / 5 →
         Γ < min (1 / (4 * (5 / 3))) (min (1 / (2 * (L' * (5 / 3) + 3))) (1 / (4 * (5 / 3 + 1)))) →
-        ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7,
-        ∀ y ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7,
+        ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7,
+        ∀ y ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7,
           dist y x ≤ L' * max (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x)
             (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg y) →
           ‖(plane x)ᗮ.starProjection (y - x)‖ ≤

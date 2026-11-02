@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdWide
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.S8Wire
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.SmallVolumeLargerBallScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -204,7 +204,7 @@ theorem hsmallSeedFwd_of_wideFwdSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.
   have hD : 4 * StandardCap.transitionEnd + 6 ≤ q.modelRadius :=
     four_transitionEnd_le_modelRadius hP3
   have hS7 := largerBallAccuracySupply_diagonal q hδanti
-  obtain ⟨c, c', hc, hc', hHI, hlow⟩ := history_HI_and_lower_of_records records
+  obtain ⟨c, c', hc, hc', hHI, hlow⟩ := history_hamiltonIvey_and_scalar_lower_bound_of_records records
   have hcomp := invSq_le_scalar_of_hamiltonIvey (nr := q.neckRadius) (M := q.neckRadius 0)
     (q.neckRadius_pos 0 le_rfl) (fun s hs => hρanti (Set.mem_Ici.mpr le_rfl) hs hs) hc hc' hHI hlow
   obtain ⟨T₀, hcan⟩ := hcan_late_of_canonicalSupply hρanti hcanon hcomp

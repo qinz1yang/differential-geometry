@@ -171,7 +171,7 @@ private theorem forward_step_bound (G g : SmoothRiemannianMetric I M)
           Real.sqrt (normSq0S G x (r + (l - c)) (iterCov G r S (l - c) x)) := by
   classical
   obtain ⟨R, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hr)
-  obtain ⟨basis, hON⟩ := exists_trivONBasis G x
+  obtain ⟨basis, hON⟩ := exists_trivialization_orthonormalBasis G x
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   let frame := fun d y => e.localFrame basis d y
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis

@@ -9,7 +9,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 variable {X : Type*} [MetricSpace X]
 
-theorem exists_fin_packet_family_of_selection {Pk : Type*}
+theorem exists_fin_disjoint_plateau_cover {Pk : Type*}
     (center : Pk → X) (plateau domain : Pk → Set X) (pk : X → Pk)
     {S J : Set X} {ρ : X → ℝ} {a b C N : ℝ} (hJ : J.Finite)
     (hcenter : ∀ i ∈ J, center (pk i) = i)

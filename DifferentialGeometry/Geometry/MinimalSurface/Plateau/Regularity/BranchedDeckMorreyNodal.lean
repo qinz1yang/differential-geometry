@@ -376,7 +376,7 @@ theorem IsMorreyDisk.exists_branched_deck_nodal_chart_of_not_injective
           morreyNodalScalarTail m eRoot H W)) := by
   classical
   obtain ⟨m, B, hB, hBne, hfactor, hpositive, hrest⟩ :=
-    DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_graph_hessian_bound
+    DiskRegularity.morrey_branched_coordinate_with_projection_graph_hessian_bound
       hq hγ hd3 ha
   have hm : 1 ≤ m := hpositive hbranch
   obtain ⟨r, δ, hr, _hδ, hsub, hchart, hreg, _hcenter, _hgap, _hcover, _hcard,

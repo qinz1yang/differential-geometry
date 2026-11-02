@@ -921,7 +921,7 @@ theorem mfderiv_qExtendedChart_V {x : M} (hx : x ∈ c.qDom) :
   by_cases hxB : x ∈ c.qBall
   · obtain ⟨y, hy, rfl⟩ := hxB
     have hy' : morseNorm n y < c.ρq := hy
-    have hBopen : IsOpen c.qBall := c.dq.isOpen_image_of_lt (hρR.trans c.dq.hRR'.le)
+    have hBopen : IsOpen c.qBall := c.dq.isOpen_image_of_lt (hρR.trans c.dq.normalFormRadius_lt_chartBallRadius.le)
     have hyB : c.dq.χ y ∈ c.qBall := ⟨y, hy, rfl⟩
     have hev : c.qExtendedChart =ᶠ[𝓝 (c.dq.χ y)] c.dq.χ.symm := by
       filter_upwards [hBopen.mem_nhds hyB] with z hz
@@ -1034,7 +1034,7 @@ theorem surjective_mfderiv_qExtendedChart {x : M} (hx : x ∈ c.qDom) :
       rw [Real.sqrt_lt' hpos]
       linarith [c.hε]
     exact hlt.trans_le (c.D.hrm q (mem_pair_right p q)).2
-  have hρR' : c.ρq ≤ c.dq.R' := (hρR.trans c.dq.hRR').le
+  have hρR' : c.ρq ≤ c.dq.R' := (hρR.trans c.dq.normalFormRadius_lt_chartBallRadius).le
   by_cases hxt : x ∈ c.qTube
   · have hS : IsOpen (c.dq.χ '' {y | morseNorm n y < c.ρq ∧ negPart c.dq.hk y ≠ 0}) := by
       refine (c.dq.χ.isOpen_image_iff_of_subset_source ?_).2 ?_
@@ -1263,7 +1263,7 @@ theorem qExtendedChart_p_ray {t : ℝ} (ht : 0 < t) (ht' : |t ^ 2 - 2 * c.ε| �
       c.hrmq
     have h4 := pow_le_pow_left₀ h2.le h1 2
     linarith only [h3, h4]
-  have hRq' : c.dq.R < c.dq.R' := c.dq.hRR'
+  have hRq' : c.dq.R < c.dq.R' := c.dq.normalFormRadius_lt_chartBallRadius
   have hRq0 : 0 < c.dq.R := c.dq.R_pos
   have hyn : morseNorm n (recombine c.dp.hk 0 (t • c.e₁)) ^ 2 = t ^ 2 := by
     rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine, norm_zero,

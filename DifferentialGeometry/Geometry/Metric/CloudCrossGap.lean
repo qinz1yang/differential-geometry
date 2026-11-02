@@ -112,7 +112,7 @@ theorem cross_cloud_counterexample {δ : ℝ} (hδ : 0 < δ) :
           w ∈ ball (0 : ℂ) (crossRadius δ 0)) ∧
       ¬ ∃ (w : ℂ) (Q : ℂ →L[ℝ] ℂ), dist w crossPoint < crossSmall δ / 5 ∧
         ‖Q - horizontalNormal‖ ≤ 1 / 10 ∧ ‖Q - verticalNormal‖ ≤ 1 / 10 := by
-  obtain ⟨hcompact, hsubset, hs, hs1, hbounds, hlip, ho, hp, hscale⟩ := cross_packet_bounds hδ
+  obtain ⟨hcompact, hsubset, hs, hs1, hbounds, hlip, ho, hp, hscale⟩ := cross_bounds hδ
   obtain ⟨hdim, htests⟩ := cross_cloud_tests hδ
   exact ⟨hcompact, hsubset, hs, hs1, hbounds, hlip, ho, hp, hscale, hdim, htests,
     cross_near_point_membership hδ, cross_no_common_operator δ⟩

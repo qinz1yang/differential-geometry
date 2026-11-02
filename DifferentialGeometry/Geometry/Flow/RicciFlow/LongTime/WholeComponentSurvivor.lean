@@ -18,7 +18,7 @@ universe u
 
 theorem image_connectedComponent_of_subset_source {M N : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [CompactSpace M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [T2Space N] (e : PartialDiffeomorph I3 I3 M N ∞) {x : M}
+    [T2Space N] (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) {x : M}
     (h : connectedComponent x ⊆ e.source) :
     (e : M → N) '' connectedComponent x = connectedComponent (e x) := by
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M

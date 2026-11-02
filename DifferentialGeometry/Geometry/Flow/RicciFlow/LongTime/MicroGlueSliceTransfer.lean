@@ -266,7 +266,7 @@ theorem sliceSlab_gradient (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
   obtain ⟨hst, hm⟩ := postData_slice F s τ hτ.1.le hτ.2.le
   have key := stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius τ ^ 2)⁻¹ < metricScalarAt m x →
-      ∀ w : TangentSpace I3 x, |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
+      ∀ w : TangentSpace ThreeSpaceModel x, |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
         Hp.C2 * metricScalarAt m x * Real.sqrt (metricScalarAt m x) *
           Real.sqrt (m.inner x w w))
     (fun x hx w => by

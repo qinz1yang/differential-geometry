@@ -15,11 +15,11 @@ open DifferentialGeometry.Topology.SphereSeparation
 universe u
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ N]
+  [IsManifold ThreeSpaceModel ∞ N]
 
 theorem not_isPreconnected_compl_and_not_mem_connectedComponentIn_of_diffeomorph_euclidean
-    (e : Sphere 2 → N) (he : Manifold.IsSmoothEmbedding I2 I3 ∞ e)
-    (ψ : Diffeomorph I3 I3 N ThreeSpace ∞) :
+    (e : Sphere 2 → N) (he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel N ThreeSpace ∞) :
     ¬ IsPreconnected (Set.range e)ᶜ ∧
       ∀ {p z : N}, p ∉ Set.range e → z ∉ Set.range e →
         (c : TransversePath p z (Set.range e)) →

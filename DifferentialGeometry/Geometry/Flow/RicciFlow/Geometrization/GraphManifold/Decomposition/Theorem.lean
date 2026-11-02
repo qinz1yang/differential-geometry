@@ -52,7 +52,7 @@ theorem exists_graph_threshold_disj_of_rimProduct_bindings_fc42 (K : ℕ) (A : �
             (W.model.boundary W.Carrier = ∅ ∧
               ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
-  exists_graph_threshold_disj_of_rimProduct_bindings K A closedBinding boundaryBinding
+  exists_graph_threshold_disj_of_rimProduct_bindings_of_rawGraph_or_nonnegativeSectional K A closedBinding boundaryBinding
     fun W _ _ _ D hp =>
       exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct W D hp
 

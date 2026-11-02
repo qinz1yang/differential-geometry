@@ -40,7 +40,7 @@ theorem cutoff_eq_one_of_abs_coord_le_BAUGP2 (c : SlimCentreOn X g hmetric ρ h�
     {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hc : |c.coord x| ≤ 8 * 10 ^ 5 * Δ) :
     c.cutoff x = 1 := by
   have hd : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -54,7 +54,7 @@ theorem cutoff_eq_one_of_abs_coord_le_BAUGP2 (c : SlimCentreOn X g hmetric ρ h�
 
 theorem abs_coord_le_of_mem_tsupport (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     {x : X} (hx : x ∈ tsupport c.cutoff) : |c.coord x| ≤ 89 * 10 ^ 4 * Δ := by
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -199,7 +199,7 @@ theorem slimCutoffW_mem_Icc (j : S.SlimIdx) (p : W.Carrier) :
   · obtain ⟨q, rfl⟩ := hq
     rw [S.slimCutoffW_val]
     have hj := (Set.Finite.mem_toFinset _).mp j.2
-    rw [S.family.slim.cutoff_BCNT_of_mem hj]
+    rw [S.family.slim.cutoff_eq_centre_cutoff_of_mem hj]
     exact (S.family.slim.centre j.1 hj).cutoff_mem_Icc q
   · rw [S.slimCutoffW_of_notMem j hq]
     exact ⟨le_rfl, zero_le_one⟩
@@ -267,7 +267,7 @@ theorem slim_scale_comparable (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
   obtain ⟨h1, h2⟩ := S.rho_comparable_of_dist_lt hΛ hΔ1 hV hβ1 hb hj10
     (by positivity) (by nlinarith) hΛr hd
   refine ⟨h1, h2, ?_⟩
-  rw [S.family.slim.cutoff_BCNT_of_mem hj] at hts
+  rw [S.family.slim.cutoff_eq_centre_cutoff_of_mem hj] at hts
   have hc := (S.family.slim.centre j.1 hj).abs_coord_le_of_mem_tsupport hts
   rw [S.slimCoordW_val, norm_planeAxis]
   linarith
@@ -281,7 +281,7 @@ theorem slimCutoffW_eq_one (hΔ : 0 < Δ) (j : S.SlimIdx) (p : W.Carrier)
   rw [S.slimCoordW_val, norm_planeAxis] at hη
   rw [S.slimCutoffW_val]
   have hj := (Set.Finite.mem_toFinset _).mp j.2
-  rw [S.family.slim.cutoff_BCNT_of_mem hj]
+  rw [S.family.slim.cutoff_eq_centre_cutoff_of_mem hj]
   refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_ (by linarith)
   convert hq using 2
   norm_num
@@ -295,7 +295,7 @@ variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 
 theorem cutoffTwo_binding (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
-    (f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hpert : ∀ p, ‖f p - S.boundaryOriginalMap p‖ ≤ 4 * cutoffKappa / 5 * S.rho p)
     (hZM : ∀ (j : S.SlimIdx) (p : W.Carrier), S.slimCutoffW j p = 0 →
       |S.slimMarker j (f p)| ≤ S.rho j.1 / 32)
@@ -327,9 +327,9 @@ theorem cutoffTwo_binding (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     unfold cutoffKappa
     exact div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_left this (by norm_num)) (by norm_num)
-  obtain ⟨h1, h2, h3, h4, h5⟩ := uniformAxisCutoff_plateau_support_derivative_bound lc87EdgeTransition_contDiff
-    (fun _ ht => lc87EdgeTransition_eq_zero ht) (fun _ ht => lc87EdgeTransition_eq_one ht)
-    lc87EdgeTransition_mem_Icc cgpProfileBound_spec.1 abs_deriv_lc87EdgeTransition_le_cgp
+  obtain ⟨h1, h2, h3, h4, h5⟩ := uniformAxisCutoff_plateau_support_derivative_bound edgeTransition_contDiff
+    (fun _ ht => edgeTransition_eq_zero ht) (fun _ ht => edgeTransition_eq_one ht)
+    edgeTransition_mem_Icc cgpProfileBound_spec.1 abs_deriv_edgeTransition_le_cgpProfileBound
     slimCount S.slimVector S.slimMarker (fun _ => norm_blockVectorCLM_le _)
     (fun _ => norm_blockMarkerCLM_le _) hℓ (fun j : S.SlimIdx => S.rho j.1)
     (fun _ => S.rho_pos _) S.rho S.rho_pos S.slimDomW S.slimCoordW
@@ -386,7 +386,7 @@ theorem boundaryChain_choice_cutoffs (Kj : ℕ) {cadj L₀ : ℝ} (hcadj : 0 < c
         (∀ p : W.Carrier, ‖fderiv ℝ ((actualSlots S).cutoff 0) (S.boundaryOriginalMap p)‖ ≤
           max cutoffZeroConst (max cutoffOneConst cutoffTwoConst) /
             S.rho p) ∧
-        (∀ f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count),
+        (∀ f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count),
           (∀ p, ‖f p - S.boundaryOriginalMap p‖ < c 0 * S.rho p) →
           (∀ (j : S.EdgeIdx) (p : W.Carrier), S.edgeCutoffW j p = 0 →
             |S.edgeMarker j (f p)| ≤ S.rho j.1 / 32) →
@@ -396,7 +396,7 @@ theorem boundaryChain_choice_cutoffs (Kj : ℕ) {cadj L₀ : ℝ} (hcadj : 0 < c
               ((1 - t) • S.boundaryOriginalMap p + t • f p)‖ ≤
               max cutoffZeroConst (max cutoffOneConst cutoffTwoConst) /
                 S.rho p) ∧
-        ∀ f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count),
+        ∀ f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count),
           (∀ p, ‖f p - S.boundaryOriginalMap p‖ < c 1 * S.rho p) →
           (∀ (j : S.SlimIdx) (p : W.Carrier), S.slimCutoffW j p = 0 →
             |S.slimMarker j (f p)| ≤ S.rho j.1 / 32) →

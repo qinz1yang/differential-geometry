@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGrad
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86RmBoundSlice
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCurvatureNormFromScalarBound
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

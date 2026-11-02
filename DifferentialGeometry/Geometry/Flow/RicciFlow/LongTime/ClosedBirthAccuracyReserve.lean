@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsAccuracyCXCA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsAccuracy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConstantsTable
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PBaseCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepOfAstra
@@ -21,7 +21,7 @@ universe u
 
 def epsW : ℝ := (ObservedHistory.ancientWitness_decoupled.{u}).choose
 
-theorem epsW_CXOU2_pos : 0 < epsW.{u} :=
+theorem epsW_pos : 0 < epsW.{u} :=
   (ObservedHistory.ancientWitness_decoupled.{u}).choose_spec.1
 
 theorem exists_blockSteps_byPointCollarAcc (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
@@ -82,13 +82,13 @@ theorem exists_blockSteps_byPointCollarAcc (Dstar : ℝ) (hDstar : 0 < Dstar) (c
     extension := extension.forget
     control := control
     epsilon_strong := hεs
-    C1strong := C1h
-    C2strong := C2h
+    eventSlabRadiusCoefficient := C1h
+    eventSlabScalarComparison := C2h
     qStrong := qh
-    C1strong_ge_one := hC1h
-    C2strong_ge_one := hC2h
-    C1strong_le := hC1hb
-    C2strong_le := hC2hb
+    eventSlabRadiusCoefficient_ge_one := hC1h
+    eventSlabScalarComparison_ge_one := hC2h
+    eventSlabRadiusCoefficient_le := hC1hb
+    eventSlabScalarComparison_le := hC2hb
     qs_le_qStrong := hqh
     strongControl := hStrongV }
   have hprep : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist := by
@@ -129,7 +129,7 @@ theorem hpbase_epsW (P : OrientedThreeStage.{u}) (g : P.Metric) :
         prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
         ∀ j : ℕ, BlockStep pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve j :=
-  hpbase_accuracy P g epsW.{u} epsW_CXOU2_pos.{u}
+  hpbase_accuracy P g epsW.{u} epsW_pos.{u}
 
 theorem joint_gates_of_closedBirth {Γ : ClosedBirthConstants}
     (hs : Γ.epsilon ≤ εStrong.{u}) (hW : Γ.epsilon ≤ epsW.{u}) :

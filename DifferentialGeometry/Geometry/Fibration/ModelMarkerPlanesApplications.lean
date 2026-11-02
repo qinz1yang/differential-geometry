@@ -50,34 +50,34 @@ theorem modelGraph_fderiv_range_le_blockMarkerKernel
         |(ρ j.1 / ρ i.1)⁻¹ * (sgn j.1 * a + c j.1)| < 8 * (10 ^ 5 * Δ)) →
       ∀ v ∈ LinearMap.range
           (fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc) a :
-            ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-        blockMarkerCLM (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero) v = 0) ∧
-    (∀ (i : X) (sgn c : CGPTag P.toLocalChartFamily P.zero → ℝ)
+            ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        blockMarkerCLM (.inr (.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero) v = 0) ∧
+    (∀ (i : X) (sgn c : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ)
         (j : P.edge.finite_centres.toFinset) (a : ℝ),
       (j.1 ≠ i → j.1 ∈ egpEdgeList P.toLocalChartFamily i →
         |(ρ j.1 / ρ i)⁻¹ * (sgn (.inr (.inr (.inl j))) * a + c (.inr (.inr (.inl j))))| <
           8 * Δ) →
       ∀ v ∈ LinearMap.range
           (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c) a :
-            ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-        blockMarkerCLM (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero) v = 0) ∧
-    ∀ (i : X) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
+            ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        blockMarkerCLM (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero) v = 0) ∧
+    ∀ (i : X) (S : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero))
       (Se : Finset P.edge.finite_centres.toFinset)
-      (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-      (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-      (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-      (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a : ℝ²),
+      (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+      (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+      (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+      (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a : ℝ²),
       (∀ v ∈ LinearMap.range
           (fderiv ℝ (tcpModelGraph P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ) a :
-            ℝ² →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+            ℝ² →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         v (cgpScaleTag P.toLocalChartFamily P.zero) = 0) ∧
       ∀ j : P.circle.finite_centres.toFinset,
-        ((.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S → j.1 ≠ i →
+        ((.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S → j.1 ≠ i →
           ‖(ρ j.1 / ρ i)⁻¹ • (Ac (.inl j) a + cc (.inl j))‖ < 8) →
         ∀ v ∈ LinearMap.range
             (fderiv ℝ (tcpModelGraph P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ) a :
-              ℝ² →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-          blockMarkerCLM (.inl j : CGPTag P.toLocalChartFamily P.zero) v = 0 := by
+              ℝ² →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+          blockMarkerCLM (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) v = 0 := by
   refine ⟨fun i j sgn c zsgn zc a hplat => ?_, fun i sgn c j a hplat => ?_,
     fun i S Se Ac cc A1 c1 Bτ cτ a => ⟨?_, fun j hplat => ?_⟩⟩
   · rintro _ ⟨h, rfl⟩

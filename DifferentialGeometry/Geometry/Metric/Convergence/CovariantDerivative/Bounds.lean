@@ -1934,7 +1934,7 @@ theorem diffNormSq_eq_l2
   simpa [pair, lcMetricFamily] using hmain
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-theorem normSqRS12_eq_l2
+theorem normSqRS_one_two_eq_componentL2Sq3
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (h : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -2389,7 +2389,7 @@ theorem covOne_le_diff_basis
   have hD :
       Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2 D0 =
         DifferentialGeometry.Geometry.Connection.componentL2Sq3 D := by
-    exact normSqRS12_eq_l2 (I := I) h basis hinv D0
+    exact normSqRS_one_two_eq_componentL2Sq3 (I := I) h basis hinv D0
   have hmain :
       Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 A) <=
         2 * Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 D) := by
@@ -2486,7 +2486,7 @@ theorem diff_le_covOne_basis
   have hD :
       Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2 D0 =
         DifferentialGeometry.Geometry.Connection.componentL2Sq3 D := by
-    exact normSqRS12_eq_l2 (I := I) h basis hinv D0
+    exact normSqRS_one_two_eq_componentL2Sq3 (I := I) h basis hinv D0
   have hmain :
       Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 D) <=
         (3 / 2 : Real) * Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 A) := by

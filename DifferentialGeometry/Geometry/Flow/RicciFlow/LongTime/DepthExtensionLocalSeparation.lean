@@ -22,7 +22,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem exists_subseq_forall_depthExtendable_of_hPN_sepRho
+theorem exists_subseq_forall_depthExtendable_of_localEventSlabWithSeparatedNeckRadius
     {P : OrientedThreeStage.{u}}
     {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -280,7 +280,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_sepRho
     filter_upwards [hT₀ (max B 1) (lt_of_lt_of_le one_pos (le_max_right B 1))] with n hn
     have hBR : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left B 1) (hR n).le
     linarith
-  obtain ⟨ε₁, hε₁, hQC⟩ := hdistQC_of_C11G3_eventually.{u}
+  obtain ⟨ε₁, hε₁, hQC⟩ := traceDistance_le_seedDistance_add_of_tracedRegion.{u}
   have hdistQC := hQC (fun n => (F.tower.history (ind n)).rescale (c n) (hc n)) j
     (fun n => (ts n : ℝ)) hjt (Filter.Eventually.of_forall htj) ts ys R r (fun n => L n / 4) Tn
     aSeed haT hsT has p seedTrace (Filter.Eventually.of_forall fun n => le_rfl) hhalf htime
@@ -296,7 +296,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_sepRho
     has p seedTrace L hL hwin ρV hρV hdistQC hC2 r hgood hroom hdistσ hκR hclosC hrX hsmallX
     hclockX (fun _ => 0) (fun _ => le_rfl)
     (fun n => hpin_rescaled_of_records F records ind c hc n) hRa T₀X hT₀X hOldX hdfin
-  obtain ⟨ε₀, hε₀, hmain⟩ := exists_subseq_forall_depthExtendable_of_hPN_full F ind c hc _
+  obtain ⟨ε₀, hε₀, hmain⟩ := exists_subseq_forall_depthExtendable_of_tower F ind c hc _
     rfl _ ts ys R hR hRlim hsurvive hanchor0 hextend hr₀ hw hseed hκ ρnc hradii hkappaC hPhi
     hpinch hε hεX hεN hb Tn aSeed haT hsT has p seedTrace L hL hgood hwin rfl r hhalf htime hsmall
     hclock hRr records q T₀ recordsK (Filter.Eventually.of_forall hcanK) hordE hradE hsep hT₀

@@ -30,7 +30,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 
 namespace ObservedHistory
 
-theorem hgapJ8_loc_of_producers_q0kTD {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_gap_estimate_at_eight_radius_of_uniform_scalar_control {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -59,7 +59,7 @@ theorem hgapJ8_loc_of_producers_q0kTD {P : OrientedThreeStage.{u}} {g : P.Metric
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJ8 (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
+    (hT₀ : ∀ n, fineLateThreshold (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
       (fun n => ζ Ctime₀ n) (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) a₀ records hP5L hδq
       hanti n ≤ T₀ n)
     (hpc : SurgeryParamCompat q 2)
@@ -356,7 +356,7 @@ theorem hgapJ8_loc_of_producers_q0kTD {P : OrientedThreeStage.{u}} {g : P.Metric
             ((recordsK n i hi).static b).neck.scale)) ∧
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T)) :
-    hgapJ8_loc F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+    localCanonicalCutoffSupplyOnEventSlabsWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime
       Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
@@ -368,7 +368,7 @@ theorem hgapJ8_loc_of_producers_q0kTD {P : OrientedThreeStage.{u}} {g : P.Metric
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
       (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    unfold lateThrJ8 at h
+    unfold fineLateThreshold at h
     simp only [eq_true hpos, dite_true] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
@@ -422,7 +422,7 @@ theorem hgapJ8_loc_of_producers_q0kTD {P : OrientedThreeStage.{u}} {g : P.Metric
       change c n * ((Tno n : ℝ) / c n) = _
       exact mul_div_cancel₀ _ (hc n).ne'
     rwa [hcT] at h
-  have hJ7 := hJ7_loc_of_kernelDeltaT records hδq (fun n => hδ₀Cb Ctime₀ n) hpc ind hT₀Λ hδW
+  have hJ7 := capBirthScaleBound_of_kernel_delta_and_late_recenter records hδq (fun n => hδ₀Cb Ctime₀ n) hpc ind hT₀Λ hδW
     (σ := fun n => (σ n : ℝ)) (L := L) (R := R) (Tn := fun n => (Tn n : ℝ))
     (Tno := fun n => (Tno n : ℝ)) hc
     (fun n => (show c n * ((Tno n : ℝ) / c n) = (Tno n : ℝ) from
@@ -449,11 +449,11 @@ theorem hgapJ8_loc_of_producers_q0kTD {P : OrientedThreeStage.{u}} {g : P.Metric
   refine ⟨p, fun _ => q, fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
     fun n i hi => recordsK0 n i ((hwin_le n).trans hi), a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6, hJ7, hJ8W,
-    DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+    DifferentialGeometry.RicciFlow.LongTime.incoming_slab_derivative_bound_of_time_derivative_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
       ind _ (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _),
     hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
 
-theorem hgapJ8_loc_of_producers_q0kTD_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_gap_estimate_at_eight_radius_of_uniform_scalar_control_and_fresh_kappa_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -482,7 +482,7 @@ theorem hgapJ8_loc_of_producers_q0kTD_fresh {P : OrientedThreeStage.{u}} {g : P.
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJ8 (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
+    (hT₀ : ∀ n, fineLateThreshold (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
       (fun n => ζ Ctime₀ n) (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) a₀ records hP5L hδq
       hanti n ≤ T₀ n)
     (hpc : SurgeryParamCompat q 2)
@@ -675,13 +675,13 @@ theorem hgapJ8_loc_of_producers_q0kTD_fresh {P : OrientedThreeStage.{u}} {g : P.
             ((recordsK n i hi).static b).neck.scale)) ∧
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T)) :
-    hgapJ8_loc F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+    localCanonicalCutoffSupplyOnEventSlabsWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime
       Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
-  hgapJ8_loc_of_producers_q0kTD Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs hTD ha₀
+  local_gap_estimate_at_eight_radius_of_uniform_scalar_control Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs hTD ha₀
     hHI hT₀ hpc hδ₀Cb hT₀Λ hJ11
-    (ObservedHistory.hJ15_8_loc_of_fresh Cb Rn ζ δ₀ m₀ hanti hfresh) hOpen8J
+    (ObservedHistory.exists_kappa_volume_lower_bound_of_fresh_window_eightfold Cb Rn ζ δ₀ m₀ hanti hfresh) hOpen8J
 
 end ObservedHistory
 

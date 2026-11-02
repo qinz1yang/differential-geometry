@@ -20,10 +20,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem WindowedModelWitness.exists_strongNeck_of_model
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     (hS : IsSolutionOn S) {delta kappa alpha : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
@@ -33,7 +33,7 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
     (hdelta : delta ≤ neckSourceTolerance alpha)
     (horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ modelOrder delta)
     (houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-      nk.map y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
+      nk.map y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
         W.model.basepoint (modelRadius delta)) :
     ∃ nk' : StrongNeck S (2 * alpha) x t,
       nk'.map = partialDiffeomorphTransMixed nk.map W.embedding := by
@@ -52,7 +52,7 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
   let cmp : MetricComparisonOn
       (rescaledMetric W.model.S 0 (W.model.S.scalar 0 W.model.basepoint) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) W.scalar_pos) W.embedding
-      (riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
+      (riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
         W.model.basepoint (modelRadius delta)) (Icc (-1 : ℝ) 0) (modelOrder delta) delta :=
     { pullback := W.comparison.pullback
       pullback_eq := W.comparison.pullback_eq
@@ -73,7 +73,7 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
         intro a b hab s hs y hy
         rw [hmodel s]
         exact W.comparison.close a b hab s (htimes hs) y hy }
-  have hVsource : riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
+  have hVsource : riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
       W.model.basepoint (modelRadius delta) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith : modelRadius delta ≤ modelRadius delta + 1)).trans
       W.buffered_ball

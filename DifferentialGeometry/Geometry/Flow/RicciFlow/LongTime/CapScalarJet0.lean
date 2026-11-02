@@ -88,7 +88,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.P
 import DifferentialGeometry.Analysis.Calculus.CalculusBackground
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarLower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowZCMain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTerminalLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroSliceKernelThetaL

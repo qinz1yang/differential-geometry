@@ -17,10 +17,10 @@ def iterDl (D : ∀ {r : ℕ}, ((Fin r → Idx) → Real) → ((Fin (r + 1) → 
   | 0, T => T
   | (m + 1), T => D (iterDl D m T)
 
-def iterDU (DU : ∀ {r : ℕ}, ((Fin (r + 1) → Idx) → Real) → ((Fin (r + 2) → Idx) → Real))
+def iterateCovariantDerivativeUpper (DU : ∀ {r : ℕ}, ((Fin (r + 1) → Idx) → Real) → ((Fin (r + 2) → Idx) → Real))
     {p : ℕ} : (c : ℕ) → ((Fin (p + 1) → Idx) → Real) → ((Fin ((p + c) + 1) → Idx) → Real)
   | 0, A => A
-  | (c + 1), A => DU (iterDU DU c A)
+  | (c + 1), A => DU (RicciFlow.iterateCovariantDerivativeUpper DU c A)
 
 omit [Fintype Idx] [DecidableEq Idx] in
 @[simp] theorem iterDl_zero
@@ -34,14 +34,14 @@ omit [Fintype Idx] [DecidableEq Idx] in
     iterDl D (m + 1) T = D (iterDl D m T) := rfl
 
 omit [Fintype Idx] [DecidableEq Idx] in
-@[simp] theorem iterDU_zero
+@[simp] theorem iterateCovariantDerivativeUpper_zero
     (DU : ∀ {r : ℕ}, ((Fin (r + 1) → Idx) → Real) → ((Fin (r + 2) → Idx) → Real))
-    {p : ℕ} (A : (Fin (p + 1) → Idx) → Real) : iterDU DU 0 A = A := rfl
+    {p : ℕ} (A : (Fin (p + 1) → Idx) → Real) : iterateCovariantDerivativeUpper DU 0 A = A := rfl
 
 omit [Fintype Idx] [DecidableEq Idx] in
-@[simp] theorem iterDU_succ
+@[simp] theorem iterateCovariantDerivativeUpper_succ
     (DU : ∀ {r : ℕ}, ((Fin (r + 1) → Idx) → Real) → ((Fin (r + 2) → Idx) → Real))
     {p : ℕ} (c : ℕ) (A : (Fin (p + 1) → Idx) → Real) :
-    iterDU DU (c + 1) A = DU (iterDU DU c A) := rfl
+    iterateCovariantDerivativeUpper DU (c + 1) A = DU (iterateCovariantDerivativeUpper DU c A) := rfl
 
 end DifferentialGeometry.RicciFlow

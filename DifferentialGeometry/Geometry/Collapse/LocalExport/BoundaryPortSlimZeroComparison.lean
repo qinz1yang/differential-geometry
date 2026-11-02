@@ -29,7 +29,7 @@ local instance instMetricN_BZC_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -39,7 +39,7 @@ local instance instChartedN_BZC_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -49,7 +49,7 @@ local instance instMetricC_BZC_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -68,7 +68,7 @@ theorem exists_zero_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
         ∀ i ∈ P.slim.centres, ∀ k (hk : k ∈ P.zero.centres),
@@ -105,7 +105,7 @@ theorem exists_zero_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
   let _ := Si.instZ
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Si.Z)) (WithLp 2 (E1 × Si.Z))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), Si.z)) (β 1) Si.split
-    (realProdIso Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_SGP_zero Si.z)
+    (realProdIso Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_zero Si.z)
   obtain ⟨A₀, hA₀, hal⟩ := hsupp X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hLc hβη i k (P.slim.centres_subset hi).1 hk h1 h2 hrank Si.Z Si.z hβσ ψ
   obtain ⟨a₀, ha₀, hlin⟩ := coisometry_fin_one A₀ hA₀
@@ -154,7 +154,7 @@ theorem exists_zero_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
   exact hmain.trans_lt hτE
 
 theorem zero_radius_shell_and_ratio
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (hΛz : 20 * Λz ≤ T) (p : X) {ℓ : ℝ}
     (hℓ : 0 < ℓ) (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) {k : X} (hk : k ∈ P.zero.centres)
     (hmeet : (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
@@ -210,8 +210,8 @@ theorem intrinsic_geodesic_zero_chain (g : SmoothRiemannianMetric 𝓘(ℝ, E3) 
   have key := intrinsicGeodesic_radialScaled_eq (m := mr) gr hnR hμ x (c • v)
   exact (congrFun key t).trans (hv c t hct)
 
-theorem LocalPacketsOnBF.zero_adapted_phys
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
+theorem LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.zero_adapted_phys
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {k : X} (hk : k ∈ P.zero.centres) {x : X} (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius)
     (hΛz : Λz ≤ (P.zero.zero k hk).radius / ρ x)
@@ -407,7 +407,7 @@ private theorem sgp03_zero_saturation_bound_BAUGP
   exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
 
 theorem zero_radial_mvfderiv_close_slim_coord
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {θ E δr : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 ≤ E)
     (hEθ : E < θ ^ 2 / 10 ^ 6) (hδ : 0 < δr) (hδθ : δr < θ ^ 2 / 10 ^ 6) (hσs : 0 < σs)
     (hσθ : σs < θ ^ 2 / 10 ^ 6) (hζ : 0 < ζ) (hζθ : ζ < θ ^ 2 / 10 ^ 6)
@@ -526,7 +526,7 @@ theorem zero_radial_mvfderiv_close_slim_coord
     hri hR0 hd0 hr haabs hσε' hζε hε0 hε1 hεθ hF hH v hvv hfw hhw w
 
 theorem slim_zero_value
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.slim.centres) {k : X} (hk : k ∈ P.zero.centres) {a₀ E vs : ℝ}
     (ha₀ : a₀ = 1 ∨ a₀ = -1)
     (hal : ∀ x ∈ ball i (30 * (1000000 * Δ) * ρ i),
@@ -598,7 +598,7 @@ theorem exists_zero_coordinate_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ)
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →

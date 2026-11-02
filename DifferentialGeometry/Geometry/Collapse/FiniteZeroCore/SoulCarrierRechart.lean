@@ -26,7 +26,7 @@ section Package
 variable {X : ℕ → Type} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
   [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-theorem lfr49A_carrier_package_pointedGHConverges
+theorem exists_carrierRechart_pointedGHConverges
     {N : Type} [MetricSpace N] [ProperSpace N] [ChartedSpace E3 N] [IsManifold I3 ∞ N]
     [RiemannianBundle (fun x : N => TangentSpace I3 x)] [IsRiemannianManifold I3 N]
     {r : ℕ∞} (hr : 6 ≤ r)
@@ -68,7 +68,7 @@ theorem lfr49A_carrier_package_pointedGHConverges
         (∀ i, κ.symm q ∈ (jt i).source ∧ jt i (κ.symm q) = jN i q) ∧
         PointedGHConverges (fun i => jt i (κ.symm q)) (κ.symm q) := by
   obtain ⟨N', mN', cN', hMN', _, _, _, _, _, κ, _, _, jt, hpackage⟩ :=
-    lfr49A_carrier_package hr G hGnorm g hmetric q jN hexh hconv hdist hdimP e W hW hdu
+    exists_carrierRechart_with_unitRadialField hr G hGnorm g hmetric q jN hexh hconv hdist hdimP e W hW hdu
   have hjtpt := hpackage.2.2.2.2.2.2.2.2.1
   refine ⟨N', mN', cN', hMN', κ, jt, hjtpt, ?_⟩
   have hfun : (fun i => jt i (κ.symm q)) = fun i => jN i q := funext fun i => (hjtpt i).2

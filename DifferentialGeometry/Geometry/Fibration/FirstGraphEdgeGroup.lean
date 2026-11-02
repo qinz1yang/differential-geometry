@@ -59,15 +59,15 @@ theorem norm_tcpNetwork_le {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs : �
   exact hb.1
 
 theorem tcp_networkBlock_bounds {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ)
-    (hs : ∀ j, s j ∈ Icc (1 / 2) 2) (hcard : (Fintype.card ι : ℝ) ≤ fc07ActiveBound)
+    (hs : ∀ j, s j ∈ Icc (1 / 2) 2) (hcard : (Fintype.card ι : ℝ) ≤ activeSupportBound)
     (o : Option ι) (y : EuclideanSpace ℝ (Option ι)) :
     ‖fderiv ℝ (fun v => blockLift (tcpNetwork Δ s v o)) y‖ ≤ tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ (fun v => blockLift (tcpNetwork Δ s v o))) y‖ ≤ tcpBlockBound := by
   have hP := tcpProfileBound_spec.1
-  have hN1 := one_le_fc07ActiveBound
+  have hN1 := one_le_activeSupportBound
   set n : ℝ := (Fintype.card ι : ℝ) with hn
   have hn0 : 0 ≤ n := Nat.cast_nonneg _
-  set NB : ℝ := fc07ActiveBound with hNB
+  set NB : ℝ := activeSupportBound with hNB
   have hK : 10 * (n + 1) ^ 2 * tcpProfileBound ^ 3 ≤ tcpNetworkK := by
     rw [tcpNetworkK]
     have h3 : 0 ≤ tcpProfileBound ^ 3 := by positivity
@@ -160,21 +160,21 @@ theorem edgeNetworkInput_none (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ 
 
 def tcpEdgeLinear (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (Se : Finset L.edge.finite_centres.toFinset) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
+    (Se : Finset L.edge.finite_centres.toFinset) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
     (Bτ : ℝ² →L[ℝ] ℝ) : ℝ² →L[ℝ] EuclideanSpace ℝ (Option Se) :=
   tcpEdgeRows (fun q : Option Se => Option.elim q Bτ fun j : Se => A1 (.inr (.inr (.inl j.1))))
 
 def tcpEdgeOffset (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (Se : Finset L.edge.finite_centres.toFinset) (c1 : CGPTag L Z → ℝ) (cτ : ℝ) :
+    (Se : Finset L.edge.finite_centres.toFinset) (c1 : GlobalBlockIndex L Z → ℝ) (cτ : ℝ) :
     EuclideanSpace ℝ (Option Se) :=
   WithLp.toLp 2 (fun q : Option Se => Option.elim q cτ fun j : Se => c1 (.inr (.inr (.inl j.1))))
 
 theorem tcpEdgeInput_eq_affine
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (Se : Finset L.edge.finite_centres.toFinset) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a : ℝ²) :
+    (Se : Finset L.edge.finite_centres.toFinset) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a : ℝ²) :
     tcpEdgeInput L Z Se A1 c1 Bτ cτ a = tcpEdgeLinear L Z Se A1 Bτ a + tcpEdgeOffset L Z Se c1 cτ :=
   rfl
 
@@ -216,7 +216,7 @@ theorem cgpEdgeSum_eq_network
   rw [hcut k.1 k.2, edgeNetworkInput_some, edgeNetworkInput_none, div_eq_inv_mul, div_eq_inv_mul]
 
 theorem edgeSumProfile_eq_cfsRamp (u : ℝ) :
-    edgeSumProfile u = cfsRamp lc87EdgeTransition (1 / 2) 1 u := by
+    edgeSumProfile u = cfsRamp edgeTransition (1 / 2) 1 u := by
   rw [edgeSumProfile, descendingIntervalProfile_eq_one_sub_cfsRamp, sub_sub_cancel]
 
 theorem edgeMarker_block_eq_network
@@ -298,8 +298,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem edgeNetworkInput_compare
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (Se : Finset L.edge.finite_centres.toFinset) (τ : X → ℝ) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) {x : X} (η : X → ℝ²)
+    (Se : Finset L.edge.finite_centres.toFinset) (τ : X → ℝ) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) {x : X} (η : X → ℝ²)
     (ν : TangentSpace 𝓘(ℝ, E3) x → ℝ) (hν : ∀ w, 0 ≤ ν w) {θ : ℝ} (hθ : 0 ≤ θ)
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (tcpEdge L Se τ) x)
     (hk : ∀ k : Se, |L.edge.coord k.1.1 x - (A1 (.inr (.inr (.inl k.1))) (η x) +
@@ -404,13 +404,13 @@ theorem scale_ratio_bounds
 theorem tg_edge_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (Se : Finset L.edge.finite_centres.toFinset) (τ : X → ℝ) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ) {i x : X}
+    (Se : Finset L.edge.finite_centres.toFinset) (τ : X → ℝ) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ) {i x : X}
     (hx : x ∈ ball i (10 * ρ i))
     (hcut : ∀ y ∈ ball i (10 * ρ i), ∀ k ∈ Se, L.edge.cutoff k.1 y =
       edgeCoordinateProfile (L.edge.coord k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
     (hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hcard : (Se.card : ℝ) ≤ fc07ActiveBound) (j : L.edge.finite_centres.toFinset) (hj : j ∈ Se)
+    (hcard : (Se.card : ℝ) ≤ activeSupportBound) (j : L.edge.finite_centres.toFinset) (hj : j ∈ Se)
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (tcpEdge L Se τ) x)
     (η : X → ℝ²) (ν : TangentSpace 𝓘(ℝ, E3) x → ℝ) {ε₀ Lc : ℝ}
     (hval : ‖tcpEdge L Se τ x - tcpEdgeInput L Z Se A1 c1 Bτ cτ (η x)‖ ≤ ε₀)
@@ -428,7 +428,7 @@ theorem tg_edge_tag
         (tcpBlockBound + tcpBlockBound * Lc) * ε₀ * ν w := by
   have hri := hρ i
   have hsI : ∀ k : Se, (fun k : Se => ρ k.1.1 / ρ i) k ∈ Icc (1 / 2 : ℝ) 2 := hs
-  have hcardT : (Fintype.card Se : ℝ) ≤ fc07ActiveBound := by
+  have hcardT : (Fintype.card Se : ℝ) ≤ activeSupportBound := by
     rw [Fintype.card_coe]
     exact hcard
   have hb := tcp_networkBlock_bounds hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI hcardT
@@ -445,15 +445,15 @@ theorem tg_edge_tag
 theorem tg_edgeMarker_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (Se : Finset L.edge.finite_centres.toFinset) (τ : X → ℝ) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) {i x : X}
+    (Se : Finset L.edge.finite_centres.toFinset) (τ : X → ℝ) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) {i x : X}
     (hx : x ∈ ball i (10 * ρ i))
     (hcut : ∀ y ∈ ball i (10 * ρ i), ∀ k ∈ Se, L.edge.cutoff k.1 y =
       edgeCoordinateProfile (L.edge.coord k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
     (hoff : ∀ y ∈ ball i (10 * ρ i), ∀ k ∉ Se, L.edge.cutoff k.1 y = 0)
     (hτ : ∀ y ∈ ball i (10 * ρ i), τ y = cgpHeight L y ∨ (τ y = 0 ∧ cgpEdgeMarker L y = 0))
     (hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hcard : (Se.card : ℝ) ≤ fc07ActiveBound)
+    (hcard : (Se.card : ℝ) ≤ activeSupportBound)
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (tcpEdge L Se τ) x)
     (η : X → ℝ²) {ε₀ Lc : ℝ}
     (hval : ‖tcpEdge L Se τ x - tcpEdgeInput L Z Se A1 c1 Bτ cτ (η x)‖ ≤ ε₀)
@@ -473,7 +473,7 @@ theorem tg_edgeMarker_tag
           (tcpBlockBound + tcpBlockBound * Lc) * ε₀) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
   have hsI : ∀ k : Se, (fun k : Se => ρ k.1.1 / ρ i) k ∈ Icc (1 / 2 : ℝ) 2 := hs
-  have hcardT : (Fintype.card Se : ℝ) ≤ fc07ActiveBound := by
+  have hcardT : (Fintype.card Se : ℝ) ≤ activeSupportBound := by
     rw [Fintype.card_coe]
     exact hcard
   have hb := tcp_networkBlock_bounds hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI hcardT none

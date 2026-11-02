@@ -25,101 +25,101 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_GAF8k
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_GAF8k
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_GAF8k
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem core_stageOne
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
-    (sel₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel₀ : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
         (sel₀ x) = x)
     {Ξ₀ sg₀ eg₀ : ℝ} (hsg₀ : 0 < sg₀) (hΞ₀ : 0 < Ξ₀) (hmo₀ : 128 * Ξ₀⁻¹ * sg₀ ≤ 1 / 5)
     (heg₀ : 0 ≤ eg₀)
-    (plane₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hplaneQ₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       plane₀ x ≤ gafStageQ P.toLocalChartFamily P.zero 0)
     (hpp₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) q =
         x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         plane₀ x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
     (hrank₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
       ∀ q, cgpGlobalMap P.toLocalChartFamily P.zero q = x → ∀ v,
         ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
             ((plane₀ x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
               (cgpGlobalMap P.toLocalChartFamily P.zero) q) v :
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))‖ ≤
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))‖ ≤
           eg₀ * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v))
-    (a₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (a₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm₀ : ContDiffOn ℝ ∞ a₀ (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       ball x (sg₀ * ρ (sel₀ x))))
     (hab₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg₀ * ρ (sel₀ x)),
       ‖a₀ z - (x + (plane₀ x).starProjection (z - x))‖ ≤ Ξ₀ * (sg₀ * ρ (sel₀ x)) ∧
       DifferentiableAt ℝ a₀ z ∧ ‖fderiv ℝ a₀ z - (plane₀ x).starProjection‖ ≤ Ξ₀ ∧
-      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-        (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+        (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 0,
           (closedBall i (80 * Ξ₀⁻¹ * (sg₀ * ρ (sel₀ i))) ∩
             ball x (8 * Ξ₀⁻¹ * (sg₀ * ρ (sel₀ x)))).Nonempty →
           Kk.starProjection i = c ∧ plane₀ i ≤ Kkᗮ) →
         Kk.starProjection (a₀ z) = c)
     {c₀ : ℝ} (hv₁ : 5 / 3 * Ξ₀ * sg₀ < c₀) (hc₀ : c₀ ≤ 1 / 512) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) ∧
     (∀ p, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c₀ * ρ p) ∧
     (∀ p w, ‖mvfderiv 𝓘(ℝ, E3)
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         (5 / 3 * Ξ₀ * sg₀ * gafCutoffConstant * gafDerivativeBound +
         Ξ₀ * gafDerivativeBound + eg₀) *
           Real.sqrt (g.inner p w w)) ∧
-    (∀ q (a : CGPMarkerIndex P.toLocalChartFamily),
+    (∀ q (a : RetainedMarkerIndex P.toLocalChartFamily),
       ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) q) = 0) ∧
-    ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+    ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
@@ -130,7 +130,7 @@ theorem core_stageOne
   have hpos : 0 < 5 / 3 * Ξ₀ * sg₀ := by positivity
   have hcum : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero q) -
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ c₀ * ρ q := fun q =>
     (hone.2.1 q).trans (mul_le_mul_of_nonneg_right hv₁.le (hρ q).le)
@@ -142,91 +142,91 @@ theorem core_stageOne
     hzm.1, hzm.2⟩
 
 theorem core_stageTwo
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
-    (sel₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel₀ : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
         (sel₀ x) = x)
     {Ξ₀ sg₀ eg₀ : ℝ} (hsg₀ : 0 < sg₀) (hΞ₀ : 0 < Ξ₀) (hmo₀ : 128 * Ξ₀⁻¹ * sg₀ ≤ 1 / 5)
     (heg₀ : 0 ≤ eg₀)
-    (plane₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hplaneQ₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       plane₀ x ≤ gafStageQ P.toLocalChartFamily P.zero 0)
     (hpp₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) q =
         x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         plane₀ x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
     (hrank₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
       ∀ q, cgpGlobalMap P.toLocalChartFamily P.zero q = x → ∀ v,
         ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
             ((plane₀ x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
               (cgpGlobalMap P.toLocalChartFamily P.zero) q) v :
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))‖ ≤
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))‖ ≤
           eg₀ * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v))
-    (a₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (a₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm₀ : ContDiffOn ℝ ∞ a₀ (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       ball x (sg₀ * ρ (sel₀ x))))
     (hab₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg₀ * ρ (sel₀ x)),
       ‖a₀ z - (x + (plane₀ x).starProjection (z - x))‖ ≤ Ξ₀ * (sg₀ * ρ (sel₀ x)) ∧
       DifferentiableAt ℝ a₀ z ∧ ‖fderiv ℝ a₀ z - (plane₀ x).starProjection‖ ≤ Ξ₀ ∧
-      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-        (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+        (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 0,
           (closedBall i (80 * Ξ₀⁻¹ * (sg₀ * ρ (sel₀ i))) ∩
             ball x (8 * Ξ₀⁻¹ * (sg₀ * ρ (sel₀ x)))).Nonempty →
           Kk.starProjection i = c ∧ plane₀ i ≤ Kkᗮ) →
         Kk.starProjection (a₀ z) = c)
-    (sel₁ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel₁ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel₁ : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1)
         (sel₁ x) = x)
     {Ξ₁ sg₁ eg₁ : ℝ} (hsg₁ : 0 < sg₁) (hΞ₁ : 0 < Ξ₁) (hmo₁ : 128 * Ξ₁⁻¹ * sg₁ ≤ 1 / 5)
     (heg₁ : 0 ≤ eg₁)
-    (plane₁ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane₁ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hplaneQ₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       plane₁ x ≤ gafStageQ P.toLocalChartFamily P.zero 1)
     (hpp₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) q =
         x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         plane₁ x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
     (hrank₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∃ i ∈ P.edge.centres,
       ∀ q : X,
-      cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x →
+      cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) q = x →
         ∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
           ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-              (cgpQ2Tags P.toLocalChartFamily P.zero)) q w -
+              (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w -
             (plane₁ x).starProjection
               ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                (cgpQ2Tags P.toLocalChartFamily P.zero)) q w)‖ < eg₁)
-    (a₁ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+                (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w)‖ < eg₁)
+    (a₁ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm₁ : ContDiffOn ℝ ∞ a₁ (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       ball x (sg₁ * ρ (sel₁ x))))
     (hab₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∀ z ∈ ball x (sg₁ * ρ (sel₁ x)),
       ‖a₁ z - (x + (plane₁ x).starProjection (z - x))‖ ≤ Ξ₁ * (sg₁ * ρ (sel₁ x)) ∧
       DifferentiableAt ℝ a₁ z ∧ ‖fderiv ℝ a₁ z - (plane₁ x).starProjection‖ ≤ Ξ₁ ∧
-      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-        (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+        (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 1,
           (closedBall i (80 * Ξ₁⁻¹ * (sg₁ * ρ (sel₁ i))) ∩
             ball x (8 * Ξ₁⁻¹ * (sg₁ * ρ (sel₁ x)))).Nonempty →
@@ -237,20 +237,20 @@ theorem core_stageTwo
         Ξ₀ * gafDerivativeBound + eg₀) < c₀)
     (hc₀κ : c₀ ≤ 4 * gafKappa / 5) (hc₀s : c₀ ≤ 3 * sg₁ / 10) {c₁ : ℝ}
     (hv₂ : (c₀ + (5 / 3 * Ξ₁ * sg₁ + (1 + Ξ₁) * c₀)) < c₁) (hc₁ : c₁ ≤ 1 / 512) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) ∧
     (∀ p, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c₁ * ρ p) ∧
     (∀ p w, ‖mvfderiv 𝓘(ℝ, E3)
@@ -259,13 +259,13 @@ theorem core_stageTwo
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         ((5 / 3 * Ξ₁ * sg₁ + (1 + Ξ₁) * c₀) * gafCutoffConstant * (gafDerivativeBound + c₀) +
         Ξ₁ * (gafDerivativeBound + c₀) + eg₁ + 2 * c₀) *
           Real.sqrt (g.inner p w w)) ∧
-    (∀ q (a : CGPMarkerIndex P.toLocalChartFamily),
+    (∀ q (a : RetainedMarkerIndex P.toLocalChartFamily),
       ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
@@ -273,9 +273,9 @@ theorem core_stageTwo
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) q) = 0) ∧
-    ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+    ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
@@ -283,7 +283,7 @@ theorem core_stageTwo
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
@@ -298,27 +298,27 @@ theorem core_stageTwo
   have hc₁0 : 0 ≤ c₁ := le_of_lt (lt_of_le_of_lt (by positivity) hv₂)
   have hprior : ∀ p, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ c₀ * ρ p := fun p => (h1.2.1 p).le
   have hpriorD : ∀ p w, ‖mvfderiv 𝓘(ℝ, E3)
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         c₀ * Real.sqrt (g.inner p w w) := fun p w =>
     (h1.2.2.1 p w).trans (mul_le_mul_of_nonneg_right hd₁.le (Real.sqrt_nonneg _))
-  have hZM : ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+  have hZM : ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p)| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 :=
     fun a p hp => h1.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _)
-  have hfam := familyZM P _ hZM
+  have hfam := edge_slim_marker_bound_of_cutoff_eq_zero P _ hZM
   have hout := stageTwo_output P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₁ hsel₁ plane₁
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
@@ -332,7 +332,7 @@ theorem core_stageTwo
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
          (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-         (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+         (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
            (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) q -
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ c₁ * ρ q := fun q =>
     (hout.2.1 q).trans (mul_le_mul_of_nonneg_right hv₂.le (hρ q).le)
@@ -351,134 +351,134 @@ theorem core_stageTwo
   · simpa only [Function.comp_apply] using hz.2.2
 
 theorem core_stageThree
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
-    (sel₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel₀ : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
         (sel₀ x) = x)
     {Ξ₀ sg₀ eg₀ : ℝ} (hsg₀ : 0 < sg₀) (hΞ₀ : 0 < Ξ₀) (hmo₀ : 128 * Ξ₀⁻¹ * sg₀ ≤ 1 / 5)
     (heg₀ : 0 ≤ eg₀)
-    (plane₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hplaneQ₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       plane₀ x ≤ gafStageQ P.toLocalChartFamily P.zero 0)
     (hpp₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) q =
         x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         plane₀ x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
     (hrank₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
       ∀ q, cgpGlobalMap P.toLocalChartFamily P.zero q = x → ∀ v,
         ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
             ((plane₀ x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
               (cgpGlobalMap P.toLocalChartFamily P.zero) q) v :
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))‖ ≤
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))‖ ≤
           eg₀ * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v))
-    (a₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (a₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm₀ : ContDiffOn ℝ ∞ a₀ (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       ball x (sg₀ * ρ (sel₀ x))))
     (hab₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg₀ * ρ (sel₀ x)),
       ‖a₀ z - (x + (plane₀ x).starProjection (z - x))‖ ≤ Ξ₀ * (sg₀ * ρ (sel₀ x)) ∧
       DifferentiableAt ℝ a₀ z ∧ ‖fderiv ℝ a₀ z - (plane₀ x).starProjection‖ ≤ Ξ₀ ∧
-      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-        (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+        (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 0,
           (closedBall i (80 * Ξ₀⁻¹ * (sg₀ * ρ (sel₀ i))) ∩
             ball x (8 * Ξ₀⁻¹ * (sg₀ * ρ (sel₀ x)))).Nonempty →
           Kk.starProjection i = c ∧ plane₀ i ≤ Kkᗮ) →
         Kk.starProjection (a₀ z) = c)
-    (sel₁ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel₁ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel₁ : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1)
         (sel₁ x) = x)
     {Ξ₁ sg₁ eg₁ : ℝ} (hsg₁ : 0 < sg₁) (hΞ₁ : 0 < Ξ₁) (hmo₁ : 128 * Ξ₁⁻¹ * sg₁ ≤ 1 / 5)
     (heg₁ : 0 ≤ eg₁)
-    (plane₁ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane₁ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hplaneQ₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       plane₁ x ≤ gafStageQ P.toLocalChartFamily P.zero 1)
     (hpp₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) q =
         x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         plane₁ x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
     (hrank₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∃ i ∈ P.edge.centres,
       ∀ q : X,
-      cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x →
+      cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) q = x →
         ∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
           ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-              (cgpQ2Tags P.toLocalChartFamily P.zero)) q w -
+              (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w -
             (plane₁ x).starProjection
               ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                (cgpQ2Tags P.toLocalChartFamily P.zero)) q w)‖ < eg₁)
-    (a₁ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+                (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w)‖ < eg₁)
+    (a₁ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm₁ : ContDiffOn ℝ ∞ a₁ (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       ball x (sg₁ * ρ (sel₁ x))))
     (hab₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∀ z ∈ ball x (sg₁ * ρ (sel₁ x)),
       ‖a₁ z - (x + (plane₁ x).starProjection (z - x))‖ ≤ Ξ₁ * (sg₁ * ρ (sel₁ x)) ∧
       DifferentiableAt ℝ a₁ z ∧ ‖fderiv ℝ a₁ z - (plane₁ x).starProjection‖ ≤ Ξ₁ ∧
-      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-        (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+        (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 1,
           (closedBall i (80 * Ξ₁⁻¹ * (sg₁ * ρ (sel₁ i))) ∩
             ball x (8 * Ξ₁⁻¹ * (sg₁ * ρ (sel₁ x)))).Nonempty →
           Kk.starProjection i = c ∧ plane₁ i ≤ Kkᗮ) →
         Kk.starProjection (a₁ z) = c)
-    (sel₂ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel₂ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel₂ : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2)
         (sel₂ x) = x)
     {Ξ₂ sg₂ eg₂ : ℝ} (hsg₂ : 0 < sg₂) (hΞ₂ : 0 < Ξ₂) (hmo₂ : 128 * Ξ₂⁻¹ * sg₂ ≤ 1 / 5)
     (heg₂ : 0 ≤ eg₂)
-    (plane₂ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane₂ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hplaneQ₂ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       plane₂ x ≤ gafStageQ P.toLocalChartFamily P.zero 2)
     (hpp₂ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) q =
         x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         plane₂ x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
     (hrank₂ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
-      ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q = x →
+      ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q = x →
         ∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-            (cgpQ3Tags P.toLocalChartFamily P.zero)) q v -
+            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v -
             ((plane₂ x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero))
-                q) v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))‖ ≤
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero))
+                q) v : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))‖ ≤
           eg₂ * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v))
-    (a₂ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (a₂ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm₂ : ContDiffOn ℝ ∞ a₂ (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       ball x (sg₂ * ρ (sel₂ x))))
     (hab₂ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2, ∀ z ∈ ball x (sg₂ * ρ (sel₂ x)),
       ‖a₂ z - (x + (plane₂ x).starProjection (z - x))‖ ≤ Ξ₂ * (sg₂ * ρ (sel₂ x)) ∧
       DifferentiableAt ℝ a₂ z ∧ ‖fderiv ℝ a₂ z - (plane₂ x).starProjection‖ ≤ Ξ₂ ∧
-      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-        (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+        (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 2,
           (closedBall i (80 * Ξ₂⁻¹ * (sg₂ * ρ (sel₂ i))) ∩
             ball x (8 * Ξ₂⁻¹ * (sg₂ * ρ (sel₂ x)))).Nonempty →
@@ -493,7 +493,7 @@ theorem core_stageThree
         Ξ₁ * (gafDerivativeBound + c₀) + eg₁ + 2 * c₀) < c₁)
     (hc₁κ : c₁ ≤ 4 * gafKappa / 5) (hc₁s : c₁ ≤ 3 * sg₂ / 10) {c₂ : ℝ}
     (hv₃ : (c₁ + (5 / 3 * Ξ₂ * sg₂ + (1 + Ξ₂) * c₁)) < c₂) (hc₂ : c₂ ≤ 1 / 512) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (a₂ y))
       (gafStageThreeCutoff P.toLocalChartFamily P.zero) ∘
@@ -502,7 +502,7 @@ theorem core_stageThree
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) ∧
     (∀ p, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (a₂ y))
@@ -512,7 +512,7 @@ theorem core_stageThree
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c₂ * ρ p) ∧
     (∀ p w, ‖mvfderiv 𝓘(ℝ, E3)
@@ -524,13 +524,13 @@ theorem core_stageThree
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         ((5 / 3 * Ξ₂ * sg₂ + (1 + Ξ₂) * c₁) * gafCutoffConstant * (gafDerivativeBound + c₁) +
         Ξ₂ * (gafDerivativeBound + c₁) + eg₂ + 2 * c₁) *
           Real.sqrt (g.inner p w w)) ∧
-    (∀ q (a : CGPMarkerIndex P.toLocalChartFamily),
+    (∀ q (a : RetainedMarkerIndex P.toLocalChartFamily),
       ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
@@ -541,9 +541,9 @@ theorem core_stageThree
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) q) = 0) ∧
-    ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+    ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
@@ -554,7 +554,7 @@ theorem core_stageThree
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
@@ -579,7 +579,7 @@ theorem core_stageThree
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ c₁ * ρ p := fun p => (h2.2.1 p).le
   have hpriorD : ∀ p w, ‖mvfderiv 𝓘(ℝ, E3)
@@ -588,12 +588,12 @@ theorem core_stageThree
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         c₁ * Real.sqrt (g.inner p w w) := fun p w =>
     (h2.2.2.1 p w).trans (mul_le_mul_of_nonneg_right hd₂.le (Real.sqrt_nonneg _))
-  have hZM : ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+  have hZM : ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
@@ -601,11 +601,11 @@ theorem core_stageThree
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p)| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 :=
     fun a p hp => h2.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _)
-  have hfam := familyZM P _ hZM
+  have hfam := edge_slim_marker_bound_of_cutoff_eq_zero P _ hZM
   have hout := stageThree_output P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₂ hsel₂ plane₂
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (a₂ y))
@@ -616,7 +616,7 @@ theorem core_stageThree
     hsg₂ hc₁s hc₁κ hpk₂.2.1 _ h2.1 hprior hfam.2
   have hcum₁ : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero q) -
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ c₀ * ρ q := fun q => (h1.2.1 q).le
   have hcum₃ : ∀ q, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
@@ -627,7 +627,7 @@ theorem core_stageThree
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) q -
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ c₂ * ρ q := fun q =>
     (hout.2.1 q).trans (mul_le_mul_of_nonneg_right hv₃.le (hρ q).le)
@@ -646,134 +646,134 @@ theorem core_stageThree
   · simpa only [Function.comp_apply] using hz'
 
 theorem core_kernel
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
-    (sel₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel₀ : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
         (sel₀ x) = x)
     {Ξ₀ sg₀ eg₀ : ℝ} (hsg₀ : 0 < sg₀) (hΞ₀ : 0 < Ξ₀) (hmo₀ : 128 * Ξ₀⁻¹ * sg₀ ≤ 1 / 5)
     (heg₀ : 0 ≤ eg₀)
-    (plane₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hplaneQ₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       plane₀ x ≤ gafStageQ P.toLocalChartFamily P.zero 0)
     (hpp₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) q =
         x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         plane₀ x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
     (hrank₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
       ∀ q, cgpGlobalMap P.toLocalChartFamily P.zero q = x → ∀ v,
         ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
             ((plane₀ x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
               (cgpGlobalMap P.toLocalChartFamily P.zero) q) v :
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))‖ ≤
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))‖ ≤
           eg₀ * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v))
-    (a₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (a₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm₀ : ContDiffOn ℝ ∞ a₀ (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       ball x (sg₀ * ρ (sel₀ x))))
     (hab₀ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg₀ * ρ (sel₀ x)),
       ‖a₀ z - (x + (plane₀ x).starProjection (z - x))‖ ≤ Ξ₀ * (sg₀ * ρ (sel₀ x)) ∧
       DifferentiableAt ℝ a₀ z ∧ ‖fderiv ℝ a₀ z - (plane₀ x).starProjection‖ ≤ Ξ₀ ∧
-      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-        (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+        (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 0,
           (closedBall i (80 * Ξ₀⁻¹ * (sg₀ * ρ (sel₀ i))) ∩
             ball x (8 * Ξ₀⁻¹ * (sg₀ * ρ (sel₀ x)))).Nonempty →
           Kk.starProjection i = c ∧ plane₀ i ≤ Kkᗮ) →
         Kk.starProjection (a₀ z) = c)
-    (sel₁ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel₁ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel₁ : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1)
         (sel₁ x) = x)
     {Ξ₁ sg₁ eg₁ : ℝ} (hsg₁ : 0 < sg₁) (hΞ₁ : 0 < Ξ₁) (hmo₁ : 128 * Ξ₁⁻¹ * sg₁ ≤ 1 / 5)
     (heg₁ : 0 ≤ eg₁)
-    (plane₁ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane₁ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hplaneQ₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       plane₁ x ≤ gafStageQ P.toLocalChartFamily P.zero 1)
     (hpp₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) q =
         x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         plane₁ x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
     (hrank₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∃ i ∈ P.edge.centres,
       ∀ q : X,
-      cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x →
+      cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) q = x →
         ∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
           ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-              (cgpQ2Tags P.toLocalChartFamily P.zero)) q w -
+              (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w -
             (plane₁ x).starProjection
               ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                (cgpQ2Tags P.toLocalChartFamily P.zero)) q w)‖ < eg₁)
-    (a₁ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+                (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w)‖ < eg₁)
+    (a₁ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm₁ : ContDiffOn ℝ ∞ a₁ (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       ball x (sg₁ * ρ (sel₁ x))))
     (hab₁ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∀ z ∈ ball x (sg₁ * ρ (sel₁ x)),
       ‖a₁ z - (x + (plane₁ x).starProjection (z - x))‖ ≤ Ξ₁ * (sg₁ * ρ (sel₁ x)) ∧
       DifferentiableAt ℝ a₁ z ∧ ‖fderiv ℝ a₁ z - (plane₁ x).starProjection‖ ≤ Ξ₁ ∧
-      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-        (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+        (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 1,
           (closedBall i (80 * Ξ₁⁻¹ * (sg₁ * ρ (sel₁ i))) ∩
             ball x (8 * Ξ₁⁻¹ * (sg₁ * ρ (sel₁ x)))).Nonempty →
           Kk.starProjection i = c ∧ plane₁ i ≤ Kkᗮ) →
         Kk.starProjection (a₁ z) = c)
-    (sel₂ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel₂ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel₂ : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2)
         (sel₂ x) = x)
     {Ξ₂ sg₂ eg₂ : ℝ} (hsg₂ : 0 < sg₂) (hΞ₂ : 0 < Ξ₂) (hmo₂ : 128 * Ξ₂⁻¹ * sg₂ ≤ 1 / 5)
     (heg₂ : 0 ≤ eg₂)
-    (plane₂ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane₂ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hplaneQ₂ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       plane₂ x ≤ gafStageQ P.toLocalChartFamily P.zero 2)
     (hpp₂ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) q =
         x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         plane₂ x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
     (hrank₂ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
-      ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q = x →
+      ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q = x →
         ∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-            (cgpQ3Tags P.toLocalChartFamily P.zero)) q v -
+            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v -
             ((plane₂ x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero))
-                q) v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))‖ ≤
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero))
+                q) v : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))‖ ≤
           eg₂ * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v))
-    (a₂ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (a₂ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm₂ : ContDiffOn ℝ ∞ a₂ (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       ball x (sg₂ * ρ (sel₂ x))))
     (hab₂ : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2, ∀ z ∈ ball x (sg₂ * ρ (sel₂ x)),
       ‖a₂ z - (x + (plane₂ x).starProjection (z - x))‖ ≤ Ξ₂ * (sg₂ * ρ (sel₂ x)) ∧
       DifferentiableAt ℝ a₂ z ∧ ‖fderiv ℝ a₂ z - (plane₂ x).starProjection‖ ≤ Ξ₂ ∧
-      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-        (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+        (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 2,
           (closedBall i (80 * Ξ₂⁻¹ * (sg₂ * ρ (sel₂ i))) ∩
             ball x (8 * Ξ₂⁻¹ * (sg₂ * ρ (sel₂ x)))).Nonempty →
@@ -790,20 +790,20 @@ theorem core_kernel
     (hv₃ : (c₁ + (5 / 3 * Ξ₂ * sg₂ + (1 + Ξ₂) * c₁)) < c₂) (hc₂ : c₂ ≤ 1 / 512)
     (hd₃ : ((5 / 3 * Ξ₂ * sg₂ + (1 + Ξ₂) * c₁) * gafCutoffConstant * (gafDerivativeBound + c₁) +
         Ξ₂ * (gafDerivativeBound + c₁) + eg₂ + 2 * c₁) < c₂) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) ∧
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) ∧
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (a₂ y))
       (gafStageThreeCutoff P.toLocalChartFamily P.zero) ∘
@@ -812,11 +812,11 @@ theorem core_kernel
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) ∧
     (∀ p, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c₀ * ρ p) ∧
     (∀ p, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
@@ -824,7 +824,7 @@ theorem core_kernel
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c₁ * ρ p) ∧
     (∀ p, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
@@ -835,13 +835,13 @@ theorem core_kernel
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c₂ * ρ p) ∧
     (∃ Hd : ℝ, Hd < c₀ ∧ ∀ p w, ‖mvfderiv 𝓘(ℝ, E3)
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         Hd * Real.sqrt (g.inner p w w)) ∧
@@ -851,7 +851,7 @@ theorem core_kernel
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         Hd * Real.sqrt (g.inner p w w)) ∧
@@ -864,18 +864,18 @@ theorem core_kernel
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
         Hd * Real.sqrt (g.inner p w w)) ∧
-    (∀ q (a : CGPMarkerIndex P.toLocalChartFamily),
+    (∀ q (a : RetainedMarkerIndex P.toLocalChartFamily),
       ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) q) = 0) ∧
-    (∀ q (a : CGPMarkerIndex P.toLocalChartFamily),
+    (∀ q (a : RetainedMarkerIndex P.toLocalChartFamily),
       ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
@@ -883,9 +883,9 @@ theorem core_kernel
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) q) = 0) ∧
-    (∀ q (a : CGPMarkerIndex P.toLocalChartFamily),
+    (∀ q (a : RetainedMarkerIndex P.toLocalChartFamily),
       ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
@@ -896,17 +896,17 @@ theorem core_kernel
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) q) = 0) ∧
-    (∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+    (∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+      (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
         (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p)| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32) ∧
-    (∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+    (∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
@@ -914,10 +914,10 @@ theorem core_kernel
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
       (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p)| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32) ∧
-    (∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+    (∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
@@ -928,10 +928,10 @@ theorem core_kernel
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) p)| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32) ∧
-    ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+    ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p)
         ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
@@ -942,7 +942,7 @@ theorem core_kernel
         (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
           (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero))) p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by

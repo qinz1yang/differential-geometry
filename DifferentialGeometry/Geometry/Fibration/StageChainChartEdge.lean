@@ -80,10 +80,10 @@ theorem exists_set_extension {E Y : Type*} [TopologicalSpace E] [TopologicalSpac
     exact dite_eq_left b.2
   · exact dite_eq_left hb
 
-theorem of_cfs15 {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+theorem markedPatch_one_sheet {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
-    (O : Cfs15StageOutput k K ε cw Sc T r P) (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1) (v : H →L[ℝ] ℝ)
+    (O : CloudManifold k K ε cw Sc T r P) (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1) (v : H →L[ℝ] ℝ)
     (hv : ‖v‖ ≤ 1) {R ℓ Ω e Sg c : ℝ} (hR : 0 < R) (hΩ : 1 ≤ Ω) (hS : 0 < Sg)
     (he : e ≤ Sg / 1000) (hε : ε ≤ 1 / (1000 * (Ω + 1))) (hεm : ε / 3 < 1 / (2 * Ω))
     (Φ : E → H) (hΦd : ∀ b, DifferentiableAt ℝ Φ b) (hΦb : ∀ b, ‖fderiv ℝ Φ b‖ ≤ Ω)
@@ -92,7 +92,7 @@ theorem of_cfs15 {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (hxr : ∀ a ∈ ball (0 : E) (11 / 2 * ℓ), 9 / 20 * Sg * R ≤ r (x a))
     (hm : ∀ a ∈ ball (0 : E) (11 / 2 * ℓ), ∀ w ∈ P (x a), 1 / (2 * Ω) * ‖w‖ ≤ ‖u w‖)
     (hdim : ∀ a ∈ ball (0 : E) (11 / 2 * ℓ), Module.finrank ℝ (P (x a)) = Module.finrank ℝ E)
-    (hMW : ∀ w ∈ markedPatch O.Z u v R ℓ, ∃ (y : H) (sw : E),
+    (hMW : ∀ w ∈ markedPatch O.zeroSet u v R ℓ, ∃ (y : H) (sw : E),
       ‖R⁻¹ • y - Φ sw‖ ≤ e ∧ u y = R • sw ∧ ‖w - y‖ ≤ 25 / 12 * ε * Sg * R)
     (f F' : M → H) (sec : E → M) (ρM : M → ℝ) (B6 : Set M) (hc : 0 ≤ c)
     (hsmall : 5 / 4 * c ≤ 1 / 100) (hsmall' : 5 / 4 * c < 1 / 10)
@@ -104,19 +104,19 @@ theorem of_cfs15 {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
       ‖f (sec b) - F' (sec b)‖ ≤ c * ρM (sec b))
     (hρ : ∀ a ∈ ball (0 : E) (11 / 2 * ℓ), ∀ b ∈ closedBall a (1 / 100), ρM (sec b) ≤ 5 / 4 * R)
     (hplat : ∀ a ∈ ball (0 : E) (11 / 2 * ℓ), ∀ b ∈ closedBall a (1 / 100),
-      sec b ∈ B6 ∧ f (sec b) ∈ O.Z) :
-    BijOn (R⁻¹ • u) (markedPatch O.Z u v R ℓ) (ball 0 (11 / 2 * ℓ)) ∧
-    (∀ w ∈ markedPatch O.Z u v R ℓ, ∃ p ∈ B6, f p = w) ∧
+      sec b ∈ B6 ∧ f (sec b) ∈ O.zeroSet) :
+    BijOn (R⁻¹ • u) (markedPatch O.zeroSet u v R ℓ) (ball 0 (11 / 2 * ℓ)) ∧
+    (∀ w ∈ markedPatch O.zeroSet u v R ℓ, ∃ p ∈ B6, f p = w) ∧
     ∃ φ : E → H, ContDiffOn ℝ ∞ φ (ball 0 (11 / 2 * ℓ)) ∧
-      InvOn φ (R⁻¹ • u) (markedPatch O.Z u v R ℓ) (ball 0 (11 / 2 * ℓ)) ∧
-      MapsTo φ (ball 0 (11 / 2 * ℓ)) (markedPatch O.Z u v R ℓ) ∧
+      InvOn φ (R⁻¹ • u) (markedPatch O.zeroSet u v R ℓ) (ball 0 (11 / 2 * ℓ)) ∧
+      MapsTo φ (ball 0 (11 / 2 * ℓ)) (markedPatch O.zeroSet u v R ℓ) ∧
       ∀ K ⊆ ball (0 : E) (11 / 2 * ℓ), IsCompact K →
-        IsCompact (markedPatch O.Z u v R ℓ ∩ (R⁻¹ • u) ⁻¹' K) := by
+        IsCompact (markedPatch O.zeroSet u v R ℓ ∩ (R⁻¹ • u) ⁻¹' K) := by
   have hε0 : 0 ≤ ε := O.eps_pos.le
   have hinv : 10 ≤ ε⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) O.eps_pos]
     linarith [O.eps_le]
-  refine one_sheet O.Z u hu v hv hR hΩ hS he hε0 hε Φ convex_univ (fun b _ => hΦd b)
+  refine one_sheet O.zeroSet u hu v hv hR hΩ hS he hε0 hε Φ convex_univ (fun b _ => hΦd b)
     (fun b _ => hΦb b) x (fun a => r (x a)) (fun a => 3 * ε⁻¹ * r (x a)) (fun a ha => ?_)
     (fun a ha => hgraph O u ⟨x a, hxS a ha⟩ (hm a ha) hεm (hdim a ha))
     (fun w hw => ?_) f F' sec ρM B6 hc hsmall hsmall' hcont hsec herr hρ hplat
@@ -153,26 +153,26 @@ theorem edge_section (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g h
     (by rw [hco]; exact hy) (by linarith) hd
   exact ⟨hco, hht, hpt⟩
 
-namespace Gaf02Chain
+namespace StageChain
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem edge_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
-    (sgn cc : CGPTag P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
+theorem edge_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (sgn cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |P.edge.coord j.1 x| ≤ 8 * Δ →
       cgpHeight P.toLocalChartFamily x ≤ 8 * Δ →
-      ‖(ρ j.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) x -
+      ‖(ρ j.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) x -
           egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc (P.edge.coord j.1 x)‖ < eg 1 ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ j.1)⁻¹ ^ 2 * g.inner x w w = 1 →
           ‖(ρ j.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-              (cgpQ2Tags P.toLocalChartFamily P.zero)) x w -
+              (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) x w -
             fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc)
               (P.edge.coord j.1 x) (mvfderiv 𝓘(ℝ, E3) (P.edge.coord j.1) x w)‖ < eg 1)
-    {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+    {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1) {q : X}
-    (hq : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x)
+    (hq : cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) q = x)
     (hqj : q ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 q| ≤ 8 * Δ)
     (ht : cgpHeight P.toLocalChartFamily q ≤ 8 * Δ) :
     ∀ v ∈ C.plane 1 x, ‖v‖ ≤ 2 * gafGraphOmega *
@@ -186,7 +186,7 @@ theorem edge_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
       (Δ := Δ) (σs := σs) (K := K) (σc := σc) (μ := μ) (b := b) (s := s) (b' := b')
       (s' := s') (ε := ε) (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ)
       (δ := δ) (εr := εr) (e := e) (T := T) (V := V)
-      P.toLocalChartPacketsR hΛ hΔ hLΛ hμ hτ he hT hj sgn cc hsgn
+      P.toLocalChartAtlasWithResidual hΛ hΔ hLΛ hμ hτ he hT hj sgn cc hsgn
   clear hΛ hΔ hμ hτ hLΛ he hT hj hsgn
   obtain ⟨i, -, hPP⟩ := C.test1.2.2.1 x hx
   obtain ⟨hnormal, -, ⟨w₀, hw₀u, hw₀⟩, -⟩ := hPP q hq
@@ -195,9 +195,9 @@ theorem edge_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
   have hρi := hρ i
   have hρj := hρ j.1
   have hD : (ρ j.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-      (cgpQ2Tags P.toLocalChartFamily P.zero)) q ((ρ j.1 / ρ i) • w₀) =
+      (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q ((ρ j.1 / ρ i) • w₀) =
       (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-        (cgpQ2Tags P.toLocalChartFamily P.zero)) q w₀ := by
+        (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w₀ := by
     rw [map_smul, smul_smul]
     congr 1
     field_simp [ne_of_gt (hρ j.1), ne_of_gt (hρ i)]
@@ -218,25 +218,25 @@ theorem edge_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     exact axisCoordCLM_planeAxis a
   have hpr : ‖axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)‖ ≤ 1 := by
     have h1 := norm_axisCoordCLM_le
-    have h2 := norm_blockVectorCLM_le (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero)
+    have h2 := norm_blockVectorCLM_le (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+      (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero)
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (by
-      change ‖axisCoordCLM‖ * ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily
-        P.zero => ℝ²) (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero)‖ ≤ 1
+      change ‖axisCoordCLM‖ * ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
+        P.zero => ℝ²) (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero)‖ ≤ 1
       nlinarith only [h1, h2, norm_nonneg axisCoordCLM, norm_nonneg (blockVectorCLM
-        (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-        (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero))])
+        (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+        (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero))])
   exact retained_coordinate_of_unit_pp (C.plane 1 x) hL _ hpr _
     (clm_fderiv_of_left_inverse _ ((hΦs.differentiable (by simp)) _) hown)
     (fun y => ((fderiv ℝ _ _).le_opNorm y).trans (mul_le_mul_of_nonneg_right
       ((hΦbd _).1.trans egpGraphConst_le_gafGraphOmega) (norm_nonneg y)))
     _ _ hw₀ (hnormal w₀ hw₀u) hr one_le_gafGraphOmega (os_small R 1)
 
-theorem edge_retained_coordinate (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
-    {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+theorem edge_retained_coordinate (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1) {q : X}
-    (hq : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x)
+    (hq : cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) q = x)
     (hqj : q ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 q| ≤ 8 * Δ)
     (ht : cgpHeight P.toLocalChartFamily q ≤ 8 * Δ) :
     ∀ v ∈ C.plane 1 x, ‖v‖ ≤ 2 * gafGraphOmega *
@@ -247,20 +247,20 @@ theorem edge_retained_coordinate (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ 
 theorem gafStageQ_one_globalMap (p : X) :
     (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
         (cgpGlobalMap P.toLocalChartFamily P.zero p) =
-      cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) p :=
+      cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) p :=
   gafStageQ_starProjection_globalMap _ _ 1 p
 
 theorem edge_block_of_cutoff (j : P.edge.finite_centres.toFinset) {p : X} (hcut : P.edge.cutoff j.1 p = 1) :
     (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-        (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) p) =
+        (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) p) =
       ρ j.1 • P.edge.coord j.1 p ∧
     gafEdgeMarker P.toLocalChartFamily P.zero j
-        (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) p) =
+        (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) p) =
       ρ j.1 := by
   have htag : cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr j)) ∈
       gafStageTags P.toLocalChartFamily P.zero 1 := by
     change cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr j)) ∈
-      cgpQ2Tags P.toLocalChartFamily P.zero
+      cgpEdgeProjectionTags P.toLocalChartFamily P.zero
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inr (.inr j)) p = 1 := hcut
   have hb := markerBlock_projMap P.toLocalChartFamily P.zero htag axisCoordCLM p
@@ -275,21 +275,21 @@ theorem edge_block_of_cutoff (j : P.edge.finite_centres.toFinset) {p : X} (hcut 
 theorem norm_edgeAxis_le (j : P.edge.finite_centres.toFinset) :
     ‖axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)‖ ≤ 1 := by
   have h1 := norm_axisCoordCLM_le
-  have h2 := norm_blockVectorCLM_le (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-    (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero)
+  have h2 := norm_blockVectorCLM_le (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+    (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero)
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (by
-    change ‖axisCoordCLM‖ * ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily
-      P.zero => ℝ²) (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero)‖ ≤ 1
+    change ‖axisCoordCLM‖ * ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
+      P.zero => ℝ²) (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero)‖ ≤ 1
     nlinarith [norm_nonneg axisCoordCLM, norm_nonneg (blockVectorCLM
-      (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero))])
+      (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+      (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero))])
 
 theorem edge_section_cloud (hΔ : 1 ≤ Δ) (j : P.edge.finite_centres.toFinset) (secE : ℝ → X)
     (hsec : ∀ y : ℝ, |y| ≤ 8 * Δ → P.edge.coord j.1 (secE y) = y ∧
       cgpHeight P.toLocalChartFamily (secE y) < Δ / 100 ∧ secE y ∈ ball j.1 (100 * Δ * ρ j.1) ∧
       P.edge.cutoff j.1 (secE y) = 1 ∧ 3 / 4 * ρ j.1 ≤ ρ (secE y) ∧ ρ (secE y) ≤ 5 / 4 * ρ j.1) :
     ∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
-      cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a) ∈
+      cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a) ∈
         gafCloud P.toLocalChartFamily P.zero 1 := by
   intro a ha
   have hΔ0 : 0 < Δ := by linarith
@@ -300,32 +300,32 @@ theorem edge_section_cloud (hΔ : 1 ≤ Δ) (j : P.edge.finite_centres.toFinset)
     linarith only [h6.1, hΔ0]
   · linarith only [hh.2.1, hΔ0]
 
-theorem edge_section_inputs (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem edge_section_inputs (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) (secE : ℝ → X)
     (hsecC : ContinuousOn secE (Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ)))
     (hsec : ∀ y : ℝ, |y| ≤ 8 * Δ → P.edge.coord j.1 (secE y) = y ∧
       cgpHeight P.toLocalChartFamily (secE y) < Δ / 100 ∧ secE y ∈ ball j.1 (100 * Δ * ρ j.1) ∧
       P.edge.cutoff j.1 (secE y) = 1 ∧ 3 / 4 * ρ j.1 ≤ ρ (secE y) ∧ ρ (secE y) ≤ 5 / 4 * ρ j.1)
-    {O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
+    {O : CloudManifold (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (C.sel 1 x)) (C.plane 1)}
     (hO : C.slot 1 = .active O) :
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
       ContinuousOn (fun y => C.stageMap 1 (secE y)) (closedBall a (1 / 100))) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ), ∀ y ∈ closedBall a (1 / 100),
       (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-          (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+          (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
             (secE y)) = ρ j.1 • y ∧
       gafEdgeMarker P.toLocalChartFamily P.zero j
-          (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+          (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
             (secE y)) = ρ j.1) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ), ∀ y ∈ closedBall a (1 / 100),
       ‖C.stageMap 1 (secE y) - cgpProjMap P.toLocalChartFamily P.zero
-        (cgpQ2Tags P.toLocalChartFamily P.zero) (secE y)‖ ≤ c 1 * ρ (secE y)) ∧
+        (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE y)‖ ≤ c 1 * ρ (secE y)) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ), ∀ y ∈ closedBall a (1 / 100),
       ρ (secE y) ≤ 5 / 4 * ρ j.1) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ), ∀ y ∈ closedBall a (1 / 100),
       secE y ∈ {p | p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 p| < 6 * Δ ∧
-        cgpHeight P.toLocalChartFamily p < 6 * Δ} ∧ C.stageMap 1 (secE y) ∈ O.Z) := by
+        cgpHeight P.toLocalChartFamily p < 6 * Δ} ∧ C.stageMap 1 (secE y) ∈ O.zeroSet) := by
   obtain ⟨-, hΔ, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith
   have hsub := edge_ball_sub hΔ
@@ -347,42 +347,42 @@ theorem edge_section_inputs (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg 
       linarith only [hh.2.1, hΔ0]
     exact ⟨⟨hh.2.2.1, h6, ht6⟩, (C.plat hO (p := secE y) ⟨j, hh.2.2.1, h6, ht6⟩).2.2⟩
 
-theorem edge_chart_inputs (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
-    (sgn cc : CGPTag P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
+theorem edge_chart_inputs (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (sgn cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |P.edge.coord j.1 x| ≤ 8 * Δ →
       cgpHeight P.toLocalChartFamily x ≤ 8 * Δ →
-      ‖(ρ j.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) x -
+      ‖(ρ j.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) x -
           egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc (P.edge.coord j.1 x)‖ < eg 1 ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ j.1)⁻¹ ^ 2 * g.inner x w w = 1 →
           ‖(ρ j.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-              (cgpQ2Tags P.toLocalChartFamily P.zero)) x w -
+              (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) x w -
             fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc)
               (P.edge.coord j.1 x) (mvfderiv 𝓘(ℝ, E3) (P.edge.coord j.1) x w)‖ < eg 1) (secE : ℝ → X)
     (hsec : ∀ y : ℝ, |y| ≤ 8 * Δ → P.edge.coord j.1 (secE y) = y ∧
       cgpHeight P.toLocalChartFamily (secE y) < Δ / 100 ∧ secE y ∈ ball j.1 (100 * Δ * ρ j.1) ∧
       P.edge.cutoff j.1 (secE y) = 1 ∧ 3 / 4 * ρ j.1 ≤ ρ (secE y) ∧ ρ (secE y) ≤ 5 / 4 * ρ j.1)
-    {O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
+    {O : CloudManifold (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (C.sel 1 x)) (C.plane 1)}
     (hO : C.slot 1 = .active O) :
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ), a ∈ (univ : Set ℝ) ∧
-      ‖(ρ j.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+      ‖(ρ j.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
           (secE a) - egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc a‖ ≤ eg 1 ∧
       9 / 20 * S 1 * ρ j.1 ≤ S 1 * ρ (C.sel 1 (cgpProjMap P.toLocalChartFamily P.zero
-          (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))) ∧
+          (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a))) ∧
       S 1 * ρ (C.sel 1 (cgpProjMap P.toLocalChartFamily P.zero
-          (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))) / 4 ≤
+          (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a))) / 4 ≤
         3 * (Ξ 1)⁻¹ * (S 1 * ρ (C.sel 1 (cgpProjMap P.toLocalChartFamily P.zero
-          (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))))) ∧
+          (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a))))) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
-      ∀ v ∈ C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a)),
+      ∀ v ∈ C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a)),
         1 / (2 * gafGraphOmega) * ‖v‖ ≤
           ‖(axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) v‖) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
-      Module.finrank ℝ (C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))) = Module.finrank ℝ ℝ) ∧
-    (∀ w ∈ markedPatch O.Z
+      Module.finrank ℝ (C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a))) = Module.finrank ℝ ℝ) ∧
+    (∀ w ∈ markedPatch O.zeroSet
       (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-      (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ, ∃ (y : BlockSpace (fun _ : CGPTag
+      (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ, ∃ (y : BlockSpace (fun _ : GlobalBlockIndex
         P.toLocalChartFamily P.zero => ℝ²)) (sw : ℝ), sw ∈ (univ : Set ℝ) ∧
       ‖(ρ j.1)⁻¹ • y - egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc sw‖ ≤ eg 1 ∧
       (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) y = ρ j.1 • sw ∧
@@ -394,14 +394,14 @@ theorem edge_chart_inputs (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c 
   have hΞle : Ξ 1 ≤ 1 / 10 := O.eps_le
   have hsub := edge_ball_sub hΔ
   have hcloud := edge_section_cloud hΔ j secE hsec
-  have hpatch : C.edgePatch j = markedPatch O.Z
+  have hpatch : C.edgePatch j = markedPatch O.zeroSet
       (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
       (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ := by
     unfold edgePatch
     rw [hO]
     rfl
   have hm : ∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
-      ∀ v ∈ C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a)),
+      ∀ v ∈ C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a)),
         1 / (2 * gafGraphOmega) * ‖v‖ ≤
           ‖(axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) v‖ := by
     intro a ha v hv
@@ -414,7 +414,7 @@ theorem edge_chart_inputs (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c 
       (C.edge_of_graph R j sgn cc hsgn hcl (hcloud a ha) rfl hh.2.2.1 h1
         (by linarith only [hh.2.1, hΔ0]) v hv)
   have hdim : ∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
-      Module.finrank ℝ (C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))) = Module.finrank ℝ ℝ := by
+      Module.finrank ℝ (C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a))) = Module.finrank ℝ ℝ := by
     intro a ha
     rw [(C.test1.1 _ (hcloud a ha)).1, Module.finrank_self]
     rfl
@@ -440,36 +440,36 @@ theorem edge_chart_inputs (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c 
     exact ⟨_, P.edge.coord j.1 q, mem_univ _, hval.le, (edge_block_of_cutoff j hr.2.2.1).1,
       hmw.le⟩
 
-theorem edge_assemble (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
-    (sgn cc : CGPTag P.toLocalChartFamily P.zero → ℝ)
+theorem edge_assemble (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (sgn cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ)
     (hΦd : ∀ y, DifferentiableAt ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc) y)
     (hΦb : ∀ y, ‖fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc) y‖ ≤
       gafGraphOmega) (secE : ℝ → X)
     (hcloud : ∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
-      cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a) ∈
+      cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a) ∈
         gafCloud P.toLocalChartFamily P.zero 1)
-    {O : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
+    {O : CloudManifold (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (C.sel 1 x)) (C.plane 1)}
     (hin :
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ), a ∈ (univ : Set ℝ) ∧
-      ‖(ρ j.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+      ‖(ρ j.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
           (secE a) - egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc a‖ ≤ eg 1 ∧
       9 / 20 * S 1 * ρ j.1 ≤ S 1 * ρ (C.sel 1 (cgpProjMap P.toLocalChartFamily P.zero
-          (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))) ∧
+          (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a))) ∧
       S 1 * ρ (C.sel 1 (cgpProjMap P.toLocalChartFamily P.zero
-          (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))) / 4 ≤
+          (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a))) / 4 ≤
         3 * (Ξ 1)⁻¹ * (S 1 * ρ (C.sel 1 (cgpProjMap P.toLocalChartFamily P.zero
-          (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))))) ∧
+          (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a))))) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
-      ∀ v ∈ C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a)),
+      ∀ v ∈ C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a)),
         1 / (2 * gafGraphOmega) * ‖v‖ ≤
           ‖(axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) v‖) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
-      Module.finrank ℝ (C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))) = Module.finrank ℝ ℝ) ∧
-    (∀ w ∈ markedPatch O.Z
+      Module.finrank ℝ (C.plane 1 (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a))) = Module.finrank ℝ ℝ) ∧
+    (∀ w ∈ markedPatch O.zeroSet
       (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-      (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ, ∃ (y : BlockSpace (fun _ : CGPTag
+      (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ, ∃ (y : BlockSpace (fun _ : GlobalBlockIndex
         P.toLocalChartFamily P.zero => ℝ²)) (sw : ℝ), sw ∈ (univ : Set ℝ) ∧
       ‖(ρ j.1)⁻¹ • y - egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc sw‖ ≤ eg 1 ∧
       (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) y = ρ j.1 • sw ∧
@@ -479,37 +479,37 @@ theorem edge_assemble (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
       ContinuousOn (fun y => C.stageMap 1 (secE y)) (closedBall a (1 / 100))) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ), ∀ y ∈ closedBall a (1 / 100),
       (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-          (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+          (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
             (secE y)) = ρ j.1 • y ∧
       gafEdgeMarker P.toLocalChartFamily P.zero j
-          (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+          (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
             (secE y)) = ρ j.1) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ), ∀ y ∈ closedBall a (1 / 100),
       ‖C.stageMap 1 (secE y) - cgpProjMap P.toLocalChartFamily P.zero
-        (cgpQ2Tags P.toLocalChartFamily P.zero) (secE y)‖ ≤ c 1 * ρ (secE y)) ∧
+        (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE y)‖ ≤ c 1 * ρ (secE y)) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ), ∀ y ∈ closedBall a (1 / 100),
       ρ (secE y) ≤ 5 / 4 * ρ j.1) ∧
     (∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ), ∀ y ∈ closedBall a (1 / 100),
       secE y ∈ {p | p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 p| < 6 * Δ ∧
-        cgpHeight P.toLocalChartFamily p < 6 * Δ} ∧ C.stageMap 1 (secE y) ∈ O.Z)) :
+        cgpHeight P.toLocalChartFamily p < 6 * Δ} ∧ C.stageMap 1 (secE y) ∈ O.zeroSet)) :
     BijOn ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-        (markedPatch O.Z (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+        (markedPatch O.zeroSet (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
           (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ) (ball 0 (11 / 2 * Δ)) ∧
-      (∀ w ∈ markedPatch O.Z
+      (∀ w ∈ markedPatch O.zeroSet
           (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
           (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ,
         ∃ p ∈ {p | p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 p| < 6 * Δ ∧
           cgpHeight P.toLocalChartFamily p < 6 * Δ}, C.stageMap 1 p = w) ∧
-      ∃ φ : ℝ → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+      ∃ φ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         ContDiffOn ℝ ∞ φ (ball 0 (11 / 2 * Δ)) ∧
         InvOn φ ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-          (markedPatch O.Z (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+          (markedPatch O.zeroSet (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
             (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ) (ball 0 (11 / 2 * Δ)) ∧
         MapsTo φ (ball 0 (11 / 2 * Δ))
-          (markedPatch O.Z (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+          (markedPatch O.zeroSet (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
             (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ) ∧
         ∀ K ⊆ ball (0 : ℝ) (11 / 2 * Δ), IsCompact K →
-          IsCompact (markedPatch O.Z
+          IsCompact (markedPatch O.zeroSet
             (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
             (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ ∩
             ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) ⁻¹'
@@ -526,16 +526,16 @@ theorem edge_assemble (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
   obtain ⟨-, hS0, -⟩ := C.numbers.1 1
   obtain ⟨hεos, heos, -⟩ := R.os 1
   have hc1 := C.c_le 1
-  refine of_cfs15
+  refine markedPatch_one_sheet
     (M := X) (R := ρ j.1) (ℓ := Δ) (Ω := gafGraphOmega) (e := eg 1)
     (Sg := S 1) (c := c 1) O (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     (norm_edgeAxis_le j) (gafEdgeMarker P.toLocalChartFamily P.zero j) (norm_blockMarkerCLM_le _)
     (hρ j.1) one_le_gafGraphOmega hS0 heos.le hεos.le (R.eps_lt_margin 1).2
     (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc) hΦd hΦb
-    (fun a => cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))
+    (fun a => cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (secE a))
     hcloud ?_ ?_ hm hdim
     ?_
-    (C.stageMap 1) (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero))
+    (C.stageMap 1) (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero))
     secE ρ {p | p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 p| < 6 * Δ ∧
         cgpHeight P.toLocalChartFamily p < 6 * Δ} (C.c_pos 1).le
     (by linarith only [hc1]) (by linarith only [hc1]) hcont hsecv
@@ -550,16 +550,16 @@ theorem edge_assemble (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
   · intro a ha y hy
     convert herr a ha y hy using 3
 
-theorem edge_chart_one_sheet_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
-    (sgn cc : CGPTag P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
+theorem edge_chart_one_sheet_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset)
+    (sgn cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |P.edge.coord j.1 x| ≤ 8 * Δ →
       cgpHeight P.toLocalChartFamily x ≤ 8 * Δ →
-      ‖(ρ j.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) x -
+      ‖(ρ j.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) x -
           egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc (P.edge.coord j.1 x)‖ < eg 1 ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ j.1)⁻¹ ^ 2 * g.inner x w w = 1 →
           ‖(ρ j.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-              (cgpQ2Tags P.toLocalChartFamily P.zero)) x w -
+              (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) x w -
             fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc)
               (P.edge.coord j.1 x) (mvfderiv 𝓘(ℝ, E3) (P.edge.coord j.1) x w)‖ < eg 1) :
     BijOn ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
@@ -567,7 +567,7 @@ theorem edge_chart_one_sheet_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj �
       (∀ w ∈ C.edgePatch j, ∃ p, (p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
         |P.edge.coord j.1 p| < 6 * Δ ∧ cgpHeight P.toLocalChartFamily p < 6 * Δ) ∧
         C.stageMap 1 p = w) ∧
-      ∃ φ : ℝ → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+      ∃ φ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         ContDiffOn ℝ ∞ φ (ball 0 (11 / 2 * Δ)) ∧
         InvOn φ ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
           (C.edgePatch j) (ball 0 (11 / 2 * Δ)) ∧
@@ -582,7 +582,7 @@ theorem edge_chart_one_sheet_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj �
   have hbud : Λ * (10 * Δ) ≤ 1 / 4 := by
     have h := C.small
     nlinarith
-  obtain ⟨hΦs, -, -, hΦbd⟩ := edgeGraph_model P.toLocalChartPacketsR hΛ hΔ hLΛ hμ hτ he hT hj sgn cc
+  obtain ⟨hΦs, -, -, hΦbd⟩ := edgeGraph_model P.toLocalChartAtlasWithResidual hΛ hΔ hLΛ hμ hτ he hT hj sgn cc
     hsgn
   obtain ⟨secE, hsecC, hsec⟩ := edge_section P hΔ0 hΛ hbud j
   cases hO : C.slot 1 with
@@ -591,7 +591,7 @@ theorem edge_chart_one_sheet_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj �
     have h' : P.edge.centres = ∅ := h
     exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
   | active O =>
-  have hpatch : C.edgePatch j = markedPatch O.Z
+  have hpatch : C.edgePatch j = markedPatch O.zeroSet
       (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
       (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ := by
     unfold edgePatch
@@ -604,14 +604,14 @@ theorem edge_chart_one_sheet_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj �
     (C.edge_chart_inputs R j sgn cc hsgn hcl secE hsec hO)
     (C.edge_section_inputs j secE hsecC hsec hO)
 
-theorem edge_chart_one_sheet (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset) :
+theorem edge_chart_one_sheet (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset) :
     BijOn ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
         (C.edgePatch j) (ball 0 (11 / 2 * Δ)) ∧
       (∀ w ∈ C.edgePatch j, ∃ p, (p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
         |P.edge.coord j.1 p| < 6 * Δ ∧ cgpHeight P.toLocalChartFamily p < 6 * Δ) ∧
         C.stageMap 1 p = w) ∧
-      ∃ φ : ℝ → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+      ∃ φ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         ContDiffOn ℝ ∞ φ (ball 0 (11 / 2 * Δ)) ∧
         InvOn φ ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
           (C.edgePatch j) (ball 0 (11 / 2 * Δ)) ∧
@@ -623,6 +623,6 @@ theorem edge_chart_one_sheet (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
   obtain ⟨sgn, cc, hsgn, hcl⟩ := R.edge j.1 ((Set.Finite.mem_toFinset _).mp j.2)
   exact C.edge_chart_one_sheet_of_graph R j sgn cc hsgn hcl
 
-end Gaf02Chain
+end StageChain
 
 end DifferentialGeometry.Geometry.Collapse

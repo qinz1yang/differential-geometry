@@ -68,25 +68,25 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricN_TCP05A_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP05A_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP05A_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem globalBlockMap_slimBlock_close_sgpModelBlock
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) {i : X} (j : P.slim.finite_centres.toFinset) {x : X}
     (hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1)) (hs : 99 / 100 ≤ ρ j.1 / ρ i)
@@ -125,7 +125,7 @@ theorem globalBlockMap_slimBlock_close_sgpModelBlock
     hder hηi
 
 theorem globalBlockMap_zeroBlock_close_zeroModelBlock
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (k : P.zero.finite_centres.toFinset) {x : X}
     (hs : 1 ≤ (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
@@ -175,26 +175,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricN_TCP05B_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP05B_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP05B_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
 theorem circleBlock_modelComponent_close
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
     (Se : Finset P.edgeB.finite_centres.toFinset)
@@ -249,7 +249,7 @@ theorem circleBlock_modelComponent_close
 
 open Classical in
 theorem ownCircleBlock_modelComponent_eq
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
     (Se : Finset P.edgeB.finite_centres.toFinset)
@@ -284,7 +284,7 @@ theorem ownCircleBlock_modelComponent_eq
 
 open Classical in
 theorem slimBlock_modelComponent_close
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
     (Se : Finset P.edgeB.finite_centres.toFinset)
@@ -336,7 +336,7 @@ theorem slimBlock_modelComponent_close
 
 open Classical in
 theorem zeroBlock_modelComponent_close
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
     (Se : Finset P.edgeB.finite_centres.toFinset)
@@ -393,7 +393,7 @@ theorem zeroBlock_modelComponent_close
 
 open Classical in
 theorem edgeBlock_modelComponent_close
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
     (Se : Finset P.edgeB.finite_centres.toFinset)
@@ -407,7 +407,7 @@ theorem edgeBlock_modelComponent_close
     (hcut : ∀ y ∈ ball i (10 * ρ i), ∀ k ∈ Se, P.edgeB.cutoff k.1 y =
       edgeCoordinateProfile (P.edgeB.coord k.1 y / Δ) * edgeHeightProfile (τf y / Δ))
     (hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hcard : (Se.card : ℝ) ≤ fc07ActiveBound)
+    (hcard : (Se.card : ℝ) ≤ activeSupportBound)
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
       (edgeInput P Se τf) x)
     (hval : ‖edgeInput P Se τf x -
@@ -448,7 +448,7 @@ theorem edgeBlock_modelComponent_close
 
 open Classical in
 theorem edgeMarkerBlock_modelComponent_close
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
     (Se : Finset P.edgeB.finite_centres.toFinset)
@@ -465,7 +465,7 @@ theorem edgeMarkerBlock_modelComponent_close
       τf y = edgeHeight P y ∨
         (τf y = 0 ∧ edgeMarker P y = 0))
     (hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hcard : (Se.card : ℝ) ≤ fc07ActiveBound)
+    (hcard : (Se.card : ℝ) ≤ activeSupportBound)
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
       (edgeInput P Se τf) x)
     (hval : ‖edgeInput P Se τf x -
@@ -505,7 +505,7 @@ theorem edgeMarkerBlock_modelComponent_close
 
 open Classical in
 theorem scaleBlock_modelComponent_close
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
     (Se : Finset P.edgeB.finite_centres.toFinset)
@@ -539,7 +539,7 @@ theorem scaleBlock_modelComponent_close
 
 open Classical in
 theorem inactiveBlock_modelComponent_eq_zero
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
     (Se : Finset P.edgeB.finite_centres.toFinset)
@@ -581,26 +581,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricN_TCP05C_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP05C_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP05C_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
 theorem globalBlockMap_close_blockModelGraph
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
     (Se : Finset P.edgeB.finite_centres.toFinset)
@@ -678,7 +678,7 @@ theorem globalBlockMap_close_blockModelGraph
     (hτm : ∀ y ∈ ball i (10 * ρ i),
       τf y = edgeHeight P y ∨
         (τf y = 0 ∧ edgeMarker P y = 0))
-    (hcard : (Se.card : ℝ) ≤ fc07ActiveBound)
+    (hcard : (Se.card : ℝ) ≤ activeSupportBound)
     (hunlC : ∀ j : P.circle.finite_centres.toFinset, j.1 ≠ i →
       (.inl j : BlockTag P P.zero) ∉ S → x ∉ tsupport (P.circle.cutoff j.1))
     (hunlS : ∀ j : P.slim.finite_centres.toFinset,

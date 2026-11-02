@@ -55,9 +55,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem HalfLineMetricConvergenceData.parabolicRescale_extension_converges
-    {X : PointedFlowSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
+    {X : PointedFlowSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {phi : ℕ → ℕ} (Phi : PointedCGHMaps X P phi)
-    {R : SmoothRiemannianMetric I3 P.M} {bf : BumpFamily Phi}
+    {R : SmoothRiemannianMetric ThreeSpaceModel P.M} {bf : BumpFamily Phi}
     {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
     (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
@@ -69,7 +69,7 @@ theorem HalfLineMetricConvergenceData.parabolicRescale_extension_converges
         (co.gInf s) R < eps := by
   let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
     ⟨by simp [Surgery.Topology.ThreeSpace]⟩
-  let L : SolutionOn (I := I3) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
+  let L : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
   have hL : IsSolutionOn L := by
     have hsol := co.isSolutionOn Phi hcarrier hregular
     apply isSolutionOn_timeRestrict hsol

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCurvHI
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSectionalLowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedReduce
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
 import DifferentialGeometry.Topology.ThreeManifold.EventData

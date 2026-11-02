@@ -290,10 +290,10 @@ theorem exists_uniform_capTubeHasNeckChart_of_lateLinkedRecordsSupply {P : Orien
             ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)),
               W.capTubeHasNeckChart ε := by
-  obtain ⟨Cs, hCs, h⟩ := ObservedHistory.hcapWL_of_records F hε hε'
+  obtain ⟨Cs, hCs, h⟩ := ObservedHistory.left_localized_bad_at_of_records F hε hε'
   exact ⟨Cs, hCs, fun C1 C2 h1 h2 => h C1 C2 h1 h2 (eventually_exists_canonicalWindowCutoffRecord_of_lateLinkedRecordsSupply hP5L)⟩
 
-theorem hcapWL_of_hrec6 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_forall_exists_cap_tube_neck_chart {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)
     (hrec6 : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
       let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -315,7 +315,7 @@ theorem hcapWL_of_hrec6 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)),
               W.capTubeHasNeckChart ε := by
-  obtain ⟨Cs, hCs, h⟩ := ObservedHistory.hcapWL_of_records F hε hε'
+  obtain ⟨Cs, hCs, h⟩ := ObservedHistory.left_localized_bad_at_of_records F hε hε'
   exact ⟨Cs, hCs, fun C1 C2 h1 h2 => h C1 C2 h1 h2 (hrec_of_hrec6 F hrec6)⟩
 
 theorem tendsto_of_late {x : ℕ → ℝ} (h : ∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ x k) :

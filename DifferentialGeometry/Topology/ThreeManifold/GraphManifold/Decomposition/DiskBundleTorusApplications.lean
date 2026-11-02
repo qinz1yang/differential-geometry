@@ -13,10 +13,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsTorusApp_ASMD2S1 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsDiskBundleTorusApplications : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothTorusApp_ASMD2S1 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothDiskBundleTorusApplications : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 theorem nonempty_solidTorus_diffeomorph_of_liftFlow_of_rim_identity {M : Type u}

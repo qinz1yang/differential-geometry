@@ -28,8 +28,8 @@ theorem hstrong_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConsta
           ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) x →
         ∃ W : SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
-            ((S.state n).history.toHistory.activeStage t) t) C.epsilon (C1ceil.{u} C)
-            (C2ceil.{u} C) x,
+            ((S.state n).history.toHistory.activeStage t) t) C.epsilon (surgeryFirstCeiling.{u} C)
+            (surgerySecondCeiling.{u} C) x,
           W.capTubeHasNeckChart C.epsilon ∧
           ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ) (G : ((S.state n).history.stage
@@ -42,11 +42,11 @@ theorem hstrong_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConsta
               (S.state n).history.toHistory.HistoryStrongNeckFull
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t := by
   intro n t ht hreg x hx
-  have h : StrongAt (S.state n).history.toHistory C.epsilon (S.state n).C1S
-      (S.state n).C2S t x := (S.state n).strong t ht hreg x hx
+  have h : StrongAt (S.state n).history.toHistory C.epsilon (S.state n).spatialRadiusCoefficient
+      (S.state n).spatialScalarComparison t x := (S.state n).strong t ht hreg x hx
   exact strongAtIdx_transport rfl HEq.rfl HEq.rfl
-    ((S.state n).C1S_le.trans (strongC1_le C))
-    ((S.state n).C2S_le.trans (strongC2_le C))
+    ((S.state n).spatialRadiusCoefficient_le.trans (strongC1_le C))
+    ((S.state n).spatialScalarComparison_le.trans (strongC2_le C))
     (fun s' G hagree hN => ⟨s', G, hagree, hN⟩) h
 
 end DifferentialGeometry.RicciFlow.LongTime

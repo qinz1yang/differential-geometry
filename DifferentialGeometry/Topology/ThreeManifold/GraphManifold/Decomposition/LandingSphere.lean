@@ -19,29 +19,29 @@ def sphereStrongCertificateOfAdapted :
   strongCertificateOfAdapted (spherePreparedGraphManifoldRows sphereJunctions)
     (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData
 
-theorem sphereStrongCertificateOfAdapted_GFIN_handleCount :
+theorem sphereStrongCertificateOfAdapted_handleCount :
     sphereStrongCertificateOfAdapted.1.handleCount = 2 :=
   rfl
 
-theorem sphereStrongCertificateOfAdapted_GFIN_circ :
+theorem sphereStrongCertificateOfAdapted_circ :
     sphereStrongCertificateOfAdapted.1.circ = sphereStrongCertificate.1.circ :=
   rfl
 
-theorem sphereStrongCertificateOfAdapted_GFIN_handle (h : Fin 2) :
+theorem sphereStrongCertificateOfAdapted_handle (h : Fin 2) :
     sphereStrongCertificateOfAdapted.1.handle h = sphereStrongCertificate.1.handle h :=
   rfl
 
-theorem sphereStrongCertificateOfAdapted_GFIN_rimChart (h : Fin 2) (b : Bool) :
+theorem sphereStrongCertificateOfAdapted_rimChart (h : Fin 2) (b : Bool) :
     sphereStrongCertificateOfAdapted.1.rimChart h b =
       sphereStrongCertificate.1.rimChart h b :=
   rfl
 
-theorem sphereStrongCertificateOfAdapted_GFIN_handle_whole (h : Fin 2) :
+theorem sphereStrongCertificateOfAdapted_handle_range (h : Fin 2) :
     range (sphereStrongCertificateOfAdapted.1.handle h).map =
       (spherePreparedGraphManifoldRows sphereJunctions).rows.edge.wholeComponent
         ((spherePreparedGraphManifoldRows sphereJunctions).rows.edgeModels.componentEquiv
           (.inl (sphereJointPreparedAdaptedEdgeRimData.labelled.edgeLink.handleEquiv h))) :=
-  strongCertificateOfAdapted_GFIN_handle_whole (spherePreparedGraphManifoldRows sphereJunctions)
+  strongCertificateOfAdapted_handle_range (spherePreparedGraphManifoldRows sphereJunctions)
     (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData h
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

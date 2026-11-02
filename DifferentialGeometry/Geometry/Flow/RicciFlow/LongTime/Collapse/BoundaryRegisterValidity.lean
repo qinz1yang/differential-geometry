@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalPackets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalChartFamily
 
 set_option autoImplicit false
 
@@ -33,7 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {T : BoundaryThresh
 
 end BoundaryThresholdValidity
 
-theorem boundaryPacketsOut
+theorem exists_boundary_decomposition_thresholds
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -68,9 +68,9 @@ theorem boundaryPacketsOut
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
-        BoundaryPacketsOut (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n) (B n) εB Λ w β Δ σs σc
+        hasBoundaryCollarLocalModel (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n) (B n) εB Λ w β Δ σs σc
           μ b s b' s' ε γc βc Lmax τ γ δ εr e T V := by
-  unfold BoundaryPacketsOut
-  exact boundary_collapse_packet hσs hσs1 K hK A hA
+  unfold hasBoundaryCollarLocalModel
+  exact eventually_exists_boundaryCollar_with_localChartFamily_of_volumeCollapsed hσs hσs1 K hK A hA
 
 end DifferentialGeometry.Geometry.Collapse

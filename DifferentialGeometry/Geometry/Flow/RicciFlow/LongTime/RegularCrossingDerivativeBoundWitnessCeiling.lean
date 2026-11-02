@@ -18,7 +18,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1HN p6X2HN p6CtimeHN p6Bad htransMBadHN)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling retainedFirstParameter retainedSecondParameter retainedTimeCeiling p6Bad retainedTransitionMargin)
 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
@@ -41,9 +41,9 @@ theorem exists_scalar_derivWithin_bound_of_traced_region_with_witness_ceiling (P
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ →
-      Ctime = LongTime.p6CtimeHN.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ →
+      Ctime = LongTime.retainedTimeCeiling.{u} Γ →
       ∀ ε₀ : ℝ, 0 < ε₀ → ∃ qp : CutoffParameters,
         StandardCap.transitionEnd + 10 < qp.modelRadius ∧ qp.modelAccuracy ≤ ε₀ ∧
         2 ≤ qp.modelOrder ∧ Tendsto qp.delta atTop (𝓝 0) ∧
@@ -113,9 +113,9 @@ theorem exists_scalar_derivWithin_bound_of_traced_region_with_witness_ceiling (P
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ →
-      Ctime = LongTime.p6CtimeHN.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ →
+      Ctime = LongTime.retainedTimeCeiling.{u} Γ →
       ∃ Ktr : ℝ → ℝ → ℝ, (∀ r T, 0 ≤ Ktr r T) ∧
       (
       ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -174,9 +174,9 @@ theorem exists_scalar_derivWithin_bound_of_traced_region_with_witness_ceiling (P
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ →
-      Ctime = LongTime.p6CtimeHN.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ →
+      Ctime = LongTime.retainedTimeCeiling.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∃ Cder : ℝ≥0,
         ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -247,7 +247,7 @@ theorem exists_scalar_derivWithin_bound_of_traced_region_with_witness_ceiling (P
     hTRslot hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hε hC1 hC2 hCt
   have hC2n : 0 ≤ C2 := by
     rw [hC2]
-    exact zero_le_one.trans (DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling.{u} LongTime.p6X2HN.{u} Γ)
+    exact zero_le_one.trans (DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ)
   have h4 : (4 : ℝ) ≤ Cg := hCg ▸ hCg4 Γ Γf
   refine ⟨Ctime, ?_⟩
   intro Tw r hTw hr ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef

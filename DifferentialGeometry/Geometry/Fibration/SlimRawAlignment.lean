@@ -25,17 +25,17 @@ section Kernels
 
 def realFinOneIso : ℝ ≃ₗᵢ[ℝ] E1 := (OrthonormalBasis.singleton (Fin 1) ℝ).repr
 
-theorem realFinOneIso_SGP_apply (t : ℝ) : realFinOneIso t = t • realFinOneIso 1 := by
+theorem realFinOneIso_apply (t : ℝ) : realFinOneIso t = t • realFinOneIso 1 := by
   rw [← map_smul, smul_eq_mul, mul_one]
 
 def realProdIso (Z : Type*) [MetricSpace Z] : WithLp 2 (ℝ × Z) ≃ᵢ WithLp 2 (E1 × Z) :=
   realFinOneIso.toIsometryEquiv.withLpProdCongr 2 (IsometryEquiv.refl Z)
 
-theorem realProdIso_SGP_fst {Z : Type*} [MetricSpace Z] (w : WithLp 2 (ℝ × Z)) :
+theorem realProdIso_fst {Z : Type*} [MetricSpace Z] (w : WithLp 2 (ℝ × Z)) :
     (realProdIso Z w).fst = realFinOneIso w.fst :=
   rfl
 
-theorem realProdIso_SGP_zero {Z : Type*} [MetricSpace Z] (z : Z) :
+theorem realProdIso_zero {Z : Type*} [MetricSpace Z] (z : Z) :
     realProdIso Z (WithLp.toLp 2 ((0 : ℝ), z)) = WithLp.toLp 2 ((0 : E1), z) := by
   change WithLp.toLp 2 (realFinOneIso 0, z) = WithLp.toLp 2 ((0 : E1), z)
   rw [map_zero]
@@ -55,7 +55,7 @@ theorem coisometry_fin_one (Λ : E1 →L[ℝ] E1)
   have hΛa : Λ (e 1) = e a := by rw [ha, LinearIsometryEquiv.apply_symm_apply]
   have hlin : ∀ t : ℝ, Λ (e t) = e (a * t) := by
     intro t
-    rw [he, realFinOneIso_SGP_apply t, map_smul, ← he, hΛa, ← map_smul, smul_eq_mul, mul_comm]
+    rw [he, realFinOneIso_apply t, map_smul, ← he, hΛa, ← map_smul, smul_eq_mul, mul_comm]
   set a' : ℝ := e.symm (ContinuousLinearMap.adjoint Λ (e 1)) with ha'
   have hadj : ContinuousLinearMap.adjoint Λ (e 1) = e a' := by
     rw [ha', LinearIsometryEquiv.apply_symm_apply]
@@ -305,10 +305,10 @@ theorem slim_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
   let _ := Sj.instZ
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Si.Z)) (WithLp 2 (E1 × Si.Z))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), Si.z)) (β 1) Si.split
-    (realProdIso Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_SGP_zero Si.z)
+    (realProdIso Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_zero Si.z)
   let φ₀ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Sj.Z)) (WithLp 2 (E1 × Sj.Z))
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ j (WithLp.toLp 2 ((0 : ℝ), Sj.z)) (β 1) Sj.split
-    (realProdIso Sj.Z) (WithLp.toLp 2 ((0 : E1), Sj.z)) (realProdIso_SGP_zero Sj.z)
+    (realProdIso Sj.Z) (WithLp.toLp 2 ((0 : E1), Sj.z)) (realProdIso_zero Sj.z)
   have hmetq : mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj) =
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio mX hri hrj).symm

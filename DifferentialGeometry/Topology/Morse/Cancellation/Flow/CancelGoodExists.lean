@@ -324,7 +324,7 @@ theorem perturbationSupportRegion_antitone {k k' : c.CancelConsts} (hδ : k.δ �
     have : k.closedFlowTube = k'.closedFlowTube := by unfold CancelConsts.closedFlowTube CancelConsts.qTubeCoordinates; rw [hδ']
     rw [← this]; exact hS
 
-theorem G6_arith {ε r₀ ε₂ η δ' τ δ uB νm : ℝ} (hε : 0 < ε)
+theorem four_mul_delta_sq_lt_three_mul_epsilon_sub_weighted_sq_sum {ε r₀ ε₂ η δ' τ δ uB νm : ℝ} (hε : 0 < ε)
     (hε₂ : ε₂ = (r₀ ^ 2 / 2 + ε) / 2) (hη0 : 0 < η) (hη : η ≤ (2 * ε - r₀ ^ 2) / 8)
     (huB : uB ^ 2 = 2 * ε₂ + η / 2) (hτ : τ ^ 2 ≤ 1 / 4)
     (hν : νm ^ 2 = δ' ^ 2 * (2 * ε₂ + δ' ^ 2) / (2 * ε₂ - η))
@@ -475,7 +475,7 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
       have h2 := Real.sq_sqrt hR6.le
       have h3 : (Real.sqrt R6 / 4) ^ 2 = R6 / 16 := by rw [div_pow, h2]; ring
       linarith only [h1, h3, hR6]
-    refine G6_arith (ε := c.ε) (r₀ := c.d.r₀) (ε₂ := c.ε₂) (η := c.η) (δ' := δ') (τ := τ)
+    refine four_mul_delta_sq_lt_three_mul_epsilon_sub_weighted_sq_sum (ε := c.ε) (r₀ := c.d.r₀) (ε₂ := c.ε₂) (η := c.η) (δ' := δ') (τ := τ)
       (δ := δ) (uB := c.uB) (νm := k.νm) hε (by unfold IndexZeroCancellingPair.ε₂; ring) hη0 ?_ c.uB_sq
       hτ1 ?_ hδ'16 hδ'G6 hδ4
     · have h1 : c.η ≤ (c.ε₂ - c.d.r₀ ^ 2 / 2) / 2 := by

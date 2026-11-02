@@ -131,7 +131,7 @@ theorem finite_model_ball_type_all_scales
           hbinj hbS hbinv ι hι hιb hιlin hιnorm hιν hιonto q
       obtain ⟨N', mN', cN', hMN', rbN', hRM', r', hr', G', κ, D', W', jt, hpN', hG'norm, hκ, hκG,
           -, hW', hW'X, hdu', hjtpt, hjtexh, hjtconv, hjtdist, hjtcov⟩ :=
-        lfr49A_carrier_package (X := fun i => X (φ i))
+        exists_carrierRechart_with_unitRadialField (X := fun i => X (φ i))
           (show (6 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) by exact_mod_cast (show 6 ≤ m + 8 by omega))
           G8 hGnorm8 (fun i => g (φ i))
           (fun i => hmetric (φ i)) q jN hjNexh
@@ -187,7 +187,7 @@ theorem finite_model_ball_type_all_scales
         exact mem_univ _
   refine ⟨φ, hφ, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hcone, h3⟩
 
-theorem finite_joint_zero_packet
+theorem finite_joint_zero_compactness
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [hXc : ∀ i, CompleteSpace (X i)]

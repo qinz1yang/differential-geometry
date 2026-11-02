@@ -22,7 +22,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_compatible_local_backward_flows_of_terminal_scalar_bound
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ delta : ℝ, ∃ hd : 0 < delta,
@@ -34,24 +34,24 @@ theorem exists_compatible_local_backward_flows_of_terminal_scalar_bound
             ∀ U : ℕ → TopologicalSpace.Opens P.limit.M,
               (∀ n, P.limit.basepoint ∈ U n) →
               (∀ n, (U n : Set P.limit.M) ⊆
-                riemannianClosedBallOf (I := I3) P.limit.metric P.limit.basepoint ((n : ℝ) + 1)) →
+                riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric P.limit.basepoint ((n : ℝ) + 1)) →
               ∃ N : ℕ → ℕ,
-                ∃ S : ∀ n, ℕ → SolutionOn (I := I3) (M := U n)
+                ∃ S : ∀ n, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n)
                   (RealTimeInterval.closed (-delta) 0 (by linarith)),
                   (∀ n i, IsSolutionOn (S n i)) ∧
                   (∀ n i, (U n : Set P.limit.M) ⊆
                     (P.maps.partialDiffeomorph (i + N n)).source) ∧
-                  (∀ n i t (x : U n) (v w : TangentSpace I3 x),
+                  (∀ n i t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
                     ((S n i).base.metric t).inner x v w =
                       ((X.term (P.subseq (i + N n))).S.base.metric t).inner
                         (P.maps.partialDiffeomorph (i + N n) x)
-                        (mfderiv I3 I3 (P.maps.partialDiffeomorph (i + N n)) x v)
-                        (mfderiv I3 I3 (P.maps.partialDiffeomorph (i + N n)) x w)) ∧
+                        (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) x v)
+                        (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) x w)) ∧
                   ∃ rho : ℕ → ℕ, StrictMono rho ∧
-                    ∃ g : ∀ n, ℝ → SmoothRiemannianMetric I3 (U n),
+                    ∃ g : ∀ n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (U n),
                       (∀ n, g n 0 = P.limit.metric.restrictOpen (U n)) ∧
                       (∀ n, IsSolutionOn ({ base.metric := g n } :
-                        SolutionOn (I := I3) (M := U n)
+                        SolutionOn (I := ThreeSpaceModel) (M := U n)
                           (RealTimeInterval.closed (-delta / 2) 0
                             (by linarith)))) ∧
                       (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ,
@@ -72,7 +72,7 @@ theorem exists_compatible_local_backward_flows_of_terminal_scalar_bound
   refine ⟨delta, hd, ?_⟩
   intro X P hcanonical hscalar U hpU hU
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (U n).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hlocalU (n : ℕ) :=
     hlocalA X P hcanonical hscalar
@@ -101,7 +101,7 @@ theorem exists_compatible_local_backward_flows_of_terminal_scalar_bound
     fun n m W hn hm t ht => hoverlap n m W hn hm t ht ht⟩
 
 private theorem compatible_backward_flows_on_bounded_open_sets
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -111,24 +111,24 @@ private theorem compatible_backward_flows_on_bounded_open_sets
             ∀ U : ℕ → TopologicalSpace.Opens P.limit.M,
               (∀ n, P.limit.basepoint ∈ U n) →
               (∀ n, (U n : Set P.limit.M) ⊆
-                riemannianClosedBallOf (I := I3) P.limit.metric P.limit.basepoint ((n : ℝ) + 1)) →
+                riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric P.limit.basepoint ((n : ℝ) + 1)) →
               ∃ delta : ℕ → ℝ, ∃ hd : ∀ n, 0 < delta n, ∃ N : ℕ → ℕ,
-                ∃ S : ∀ n, ℕ → SolutionOn (I := I3) (M := U n)
+                ∃ S : ∀ n, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n)
                   (RealTimeInterval.closed (-delta n) 0 (by have := hd n; linarith)),
                   (∀ n i, IsSolutionOn (S n i)) ∧
                   (∀ n i, (U n : Set P.limit.M) ⊆
                     (P.maps.partialDiffeomorph (i + N n)).source) ∧
-                  (∀ n i t (x : U n) (v w : TangentSpace I3 x),
+                  (∀ n i t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
                     ((S n i).base.metric t).inner x v w =
                       ((X.term (P.subseq (i + N n))).S.base.metric t).inner
                         (P.maps.partialDiffeomorph (i + N n) x)
-                        (mfderiv I3 I3 (P.maps.partialDiffeomorph (i + N n)) x v)
-                        (mfderiv I3 I3 (P.maps.partialDiffeomorph (i + N n)) x w)) ∧
+                        (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) x v)
+                        (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) x w)) ∧
                   ∃ rho : ℕ → ℕ, StrictMono rho ∧
-                    ∃ g : ∀ n, ℝ → SmoothRiemannianMetric I3 (U n),
+                    ∃ g : ∀ n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (U n),
                       (∀ n, g n 0 = P.limit.metric.restrictOpen (U n)) ∧
                       (∀ n, IsSolutionOn ({ base.metric := g n } :
-                        SolutionOn (I := I3) (M := U n)
+                        SolutionOn (I := ThreeSpaceModel) (M := U n)
                           (RealTimeInterval.closed (-delta n / 2) 0
                             (by have := hd n; linarith)))) ∧
                       (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ,
@@ -146,7 +146,7 @@ private theorem compatible_backward_flows_on_bounded_open_sets
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X P hcanonical U hpU hU
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (U n).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hlocalU (n : ℕ) :=
     hlocal eps heps hle sigma hsigma Phi hPhi X P hcanonical
@@ -175,7 +175,7 @@ private theorem compatible_backward_flows_on_bounded_open_sets
   exact ⟨delta, hd, N, S, hS, hsource, hmetric, rho, hrho, g, hg0, hgsol, hconv, hoverlap⟩
 
 theorem exists_compatible_local_backward_flows_on_exhaustion_of_terminal_metric_convergence
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -185,26 +185,26 @@ theorem exists_compatible_local_backward_flows_on_exhaustion_of_terminal_metric_
             ConnectedSpace P.limit.M →
             ∃ U : ℕ → TopologicalSpace.Opens P.limit.M,
               (∀ n, (U n : Set P.limit.M) =
-                riemannianBallOf (I := I3) P.limit.metric P.limit.basepoint ((n : ℝ) + 1)) ∧
+                riemannianBallOf (I := ThreeSpaceModel) P.limit.metric P.limit.basepoint ((n : ℝ) + 1)) ∧
               ExhaustsByOpen (fun n => (U n : Set P.limit.M)) ∧
               (∀ n, IsCompact (closure (U n : Set P.limit.M))) ∧
               ∃ delta : ℕ → ℝ, ∃ hd : ∀ n, 0 < delta n, ∃ N : ℕ → ℕ,
-                ∃ S : ∀ n, ℕ → SolutionOn (I := I3) (M := U n)
+                ∃ S : ∀ n, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n)
                   (RealTimeInterval.closed (-delta n) 0 (by have := hd n; linarith)),
                   (∀ n i, IsSolutionOn (S n i)) ∧
                   (∀ n i, (U n : Set P.limit.M) ⊆
                     (P.maps.partialDiffeomorph (i + N n)).source) ∧
-                  (∀ n i t (x : U n) (v w : TangentSpace I3 x),
+                  (∀ n i t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
                     ((S n i).base.metric t).inner x v w =
                       ((X.term (P.subseq (i + N n))).S.base.metric t).inner
                         (P.maps.partialDiffeomorph (i + N n) x)
-                        (mfderiv I3 I3 (P.maps.partialDiffeomorph (i + N n)) x v)
-                        (mfderiv I3 I3 (P.maps.partialDiffeomorph (i + N n)) x w)) ∧
+                        (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) x v)
+                        (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) x w)) ∧
                   ∃ rho : ℕ → ℕ, StrictMono rho ∧
-                    ∃ g : ∀ n, ℝ → SmoothRiemannianMetric I3 (U n),
+                    ∃ g : ∀ n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (U n),
                       (∀ n, g n 0 = P.limit.metric.restrictOpen (U n)) ∧
                       (∀ n, IsSolutionOn ({ base.metric := g n } :
-                        SolutionOn (I := I3) (M := U n)
+                        SolutionOn (I := ThreeSpaceModel) (M := U n)
                           (RealTimeInterval.closed (-delta n / 2) 0
                             (by have := hd n; linarith)))) ∧
                       (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ,
@@ -225,15 +225,15 @@ theorem exists_compatible_local_backward_flows_on_exhaustion_of_terminal_metric_
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : EMetricSpace P.limit.M := P.limit.emetricSpace
   let U : ℕ → TopologicalSpace.Opens P.limit.M := fun n =>
-    ⟨riemannianBallOf (I := I3) P.limit.metric P.limit.basepoint ((n : ℝ) + 1), by
+    ⟨riemannianBallOf (I := ThreeSpaceModel) P.limit.metric P.limit.basepoint ((n : ℝ) + 1), by
       change IsOpen {x : P.limit.M | edist P.limit.basepoint x < ENNReal.ofReal ((n : ℝ) + 1)}
       exact isOpen_lt (continuous_const.edist continuous_id) continuous_const⟩
   have hbounded (n : ℕ) : (U n : Set P.limit.M) ⊆
-      riemannianClosedBallOf (I := I3) P.limit.metric P.limit.basepoint ((n : ℝ) + 1) :=
-    fun x hx => (show riemannianEDistOf (I := I3) P.limit.metric
+      riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric P.limit.basepoint ((n : ℝ) + 1) :=
+    fun x hx => (show riemannianEDistOf (I := ThreeSpaceModel) P.limit.metric
       P.limit.basepoint x < ENNReal.ofReal ((n : ℝ) + 1) from hx).le
   have hbase (n : ℕ) : P.limit.basepoint ∈ U n := by
-    change riemannianEDistOf (I := I3) P.limit.metric P.limit.basepoint P.limit.basepoint < _
+    change riemannianEDistOf (I := ThreeSpaceModel) P.limit.metric P.limit.basepoint P.limit.basepoint < _
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
   have hmono : Monotone (fun n => (U n : Set P.limit.M)) := by
@@ -242,7 +242,7 @@ theorem exists_compatible_local_backward_flows_on_exhaustion_of_terminal_metric_
   have hcover : (⋃ n, (U n : Set P.limit.M)) = univ := by
     apply eq_univ_of_forall
     intro x
-    obtain ⟨n, hn⟩ := exists_nat_gt (riemannianEDistOf (I := I3)
+    obtain ⟨n, hn⟩ := exists_nat_gt (riemannianEDistOf (I := ThreeSpaceModel)
       P.limit.metric P.limit.basepoint x).toReal
     refine mem_iUnion.mpr ⟨n, ?_⟩
     exact (ENNReal.lt_ofReal_iff_toReal_lt
@@ -254,8 +254,8 @@ theorem exists_compatible_local_backward_flows_on_exhaustion_of_terminal_metric_
       (fun n => (U n).isOpen) (by rw [hcover]; exact subset_univ K)
       (fun n m => ⟨max n m, hmono (le_max_left n m), hmono (le_max_right n m)⟩)
     exact ⟨n, fun m hnm => hn.trans (hmono hnm)⟩
-  have hcomplete : RiemannianMetricComplete (I := I3) P.limit.metric :=
-    ⟨MetricComplete.complete (I := I3) P.limit P.limit_complete⟩
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) P.limit.metric :=
+    ⟨MetricComplete.complete (I := ThreeSpaceModel) P.limit P.limit_complete⟩
   have hcompact (n : ℕ) : IsCompact (closure (U n : Set P.limit.M)) := by
     have hK := hcomplete.closedEBall_isCompact P.limit.basepoint ((n : ℝ) + 1)
     exact hK.of_isClosed_subset isClosed_closure

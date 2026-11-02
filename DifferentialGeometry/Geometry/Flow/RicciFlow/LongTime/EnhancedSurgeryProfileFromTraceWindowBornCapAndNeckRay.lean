@@ -206,8 +206,8 @@ theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P :
               (1200 * metricScalarAt ((F.tower.history (idx (f i))).toHistory.stageMetric
                   ((F.tower.history (idx (f i))).toHistory.activeStage (t (f i))) (t (f i)))
                 (Phi.map i (ray (times m)))))
-    (hp : HP6bTwoLevelTime.{u} P g) :
-    A12EnhancedFullConclusion P g :=
+    (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
+    enhancedSurgeryFullExistence P g :=
   a12EnhancedFull_of_hnreg P g
     (native_hnreg_of_hnzero P g (not_exists_escapingScalarSequence_of_localStructure P g hSL1 hBorn hneckRay)) hp
 

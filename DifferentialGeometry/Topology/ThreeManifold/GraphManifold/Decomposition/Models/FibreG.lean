@@ -19,9 +19,9 @@ def DecompositionCertificate.EdgeCircleFibreCompatible
 
 namespace Decomposition
 
-theorem strongCertificateOfAdapted_GFIN_edgeCircleFibreCompatible
+theorem strongCertificateOfAdapted_edgeCircleFibreCompatible
     {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-    (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows)
+    (Pr : PreparedGraphManifoldRows W E) (safe : SafeNeighbourhoods Pr.rows)
     (A : AdaptedEdgeRimWithLocalCorners Pr safe) :
     (strongCertificateOfAdapted Pr safe A).1.EdgeCircleFibreCompatible := by
   change ∀ e : Fin A.edges.edgeCircleCount, ∀ z : Circle,

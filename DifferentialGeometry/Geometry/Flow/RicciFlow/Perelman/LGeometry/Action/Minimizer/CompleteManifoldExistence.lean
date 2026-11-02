@@ -330,7 +330,7 @@ theorem lRmAction_chart_lsc
         liminf (fun n ↦ lRegularizedAction S T (alpha (chi n)) a b) atTop := by
   have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hregBack : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     apply hreg
@@ -492,7 +492,7 @@ theorem exists_lRegularizedMin_rm
     ⟨lRegularizedAction S T alpha0 a b, alpha0, halpha0, h0a, h0b, rfl⟩
   have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hb : 0 ≤ b := ha.trans hab.le
   have hregBack : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular := by
     intro s hs

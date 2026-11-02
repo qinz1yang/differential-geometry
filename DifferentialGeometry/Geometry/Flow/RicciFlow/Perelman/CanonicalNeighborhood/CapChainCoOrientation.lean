@@ -40,25 +40,25 @@ end Composition
 
 section CylinderCoOrientation
 
-def CylinderFiberPreserving (Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞) : Prop :=
+def CylinderFiberPreserving (Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞) : Prop :=
   ∀ y : Cylinder, ∀ a : ℝ, (Ψ (y.1, a)).1 = (Ψ y).1
 
-def CylinderAxiallyIncreasing (Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞) : Prop :=
+def CylinderAxiallyIncreasing (Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞) : Prop :=
   ∀ y ∈ Ψ.source, 0 < fderiv ℝ (fun a : ℝ => (Ψ (y.1, a)).2) y.2 1
 
-def CylinderCoOriented (Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞) : Prop :=
+def CylinderCoOriented (Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞) : Prop :=
   CylinderFiberPreserving Ψ ∧ CylinderFiberPreserving Ψ.symm ∧ CylinderAxiallyIncreasing Ψ
 
 private theorem cylinder_axial_differentiableAt
-    (Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞) {y : Cylinder} (hy : y ∈ Ψ.source) :
+    (Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞) {y : Cylinder} (hy : y ∈ Ψ.source) :
     DifferentiableAt ℝ (fun a : ℝ => (Ψ (y.1, a)).2) y.2 := by
-  have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) IC ∞ (fun a : ℝ => (y.1, a)) y.2 :=
+  have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) CylinderModel ∞ (fun a : ℝ => (y.1, a)) y.2 :=
     (contMDiffAt_const (c := y.1)).prodMk contMDiffAt_id
-  have hmap : ContMDiffAt IC IC ∞ (Ψ : Cylinder → Cylinder) y :=
+  have hmap : ContMDiffAt CylinderModel CylinderModel ∞ (Ψ : Cylinder → Cylinder) y :=
     Ψ.contMDiffOn_toFun.contMDiffAt (Ψ.open_source.mem_nhds hy)
   exact (((hmap.comp y.2 hcurve).snd).mdifferentiableAt (by simp)).differentiableAt
 
-theorem CylinderCoOriented.axial_fderiv_symm_pos {Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞}
+theorem CylinderCoOriented.axial_fderiv_symm_pos {Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
     (h : CylinderCoOriented Ψ) {z : Cylinder} (hz : z ∈ Ψ.target) :
     0 < fderiv ℝ (fun a : ℝ => (Ψ.symm (z.1, a)).2) z.2 1 := by
   have hmem : Ψ.symm z ∈ Ψ.source := Ψ.map_target' hz
@@ -98,7 +98,7 @@ end CylinderCoOrientation
 
 section CylinderModels
 
-def cylinderIdentity : PartialDiffeomorph IC IC Cylinder Cylinder ∞ where
+def cylinderIdentity : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ where
   toPartialEquiv := PartialEquiv.refl Cylinder
   open_source := isOpen_univ
   open_target := isOpen_univ
@@ -107,7 +107,7 @@ def cylinderIdentity : PartialDiffeomorph IC IC Cylinder Cylinder ∞ where
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
-theorem cylinderIdentity_trans (Φ : PartialDiffeomorph IC I3 Cylinder N ∞) :
+theorem cylinderIdentity_trans (Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞) :
     cylinderIdentity.trans Φ = Φ := by
   apply PartialDiffeomorph.eq_of_toPartialEquiv_eq
   rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv]
@@ -163,15 +163,15 @@ end CylinderCoOrientationModels
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {eps t : ℝ} {x : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
 
 section TransitionReduction
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
 theorem PartialDiffeomorph.mem_target_of_mem_trans_target
-    (Φ : PartialDiffeomorph IC I3 Cylinder N ∞) (ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞)
+    (Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞) (ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞)
     {z : Cylinder} (hz : z ∈ Φ.source)
     (hzt : Φ z ∈ (ψ.trans Φ).target) : z ∈ ψ.target := by
   rw [PartialDiffeomorph.trans_target] at hzt
@@ -179,8 +179,8 @@ theorem PartialDiffeomorph.mem_target_of_mem_trans_target
   have h3 : Φ.symm (Φ z) = z := PartialEquiv.left_inv' _ hz
   rwa [h3] at h2
 
-theorem PartialDiffeomorph.trans_symm_axial_fderiv {Φ Ψ : PartialDiffeomorph IC I3 Cylinder N ∞}
-    {ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞} (h : Ψ = ψ.trans Φ) {z : Cylinder}
+theorem PartialDiffeomorph.trans_symm_axial_fderiv {Φ Ψ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞}
+    {ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞} (h : Ψ = ψ.trans Φ) {z : Cylinder}
     (hz : z ∈ Φ.source) :
     fderiv ℝ (fun a : ℝ => (Ψ.symm (Φ (z.1, a))).2) z.2 1 =
       fderiv ℝ (fun a : ℝ => (ψ.symm (z.1, a)).2) z.2 1 := by
@@ -197,7 +197,7 @@ theorem PartialDiffeomorph.trans_symm_axial_fderiv {Φ Ψ : PartialDiffeomorph I
 
 end TransitionReduction
 
-structure CoOrientedNeckChain (S : SolutionOn (I := I3) (M := M) D) (eps t : ℝ) (V : Set M) where
+structure CoOrientedNeckChain (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (eps t : ℝ) (V : Set M) where
   count : ℕ
   count_pos : 0 < count
   centers : Fin count → M
@@ -208,7 +208,7 @@ structure CoOrientedNeckChain (S : SolutionOn (I := I3) (M := M) D) (eps t : ℝ
   inside : ∀ i, Set.univ ×ˢ Set.Icc (lo i) (hi i) ⊆ (necks i).map.source
   swept_eq : V = ⋃ i, (necks i).map '' (Set.univ ×ˢ Set.Icc (lo i) (hi i))
   reparam : ∀ i j : Fin count, j.val = i.val + 1 →
-    PartialDiffeomorph IC IC Cylinder Cylinder ∞
+    PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞
   reparam_map : ∀ i j hij, (necks j).map = (reparam i j hij).trans (necks i).map
   reparam_cooriented : ∀ i j hij, CylinderCoOriented (reparam i j hij)
 

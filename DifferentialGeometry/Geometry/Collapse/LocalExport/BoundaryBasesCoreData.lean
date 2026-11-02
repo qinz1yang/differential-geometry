@@ -38,19 +38,19 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-def circleRatioSet : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+def circleRatioSet : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   ⋃ j : S.CircleIdx,
     ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1
 
-def edgeRatioSet : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+def edgeRatioSet : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   ⋃ j : S.EdgeIdx,
     ratioPiece (S.edgeKappa j) (S.edgeMarker j) (S.rho j.1) Δ
 
-def slimRatioSet : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+def slimRatioSet : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   ⋃ j : S.SlimIdx,
     ratioPiece (S.slimKappa j) (S.slimMarker j) (S.rho j.1) (10 ^ 5 * Δ)
 
-def ratioSet : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+def ratioSet : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   ![S.circleRatioSet, S.edgeRatioSet, S.slimRatioSet]
 
 theorem isOpen_ratioSet (st : Fin 3) : IsOpen (S.ratioSet st) := by
@@ -61,20 +61,20 @@ theorem isOpen_ratioSet (st : Fin 3) : IsOpen (S.ratioSet st) := by
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 def baseSource (st : Fin 3) : Set W.Carrier :=
   {p | C.toChain.stageMap st p ∈ S.ratioSet st ∧
     (st = 1 → C.toChain.heightRatio p ≤ 4 * Δ)}
 
 def baseSet (st : Fin 3) :
-    Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+    Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   C.toChain.stageMap st '' C.baseSource st
 
 include C in
@@ -164,6 +164,6 @@ theorem baseSet_eq_later_native (st : Fin 3) :
   rw [Set.image_image]
   exact Set.image_congr fun p _ => C.toChain.factor st p
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

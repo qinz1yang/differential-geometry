@@ -15,7 +15,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_compactDomain_of_cylinder_slab
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M]
-    (F : PartialDiffeomorph IC I3 Cylinder M ∞) {a b : ℝ} (hab : a < b)
+    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) {a b : ℝ} (hab : a < b)
     (hsrc : univ ×ˢ Icc a b ⊆ F.source) :
     ∃ K : CompactDomain M, K.carrier = F '' (univ ×ˢ Icc a b) := by
   let U : Set Cylinder := univ ×ˢ Ioo a b
@@ -61,9 +61,9 @@ private theorem exists_compactDomain_of_cylinder_slab
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
 
 theorem StrongNeck.exists_compactDomain_region (nk : StrongNeck S eps x t) :
     ∃ K : CompactDomain M, K.carrier = nk.region ∧ x ∈ interior K.carrier := by
@@ -97,9 +97,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {eps : ℝ} {x : M} {t : ℝ} {U : Set M}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ} {U : Set M}
 
 omit [SigmaCompactSpace M] in
 theorem LocalCap.exists_compactDomain (cap : LocalCap S eps x t U) :

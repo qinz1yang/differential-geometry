@@ -1,0 +1,88 @@
+import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
+import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
+import DifferentialGeometry.Topology.Compactness.RelativeFrontier
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.ThreeManifold
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] nezero_finrank_euclideanThree_LC87
+
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+  {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+
+namespace StageChainWithAdjustmentBound
+
+theorem remainder_compact {cadj : ℝ}
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+      T V vs ζ Λz oM}
+    (Ĉ : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (hεr : εr < 1 / 2) :
+    ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain Ĉ.slimBs,
+      Ĉ.toChain.slimSlabImage ⊆
+        Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set Ĉ.slimBs) ∧
+      ∀ (Z M₁ M₂ A M₃ : Set X),
+        Z = ⋃ k : P.zero.finite_centres.toFinset,
+          zspDomain P.toLocalChartFamily P.zero k Ĉ.E → M₁ = (interior Z)ᶜ →
+        M₂ = M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' Ĉ.slimPiece K₃.carrier :
+          Set M₁) →
+        A = M₂ ∩ ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪
+          {p | 0 < Ĉ.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
+            P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
+              (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) ∩
+          {x | ∃ k : P.toLocalChartAtlas.edge.finite_centres.toFinset,
+            blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
+              ρ k.1 ∧
+            ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
+              4 * Δ * ρ k.1} →
+        M₃ = M₂ \ Subtype.val '' interior (Subtype.val ⁻¹' A : Set M₂) →
+        IsCompact M₂ ∧ IsCompact M₃ ∧
+          (IsCompact A → M₂ = A ∪ M₃ ∧
+            A ∩ M₃ = Subtype.val '' frontier (Subtype.val ⁻¹' A : Set M₂)) := by
+  obtain ⟨K₃, hKs, hKF, -, hKreg, -, hSc, hreg, -⟩ := Ĉ.exists_slim_piece hεr
+  obtain ⟨-, -, -, -, -, -, h05⟩ := Ĉ.slimPiece_spec hεr K₃.isCompact_carrier
+    K₃.subset_base (subset_union_right.trans hKs) hKreg
+  refine ⟨K₃, fun w hw => hKs (Or.inl hw), fun Z M₁ M₂ A M₃ hZ hM₁ hM₂ hA hM₃ => ?_⟩
+  have hc₂ : IsCompact M₂ := by
+    subst hZ hM₁ hM₂
+    exact h05.1
+  have hc₃ : IsCompact M₃ := by
+    rw [hM₃]
+    exact DifferentialGeometry.Topology.is_compact_diff_image_interior hc₂
+  refine ⟨hc₂, hc₃, fun hAc => ?_⟩
+  have hAM : A ⊆ M₂ := by
+    rw [hA]
+    exact fun x hx => hx.1.1
+  obtain ⟨-, hUnion, hFrontier⟩ :=
+    DifferentialGeometry.Topology.is_compact_diff_rel_interior hc₂
+      (hAc.isClosed.preimage continuous_subtype_val) hAM
+  refine ⟨?_, ?_⟩
+  · rwa [hM₃]
+  · rwa [hM₃]
+
+end StageChainWithAdjustmentBound
+
+end DifferentialGeometry.Geometry.Collapse

@@ -118,11 +118,11 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
   let R2 : SmoothCcTensor g₀ 4 2 :=
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceArgPerm0321
   let R3 : SmoothCcTensor g₀ 4 2 :=
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceArgPerm2301
-  have hcomb : ricciCometricFourTraceCastG0 (I := I) g₀ g₁ =
+    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceArgumentDoubleTransposition
+  have hcomb : ricciCometricFourTraceCoefficient (I := I) g₀ g₁ =
       ((1 : ℝ) / 2) • (R1 + R2 - pureF - R3) := by
     simpa only [pureF, R1, R2, R3] using
-      ricciCometricFourTraceCastG0_eq_reindex_combination
+      ricciCometricFourTraceCoefficient_eq_reindex_combination
         (I := I) (M := M) g₀ g₁
   have hreindex : ∀ (ρ : Equiv.Perm (Fin 4)) (i : ℕ),
       ‖iteratedCovGrad (I := I) g₀ 4 2 i
@@ -151,7 +151,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
       _ ≤ (Bt R) ^ 2 := ht
   have hcastNorm : ∀ i : ℕ,
       ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ≤
+        (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)‖ ≤
       2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ := by
     intro i
     rw [hcomb, iteratedCovGrad_smul_real,
@@ -178,16 +178,16 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
           exact hreindex fourTraceArgPerm0321 i] at h1
     rw [show ‖iteratedCovGrad (I := I) g₀ 4 2 i R3‖ =
         ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ by
-          exact hreindex fourTraceArgPerm2301 i] at h3
+          exact hreindex fourTraceArgumentDoubleTransposition i] at h3
     linarith [norm_nonneg
       (iteratedCovGrad (I := I) g₀ 4 2 i pureF)]
   have hcast : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ^ 2) ≤
+        (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)‖ ^ 2) ≤
       (2 * Bt R) ^ 2 := by
     have hsq : ∀ i : ℕ,
         ‖iteratedCovGrad (I := I) g₀ 4 2 i
-          (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ^ 2 ≤
+          (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)‖ ^ 2 ≤
         4 * ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ ^ 2 := by
       intro i
       have h := pow_le_pow_left₀ (norm_nonneg _) (hcastNorm i) 2
@@ -205,7 +205,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
   rw [linearizedRicciConnectionDifferenceOrder0CoeffField_eq_ricciCometricFourTrace_comp_kernelField
     (I := I) (M := M) g₀ g₁]
   have hout := happ g₀ hEq hjet1 hjet2
-    (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
+    (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)
     (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁)
     (2 * Bt R) (Bk0 R + Bk1 R * A)
     (mul_nonneg (by norm_num) (hBt R hR))
@@ -214,17 +214,17 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
   have hsquare := pow_le_pow_left₀
     (norm_nonneg
       (⟨ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-        (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
+        (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)
         (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁)⟩ :
           SmoothCcTensorH1 g₀ 2 2)) hout 2
   rw [h1_norm_sq_jet (I := I) (M := M) g₀ 2 2
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-      (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
+      (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)
       (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁))] at hsquare
   have houtJet : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-          (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
+          (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)
           (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁))‖ ^ 2) ≤
       (Capp * (2 * Bt R) * (Bk0 R + Bk1 R * A)) ^ 2 := by
     simpa only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,

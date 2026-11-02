@@ -130,7 +130,7 @@ def PointwiseDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE2 K σ y qK T₀K recordsK a₀K ∧
+          capWindowAvoidanceResidual K σ y qK T₀K recordsK a₀K ∧
           (∀ n, (K n).EventSlabsDerivative Ctime (Q n) (Fin.last (K n).eventCount)) ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
             (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -311,7 +311,7 @@ def TimeDerivativePointwiseDriverResidualEstimate {P : OrientedThreeStage.{u}} {
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE2 K σ y qK T₀K recordsK a₀K ∧
+          capWindowAvoidanceResidual K σ y qK T₀K recordsK a₀K ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
             (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
               ((K n).time (Fin.last (K n).eventCount)) (K n).horizon),

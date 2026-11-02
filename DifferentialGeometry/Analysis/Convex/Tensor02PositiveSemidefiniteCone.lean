@@ -33,7 +33,7 @@ theorem mem_tensor02SymmetricCone {x : M}
     {A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x} :
     A ∈ tensor02SymmetricCone (I := I) (M := M) ↔
       ∀ v w : TangentSpace I x,
-        eval02 (I := I) (M := M) A v w = eval02 (I := I) (M := M) A w v := by
+        tensorBilinearEval (I := I) (M := M) A v w = tensorBilinearEval (I := I) (M := M) A w v := by
   simp [tensor02SymmetricCone, sub_eq_zero]
 
 noncomputable def tensor02QuadraticNonnegativeCone {x : M} :
@@ -46,7 +46,7 @@ noncomputable def tensor02QuadraticNonnegativeCone {x : M} :
 theorem mem_tensor02QuadraticNonnegativeCone {x : M}
     {A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x} :
     A ∈ tensor02QuadraticNonnegativeCone (I := I) (M := M) ↔
-      ∀ v : TangentSpace I x, 0 ≤ quad02 (I := I) (M := M) A v := by
+      ∀ v : TangentSpace I x, 0 ≤ tensorQuadraticForm (I := I) (M := M) A v := by
   simp [tensor02QuadraticNonnegativeCone]
 
 noncomputable def tensor02PositiveSemidefiniteCone {x : M} :
@@ -60,8 +60,8 @@ theorem mem_tensor02PositiveSemidefiniteCone {x : M}
     {A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x} :
     A ∈ tensor02PositiveSemidefiniteCone (I := I) (M := M) ↔
       (∀ v w : TangentSpace I x,
-        eval02 (I := I) (M := M) A v w = eval02 (I := I) (M := M) A w v) ∧
-      ∀ v : TangentSpace I x, 0 ≤ quad02 (I := I) (M := M) A v := by
+        tensorBilinearEval (I := I) (M := M) A v w = tensorBilinearEval (I := I) (M := M) A w v) ∧
+      ∀ v : TangentSpace I x, 0 ≤ tensorQuadraticForm (I := I) (M := M) A v := by
   simp [tensor02PositiveSemidefiniteCone]
 
 theorem tensor02EvalSelfCLM_isDualElement {x : M} (v : TangentSpace I x) :

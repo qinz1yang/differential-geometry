@@ -176,9 +176,9 @@ theorem not_nonempty_finiteControlledRadius_of_uniformRmNormSqBound
   not_nonempty_finiteControlledRadius_of_boundedAtDistance X
     (boundedAtDistance_of_uniformRmNormSqBound X h)
 
-theorem boundedAtDistanceShell_of_uniformRmNormSqBoundProducer
+theorem boundedAtDistanceShell_of_uniformRmNormSqBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : UniformRmNormSqBoundProducer.{u} kappa sigma Phi) :
+    (h : UniformRmNormSqBoundShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi := by
   obtain ⟨e, he, hb⟩ := h
   exact ⟨e, he, fun eps hp hle X =>

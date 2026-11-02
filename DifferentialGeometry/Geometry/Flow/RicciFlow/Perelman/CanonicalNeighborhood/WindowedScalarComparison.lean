@@ -26,20 +26,20 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-private local instance scalarComparisonSourceC1 : IsManifold I3 1 M :=
+private local instance scalarComparisonSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private theorem abs_ricciTensor_le_of_rmNormSq_le
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold I3 ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric I3 N) (z : N) {K : ℝ} (hK : 0 ≤ K)
+    [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
+    (g : SmoothRiemannianMetric ThreeSpaceModel N) (z : N) {K : ℝ} (hK : 0 ≤ K)
     (hrm : normSq0S g z 4 (metricRm04At g z) ≤ K ^ 2)
-    (v w : TangentSpace I3 z) :
+    (v w : TangentSpace ThreeSpaceModel z) :
     |ricciTensor g z v w| ≤ (3 * K) * Real.sqrt (g.inner z v v) * Real.sqrt (g.inner z w w) := by
-  have hKr (a b c : TangentSpace I3 z) :
+  have hKr (a b c : TangentSpace ThreeSpaceModel z) :
       Real.sqrt (g.inner z (riemannOp (cov := LeviCivita g) z a b c)
         (riemannOp (cov := LeviCivita g) z a b c)) ≤
         K * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) * Real.sqrt (g.inner z c c) := by
@@ -69,7 +69,7 @@ theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
     (riemannianClosedBallOf_mono (h 0) W.model.basepoint (by linarith) hy)
   let y' : sourceOpen F := ⟨y, hysrc⟩
   let : SigmaCompactSpace (sourceOpen F) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (sourceOpen F).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (sourceOpen F).isOpen)
   have hcomplete : RiemannianMetricComplete (h 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
@@ -89,7 +89,7 @@ theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
     rw [witnessModelMetric, rmNormSq_restrictOpen (h s) (sourceOpen F) y']
     exact hrm
   have hric := abs_ricciTensor_le_of_rmNormSq_le (witnessModelMetric F h s) y' hK hmodelnorm
-  have hmain := abs_metricScalarAt_sub_le_of_jetBounds (I := I3)
+  have hmain := abs_metricScalarAt_sub_le_of_jetBounds (I := ThreeSpaceModel)
     (witnessModelMetric F h s) (witnessPullbackMetric F ghat s) hEq hJet1 hJet2
     (show y' ∈ Subtype.val ⁻¹' riemannianClosedBallOf (h 0) W.model.basepoint (modelRadius delta)
       from hy) hric

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateHB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongCertificateHeadOBDf
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCertificate
 
 set_option autoImplicit false
 

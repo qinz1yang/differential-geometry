@@ -15,13 +15,13 @@ universe u
 theorem exists_spatial_neck_return_component_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric I3 M) (p : M) (nk : SpatialNeck g eps p)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
         (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
         (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
         Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
           (range (fun q => (neck j).map (q, level j)))) →
-        ∀ f : Sphere 2 → ℝ, ContMDiff I2 𝓘(ℝ) ∞ f → (∀ q, |f q| < 1 / 10) →
+        ∀ f : Sphere 2 → ℝ, ContMDiff SphereModel 𝓘(ℝ) ∞ f → (∀ q, |f q| < 1 / 10) →
         f nk.center = 0 →
         (∀ i, Disjoint (range (fun q => nk.map (q, f q)))
           (range (fun q => (neck i).map (q, level i)))) →
@@ -31,8 +31,8 @@ theorem exists_spatial_neck_return_component_tolerance :
         (∃ δ > 0, ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
         (∃ i, (nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
           range (fun q => (neck i).map (q, level i))).Nonempty) →
-        ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
-          (A : PartialDiffeomorph IC I3 Cylinder M ∞),
+        ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
+          (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
           (∀ q, A (q, 0) = nk.map (q, f q)) ∧
           (∀ q, A (q, 1) = (neck i).map (η q, level i)) ∧

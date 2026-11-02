@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapCutoffProducersWithSpatialWitnessCeiling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapCutoffEstimatesWithSpatialWitnessCeiling
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -17,7 +17,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
 
 namespace ObservedHistory
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 def localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -54,9 +54,9 @@ def localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling
           (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,
@@ -130,9 +130,9 @@ def localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling
           (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,
@@ -165,13 +165,13 @@ def localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T))
 
-theorem hgapJ8Q_loc_mono_V11_CHN {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_gap_estimate_at_eight_radius_with_spatial_witness_ceiling_mono_delta {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ δ₀' : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
     (hle : ∀ C n, δ₀' C n ≤ δ₀ C n)
-    (h : hgapJ8Q_loc_V11_CHN F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀' m₀) :
-    hgapJ8Q_loc_V11_CHN F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
+    (h : localGapCutoffWithSpatialWitnessCeiling F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀' m₀) :
+    localGapCutoffWithSpatialWitnessCeiling F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
   intro A _h0 ind Ho Tno pTo r hr _h1 _h2 _h3 _h4 c hc K Kh Tn pT aSeed haT _h5 _h6 _h7 _h8
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24

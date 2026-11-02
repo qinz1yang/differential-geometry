@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_normalized_height_hessian_bound
+theorem DiskRegularity.morrey_branched_coordinate_with_normalized_height_hessian_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -68,7 +68,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_normalized_
                   ∃ C > 0, ∀ᶠ w in 𝓝 (0 : ℂ),
                     ‖fderiv ℝ (fderiv ℝ H) w‖ ≤ C * ‖w‖ ^ m) := by
   obtain ⟨m, B, hB, hBne, hfactor, hrest⟩ :=
-    DiskRegularity.ConsumerAudit.morrey_leading_projection_branched_coordinate hu hγ ha
+    _root_.DiskRegularity.morrey_leading_projection_branched_coordinate hu hγ ha
   have hpositive : ¬ Function.Injective
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) a) → 1 ≤ m := by
     intro hbranch
@@ -98,7 +98,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_normalized_
   have hae : a ∈ e.source := by
     rw [hesource]
     exact mem_ball_self hρ
-  refine DiskRegularity.ConsumerAudit.morrey_normalized_height_hessian_bound_of_root_coordinate
+  refine _root_.DiskRegularity.morrey_normalized_height_hessian_bound_of_root_coordinate
     hu ha hm hB hBne hfactor hN e hae hea heC1 heiC1
     (heSmooth.of_le (by norm_num)) (heiSmooth.of_le (by norm_num)) he ?_
   dsimp only

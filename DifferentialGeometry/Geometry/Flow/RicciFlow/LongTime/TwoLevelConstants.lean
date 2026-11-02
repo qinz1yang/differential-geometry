@@ -41,14 +41,14 @@ theorem p6FineEta_lt_eleventh (Γ : ClosedBirthConstants) :
   linarith
 
 def FineOf (Γf Γ : ClosedBirthConstants) : Prop :=
-  Γf.epsilon ≤ p6FineEta Γ.epsilon ∧ C1ceil.{u} Γf ≤ C1ceil.{u} Γ ∧
-    C2ceil.{u} Γf ≤ C2ceil.{u} Γ ∧ Γf.Ctime ≤ Γ.Ctime
+  Γf.epsilon ≤ p6FineEta Γ.epsilon ∧ surgeryFirstCeiling.{u} Γf ≤ surgeryFirstCeiling.{u} Γ ∧
+    surgerySecondCeiling.{u} Γf ≤ surgerySecondCeiling.{u} Γ ∧ Γf.Ctime ≤ Γ.Ctime
 
 def coarsenTo (Γf : ClosedBirthConstants) (εc : ℝ) (h0 : 0 < εc) (h1 : εc < 1 / 100)
     (hcone : εc ≤ coneAccuracy) : ClosedBirthConstants where
   epsilon := εc
-  C1 := C1ceil.{u} Γf
-  C2 := C2ceil.{u} Γf
+  C1 := surgeryFirstCeiling.{u} Γf
+  C2 := surgerySecondCeiling.{u} Γf
   C1s := Γf.C1s
   C2s := Γf.C2s
   Cs := Γf.Cs
@@ -72,10 +72,10 @@ theorem fineOf_coarsenTo (Γf : ClosedBirthConstants) (εc : ℝ) (h0 : 0 < εc)
     FineOf.{u} Γf (coarsenTo.{u} Γf εc h0 h1 hcone) := by
   refine ⟨hf, ?_, ?_, le_rfl⟩
   · exact (le_max_left _ _ :
-      C1ceil.{u} Γf ≤ strongC1.{u} εc (C1ceil.{u} Γf)).trans
+      surgeryFirstCeiling.{u} Γf ≤ strongC1.{u} εc (surgeryFirstCeiling.{u} Γf)).trans
       (strongC1_le.{u} (coarsenTo.{u} Γf εc h0 h1 hcone))
   · exact (le_max_left _ _ :
-      C2ceil.{u} Γf ≤ strongC2.{u} εc (C2ceil.{u} Γf) Γf.Cgrad).trans
+      surgerySecondCeiling.{u} Γf ≤ strongC2.{u} εc (surgerySecondCeiling.{u} Γf) Γf.Cgrad).trans
       (strongC2_le.{u} (coarsenTo.{u} Γf εc h0 h1 hcone))
 
 theorem FineOf.epsilon_le {Γf Γ : ClosedBirthConstants} (h : FineOf.{u} Γf Γ) :
@@ -92,40 +92,40 @@ theorem coarseFine_le_p6BadC (Γ : ClosedBirthConstants) :
     p6CoarseC.{u} (p6FineEta Γ.epsilon) ≤ p6BadC.{u} Γ :=
   (le_max_left _ _ : _ ≤ p6FineC.{u} Γ.epsilon).trans (fineC_le_p6BadC Γ)
 
-theorem C1ceil_le_p6BadC (Γ : ClosedBirthConstants) :
-    C1ceil.{u} Γ ≤ p6BadC.{u} Γ :=
+theorem firstCeiling_le_badPointConstant (Γ : ClosedBirthConstants) :
+    surgeryFirstCeiling.{u} Γ ≤ p6BadC.{u} Γ :=
   (le_max_left _ _).trans (le_max_right _ _)
 
-theorem C2ceil_le_p6BadC (Γ : ClosedBirthConstants) :
-    C2ceil.{u} Γ ≤ p6BadC.{u} Γ :=
+theorem secondCeiling_le_badPointConstant (Γ : ClosedBirthConstants) :
+    surgerySecondCeiling.{u} Γ ≤ p6BadC.{u} Γ :=
   (le_max_right _ _).trans (le_max_right _ _)
 
-def p6X1two (Γ : ClosedBirthConstants) : ℝ :=
-  max (p6X1std.{u} Γ)
+def enlargedFirstClosedTermThreshold (Γ : ClosedBirthConstants) : ℝ :=
+  max (firstStandardAdditionalCeiling.{u} Γ)
     (2 * (max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ)))
 
-def p6X2two (Γ : ClosedBirthConstants) : ℝ :=
-  max (p6X2std.{u} Γ) (1200000 * p6BadC.{u} Γ)
+def enlargedSecondClosedTermThreshold (Γ : ClosedBirthConstants) : ℝ :=
+  max (secondStandardAdditionalCeiling.{u} Γ) (1200000 * p6BadC.{u} Γ)
 
 theorem two_level_C1_standard_le_enlarged (Γ : ClosedBirthConstants) :
-    C1P6.{u} p6X1std.{u} Γ ≤ C1P6.{u} p6X1two.{u} Γ :=
+    firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} enlargedFirstClosedTermThreshold.{u} Γ :=
   max_le_max le_rfl (le_max_left _ _)
 
 theorem two_level_C2_standard_le_enlarged (Γ : ClosedBirthConstants) :
-    C2P6.{u} p6X2std.{u} Γ ≤ C2P6.{u} p6X2two.{u} Γ :=
+    secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} enlargedSecondClosedTermThreshold.{u} Γ :=
   max_le_max le_rfl (le_max_left _ _)
 
 theorem two_mul_bad_le (Γ : ClosedBirthConstants) :
     2 * (max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ)) ≤
-      C1P6.{u} p6X1two.{u} Γ :=
-  (le_max_right _ _ : _ ≤ p6X1two.{u} Γ).trans (X_le p6X1two.{u} Γ)
+      firstClosedTermCeiling.{u} enlargedFirstClosedTermThreshold.{u} Γ :=
+  (le_max_right _ _ : _ ≤ enlargedFirstClosedTermThreshold.{u} Γ).trans (X_le enlargedFirstClosedTermThreshold.{u} Γ)
 
 theorem bad_le (Γ : ClosedBirthConstants) :
-    1200000 * p6BadC.{u} Γ ≤ C2P6.{u} p6X2two.{u} Γ :=
-  (le_max_right _ _ : _ ≤ p6X2two.{u} Γ).trans (additional_term_le_second_closed_term_ceiling p6X2two.{u} Γ)
+    1200000 * p6BadC.{u} Γ ≤ secondClosedTermCeiling.{u} enlargedSecondClosedTermThreshold.{u} Γ :=
+  (le_max_right _ _ : _ ≤ enlargedSecondClosedTermThreshold.{u} Γ).trans (additional_term_le_second_closed_term_ceiling enlargedSecondClosedTermThreshold.{u} Γ)
 
 theorem badPointConstant_le_badPointCeilingC1 (Γ : ClosedBirthConstants) :
-    p6BadC.{u} Γ ≤ C1P6.{u} p6X1two.{u} Γ := by
+    p6BadC.{u} Γ ≤ firstClosedTermCeiling.{u} enlargedFirstClosedTermThreshold.{u} Γ := by
   have h := two_mul_bad_le Γ
   have hs := Real.sqrt_nonneg (p6BadC.{u} Γ)
   have hm : p6BadC.{u} Γ ≤ max (p6BadC.{u} Γ) 9 := le_max_left _ _
@@ -133,9 +133,9 @@ theorem badPointConstant_le_badPointCeilingC1 (Γ : ClosedBirthConstants) :
   linarith
 
 theorem badPointConstant_le_badPointCeilingC2 (Γ : ClosedBirthConstants) :
-    p6BadC.{u} Γ ≤ C2P6.{u} p6X2two.{u} Γ := by
+    p6BadC.{u} Γ ≤ secondClosedTermCeiling.{u} enlargedSecondClosedTermThreshold.{u} Γ := by
   have h := bad_le Γ
-  have h1 := (one_le_first_ceiling.{u} Γ).trans (C1ceil_le_p6BadC Γ)
+  have h1 := (one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ)
   linarith
 
 theorem outerSupply_twoLevel {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}
@@ -145,16 +145,16 @@ theorem outerSupply_twoLevel {pB : CutoffParameters} {Γ Γf : ClosedBirthConsta
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
     (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
       q.neckRadius t = (chainDiagonal T.toChain).neckRadius t)
-    {C1 C2 : ℝ} {Ctime : ℝ≥0} (hC1 : C1ceil.{u} Γ ≤ C1) (hC2 : C2ceil.{u} Γ ≤ C2)
+    {C1 C2 : ℝ} {Ctime : ℝ≥0} (hC1 : surgeryFirstCeiling.{u} Γ ≤ C1) (hC2 : surgerySecondCeiling.{u} Γ ≤ C2)
     (hCt : Γ.Ctime ≤ Ctime) :
     AntitoneOn q.neckRadius (Ici 0) ∧
       HistoryCanonicalSupply F q.neckRadius Γ.epsilon C1 C2 ∧
       HistoryCanonicalSupply F q.neckRadius (p6FineEta Γ.epsilon)
         (p6BadC.{u} Γ) (p6BadC.{u} Γ) ∧
       TimeDerivativeSupply F q.neckRadius Ctime := by
-  have hf1 : max Γf.C1s Γf.Cbirth ≤ C1ceil.{u} Γ :=
+  have hf1 : max Γf.C1s Γf.Cbirth ≤ surgeryFirstCeiling.{u} Γ :=
     (Surgery.oldC1_le.{u} Γf).trans hfine.2.1
-  have hf2 : max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ)) ≤ C2ceil.{u} Γ :=
+  have hf2 : max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ)) ≤ surgerySecondCeiling.{u} Γ :=
     (Surgery.oldC2_le.{u} Γf).trans hfine.2.2.1
   obtain ⟨hanti, hcanf, hTD⟩ := outerSupply_of_scrsPlus hS F q hF hq (hf1.trans hC1)
     (hf2.trans hC2) (hfine.2.2.2.trans hCt)
@@ -164,7 +164,7 @@ theorem outerSupply_twoLevel {pB : CutoffParameters} {Γ Γf : ClosedBirthConsta
     linarith
   refine ⟨hanti, historyCanonicalSupply_monoEps hcanf hfine.epsilon_le hΓ, ?_, hTD⟩
   obtain ⟨-, hcan₁, -⟩ := outerSupply_of_scrsPlus hS F q hF hq
-    (hf1.trans (C1ceil_le_p6BadC Γ)) (hf2.trans (C2ceil_le_p6BadC Γ)) le_rfl
+    (hf1.trans (firstCeiling_le_badPointConstant Γ)) (hf2.trans (secondCeiling_le_badPointConstant Γ)) le_rfl
   exact historyCanonicalSupply_monoEps hcan₁ hfine.1 hfineLt
 
 theorem hcan1_of_scrsPlus_fine {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}
@@ -176,8 +176,8 @@ theorem hcan1_of_scrsPlus_fine {pB : CutoffParameters} {Γ Γf : ClosedBirthCons
       q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) :
     HistoryCanonicalSupply F q.neckRadius (p6FineEta Γ.epsilon)
       (p6BadC.{u} Γ) (p6BadC.{u} Γ) :=
-  (outerSupply_twoLevel hS hfine F q hF hq (le_refl (C1ceil.{u} Γ))
-    (le_refl (C2ceil.{u} Γ)) (le_refl Γ.Ctime)).2.2.1
+  (outerSupply_twoLevel hS hfine F q hF hq (le_refl (surgeryFirstCeiling.{u} Γ))
+    (le_refl (surgerySecondCeiling.{u} Γ)) (le_refl Γ.Ctime)).2.2.1
 
 def HSpineTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ, (∀ Γ Γf, 0 < εsp Γ Γf) ∧
@@ -208,11 +208,11 @@ def HSpineTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
         ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
           ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
             ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-      LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
-        (C2P6.{u} p6X2std.{u} Γ) →
+      LargerBallCanonicalLateSupply F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+        (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) →
       LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A
 
-def HP6bTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def hasTwoLevelCanonicalLateCore (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ, (∀ Γ Γf, 0 < εP6 Γ Γf) ∧
     ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ →
     Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ epsW.{u} →
@@ -226,11 +226,11 @@ def HP6bTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
       q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) →
     pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
     2 ≤ pB.modelOrder →
-    CanonicalLateCore F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
-      (C2P6.{u} p6X2std.{u} Γ)
+    CanonicalLateCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+      (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)
 
 def GapTop7Statement (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
-  HSpineTwoLevel.{u} P g → HP6bTwoLevel.{u} P g → A12EnhancedFullConclusion P g
+  HSpineTwoLevel.{u} P g → hasTwoLevelCanonicalLateCore.{u} P g → enhancedSurgeryFullExistence P g
 
 def HpbaseTwoLevel (εW : ℝ) (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf.{u} Γf Γ ∧
@@ -247,7 +247,7 @@ def epsCoarse (εW : ℝ) : ℝ :=
   min (1 / 200) (min coneAccuracy (min εStrong.{u} εW))
 
 theorem epsCoarse_pos {εW : ℝ} (hεW : 0 < εW) : 0 < epsCoarse.{u} εW :=
-  lt_min (by norm_num) (lt_min coneAccuracy_pos (lt_min εStrong_C12X_pos hεW))
+  lt_min (by norm_num) (lt_min coneAccuracy_pos (lt_min fullNeckAccuracy_pos hεW))
 
 theorem hpbaseTwoLevel_of_accuracy (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hacc : ∀ εcap : ℝ, 0 < εcap →
@@ -279,7 +279,7 @@ theorem hpbaseTwoLevel_of_accuracy (P : OrientedThreeStage.{u}) (g : P.Metric)
 theorem hpbaseTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric) :
     HpbaseTwoLevel.{u} epsW.{u} P g :=
   hpbaseTwoLevel_of_accuracy P g (hpbase_accuracy P g) epsW.{u}
-    epsW_CXOU2_pos.{u}
+    epsW_pos.{u}
 
 theorem a12EnhancedFull_of_chain_cone {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -302,7 +302,7 @@ theorem a12EnhancedFull_of_chain_cone {pBase : CutoffParameters}
         LateLinkedRecordsSupply F q ∧ LargerBallCanonicalLateSupply F ε C1 C2 ∧
         strongCanonicalSupply F q.neckRadius ε C1 C2 ∧
         CompatibleCapsSupply F q records ∧ FrontierCollarSupplyFull F q) :
-    A12EnhancedFullConclusion P g := by
+    enhancedSurgeryFullExistence P g := by
   obtain ⟨_, F, q, κ, records, ε, C1, C2, -, hcone, ⟨hfixed, hrad, hord, hacc⟩, hconst, hκ,
     hκanti, hδanti, hρanti, hcan, hnc, hδlim, hrecent, hS8, hP1, hP2, hP5, hP6, hStrong, hCompat,
     hRFC⟩ := hext

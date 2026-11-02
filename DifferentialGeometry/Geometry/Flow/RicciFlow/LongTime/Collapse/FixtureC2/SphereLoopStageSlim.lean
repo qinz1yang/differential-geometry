@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopPackets
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopFoundations
 import DifferentialGeometry.Geometry.Fibration.StageChain
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopPackets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopChartFamily
 
 set_option autoImplicit false
 noncomputable section
@@ -56,7 +56,7 @@ variable (ℓ : LoopLen) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} {D0 : ℝ}
   {Lam σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ} (hbs : b + s ≤ 1 / 100)
 
 include hR1 hD00 hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hN hΔR hβ0 hσs hσs1 hvs hK hbs in
-theorem loopPackets_slim_stage {j : LoopC ℓ}
+theorem slim_centres_subset_stage_core_two {j : LoopC ℓ}
     (hj : j ∈ (sphereLoopChartFamilyWithZeroCurvatureAndEdgeSections (Lam := Lam) (σc := σc) (μ := μ) (b' := b') (s' := s')
       (ε := ε) (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ) (εr := εr)
       (e := e) (T := T) (V := V) (ζ := ζ) (Λz := Λz) ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hΔ hσs

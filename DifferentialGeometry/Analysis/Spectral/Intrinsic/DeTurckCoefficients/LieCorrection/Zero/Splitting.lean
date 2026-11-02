@@ -45,8 +45,8 @@ def lieCorrectionZeroVectorBundle (g₀ g₁ : SmoothRiemannianMetric I M) :
   toSection :=
     { toFun := fun x : M =>
         (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (lieCorrectionZeroVBFib (I := I) g₀ g₁ x))
-      contMDiff_toFun := lieCorrectionZeroVBFib_contMDiff (I := I) g₀ g₁ }
+          TensorRSSpace.ofCLM (lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x))
+      contMDiff_toFun := lieCorrectionZeroVectorBundleTraceFib_contMDiff (I := I) g₀ g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 def lieCorrectionZeroMixedConnection (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :

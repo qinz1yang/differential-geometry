@@ -22,7 +22,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 namespace DifferentialGeometry.MetricGeometry
 
-def Cfs15ModulusOut (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) : Prop :=
+def isSmoothingModulus (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) : Prop :=
   ∃ θ₁ : ℝ, 0 < θ₁ ∧ Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
       ((∃ F : ℕ → ℝ, (∀ m, 0 ≤ F m) ∧
@@ -115,8 +115,8 @@ def Cfs15ModulusOut (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) : Prop :=
                 (∀ t ∈ ball (0 : P x) (4 * (Ξ Γ)⁻¹ * r x), ∀ j ≤ K + 1,
                   ‖iteratedFDeriv ℝ j (g x) t‖ ≤ ((Ξ Γ) / 3) * r x * ((r x)⁻¹) ^ j)))
 
-theorem exists_cfs15ModulusOut (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
-    ∃ Ξ : ℝ → ℝ, Cfs15ModulusOut k K B Ξ := by
+theorem exists_smoothing_modulus (k K : ℕ) (B : ℝ) (hB : 1 ≤ B) :
+    ∃ Ξ : ℝ → ℝ, isSmoothingModulus k K B Ξ := by
   obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := modulus_row.{0} k K B hB
   exact ⟨Ξ, θ₁, hθ₁, hΞ, h⟩
 
@@ -128,7 +128,7 @@ open DifferentialGeometry.MetricGeometry
 
 universe u
 
-def Lc09Out (σ Λ w : ℝ) {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
+def hasTwoDimensionalLimitModel (σ Λ w : ℝ) {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     (M : ClosedModel W g) : Prop :=
   ∀ (p : M.X) (ρ : ℝ) (hρ : 0 < ρ), firstVolumeScale M.gX p w / 2 ≤ ρ →
     ρ ≤ 2 * firstVolumeScale M.gX p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
@@ -142,14 +142,14 @@ def Lc09Out (σ Λ w : ℝ) {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric
         Nonempty (@KleinerLottApprox M.X Y (M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)) mY p q
           σ)
 
-theorem eventually_lc09Out {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ : 0 < Λ) :
+theorem eventually_has_two_dimensional_limit_model {σ Λ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) (hΛ : 0 < Λ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Wseq : ℕ → CompactCarrier.{u})
         (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
         (M : ∀ m, ClosedModel (Wseq m) (gseq m)) (α : ℕ → ℝ), Tendsto α atTop atTop →
         (∀ m (p : (M m).X), ENNReal.ofReal (α m * firstVolumeScale (M m).gX p (α m)⁻¹) ≤
           curvatureRadius (M m).gX p) →
-        ∀ᶠ m in atTop, Lc09Out σ Λ w (M m) := by
+        ∀ᶠ m in atTop, hasTwoDimensionalLimitModel σ Λ w (M m) := by
   obtain ⟨w₀, hw₀, h⟩ := exists_metric_model_tail (I := 𝓘(ℝ, E3))
     finrank_euclideanSpace_fin hσ hσ1 hΛ
   exact ⟨w₀, hw₀, fun w hw hww hwc Wseq gseq M α hα hst =>
@@ -173,7 +173,7 @@ def ClosedFamilyAt (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
   ∃ δ εr Λz : ℝ, 0 < δ ∧ 0 < εr ∧ εr < R.famCap ∧ 0 < Λz ∧ 20 * Λz ≤ R.later.split.T₀ ∧
     ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
       Nonempty (ClosedFamilyInstance K R M δ εr Λz) ∧
-        Lc09Out T.σcol R.later.scale.Λ R.later.scale.w M
+        hasTwoDimensionalLimitModel T.σcol R.later.scale.Λ R.later.scale.w M
 
 structure ClosedThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
@@ -181,8 +181,8 @@ structure ClosedThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → Co
   N_ge : gafMultiplicity ≤ D.N
   P_ge : cgpProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
-  Ξ_cfs15 : ∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) (D.Ξ j)
-  threshold_le_threeSplittingExclusionThreshold : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
+  Ξ_cfs15 : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
+  threshold_le_threeSplittingExclusionThreshold : T.beta3UpperBound ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : T.I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
   standing : ∀ m (p : (Wseq m).Carrier),
     ENNReal.ofReal (T.H m * firstVolumeScale (gseq m) p (T.H m)⁻¹) ≤ curvatureRadius (gseq m) p ∧

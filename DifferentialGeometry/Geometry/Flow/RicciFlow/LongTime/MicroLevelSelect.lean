@@ -2,10 +2,10 @@ import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdP6Level
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarLevel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerRicci
 import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
 import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal

@@ -19,8 +19,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
     {delta kappa rho : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
@@ -31,7 +31,7 @@ theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
             Real.sqrt (S.scalar t x) * metricDistance (S.base.metric t) (W.embedding a) (W.embedding b) ∧
           Real.sqrt (S.scalar t x) * metricDistance (S.base.metric t) (W.embedding a) (W.embedding b) ≤
             Real.sqrt (1 + delta) * metricDistance (W.model.S.base.metric 0) a b := by
-  let _ : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hR : 0 < modelRadius delta := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   have hcomplete : RiemannianMetricComplete (W.model.S.base.metric 0) :=
@@ -44,12 +44,12 @@ theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   have hequiv : ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius delta), ∀ v : TangentSpace I3 y,
+      (modelRadius delta), ∀ v : TangentSpace ThreeSpaceModel y,
       (1 - delta) * (W.model.S.base.metric 0).inner y v v ≤
           (rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner (W.embedding y)
-            (mfderiv I3 I3 W.embedding y v) (mfderiv I3 I3 W.embedding y v) ∧
+            (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) ∧
         (rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner (W.embedding y)
-            (mfderiv I3 I3 W.embedding y v) (mfderiv I3 I3 W.embedding y v) ≤
+            (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) ≤
           (1 + delta) * (W.model.S.base.metric 0).inner y v v := by
     intro y hy v
     have hh := W.comparison.equivalence 0 ht0 y hy v

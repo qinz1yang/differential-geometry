@@ -112,7 +112,7 @@ theorem CuspEmbedding.mfderiv_comp_sub_height (e : CuspEmbedding W g K δ X) {η
       (mfderiv halfCollarModel W.model e.toFun p v))
   rw [hz, ← hchain]
 
-theorem CuspEmbedding.bcp01a_of_contract (e : CuspEmbedding W g K δ X) (hδ0 : 0 ≤ δ)
+theorem CuspEmbedding.sub_height_derivative_bounds_of_contract (e : CuspEmbedding W g K δ X) (hδ0 : 0 ≤ δ)
     (hδ : δ < 1) {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε : ℝ} (hε : 0 ≤ ε)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (hC1 : ∀ v : TangentSpace halfCollarModel p,
@@ -209,7 +209,7 @@ private theorem bcp01b_differential_witness_bound {δ ε d q : ℝ}
     nlinarith only [hq, hδ]
   constructor <;> linarith only [hsq, hd, hε]
 
-theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K δ X)
+theorem CuspEmbedding.smooth_height_differential_bounds_of_contract (e : CuspEmbedding W g K δ X)
     (hδ : δ ≤ 1 / 1000) {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
     {ε : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 1000) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (hC1 : ∀ v : TangentSpace halfCollarModel p,
@@ -339,7 +339,7 @@ theorem CuspEmbedding.hessian_eq_add_height (e : CuspEmbedding W g K δ X) (hK :
   rw [hfun] at h
   exact h
 
-theorem CuspEmbedding.bcp01b_hessian_of_contract (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
+theorem CuspEmbedding.abs_hessian_smooth_height_le_of_contract (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ : δ < 1) {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε c : ℝ}
     (hε : 0 ≤ ε) (hc : 0 ≤ c) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (hz : 0 < p.2.val 0)
     (hC2 : ∀ v w : TangentSpace halfCollarModel p,
@@ -366,7 +366,7 @@ theorem CuspEmbedding.bcp01b_hessian_of_contract (e : CuspEmbedding W g K δ X) 
         add_le_add (hC2 v v') (hζ v v')
     _ = _ := by ring
 
-theorem CuspEmbedding.bcp01b_hessian_le_of_contract (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
+theorem CuspEmbedding.abs_hessian_smooth_height_le_three_halves_of_contract (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ : δ ≤ 1 / 1000) {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε c : ℝ}
     (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 1000) (hc0 : 0 ≤ c) (hc : c ≤ 1) {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) (hz : 0 < p.2.val 0)
@@ -385,7 +385,7 @@ theorem CuspEmbedding.bcp01b_hessian_le_of_contract (e : CuspEmbedding W g K δ 
     (u w : TangentSpace W.model (e.toFun p)) :
     |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η (e.toFun p) u w| ≤
       3 / 2 * Real.sqrt (g.inner (e.toFun p) u u) * Real.sqrt (g.inner (e.toFun p) w w) := by
-  refine (e.bcp01b_hessian_of_contract hK (by linarith only [hδ]) hη hε0 hc0 hp hz hC2 hζ u w).trans ?_
+  refine (e.abs_hessian_smooth_height_le_of_contract hK (by linarith only [hδ]) hη hε0 hc0 hp hz hC2 hζ u w).trans ?_
   have hu := Real.sqrt_nonneg (g.inner (e.toFun p) u u)
   have hw := Real.sqrt_nonneg (g.inner (e.toFun p) w w)
   refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ hu) hw

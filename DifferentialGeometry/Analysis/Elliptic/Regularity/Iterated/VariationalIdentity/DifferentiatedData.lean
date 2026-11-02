@@ -381,7 +381,7 @@ def ofDiffTwice
       base_f_chart_memWkp_two_two
         (I := I) (M := M) g α hu_h
     have h_chosenFChartDeriv_memW1p :=
-      chosenFChartDeriv_memW1p_of_base_memWkp22
+      chosenFChartDeriv_memW1p_of_base_memWkp_two_two
         (I := I) (M := M) g α hu_h l₁ h_base_f_chart_memWkp22
     have h_twice := twice_differentiated_variational_identity_holds
       (I := I) (M := M) g α hu_h l₁ l₂ h_chosenFChartDeriv_memW1p

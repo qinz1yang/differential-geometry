@@ -25,10 +25,10 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} (hkappa : 0 < kappa) :
               let L := metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y
               ∃ (γ : ℝ → (X.term i).M) (s : ℝ), s ∈ Ico 0 L ∧
                 γ 0 = (X.term i).basepoint ∧ γ L = y ∧
-                ContMDiff 𝓘(ℝ, ℝ) I3 ∞ γ ∧
+                ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ γ ∧
                 (∀ t, IsGeodesicAt ((X.term i).S.base.metric 0) γ t) ∧
                 (∀ t, ((X.term i).S.base.metric 0).inner (γ t)
-                  (mfderiv 𝓘(ℝ, ℝ) I3 γ t 1) (mfderiv 𝓘(ℝ, ℝ) I3 γ t 1) = 1) ∧
+                  (mfderiv 𝓘(ℝ, ℝ) ThreeSpaceModel γ t 1) (mfderiv 𝓘(ℝ, ℝ) ThreeSpaceModel γ t 1) = 1) ∧
                 (∀ t ∈ Icc 0 L, ∀ v ∈ Icc 0 L,
                   metricDistance ((X.term i).S.base.metric 0) (γ t) (γ v) = |t - v|) ∧
                 (X.term i).S.scalar 0 (γ s) = 2 ∧
@@ -56,7 +56,7 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} (hkappa : 0 < kappa) :
     metricDistance ((X.term i).S.base.metric 0) (γ t) (γ v) = |t - v| at hdist
   have hL : 0 ≤ L := ENNReal.toReal_nonneg
   have hcont : Continuous (fun t => (X.term i).S.scalar 0 (γ t)) :=
-    (metricScalar_smooth (I := I3) ((X.term i).S.base.metric 0)).continuous.comp hsmooth.continuous
+    (metricScalar_smooth (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)).continuous.comp hsmooth.continuous
   obtain ⟨s, hs, hscalar, htail⟩ := hcont.continuousOn.exists_eq_and_forall_gt hL
     (show (X.term i).S.scalar 0 (γ 0) ≤ 2 by rw [hstart, X.base_one]; norm_num)
     (show 2 < (X.term i).S.scalar 0 (γ L) by rw [hend]; linarith)

@@ -212,7 +212,7 @@ private theorem exists_orthonormalBasis_of_posDef
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-theorem exists_trivONBasis
+theorem exists_trivialization_orthonormalBasis
     (g : SmoothRiemannianMetric I M) (x : M) :
     ∃ basisE : Module.Basis (Fin (Module.finrank Real E)) Real E,
       ∀ i j : Fin (Module.finrank Real E),
@@ -289,7 +289,7 @@ theorem exists_goodFrame_compBound
                     x).isLocalFrameOn_localFrame_baseSet
                       I 1 basisE).toBasisAt hz) A I0 ^ 2) := by
   classical
-  obtain ⟨basisE, hONraw⟩ := exists_trivONBasis (I := I) gRef x
+  obtain ⟨basisE, hONraw⟩ := exists_trivialization_orthonormalBasis (I := I) gRef x
   set e₀ := trivializationAt E (TangentSpace I : M → Type _) x with he₀
   have hxbase : x ∈ e₀.baseSet := mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x
   have hONx : gramE (I := I) e₀ gRef basisE x = 1 :=

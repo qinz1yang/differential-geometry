@@ -217,7 +217,7 @@ theorem ObservedHistory.hW_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
   rw [hσ n] at hw
   exact hw
 
-theorem ObservedHistory.hnc_window_of_freshGF_seq {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
+theorem ObservedHistory.parabolicNoncollapsing_on_ball_of_freshKappaSeed {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
     (htK : ∀ n, t n < (K n).horizon)
@@ -281,7 +281,7 @@ theorem ObservedHistory.hnc_window_of_freshGF_seq {K : ℕ → RetainedCoreHisto
         let Bh := ((K n).prefixAt (Fin.last (K n).eventCount)).extendHorizon T
           ((K n).prefixAt_time_last _ ▸ hT.le)
           ((G n).closedPrefix T hT hTs)
-          (by rw [hG n]; exact (K n).final_initial ((htl n).trans (htK n)))
+          (by rw [hG n]; exact (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (Fin.last (K n).eventCount)).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩
@@ -302,12 +302,12 @@ theorem ObservedHistory.hnc_window_of_freshGF_seq {K : ℕ → RetainedCoreHisto
       Real.tendsto_sqrt_atTop.comp hRlim
     refine (hs.const_mul_atTop (by positivity : (0 : ℝ) < r / 200)).congr fun n => ?_
     rw [hRn n]
-  · exact hnc_window_sameStageGF hCg0 htl htK G hG σ hσ y yG hyG R hRpos hRn hκ
+  · exact noncollapsed_on_window_of_same_stage hCg0 htl htK G hG σ hσ y yG hyG R hRpos hRn hκ
       (fun _ => r / 200)
-      (hkappaSG_of_fresh_seq hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
+      (parabolic_noncollapsing_of_fresh_kappa_seed hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
-theorem ObservedHistory.sliceBCBD_fresh_theta_ev_noProtC_alignedG_seq
+theorem ObservedHistory.incomingBall_scalarComparison_of_freshSeed_noCapWindow_terminalSlab
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount)
@@ -474,15 +474,15 @@ theorem ObservedHistory.sliceBCBD_fresh_theta_ev_noProtC_alignedG_seq
   have hdistWG := Topology.ObservedHistory.hdistWStarF_of_firstExit (Ctime' := Ctime') hC20 hCg1 htK σ hσ
       y R hRpos hR1 Tn aSeed haT hsT has pT seedTrace L hL hgood hr hsmall hclock a₀ ha₀
     hpin hRa recordsK hcanK hacc hrad hT₀ T₀X hT₀X hOldX hdσ
-  obtain ⟨hρ, hnc⟩ := hnc_window_of_freshGF_seq hCg0'
+  obtain ⟨hρ, hnc⟩ := parabolicNoncollapsing_on_ball_of_freshKappaSeed hCg0'
     htl htK G hG σ hσ y yG hyG R hRpos hRlim hRn hκ hr hWK
     Tn aSeed haT hsT has pT seedTrace L hL hTκ htimeS hsmall hvolS hnrS hclock hwinF hgate hdistWG
   have hW := Topology.ObservedHistory.hW_Cg (fun n => (htl n).trans (htK n)) hG htl σ hσ y yG hyG R
       hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
-  have hgrad := hgradGF_of_selection_sameSlab_Cg hC20 htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
+  have hgrad := scalarDifferential_abs_le_of_sameSlab_selection hC20 htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistWG
-  have hder := hderSelGF_of_selection_sameSlab_Cg htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
+  have hder := scalar_derivWithin_abs_le_of_sameSlab_selection htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistWG
   have hR0 : ∀ n, 0 < (G n).flow.scalar (t n) (yG n) :=
     fun n => (hRn n) ▸ hRpos n
@@ -494,13 +494,13 @@ theorem ObservedHistory.sliceBCBD_fresh_theta_ev_noProtC_alignedG_seq
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := G)
     (s := fun n => (K n).horizon) (y := yG) (ρ := fun _ => r / 200) hεcone hκ hphi hθ₀
-    (fun n => (K n).prefixAt_time_last _) (fun n => by rw [hG n]; exact (K n).final_initial ((htl
+    (fun n => (K n).prefixAt_time_last _) (fun n => by rw [hG n]; exact (K n).horizon_slab_initial_metric ((htl
         n).trans (htK n))) hcan hpar
     (fun _ => le_rfl) hpinch htl htK hnot' hT₀' hRt hRlimG hR0 (Cq := Cg)
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-theorem ObservedHistory.sliceBCBD_fresh_sep_noProtC_alignedG_seq
+theorem ObservedHistory.incomingBall_scalarComparison_of_freshSeed_noCapWindow_and_separation_terminalSlab
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount)
@@ -639,7 +639,7 @@ theorem ObservedHistory.sliceBCBD_fresh_sep_noProtC_alignedG_seq
     have hC := hc i hi hl A b h3
     have hP := hsep4 n i hi b hl h3
     linarith
-  exact sliceBCBD_fresh_theta_ev_noProtC_alignedG_seq (hεcone := hεcone) (hC20 := hC20)
+  exact incomingBall_scalarComparison_of_freshSeed_noCapWindow_terminalSlab (hεcone := hεcone) (hC20 := hC20)
     (hphi := hphi) (hθ₀ := hθ₀) (htl := htl) (htK := htK) (G := G) (hG := hG) (hcanK := hcanK) (hacc
         := hacc)
     (hrad := fun n => le_trans (by linarith) (hrad2 n)) (hord := hord) (hpinchK0 := hpinchK0)

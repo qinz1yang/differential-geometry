@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFIX
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse

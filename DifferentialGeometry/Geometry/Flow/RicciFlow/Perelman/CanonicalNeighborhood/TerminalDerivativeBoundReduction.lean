@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalShiDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BoundedCurvatureAtDistanceProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BoundedCurvatureAtDistance
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
@@ -25,13 +25,13 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-theorem terminalDerivativeBoundProducer_iff_boundedCurvatureAtDistanceConjunct
+theorem terminalDerivativeBoundShell_iff_boundedAtDistance_and_terminalDerivativeBounds
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi ↔
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi ↔
       (∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           BoundedAtDistance X ∧ TerminalDerivativeBounds X) :=
-  (bounded_curvature_at_distance_iff_terminalDerivativeBoundProducer).symm
+  (boundedAtDistance_and_terminalDerivativeBounds_iff_terminalDerivativeBoundShell).symm
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -168,7 +168,7 @@ theorem metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative
         funext i
         fin_cases i <;> rfl
       rw [hru, hu']
-      simpa [quad02] using hricScale
+      simpa [tensorQuadraticForm] using hricScale
     rw [hricScale']
     have hinnerScale : g.inner x (r • u) (r • u) = r ^ 2 := by
       rw [(g.inner x).map_smul]
@@ -230,13 +230,13 @@ theorem uniformRmNormSqBound_of_uniformScalarBound_and_ricciNonnegative
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     {C : ℝ} (hscal : ∀ i : ℕ, PointedFlowScalarBounded (X.term i) C)
     (hric : ∀ i : ℕ, ∀ t ∈ (X.interval i).carrier, ∀ x : (X.term i).M,
-      ∀ v : TangentSpace I3 x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v)) :
+      ∀ v : TangentSpace ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v)) :
     UniformRmNormSqBound X :=
   uniformRmNormSqBound_of_uniformScalarBound X (by norm_num : (0 : ℝ) ≤ 100) hscal fun i =>
-    pointedFlowRmNormLeScalar_hundred_of_ricciNonnegative (I := I3) (by simp [ThreeSpace])
+    pointedFlowRmNormLeScalar_hundred_of_ricciNonnegative (I := ThreeSpaceModel) (by simp [ThreeSpace])
       (X.term i) (hric i) fun t ht x => (hscal i t ht x).1
 
-theorem ricciTensorBoundProducer_of_uniformScalarBound_and_ricciNonnegative
+theorem uniformRicciTensorBound_of_uniformScalarUpperBound_and_ricciNonnegative
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} {C epsStar : ℝ} (hC : 0 < C) (hepsStar : 0 < epsStar)
     (hscal : ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
@@ -245,19 +245,19 @@ theorem ricciTensorBoundProducer_of_uniformScalarBound_and_ricciNonnegative
     (hric : ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
         ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
-          ∀ v : TangentSpace I3 x, 0 ≤ (X.term i).S.ricciAt s x (vec2 v v)) :
-    RicciTensorBoundProducer.{u} kappa sigma Phi := by
+          ∀ v : TangentSpace ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt s x (vec2 v v)) :
+    UniformRicciTensorBound.{u} kappa sigma Phi := by
   refine ⟨C / 2, by linarith, epsStar, hepsStar, ?_⟩
   intro eps heps hle X i s hs x v
   have hv : 0 ≤ ((X.term i).S.base.metric s).inner x v v := by
     by_cases hv0 : v = 0
     · simp [hv0]
     · exact (((X.term i).S.base.metric s).pos x v hv0).le
-  have hscal' : metricScalarAt (I := I3) ((X.term i).S.base.metric s) x ≤ C :=
+  have hscal' : metricScalarAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x ≤ C :=
     hscal eps heps hle X i s hs x
-  have hric' : 0 ≤ metricRicciAt (I := I3) ((X.term i).S.base.metric s) x (vec2 v v) :=
+  have hric' : 0 ≤ metricRicciAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x (vec2 v v) :=
     hric eps heps hle X i s hs x v
-  have hup := metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative (I := I3)
+  have hup := metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative (I := ThreeSpaceModel)
     ((X.term i).S.base.metric s) x (by simp [ThreeSpace])
     (fun w => hric eps heps hle X i s hs x w) v
   have hdim : ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * (C / 2) = C := by
@@ -265,11 +265,11 @@ theorem ricciTensorBoundProducer_of_uniformScalarBound_and_ricciNonnegative
     rw [h3]
     ring
   refine ⟨hric', ?_⟩
-  have hchain : metricRicciAt (I := I3) ((X.term i).S.base.metric s) x (vec2 v v)
+  have hchain : metricRicciAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x (vec2 v v)
       ≤ ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * (C / 2) *
           ((X.term i).S.base.metric s).inner x v v := by
-    calc metricRicciAt (I := I3) ((X.term i).S.base.metric s) x (vec2 v v)
-        ≤ metricScalarAt (I := I3) ((X.term i).S.base.metric s) x *
+    calc metricRicciAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x (vec2 v v)
+        ≤ metricScalarAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x *
             ((X.term i).S.base.metric s).inner x v v := hup
       _ ≤ C * ((X.term i).S.base.metric s).inner x v v :=
           mul_le_mul_of_nonneg_right hscal' hv
@@ -277,7 +277,7 @@ theorem ricciTensorBoundProducer_of_uniformScalarBound_and_ricciNonnegative
             ((X.term i).S.base.metric s).inner x v v := by rw [hdim]
   exact hchain
 
-theorem terminalDerivativeBoundProducer_of_uniformScalarBounded_and_ricciNonnegative
+theorem terminalDerivativeBoundShell_of_uniformScalarBounded_and_ricciNonnegative
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} {C epsStar : ℝ}
     (hC : 0 < C) (hepsStar : 0 < epsStar)
     (hscal : ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -286,19 +286,19 @@ theorem terminalDerivativeBoundProducer_of_uniformScalarBounded_and_ricciNonnega
     (hric : ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
         ∀ t ∈ (X.interval i).carrier, ∀ x : (X.term i).M,
-          ∀ v : TangentSpace I3 x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v)) :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi :=
-  terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricciTensorBoundProducer
+          ∀ v : TangentSpace ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v)) :
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi :=
+  terminalDerivativeBoundShell_of_uniformRmNormSqBoundShell_and_uniformRicciTensorBound
     ⟨epsStar, hepsStar, fun eps hp hle X =>
       uniformRmNormSqBound_of_uniformScalarBound_and_ricciNonnegative X
         (hscal eps hp hle X) (hric eps hp hle X)⟩
-    (ricciTensorBoundProducer_of_uniformScalarBound_and_ricciNonnegative hC hepsStar
+    (uniformRicciTensorBound_of_uniformScalarUpperBound_and_ricciNonnegative hC hepsStar
       (fun eps hp hle X i s hs x =>
         (hscal eps hp hle X i s ((normalizedSequence_modelDepth_window X hp i).1 hs) x).2)
       (fun eps hp hle X i s hs x v =>
         hric eps hp hle X i s ((normalizedSequence_modelDepth_window X hp i).1 hs) x v))
 
-abbrev UniformScalarRicciNonnegativeProducer.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
+abbrev UniformScalarBoundAndRicciNonnegativeShell.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∃ C : ℝ, 0 < C ∧
     (∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{v} eps kappa sigma Phi,
@@ -306,17 +306,17 @@ abbrev UniformScalarRicciNonnegativeProducer.{v} (kappa sigma : ℝ) (Phi : ℝ 
     (∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{v} eps kappa sigma Phi, ∀ i : ℕ,
         ∀ t ∈ (X.interval i).carrier, ∀ x : (X.term i).M,
-          ∀ v : TangentSpace I3 x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v))
+          ∀ v : TangentSpace ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v))
 
-theorem terminalDerivativeBoundProducer_of_uniformScalarRicciNonnegativeProducer
+theorem terminalDerivativeBoundShell_of_uniformScalarBoundAndRicciNonnegativeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : UniformScalarRicciNonnegativeProducer.{u} kappa sigma Phi) :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi := by
+    (h : UniformScalarBoundAndRicciNonnegativeShell.{u} kappa sigma Phi) :
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi := by
   obtain ⟨epsStar, hepsStar, C, hC, hscal, hric⟩ := h
-  exact terminalDerivativeBoundProducer_of_uniformScalarBounded_and_ricciNonnegative
+  exact terminalDerivativeBoundShell_of_uniformScalarBounded_and_ricciNonnegative
     hC hepsStar hscal hric
 
-theorem uniformScalarRicciNonnegativeProducer_of_curvatureOperatorNonnegative
+theorem uniformScalarBoundAndRicciNonnegativeShell_of_curvatureOperatorNonnegative
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} {C epsStar : ℝ} (hC : 0 < C) (hepsStar : 0 < epsStar)
     (hscal : ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -324,12 +324,12 @@ theorem uniformScalarRicciNonnegativeProducer_of_curvatureOperatorNonnegative
     (hcone : ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
         ∀ t ∈ (X.interval i).carrier, ∀ x : (X.term i).M,
-          metricAlgebraicCurvatureTensorAt (I := I3) (M := (X.term i).M)
+          metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := (X.term i).M)
             ((X.term i).S.base.metric t) x ∈
-              algebraicCurvatureOperatorNonnegativeCone (I := I3) (M := (X.term i).M)) :
-    UniformScalarRicciNonnegativeProducer.{u} kappa sigma Phi :=
+              algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) (M := (X.term i).M)) :
+    UniformScalarBoundAndRicciNonnegativeShell.{u} kappa sigma Phi :=
   ⟨epsStar, hepsStar, C, hC, hscal, fun eps hp hle X i t ht x v =>
-    metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := I3)
+    metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := ThreeSpaceModel)
       ((X.term i).S.base.metric t) x (hcone eps hp hle X i t ht x) v⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

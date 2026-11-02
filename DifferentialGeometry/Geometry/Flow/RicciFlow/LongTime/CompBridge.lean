@@ -46,7 +46,7 @@ theorem ckErr_comp_bridge (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
         (H.metric.restrictOpen U) (H.metric.restrictOpen U) y ≤ δ := by
     intro y r hr
     rw [← pullbackRestrict_self_eq_local H Φ U hU he hΦ,
-      ← ckErr_S45_eq_metricDerivNorm H H.metric 1 one_pos (Φ : H.Carrier → H.Carrier) U he hΦ
+      ← metricPullbackError_eq_metricDerivNorm H H.metric 1 one_pos (Φ : H.Carrier → H.Carrier) U he hΦ
         r y]
     exact hE r hr y y.2
   have h2 : ∀ y : U, ∀ r : ℕ, r ≤ p →
@@ -63,11 +63,11 @@ theorem ckErr_comp_bridge (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     intro y r hr
     rw [metricDerivNorm_localPullback Φ U hU (partialImage Φ U hU)
       (subset_partialImage H Φ U hU) _ _ _ r y,
-      ← ckErr_S45_eq_metricDerivNorm H g' c hc f (partialImage Φ U hU) hf hinj r
+      ← metricPullbackError_eq_metricDerivNorm H g' c hc f (partialImage Φ U hU) hf hinj r
         ⟨Φ y, y, y.2, rfl⟩]
     exact hF r hr (Φ y) ⟨y, y.2, rfl⟩
   have key := habs _ _ _ h1 h2 ⟨x, hx⟩ q hq
-  rw [ckErr_S45_eq_metricDerivNorm H g' c hc (f ∘ (Φ : H.Carrier → H.Carrier)) U hFe hinjFe q
+  rw [metricPullbackError_eq_metricDerivNorm H g' c hc (f ∘ (Φ : H.Carrier → H.Carrier)) U hFe hinjFe q
       ⟨x, hx⟩,
     pullbackRestrict_comp_eq_local H (scaleMetric (I := 𝓡 3) c hc g') f Φ U hU hΦ hf hinj]
   exact key

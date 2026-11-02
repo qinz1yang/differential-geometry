@@ -2,7 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.Ra
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.TraceRadiusFreeBounds
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.H1H2Composition
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldCompositionSobolevBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Jets
 
 open DifferentialGeometry.TensorMetric
@@ -190,7 +190,7 @@ private lemma lieCorrectionZeroRiem_perOrder_rf
             ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
   classical
   obtain ⟨Λ, Fcg, hΛ_nn, hFcg_nn, hcom⟩ :=
-    cometricCastG0_order0sup_jetL2_radiusFree (I := I) (M := M) g₀ a hδ₀ hΛ₀0
+    cometricDoubleTraceCast_fiberNormSq_sup_and_jetL2_bound_of_pointwise_norm_bound (I := I) (M := M) g₀ a hδ₀ hΛ₀0
   obtain ⟨KP, hKP_nn, hKP⟩ := exists_bound_riemannianFiberNormSq_smoothCcTensor
     (I := I) (M := M) g₀ 2 4 (lieCorrectionZeroRiemannLift (I := I) g₀)
   choose Cint hCint_nn hCint using
@@ -2192,7 +2192,7 @@ private lemma b4_vb_antidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I
             (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) (i + 3) := by
   classical
-  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
+  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   obtain ⟨Kvp, hKvp_nn, hvp⟩ := b4_vbPass_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _

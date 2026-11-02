@@ -20,14 +20,14 @@ theorem bicollared_cell_complement_connected : BicollaredCellComplementConnected
   exact isConnected_compl_of_homeomorphClosedBall_of_isBicollared
     (by rw [← Module.finrank_eq_rank']; norm_num) φ hbi
 
-def Moise305Tame : Prop :=
+def BicollaredNestedCellsContainPLBall : Prop :=
   ∀ C₁ C₂ : Set (EuclideanSpace ℝ (Fin 3)),
     IsTopologicalCell 3 C₁ → IsTopologicalCell 3 C₂ → C₁ ⊆ interior C₂ →
     IsSphericalShell (closure (C₂ \ C₁)) (frontier C₁) (frontier C₂) →
     IsBicollared (frontier C₂) →
     ∃ C, IsPLBall 3 C ∧ C₁ ⊆ interior C ∧ C ⊆ interior C₂
 
-theorem moise305_tame_of_moise304 (h304 : Moise304) : Moise305Tame := by
+theorem moise305_tame_of_moise304 (h304 : SphericalShellContainsSeparatingPLSphere) : BicollaredNestedCellsContainPLBall := by
   intro C₁ C₂ ⟨φ₁⟩ ⟨φ₂⟩ _ hshell hbi
   obtain ⟨B, hB, hBX, hsep⟩ := h304 _ _ _ hshell
   have hconn₁ : IsConnected C₁ := by

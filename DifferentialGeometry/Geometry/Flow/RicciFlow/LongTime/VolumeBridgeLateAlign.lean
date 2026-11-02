@@ -16,7 +16,7 @@ private local instance sigmaCompactTRO_LA {Q : OrientedThreeStage.{u}} {a s : �
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-theorem normalizedVolumeBounded_S13_of_lateEventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normalizedVolumeBounded_of_lateEventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hBLate : ∃ T : ℝ, ∀ n (i : Fin (F.tower.history n).eventCount),
       T ≤ (F.tower.history n).toHistory.time i.succ →

@@ -85,7 +85,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_wired :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -194,7 +194,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_wired :
     η hcws Kh hKh σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood
     hwin κ Aκ hκ r ρV hρV hroom htime hsmallS hclock hsepWK htr hsepK hr A hA hAκ R0 hR0 hR0R hLdef
     hdiv hball hκR hclosG hsel
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   obtain ⟨phi, hphi, hP⟩ := exists_phi_eventSlabsPinched P g
   exact h' (K := K) (Q := Q) (T₀ := T₀) (Ctime := Cb.Ctime) (phi := phi) (a₀ := a₀)
     (pF := fun _ => q) (p := p) (recordsK := recordsK) (j := j) (t := t) (yG := yG)

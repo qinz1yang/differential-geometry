@@ -717,11 +717,11 @@ private theorem path_inner_point
       (fun t : Real => TensorRSSpace.toModel ((Z t).toSection x))
       volume 0 1 := (hcontZ.mono hSI).intervalIntegrable
   let LV : TensorRSModel 0 2 Real E →L[Real] Real :=
-    DifferentialGeometry.Tensor.TensorRSRiemannianBundle.innerModelCLMRS
+    DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorInnerModelContinuousLinearMap
       (I := I) (M := M) g 0 2 x (V.toFun x)
   let LG : TensorRSModel 0 4 Real E →L[Real] Real :=
     (ContinuousLinearMap.apply Real Real (G.toFun x)).comp
-      (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.innerModelCLMRS
+      (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorInnerModelContinuousLinearMap
         (I := I) (M := M) g 0 4 x)
   change LV (TensorRSSpace.toModel
       ((pathIntegralCoeffField (I := I) (M := M) g 0 2

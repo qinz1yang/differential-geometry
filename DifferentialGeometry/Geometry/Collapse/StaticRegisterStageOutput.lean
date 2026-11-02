@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
-import DifferentialGeometry.Geometry.Fibration.Cfs15StageOutputMean
+import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
 
 set_option autoImplicit false
 
@@ -25,10 +25,10 @@ theorem earlyDataShared_stageOutput {K : ℕ} (st : ClosedStage (earlyDataShared
         (∀ x ∈ S, hausdorffEDist (T ∩ ball x (r x / st.Γ j))
           ((AffineSubspace.mk' x (P x) : Set H) ∩ ball x (r x / st.Γ j)) ≤
             ENNReal.ofReal (st.Γ j * r x)) →
-        Nonempty (Cfs15StageOutput (gafStageDim j) K ((earlyDataShared K).Ξ j (st.Γ j)) cw
+        Nonempty (CloudManifold (gafStageDim j) K ((earlyDataShared K).Ξ j (st.Γ j)) cw
           S T r P) :=
-  cfs15StageOutput_of_modulusAt (Ξ := (earlyDataShared K).Ξ j) (st.Γ_pos j)
-    (modulusShared_cfs15 K j (st.Γ_pos j) (st.Γ_lt_sharedRange j))
+  exists_stage_output_of_modulus (Ξ := (earlyDataShared K).Ξ j) (st.Γ_pos j)
+    (modulusShared_smoothing_modulus_at K j (st.Γ_pos j) (st.Γ_lt_sharedRange j))
     (earlyDataShared_stage_mean st j).1
 
 end DifferentialGeometry.Geometry.Collapse

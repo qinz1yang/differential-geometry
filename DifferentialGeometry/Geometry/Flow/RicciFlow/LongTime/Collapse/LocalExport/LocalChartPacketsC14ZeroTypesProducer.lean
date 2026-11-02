@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ProducerTypes
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ProducerTypes
+import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCappedZeroModelInstances
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroSublevelTypes
 
 set_option autoImplicit false
 
@@ -75,15 +75,15 @@ theorem eventually_nonempty_chartPackets_withZeroSublevelTypes (K : ℕ) (hK : 1
               A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
       ∀ hor : ∀ i, ManifoldOrientation (𝓡 3) (X i) 3,
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → ∀ᶠ i in atTop,
-        Lpa02Witness (g i) K Λ w εr e T V δ ∧
+        radialConeWitness (g i) K Λ w εr e T V δ ∧
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
           ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        ∃ P : ChartPacketsWithZeroSublevelTypes (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+        ∃ P : LocalChartFamilyWithZeroSublevelTypes (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
           σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' (hor i),
           ∀ c (hc : c ∈ P.zero.centres), ∃ t ∈ Icc T V, ∃ ht : 0 < t,
             (P.zero.zero c hc).radius = t * ρ c ∧
-              Lpa02WitnessAt (g i) K εr e δ c (ρ c) t (hρpos c) ht := by
+              radialConeWitnessAt (g i) K εr e δ c (ρ c) t (hρpos c) ht := by
   obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamily_with_sublevel_types K hK A hA
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1

@@ -125,7 +125,7 @@ theorem ObservedHistory.last_slab_scalar_bound_of_long_depth_admission (Kh : ℕ
                 C * metricScalarAt ((Kh n).stageMetric (Fin.last (Kh n).eventCount) v) w :=
   fun Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd => hU B Rad σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
 
-theorem ObservedHistory.hclosGF_of_firstExit (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.last_slab_edist_le_of_uniform_scalar_bound (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -314,7 +314,7 @@ theorem ObservedHistory.last_slab_closure_of_long_depth_admission (Kh : ℕ → 
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-  Topology.ObservedHistory.hclosGF_of_firstExit Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR r
+  Topology.ObservedHistory.last_slab_edist_le_of_uniform_scalar_bound Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR r
     hL hsmall hclock hRr hwin hlate ha₀ hpin
     (Topology.ObservedHistory.last_slab_scalar_bound_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hU)
 

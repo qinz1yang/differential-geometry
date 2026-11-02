@@ -189,7 +189,7 @@ theorem exists_weak_edge_point_of_coarse_border_chart
   exact ⟨q', hq'E, hq'i', hqq', hcoord, htq'⟩
 
 theorem dist_lt_of_coord_height_le
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8)
@@ -227,7 +227,7 @@ theorem dist_lt_of_coord_height_le
     rw [he]
     linarith [(abs_le.mp (h1.trans h2)).2]
   have hcoord : |F.edgeB.coord j x| ≤ a * Δ := hfx
-  rw [F.edgeB.coord_BAUGA_of_mem hj] at hcoord
+  rw [F.edgeB.coord_eq_coordOfMem_of_mem hj] at hcoord
   unfold EdgeFamilyOn.coordOfMem at hcoord
   have hFn : |F.edgeB.smoothing x / ρ j -
       @infDist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toPseudoMetricSpace x A| ≤ μ * Δ := by

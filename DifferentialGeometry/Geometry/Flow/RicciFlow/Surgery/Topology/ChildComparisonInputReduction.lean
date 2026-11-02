@@ -59,19 +59,19 @@ namespace SmoothCutCapTransition
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-theorem puncturedCoreCutChainProducer_iff_middleSphereCuttingSeparation :
-    E.PuncturedCoreCutChainProducer ↔ E.middleSphereCuttingSeparation :=
-  ⟨E.middleSphereCuttingSeparation_of_cutChainProducer, fun h c hpar =>
+theorem puncturedCoreCutChainExists_iff_middleSphereCuttingSeparation :
+    E.HasPuncturedCoreCutChain ↔ E.middleSphereCuttingSeparation :=
+  ⟨E.middleSphereCuttingSeparation_of_hasPuncturedCoreCutChain, fun h c hpar =>
     ⟨TubeSystem.PuncturedCoreCutChain.ofSimplyConnectedComponent E.trace.tubes
       (E.childCoreComponent c) (h c hpar), h c hpar⟩⟩
 
-theorem childSimplicityFrontier_iff_childCollaredStarCoverProducer_and_puncturedCoreCutChainProducer :
-    E.ChildSimplicityFrontier ↔ E.childCollaredStarCoverProducer ∧ E.PuncturedCoreCutChainProducer := by
+theorem childSimplicityFrontier_iff_childCollaredStarCoverExists_and_puncturedCoreCutChainExists :
+    E.ChildSimplicityFrontier ↔ E.childCollaredStarCoverExists ∧ E.HasPuncturedCoreCutChain := by
   constructor
   · rintro ⟨hcover, hsep⟩
-    exact ⟨hcover, E.puncturedCoreCutChainProducer_iff_middleSphereCuttingSeparation.mpr hsep⟩
+    exact ⟨hcover, E.puncturedCoreCutChainExists_iff_middleSphereCuttingSeparation.mpr hsep⟩
   · rintro ⟨hcover, hchain⟩
-    exact ⟨hcover, E.puncturedCoreCutChainProducer_iff_middleSphereCuttingSeparation.mp hchain⟩
+    exact ⟨hcover, E.puncturedCoreCutChainExists_iff_middleSphereCuttingSeparation.mp hchain⟩
 
 theorem not_nonempty_childCarrierCollaredStarCover_of_not_simplyConnectedSpace
     (c : ConnectedComponents Q.Carrier) (hcore : SimplyConnectedSpace (E.ChildCore c))
@@ -415,8 +415,8 @@ run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   for n in [``DifferentialGeometry.Topology.exists_eq_zsmul_and_exists_linearMap_eq_one_not_pos,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem.PuncturedCoreCutChain.ofSimplyConnectedComponent,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.puncturedCoreCutChainProducer_iff_middleSphereCuttingSeparation,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.childSimplicityFrontier_iff_childCollaredStarCoverProducer_and_puncturedCoreCutChainProducer,
+      ``_root_.DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.puncturedCoreCutChainExists_iff_middleSphereCuttingSeparation,
+      ``_root_.DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.childSimplicityFrontier_iff_childCollaredStarCoverExists_and_puncturedCoreCutChainExists,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.not_nonempty_childCarrierCollaredStarCover_of_not_simplyConnectedSpace,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.not_nonempty_childCarrierCollaredStarCover_of_capRange_eq_univ,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.not_nonempty_childCarrierCollaredStarCover_of_middleSphereCuttingSeparation,

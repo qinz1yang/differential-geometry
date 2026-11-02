@@ -29,7 +29,7 @@ variable {K : ℕ → RetainedCoreHistory.{u}}
   {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
   {Ctime : ℝ≥0} {Cg : ℝ}
 
-theorem hPCGuarded_filter_of_hgood_fresh
+theorem eventually_pickedCenterNeighborhoodGuarded_of_hgood_fresh
     (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (hCg : 0 < Cg) (hCt0 : 0 < (Ctime : ℝ)) {Cq : ℝ} (hCq : Cg ≤ Cq) {Ct Cgrad : ℝ≥0}
@@ -156,7 +156,7 @@ end FilterPC
 
 section Composite
 
-theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_guarded
+theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_hgood_guarded
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -294,14 +294,14 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_guarded
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
-    Topology.ObservedHistory.hsliceR_lateHI_core_pickedCenter_guarded (C1 := C1) (C2 := C2)
+    Topology.ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_guarded (C1 := C1) (C2 := C2)
       (Cgrad := Cgrad) (Ctime := Ctime) hθ₀ hθ₀2 hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK
       hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT
       has pT seedTrace L hL hwin ρV hρV A Dd hA hDd
   refine ⟨QB, Dcap, D₂, hQB, hD₂, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl =>
     hcore l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl ?_⟩
   rcases le_or_gt 0 (Dd + Rad) with hDc | hDc
-  · exact hPCGuarded_filter_of_hgood_fresh (Cg := Cgg) (Ctime := Ctg) hgood hCgg hCtg0 hCgq
+  · exact eventually_pickedCenterNeighborhoodGuarded_of_hgood_fresh (Cg := Cgg) (Ctime := Ctg) hgood hCgg hCtg0 hCgq
       hCtg hC2 hC20 hRpos hRlim hRσ hL hwin ha₁ hpin hsmall hclock hRr hW hTκ htime hvol hnr hwinF
       hρ hκ.le hdσ hl (lt_of_le_of_lt h12 hσ₂) hθ₀ hDc hdl
   · exact Eventually.of_forall fun n =>

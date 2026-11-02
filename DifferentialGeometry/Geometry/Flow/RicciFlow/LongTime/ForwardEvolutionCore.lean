@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTSAssemblyT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEventPropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

@@ -196,7 +196,7 @@ theorem circle_tolerance_precedes_noncollapse :
           ∀ x, ζ x ≠ 0 → x ∈ ball q 200 ∧ ‖η x‖ < 9
  := by
   obtain ⟨η, hη, hη1, hres⟩ := exists_simultaneous_circle_residual_threshold.{u, v, w}
-  obtain ⟨a₂, ha₂, hsm⟩ := exists_early_simultaneous_circle_packet_parameters.{uE, uH, u, v, w}
+  obtain ⟨a₂, ha₂, hsm⟩ := exists_uniform_simultaneous_circle_parameters.{uE, uH, u, v, w}
   refine ⟨min η a₂, lt_min hη ha₂, (min_le_left _ _).trans_lt hη1, ?_, ?_⟩
   · intro Z _ z C _ _ c hlen hdim hcomp A _ a σ β hσ hβ hφ F x hx
     exact hres Z z C c hlen hdim hcomp A a σ β ((hσ.trans_le (min_le_left _ _)).le)

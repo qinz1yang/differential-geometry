@@ -55,7 +55,7 @@ theorem not_exists_capWindowPoint_of_lateKData {ε : ℝ} (hε : 0 < ε) (hε' :
   obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_of_capWindow_seq.{u} hε hε'
   refine ⟨Ct₀, Cs, hCt₀, hCs, fun C θ hθ P g F q hanti hP5L hδq records ind Q hQ => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, -, hζ, hδ, hdiag⟩ := hall C hθ
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   have hCb' : ∀ n : ℕ, 0 < min (Cb n) (1 / ((n : ℝ) + 1) ^ 2) ∧
       min (Cb n) (1 / ((n : ℝ) + 1) ^ 2) ≤ 1 / ((n : ℝ) + 1) ^ 2 :=
     fun n => ⟨lt_min (hCb n) (by positivity), min_le_right _ _⟩

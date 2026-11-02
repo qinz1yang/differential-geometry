@@ -344,38 +344,38 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery
 
-def p6X1col (Γ : ClosedBirthConstants) : ℝ :=
-  max (p6X1std.{u} Γ) (capCollarCs.{u} Γ.epsilon)
+def firstCollarAdditionalCeiling (Γ : ClosedBirthConstants) : ℝ :=
+  max (firstStandardAdditionalCeiling.{u} Γ) (capCollarCs.{u} Γ.epsilon)
 
-def p6X2col (Γ : ClosedBirthConstants) : ℝ :=
-  max (p6X2std.{u} Γ) (capCollarCs.{u} Γ.epsilon)
+def secondCollarAdditionalCeiling (Γ : ClosedBirthConstants) : ℝ :=
+  max (secondStandardAdditionalCeiling.{u} Γ) (capCollarCs.{u} Γ.epsilon)
 
 theorem capCollarCs_le_max (ε : ℝ) :
     capCollarCs.{u} ε ≤ max (p6CapCs.{u} ε) (capCollarCs.{u} ε) :=
   le_max_right _ _
 
-theorem p6X1std_le_col (Γ : ClosedBirthConstants) :
-    p6X1std.{u} Γ ≤ p6X1col.{u} Γ :=
+theorem firstStandardAdditionalCeiling_le_collar (Γ : ClosedBirthConstants) :
+    firstStandardAdditionalCeiling.{u} Γ ≤ firstCollarAdditionalCeiling.{u} Γ :=
   le_max_left _ _
 
-theorem p6X2std_le_col (Γ : ClosedBirthConstants) :
-    p6X2std.{u} Γ ≤ p6X2col.{u} Γ :=
+theorem secondStandardAdditionalCeiling_le_collar (Γ : ClosedBirthConstants) :
+    secondStandardAdditionalCeiling.{u} Γ ≤ secondCollarAdditionalCeiling.{u} Γ :=
   le_max_left _ _
 
 theorem capCollarCs_le (Γ : ClosedBirthConstants) :
-    capCollarCs.{u} Γ.epsilon ≤ C1P6.{u} p6X1col.{u} Γ :=
+    capCollarCs.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} firstCollarAdditionalCeiling.{u} Γ :=
   (le_max_right _ _).trans (le_max_right _ _)
 
 theorem capCollarCs_le_second_ceiling_at_collar (Γ : ClosedBirthConstants) :
-    capCollarCs.{u} Γ.epsilon ≤ C2P6.{u} p6X2col.{u} Γ :=
+    capCollarCs.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondCollarAdditionalCeiling.{u} Γ :=
   (le_max_right _ _).trans (le_max_right _ _)
 
-theorem C1P6_std_le_col (Γ : ClosedBirthConstants) :
-    C1P6.{u} p6X1std.{u} Γ ≤ C1P6.{u} p6X1col.{u} Γ :=
-  max_le_max le_rfl (p6X1std_le_col Γ)
+theorem firstClosedTermCeiling_standard_le_collar (Γ : ClosedBirthConstants) :
+    firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} firstCollarAdditionalCeiling.{u} Γ :=
+  max_le_max le_rfl (firstStandardAdditionalCeiling_le_collar Γ)
 
-theorem C2P6_std_le_col (Γ : ClosedBirthConstants) :
-    C2P6.{u} p6X2std.{u} Γ ≤ C2P6.{u} p6X2col.{u} Γ :=
-  max_le_max le_rfl (p6X2std_le_col Γ)
+theorem secondClosedTermCeiling_standard_le_collar (Γ : ClosedBirthConstants) :
+    secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} secondCollarAdditionalCeiling.{u} Γ :=
+  max_le_max le_rfl (secondStandardAdditionalCeiling_le_collar Γ)
 
 end DifferentialGeometry.RicciFlow.LongTime

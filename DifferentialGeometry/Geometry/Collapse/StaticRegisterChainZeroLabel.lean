@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -28,19 +28,19 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem exists_unmatched_zero_boundary_face_of_edge_disk (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
-    (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
+theorem exists_unmatched_zero_boundary_face_of_edge_disk (A : SmoothStageBases S) (zero : ZeroDomainExit S)
+    (Rw : CutRows (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (e : Rw.edge.EdgeEnd) (k : S.ZeroIdx74)
-    (hk : ∀ y : M.X, S.chain.toGaf02ChainE.cutQ 1 y =
+    (e : Rw.edge.EdgeEnd) (k : S.ZeroCentreIndex)
+    (hk : ∀ y : M.X, S.chain.toStageChainWithPlanes.cutQ 1 y =
         (S.closedStagesAt B hT hεr A zero).ιedge e.1.1 →
       S.toE.toRowsSource.height y ≤
         (S.closedStagesAt B hT hεr A zero).A.edge.level →
-      y ∈ frontier (S.zeroDom74 k) ∧
+      y ∈ frontier (S.zeroDomain k) ∧
         S.chain.slimMap y ∉ (S.goodCut B hT hεr).K₃.carrier) :
     ∃ (i : Fin (S.closedStagesAt B hT hεr A zero).A.zero.count)
       (Fm : ModelBoundaryFace ((S.closedStagesAt B hT hεr A zero).A.zero.piece i)),
@@ -49,12 +49,12 @@ theorem exists_unmatched_zero_boundary_face_of_edge_disk (A : SmoothStageBases74
   classical
   obtain ⟨σ, hσ⟩ := zero.link
   have hdisk : ∀ z, z ∈ Rw.edge.disk e.1 → ∃ y : M.X,
-      S.chain.toGaf02ChainE.cutQ 1 y = (S.closedStagesAt B hT hεr A zero).ιedge e.1.1 ∧
+      S.chain.toStageChainWithPlanes.cutQ 1 y = (S.closedStagesAt B hT hεr A zero).ιedge e.1.1 ∧
         S.toE.toRowsSource.height y ≤
           (S.closedStagesAt B hT hεr A zero).A.edge.level ∧ M.ψ.toEquiv y = z := by
     intro z hz
-    have hz' := (Set.ext_iff.1 (edgeBundle74_disk_eq
-      (S.closedStagesAt B hT hεr A zero).cut M.ψ.toEquiv (S.chain.toGaf02ChainE.cutQ 1)
+    have hz' := (Set.ext_iff.1 (edgeBundle_disk_eq
+      (S.closedStagesAt B hT hεr A zero).cut M.ψ.toEquiv (S.chain.toStageChainWithPlanes.cutQ 1)
       (S.closedStagesAt B hT hεr A zero).ιedge S.toE.toRowsSource.height
       Rw.edgeFacts (S.closedStagesAt B hT hεr A zero).edge_ident.proj_eq
       (S.closedStagesAt B hT hεr A zero).edge_ident.emb.injective
@@ -64,7 +64,7 @@ theorem exists_unmatched_zero_boundary_face_of_edge_disk (A : SmoothStageBases74
     exact ⟨y, h1, h2, hy⟩
   let i : Fin zero.rows.count := σ.symm k
   have hσi : σ i = k := σ.apply_symm_apply k
-  have hbd : pieceBoundary (zero.rows.piece i) = M.ψ '' frontier (S.zeroDom74 k) := by
+  have hbd : pieceBoundary (zero.rows.piece i) = M.ψ '' frontier (S.zeroDomain k) := by
     have h := (hσ i).2.1
     rw [hσi] at h
     exact h
@@ -134,6 +134,6 @@ theorem exists_unmatched_zero_boundary_face_of_edge_disk (A : SmoothStageBases74
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

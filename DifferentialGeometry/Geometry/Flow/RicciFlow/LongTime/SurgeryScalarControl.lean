@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedLocalCanonicalCutoffSupplyFromDiagonalProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedLocalCanonicalCutoffSupplyFromDiagonal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarCurvatureBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarControl
@@ -29,7 +29,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 
 namespace ObservedHistory
 
-theorem hgapJ_loc_of_producers_D {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localCanonicalCutoffGap_of_cutoffRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -396,11 +396,11 @@ theorem hgapJ_loc_of_producers_D {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨p, fun _ => q, fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
     fun n i hi => recordsK0 n i ((hwin_le n).trans hi), a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6, hJ7, hJ8W,
-    DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+    DifferentialGeometry.RicciFlow.LongTime.incoming_slab_derivative_bound_of_time_derivative_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
       ind _ (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _),
     hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
 
-theorem hgapJ_loc_of_producers_D_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localCanonicalCutoffGap_of_freshKappaSeedWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -601,8 +601,8 @@ theorem hgapJ_loc_of_producers_D_fresh {P : OrientedThreeStage.{u}} {g : P.Metri
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T)) :
     hgapJ_loc F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
-  hgapJ_loc_of_producers_D Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hP5L hδq records hTD ha₀ hHI hT₀
-    hJ11 (ObservedHistory.hJ15_loc_of_fresh Cb Rn ζ δ₀ m₀ hanti hfresh) hOpenJ
+  localCanonicalCutoffGap_of_cutoffRecords Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hP5L hδq records hTD ha₀ hHI hT₀
+    hJ11 (ObservedHistory.exists_kappa_volume_lower_bound_of_fresh_window_fourfold Cb Rn ζ δ₀ m₀ hanti hfresh) hOpenJ
 
 end ObservedHistory
 

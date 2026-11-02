@@ -229,7 +229,7 @@ theorem exists_large_ball_rankTwo_coordinate_parameters {γ : ℝ}
     have heps : ε ≤ γ / 201 := min_le_left _ _
     nlinarith
 
-theorem exists_early_simultaneous_circle_packet_parameters :
+theorem exists_uniform_simultaneous_circle_parameters :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ (γ : ℝ), 0 < γ → γ < 1 / 10 →
       ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -304,13 +304,13 @@ theorem exists_early_simultaneous_circle_packet_parameters :
   have hclose' : ∀ x ∈ ball q 200, ‖η x - (F.toFun x).fst‖ < 1 / 10 :=
     fun x hx => (hclose x hx).trans hγone
   obtain ⟨h102, h2, hbundle, ζ, hζ, hc, hζ01, hζ1, hsupp⟩ :=
-    circle_packet_of_rank_two_coordinates g hEnorm F hβsmall hres' hη hrank hlip hq hclose'
+    fiberBundle_of_rank_two_coordinates g hEnorm F hβsmall hres' hη hrank hlip hq hclose'
   refine ⟨η, hη, hrank, hq, hlip, hclose, h102, h2, hbundle, ?_,
     ζ, hζ, hc, hζ01, hζ1, hsupp⟩
   intro hdim3 z
   exact circleFiber_local_model_circle g hEnorm hdim3 hη hrank hlip hq h102 h2 z
 
-theorem exists_simultaneous_circle_packet_parameters {γ : ℝ}
+theorem exists_simultaneous_circle_parameters {γ : ℝ}
     (hγ : 0 < γ) (hγone : γ < 1 / 10) :
     ∃ a₂ : ℝ, 0 < a₂ ∧
       ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -364,7 +364,7 @@ theorem exists_simultaneous_circle_packet_parameters {γ : ℝ}
           ∀ x, ζ x ≠ 0 → x ∈ ball q 200 ∧ ‖η x‖ < 9
  := by
   obtain ⟨a₂, ha₂, hparameters⟩ :=
-    exists_early_simultaneous_circle_packet_parameters.{uE, uH, u, v, w}
+    exists_uniform_simultaneous_circle_parameters.{uE, uH, u, v, w}
   obtain ⟨β₀, hβ₀, hβa, hproduction⟩ := hparameters γ hγ hγone
   refine ⟨min a₂ β₀, lt_min ha₂ hβ₀, ?_⟩
   intro E instNorm instSpace instFinite instNe H instTop I instBoundary

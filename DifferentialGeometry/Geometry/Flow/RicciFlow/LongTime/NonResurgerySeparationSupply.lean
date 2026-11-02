@@ -186,7 +186,7 @@ theorem hNRprime_of_sepRho_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
     B hB
   obtain ⟨TX, hTX, hsepX⟩ := eventually_inv_sq_le_scale_of_forall_seq
     (hSEP S F hT q hdiag hrad hord params records h1 h2 h3 h4 h5 h6 h7 h8) Cbirth hCbirth
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   have hanti := neckRadius_antitone_of_chainDiagonal S q hdiag
   have hρ : 0 < q.neckRadius 0 := q.neckRadius_pos 0 le_rfl
   have hc4 := params.recenterConstant_ge_four

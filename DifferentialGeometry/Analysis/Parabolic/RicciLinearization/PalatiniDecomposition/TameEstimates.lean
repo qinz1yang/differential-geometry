@@ -305,7 +305,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
                 ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) := by
   classical
   obtain ⟨ΛQ, hΛQ_nn, hcapQ⟩ :=
-    exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_fiberNormSq_ballUniform (I := I) (M := M)
+    exists_ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_metricPerturbationPath_fiberNormSq_uniform (I := I) (M := M)
       g₀ a ha_super hR hδ₀
   obtain ⟨ΛB, hΛB_nn, hcapB⟩ :=
     ricci_background_curvature_coefficient_uniform_bound_on_metric_path
@@ -326,7 +326,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
     exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 2 2
       (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)
   obtain ⟨KQw, hKQw_nn, hwinQ⟩ :=
-    exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_l2JetWindow (I := I) (M := M)
+    exists_ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_metricPerturbationPath_l2JetWindow (I := I) (M := M)
       g₀ a ha_super hR hδ₀
   obtain ⟨KBw, hKBw_nn, hwinB⟩ :=
     ricci_background_curvature_difference_l2_jet_bound_on_metric_path
@@ -367,7 +367,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
   refine ⟨fun s =>
     ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀
       + (2 : ℝ) •
-        (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
+        (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
           + ((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
@@ -378,7 +378,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T))),
     ?_, ?_, ?_, ?_⟩
   · exact palatini_family_jointSmoothness g₀ _ _ _ _ _ _
-      (ricciOrderZeroAACommCoeffField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M)
+      (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M)
         g₀ T hδ hδZ)
       (ricciOrderZeroBackgroundRCommCoeffField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M)
         g₀ T hδ hδZ)
@@ -435,7 +435,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
     exact hprim
   · intro s hs x
     have hQ : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        ((ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
+        ((ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) ≤ ΛQ :=
       hcapQ T hδ_le hδ hδZ hball s hs x
     have hB := hcapB T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x

@@ -31,7 +31,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
   {Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem slim_support (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem slim_support (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ L.slim.centres) :
     tsupport (L.slim.cutoff j) ⊆ closedBall j (910000 * Δ * ρ j) ∧
       closedBall j (910000 * Δ * ρ j) ⊆ ball j (950000 * Δ * ρ j) ∧
@@ -71,7 +71,7 @@ theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le
     edgeHeightProfile_eq_one_of_normalized_le_BAUGP (hρ j) (hρ x) hΔ hF
   let cutoff : X → ℝ := F.cutoff j
   let coord : X → ℝ := F.coord j
-  have hcoord : coord = F.coordOfMem j hj := F.coord_BAUGA_of_mem hj
+  have hcoord : coord = F.coordOfMem j hj := F.coord_eq_coordOfMem_of_mem hj
   change cutoff x = DifferentialGeometry.Analysis.edgeCoordinateProfile (coord x / Δ)
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -100,7 +100,7 @@ theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le
     _ = DifferentialGeometry.Analysis.edgeCoordinateProfile (coord x / Δ) := by
       rw [hcoord] <;> rfl
 
-theorem support_edge_alternative (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem support_edge_alternative (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hε : 0 ≤ ε) (hε1 : ε ≤ 1) {p q : X} {R : ℝ} (hR : 0 < R) (hΔR : 120 * R ≤ Δ)
     (hsmall : Δ * Λ ≤ 1 / 100) (hRsmall : R * Λ ≤ 1 / 4) (hq : q ∈ ball p (R * ρ p))
     (hvq : L.edgeB.smoothing q / ρ q ≤ 9 * Δ) {A : Set X}
@@ -130,7 +130,7 @@ theorem support_edge_alternative (L : LocalPacketsOnB X g hmetric ρ hρ Λ β �
     exact L.edgeB.cutoff_eq_coordinateProfile_of_le hΔ hj hxj (by linarith only [hlow x hx, hΔ])
   · exact Or.inr hhigh
 
-theorem support_coarse_border (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem support_coarse_border (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) {j : X} (hj : j ∈ L.edgeB.centres) {τ : ℝ} (hΔ : 1 ≤ Δ) (hτ : 0 < τ)
     (hτsmall : τ < 1 / 10000) (hscale : Λ < 1 / (1000000 * Δ))
     (hend : Λ < s' / (100000000 * Δ ^ 2))

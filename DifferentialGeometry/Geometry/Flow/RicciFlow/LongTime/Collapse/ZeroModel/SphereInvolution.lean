@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.EquivariantRoundMetricA5Closure
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 
 set_option autoImplicit false
 

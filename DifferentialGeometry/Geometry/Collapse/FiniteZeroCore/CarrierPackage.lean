@@ -26,7 +26,7 @@ section Package
 variable {X : ℕ → Type} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
   [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-theorem lfr49A_carrier_package
+theorem exists_carrierRechart_with_unitRadialField
     {N : Type} [MetricSpace N] [ProperSpace N] [ChartedSpace E3 N] [IsManifold I3 ∞ N]
     [RiemannianBundle (fun x : N => TangentSpace I3 x)] [IsRiemannianManifold I3 N]
     {r : ℕ∞} (hr : 6 ≤ r)

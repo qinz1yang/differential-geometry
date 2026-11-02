@@ -30,12 +30,12 @@ theorem CylinderReference.metric_eq_cylinderReferenceMetric (C : CylinderReferen
   rw [C.inner_eq s hs, cylinderReferenceMetric_inner s hs]
 
 theorem ricciSharp_cylinderReferenceMetric {s : ℝ} (hs : s ≤ 0) (y : Cylinder)
-    (v : TangentSpace IC y) :
+    (v : TangentSpace CylinderModel y) :
     ricciSharp (cylinderReferenceMetric s) y v = ((2 * (1 - s))⁻¹ • v.1, (0 : ℝ)) := by
   have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := max_eq_left (by linarith)
   have hc : 0 < 2 * (1 - s) := by linarith
   have hpos : (0 : ℝ) < max (2 * (1 - s)) 1 := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
-  let h := scaleMetric (I := I2) (max (2 * (1 - s)) 1) hpos
+  let h := scaleMetric (I := SphereModel) (max (2 * (1 - s)) 1) hpos
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
   let g := cylinderReferenceMetric s
   apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g
@@ -54,7 +54,7 @@ theorem ricciSharp_cylinderReferenceMetric {s : ℝ} (hs : s ≤ 0) (y : Cylinde
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1 v.1 w.1 =
     max (2 * (1 - s)) 1 * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1
       ((2 * (1 - s))⁻¹ • v.1) w.1 + 0 * w.2
-  have hsmul := congrArg (fun L : TangentSpace I2 y.1 →L[ℝ] ℝ => L w.1)
+  have hsmul := congrArg (fun L : TangentSpace SphereModel y.1 →L[ℝ] ℝ => L w.1)
     (((roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1).map_smul
       (2 * (1 - s))⁻¹ v.1)
   change (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1
@@ -66,12 +66,12 @@ theorem ricciSharp_cylinderReferenceMetric {s : ℝ} (hs : s ≤ 0) (y : Cylinde
   ring
 
 theorem sqrt_inner_ricciSharp_cylinderReferenceMetric_le {s : ℝ} (hs : s ≤ 0) (y : Cylinder)
-    (v : TangentSpace IC y) :
+    (v : TangentSpace CylinderModel y) :
     Real.sqrt ((cylinderReferenceMetric s).inner y (ricciSharp (cylinderReferenceMetric s) y v)
         (ricciSharp (cylinderReferenceMetric s) y v)) ≤
       (1 / 2) * Real.sqrt ((cylinderReferenceMetric s).inner y v v) := by
   let g := cylinderReferenceMetric s
-  let u : TangentSpace IC y := (v.1, 0)
+  let u : TangentSpace CylinderModel y := (v.1, 0)
   have hc : 0 < 2 * (1 - s) := by linarith
   have he : ricciSharp g y v = (2 * (1 - s))⁻¹ • u := by
     refine (ricciSharp_cylinderReferenceMetric hs y v).trans ?_
@@ -147,9 +147,9 @@ private theorem abs_metricScalar_sub_le_of_small_metric_derivatives
   push_cast at htrace
   linarith only [htrace]
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {eps depth t : ℝ} {x : M}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps depth t : ℝ} {x : M}
 
 theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S eps depth x t) {r : ℝ}
     (hr : r ∈ Icc (-depth) 0) :
@@ -161,29 +161,29 @@ theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S eps depth x
   let O : TopologicalSpace.Opens Cylinder :=
     ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC O.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen CylinderModel O.isOpen)
   let f : O → M := fun z => nk.map z.val
-  have hf : IsLocalDiffeomorph IC I3 ∞ f := by
+  have hf : IsLocalDiffeomorph CylinderModel ThreeSpaceModel ∞ f := by
     intro z
-    exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val O z).comp I3 M
-      (nk.map.isLocalDiffeomorphAt IC I3 ∞ (nk.domain z.property))
-  have hfd (z : O) (v : TangentSpace IC z) :
-      mfderiv IC I3 f z v = mfderiv IC I3 nk.map z.val v := by
-    change mfderiv IC I3 (nk.map ∘ (Subtype.val : O → Cylinder)) z v = _
+    exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val O z).comp ThreeSpaceModel M
+      (nk.map.isLocalDiffeomorphAt CylinderModel ThreeSpaceModel ∞ (nk.domain z.property))
+  have hfd (z : O) (v : TangentSpace CylinderModel z) :
+      mfderiv CylinderModel ThreeSpaceModel f z v = mfderiv CylinderModel ThreeSpaceModel nk.map z.val v := by
+    change mfderiv CylinderModel ThreeSpaceModel (nk.map ∘ (Subtype.val : O → Cylinder)) z v = _
     have hd := (nk.map.contMDiffOn_toFun.contMDiffAt
       (nk.map.open_source.mem_nhds (nk.domain z.property))).mdifferentiableAt
         (by decide : (∞ : WithTop ℕ∞) ≠ 0)
     rw [mfderiv_comp z hd
       (DifferentialGeometry.hasMFDerivAt_subtype_val O z).mdifferentiableAt]
     simp only [ContinuousLinearMap.comp_apply, DifferentialGeometry.mfderiv_subtype_val_apply]
-  let G : SmoothRiemannianMetric IC O :=
+  let G : SmoothRiemannianMetric CylinderModel O :=
     localPullMetric (rescaledMetric S t Q hQ r) f hf
-  have hG (z : O) (v w : TangentSpace IC z) :
+  have hG (z : O) (v w : TangentSpace CylinderModel z) :
       G.inner z v w = (rescaledMetric S t Q hQ r).inner (nk.map z.val)
-        (mfderiv IC I3 nk.map z.val v) (mfderiv IC I3 nk.map z.val w) := by
+        (mfderiv CylinderModel ThreeSpaceModel nk.map z.val v) (mfderiv CylinderModel ThreeSpaceModel nk.map z.val w) := by
     change (localPullMetric (rescaledMetric S t Q hQ r) f hf).inner z v w = _
     rw [localPullMetric_inner, hfd, hfd]
-  let gRef : SmoothRiemannianMetric IC O := (nk.cylinder.metric r).restrictOpen O
+  let gRef : SmoothRiemannianMetric CylinderModel O := (nk.cylinder.metric r).restrictOpen O
   let y : O := ⟨(nk.center, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr heps0),
     inv_pos.mpr heps0⟩
   have horder : 2 ≤ ⌈eps⁻¹⌉₊ := by
@@ -201,12 +201,12 @@ theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S eps depth x
         nk.comparison.close k 0 (by simpa using hk.trans horder) r hr y.val y.property
   have hcyl : nk.cylinder.metric r = cylinderReferenceMetric r :=
     nk.cylinder.metric_eq_cylinderReferenceMetric hr.2
-  have hrefSharp (w : TangentSpace IC y) :
+  have hrefSharp (w : TangentSpace CylinderModel y) :
       ricciSharp gRef y w = ricciSharp (nk.cylinder.metric r) (y : Cylinder) w := by
     have hh := ricciSharp_restrictOpen (nk.cylinder.metric r) O y w
     rw [mfderiv_subtype_val] at hh
     exact hh
-  have hrefBound (v : TangentSpace IC y) :
+  have hrefBound (v : TangentSpace CylinderModel y) :
       Real.sqrt (gRef.inner y (ricciSharp gRef y v) (ricciSharp gRef y v)) ≤
         (1 / 2) * Real.sqrt (gRef.inner y v v) := by
     have hh := sqrt_inner_ricciSharp_cylinderReferenceMetric_le hr.2 (y : Cylinder) v

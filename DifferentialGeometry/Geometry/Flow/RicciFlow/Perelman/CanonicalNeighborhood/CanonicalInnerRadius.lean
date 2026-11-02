@@ -14,14 +14,14 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 theorem CanonicalWitness.closedBall_nine_subset_of_scalar_one
     {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (K : CanonicalWitness S eps C1 C2 x t) (hscalar : S.scalar t x = 1) :
-    riemannianClosedBallOf (I := I3) (S.base.metric t) x 9 ⊆ K.domain.carrier := by
-  have hcomponent : riemannianClosedBallOf (I := I3) (S.base.metric t) x 9 ⊆
+    riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x 9 ⊆ K.domain.carrier := by
+  have hcomponent : riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x 9 ⊆
       connectedComponent x := by
     intro y hy
     apply DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen
@@ -69,7 +69,7 @@ theorem CanonicalWitness.closedBall_nine_subset_of_scalar_one
 theorem CanonicalWitness.closedBall_two_subset_of_scalar_one
     {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (K : CanonicalWitness S eps C1 C2 x t) (hscalar : S.scalar t x = 1) :
-    riemannianClosedBallOf (I := I3) (S.base.metric t) x 2 ⊆ K.domain.carrier :=
+    riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x 2 ⊆ K.domain.carrier :=
   (riemannianClosedBallOf_mono _ _ (by norm_num : (2 : ℝ) ≤ 9)).trans
     (K.closedBall_nine_subset_of_scalar_one hscalar)
 
@@ -99,8 +99,8 @@ theorem CanonicalWitness.exists_normalized_radial_reserve
     (K : CanonicalWitness S eps C1 C2 x t) (hscalar : S.scalar t x = 1) :
     ∃ a b margin : ℝ, 5 / 4 < a ∧ a < max C1 2 ∧ 0 < margin ∧
       b < (2 - margin) * a ∧
-      riemannianClosedBallOf (I := I3) (S.base.metric t) x a ⊆ K.domain.carrier ∧
-      K.domain.carrier ⊆ riemannianBallOf (I := I3) (S.base.metric t) x b := by
+      riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x a ⊆ K.domain.carrier ∧
+      K.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x b := by
   let r := max K.radius (3 / 2)
   have hr : 0 < r := (by norm_num : (0 : ℝ) < 3 / 2).trans_le (le_max_right _ _)
   have hradius : K.radius ≤ C1 := by
@@ -119,7 +119,7 @@ theorem CanonicalWitness.exists_normalized_radial_reserve
     simpa only [ENNReal.toReal_ofReal hnonneg] using hh
   obtain ⟨b, hzb, hbr⟩ := exists_between hzlt
   have hb : 0 < b := ENNReal.toReal_nonneg.trans_lt hzb
-  have houter : K.domain.carrier ⊆ riemannianBallOf (I := I3) (S.base.metric t) x b := by
+  have houter : K.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x b := by
     intro y hy
     have hzbound : riemannianEDistOf (S.base.metric t) x z < ENNReal.ofReal b := by
       rw [← ENNReal.ofReal_toReal hzfinite]
@@ -128,7 +128,7 @@ theorem CanonicalWitness.exists_normalized_radial_reserve
   obtain ⟨a, margin, haquarter, har, hm, hmargin⟩ :=
     normalized_radial_reserve_parameters r b (le_max_right _ _) hbr
   have ha : 0 < a := (by norm_num : (0 : ℝ) < 5 / 4).trans haquarter
-  have hinner : riemannianClosedBallOf (I := I3) (S.base.metric t) x a ⊆ K.domain.carrier := by
+  have hinner : riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x a ⊆ K.domain.carrier := by
     by_cases hrr : (3 / 2 : ℝ) ≤ K.radius
     · have haradius : a < K.radius := by simpa only [r, max_eq_left hrr] using har
       intro y hy

@@ -465,7 +465,7 @@ private theorem drvSlots_of_J10ResE_HSX
       (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n)).symm.trans (hscalE n))
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
-  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_sepT
+  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (t := fun n => (σ n : ℝ)) (y := yG)

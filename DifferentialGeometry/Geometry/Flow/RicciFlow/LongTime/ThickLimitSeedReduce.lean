@@ -33,7 +33,7 @@ theorem seed_transfer (a v L Λ : ℝ) (ha : 0 < a) (hv : 0 < v) (hL : 0 < L) (h
   have hbR : b ≤ R := min_le_left _ _
   have hbΛ : b ≤ 1 / (Λ + 1) := min_le_right _ _
   have hb1 : b ≤ 1 := hbΛ.trans (by rw [div_le_one hΛ1]; linarith)
-  obtain ⟨hκ, hall⟩ := FILL910.A13_all_centre_volume_of_seed_explicit.{u}
+  obtain ⟨hκ, hall⟩ := VolumeComparison.all_centre_volume_lower_bound_of_seed_explicit.{u}
     (r₀ := a) (w := v) (Λ := Λ) (R := R) (a := b) ha hv hΛ haR hb hbR
   refine ⟨b, v * a ^ 3 * modelVolume (-Λ) 3 b / (b ^ 3 * modelVolume (-Λ) 3 (2 * R)),
     hb, hκ, ?_⟩

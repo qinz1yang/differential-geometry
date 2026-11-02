@@ -23,7 +23,7 @@ instance : SecondCountableTopology ↥(unitary (MatrixSum (Fin p) (Fin q) ℝ)) 
   inferInstanceAs (SecondCountableTopology
     ↥(SetLike.coe (unitary (MatrixSum (Fin p) (Fin q) ℝ)) : Set (MatrixSum (Fin p) (Fin q) ℝ)))
 
-instance isHaarMeasureVolumePO : Measure.IsHaarMeasure (volume : Measure (PO p q)) := by
+instance isHaarMeasure_volume : Measure.IsHaarMeasure (volume : Measure (PO p q)) := by
   rw [show (volume : Measure (PO p q)) = Measure.haar from rfl]
   infer_instance
 

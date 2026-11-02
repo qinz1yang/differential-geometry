@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84B4Static
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84TraceScalar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBallBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceScalarBound
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hsub86N_trace {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_backwardPointTrace_of_scalarBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)

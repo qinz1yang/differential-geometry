@@ -95,7 +95,7 @@ theorem cuspPhysicalScale_eps (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H) (hϑ : 
   rw [le_div_iff₀ (by positivity)] at h
   nlinarith
 
-theorem cuspPhysicalScale_le_bcp02 (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H)
+theorem cuspPhysicalScale_le_betaDeriv_cube (hβd : 0 < βd) (hL : 0 < L) (hH : 0 < H)
     (hϑ : 0 < ϑ) (hc₃ : 0 ≤ c₃) :
     cuspPhysicalScale βd L H ϑ c₃ ≤ βd ^ 3 / (2000 * (1 + H)) := by
   have h0 := cuspPhysicalScale_pos hβd hL hH hϑ hc₃

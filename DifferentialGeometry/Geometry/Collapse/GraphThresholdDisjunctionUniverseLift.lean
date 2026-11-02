@@ -1,0 +1,16 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationModelLift
+import DifferentialGeometry.Geometry.Collapse.ClosedModelUniverseLift
+import DifferentialGeometry.Geometry.Collapse.GraphThresholdDisj
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+universe u
+
+
+end DifferentialGeometry.Geometry.Collapse

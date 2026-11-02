@@ -27,18 +27,18 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 private local instance opensSigmaCompactShiftedAtZero {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
+  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
 
 theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
-    {X : PointedRiemannianSeq.{w, 0, 0} I3} {P : PointedRiemannianManifold.{w, 0, 0} I3}
+    {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric I3 (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
     (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hPc : MetricComplete P) {V : ℕ → Opens P.M}
     (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
     {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph I3 I3 ∞ (φ k j hj)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)}
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
@@ -138,7 +138,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
   set A := localPullMetric (h k (f (ψ i)) σi) (φ k (ψ i) hi) (hφ k (ψ i) hi) with hA_def
   set Z := localPullMetric (h k (f (ψ i)) 0) (φ k (ψ i) hi) (hφ k (ψ i) hi) with hZ_def
   set g₁ := P.metric.restrictOpen (V k) with hg₁_def
-  have hequiv : ∀ x ∈ u, ∀ v : TangentSpace I3 x,
+  have hequiv : ∀ x ∈ u, ∀ v : TangentSpace ThreeSpaceModel x,
       (1 + 1 : ℝ)⁻¹ * Z.inner x v v ≤ g₁.inner x v v ∧
         g₁.inner x v v ≤ (1 + 1) * Z.inner x v v := by
     intro x hx v

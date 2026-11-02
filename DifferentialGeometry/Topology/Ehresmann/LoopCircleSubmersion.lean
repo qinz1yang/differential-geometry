@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
+import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 
 set_option autoImplicit false
 

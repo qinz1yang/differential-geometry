@@ -59,7 +59,7 @@ theorem rmFrozenSlot_chartBasis_contMDiffOn
   have hval : ∀ b : M,
       rmFrozenSlotField (I := I) S t q Y b
           (fun _ : Fin 1 => chartBasisVecFiber (I := I) α j b) =
-        (freezeAllBut04Field (I := I) (M := M) (S.base.rm04 t) q Y) b
+        (tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.base.rm04 t) q Y) b
           (fun _ : Fin 1 => chartBasisVecFiber (I := I) α j b) := by
     intro b; rfl
   simp only [hval]
@@ -77,13 +77,13 @@ theorem rmFrozenSlot_chartBasis_contMDiffOn
           exact hx₀))
   have h_eval := TensorMultilinear.contMDiffAt_section_apply
     (𝕜 := Real) (I := I) (M := M) (n := 1) (x₀ := x₀)
-    (T := fun b : M => (freezeAllBut04Field (I := I) (M := M) (S.base.rm04 t) q Y) b)
-    ((freezeAllBut04Field (I := I) (M := M) (S.base.rm04 t) q Y).contMDiff x₀)
+    (T := fun b : M => (tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.base.rm04 t) q Y) b)
+    ((tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.base.rm04 t) q Y).contMDiff x₀)
     (v := fun _ : Fin 1 => fun b : M => chartBasisVecFiber (I := I) α j b)
     (fun _ => hv_at)
   change ContMDiffAt I 𝓘(Real, Real) ∞
     (fun b : M =>
-      ((freezeAllBut04Field (I := I) (M := M) (S.base.rm04 t) q Y) b).toModel
+      ((tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.base.rm04 t) q Y) b).toModel
         (fun _ : Fin 1 => chartBasisVecFiber (I := I) α j b)) x₀
   exact h_eval
 

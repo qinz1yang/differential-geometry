@@ -21,8 +21,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem SpatialNeck.axial_map
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) {z : Cylinder}
     (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
     nk.cylindricalChart.axial (nk.map z) =
@@ -35,12 +35,12 @@ theorem exists_spatial_neck_frontier_step_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u : Sphere 2), nk₀.map (u, 1) = p₁ →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧
             (∀ q, (1 / 2 : ℝ) < h q ∧ h q < 3 / 2) ∧
             (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) ∧
             ∀ q, nk₀.map (q, h q) = nk₁.map (η q, 0) := by
@@ -124,13 +124,13 @@ theorem exists_spatial_neck_frontier_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u : Sphere 2), nk₀.map (u, 1) = p₁ →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ)
-            (A : PartialDiffeomorph IC I3 Cylinder M ∞),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, 1 / 2 < h q ∧ h q < 3 / 2) ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
+            (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, 1 / 2 < h q ∧ h q < 3 / 2) ∧
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q s, A (q, s) = nk₀.map (q, h q * s)) ∧
             (∀ q, A (q, 0) = nk₀.map (q, 0)) ∧

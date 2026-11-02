@@ -121,7 +121,7 @@ theorem metric_eq_leftLim
     hlim₂.congr' (heqGram.eventuallyEq_of_mem self_mem_nhdsWithin).symm
   exact tendsto_nhds_unique hlim₁ hlim₁'
 
-theorem chartRD_local
+theorem chartDeTurckRicci_eq_on_right_of_eq_at
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b c : ℝ} (hab : a < b)
     (hc : c ∈ Ioo a b) (g_bg : SmoothRiemannianMetric I M)
     (hsmooth₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
@@ -190,14 +190,14 @@ theorem chartRD_local
     have hpde := hPDE₂ (t + c) (by simpa only [add_comm] using ht) x v w
     simpa only [G₂, Solution₂, SolutionOn.family, SolutionFamily.connection,
       add_comm] using hpde.comp_add_const t c
-  obtain ⟨T, hT, huniq⟩ := metricRD_local (I := I) (M := M)
+  obtain ⟨T, hT, huniq⟩ := ricciDeTurckFlow_local_unique (I := I) (M := M)
     G₁.metric G₂.metric hG₁ hG₂ (g₁ c) g_bg c hS h0S hmap rfl (by
       simpa only [G₂, Solution₂, SolutionOn.family] using hagree.symm) hshift₁ hshift₂
   refine ⟨T, hT, ?_⟩
   intro t ht
   simpa only [G₁, G₂, Solution₁, Solution₂, SolutionOn.family] using huniq t ht
 
-theorem chartRD_forward
+theorem chartDeTurckRicci_eq_on_Ico_of_eq_at
     (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b c : Real} (hab : a < b)
     (hc : c ∈ Ioo a b) (g_bg : SmoothRiemannianMetric I M)
     (hsmooth₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
@@ -269,7 +269,7 @@ theorem chartRD_forward
   · exfalso
     have hdreg : d ∈ Ioo a b :=
       ⟨lt_of_lt_of_le hc.1 hdIcc.1, lt_of_le_of_lt hdIcc.2 ht.2⟩
-    obtain ⟨T, hT, hlocal⟩ := chartRD_local (I := I) (M := M)
+    obtain ⟨T, hT, hlocal⟩ := chartDeTurckRicci_eq_on_right_of_eq_at (I := I) (M := M)
       g₁ g₂ hab hdreg g_bg hsmooth₁ hcont₁ hsmooth₂ hcont₂ hdeq
       hPDE₁ hPDE₂
     let delta : Real := min T (t - d) / 2

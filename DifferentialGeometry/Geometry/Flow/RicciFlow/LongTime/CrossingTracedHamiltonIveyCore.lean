@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedHI
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedHamiltonIvey
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
@@ -15,7 +15,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem crossingTracedHI_no
+theorem isTracedRegion_of_scalar_bound_and_no_capWindowPoint
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -115,7 +115,7 @@ theorem crossingTracedHI_no
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A := by positivity
     linarith
   obtain ⟨Rrad, -, m₀, -, ζ₀, δ₀, hζ₀, -, hδ₀, hB5⟩ := hB5 Dcap hDs
-  have hev := persistence_inputs_eventually_lateHI hqcan hpar hscale hbirthA
+  have hev := persistence_inputs_eventually_lateHamiltonIvey hqcan hpar hscale hbirthA
   have hDev : ∀ᶠ n : ℕ in atTop, Dcap ≤ D n := by
     obtain ⟨N, hN⟩ := exists_nat_ge Dcap
     filter_upwards [eventually_ge_atTop N] with n hn
@@ -171,7 +171,7 @@ theorem crossingTracedHI_no
       (by rw [hDcap]; linarith) with htr | hcw
   · rw [mul_assoc]
     exact htr
-  · obtain ⟨j, hj, hl, B, b, x, hx, hxn, hage⟩ := lateCWP_of_extendHorizon (H n) (records n)
+  · obtain ⟨j, hj, hl, B, b, x, hx, hxn, hage⟩ := exists_lateCapWindowPoint_of_extendHorizon (H n) (records n)
       ((hend n) ▸ (hat n).le) ((G n).closedPrefix (t n) (hat n) (hts n)) (hGi n) hlast hŷ hcw
     exact absurd ⟨j, hj, hl, B, b, x, hx, by linarith, hage.trans (mul_le_mul_of_nonneg_right hθn
       (inv_nonneg.mpr ((records n j hj).static b).neck.scale_pos.le))⟩ (hnot n)

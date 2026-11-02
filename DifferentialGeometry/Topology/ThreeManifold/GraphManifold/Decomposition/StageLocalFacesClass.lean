@@ -13,12 +13,12 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+  {D : CutChoice A}
 
-namespace StageCutRows74
+namespace CutRows
 
-variable (R : StageCutRows74 A D)
+variable (R : CutRows A D)
 
 theorem exists_rimBase_of_mem_vertical (rimBase : R.edge.Base → R.circle.Base)
     (hrim : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c))
@@ -33,7 +33,7 @@ theorem exists_rimBase_of_mem_vertical (rimBase : R.edge.Base → R.circle.Base)
   subst hy
   exact ⟨R.edge.proj z, hz1, hy₁.symm.trans hy₂⟩
 
-theorem frontier_classification (F : JunctionFaceFacts74 A D R)
+theorem frontier_classification (F : JunctionFaceFacts A D R)
     (rimBase : R.edge.Base → R.circle.Base)
     (hrim : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c))
     (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical) (hsub : D.edgeSet ⊆ D.M₂)
@@ -52,7 +52,7 @@ theorem frontier_classification (F : JunctionFaceFacts74 A D R)
   obtain ⟨x, hxc, hxi⟩ := R.exists_frontier_fibre_point hc
   have hxM3 : x ∈ D.M₃ := hfibM hxc
   by_cases hfr : x ∈ frontier D.M₂
-  · have hbd : x ∈ R.slimPieces.boundaryM2 := by rw [← F.frontier_M2]; exact hfr
+  · have hbd : x ∈ R.slimPieces.residualBoundary := by rw [← F.frontier_M2]; exact hfr
     obtain ⟨Fl, hFl⟩ := mem_iUnion.1 hbd
     by_cases hnoE : ∀ y ∈ R.circle.fibre c, y ∉ D.edgeSet
     · exact Or.inr (Or.inr ⟨x, Fl, hxc, hFl, hnoE⟩)
@@ -82,6 +82,6 @@ theorem frontier_classification (F : JunctionFaceFacts74 A D R)
     · exact Or.inr (Or.inl ⟨⟨c', hnf⟩, hcc'⟩)
     · exact Or.inl ⟨c', hc', hnf, hcc'⟩
 
-end StageCutRows74
+end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

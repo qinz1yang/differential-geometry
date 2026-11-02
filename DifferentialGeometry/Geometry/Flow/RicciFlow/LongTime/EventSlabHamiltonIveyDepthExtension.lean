@@ -24,7 +24,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem exists_subseq_htraced_extendAt_lateHI_cond
+theorem exists_subsequence_traced_extension_late_hamilton_ivey
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -148,10 +148,10 @@ theorem exists_subseq_htraced_extendAt_lateHI_cond
     rw [hRn n]
     linarith [hqR n]
   exact _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_subseq_forall_depthExtendable_bcadC Hs ts ys R hR hRlim
-    (hsurvive_of_extendAt_lateHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
+    (isTracedRegion_of_extendAt_lateHamiltonIvey hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
       hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)
     (hanchor0_of_extendAt hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
-    (hextend_of_extendAt_lateHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
+    (depthExtendable_of_extendAt_lateHamiltonIvey hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
       hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)
     hr₀ hw hseed hκ ρnc hradii hkappa hphi
     (hpinch_of_extendAt_win hend hGi hat hts hpinch hT₀ Hs ts ys R hHs hts' hRn)
@@ -177,7 +177,7 @@ private theorem scalar_eq_of_eventPrefix_P6CDH (K : RetainedCoreHistory.{u}) (j 
   rw [hττ]
   exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
-theorem false_of_selection_eventSlab_lateHI_prefix_cond :
+theorem false_of_event_slab_selection_late_hamilton_ivey_prefix_depth_extension :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -359,7 +359,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_cond :
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_cond
+  obtain ⟨ψ, hψ, hall⟩ := exists_subsequence_traced_extension_late_hamilton_ivey
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI

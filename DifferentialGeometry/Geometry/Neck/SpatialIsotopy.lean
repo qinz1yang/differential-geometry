@@ -28,13 +28,13 @@ theorem exists_spatial_neck_center_graph_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧
             (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) ∧
             ∀ q, nk₁.map (q, h q) = nk₀.map (η q, 0) := by
   obtain ⟨eta₀, C, heta₀, _, hC, hvalue⟩ := exists_spatial_neck_anchored_overlap_estimates.{u}
@@ -91,20 +91,20 @@ theorem exists_spatial_neck_center_isotopy_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧
             let H := fun x : ℝ × Sphere 2 => nk₁.map (x.2, (1 - x.1) * h x.2)
-            ContMDiffOn (𝓘(ℝ).prod I2) I3 ∞ H (Icc (0 : ℝ) 1 ×ˢ univ) ∧
+            ContMDiffOn (𝓘(ℝ).prod SphereModel) ThreeSpaceModel ∞ H (Icc (0 : ℝ) 1 ×ˢ univ) ∧
             (∀ q, H (0, q) = nk₀.map (η q, 0)) ∧
             (∀ q, H (1, q) = nk₁.map (q, 0)) ∧
             (∀ s ∈ Icc (0 : ℝ) 1, _root_.Topology.IsEmbedding (fun q => H (s, q))) ∧
             (∀ s ∈ Icc (0 : ℝ) 1, ∀ q,
-              Function.Injective (mfderiv I2 I3 (fun q => H (s, q)) q)) ∧
+              Function.Injective (mfderiv SphereModel ThreeSpaceModel (fun q => H (s, q)) q)) ∧
             ∀ x ∈ Icc (0 : ℝ) 1 ×ˢ univ,
               H x ∈ nk₁.map '' (univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) := by
   obtain ⟨eta, heta, hgraph⟩ := exists_spatial_neck_center_graph_tolerance.{u}
@@ -157,8 +157,8 @@ theorem exists_spatial_neck_center_isotopy_tolerance :
     exact h
 
 private theorem SpatialNeck.continuous_center_sphere
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
     Continuous (fun q : Sphere 2 => nk.map (q, 0)) := by
   apply nk.map.contMDiffOn_toFun.continuousOn.comp_continuous
     (continuous_id.prodMk continuous_const)
@@ -169,12 +169,12 @@ theorem exists_spatial_neck_center_homotopy_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
-          ∃ η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+          ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
             (⟨fun q => nk₀.map (η q, 0),
               nk₀.continuous_center_sphere.comp η.continuous⟩ : C(Sphere 2, M)).Homotopic
                 ⟨fun q => nk₁.map (q, 0), nk₁.continuous_center_sphere⟩ := by
@@ -193,8 +193,8 @@ theorem exists_spatial_neck_center_homotopy_tolerance :
     (fun x => ⟨x.1.property, mem_univ _⟩)
 
 private theorem SpatialNeck.center_mem_buffer
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (q : Sphere 2) :
     nk.map (q, 0) ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) := by
   have hlen : (1 : ℝ) < eps⁻¹ :=
@@ -206,12 +206,12 @@ theorem exists_spatial_neck_centers_homotopic_in_region :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (C U : Set M), IsPreconnected C →
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (C U : Set M), IsPreconnected C →
           ∀ (neck : ∀ p ∈ C, SpatialNeck g eps p),
           (∀ p (hp : p ∈ C), (neck p hp).map ''
             (univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) ⊆ U) →
-          ∀ a b : C, ∃ η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+          ∀ a b : C, ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
             ∃ H : ContinuousMap.Homotopy
               (⟨fun q => (neck a a.property).map (η q, 0),
                 (neck a a.property).continuous_center_sphere.comp η.continuous⟩ : C(Sphere 2, M))
@@ -226,7 +226,7 @@ theorem exists_spatial_neck_centers_homotopic_in_region :
   have hstep (a b : C)
       (hinter : ((neck a a.property).map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
         (neck b b.property).map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty) :
-      ∃ η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+      ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
         ∃ H : ContinuousMap.Homotopy ((f a).comp ⟨η, η.continuous⟩) (f b), ∀ x, H x ∈ U := by
     obtain ⟨η, h, _, hH, hzero, hone, _, _, hmem⟩ :=
       hiso eps heps M g a b (neck a a.property) (neck b b.property) hinter
@@ -241,12 +241,12 @@ theorem exists_spatial_neck_centers_homotopic_in_region :
   obtain ⟨n, p, hfirst, hlast, _, hmeet, _⟩ :=
     exists_spatial_neck_chain_with_disjoint_nonadjacent_slabs g hC neck a b
   have hind (k : ℕ) (hk : k ≤ n) :
-      ∃ η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+      ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
         ∃ H : ContinuousMap.Homotopy ((f (p 0)).comp ⟨η, η.continuous⟩)
           (f (p ⟨k, by omega⟩)), ∀ x, H x ∈ U := by
     induction k with
     | zero =>
-      exact ⟨Diffeomorph.refl I2 (Sphere 2) ∞, ContinuousMap.Homotopy.refl (f (p 0)),
+      exact ⟨Diffeomorph.refl SphereModel (Sphere 2) ∞, ContinuousMap.Homotopy.refl (f (p 0)),
         fun x => hbuffer (p 0) (p 0).property ((neck (p 0) (p 0).property).center_mem_buffer x.2)⟩
     | succ k ih =>
       obtain ⟨η, H, hH⟩ := ih (by omega)
@@ -271,10 +271,10 @@ theorem exists_spatial_neck_centers_homotopic_of_preconnected :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (C : Set M), IsPreconnected C →
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (C : Set M), IsPreconnected C →
           ∀ (neck : ∀ p ∈ C, SpatialNeck g eps p) (a b : C),
-          ∃ η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+          ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
             (⟨fun q => (neck a a.property).map (η q, 0),
               (neck a a.property).continuous_center_sphere.comp η.continuous⟩ :
                 C(Sphere 2, M)).Homotopic

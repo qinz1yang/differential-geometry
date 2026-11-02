@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreA1Seq
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorVolumeComparison
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 

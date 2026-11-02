@@ -48,7 +48,7 @@ theorem connectionDifferenceQuad_telescope (g₀ g₁ g₁' : SmoothRiemannianMe
   rw [quadTerm_split (I := I) g₀ g₁ g₁' x
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p q)
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x p q) r]
-  rw [connectionDifference_endpoint_cocycle (I := I) g₀ g₁ g₁' x p q]
+  rw [connectionDifference_cocycle (I := I) g₀ g₁ g₁' x p q]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in

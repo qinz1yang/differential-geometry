@@ -136,8 +136,8 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
   have hRyZ := hyz.symm ▸ hRy
   clear hgradBirth hRy
   set C2 := max Cw (Cgrad : ℝ) with hC2def
-  have hgradY : ∀ w : TangentSpace I3 (Ξ z).val.val,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric (H.time k)))
+  have hgradY : ∀ w : TangentSpace ThreeSpaceModel (Ξ z).val.val,
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric (H.time k)))
         (Ξ z).val.val w)| ≤
         C2 * metricScalarAt (Gk.flow.base.metric (H.time k)) (Ξ z).val.val *
           Real.sqrt (metricScalarAt (Gk.flow.base.metric (H.time k)) (Ξ z).val.val) *
@@ -149,7 +149,7 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
     all_goals first | exact le_max_right _ _ | exact le_rfl
   have hgS := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
     (Gk.flow.base.metric (H.time k)) (fun w => (Ξ w).val.val) hΦ hq z hgradY
-  have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace I3 v),
+  have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace ThreeSpaceModel v),
       (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow D)).inner v w w ≤
         (S.base.metric T).inner v w w := fun v w =>
     (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ v
@@ -174,12 +174,12 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
       (Gk.flow.base.metric (H.time k))) (fun w => (Ξ w).val.val) hΦ) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hST]
-    have hgS' : ∀ v : TangentSpace I3 z,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
+    have hgS' : ∀ v : TangentSpace ThreeSpaceModel z,
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
           C2 * S.scalar T z * Real.sqrt (S.scalar T z) *
             Real.sqrt ((S.base.metric T).inner z v v) := by
-      change ∀ v : TangentSpace I3 z,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
+      change ∀ v : TangentSpace ThreeSpaceModel z,
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
           C2 * metricScalarAt (S.base.metric T) z *
             Real.sqrt (metricScalarAt (S.base.metric T) z) *
             Real.sqrt ((S.base.metric T).inner z v v)

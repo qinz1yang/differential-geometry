@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
 import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
 
 set_option autoImplicit false
 
@@ -35,7 +35,7 @@ theorem patch_right_limit {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hk1 : p.first ≤ k := (p.stages ta haI).1
   have hk2 : k ≤ p.last := (p.stages ta haI).2
   let Φ : ℝ × H.Carrier → (Hn.stage k).Carrier := fun z =>
-    survivorCM Hn p.first p.last p.ordered k hk1 hk2 (p.map z)
+    backwardSurvivorContinuousMap Hn p.first p.last p.ordered k hk1 hk2 (p.map z)
   have hΦ : ∀ (t : ℝ) (ht : t ∈ Ioo p.a p.b) (hTt : T₀ ≤ t), a ≤ t → t < a + δ →
       ∀ x ∈ p.neighborhood, HEq (Φ (t, x)) (f t hTt x) := by
     intro t ht hTt hat htδ x hx
@@ -48,7 +48,7 @@ theorem patch_right_limit {P : OrientedThreeStage.{u}} {g : P.Metric}
       (p.neighborhood.isOpen.mem_nhds p.mem_neighborhood)
   have hmapc : ContinuousAt p.map (a, y) := p.smooth.continuousOn.continuousAt hU
   have hΦc : ContinuousAt Φ (a, y) :=
-    (survivorCM Hn p.first p.last p.ordered k hk1 hk2).continuous.continuousAt.comp hmapc
+    (backwardSurvivorContinuousMap Hn p.first p.last p.ordered k hk1 hk2).continuous.continuousAt.comp hmapc
   have hlimΦ : Tendsto (fun n => Φ (ts n, xs n)) atTop (𝓝 (Φ (a, y))) :=
     hΦc.tendsto.comp (hts.prodMk_nhds hxs)
   have hstage : Hn.stage k = Q :=
@@ -138,7 +138,7 @@ theorem cover_event {P : OrientedThreeStage.{u}} {g : P.Metric}
       (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t)
     (hck : ∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-        ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t)
+        scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t)
     (hpatch : ∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
       Nonempty (PersistentModelPatch F (model i) (start i) (α i)
         (sourceSlice (Ω i)) (map i) t x))

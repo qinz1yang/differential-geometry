@@ -15,7 +15,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem enhancedSurgeryProfile_of_gaps_and_collar_with_extendedCeilings (P : OrientedThreeStage.{u})
     (g : P.Metric)
@@ -49,8 +49,8 @@ theorem enhancedSurgeryProfile_of_gaps_and_collar_with_extendedCeilings (P : Ori
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} extendedFirstCeilingTerm.{u} Γ)
-          (C2P6.{u} extendedSecondCeilingTerm.{u} Γ) (extendedTimeCeiling.{u} Γ) →
+        CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ)
+          (secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ) (extendedTimeCeiling.{u} Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hp :
       ∃ εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ,
@@ -68,9 +68,9 @@ theorem enhancedSurgeryProfile_of_gaps_and_collar_with_extendedCeilings (P : Ori
         pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
         2 ≤ pB.modelOrder → collarAdmitsAllOrders.{u} pB.fixed.collarLength
           pB.fixed.collar_pos →
-        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} extendedFirstCeilingTerm.{u} Γ)
-          (C2P6.{u} extendedSecondCeilingTerm.{u} Γ) (extendedTimeCeiling.{u} Γ)) :
-    A12EnhancedFullConclusion P g :=
+        CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ)
+          (secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ) (extendedTimeCeiling.{u} Γ)) :
+    enhancedSurgeryFullExistence P g :=
   a12EnhancedFull_of_gaps_v8Collar P g extendedFirstCeilingTerm.{u} extendedSecondCeilingTerm.{u}
     extendedTimeCeiling.{u} Rn mn hspine hp
 end DifferentialGeometry.RicciFlow.LongTime

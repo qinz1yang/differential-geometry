@@ -107,7 +107,7 @@ theorem ckErr_metric_change (gA gB : SmoothRiemannianMetric (𝓡 3) N) {cA cB :
       metricDerivNorm (I := 𝓡 3) r (pullbackRestrict H₁ (scaleMetric cA hcA gA) f U hF hinj)
         (H₁.metric.restrictOpen U) (H₁.metric.restrictOpen U) y ≤ δ := by
     intro y r hr
-    rw [← ckErr_S45_eq_metricDerivNorm H₁ gA cA hcA f U hF hinj r y]
+    rw [← metricPullbackError_eq_metricDerivNorm H₁ gA cA hcA f U hF hinj r y]
     exact hA r hr y y.2
   have h2 : ∀ y : U, ∀ r : ℕ, r ≤ p →
       metricDerivNorm (I := 𝓡 3) r (pullbackRestrict H₁ (scaleMetric cB hcB gB) f U hF hinj)
@@ -118,7 +118,7 @@ theorem ckErr_metric_change (gA gB : SmoothRiemannianMetric (𝓡 3) N) {cA cB :
       metricDerivNorm_restrictOpen]
     exact hN _ r hr
   have key := habs _ _ _ h1 h2 ⟨x, hx⟩ j hj
-  rw [ckErr_S45_eq_metricDerivNorm H₁ gB cB hcB f U hF hinj j ⟨x, hx⟩]
+  rw [metricPullbackError_eq_metricDerivNorm H₁ gB cB hcB f U hF hinj j ⟨x, hx⟩]
   exact key
 
 end Core
@@ -218,7 +218,7 @@ theorem ckTransfer (O : ObservationTower P g) :
       metricDerivNorm (I := 𝓡 3) j gS gT gT y ≤ min δ (δ3 / 2) := by
     intro y j hj
     have := hsmall s hts (by linarith) y j hj
-    rwa [normFamily_S50_of_pos Q G hs0, normFamily_S50_of_pos Q G ht] at this
+    rwa [normFamily_of_pos Q G hs0, normFamily_of_pos Q G ht] at this
   have hbwd : ∀ y : Q.Carrier, ∀ j : ℕ, j ≤ p → metricDerivNorm (I := 𝓡 3) j gT gS gS y ≤ δ := by
     intro y j hj
     exact (h3 gS gS gT (fun z i _ => by rw [metricDerivNorm_self]; exact hδ3)

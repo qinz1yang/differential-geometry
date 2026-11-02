@@ -89,30 +89,30 @@ lemma single_factor_mul_compositionGrid_le
   rw [Finset.mem_range]
   omega
 
-noncomputable def recGridCSComp (A : ℝ) (B : ℕ → ℝ) : ℕ → ℝ × ℝ
+noncomputable def compositionGridComparison (A : ℝ) (B : ℕ → ℝ) : ℕ → ℝ × ℝ
   | 0 => (A, A)
-  | (n + 1) => let p := recGridCSComp A B n; (B n * p.2, p.2 + B n * p.2)
+  | (n + 1) => let p := Combinatorics.compositionGridComparison A B n; (B n * p.2, p.2 + B n * p.2)
 
-lemma recGridCSComp_snd_eq (A : ℝ) (B : ℕ → ℝ) :
-    ∀ i, (recGridCSComp A B i).2 = ∑ k ∈ Finset.range (i + 1), (recGridCSComp A B k).1 := by
+lemma compositionGridComparison_snd_eq (A : ℝ) (B : ℕ → ℝ) :
+    ∀ i, (compositionGridComparison A B i).2 = ∑ k ∈ Finset.range (i + 1), (compositionGridComparison A B k).1 := by
   intro i
   induction i with
   | zero => rw [Finset.sum_range_one]; rfl
   | succ n ih =>
     rw [Finset.sum_range_succ, ← ih]
-    change (recGridCSComp A B n).2 + B n * (recGridCSComp A B n).2 =
-      (recGridCSComp A B n).2 + (recGridCSComp A B (n + 1)).1
-    rw [recGridCSComp]
+    change (compositionGridComparison A B n).2 + B n * (compositionGridComparison A B n).2 =
+      (compositionGridComparison A B n).2 + (compositionGridComparison A B (n + 1)).1
+    rw [compositionGridComparison]
 
-lemma recGridCSComp_nonneg (A : ℝ) (B : ℕ → ℝ) (hA : 0 ≤ A) (hB : ∀ m, 0 ≤ B m) :
-    ∀ i, 0 ≤ (recGridCSComp A B i).1 ∧ 0 ≤ (recGridCSComp A B i).2 := by
+lemma compositionGridComparison_nonneg (A : ℝ) (B : ℕ → ℝ) (hA : 0 ≤ A) (hB : ∀ m, 0 ≤ B m) :
+    ∀ i, 0 ≤ (compositionGridComparison A B i).1 ∧ 0 ≤ (compositionGridComparison A B i).2 := by
   intro i
   induction i with
   | zero => exact ⟨hA, hA⟩
   | succ n ih =>
     refine ⟨?_, ?_⟩ <;>
       · show 0 ≤ _
-        rw [recGridCSComp]
+        rw [compositionGridComparison]
         first
         | exact mul_nonneg (hB n) ih.2
         | exact add_nonneg ih.2 (mul_nonneg (hB n) ih.2)
@@ -123,45 +123,45 @@ theorem compositionGrid_convolution_bound
     (hbase : a 0 ≤ A)
     (hstep : ∀ m, a (m + 1) ≤
       B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k) :
-    ∀ i, a i ≤ (recGridCSComp A B i).1 * compositionGrid b i := by
+    ∀ i, a i ≤ (compositionGridComparison A B i).1 * compositionGrid b i := by
   intro i
   induction i using Nat.strong_induction_on with
   | _ i ih =>
     match i with
     | 0 =>
       rw [compositionGrid_zero, mul_one]
-      change a 0 ≤ (recGridCSComp A B 0).1
-      rw [recGridCSComp]; exact hbase
+      change a 0 ≤ (compositionGridComparison A B 0).1
+      rw [compositionGridComparison]; exact hbase
     | (m + 1) =>
       refine (hstep m).trans ?_
       have hkey : ∀ k ∈ Finset.range (m + 1),
           b ((m - k) + 1) * a k ≤
-            (recGridCSComp A B k).1 * compositionGrid b (m + 1) := by
+            (compositionGridComparison A B k).1 * compositionGrid b (m + 1) := by
         intro k hk
         rw [Finset.mem_range] at hk
-        have hIH : a k ≤ (recGridCSComp A B k).1 * compositionGrid b k := ih k (by omega)
-        have hCk_nn : 0 ≤ (recGridCSComp A B k).1 := (recGridCSComp_nonneg A B hA hB k).1
+        have hIH : a k ≤ (compositionGridComparison A B k).1 * compositionGrid b k := ih k (by omega)
+        have hCk_nn : 0 ≤ (compositionGridComparison A B k).1 := (compositionGridComparison_nonneg A B hA hB k).1
         calc b ((m - k) + 1) * a k
-            ≤ b ((m - k) + 1) * ((recGridCSComp A B k).1 * compositionGrid b k) :=
+            ≤ b ((m - k) + 1) * ((compositionGridComparison A B k).1 * compositionGrid b k) :=
               mul_le_mul_of_nonneg_left hIH (hb _)
-          _ = (recGridCSComp A B k).1 * (b ((m - k) + 1) * compositionGrid b k) := by ring
-          _ ≤ (recGridCSComp A B k).1 *
+          _ = (compositionGridComparison A B k).1 * (b ((m - k) + 1) * compositionGrid b k) := by ring
+          _ ≤ (compositionGridComparison A B k).1 *
                 compositionGrid b (k + ((m - k) + 1)) :=
               mul_le_mul_of_nonneg_left
                 (single_factor_mul_compositionGrid_le b hb k ((m - k) + 1)
                   (by omega)) hCk_nn
-          _ = (recGridCSComp A B k).1 * compositionGrid b (m + 1) := by
+          _ = (compositionGridComparison A B k).1 * compositionGrid b (m + 1) := by
               rw [show k + ((m - k) + 1) = m + 1 from by omega]
       calc B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k
           ≤ B m * ∑ k ∈ Finset.range (m + 1),
-              (recGridCSComp A B k).1 * compositionGrid b (m + 1) :=
+              (compositionGridComparison A B k).1 * compositionGrid b (m + 1) :=
             mul_le_mul_of_nonneg_left (Finset.sum_le_sum hkey) (hB m)
-        _ = B m * ((∑ k ∈ Finset.range (m + 1), (recGridCSComp A B k).1) *
+        _ = B m * ((∑ k ∈ Finset.range (m + 1), (compositionGridComparison A B k).1) *
               compositionGrid b (m + 1)) := by rw [← Finset.sum_mul]
-        _ = (recGridCSComp A B (m + 1)).1 * compositionGrid b (m + 1) := by
-            rw [← recGridCSComp_snd_eq A B m]
-            show B m * ((recGridCSComp A B m).2 * compositionGrid b (m + 1)) = _
-            rw [recGridCSComp]; ring
+        _ = (compositionGridComparison A B (m + 1)).1 * compositionGrid b (m + 1) := by
+            rw [← compositionGridComparison_snd_eq A B m]
+            show B m * ((compositionGridComparison A B m).2 * compositionGrid b (m + 1)) = _
+            rw [compositionGridComparison]; ring
 
 
 noncomputable def compositionGridCount (i : ℕ) : ℝ :=
@@ -257,7 +257,7 @@ theorem le_compositionGrid_of_convolution_le
     (hstep : ∀ m, a (m + 1) ≤
       B m * ∑ k ∈ Finset.range (m + 1), b (m - k + 1) * a k) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧ ∀ i, a i ≤ C i * compositionGrid b i :=
-  ⟨fun i => (recGridCSComp A B i).1, fun i => (recGridCSComp_nonneg A B hA hB i).1,
+  ⟨fun i => (compositionGridComparison A B i).1, fun i => (compositionGridComparison_nonneg A B hA hB i).1,
     compositionGrid_convolution_bound b hb a A hA B hB h0 hstep⟩
 
 end Combinatorics

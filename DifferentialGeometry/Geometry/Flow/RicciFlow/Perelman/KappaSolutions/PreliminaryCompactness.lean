@@ -24,22 +24,22 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 private local instance preliminaryCompactnessC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 F.M :=
-  IsManifold.of_le (I := I3) (M := F.M) (n := ∞) (by decide)
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
+  IsManifold.of_le (I := ThreeSpaceModel) (M := F.M) (n := ∞) (by decide)
 
 theorem exists_preliminary_klim_compactness
-    (X : PointedFlowSeq.{u, 0, 0} (I := I3))
+    (X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel))
     (hD : X.D = ancientTimeInterval) {κ : ℝ}
-    (hsource : ∀ i, KLim (I := I3) κ (X.term i))
-    (hbase : ∀ i, PointedFlowScalarAtBase (I := I3) (X.term i) 1) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := I3) X.D) (phi : ℕ → ℕ),
+    (hsource : ∀ i, KLim (I := ThreeSpaceModel) κ (X.term i))
+    (hbase : ∀ i, PointedFlowScalarAtBase (I := ThreeSpaceModel) (X.term i) 1) :
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ Phi : PointedCGHMaps (I := I3) X (L.atTime (I := I3) 0) phi,
-        KLim (I := I3) κ L ∧ PointedFlowScalarAtBase (I := I3) L 1 ∧
+      ∃ Phi : PointedCGHMaps (I := ThreeSpaceModel) X (L.atTime (I := ThreeSpaceModel) 0) phi,
+        KLim (I := ThreeSpaceModel) κ L ∧ PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
         (∀ t : ℝ, t ≤ 0 →
-          ∃ C : MetricConvergenceData (I := I3) (Phi.atTime (L := L) t),
+          ∃ C : MetricConvergenceData (I := ThreeSpaceModel) (Phi.atTime (L := L) t),
             ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-              (I := I3) (Phi.atTime (L := L) t) k) ∧
+              (I := ThreeSpaceModel) (Phi.atTime (L := L) t) k) ∧
         ∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
             Nonempty (MetricComparisonOn

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Pinch
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 
 set_option autoImplicit false
 noncomputable section

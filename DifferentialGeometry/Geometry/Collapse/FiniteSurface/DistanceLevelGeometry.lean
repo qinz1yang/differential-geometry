@@ -83,7 +83,7 @@ theorem exists_outward_field_of_farPoint
       rwa [dist_comm] at h
     exact inner_neg_lt_of_farPoint_band g hr hnorm hsec hδ hδ' hq0 hqnn hdist hdense hx'.1 hx'.2
       (hv x) hu
-  exact exists_endpoint_band_field g hr hnorm isClosed_singleton (singleton_nonempty z₀) hA
+  exact exists_outward_band_field g hr hnorm isClosed_singleton (singleton_nonempty z₀) hA
     (by norm_num) ⟨by norm_num, by norm_num⟩ subset_rfl (fun x => (-(v x : E) : E)) hwunit hwout
 
 theorem frontier_closedBall_eq_sphere_of_farPoint

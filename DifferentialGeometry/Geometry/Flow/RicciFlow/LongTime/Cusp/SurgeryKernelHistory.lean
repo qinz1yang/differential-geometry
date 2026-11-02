@@ -22,9 +22,9 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
 
 theorem kernel_survivor_step (i : Fin H.eventCount) (hf : first ≤ i.castSucc)
     (hl : i.succ ≤ last) :
-    (FundamentalGroup.map ((survivorCM H first last hle i.castSucc hf
+    (FundamentalGroup.map ((backwardSurvivorContinuousMap H first last hle i.castSucc hf
         (i.castSucc_lt_succ.le.trans hl)).comp q) x).ker =
-    (FundamentalGroup.map ((survivorCM H first last hle i.succ
+    (FundamentalGroup.map ((backwardSurvivorContinuousMap H first last hle i.succ
         (hf.trans i.castSucc_lt_succ.le) hl).comp q) x).ker := by
   apply kernel_eq_of_regularCrossing (H.event i)
   intro y
@@ -32,12 +32,12 @@ theorem kernel_survivor_step (i : Fin H.eventCount) (hf : first ≤ i.castSucc)
 
 theorem kernel_survivor_indep (j j' : Fin (H.eventCount + 1)) (hj : first ≤ j) (hjl : j ≤ last)
     (hj' : first ≤ j') (hjl' : j' ≤ last) :
-    (FundamentalGroup.map ((survivorCM H first last hle j hj hjl).comp q) x).ker =
-    (FundamentalGroup.map ((survivorCM H first last hle j' hj' hjl').comp q) x).ker := by
+    (FundamentalGroup.map ((backwardSurvivorContinuousMap H first last hle j hj hjl).comp q) x).ker =
+    (FundamentalGroup.map ((backwardSurvivorContinuousMap H first last hle j' hj' hjl').comp q) x).ker := by
   have key : ∀ (j j' : Fin (H.eventCount + 1)) (hj : first ≤ j) (hjl : j ≤ last)
       (hj' : first ≤ j') (hjl' : j' ≤ last), j ≤ j' →
-      (FundamentalGroup.map ((survivorCM H first last hle j hj hjl).comp q) x).ker =
-      (FundamentalGroup.map ((survivorCM H first last hle j' hj' hjl').comp q) x).ker := by
+      (FundamentalGroup.map ((backwardSurvivorContinuousMap H first last hle j hj hjl).comp q) x).ker =
+      (FundamentalGroup.map ((backwardSurvivorContinuousMap H first last hle j' hj' hjl').comp q) x).ker := by
     intro j j'
     induction j' using Fin.induction with
     | zero =>
@@ -128,7 +128,7 @@ theorem patch_map_eq (p : PersistentModelPatch F H T₀ α domain f t₀ x₀)
         C(((F.tower.history p.n).toHistory.stage
             ((F.tower.history p.n).toHistory.activeStage (patchTime p hτ))).Carrier,
           (postStage F.observation τ).Carrier)).comp
-      ((survivorCM (F.tower.history p.n).toHistory p.first p.last p.ordered
+      ((backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first p.last p.ordered
           ((F.tower.history p.n).toHistory.activeStage (patchTime p hτ))
           (p.stages (patchTime p hτ) hτ).1 (p.stages (patchTime p hτ) hτ).2).comp
         (patchTorusMap p ι hι τ)) := by
@@ -150,7 +150,7 @@ theorem patch_kernel_const_across_events [PreconnectedSpace X]
     (FundamentalGroup.map (m s hTs) x).ker = (FundamentalGroup.map (m t hTt) x).ker := by
   have hker : ∀ τ (hτ : τ ∈ Ioo p.a p.b) (hT : T₀ ≤ τ),
       (FundamentalGroup.map (m τ hT) x).ker =
-      (FundamentalGroup.map ((survivorCM (F.tower.history p.n).toHistory p.first p.last p.ordered
+      (FundamentalGroup.map ((backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first p.last p.ordered
           ((F.tower.history p.n).toHistory.activeStage (patchTime p hτ))
           (p.stages (patchTime p hτ) hτ).1 (p.stages (patchTime p hτ) hτ).2).comp
         (patchTorusMap p ι hι τ)) x).ker := by

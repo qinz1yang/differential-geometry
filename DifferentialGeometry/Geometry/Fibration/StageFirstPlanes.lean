@@ -62,10 +62,10 @@ theorem pruned_explicit
       V vs ζ Λz)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4)
     {eg : ℝ} (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
-    (Φ : ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
-    (hTG : tcpTG P eg Φ
+    (hTG : tangentGraphApproximation P eg Φ
       (cgpCircleCoord P.toLocalChartFamily j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
     (hscale : ∀ a h, fderiv ℝ Φ a h (cgpScaleTag P.toLocalChartFamily P.zero) = 0) :
     ContDiff ℝ ∞ (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ j.1)) ∘ Φ) ∧
@@ -75,9 +75,9 @@ theorem pruned_explicit
         a‖ ≤ tcpGraphConst ∧
       ‖fderiv ℝ (fderiv ℝ (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
         (ρ j.1)) ∘ Φ)) a‖ ≤ tcpGraphConst) ∧
-    tcpTG P eg (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ j.1)) ∘ Φ)
+    tangentGraphApproximation P eg (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ j.1)) ∘ Φ)
       (cgpCircleCoord P.toLocalChartFamily j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1 ∧
-    (∀ a : CGPMarkerIndex P.toLocalChartFamily,
+    (∀ a : RetainedMarkerIndex P.toLocalChartFamily,
       ρ (cgpMarkerCentre P.toLocalChartFamily a) ≤ ρ j.1 / 2 → ∀ u v,
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         (fderiv ℝ (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ j.1)) ∘ Φ)
@@ -87,7 +87,7 @@ theorem pruned_explicit
         u v) = 0 := by
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
   have hd : Differentiable ℝ Φ := hsm.differentiable (by simp)
-  set Kp := blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+  set Kp := blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
     (firstKeepTags P.toLocalChartFamily P.zero (ρ j.1)) with hKp
   set η := cgpCircleCoord P.toLocalChartFamily j.1 ((Set.Finite.mem_toFinset _).mp j.2) with hη
   have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) := fun u => by
@@ -137,67 +137,67 @@ theorem explicit_point
     {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
     (hegΓ : eg < Γ * sg / 100) (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
-    (Φ : ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
-    (hTG : tcpTG P eg Φ
+    (hTG : tangentGraphApproximation P eg Φ
       (cgpCircleCoord P.toLocalChartFamily j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+    (hprune : ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
       ρ (cgpMarkerCentre P.toLocalChartFamily a) ≤ ρ j.1 / 2 → ∀ u v,
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) (fderiv ℝ Φ u v) = 0)
     (hscale : ∀ u v,
       blockMarkerCLM (cgpScaleTag P.toLocalChartFamily P.zero) (fderiv ℝ Φ u v) = 0)
     {p : X} (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖cgpCircleCoord P.toLocalChartFamily j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
-      7) {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+      7) {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpGlobalMap P.toLocalChartFamily P.zero p = x) :
     Module.finrank ℝ (LinearMap.range (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily j.1
         ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) = 2 ∧
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) = 2 ∧
       hausdorffEDist (cgpGlobalMap P.toLocalChartFamily P.zero ''
-          fc04Set P.toLocalChartFamily P.zero 8 ∩
+          circleCloudSet P.toLocalChartFamily P.zero 8 ∩
           ball x (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x / Γ))
         ((AffineSubspace.mk' x (LinearMap.range (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily
           j.1 ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
-            Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) :
+            Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
           ball x (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x / Γ)) ≤
         ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x) ∧
       (∀ q, cgpGlobalMap P.toLocalChartFamily P.zero q = x →
         tcpNormalSpec P eg (LinearMap.range (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily
           j.1 ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) j.1 q) ∧
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) j.1 q) ∧
       LinearMap.range (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily j.1
           ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ≤
-        LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ≤
+        LinearMap.ker ((blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpScaleTag P.toLocalChartFamily P.zero) :
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) ∧
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) ∧
       ∀ q, cgpGlobalMap P.toLocalChartFamily P.zero q = x →
-        ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+        ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
           ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
           LinearMap.range (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily j.1
               ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-                  BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ≤
-            LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+                  BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ≤
+            LinearMap.ker ((blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
               (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-                  BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
+                  BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   subst hpx
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
-  have hpoint := firstCloud_point P.toLocalChartPackets hΛ hΛ200 hj j rfl Φ hsm2 hown
+  have hpoint := firstCloud_point P.toLocalChartAtlas hΛ hΛ200 hj j rfl Φ hsm2 hown
     (fun a => (hb a).2) hΓ hΓ1 hsg hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
   refine ⟨hpoint.1, hpoint.2, fun q hq => ?_, ?_, fun q hq a ha => ?_⟩
-  · exact firstCloud_rank_point P.toLocalChartPackets hβ hγβ hj j rfl Φ hsm2 hown
+  · exact firstCloud_rank_point P.toLocalChartAtlas hβ hγβ hj j rfl Φ hsm2 hown
       (fun a => (hb a).1) heg1 (fun y hy hyη => (hTG y hy hyη).2) hp hηp hq
   · intro w hw
     obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hw
     rw [LinearMap.mem_ker]
     exact hscale _ u
-  have hfm := firstCloud_full_marker P.toLocalChartPackets hj j rfl hp
+  have hfm := firstCloud_full_marker P.toLocalChartAtlas hj j rfl hp
     (le_trans hηp (by norm_num)) hq
   have hsc := scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ j.1) (mem_ball.mp hfm.1) hΛ200
   have hrj := hρ j.1
@@ -219,10 +219,10 @@ theorem firstStagePlanes_of_table
     (hegΓ : eg < Γ * sg / 100)
     (hTab :
     ∀ i (hi : i ∈ P.circle.centres),
-      ∃ (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-        (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-        (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-        (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ),
+      ∃ (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+        (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+        (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+        (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ),
         (∀ a, ‖fderiv ℝ (tcpModelGraph P.toLocalChartFamily P.zero i
               (tcpListedTags P.toLocalChartFamily P.zero i) (tcpListedEdges P.toLocalChartFamily i)
               Ac cc A1 c1 Bτ cτ) a‖ ≤ tcpGraphConst ∧
@@ -247,7 +247,7 @@ theorem firstStagePlanes_of_table
   choose Acf ccf A1f c1f Bτf cτf hspec using hTab
   have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   let model : P.toLocalChartFamily.circle.finite_centres.toFinset → ℝ² →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
     fun a => tcpModelGraph P.toLocalChartFamily P.zero a.1
       (tcpListedTags P.toLocalChartFamily P.zero a.1) (tcpListedEdges P.toLocalChartFamily a.1)
       (Acf a.1 (hm a)) (ccf a.1 (hm a)) (A1f a.1 (hm a)) (c1f a.1 (hm a)) (Bτf a.1 (hm a))
@@ -266,7 +266,7 @@ theorem firstStagePlanes_of_table
           x.1 := by
     intro x
     obtain ⟨p, hp, hpx⟩ := x.2
-    have hp' : p ∈ fc04Set P.toLocalChartFamily P.zero 7 := hp
+    have hp' : p ∈ circleCloudSet P.toLocalChartFamily P.zero 7 := hp
     obtain ⟨j, hpj, hηj⟩ := hp'
     exact ⟨p, j, hpj, hηj, hpx⟩
   choose pre ref hpre using hpt
@@ -276,20 +276,20 @@ theorem firstStagePlanes_of_table
           x.1 := fun x => x.2
   choose rpre hrpre using hrp
   let D : StagePlaneData X (BlockSpace
-      (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ℝ²
+      (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ℝ²
       P.toLocalChartFamily.circle.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 0)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 0) :=
     ⟨rpre, pre, ref, model,
-      fun a => blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      fun a => blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (firstKeepTags P.toLocalChartFamily P.zero (ρ a.1)),
       fun a => cgpCircleCoord P.toLocalChartFamily a.1 (hm a)⟩
   have hDpl : ∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0),
       D.plane x = LinearMap.range (fderiv ℝ
-        (blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        (blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (firstKeepTags P.toLocalChartFamily P.zero (ρ (ref ⟨x, hx⟩).1)) ∘
           model (ref ⟨x, hx⟩))
         (cgpCircleCoord P.toLocalChartFamily (ref ⟨x, hx⟩).1 (hm (ref ⟨x, hx⟩)) (pre ⟨x, hx⟩)) :
-          ℝ² →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := fun x hx => D.plane_of_mem hx
+          ℝ² →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := fun x hx => D.plane_of_mem hx
   have hFx : ∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0),
       cgpGlobalMap P.toLocalChartFamily P.zero (pre ⟨x, hx⟩) = x := fun x hx => by
     rw [← cgpProjMap_univ P.toLocalChartFamily P.zero]
@@ -299,7 +299,7 @@ theorem firstStagePlanes_of_table
       hegΓ (ref ⟨x, hx⟩) _ (hpr (ref ⟨x, hx⟩)).1 (hpr (ref ⟨x, hx⟩)).2.1
       (hpr (ref ⟨x, hx⟩)).2.2.1 (hpr (ref ⟨x, hx⟩)).2.2.2.1 (hpr (ref ⟨x, hx⟩)).2.2.2.2.1
       (hpr (ref ⟨x, hx⟩)).2.2.2.2.2 (hpre ⟨x, hx⟩).1 (hpre ⟨x, hx⟩).2.1 (hFx x hx)
-  have hdim : ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero
+  have hdim : ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero
       7,
       Module.finrank ℝ (D.plane x) = 2 := by
     intro x hx
@@ -308,13 +308,13 @@ theorem firstStagePlanes_of_table
       exact hx
     rw [hDpl x hxS]
     exact (hpoint x hxS).1
-  have hcs : ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero
+  have hcs : ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero
       7,
       hausdorffEDist (cgpGlobalMap P.toLocalChartFamily P.zero ''
-          fc04Set P.toLocalChartFamily P.zero 8 ∩
+          circleCloudSet P.toLocalChartFamily P.zero 8 ∩
           ball x (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x / Γ))
         ((AffineSubspace.mk' x (D.plane x) : Set (BlockSpace
-            (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+            (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
           ball x (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x / Γ)) ≤
         ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x) := by
     intro x hx
@@ -323,11 +323,11 @@ theorem firstStagePlanes_of_table
       exact hx
     rw [hDpl x hxS]
     exact (hpoint x hxS).2.1
-  have hconv := first_of_tcp06 P.toLocalChartFamily P.zero D.plane hsg.le hdim hcs
+  have hconv := first_cloud_plane_field_of_rank_and_hausdorff P.toLocalChartFamily P.zero D.plane hsg.le hdim hcs
   refine ⟨{ toStagePlaneData := D
             Ac := fun a => Acf a.1 (hm a)
             cc := fun a => ccf a.1 (hm a)
-            A1 := fun a => A1f a.1 (hm a)
+            scalarLinearCoefficient := fun a => A1f a.1 (hm a)
             c1 := fun a => c1f a.1 (hm a)
             Bτ := fun a => Bτf a.1 (hm a)
             cτ := fun a => cτf a.1 (hm a)

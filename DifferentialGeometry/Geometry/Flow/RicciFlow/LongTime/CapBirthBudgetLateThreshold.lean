@@ -29,7 +29,7 @@ theorem lateLambda_of_thr (q : CutoffParameters) (hδq : Tendsto q.delta atTop (
     {τ : ℝ} (hτ : lateLambdaThr q hδq ≤ τ) : q.recenterConstant * q.delta τ ≤ 1 / 2 :=
   Classical.choose_spec (exists_lateLambda q hδq) τ hτ
 
-theorem hJ7_loc_of_kernelDeltaT {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem capBirthScaleBound_of_kernel_delta_and_late_recenter {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (hδq : Tendsto q.delta atTop (𝓝 0))
     {Cb δ₀ : ℕ → ℝ} (hδ₀Cb : ∀ n, 2 * δ₀ n ^ 2 ≤ Cb n)

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRowFacesEFE
+import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemovalEdge
 
 set_option autoImplicit false
@@ -25,8 +25,8 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -35,32 +35,32 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 section Pieces
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 abbrev edgeA
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain C.slimBs) (Δ : ℝ) : Set X :=
-  C.edgeM2 K₃ ∩ Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}
+  C.edgeCarrier K₃ ∩ Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}
 
-abbrev edgeM3
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+abbrev edgeOuterRegion
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain C.slimBs) (Δ : ℝ) : Set X :=
-  C.edgeM2 K₃ \ Subtype.val '' interior
-    (Subtype.val ⁻¹' C.edgeA K₃ Δ : Set (C.edgeM2 K₃))
+  C.edgeCarrier K₃ \ Subtype.val '' interior
+    (Subtype.val ⁻¹' C.edgeA K₃ Δ : Set (C.edgeCarrier K₃))
 
 abbrev edgePieceOver
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (Δ : ℝ) (B : Set C.edgeBaseOpens) : Set X :=
   Subtype.val '' {x : C.edgeSource | C.edgeProj x ∈ B ∧ C.edgeHeight x ≤ 4 * Δ}
 
 theorem edgePieceOver_disjoint
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     {B B' : Set C.edgeBaseOpens} (h : Disjoint B B') :
     Disjoint (C.edgePieceOver Δ B) (C.edgePieceOver Δ B') := by
   refine Set.disjoint_left.mpr fun y hy hy' => ?_
@@ -71,7 +71,7 @@ theorem edgePieceOver_disjoint
   exact Set.disjoint_left.mp h hxB hxB'
 
 theorem edgeCarrier_cover
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
     (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
@@ -82,29 +82,29 @@ theorem edgeCarrier_cover
     (hDreg : D₃.carrier ⊆ closure (Subtype.val '' interior
         (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
     (hcpt : IsCompact (C.edgeA K₃ Δ)) :
-    IsCompact (C.edgeA K₃ Δ) ∧ IsCompact (C.edgeM3 K₃ Δ) ∧
-      C.edgeM2 K₃ = C.edgeA K₃ Δ ∪ C.edgeM3 K₃ Δ ∧
-      C.edgeA K₃ Δ ∩ C.edgeM3 K₃ Δ =
+    IsCompact (C.edgeA K₃ Δ) ∧ IsCompact (C.edgeOuterRegion K₃ Δ) ∧
+      C.edgeCarrier K₃ = C.edgeA K₃ Δ ∪ C.edgeOuterRegion K₃ Δ ∧
+      C.edgeA K₃ Δ ∩ C.edgeOuterRegion K₃ Δ =
         C.edgeA K₃ Δ \ Subtype.val '' interior
-          (Subtype.val ⁻¹' C.edgeA K₃ Δ : Set (C.edgeM2 K₃)) ∧
-      C.zeroUnion ∪ C.slimPiece K₃.carrier ∪ C.edgeA K₃ Δ ∪ C.edgeM3 K₃ Δ =
+          (Subtype.val ⁻¹' C.edgeA K₃ Δ : Set (C.edgeCarrier K₃)) ∧
+      C.zeroUnion ∪ C.slimPiece K₃.carrier ∪ C.edgeA K₃ Δ ∪ C.edgeOuterRegion K₃ Δ =
         univ ∧
       Disjoint (interior C.zeroUnion) (interior (C.slimPiece K₃.carrier)) ∧
       Disjoint (interior C.zeroUnion) (interior (C.edgeA K₃ Δ)) ∧
-      Disjoint (interior C.zeroUnion) (interior (C.edgeM3 K₃ Δ)) ∧
+      Disjoint (interior C.zeroUnion) (interior (C.edgeOuterRegion K₃ Δ)) ∧
       Disjoint (interior (C.slimPiece K₃.carrier)) (interior (C.edgeA K₃ Δ)) ∧
-      Disjoint (interior (C.slimPiece K₃.carrier)) (interior (C.edgeM3 K₃ Δ)) ∧
-      Disjoint (interior (C.edgeA K₃ Δ)) (interior (C.edgeM3 K₃ Δ)) := by
+      Disjoint (interior (C.slimPiece K₃.carrier)) (interior (C.edgeOuterRegion K₃ Δ)) ∧
+      Disjoint (interior (C.edgeA K₃ Δ)) (interior (C.edgeOuterRegion K₃ Δ)) := by
   obtain ⟨-, hSeq, -, hreg, -, hcollar, -⟩ :=
     C.slim_piece_facts hεr K₃ D₃ hD hKs hKF hDreg
   have hSM : C.slimPiece K₃.carrier ⊆ (interior C.zeroUnion)ᶜ := by
     rw [hSeq]
     exact inter_subset_left
-  have hAM : C.edgeA K₃ Δ ⊆ C.edgeM2 K₃ := inter_subset_left
+  have hAM : C.edgeA K₃ Δ ⊆ C.edgeCarrier K₃ := inter_subset_left
   obtain ⟨hM₃c, hM₂, hAM₃, hcov, h1, h2, h3, h4, h5, h6⟩ :=
     DifferentialGeometry.Topology.relative_removal_third C.zeroUnion
       (C.slimPiece K₃.carrier) (C.edgeA K₃ Δ) (interior C.zeroUnion)ᶜ
-      (C.edgeM2 K₃) (C.edgeM3 K₃ Δ) rfl rfl rfl hSM hreg hcollar hAM
+      (C.edgeCarrier K₃) (C.edgeOuterRegion K₃ Δ) rfl rfl rfl hSM hreg hcollar hAM
   exact ⟨hcpt, hM₃c.isCompact, hM₂, hAM₃, hcov, h1, h2, h3, h4, h5, h6⟩
 
 private theorem componentFamilies_cover_FD4
@@ -151,8 +151,8 @@ private theorem image_family_cover_FD4
       exact ⟨x, ⟨hB.symm ▸ Or.inr (mem_iUnion.mpr ⟨j, hxB⟩), hxq⟩, rfl⟩
 
 theorem edge_pieces
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (A : SmoothStageBasesOn74 C.toChain)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (A : SmoothStageBasis C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -228,6 +228,6 @@ theorem edge_pieces
 
 end Pieces
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleNesting
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsFromIntervals
 
 set_option autoImplicit false
 
@@ -54,11 +54,11 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
     Λz θ W g δn n B oM} {D : BoundaryAugmentedData S (actualSlots S)} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+  {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
 namespace CompactSlimChoice
 
-theorem remainder_saturated (WF : BoundaryWholeFiberSpecV2b C Bs)
+theorem remainder_saturated (WF : BoundarySmoothWholeFiberSpec C Bs)
     (Z : BoundaryZeroDomains C Bs) (Kc : CompactSlimChoice Bs)
     (hX1 : Kc.remainder ⊆ Bs.source 0) :
     Bs.source 0 ∩ C.stageMap 0 ⁻¹' (C.stageMap 0 '' Kc.remainder) ⊆ Kc.remainder := by

@@ -181,7 +181,7 @@ theorem hnc_window_of_fresh_seq {K : ℕ → RetainedCoreHistory.{u}}
       (hkappaS_of_fresh_seq hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistW)
 
-theorem sliceBCBD_kernel_fresh_theta_ev_seq
+theorem event_scalar_comparison_of_thetaSeparatedNeckScales
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -392,7 +392,7 @@ theorem sliceBCBD_kernel_fresh_theta_ev_seq
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-theorem sliceBCBD_kernel_fresh_sep_seq
+theorem event_scalar_comparison_of_separatedNeckScales
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -560,7 +560,7 @@ theorem sliceBCBD_kernel_fresh_sep_seq
     have hC := hc i hi hl A b h3
     have hP := hsep4 n i hi b hl h3
     linarith
-  exact ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_seq (hεcone := hεcone) (hC20 := hC20)
+  exact ObservedHistory.event_scalar_comparison_of_thetaSeparatedNeckScales (hεcone := hεcone) (hC20 := hC20)
     (hphi := hphi) (hθ₀ := hθ₀) (hjt := hjt) (htj := htj) (hcanK := hcanK) (hacc := hacc)
     (hrad := fun n => le_trans (by linarith) (hrad2 n)) (hord := hord) (hpinchK0 := hpinchK0)
     (hnotK := hnotKev) (Kh := fun n => (K n).toHistory) (hKh := rfl) (σ := σ) (hσ := hσ) (y := y)

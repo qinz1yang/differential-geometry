@@ -48,8 +48,8 @@ theorem outerTwoLevelTime :
       (∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).delta t ∧
         q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).neckRadius t) →
       ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
-      C1 = DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ →
-      C2 = DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ →
+      C1 = DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Γ.Ctime ≤ Ctime → (DifferentialGeometry.RicciFlow.LongTime.p6CoarseC.{u} ε).toNNReal ≤ Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -308,8 +308,8 @@ theorem outerTwoLevelTime :
   obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth.{u} hs hW
   obtain ⟨-, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
   obtain ⟨hanti, hcan, -, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
-    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ) hCt
+    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ) hCt
   exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
     hgap hrest

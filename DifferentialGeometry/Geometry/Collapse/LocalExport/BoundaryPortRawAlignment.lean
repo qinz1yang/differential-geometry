@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
 import DifferentialGeometry.Geometry.Fibration.RawAlignment
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 
@@ -37,7 +37,7 @@ section Raw
 
 open Classical in
 def circleRawCoord
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) : X → ℝ² :=
   if hj : j ∈ P.circle.centres then fun x =>
     letI := (P.circleAdapted j hj).instY
@@ -46,7 +46,7 @@ def circleRawCoord
   else 0
 
 open Classical in
-def slimRawCoord (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def slimRawCoord (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) : X → ℝ :=
   if hj : j ∈ L.slim.centres then fun x =>
     letI := (L.slim.centre j hj).instZ
@@ -55,7 +55,7 @@ def slimRawCoord (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b
   else 0
 
 open Classical in
-def edgeRawCoord (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def edgeRawCoord (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) : X → ℝ :=
   if hj : j ∈ L.edgeB.centres then
     let C := L.edgeB.chart j hj
@@ -73,7 +73,7 @@ def edgeRawCoord (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b
   else 0
 
 theorem exists_edgeRawCoord
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.edgeB.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y), letI _y := mY
       ∃ q : Y, ∃ f : @KleinerLottApprox X (WithLp 2 (ℝ × Y))
@@ -99,7 +99,7 @@ theorem exists_edgeRawCoord
   exact ⟨C.Y, C.instY, C.q, f, fun x => by rw [hf x]⟩
 
 theorem circleRawCoord_eq_of_mem_centres
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ P.circle.centres) (x : X) :
     circleRawCoord P j x = letI := (P.circleAdapted j hj).instY
       (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
@@ -107,7 +107,7 @@ theorem circleRawCoord_eq_of_mem_centres
   unfold circleRawCoord
   rw [dite_eq_left hj]
 
-theorem slimRawCoord_eq_of_mem_centres (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem slimRawCoord_eq_of_mem_centres (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.slim.centres) (x : X) :
     slimRawCoord L j x = letI := (L.slim.centre j hj).instZ
       (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
@@ -118,7 +118,7 @@ theorem slimRawCoord_eq_of_mem_centres (L : LocalPacketsOnB X g hmetric ρ hρ �
 end Raw
 
 theorem sectionalBoundedBelowAt_of_buffer
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ ≤ 1) (hL : σ⁻¹ ≤ Lmax) (i : X) (hiU : i ∈ U₁) :
     ∀ y, dist y i < σ⁻¹ * ρ i → SectionalBoundedBelowAt g y (-(σ * (ρ i ^ 2)⁻¹)) := by
   intro y hy

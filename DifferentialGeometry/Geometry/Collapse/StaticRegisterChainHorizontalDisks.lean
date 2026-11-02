@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -28,7 +28,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
@@ -39,11 +39,11 @@ theorem frontier_image_openEmbedding {α β : Type*} [TopologicalSpace α] [Topo
   exact ⟨fun h => hj.injective.mem_set_image.mp h, fun h => mem_image_of_mem j h⟩
 
 theorem edgeBaseOpen_le :
-    (S.goodCut B hT hεr).edgeBaseOpens ≤ S.chain.toGaf02ChainE.edgeBaseOpens :=
+    (S.goodCut B hT hεr).edgeBaseOpens ≤ S.chain.toStageChainWithPlanes.edgeBaseOpens :=
   fun _ hb => ((S.goodCut_bases B hT hεr).1 hb).2
 
 variable {S B hT hεr} in
-theorem mem_edgeC2_iff {cc : S.chain.toGaf02ChainE.edgeBaseOpens} :
+theorem mem_edgeC2_iff {cc : S.chain.toStageChainWithPlanes.edgeBaseOpens} :
     cc ∈ S.chain.edgeC2 (S.goodCut B hT hεr).K₃ ↔
       ((cc : S.chain.toChain.finalBase 1) : S.blockSpace) ∈
         (S.goodCut B hT hεr).C₂ := by
@@ -58,24 +58,24 @@ theorem mem_edgeC2_iff {cc : S.chain.toGaf02ChainE.edgeBaseOpens} :
     apply Subtype.ext
     exact hxq
 
-theorem horizontal_disks_eq_image (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
-    (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+theorem horizontal_disks_eq_image (A : SmoothStageBases S) (zero : ZeroDomainExit S)
+    (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
-    (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).horizontalDisks =
       M.ψ '' (S.chain.edgeHorizontalDisks (S.goodCut B hT hεr).K₃) := by
   have hE := R.edpE_numerics hT hNb hcw
   let _ := A.edgeChartedSpace1
   have := A.edge_isManifold1.1
-  let j : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  let j : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).Base →
-      S.chain.toGaf02ChainE.edgeBaseOpens :=
+      S.chain.toStageChainWithPlanes.edgeBaseOpens :=
     TopologicalSpace.Opens.inclusion (S.edgeBaseOpen_le B hT hεr)
   have hjo : Topology.IsOpenEmbedding j :=
     TopologicalSpace.Opens.isOpenEmbedding_of_le (S.edgeBaseOpen_le B hT hεr)
-  have hcb : j '' (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  have hcb : j '' (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase =
       S.chain.edgeC2 (S.goodCut B hT hεr).K₃ := by
     ext cc
@@ -90,19 +90,19 @@ theorem horizontal_disks_eq_image (A : SmoothStageBases74 S) (zero : ZeroDomainE
       obtain ⟨b, hb, hbq⟩ := h
       exact ⟨⟨b, (S.closedStagesAt B hT hεr A zero).cut.C₂_sub hb⟩, hb,
         Subtype.ext (Subtype.ext hbq)⟩
-  have hcl : IsClosed (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  have hcl : IsClosed (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase := F.cbase_compact.isClosed
-  have hjcl : IsClosed (j '' (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  have hjcl : IsClosed (j '' (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase) :=
     (F.cbase_compact.image hjo.continuous).isClosed
-  have hfr : ∀ c : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  have hfr : ∀ c : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).Base,
-      c ∈ frontier (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+      c ∈ frontier (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).cbase ↔
       j c ∈ frontier (S.chain.edgeC2 (S.goodCut B hT hεr).K₃) := fun c => by
     rw [← hcb]
     exact (frontier_image_openEmbedding hjo hcl hjcl (a := c)).symm
-  have hcpt : IsCompact (S.chain.edgeM2 (S.goodCut B hT hεr).K₃ ∩
+  have hcpt : IsCompact (S.chain.edgeCarrier (S.goodCut B hT hεr).K₃ ∩
       Subtype.val '' {x : S.chain.edgeSource | S.chain.edgeHeight x ≤
         4 * R.later.excl.Δ}) := by
     have h := Htail.edge_compact
@@ -124,8 +124,8 @@ theorem horizontal_disks_eq_image (A : SmoothStageBases74 S) (zero : ZeroDomainE
     hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le R.qe_le_thousandth
     (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.2
     (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃ hD hKs hKF hDreg hdD hcpt
-  rw [edgeBundle74_horizontalDisks_eq (S.closedStagesAt B hT hεr A zero).cut
-    M.ψ.toEquiv (S.chain.toGaf02ChainE.cutQ 1)
+  rw [edgeBundle_horizontalDisks_eq (S.closedStagesAt B hT hεr A zero).cut
+    M.ψ.toEquiv (S.chain.toStageChainWithPlanes.cutQ 1)
     (S.closedStagesAt B hT hεr A zero).ιedge S.toE.toRowsSource.height F
     (S.closedStagesAt B hT hεr A zero).edge_ident.proj_eq
     (S.closedStagesAt B hT hεr A zero).edge_ident.emb.injective
@@ -142,13 +142,13 @@ theorem horizontal_disks_eq_image (A : SmoothStageBases74 S) (zero : ZeroDomainE
       rw [S.height_eq, ClosedStaticRegister.edgeLevel] at h1
       exact h1
     have hcB : (c.1 : S.chain.toChain.finalBase 1) ∈
-        S.chain.toGaf02ChainE.edgeBaseOpens := S.edgeBaseOpen_le B hT hεr c.2
-    have hR : S.chain.toGaf02ChainE.cutQ 1 y ∈
+        S.chain.toStageChainWithPlanes.edgeBaseOpens := S.edgeBaseOpen_le B hT hεr c.2
+    have hR : S.chain.toStageChainWithPlanes.cutQ 1 y ∈
         edgeRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections := by
       rw [hq]
       exact hcB
     have hysrc : y ∈ S.chain.edgeSource :=
-      S.chain.toGaf02ChainE.mem_edgeSource R.two_le_Δ hR hyT
+      S.chain.toStageChainWithPlanes.mem_edgeSource R.two_le_Δ hR hyT
     have hxj : S.chain.edgeProj ⟨y, hysrc⟩ = j c := by
       apply Subtype.ext
       apply Subtype.ext
@@ -158,31 +158,31 @@ theorem horizontal_disks_eq_image (A : SmoothStageBases74 S) (zero : ZeroDomainE
     obtain ⟨x', ⟨hx'T, hx'F⟩, hx'y⟩ := (Set.ext_iff.1 hH x.1).1 ⟨hyF, ⟨x, hxT, rfl⟩⟩
     have hx'x : x' = x := Subtype.ext hx'y
     rw [hx'x] at hx'F
-    have hx'F' : S.chain.edgeProj x ∈ frontier (j '' (edgeBundle74
+    have hx'F' : S.chain.edgeProj x ∈ frontier (j '' (edgeBundleOfCut
         (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).cbase) := by
       rw [hcb]
       exact hx'F
     obtain ⟨c, -, hcj⟩ := hjcl.frontier_subset hx'F'
-    have hcF := (hfr c).2 (Eq.subst (motive := fun v : S.chain.toGaf02ChainE.edgeBaseOpens =>
+    have hcF := (hfr c).2 (Eq.subst (motive := fun v : S.chain.toStageChainWithPlanes.edgeBaseOpens =>
       v ∈ frontier (S.chain.edgeC2 (S.goodCut B hT hεr).K₃)) hcj.symm hx'F)
-    have hq1 : S.chain.toGaf02ChainE.cutQ 1 x.1 =
+    have hq1 : S.chain.toStageChainWithPlanes.cutQ 1 x.1 =
         (S.closedStagesAt B hT hεr A zero).ιedge c.1 :=
-      (congrArg (fun v : S.chain.toGaf02ChainE.edgeBaseOpens =>
+      (congrArg (fun v : S.chain.toStageChainWithPlanes.edgeBaseOpens =>
         ((v : S.chain.toChain.finalBase 1) : S.blockSpace)) hcj).symm
     refine ⟨⟨c, hcF, hq1⟩, ?_⟩
     · rw [S.height_eq, (S.closedStagesAt B hT hεr A zero).edge_level,
         ClosedStaticRegister.edgeLevel]
       exact hxT
 
-theorem region_boundary_eq_frontier_diff_relInt (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
-    (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+theorem region_boundary_eq_frontier_diff_relInt (A : SmoothStageBases S) (zero : ZeroDomainExit S)
+    (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (Bd : Set W.Carrier)
     (hBd : frontier (S.closedStagesAt B hT hεr A zero).cut.M₂ = Bd) :
     (S.closedStagesAt B hT hεr A zero).cut.M₃ ∩ Bd =
-      Bd \ relInt Bd (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+      Bd \ relInt Bd (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).horizontalDisks := by
   have hE := R.edpE_numerics hT hNb hcw
   have hg7 := R.numerics hT
@@ -197,15 +197,15 @@ theorem region_boundary_eq_frontier_diff_relInt (A : SmoothStageBases74 S) (zero
   have hKF := (S.goodCut B hT hεr).K₃_faces
   have hDreg := S.goodCut_D₃_reg B hT hεr
   have hdD := S.goodCut_D₃_bdry B hT hεr
-  have h := S.chain.frontier_inter_cutM3 A hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1
+  have h := S.chain.frontier_inter_cutRemainder A hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1
     hE.2.2.2.2.1 hE.2.2.2.2.2.1 hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.2
     (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃ hD hKs hKF hDreg hdD
   exact (inter_comm _ _).trans h
 
-def junctionFaceFacts_ofPrimitives (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
-    (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
+def junctionFaceFacts_ofPrimitives (A : SmoothStageBases S) (zero : ZeroDomainExit S)
+    (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
+    (Rw : CutRows (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
     (horizontal : Rw.edge.EdgeEnd → Rw.slimPieces.ResidualFace)
     (horizontal_disk : ∀ e, Rw.edge.disk e.1 ⊆ Rw.slimPieces.residualSet (horizontal e))
@@ -213,15 +213,15 @@ def junctionFaceFacts_ofPrimitives (A : SmoothStageBases74 S) (zero : ZeroDomain
         Rw.slimPieces.residualSet Fc =
       ⋃ (e : Rw.edge.EdgeEnd) (_ : horizontal e = Fc), Rw.edge.disk e.1)
     (frontier_M2 : frontier (S.closedStagesAt B hT hεr A zero).cut.M₂ =
-      Rw.slimPieces.boundaryM2)
+      Rw.slimPieces.residualBoundary)
     (slim_M2 : (S.closedStagesAt B hT hεr A zero).cut.slimSet ∩
         (S.closedStagesAt B hT hεr A zero).cut.M₂ =
       ⋃ e : Rw.slimPieces.NewEnd, Rw.slimPieces.endSet e.1)
     (shared_removed : ∀ σ : SharedFace Rw.slimPieces,
-      Rw.slimPieces.endSet σ.1 ⊆ relInt (regionM1 (S.closedStagesAt B hT hεr A zero).A.zero
+      Rw.slimPieces.endSet σ.1 ⊆ relInt (zeroCuspComplement (S.closedStagesAt B hT hεr A zero).A.zero
         (S.closedStagesAt B hT hεr A zero).A.cusp)
         (S.closedStagesAt B hT hεr A zero).cut.slimSet) :
-    JunctionFaceFacts74 (S.closedStagesAt B hT hεr A zero).A
+    JunctionFaceFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut Rw where
   horizontal := horizontal
   horizontal_disk := horizontal_disk
@@ -234,6 +234,6 @@ def junctionFaceFacts_ofPrimitives (A : SmoothStageBases74 S) (zero : ZeroDomain
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

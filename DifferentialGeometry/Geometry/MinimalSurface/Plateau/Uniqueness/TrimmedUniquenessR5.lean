@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidenceR3B
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidence
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DegreeOneR5
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedSeedR5
 

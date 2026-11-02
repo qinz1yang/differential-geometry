@@ -30,7 +30,7 @@ theorem NearlyCuspidalBoundary.ballVolume_le_thousand_of_distanceToBoundary_le_t
   B.ballVolume_le_of_distanceToBoundary_le_ten hδ (fun i _ hS hSd =>
     ((B.collar i).volume_transfer (B.collar i).delta_nonneg (by linarith) hS hSd).2) hp
 
-theorem G_consumer_clauses_of_pinching
+theorem boundary_curvature_and_volume_bounds_of_pinching
     (hpinch : ∃ δ₁ > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ) (X : Set W.Carrier) (e : CuspEmbedding W g K δ X), 2 ≤ K → 0 ≤ δ →
       δ ≤ δ₁ → ∀ q ∈ cuspDomain, q.2.val 0 ≤ 98 → ∀ u w : TangentSpace W.model (e.toFun q),
@@ -45,7 +45,7 @@ theorem G_consumer_clauses_of_pinching
           ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a)) ∧
       (ConnectedSpace W.Carrier → ∀ p, distanceToBoundary W g p < ⊤ ∧
         curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3) :=
-  G_consumer_clauses_of_pinching_of_volume_transfer hpinch
+  boundary_curvature_and_volume_bounds_of_pinching_of_volume_transfer hpinch
     fun _ _ _ _ _ e h0 h1 _ hS hSd => (e.volume_transfer h0 h1 hS hSd).2
 
 end DifferentialGeometry.Geometry.Collapse

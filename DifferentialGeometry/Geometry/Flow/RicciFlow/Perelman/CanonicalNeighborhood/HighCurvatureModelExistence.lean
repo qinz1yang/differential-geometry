@@ -26,21 +26,21 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 def HighCurvatureModelExistence : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+    [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
     ∃ kappa : ℝ, 0 < kappa ∧ ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ico 0 T →
       Q0 ≤ S.scalar t x →
-        ∃ P : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval,
-          IsAncientKappaSolution (I := I3) kappa P ∧
-            PointedFlowScalarAtBase (I := I3) P 1
+        ∃ P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval,
+          IsAncientKappaSolution (I := ThreeSpaceModel) kappa P ∧
+            PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1
 
 def HighCurvatureModelWitnessExistence : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+    [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (_ : IsSolutionOn S) (o : TangentOrientationSection M),
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ eps : ℝ, 0 < eps → eps < 1 →
       ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ico 0 T → Q0 ≤ S.scalar t x →
@@ -48,14 +48,14 @@ def HighCurvatureModelWitnessExistence : Prop :=
 
 def WindowedWitnessJetTransfer (a b : ℕ) (eta : ℝ) : Prop :=
   ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+    [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ (eps : ℝ) (x : M) (t : ℝ)
       (W : WindowedModelWitness eps kappa S x t),
       t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-        ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := I3) (S.base.metric t) x
+        ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
             (eta / Real.sqrt (S.scalar t x)),
           0 < S.scalar t y ∧
             mixedCurvatureNorm S a b t y ≤
@@ -63,8 +63,8 @@ def WindowedWitnessJetTransfer (a b : ℕ) (eta : ℝ) : Prop :=
                 mixedCurvatureNorm W.model.S a b 0 W.model.basepoint
 
 theorem modelCurvatureBoundNearBase_of_kappa_le {kappa kappa' : ℝ} (hkappa : 0 < kappa)
-    (hle : kappa ≤ kappa') (h : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
-    ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa' := by
+    (hle : kappa ≤ kappa') (h : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa' := by
   obtain ⟨K, hK, hbound⟩ := h
   refine ⟨K, hK, fun L hL hbase s hs y hy => ?_⟩
   exact hbound L (CanonicalNeighborhood.isAncientKappaSolution_of_kappa_le hL hkappa hle)
@@ -119,14 +119,14 @@ theorem windowedWitnessJetTransfer_of_eta_le {a b : ℕ} {eta eta' : ℝ} (hle :
   refine ⟨Q0, hQ0, fun eps x t W ht hQ => ?_⟩
   intro y hy
   exact hmain eps x t W ht hQ y
-    (DifferentialGeometry.riemannianBallOf_mono (I := I3) (S.base.metric t) x
+    (DifferentialGeometry.riemannianBallOf_mono (I := ThreeSpaceModel) (S.base.metric t) x
       (div_le_div_of_nonneg_right hle (Real.sqrt_nonneg _)) hy)
 
 theorem highCurvatureModelWitnessExistence_of_scalar_nonpositive
     (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-      (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+      [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+      (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
       (x : M) (t : ℝ), S.scalar t x ≤ 0) :
     HighCurvatureModelWitnessExistence.{u} := by
   intro M _ _ _ _ _ _ _ T hT S hS o
@@ -135,9 +135,9 @@ theorem highCurvatureModelWitnessExistence_of_scalar_nonpositive
 
 theorem windowedWitnessJetTransfer_of_scalar_nonpositive (a b : ℕ) (eta : ℝ)
     (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-      (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+      [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+      (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
       (x : M) (t : ℝ), S.scalar t x ≤ 0) :
     WindowedWitnessJetTransfer.{u} a b eta := by
   intro kappa M _ _ _ _ _ _ _ T hT S hS o
@@ -147,29 +147,29 @@ theorem windowedWitnessJetTransfer_of_scalar_nonpositive (a b : ℕ) (eta : ℝ)
 section SourceCurvatureTransfer
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 omit [SigmaCompactSpace M] in
 private theorem mixedCurvatureNorm_zero_zero_eq (t : ℝ) (y : M) :
-    mixedCurvatureNorm S 0 0 t y = Real.sqrt (normSq0S (I := I3) (S.base.metric t) y 4
-      (metricRm04At (I := I3) (S.base.metric t) y)) := rfl
+    mixedCurvatureNorm S 0 0 t y = Real.sqrt (normSq0S (I := ThreeSpaceModel) (S.base.metric t) y 4
+      (metricRm04At (I := ThreeSpaceModel) (S.base.metric t) y)) := rfl
 
 omit [SigmaCompactSpace M] in
-private theorem iterCov_metricRm04_zero (g : SmoothRiemannianMetric I3 M) (x : M) :
-    (iterCov (I := I3) g 4 (metricRm04 (I := I3) g) 0) x =
-      metricRm04At (I := I3) g x := rfl
+private theorem iterCov_metricRm04_zero (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M) :
+    (iterCov (I := ThreeSpaceModel) g 4 (metricRm04 (I := ThreeSpaceModel) g) 0) x =
+      metricRm04At (I := ThreeSpaceModel) g x := rfl
 
 omit [SigmaCompactSpace M] in
-private theorem curvatureNormScale (g : SmoothRiemannianMetric I3 M) (h : ℝ) (hh : 0 < h)
+private theorem curvatureNormScale (g : SmoothRiemannianMetric ThreeSpaceModel M) (h : ℝ) (hh : 0 < h)
     (x : M) :
-    Real.sqrt (normSq0S (I := I3) (scaleMetric (I := I3) (h ^ 2) (pow_pos hh 2) g) x 4
-        (metricRm04At (I := I3) (scaleMetric (I := I3) (h ^ 2) (pow_pos hh 2) g) x)) =
-      (h ^ 2)⁻¹ * Real.sqrt (normSq0S (I := I3) g x 4 (metricRm04At (I := I3) g x)) := by
+    Real.sqrt (normSq0S (I := ThreeSpaceModel) (scaleMetric (I := ThreeSpaceModel) (h ^ 2) (pow_pos hh 2) g) x 4
+        (metricRm04At (I := ThreeSpaceModel) (scaleMetric (I := ThreeSpaceModel) (h ^ 2) (pow_pos hh 2) g) x)) =
+      (h ^ 2)⁻¹ * Real.sqrt (normSq0S (I := ThreeSpaceModel) g x 4 (metricRm04At (I := ThreeSpaceModel) g x)) := by
   have hmain :=
     DifferentialGeometry.Geometry.Tensor.sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq
-      (I := I3) g h hh 0 x
-  rw [iterCov_metricRm04_zero (scaleMetric (I := I3) (h ^ 2) (pow_pos hh 2) g) x,
+      (I := ThreeSpaceModel) g h hh 0 x
+  rw [iterCov_metricRm04_zero (scaleMetric (I := ThreeSpaceModel) (h ^ 2) (pow_pos hh 2) g) x,
     iterCov_metricRm04_zero g x] at hmain
   simpa only [Nat.add_zero, pow_two, ← mul_inv] using hmain
 
@@ -178,10 +178,10 @@ theorem mixedCurvatureNorm_zero_zero_le_of_windowedModelWitness {eps kappa K eta
     {t : ℝ} (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4)
     (hK : 0 ≤ K)
     (hmodel : ∀ s ∈ Set.Icc (-(4 : ℝ)) 0, ∀ y ∈
-      DifferentialGeometry.riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
+      DifferentialGeometry.riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
         W.model.basepoint 2, W.model.rmNormSq s y ≤ K ^ 2)
     (heta : eta ≤ 1)
-    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := I3) (S.base.metric t) x
+    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
       (eta / Real.sqrt (S.scalar t x))) :
     mixedCurvatureNorm S 0 0 t y ≤ sourceCurvatureBound 3 K * S.scalar t x := by
   have hR : 0 < S.scalar t x := W.scalar_pos
@@ -190,27 +190,27 @@ theorem mixedCurvatureNorm_zero_zero_le_of_windowedModelWitness {eps kappa K eta
   obtain ⟨-, hbound⟩ :=
     W.unitBall_compact_curvature_bound heps4 hK hmodel (a := 0) (by norm_num)
   have hres : rescaledMetric S t (S.scalar t x) W.scalar_pos 0 =
-      scaleMetric (I := I3) (S.scalar t x) W.scalar_pos (S.base.metric t) := by
+      scaleMetric (I := ThreeSpaceModel) (S.scalar t x) W.scalar_pos (S.base.metric t) := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero]
   have hmetric : rescaledMetric S t (S.scalar t x) W.scalar_pos 0 =
-      scaleMetric (I := I3) (Real.sqrt (S.scalar t x) ^ 2) (pow_pos hsqrt 2)
+      scaleMetric (I := ThreeSpaceModel) (Real.sqrt (S.scalar t x) ^ 2) (pow_pos hsqrt 2)
         (S.base.metric t) := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero, hsq]
-  have hmemBase : y ∈ DifferentialGeometry.riemannianClosedBallOf (I := I3)
-      (scaleMetric (I := I3) (S.scalar t x) W.scalar_pos (S.base.metric t)) x 1 := by
+  have hmemBase : y ∈ DifferentialGeometry.riemannianClosedBallOf (I := ThreeSpaceModel)
+      (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) W.scalar_pos (S.base.metric t)) x 1 := by
     have hone : Real.sqrt (S.scalar t x) * (1 / Real.sqrt (S.scalar t x)) = 1 := by
       rw [mul_one_div, div_self (ne_of_gt hsqrt)]
     rw [← hone,
-      DifferentialGeometry.riemannianClosedBallOf_scaleMetric (I := I3) (S.scalar t x)
+      DifferentialGeometry.riemannianClosedBallOf_scaleMetric (I := ThreeSpaceModel) (S.scalar t x)
         W.scalar_pos (S.base.metric t) x (1 / Real.sqrt (S.scalar t x))]
-    refine (DifferentialGeometry.riemannianClosedBallOf_mono (I := I3) (S.base.metric t) x
+    refine (DifferentialGeometry.riemannianClosedBallOf_mono (I := ThreeSpaceModel) (S.base.metric t) x
       (div_le_div_of_nonneg_right heta hsqrt.le)) ?_
-    change DifferentialGeometry.riemannianEDistOf (I := I3) (S.base.metric t) x y <
+    change DifferentialGeometry.riemannianEDistOf (I := ThreeSpaceModel) (S.base.metric t) x y <
       ENNReal.ofReal (eta / Real.sqrt (S.scalar t x)) at hy
-    change DifferentialGeometry.riemannianEDistOf (I := I3) (S.base.metric t) x y ≤
+    change DifferentialGeometry.riemannianEDistOf (I := ThreeSpaceModel) (S.base.metric t) x y ≤
       ENNReal.ofReal (eta / Real.sqrt (S.scalar t x))
     exact hy.le
-  have hmem : y ∈ DifferentialGeometry.riemannianClosedBallOf (I := I3)
+  have hmem : y ∈ DifferentialGeometry.riemannianClosedBallOf (I := ThreeSpaceModel)
       (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x 1 := by
     rw [hres]
     exact hmemBase
@@ -229,9 +229,9 @@ theorem mixedCurvatureNorm_zero_zero_le_of_windowedModelWitness {eps kappa K eta
 
 omit [SigmaCompactSpace M] in
 theorem exists_sourceCurvatureBound_of_modelCurvatureBound {eps kappa eta : ℝ} {x : M} {t : ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (heta : eta ≤ 1)
-    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := I3) (S.base.metric t) x
+    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
       (eta / Real.sqrt (S.scalar t x))) :
     ∃ K : ℝ, 0 ≤ K ∧
       mixedCurvatureNorm S 0 0 t y ≤ sourceCurvatureBound 3 K * S.scalar t x := by
@@ -240,19 +240,19 @@ theorem exists_sourceCurvatureBound_of_modelCurvatureBound {eps kappa eta : ℝ}
   refine mixedCurvatureNorm_zero_zero_le_of_windowedModelWitness W heps4 hK ?_ heta hy
   intro s hs y hy
   exact hmodel W.model W.model_ancient W.model_scalar_base s hs y
-    (DifferentialGeometry.riemannianClosedBallOf_mono (I := I3) (W.model.S.base.metric 0)
+    (DifferentialGeometry.riemannianClosedBallOf_mono (I := ThreeSpaceModel) (W.model.S.base.metric 0)
       W.model.basepoint (by norm_num : (2 : ℝ) ≤ 3) hy)
 
 omit [SigmaCompactSpace M] in
 theorem exists_sourceCurvatureBound_of_harnackCollapseBound {eps kappa eta : ℝ} {x : M} {t : ℝ}
-    (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := I3) kappa)
+    (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (heta : eta ≤ 1)
-    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := I3) (S.base.metric t) x
+    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
       (eta / Real.sqrt (S.scalar t x))) :
     ∃ K : ℝ, 0 ≤ K ∧
       mixedCurvatureNorm S 0 0 t y ≤ sourceCurvatureBound 3 K * S.scalar t x :=
   exists_sourceCurvatureBound_of_modelCurvatureBound
-    (modelCurvatureBoundNearBase_of_harnackCollapseBound (I := I3) (by simp [ThreeSpace])
+    (modelCurvatureBoundNearBase_of_harnackCollapseBound (I := ThreeSpaceModel) (by simp [ThreeSpace])
       hcollapse) W heps4 heta hy
 
 end SourceCurvatureTransfer

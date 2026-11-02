@@ -214,7 +214,7 @@ theorem witness_of_seedDist
   rw [ObservedHistory.stageMetric_castSucc_apply] at hres
   exact hres
 
-theorem hasSCTC_of_seedDist
+theorem hasSpatialCanonicalTimeControl_of_seedDistance
     (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) (j' : Fin (K n).eventCount) (τ : Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -353,7 +353,7 @@ theorem pickedCenterStepOne_of_hgood
         hqΛ.trans_le (scalar_le_of_heq (K n) j' v' hv'1 hv'2 z x hzx hRz)
       have h := hWS j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' ⟨hv'1, hlt⟩ hv'θ hq
       rwa [hO j' h1 h2] at h
-  exact hasSCTC_of_seedDist hgood n j' v' hv'1 hv'2 hav' hvs' hvL' h1 h2 x hd z hzx hRz'
+  exact hasSpatialCanonicalTimeControl_of_seedDistance hgood n j' v' hv'1 hv'2 hav' hvs' hvL' h1 h2 x hd z hzx hRz'
 
 theorem pickedCenterStepOne_slice_of_hgood
     (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
@@ -421,7 +421,7 @@ theorem pickedCenterStepOne_slice_of_hgood
       j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2).trans
         (add_le_add le_rfl (ENNReal.ofReal_le_ofReal
           (div_le_div_of_nonneg_right (by linarith) hs.le)))
-  exact hasSCTC_of_seedDist hgood n j' v' hv'1 hv'2 hav' hvs' hvL' h1 h2 x hd z hzx
+  exact hasSpatialCanonicalTimeControl_of_seedDistance hgood n j' v' hv'1 hv'2 hav' hvs' hvL' h1 h2 x hd z hzx
     ((mul_le_mul_of_nonneg_right hΛ hRn.le).trans hRz)
 
 theorem pickedCenterFootprint (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 0 < R n)

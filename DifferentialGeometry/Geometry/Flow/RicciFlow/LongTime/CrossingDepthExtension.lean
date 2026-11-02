@@ -234,7 +234,7 @@ theorem exists_strictMono_forall_depthExtendable_of_crossingDepth
     (hpinX := hpinX) (hRa := hRa) (qX := qX) (T₀X := T₀X) (hT₀X := hT₀X) (recordsX := recordsX)
     (hOldX := hOldX) (hcanX := hcanX) (hDmX := hDmX) (haccX := haccX) (hmX := hmX) (hsepX := hsepX)
     (hfinX := hfinX)
-    (hextend := depthExtendable_add_of_crossingTracedHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar
+    (hextend := depthExtendable_add_of_crossingTracedRegionWithHamiltonIveyPinching hphi recordsF hHI hend hGi hcan hδF hqcan hpar
       hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
       hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX
       hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX)

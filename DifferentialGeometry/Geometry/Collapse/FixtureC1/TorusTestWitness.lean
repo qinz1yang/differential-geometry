@@ -21,19 +21,19 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-def torE0 : E3 := EuclideanSpace.single 0 1
+def torusFirstAxisUnitVector : E3 := EuclideanSpace.single 0 1
 
-theorem norm_torE0 : ‖torE0‖ = 1 := by
-  simp [torE0]
+theorem norm_torusFirstAxisUnitVector : ‖torusFirstAxisUnitVector‖ = 1 := by
+  simp [torusFirstAxisUnitVector]
 
-theorem norm_planeL_torE0 : ‖planeL torE0‖ = 1 := by
-  have h : planeL torE0 = EuclideanSpace.single 0 1 := by
+theorem norm_planeL_torusFirstAxisUnitVector : ‖planeL torusFirstAxisUnitVector‖ = 1 := by
+  have h : planeL torusFirstAxisUnitVector = EuclideanSpace.single 0 1 := by
     ext i
-    fin_cases i <;> simp [torE0]
+    fin_cases i <;> simp [torusFirstAxisUnitVector]
   rw [h]
   simp
 
@@ -44,14 +44,14 @@ variable (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R)
 include hR in
 theorem torPi_line_dist (xt : E3) {D : ℝ} (hD : 0 ≤ D)
     (hDL : D * R ≤ planePeriod Λ / 2) :
-    dist (torPi Λ xt) (torPi Λ (xt + D • (R • torE0))) = D * R := by
+    dist (torPi Λ xt) (torPi Λ (xt + D • (R • torusFirstAxisUnitVector))) = D * R := by
   have hDR : 0 ≤ D * R := mul_nonneg hD hR.le
-  have hn : ‖xt - (xt + D • (R • torE0))‖ = D * R := by
-    rw [sub_add_cancel_left, norm_neg, norm_smul, norm_smul, norm_torE0, Real.norm_of_nonneg hD,
+  have hn : ‖xt - (xt + D • (R • torusFirstAxisUnitVector))‖ = D * R := by
+    rw [sub_add_cancel_left, norm_neg, norm_smul, norm_smul, norm_torusFirstAxisUnitVector, Real.norm_of_nonneg hD,
       Real.norm_of_nonneg hR.le, mul_one]
-  have hp : ‖planeL (xt - (xt + D • (R • torE0)))‖ = D * R := by
+  have hp : ‖planeL (xt - (xt + D • (R • torusFirstAxisUnitVector)))‖ = D * R := by
     rw [sub_add_cancel_left, map_neg, norm_neg, map_smul, map_smul, norm_smul, norm_smul,
-      norm_planeL_torE0, Real.norm_of_nonneg hD, Real.norm_of_nonneg hR.le, mul_one]
+      norm_planeL_torusFirstAxisUnitVector, Real.norm_of_nonneg hD, Real.norm_of_nonneg hR.le, mul_one]
   refine le_antisymm ?_ ?_
   · refine dist_le_of_edist_le Λ _ _ _ hDR ?_
     rw [← hn]
@@ -62,15 +62,15 @@ theorem torPi_line_dist (xt : E3) {D : ℝ} (hD : 0 ≤ D)
 include hR in
 theorem torIntrinsic_line (xt v : E3) :
     let hMc : CompleteSpace (Tor Λ) := complete_of_compact
-    letI := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    letI := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
       radialScaledContinuous (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
-      radialScaledManifold (m := torMS Λ) (torMetric Λ) (torMS_hmetric Λ) R⁻¹
+      radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹
         (inv_pos.mpr hR)
     letI : CompleteSpace (Tor Λ) :=
-      ((torMS Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+      ((torusMetricSpace Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor Λ) :=
       scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (torMetric Λ)
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := Tor Λ) gR :=
@@ -79,15 +79,15 @@ theorem torIntrinsic_line (xt v : E3) :
       intrinsicGeodesic gR hnR (torPi Λ xt)
         (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt v) := by
   intro hMc gR hnR
-  let _ := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+  let _ := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
   let _ := radialScaledBundle (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
   let _ : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
     radialScaledContinuous (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
-    radialScaledManifold (m := torMS Λ) (torMetric Λ) (torMS_hmetric Λ) R⁻¹
+    radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹
       (inv_pos.mpr hR)
   let _ : CompleteSpace (Tor Λ) :=
-    ((torMS Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+    ((torusMetricSpace Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
   have hΓ : IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric 1 one_pos gR)
       (fun t : ℝ => torPi Λ (xt + t • v)) :=
     (isGeodesic_scaleMetric_iff 1 one_pos).mpr
@@ -132,15 +132,15 @@ theorem torIntrinsic_line (xt v : E3) :
 include hR in
 theorem torTest_witness (j : Tor Λ) (hLp : 404 * R ≤ planePeriod Λ) :
     let hMc : CompleteSpace (Tor Λ) := complete_of_compact
-    letI := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    letI := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
       radialScaledContinuous (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
-      radialScaledManifold (m := torMS Λ) (torMetric Λ) (torMS_hmetric Λ) R⁻¹
+      radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹
         (inv_pos.mpr hR)
     letI : CompleteSpace (Tor Λ) :=
-      ((torMS Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+      ((torusMetricSpace Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor Λ) :=
       scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (torMetric Λ)
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := Tor Λ) gR :=
@@ -150,53 +150,53 @@ theorem torTest_witness (j : Tor Λ) (hLp : 404 * R ≤ planePeriod Λ) :
         intrinsicGeodesic gR hnR x w (dist x z) = z := by
   intro hMc gR hnR
   obtain ⟨xt, hxj⟩ := torPi_surjective Λ j
-  have hgeo := torIntrinsic_line Λ hR xt (R • torE0)
+  have hgeo := torIntrinsic_line Λ hR xt (R • torusFirstAxisUnitVector)
   have hd := torPi_line_dist Λ hR xt (D := 202) (by norm_num) (by linarith only [hLp])
-  have hv : ‖R • torE0‖ = R := by
-    rw [norm_smul, norm_torE0, Real.norm_of_nonneg hR.le, mul_one]
+  have hv : ‖R • torusFirstAxisUnitVector‖ = R := by
+    rw [norm_smul, norm_torusFirstAxisUnitVector, Real.norm_of_nonneg hR.le, mul_one]
   have hinner : gR.inner (torPi Λ xt)
-      (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torE0))
-      (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torE0)) = 1 := by
+      (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torusFirstAxisUnitVector))
+      (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torusFirstAxisUnitVector)) = 1 := by
     have h1 := localPullMetric_inner (torMetric Λ) (torPi Λ)
-      (torPi_isLocalDiffeomorph Λ) xt (R • torE0) (R • torE0)
+      (torPi_isLocalDiffeomorph Λ) xt (R • torusFirstAxisUnitVector) (R • torusFirstAxisUnitVector)
     rw [torMetric_localPull] at h1
     have h2 : gR.inner (torPi Λ xt)
-        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torE0))
-        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torE0)) =
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torusFirstAxisUnitVector))
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torusFirstAxisUnitVector)) =
         (R⁻¹ ^ 2) * (torMetric Λ).inner (torPi Λ xt)
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torE0))
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torE0)) :=
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torusFirstAxisUnitVector))
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torusFirstAxisUnitVector)) :=
       scaleMetric_inner _ _ _ _ _ _
-    have h1' : inner ℝ (R • torE0) (R • torE0) =
+    have h1' : inner ℝ (R • torusFirstAxisUnitVector) (R • torusFirstAxisUnitVector) =
         (torMetric Λ).inner (torPi Λ xt)
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torE0))
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torE0)) := h1
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torusFirstAxisUnitVector))
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torusFirstAxisUnitVector)) := h1
     rw [h2, ← h1', real_inner_self_eq_norm_sq, hv]
     rw [inv_pow, inv_mul_cancel₀ (pow_ne_zero 2 hR.ne')]
-  let _ := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+  let _ := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
   let _ := radialScaledBundle (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
   let _ : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
     radialScaledContinuous (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
-    radialScaledManifold (m := torMS Λ) (torMetric Λ) (torMS_hmetric Λ) R⁻¹
+    radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹
       (inv_pos.mpr hR)
   let _ : CompleteSpace (Tor Λ) :=
-    ((torMS Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
-  have hdR : @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist
-      (torPi Λ xt) (torPi Λ (xt + (202 : ℝ) • (R • torE0))) = 202 := by
-    change R⁻¹ * @dist _ (torMS Λ).toDist _ _ = 202
+    ((torusMetricSpace Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+  have hdR : @dist _ ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist
+      (torPi Λ xt) (torPi Λ (xt + (202 : ℝ) • (R • torusFirstAxisUnitVector))) = 202 := by
+    change R⁻¹ * @dist _ (torusMetricSpace Λ).toDist _ _ = 202
     rw [hd, mul_left_comm, inv_mul_cancel₀ hR.ne', mul_one]
-  have hgeo2 : (fun t : ℝ => torPi Λ (xt + t • (R • torE0))) =
+  have hgeo2 : (fun t : ℝ => torPi Λ (xt + t • (R • torusFirstAxisUnitVector))) =
       intrinsicGeodesic gR hnR (torPi Λ xt)
-        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torE0)) := hgeo
-  refine ⟨torPi Λ xt, ?_, torPi Λ (xt + (202 : ℝ) • (R • torE0)), ?_, ?_,
-    mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torE0), hinner, ?_⟩
-  · change R⁻¹ * @dist _ (torMS Λ).toDist (torPi Λ xt) j < 200
-    rw [hxj, @dist_self _ (torMS Λ).toPseudoMetricSpace, mul_zero]
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torusFirstAxisUnitVector)) := hgeo
+  refine ⟨torPi Λ xt, ?_, torPi Λ (xt + (202 : ℝ) • (R • torusFirstAxisUnitVector)), ?_, ?_,
+    mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) xt (R • torusFirstAxisUnitVector), hinner, ?_⟩
+  · change R⁻¹ * @dist _ (torusMetricSpace Λ).toDist (torPi Λ xt) j < 200
+    rw [hxj, @dist_self _ (torusMetricSpace Λ).toPseudoMetricSpace, mul_zero]
     norm_num
-  · change R⁻¹ * @dist _ (torMS Λ).toDist
-      (torPi Λ (xt + (202 : ℝ) • (R • torE0))) j < 201 * 10000
-    rw [← hxj, @dist_comm _ (torMS Λ).toPseudoMetricSpace, hd, mul_left_comm,
+  · change R⁻¹ * @dist _ (torusMetricSpace Λ).toDist
+      (torPi Λ (xt + (202 : ℝ) • (R • torusFirstAxisUnitVector))) j < 201 * 10000
+    rw [← hxj, @dist_comm _ (torusMetricSpace Λ).toPseudoMetricSpace, hd, mul_left_comm,
       inv_mul_cancel₀ hR.ne', mul_one]
     norm_num
   · rw [hdR]

@@ -29,7 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-noncomputable def connFixH2C
+noncomputable def connectionDifferenceH2NormBound
     (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) : ℝ :=
   let R₁ := revJetOneC (E := E) Λ
   let R₂ := revJetTwoC (E := E) Λ
@@ -136,7 +136,7 @@ theorem connFix_h2_uniform
   have hV : 0 ≤ V := by
     dsimp [V, volCompareC]
     positivity
-  refine ⟨connFixH2C (E := E) (I := I) (M := M) gBase Λ,
+  refine ⟨connectionDifferenceH2NormBound (E := E) (I := I) (M := M) gBase Λ,
     Real.sqrt_nonneg _, ?_⟩
   intro g₀ hEq hjet1 hjet2 hjet3
   have hcomp : ∀ (x : M) (v : TangentSpace I x),
@@ -199,7 +199,7 @@ theorem connFix_h2_uniform
     ‖iteratedCovGrad (I := I) g₀ 1 2 j
       (connectionDifferenceSection (I := I) gBase g₀)‖ ^ 2
   change (∑ j ∈ Finset.range 3, f j) ≤
-    connFixH2C (E := E) (I := I) (M := M) gBase Λ ^ 2
+    connectionDifferenceH2NormBound (E := E) (I := I) (M := M) gBase Λ ^ 2
   have hf₀ : f 0 ≤ C₀ * V := by simpa only [f] using hnorm₀
   have hf₁ : f 1 ≤ C₁ * V := by simpa only [f] using hnorm₁
   have hf₂ : f 2 ≤ C₂ * V := by simpa only [f] using hnorm₂
@@ -209,7 +209,7 @@ theorem connFix_h2_uniform
     _ ≤ C₀ * V + C₁ * V + C₂ * V :=
       add_le_add (add_le_add hf₀ hf₁) hf₂
     _ = (C₀ + C₁ + C₂) * V := by ring
-    _ = connFixH2C (E := E) (I := I) (M := M) gBase Λ ^ 2 := by
+    _ = connectionDifferenceH2NormBound (E := E) (I := I) (M := M) gBase Λ ^ 2 := by
       change (C₀ + C₁ + C₂) * V = Real.sqrt ((C₀ + C₁ + C₂) * V) ^ 2
       rw [Real.sq_sqrt (mul_nonneg (add_nonneg (add_nonneg hC₀ hC₁) hC₂) hV)]
 

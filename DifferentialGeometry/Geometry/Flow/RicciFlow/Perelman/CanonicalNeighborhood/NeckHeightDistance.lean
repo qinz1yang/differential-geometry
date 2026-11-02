@@ -15,12 +15,12 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem collar_ball_subset_image_of_eps_lt_one (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps R : ℝ}
-    {h : ℝ → SmoothRiemannianMetric IC Cylinder}
+    {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
     (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : eps < 1) (hzero : 0 ∈ times) (hR : 0 < R)
     (hsource : U ⊆ F.source) (hslab : univ ×ˢ Icc (-R) R ⊆ U)
@@ -46,7 +46,7 @@ theorem collar_ball_subset_image_of_eps_lt_one (C : CylinderReference)
   exact hcapture.trans (image_mono hball)
 
 theorem StrongNeck.sqrt_one_sub_mul_le_edistOf_of_height
-    {J : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) J}
     {eps : ℝ} {x : M} {t : ℝ} (neck : StrongNeck S eps x t)
     {R : ℝ} (hR : 0 < R) {q : Sphere 2} {l : ℝ}
     (hRl : R < |l|) (hl : |l| < eps⁻¹) :

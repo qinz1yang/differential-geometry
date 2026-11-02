@@ -20,8 +20,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
 
 omit [T2Space M] in
 theorem LocalCap.mem_truncated_core_on_tube
@@ -53,7 +53,7 @@ theorem LocalCap.nonempty_capCore_truncated_core
   have hcpos : 0 < c := lt_of_le_of_ne hc.1 (Ne.symm hc0)
   let A : ℝ ≃ₘ[ℝ] ℝ :=
     (LinearEquiv.smulOfNeZero ℝ ℝ c hc0).toContinuousLinearEquiv.toDiffeomorph
-  let T := ((Diffeomorph.refl I2 (Sphere 2) ∞).prodCongr A).toPartialDiffeomorph.trans cap.tubeMap
+  let T := ((Diffeomorph.refl SphereModel (Sphere 2) ∞).prodCongr A).toPartialDiffeomorph.trans cap.tubeMap
   have hT (q : Sphere 2) (a : ℝ) : T (q, a) = cap.tubeMap (q, c * a) := rfl
   have hsource : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source := by
     intro z hz
@@ -236,13 +236,13 @@ open DifferentialGeometry.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {epsc t : ℝ} {x : M} {U : Set M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {epsc t : ℝ} {x : M} {U : Set M}
 
 set_option backward.isDefEq.respectTransparency false in
 theorem LocalCap.exists_midpoint_spherical_barrier
     (cap : LocalCap S epsc x t U)
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (heps : eps < 1 / 8646)
     (hmap : ∀ z : Cylinder, cap.tubeMap z = nk.map z)
     (A C2 : ℝ) (hA : 0 < A)
@@ -251,14 +251,14 @@ theorem LocalCap.exists_midpoint_spherical_barrier
       K.carrier = cap.core.carrier ∪ nk.map '' (univ ×ˢ Icc (0 : ℝ) (1/2)) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ U ∧
       frontier K.carrier = range (fun y : Sphere 2 => nk.map (y,1/2)) ∧
-      IsSmoothEmbedding I2 I3 ∞ (fun y : Sphere 2 => nk.map (y,1/2)) ∧
+      IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y,1/2)) ∧
       (∀ y ∈ K.carrier, 2*A < metricScalarAt g y ∧ metricScalarAt g y ≤ 8*C2^2*A) ∧
       (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
         2*A < metricScalarAt g (nk.map z) ∧ metricScalarAt g (nk.map z) ≤ 8*C2^2*A) ∧
       nk.cylindricalChart.metricCloseOn g eps
         {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ y z, z ∈ Icc (-101 : ℝ) 101 → (y,z) ∈ nk.cylindricalChart.domain) ∧
-      ∃ c : SmoothTwoSidedCollar I2 I3 (fun y : Sphere 2 => nk.map (y,1/2)),
+      ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y,1/2)),
         c.radius < 1/4 ∧ ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
           c.toFun q = nk.map (q.1,1/2+(q.2 : ℝ)) ∧
             (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0) := by

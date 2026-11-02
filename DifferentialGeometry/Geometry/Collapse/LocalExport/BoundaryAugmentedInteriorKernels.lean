@@ -98,7 +98,7 @@ theorem SlimCentreOn.contMDiffOn_coord {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
       {x | (ρ j)⁻¹ * dist x j ≤ 10 ^ 6 * Δ} := fun x hx =>
     (inv_mul_dist_lt_of_mem_ball hr hx).le
   unfold Collapse.SlimCentreOn.coord
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

@@ -84,7 +84,7 @@ theorem a12Enhanced_of_chain_towerFull {pBase : CutoffParameters}
                 s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G ε x
                   s.time) ∧
         CompatibleCapsSupply F q records ∧ FrontierCollarSupply F q) :
-    A12EnhancedConclusion P g := by
+    enhancedSurgeryExistence P g := by
   obtain ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
     h13, h14, h15, h16, h17, hfull, h19, h20⟩ := hext
   exact a12Enhanced_of_chain hP3 hprof ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3, h4,

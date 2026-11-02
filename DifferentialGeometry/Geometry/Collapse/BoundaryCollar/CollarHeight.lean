@@ -78,7 +78,7 @@ theorem CuspEmbedding.abs_hessian_height_le (e : CuspEmbedding W g K δ X) (hK :
     constructor <;> nlinarith
   exact key _ hZ
 
-theorem CuspEmbedding.bcp01 (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ)
+theorem CuspEmbedding.exists_smooth_height_and_sublevel_diffeomorph_with_c2_bounds (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     ∃ (η F : W.Carrier → ℝ) (a : ℝ) (har : a < 90), ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
       ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F ∧
@@ -122,10 +122,10 @@ theorem CuspEmbedding.bcp01 (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K) (hδ0 
     e.exists_innerCollar_diffeomorph_torus_Icc hK hε
   refine ⟨η, F, a, har, hη, hF, fun p hp h2 h98 => ?_, hmid, hchar, hprod⟩
   obtain ⟨h0, h1, h2'⟩ := hZ p hp h2 h98
-  obtain ⟨ha1, ha2⟩ := e.bcp01a_of_contract hδ0 (by linarith) hη hε.le hp h1 h2'
-  obtain ⟨hb1, hb2, hb3⟩ := e.bcp01b_differential_of_contract hδ hη hε.le hε1 hp h1
+  obtain ⟨ha1, ha2⟩ := e.sub_height_derivative_bounds_of_contract hδ0 (by linarith) hη hε.le hp h1 h2'
+  obtain ⟨hb1, hb2, hb3⟩ := e.smooth_height_differential_bounds_of_contract hδ hη hε.le hε1 hp h1
   have hz : 0 < p.2.val 0 := by linarith
-  have hH := e.bcp01b_hessian_le_of_contract hK hδ hη hε.le hε1 (by linarith) (by linarith) hp hz
+  have hH := e.abs_hessian_smooth_height_le_three_halves_of_contract hK hδ hη hε.le hε1 (by linarith) (by linarith) hp hz
     h2' (e.abs_hessian_height_le hK hδ0 (by linarith) hp)
   exact ⟨h0, ha1, ha2, hb1, hb2, hH, hb3⟩
 
@@ -143,7 +143,7 @@ theorem NearlyCuspidalBoundary.exists_collar_height_with_c2_bounds (B : NearlyCu
               ((B.collar i).toFun p) u w| ≤
             3 / 2 * Real.sqrt (g.inner ((B.collar i).toFun p) u u) *
               Real.sqrt (g.inner ((B.collar i).toFun p) w w) := by
-  obtain ⟨η, -, -, -, hη, -, hb, -⟩ := (B.collar i).bcp01 hK hδ0 hδ hε hε1
+  obtain ⟨η, -, -, -, hη, -, hb, -⟩ := (B.collar i).exists_smooth_height_and_sublevel_diffeomorph_with_c2_bounds hK hδ0 hδ hε hε1
   exact ⟨η, hη, fun p hp h2 h98 =>
     ⟨(hb p hp h2 h98).1, (hb p hp h2 h98).2.2.2.1, (hb p hp h2 h98).2.2.2.2.2.1⟩⟩
 

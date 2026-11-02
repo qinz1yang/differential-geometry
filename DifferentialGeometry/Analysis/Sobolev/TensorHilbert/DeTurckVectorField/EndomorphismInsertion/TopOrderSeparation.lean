@@ -788,9 +788,9 @@ private theorem wOmega_L2_topsep
   obtain ⟨Ktop_xi, hKtop_xi_nn, Cxi, hCxi_nn, hxi⟩ :=
     wXi_L2_topsep (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
   obtain ⟨ΛClow, hΛClow_nn, hClow⟩ :=
-    cometricCastG0_riemannianFiberNormSq_lowOrder_le (I := I) (M := M) g₀ a ha_super hR hδ₀
+    cometricDoubleTraceCast_fiberNormSq_lowOrder_le_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨ΛCsup, FC, hΛCsup_nn, hFC_nn, hCgen⟩ :=
-    cometricCastG0_order0sup_jetL2_succ (I := I) (M := M) g₀ a ha_super hR hδ₀
+    cometricDoubleTraceCast_fiberNormSq_sup_and_jetL2_bound_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨ΛX, FX, hΛX_nn, hFX_nn, hXgen⟩ :=
     metricLoweredConnectionDifference_lowOrder_iteratedCovGrad_norm_sq_succ_le (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
   choose CT hCT_nn hCT using

@@ -15,9 +15,9 @@ open scoped _root_.Manifold ContDiff ENNReal
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-def EndChartTipSideDiameterBound (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+def EndChartTipSideDiameterBound (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∃ L : ℝ, 0 < L ∧ ∀ᶠ i in Filter.atTop,
     ∀ (hx : ray.point (d i) ∈ H.subend (tailIndex g H))
@@ -27,7 +27,7 @@ def EndChartTipSideDiameterBound (g : SmoothRiemannianMetric I3 W) (H : FiniteHo
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_of_endChartTipSideDiameterBound
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
@@ -91,7 +91,7 @@ theorem hornRadialExitPositionAtEndChart_of_endChartTipSideDiameterBound
   exact hlt.le
 
 theorem finite_horn_barriers_of_endChartTipSideDiameterBound
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (endData : EndGeometry H)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (endData : EndGeometry H)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)

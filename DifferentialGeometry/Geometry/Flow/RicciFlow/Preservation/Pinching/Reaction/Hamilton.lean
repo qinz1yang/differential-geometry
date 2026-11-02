@@ -233,7 +233,7 @@ theorem ricciMixed_eq_gradNorm
         (M := M) 2 (G.connection t) RicSec nablaRicSec)
     (hdu :
       DifferentialGeometry.Geometry.Operator.DuFieldRealizes (I := I)
-        (fun y : M => DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric t) y
+        (fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y
           (RicSec y))
         duRicNorm) :
     2 * inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
@@ -243,12 +243,12 @@ theorem ricciMixed_eq_gradNorm
       (G.metric t).inner x
         (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t
           (fun y : M =>
-            DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric t) y (RicSec y)) x)
+            DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y (RicSec y)) x)
         (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (scalar t) x) := by
   let W : TangentSpace I x :=
     DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (scalar t) x
   let normFun : M -> Real :=
-    fun y : M => DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric t) y
+    fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y
                    (RicSec y)
   have hcontract :
       inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
@@ -274,7 +274,7 @@ theorem ricciMixed_eq_gradNorm
       DifferentialGeometry.Geometry.Curvature.cotangentSharp_differential1FormFun_eq_gradientFun
         (I := I) (G.metric t) (scalar t) x
   have hduNorm :=
-    DifferentialGeometry.Geometry.Curvature.du_norm02 (I := I) (G.connection t) (G.metric t) hmc
+    DifferentialGeometry.Geometry.Curvature.du_tensorNormSqAt (I := I) (G.connection t) (G.metric t) hmc
       RicSec nablaRicSec hRicNabla duRicNorm hdu (x := x) W
   have hinner_du :
       2 * inner0S (I := I) (G.metric t) x 2
@@ -314,7 +314,7 @@ theorem ricciMixed_eq_gradNorm
     _ = (G.metric t).inner x
         (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t
           (fun y : M =>
-            DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric t) y (RicSec y)) x)
+            DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y (RicSec y)) x)
         (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (scalar t) x) := rfl
 
 omit [Module.Finite ℝ E] in
@@ -344,14 +344,14 @@ theorem ricciMixed_eq_tfGrad
         (M := M) 2 (G.connection t) RicSec nablaRicSec)
     (hdu :
       DifferentialGeometry.Geometry.Operator.DuFieldRealizes (I := I)
-        (fun y : M => DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric t) y
+        (fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y
           (RicSec y))
         duRicNorm)
     (hricNorm : forall y : M,
       ricciNormSq t y =
-        DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric t) y (RicSec y))
+        DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y (RicSec y))
     (hnormDiff : MDifferentiableAt I 𝓘(Real, Real)
-      (fun y : M => DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric t) y
+      (fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y
         (RicSec y)) x)
     (hscalarDiff : MDifferentiableAt I 𝓘(Real, Real) (scalar t) x)
     (hgradScalarSq :
@@ -372,7 +372,7 @@ theorem ricciMixed_eq_tfGrad
             ((2 : Real) / 3) * scalar t x * gradScalarNormSq t x) := by
   let R : M -> Real := scalar t
   let normFun : M -> Real :=
-    fun y : M => DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric t) y
+    fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y
                    (RicSec y)
   let sqFun : M -> Real := fun y : M => R y * R y
   have hraw :=
@@ -1006,19 +1006,19 @@ theorem pinch_quotient_evolution_of_tensor_sections
     (hdu : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D),
       DifferentialGeometry.Geometry.Operator.DuFieldRealizes (I := I)
         (fun y : M =>
-          DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric (t : Real)) y
+          DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric (t : Real)) y
             (RicSec (t : Real) y))
         (duRicNorm (t : Real)))
     (hricNorm : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       y,
       ricciNormSq (t : Real) y =
-        DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric (t : Real)) y
+        DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric (t : Real)) y
           (RicSec (t : Real) y))
     (hnormDiff : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
       D) x,
       MDifferentiableAt I 𝓘(Real, Real)
         (fun y : M =>
-          DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (G.metric (t : Real)) y
+          DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric (t : Real)) y
             (RicSec (t : Real) y)) x) :
     forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
       HasDerivWithinAt

@@ -585,7 +585,7 @@ theorem hfpL_of_TRpc :
               zz ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage τ) τ)
                 ((seedTrace k).point ((Kh k).activeStage τ) ((Kh k).activeStage_mono hav)
                   ((Kh k).activeStage_mono hvt)) ((Aseed + 7) * 1) := by
-  obtain ⟨ε₀, hε₀, hDL⟩ := hdistL_large_of_TR_pc.{u}
+  obtain ⟨ε₀, hε₀, hDL⟩ := traced_region_distance_le_add_one_of_pointed_curvature.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime qp Ktr Aseed nr q η₁ C1₁ C2₁ hAs hε hε' hCs1 hCs2 hP5L hδq hcan₁
     hηε hC1 hC2 hC2one hDm hacc hm hδlim hK hfamT

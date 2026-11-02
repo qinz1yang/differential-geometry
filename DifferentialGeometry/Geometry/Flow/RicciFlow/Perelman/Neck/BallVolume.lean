@@ -21,12 +21,12 @@ private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by s
 theorem exists_pos_le_normalizedNeck_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric I3 M} {δ eps : ℝ} {k : ℕ}
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric ThreeSpaceModel M} {δ eps : ℝ} {k : ℕ}
           (N : NormalizedNeck g δ k), δ ≤ eps → eps < 1 / 11 → ⌈eps⁻¹⌉₊ ≤ k →
           ∀ {a : ℝ}, 0 < a → 2*a + ρ < eps⁻¹ →
           ∀ x ∈ riemannianClosedBallOf (scaleMetric N.scale N.scale_pos g) N.center a,
-            ENNReal.ofReal v ≤ riemannianVolumeMeasure I3 M
+            ENNReal.ofReal v ≤ riemannianVolumeMeasure ThreeSpaceModel M
               (scaleMetric N.scale N.scale_pos g)
               (riemannianBallOf (scaleMetric N.scale N.scale_pos g) x ρ) := by
   obtain ⟨v,hv,hvol⟩ := exists_pos_le_spatialNeck_normalized_ball_volume.{u} hρ
@@ -58,12 +58,12 @@ theorem exists_pos_le_normalizedNeck_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
 theorem exists_pos_mul_cube_le_normalizedNeck_ball_volume :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric I3 M} {δ eps : ℝ} {k : ℕ}
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric ThreeSpaceModel M} {δ eps : ℝ} {k : ℕ}
           (N : NormalizedNeck g δ k), δ ≤ eps → eps < 1 / 11 → ⌈eps⁻¹⌉₊ ≤ k →
           ∀ {a r : ℝ}, 0 < a → 0 < r → r ≤ 1 → 2*a + r < eps⁻¹ →
           ∀ x ∈ riemannianClosedBallOf (scaleMetric N.scale N.scale_pos g) N.center a,
-            ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure I3 M
+            ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure ThreeSpaceModel M
               (scaleMetric N.scale N.scale_pos g)
               (riemannianBallOf (scaleMetric N.scale N.scale_pos g) x r) := by
   obtain ⟨v,hv,hvol⟩ := exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume.{u}
@@ -112,11 +112,11 @@ private theorem sqrt_mul_radius_le_three_of_curvature_bound
 theorem exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M},
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M},
           SpatialNeck g eps p → ∀ r : ℝ, 0 < r →
           r ^ 4 * normSq0S g p 4 (metricRm04At g p) ≤ 1 →
-          ENNReal.ofReal (κ * r ^ 3) ≤ riemannianVolumeMeasure I3 M g (riemannianBallOf g p r) := by
+          ENNReal.ofReal (κ * r ^ 3) ≤ riemannianVolumeMeasure ThreeSpaceModel M g (riemannianBallOf g p r) := by
   obtain ⟨ν, hν, hvol⟩ := exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume.{u}
   refine ⟨ν / 27, by positivity, ?_⟩
   intro M _ _ _ _ _ g eps p nk r hr htest
@@ -135,7 +135,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound :
     apply (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
     linarith [nk.eps_small]
   have hnormalized : ENNReal.ofReal ((ν / 27) * ρ ^ 3) ≤
-      riemannianVolumeMeasure I3 M gn (riemannianBallOf gn p ρ) := by
+      riemannianVolumeMeasure ThreeSpaceModel M gn (riemannianBallOf gn p ρ) := by
     by_cases hρ1 : ρ ≤ 1
     · have h0 := hvol nk (nk.center, 0) ρ hρ hρ1 (by simp only [abs_zero, zero_add]; exact hρ3.trans_lt hmargin)
       rw [nk.center_eq] at h0
@@ -151,7 +151,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound :
       calc
         ENNReal.ofReal ((ν / 27) * ρ ^ 3) ≤ ENNReal.ofReal ν :=
           ENNReal.ofReal_le_ofReal (by nlinarith)
-        _ ≤ riemannianVolumeMeasure I3 M gn (riemannianBallOf gn p 1) := by simpa only [one_pow, mul_one] using h0
+        _ ≤ riemannianVolumeMeasure ThreeSpaceModel M gn (riemannianBallOf gn p 1) := by simpa only [one_pow, mul_one] using h0
         _ ≤ _ := measure_mono (riemannianBallOf_mono gn p (lt_of_not_ge hρ1).le)
   have hball : riemannianBallOf gn p ρ = riemannianBallOf g p r :=
     riemannianBallOf_scaleMetric Q nk.Q_pos g p r

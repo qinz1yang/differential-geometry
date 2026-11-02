@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesInhabitant
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelTypesPEmpty
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothType
 
 set_option autoImplicit false
@@ -41,7 +41,7 @@ theorem fibre_smooth_type (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (
       ∀ a : ℝ, |a| < 905 * 10 ^ 3 * Δ → ∃ ι : F → X, ContMDiff 𝓘S 𝓘(ℝ, E3) ∞ ι ∧
         Topology.IsEmbedding ι ∧ (∀ y, Injective (mfderiv 𝓘S 𝓘(ℝ, E3) ι y)) ∧
         range ι = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ c.coord x = a} := by
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -80,8 +80,8 @@ variable {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem ChartPacketsWithZeroSublevelTypes.slim_fibre_smooth_type
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem LocalChartFamilyWithZeroSublevelTypes.slim_fibre_smooth_type
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.slim.centres) :
     ∃ (F : Type) (_ : TopologicalSpace F) (_ : ChartedSpace (Fin (Module.finrank ℝ E3 -
         Module.finrank ℝ ℝ) → ℝ) F),
@@ -97,16 +97,16 @@ end Family
 
 section Consumer
 
-local instance metricSpacePEmpty_FPRE : MetricSpace PEmpty.{1} :=
+local instance metricSpacePEmptyForSlimFibres : MetricSpace PEmpty.{1} :=
   (MetricSpace.induced (PEmpty.elim : PEmpty.{1} → ℝ) (fun x => x.elim)
     inferInstance).replaceTopology (by ext s; simp only [Set.eq_empty_of_isEmpty s, isOpen_empty])
 
-local instance chartedSpacePEmpty_FPRE : ChartedSpace E3 PEmpty.{1} :=
+local instance chartedSpacePEmptyForSlimFibres : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
 theorem slim_fibre_smooth_type_pempty (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (hΔ : 0 < Δ) :
-    ∃ P : ChartPacketsWithZeroSublevelTypes PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
+    ∃ P : LocalChartFamilyWithZeroSublevelTypes PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
         (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
         manifoldOrientationPEmpty,
       ∀ j (hj : j ∈ P.slim.centres),
@@ -120,7 +120,7 @@ theorem slim_fibre_smooth_type_pempty (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : �
             (∀ y, Injective (mfderiv 𝓘S 𝓘(ℝ, E3) ι y)) ∧
             range ι = {x | x ∈ ball j (10 ^ 6 * Δ * (fun a : PEmpty.{1} => a.elim) j) ∧
               (P.slim.centre j hj).coord x = a} := by
-  obtain ⟨P⟩ := nonempty_localChartPacketsC14Z_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
+  obtain ⟨P⟩ := nonempty_localChartFamilyWithZeroSublevelTypes_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs ζ Λz manifoldOrientationPEmpty
   exact ⟨P, fun j hj => P.slim_fibre_smooth_type hΔ hj⟩
 

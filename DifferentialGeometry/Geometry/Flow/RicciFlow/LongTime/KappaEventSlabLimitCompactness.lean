@@ -267,7 +267,7 @@ theorem false_of_closed_event_slab_no_cap_window_of_limit_compactness :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   intro epsW ε hε h11 hεW hεX hεN C hC hB0
-  have hB' := @false_of_selection_eventSlab_lateHI_prefix_full_with_pointwise_bounds.{u} epsW ε hε h11 hεW
+  have hB' := @false_of_selection_eventSlab_lateHamiltonIvey_prefix_full_with_pointwise_bounds.{u} epsW ε hε h11 hεW
     hεX hεN C hC hB0
   refine fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_
   intro Ctime phi hphi K j t hjt htj Q T₀ p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
@@ -353,7 +353,7 @@ theorem false_of_closed_event_slab_no_cap_window_of_limit_compactness :
       (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) :=
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => hslab' n i (Fin.castSucc_lt_last i))
-  have hHI' := fun n => (K n).hHI_prefixAt (j n).castSucc (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (j n).castSucc (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (j n).castSucc (recordsK n) (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (j n).castSucc).eventCount),
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
@@ -383,7 +383,7 @@ theorem false_of_closed_event_slab_no_cap_window_of_limit_compactness :
   have hrX : (0 : ℝ) < 1 / 100 := by norm_num
   have hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
       InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ n + τ) x :=
-    fun n τ x => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n)
+    fun n τ x => (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n)
       (ObservedHistory.hiActive_of_records (K n).toHistory (recordsF n) (ha₀ n) (hHI n)) τ x
   let recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (p n) := fun n =>

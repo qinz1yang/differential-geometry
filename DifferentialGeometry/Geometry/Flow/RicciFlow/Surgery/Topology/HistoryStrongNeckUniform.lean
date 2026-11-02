@@ -18,9 +18,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
-def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {eps depth : ℝ} {x : M} {t : ℝ} (nk : TruncatedNeck S eps depth x t) :
     SpatialNeck (S.base.metric t) eps x := by
   let C := nk.comparison.singleton
@@ -61,7 +61,7 @@ def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := I3)
     exact C.close a b hab 0 (by simp) y hy
 
 theorem TruncatedNeck.toSpatialNeck_map {D : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) D} {eps depth : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps depth : ℝ} {x : M} {t : ℝ}
     (nk : TruncatedNeck S eps depth x t) : nk.toSpatialNeck.map = nk.map :=
   rfl
 

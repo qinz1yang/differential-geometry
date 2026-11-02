@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphReparametrization
-import DifferentialGeometry.Analysis.Calculus.Variation.ParametrizedFTC
+import DifferentialGeometry.Analysis.Calculus.Variation.ParametrizedFundamentalTheoremOfCalculus
 import DifferentialGeometry.Analysis.Elliptic.QuasilinearLinearization
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
 

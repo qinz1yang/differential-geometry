@@ -165,7 +165,7 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le
       metric_inner_self_nonneg (I := I) (M := M) (S.base.metric t) y v
     exact (hric t ht y v).trans
       (mul_le_mul_of_nonneg_right (le_max_right Cg Cr) hvv)
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   obtain ⟨Cp, hpot⟩ := exists_uniform_lower_bound_lRegularizedPotential (I := I) S hSc T 0 R (by
     intro s hs
     have hsI : s ∈ Set.Icc (0 : Real) R := by

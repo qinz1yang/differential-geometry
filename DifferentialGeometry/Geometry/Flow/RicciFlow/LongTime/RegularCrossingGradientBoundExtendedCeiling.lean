@@ -19,10 +19,10 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling p6BadCHN badTransitionMargin)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling badSpatialWitnessCeiling badTransitionMargin)
 
 namespace ObservedHistory
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem exists_scalar_gradient_bound_of_canonical_time_control_stay_with_extended_ceiling (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
@@ -42,8 +42,8 @@ theorem exists_scalar_gradient_bound_of_canonical_time_control_stay_with_extende
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -113,8 +113,8 @@ theorem exists_scalar_gradient_bound_of_canonical_time_control_stay_with_extende
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∃ Cgrad : ℝ≥0,
@@ -248,8 +248,8 @@ theorem exists_scalar_derivWithin_bound_of_canonical_time_control_stay_with_exte
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -319,8 +319,8 @@ theorem exists_scalar_derivWithin_bound_of_canonical_time_control_stay_with_exte
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∃ Cder : ℝ≥0,

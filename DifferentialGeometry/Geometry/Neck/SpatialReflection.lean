@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+  [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 def SpatialNeck.axialReflection (nk : SpatialNeck g eps p) : SpatialNeck g eps p := by
   have hU : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹,

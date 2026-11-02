@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFromEdgeAndSlimCharts
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExports
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsHeadV2bOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChoiceV2bOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCornersConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithWholeFiberSpec
 
 set_option autoImplicit false
 
@@ -40,9 +40,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
-variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem exists_geometricExports
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
@@ -56,16 +56,16 @@ theorem exists_geometricExports
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (bcf02Sigma Δ)⁻¹ ≤ Lmax) (hbη : b ≤ bcf02Eta Δ)
-    (h3b : 3 * b ≤ bcf02Sigma Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ)
-    (hG4 : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hG4 : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       ∃ er : RelativeEdgeRestriction Kc, ∀ ℓ, ∀ y ∈ Bs.base 1, er.faceFun ℓ y = 0 →
-        ∃ O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)), IsOpen O ∧
+        ∃ O : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)), IsOpen O ∧
           y ∈ O ∧ ContDiffOn ℝ ∞ (er.faceFun ℓ) O)
-    (hG6 : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hG6 : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ (Kc : CompactSlimChoice Bs)
       (er : RelativeEdgeRestriction Kc),
       Kc.remainder ⊆ Bs.source 0 ∧ Kc.edgePiece ∩ Kc.remainder = Kc.verticalFace ∧
@@ -74,23 +74,23 @@ theorem exists_geometricExports
       Kc.remainder =
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ∧
       ∀ p ∈ Kc.verticalFace ∩ Kc.horizontalFace, ∃! ℓ, er.faceFun ℓ (C.toChain.stageMap 1 p) = 0)
-    (hG6c : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hG6c : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       RelativeEdgeRestriction Kc → CircleBaseCorners Kc)
-    (hG7 : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hG7 : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       RelativeEdgeRestriction Kc → ∀ x ∈ frontier Kc.M₂,
       ∃ P : Surface.EmbeddedFacePartition (connectedComponentIn (frontier Kc.M₂) x),
         (∀ i, ∃ y ∈ C.toChain.stageMap 1 '' Kc.horizontalFace,
           Subtype.val '' P.disk i = connectedComponentIn (frontier Kc.M₂) x ∩ Bs.fibre 1 y) ∧
         Subtype.val '' (⋃ j, P.piece j) = connectedComponentIn (frontier Kc.M₂) x ∩ Kc.remainder)
-    (hdisk : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hdisk : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
-      ∀ i : Fin S.packet.cusp.count, C.toChain.cuspFront i ∩ Bs.source 2 = ∅ →
+      ∀ i : Fin S.boundaryCollar.cusp.count, C.toChain.cuspFront i ∩ Bs.source 2 = ∅ →
         Disjoint (C.toChain.cuspFront i) Kc.edgePiece) :
-    ∃ dec : BoundaryDecompositionV2b C.toChain,
-      BoundaryGeometricExports74V32 C.toChain dec := by
-  obtain ⟨Bs, WF⟩ := C.exists_boundaryGaf02BasesV2b hβ2 hγ hd hK hn hμ hτ hσc hbA
+    ∃ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
+      BoundaryGeometricExportsWithCircleCorners C.toChain dec := by
+  obtain ⟨Bs, WF⟩ := C.exists_boundaryBases_with_wholeFiberSpec hβ2 hγ hd hK hn hμ hτ hσc hbA
     C.validity.c_two_lt_one_hundred_thousandth hC hε0 hε hγc hγc1 hβc1
   have hn' : 1140 * Δ ≤ 35 * (n : ℝ) := by linarith
   have hβ2' : β 2 < 1 / 1000000 := by linarith
@@ -100,7 +100,7 @@ theorem exists_geometricExports
     (hG4 Bs WF) (hG6 Bs WF) (hG6c Bs WF) (hG7 Bs WF) (hdisk Bs WF)
   exact ⟨dec, geom⟩
 
-theorem exists_strongCertificate_of_rows
+theorem exists_certificate_of_rows
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -112,16 +112,16 @@ theorem exists_strongCertificate_of_rows
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (bcf02Sigma Δ)⁻¹ ≤ Lmax) (hbη : b ≤ bcf02Eta Δ)
-    (h3b : 3 * b ≤ bcf02Sigma Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ)
-    (hG4 : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hG4 : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       ∃ er : RelativeEdgeRestriction Kc, ∀ ℓ, ∀ y ∈ Bs.base 1, er.faceFun ℓ y = 0 →
-        ∃ O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)), IsOpen O ∧
+        ∃ O : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)), IsOpen O ∧
           y ∈ O ∧ ContDiffOn ℝ ∞ (er.faceFun ℓ) O)
-    (hG6 : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hG6 : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ (Kc : CompactSlimChoice Bs)
       (er : RelativeEdgeRestriction Kc),
       Kc.remainder ⊆ Bs.source 0 ∧ Kc.edgePiece ∩ Kc.remainder = Kc.verticalFace ∧
@@ -130,30 +130,30 @@ theorem exists_strongCertificate_of_rows
       Kc.remainder =
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ∧
       ∀ p ∈ Kc.verticalFace ∩ Kc.horizontalFace, ∃! ℓ, er.faceFun ℓ (C.toChain.stageMap 1 p) = 0)
-    (hG6c : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hG6c : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       RelativeEdgeRestriction Kc → CircleBaseCorners Kc)
-    (hG7 : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hG7 : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       RelativeEdgeRestriction Kc → ∀ x ∈ frontier Kc.M₂,
       ∃ P : Surface.EmbeddedFacePartition (connectedComponentIn (frontier Kc.M₂) x),
         (∀ i, ∃ y ∈ C.toChain.stageMap 1 '' Kc.horizontalFace,
           Subtype.val '' P.disk i = connectedComponentIn (frontier Kc.M₂) x ∩ Bs.fibre 1 y) ∧
         Subtype.val '' (⋃ j, P.piece j) = connectedComponentIn (frontier Kc.M₂) x ∩ Kc.remainder)
-    (hdisk : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hdisk : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
-      ∀ i : Fin S.packet.cusp.count, C.toChain.cuspFront i ∩ Bs.source 2 = ∅ →
+      ∀ i : Fin S.boundaryCollar.cusp.count, C.toChain.cuspFront i ∩ Bs.source 2 = ∅ →
         Disjoint (C.toChain.cuspFront i) Kc.edgePiece)
     (Q : ∀ k : S.ZeroIdx,
-      SelectedSmoothCore74.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial k q ≤ 2 / 5})
-    (hlift : ∀ (dec : BoundaryDecompositionV2b C.toChain)
-      (zc : BoundaryZeroCuspExit74b C.toChain dec),
-      ∃ X : BoundaryLandingExits74b C.toChain dec, X.zc = zc) :
-    ∃ dec : BoundaryDecompositionV2b C.toChain,
-      BoundaryGeometricExports74V32 C.toChain dec ∧
-      ∃ Et : BoundaryTori W S.packet.cusp.count,
-        (∀ i, range (Et.torusMap i) = S.packet.cusp.component i) ∧
-        ∃ Rw : Rows W Et, BoundaryRowsLink74b C.toChain dec Et Rw ∧
+      SelectedSmoothCore.{0, 0} {q : W.pieceInterior ⊤ | S.zeroRadial k q ≤ 2 / 5})
+    (hlift : ∀ (dec : BoundaryDecompositionSourceBufferedFive C.toChain)
+      (zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec),
+      ∃ X : BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc) :
+    ∃ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
+      BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
+      ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
+        (∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i) ∧
+        ∃ Rw : Rows W Et, BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw ∧
           Nonempty (StrongCertificate W Et) := by
   obtain ⟨dec, geom⟩ := C.exists_geometricExports hβ2 hγ hd hK hn hμ hτ hσc
     hbA hC hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1 hb hs hσL hbη h3b
@@ -163,6 +163,6 @@ theorem exists_strongCertificate_of_rows
       (hlift dec)
   exact ⟨dec, geom, Et, hEt, Rw, L, Decomposition.exists_strongCertificate_of_rows Rw⟩
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-structure StageProj74 (W : CompactCarrier.{u}) (k : ℕ) where
+structure SmoothSubmersion (W : CompactCarrier.{u}) (k : ℕ) where
   Base : Type u
   [baseTop : TopologicalSpace Base]
   [baseCharts : ChartedSpace (EuclideanSpace ℝ (Fin k)) Base]
@@ -27,18 +27,18 @@ structure StageProj74 (W : CompactCarrier.{u}) (k : ℕ) where
   proj_smooth : ContMDiff W.model (𝓡 k) ∞ proj
   proj_submersion : ∀ x, Surjective (mfderiv W.model (𝓡 k) proj x)
 
-attribute [instance] StageProj74.baseTop StageProj74.baseCharts StageProj74.baseSmooth
-  StageProj74.baseT2
+attribute [instance] SmoothSubmersion.baseTop SmoothSubmersion.baseCharts SmoothSubmersion.baseSmooth
+  SmoothSubmersion.baseT2
 
-namespace StageProj74
+namespace SmoothSubmersion
 
-variable {k : ℕ} (P : StageProj74 W k)
+variable {k : ℕ} (P : Decomposition.SmoothSubmersion W k)
 
 def restrictParent (V : TopologicalSpace.Opens P.Base) : TopologicalSpace.Opens W.Carrier :=
   ⟨Subtype.val '' (P.proj ⁻¹' (V : Set P.Base)),
     P.parent.isOpen.isOpenMap_subtype_val _ (V.isOpen.preimage P.proj.continuous)⟩
 
-theorem mem_restrictParent {P : StageProj74 W k} {V : TopologicalSpace.Opens P.Base}
+theorem mem_restrictParent {P : SmoothSubmersion W k} {V : TopologicalSpace.Opens P.Base}
     {x : W.Carrier} : x ∈ P.restrictParent V ↔ ∃ h : x ∈ P.parent, P.proj ⟨x, h⟩ ∈ V := by
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -97,27 +97,27 @@ theorem restrictProj_submersion (V : TopologicalSpace.Opens P.Base) (x : P.restr
   have h3 := congrArg (fun L => L u) h2
   exact (congrArg (fun L => L u) h1).symm.trans (h3.trans hu)
 
-end StageProj74
+end SmoothSubmersion
 
-structure SlimStage74 (W : CompactCarrier.{u}) extends StageProj74 W 1 where
+structure SlimSubmersion (W : CompactCarrier.{u}) extends SmoothSubmersion W 1 where
   C₃ : Set Base
   slabImage : Set Base
   facePoints : Set Base
 
-structure EdgeStage74 (W : CompactCarrier.{u}) extends StageProj74 W 1 where
+structure EdgeHeightSubmersion (W : CompactCarrier.{u}) extends SmoothSubmersion W 1 where
   height : parent → ℝ
   height_smooth : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ height
   level : ℝ
 
-structure SmoothStageGeometry74 (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
+structure SmoothDecompositionGeometry (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
   zero : ZeroDomains W
   cusp : CuspCores W E
-  slim : SlimStage74 W
-  edge : EdgeStage74 W
-  circle : StageProj74 W 2
+  slim : SlimSubmersion W
+  edge : EdgeHeightSubmersion W
+  circle : SmoothSubmersion W 2
 
-structure StageCutChoice74 {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-    (A : SmoothStageGeometry74 W E) where
+structure CutChoice {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+    (A : SmoothDecompositionGeometry W E) where
   K₃ : Set A.slim.Base
   D₃ : Set A.slim.Base
   C₂ : Set A.edge.Base
@@ -133,9 +133,9 @@ structure StageCutChoice74 {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori 
   C₁_sub : C₁ ⊆ circleBaseOpen
   edgeBaseOpen_empty : C₂ = ∅ → edgeBaseOpen = ⊥
 
-namespace StageCutChoice74
+namespace CutChoice
 
-variable {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A)
+variable {A : SmoothDecompositionGeometry W E} (D : Decomposition.CutChoice A)
 
 def slimSet : Set W.Carrier :=
   {x | ∃ h : x ∈ A.slim.parent, A.slim.proj ⟨x, h⟩ ∈ D.D₃}
@@ -153,7 +153,7 @@ def circleRegion : Set W.Carrier :=
   {x | ∃ h : x ∈ A.circle.parent, A.circle.proj ⟨x, h⟩ ∈ D.C₁}
 
 def M₂ : Set W.Carrier :=
-  regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet
+  zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet
 
 def M₃ : Set W.Carrier :=
   D.M₂ \ relInt D.M₂ D.edgeSet
@@ -172,8 +172,8 @@ theorem circleRegion_subset_circleSource : D.circleRegion ⊆ D.circleSource := 
 
 theorem M₃_subset_M₂ : D.M₃ ⊆ D.M₂ := fun _ hx => hx.1
 
-theorem M₂_subset_M₁ : D.M₂ ⊆ regionM1 A.zero A.cusp := fun _ hx => hx.1
+theorem M₂_subset_M₁ : D.M₂ ⊆ zeroCuspComplement A.zero A.cusp := fun _ hx => hx.1
 
-end StageCutChoice74
+end CutChoice
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

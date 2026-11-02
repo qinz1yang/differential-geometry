@@ -21,7 +21,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1HN p6X2HN p6CtimeHN p6Bad htransMBadHN)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling retainedFirstParameter retainedSecondParameter retainedTimeCeiling p6Bad retainedTransitionMargin)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
@@ -44,9 +44,9 @@ theorem traced_region_before_regular_crossing_of_driver_with_kappa_seed_supply_a
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ →
-      Ctime = LongTime.p6CtimeHN.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ →
+      Ctime = LongTime.retainedTimeCeiling.{u} Γ →
       ∀ (pF : CutoffParameters) (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
       pF.modelRadius = pB.modelRadius → pF.modelOrder = pB.modelOrder →
@@ -562,9 +562,9 @@ theorem traced_region_before_regular_crossing_of_driver_with_kappa_seed_supply_a
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ →
-      Ctime = LongTime.p6CtimeHN.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ →
+      Ctime = LongTime.retainedTimeCeiling.{u} Γ →
       ∀ (pF : CutoffParameters) (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
       pF.modelRadius = pB.modelRadius → pF.modelOrder = pB.modelOrder →
@@ -676,7 +676,7 @@ theorem traced_region_before_regular_crossing_of_driver_with_kappa_seed_supply_a
             ∀ (tt : Icc (0 : ℝ) (Kh k).horizon), (tt : ℝ) = t →
             ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
               (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
-  obtain ⟨ε₀, hε₀, hdrv⟩ := hTR_of_driver_gate.{u}
+  obtain ⟨ε₀, hε₀, hdrv⟩ := isTracedRegion_of_driver_gate.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g εP6 hle hpk
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 Ctime
@@ -700,7 +700,7 @@ theorem traced_region_before_regular_crossing_of_driver_with_kappa_seed_supply_a
   have hε0 : 0 < ε := by rw [hε]; exact Γ.epsilon_pos
   have hC2' : 0 ≤ C2 := by
     rw [hC2]
-    exact (zero_le_one.trans (DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling.{u} LongTime.p6X2HN.{u} Γ))
+    exact (zero_le_one.trans (DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ))
   obtain ⟨F₀, q₀, -, recQ, ⟨h1, h2, -⟩, -, -, ⟨-, hanti, hδ₀⟩, ⟨-, hrecQ, -, -⟩, -, hTD₀, -, -,
     h9⟩ := hS
   obtain rfl : F = F₀ := (DifferentialGeometry.RicciFlow.LongTime.rawSurgery_ext (h1.trans hF.symm)).symm
@@ -720,7 +720,7 @@ theorem traced_region_before_regular_crossing_of_driver_with_kappa_seed_supply_a
       fun i hi b => (hrel i hi).2.2.2.2.1 b⟩
   have hTD := timeDerivativeSupply_mono hTD₀
     (((DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime.{u} hfine).trans
-      (DifferentialGeometry.RicciFlow.LongTime.p6Ctime_le_p6CtimeHN.{u} Γ)).trans_eq hCt.symm)
+      (DifferentialGeometry.RicciFlow.LongTime.standardTimeCeiling_le_retainedTimeCeiling.{u} Γ)).trans_eq hCt.symm)
   have hsupA := hfr q₀ h2
   have hdq : ∀ x : ℝ, 0 ≤ x → q₀.neckRadius x = q.neckRadius x := fun x hx =>
     (h2 x hx).2.trans (hq x hx).2.symm

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusAdaptedTest
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
 
 set_option autoImplicit false
 
@@ -18,16 +18,16 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 section Adapted
 
-def torPlaneKLAt (Λ : TorusPeriods) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1)
+def torusPlaneKleinerLottAtPoint (Λ : TorusPeriods) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hL2 : Λ.L 2 ≤ 2 * (R * δ)) (hLp : 4 * (R * δ⁻¹) ≤ planePeriod Λ) (j : Tor Λ) :
     @KleinerLottApprox (Tor Λ) (WithLp 2 (ℝ² × PUnit.{1}))
-      ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)) _ j
+      ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) _ j
       (WithLp.toLp 2 ((0 : ℝ²), PUnit.unit)) δ := by
   have hbase : ell Λ (torLift Λ j) j = 0 := by
     have h := ell_base Λ (torLift Λ j)
@@ -49,9 +49,9 @@ variable (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0
 include hR hβ2 hβ2s hL2 hLp in
 def torSplit (j : Tor Λ) :
     @KleinerLottApprox (Tor Λ) (WithLp 2 (ℝ² × PUnit.{1}))
-      ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)) _ j
+      ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) _ j
       (WithLp.toLp 2 ((0 : ℝ²), PUnit.unit)) (β 2) :=
-  torPlaneKLAt Λ hR hβ2 (by linarith [hβ2s]) (by
+  torusPlaneKleinerLottAtPoint Λ hR hβ2 (by linarith [hβ2s]) (by
     have : 0 ≤ R * β 2 := mul_nonneg hR.le hβ2.le
     linarith) (by
     have h : 4 * (R * (β 2)⁻¹) ≤ 8 * R / β 2 := by
@@ -65,7 +65,7 @@ variable {γ : ℝ} (hγ : 0 < γ)
 include hR hβ2 hβ2s hL2 hLp hL0 hL1 hβ3 hγ in
 def torCircleAdapted (j : Tor Λ)
     (hj : j ∈ (torCircleFamily Λ hR hβ2 hβ2s hL2 hLp N hL0 hL1 hβ3).centres) :
-    CircleAdaptedCentre (Tor Λ) (torMetric Λ) (torMS_hmetric Λ) (fun _ => R)
+    CircleAdaptedCentre (Tor Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
       (fun _ => hR) β γ (torCircleFamily Λ hR hβ2 hβ2s hL2 hLp N hL0 hL1 hβ3) j hj where
   Y := PUnit.{1}
   a := PUnit.unit
@@ -76,17 +76,17 @@ def torCircleAdapted (j : Tor Λ)
     exact hγ
   lipschitz := by
     intro c
-    let _ := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    let _ := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     refine LipschitzOnWith.of_dist_le_mul fun x hx y hy => ?_
     have hxp := torRescaledBall Λ hR (mem_ball.mp hx)
     have hyp := torRescaledBall Λ hR (mem_ball.mp hy)
     have h := (torEta_dist_bounds Λ hR hβ2 hβ2s hLp j x y (by linarith) (by linarith)).1
     rw [Real.coe_toNNReal _ (by linarith)]
     change dist (torEta Λ R j x) (torEta Λ R j y) ≤
-      (1 + γ) * (R⁻¹ * @dist _ (torMS Λ).toDist x y)
+      (1 + γ) * (R⁻¹ * @dist _ (torusMetricSpace Λ).toDist x y)
     rw [dist_eq_norm]
-    have : 0 ≤ R⁻¹ * @dist _ (torMS Λ).toDist x y :=
-      mul_nonneg (inv_pos.mpr hR).le (@dist_nonneg _ (torMS Λ).toPseudoMetricSpace x y)
+    have : 0 ≤ R⁻¹ * @dist _ (torusMetricSpace Λ).toDist x y :=
+      mul_nonneg (inv_pos.mpr hR).le (@dist_nonneg _ (torusMetricSpace Λ).toPseudoMetricSpace x y)
     nlinarith
   test := torTest Λ hR hβ2 hβ2s hLp j hγ
 
@@ -99,10 +99,10 @@ variable (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0
 
 include hR hβ2 hβ2s hL2 hLp in
 theorem torCircle_residual (j : Tor Λ) :
-    letI := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    letI := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     ∀ x ∈ ball j 200, ‖torEta Λ R j x‖ ≤ 8 → x ∈ ball j 10 := by
   intro x hx h8
-  let _ := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+  let _ := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
   have h := torEta_enclosure Λ hR hβ2 hβ2s hL2 hLp j x (a := 9) (mem_ball.mp hx)
     (by linarith)
   exact mem_ball.mpr (lt_trans h (by norm_num))

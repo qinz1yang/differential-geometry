@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterOver
-import DifferentialGeometry.Geometry.Collapse.BoundaryStagedRequestsBSTG
+import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
 
 set_option autoImplicit false
 
@@ -11,16 +11,16 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [local instance] BoundaryStandingSequence.conn
 
-def BoundaryMemberOutput {Θ : BoundaryProducerThresholds} {K : ℕ} {A : ℝ → ℝ}
+def BoundaryMemberOutput {Θ : BoundaryParameterThresholds} {K : ℕ} {A : ℝ → ℝ}
     {E : BoundaryEarlyOver Θ} {V : ℝ} (S : BoundaryStandingSequence K A Θ.δStar)
     (n : ℕ) (R : BoundaryRegisterOver E V) : Prop :=
-  BoundaryPacketsOutBFRZ (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+  BoundaryCollarCompletionWithOrientation (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
       (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
       R.Lmax E.τ E.γ R.δlocal E.εr E.e E.T V E.vs E.ζ E.Λz R.βd R.εN ∧
     1000 * boundaryCounterexampleRatio S.δ₀ (n + 1) ^ 2 <
       E.w / (2 * (1 + 2 * E.Λ⁻¹) ^ 3) * min (1 / 2) (R.rd / 4) ^ 2
 
-theorem BoundaryMemberOutput.premise_cusp {Θ : BoundaryProducerThresholds}
+theorem BoundaryMemberOutput.premise_cusp {Θ : BoundaryParameterThresholds}
     {K : ℕ} {A : ℝ → ℝ} {E : BoundaryEarlyOver Θ} {V : ℝ}
     {S : BoundaryStandingSequence K A Θ.δStar} {n : ℕ} {R : BoundaryRegisterOver E V}
     (h : BoundaryMemberOutput S n R) :

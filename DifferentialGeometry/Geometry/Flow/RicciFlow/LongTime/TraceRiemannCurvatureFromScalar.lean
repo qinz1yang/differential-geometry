@@ -81,7 +81,7 @@ theorem isRmBoundedBy_of_scalar_and_hamiltonIvey
     by_contra hn
     have hnprod := mul_nonpos_of_nonneg_of_nonpos hQ.le (le_of_not_gt hn)
     linarith
-  have hb := ObservedHistory.sqrt_rmNormSq_le_of_HI_scalar
+  have hb := ObservedHistory.sqrt_rmNormSq_le_of_hamiltonIvey_scalar
     (H.stageMetric (H.activeStage v) v)
     (B.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
     ha₀ hv hQ hQv hc (hHI v _) (hscalar v hav hvt)

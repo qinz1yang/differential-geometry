@@ -29,12 +29,12 @@ private theorem windowedArm_partialDiffeomorph_trans_assoc
     [TopologicalSpace A] [ChartedSpace ThreeSpace A]
     [TopologicalSpace B] [ChartedSpace ThreeSpace B]
     [TopologicalSpace C] [ChartedSpace ThreeSpace C]
-    (f : PartialDiffeomorph IC I3 Cylinder A ∞)
-    (g : PartialDiffeomorph I3 I3 A B ∞)
-    (h : PartialDiffeomorph I3 I3 B C ∞) :
+    (f : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder A ∞)
+    (g : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel A B ∞)
+    (h : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel B C ∞) :
     partialDiffeomorphTransMixed f (partialDiffeomorphTransMixed g h) =
       partialDiffeomorphTransMixed (partialDiffeomorphTransMixed f g) h := by
-  apply (show Function.Injective (fun k : PartialDiffeomorph IC I3 Cylinder C ∞ =>
+  apply (show Function.Injective (fun k : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder C ∞ =>
       k.toPartialEquiv) from by
     intro k l hkl
     cases k
@@ -46,9 +46,9 @@ private theorem windowedArm_partialDiffeomorph_trans_assoc
 theorem exists_windowed_tolerances_for_original_arm_neck_positions :
     ∃ delta : ℕ → ℝ, (∀ i, 0 < delta i) ∧ Tendsto delta atTop (𝓝 0) ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold I3 ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)),
+        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)),
         (∀ i, IsSolutionOn (S i)) →
         (∀ i, TangentOrientationSection (M i)) → ∀ (kappa : ℝ)
           (x : ∀ i, M i) (t eps : ℕ → ℝ)
@@ -66,7 +66,7 @@ theorem exists_windowed_tolerances_for_original_arm_neck_positions :
                   ((arms i 0).point (ell i 0)) ((arms i 1).point (ell i 1)))) →
               ∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ H : ℝ,
                 ∃ phi : ℕ → ℕ, StrictMono phi ∧ ∃ r : ℝ≥0, 0 < r ∧ ∃ᶠ i in atTop,
-                  ∃ (modelMap : PartialDiffeomorph IC I3 Cylinder (W (phi i)).model.M ∞)
+                  ∃ (modelMap : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (W (phi i)).model.M ∞)
                     (nk : StrongNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i))),
                     nk.map = partialDiffeomorphTransMixed modelMap (W (phi i)).embedding ∧
                     (∀ j : Fin 2, (r : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) ∈
@@ -141,9 +141,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_windowed_tolerances_for_original_arm_opposite_slices :
     ∃ delta : ℕ → ℝ, (∀ i, 0 < delta i) ∧ Tendsto delta atTop (𝓝 0) ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold I3 ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)),
+        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)),
         (∀ i, IsSolutionOn (S i)) →
         (∀ i, TangentOrientationSection (M i)) → ∀ (kappa : ℝ)
           (x : ∀ i, M i) (t eps : ℕ → ℝ)
@@ -161,7 +161,7 @@ theorem exists_windowed_tolerances_for_original_arm_opposite_slices :
                   ((arms i 0).point (ell i 0)) ((arms i 1).point (ell i 1)))) →
               ∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ H : ℝ, 0 < H →
                 ∃ phi : ℕ → ℕ, StrictMono phi ∧ ∃ r : ℝ≥0, 0 < r ∧ ∃ᶠ i in atTop,
-                  ∃ (modelMap : PartialDiffeomorph IC I3 Cylinder (W (phi i)).model.M ∞)
+                  ∃ (modelMap : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (W (phi i)).model.M ∞)
                     (nk : StrongNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i))),
                     nk.map = partialDiffeomorphTransMixed modelMap (W (phi i)).embedding ∧
                     (∀ j : Fin 2, (r : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) ∈

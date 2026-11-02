@@ -54,11 +54,11 @@ theorem continuous_normSq0S_family
     rw [FiberBundle.continuousAt_totalSpace] at hcoord
     let idx : Fin 2 → Fin (Module.finrank ℝ E) := ![i, j]
     have hval := continuousAt_pi.1
-      ((eval0SCLE (E := E) 2).continuous.continuousAt.comp hcoord.2) idx
+      ((eval0SContinuousLinearEquiv (E := E) 2).continuous.continuousAt.comp hcoord.2) idx
     convert hval using 1
     funext q
     dsimp only [Function.comp_apply]
-    rw [eval0SCLE_apply]
+    rw [eval0SContinuousLinearEquiv_apply]
     change _ = metricTensorField (I := I) (g q.1.1) q.2
       (fun k : Fin 2 => e.symmL ℝ q.2 (b (idx k)))
     rw [metricTensorField_apply]
@@ -101,22 +101,22 @@ theorem continuous_normSq0S_family
     intro idx
     have heval : ContinuousAt
         (fun q : {t : Real // t ∈ K} × M ↦
-          eval0SCLE (E := E) s
+          eval0SContinuousLinearEquiv (E := E) s
             ((trivializationAt (Tensor0SModel s Real E)
               (fun x : M ↦ Tensor0SSpace s I x) q₀.2
                 ⟨q.2, A q.1.1 q.2⟩).2) idx) q₀ := by
-      have hall := (eval0SCLE (E := E) s).continuous.continuousAt.comp hmodel
+      have hall := (eval0SContinuousLinearEquiv (E := E) s).continuous.continuousAt.comp hmodel
       exact continuousAt_pi.1 hall idx
     have heq :
         (fun q : {t : Real // t ∈ K} × M ↦
-          eval0SCLE (E := E) s
+          eval0SContinuousLinearEquiv (E := E) s
             ((trivializationAt (Tensor0SModel s Real E)
               (fun x : M ↦ Tensor0SSpace s I x) q₀.2
                 ⟨q.2, A q.1.1 q.2⟩).2) idx) =
           fun q ↦ A q.1.1 q.2
             (fun k : Fin s ↦ e.symmL Real q.2 (b (idx k))) := by
       funext q
-      rw [eval0SCLE_apply]
+      rw [eval0SContinuousLinearEquiv_apply]
       change
         ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) s q.2
           (A q.1.1 q.2)).compContinuousLinearMap

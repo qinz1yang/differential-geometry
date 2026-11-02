@@ -34,13 +34,13 @@ theorem scalarHsToContinuous_toLp (g : SmoothRiemannianMetric I M)
       ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)) :
     ContinuousMap.toLp 2 (riemannianVolumeMeasure (I := I) (M := M) g) ℝ
       (scalarHsToContinuous g u) =
-    tensor00ToScalarL2LI g
+    tensor00ToScalarL2LinearIsometry g
       (tensorHsToL2 (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
         (by positivity : (0 : ℝ) ≤ ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)) u) := by
   let hσ : (0 : ℝ) ≤ ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) := by positivity
   let lhs := (ContinuousMap.toLp 2 (riemannianVolumeMeasure (I := I) (M := M) g) ℝ).comp
     (scalarHsToContinuous g)
-  let rhs := (tensor00ToScalarL2LI g).toContinuousLinearMap.comp
+  let rhs := (tensor00ToScalarL2LinearIsometry g).toContinuousLinearMap.comp
     (tensorHsToL2 (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0) hσ)
   have heq : (lhs : _ → _) = rhs := by
     apply (ccToHsLin_dense (I := I) (M := M) g 0 hσ).equalizer lhs.continuous rhs.continuous
@@ -89,7 +89,7 @@ theorem scalarHsToContinuous_injective (g : SmoothRiemannianMetric I M) :
   apply tensorHsToL2_injective
     (h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
     (by positivity : (0 : ℝ) ≤ ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ))
-  apply (tensor00ToScalarL2LI g).injective
+  apply (tensor00ToScalarL2LinearIsometry g).injective
   rw [← scalarHsToContinuous_toLp, ← scalarHsToContinuous_toLp, huv]
 
 end DifferentialGeometry.Analysis.Spectral

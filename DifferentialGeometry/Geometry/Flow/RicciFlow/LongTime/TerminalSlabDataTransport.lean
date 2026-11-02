@@ -19,7 +19,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace RetainedCoreHistory
 
-theorem capWindowPoint_of_prefixAt_P6S (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
+theorem capWindowPoint_of_prefixAt_self (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     {y : (H.stage k).Carrier} {t D θ : ℝ}
@@ -72,7 +72,7 @@ theorem false_of_selection_finalSlab_Kdata :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
@@ -159,7 +159,7 @@ theorem false_of_selection_finalSlab_Kdata :
     (fun n i b => hscaleK n _ b) hθcap
     (fun n => ⟨(K n).eventSlabsPinched_prefixAt _ (hpinchK0 n), hpinchF n⟩)
     (fun n => (K n).eventSlabsDerivative_prefixAt _ (hslabK n)) hderG hqR
-    (fun n h => hnotK n ((K n).capWindowPoint_of_prefixAt_P6S _ (recordsK n) h)) hRt Kh hKh σ y R
+    (fun n h => hnotK n ((K n).capWindowPoint_of_prefixAt_self _ (recordsK n) h)) hRt Kh hKh σ y R
     hσ hyG hRn hr₀ hRpos d hctrl Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice hsel
 
 end ObservedHistory

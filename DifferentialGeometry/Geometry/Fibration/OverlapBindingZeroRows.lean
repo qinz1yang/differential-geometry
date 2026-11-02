@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 import DifferentialGeometry.Geometry.Fibration.OverlapBindingLift
 
 set_option autoImplicit false
@@ -19,8 +19,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -45,7 +45,7 @@ theorem edge_ball_subset_enlarged_ball (hΔ : 1 ≤ Δ) {i : X} (hri : 0 < ρ i)
   _root_.Metric.ball_subset_ball (by nlinarith)
 
 theorem edgeFamily_zero_comparison
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hΛz : 20 * Λz ≤ T)
@@ -80,13 +80,13 @@ theorem edgeFamily_zero_comparison
   obtain ⟨hρ1, hρ2⟩ := scale_ratio_of_mem_ball P.toLocalChartFamily hΛ hLΛ
     (edge_ball_subset_enlarged_ball hΔ (hρ i) hx)
   refine ⟨⟨hρ1, hρ2⟩, fun k hk hmeet => ?_, fun a₀ ha₀ => ?_⟩
-  · obtain ⟨h1, h2, -, h4⟩ := zero_adapted_ratio P.toLocalChartPacketsZ hΛ he hT0 hΛz i
+  · obtain ⟨h1, h2, -, h4⟩ := zero_adapted_ratio P.toLocalChartAtlasWithZeroShell hΛ he hT0 hΛz i
       (by positivity : (0 : ℝ) < 20 * Δ) hsmall hk hmeet x hx
     exact ⟨h1, h2, h4⟩
   · exact edgeFamily_exists_scaled_geodesic_edge_offset_far P.edge hΔ hbL hζ0 hζL hi hx hρ1 hρ2 ha₀
 
 theorem slimFamily_zero_comparison
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hΛz : 20 * Λz ≤ T) {δr : ℝ} (hδ1 : δr < 1)
@@ -113,7 +113,7 @@ theorem slimFamily_zero_comparison
   obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
   obtain ⟨hρ1, hρ2⟩ := scale_ratio_of_mem_ball P.toLocalChartFamily hΛ hLΛ hx
   refine ⟨⟨hρ1, hρ2⟩, fun k hk hmeet => ?_, fun a₀ ha₀ => ?_⟩
-  · obtain ⟨h1, h2, -, h4⟩ := zero_adapted_ratio P.toLocalChartPacketsZ hΛ he hT0 hΛz i hℓ
+  · obtain ⟨h1, h2, -, h4⟩ := zero_adapted_ratio P.toLocalChartAtlasWithZeroShell hΛ he hT0 hΛz i hℓ
       hsmall hk hmeet x hx
     exact ⟨h1, h2, h4⟩
   · exact slimFamily_exists_scaled_geodesic_offset_far P.slim hΔ hδ1 hβ hσs hσs24 hζ hζL hi hx hρ1 hρ2 ha₀
@@ -129,7 +129,7 @@ theorem exists_zero_comparison_constants :
     le_min (by norm_num) (by norm_num), by norm_num, by norm_num⟩
 
 theorem edgeFamily_zero_comparison_far
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hΛz : 20 * Λz ≤ T)

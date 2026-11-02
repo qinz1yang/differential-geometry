@@ -231,7 +231,7 @@ end HandleArms
 
 section Replacement
 
-theorem IsPseudoCell.exists_replacementDisk (h324 : Moise324) {Ec Eint Ebd : Set E3} {P : E3}
+theorem IsPseudoCell.exists_replacementDisk (h324 : PseudoCellLocalDisk) {Ec Eint Ebd : Set E3} {P : E3}
     (hpc : IsPseudoCell Ec Eint Ebd P) {DJ DJint : Set E3}
     (hDJ : IsTopologicalCellWithInterior 2 DJ DJint) (hDJE : DJ ⊆ Ec)
     (hJ : IsPLSphere 1 (DJ \ DJint)) (hJE : DJ \ DJint ⊆ Eint) (hPDJ : P ∈ DJint)
@@ -771,7 +771,7 @@ variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {XK : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {AK : EuclideanSpace ℝ (Fin 3) → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 
-theorem section33_disk_meets_graph (h324 : Moise324)
+theorem section33_disk_meets_graph (h324 : PseudoCellLocalDisk)
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (hend : ∀ v : K.vertices, ((SimplicialComplex.edgeGraph K).neighborSet v).ncard ≠ 1)
     {v₁ : EuclideanSpace ℝ (Fin 3)} (hv₁ : v₁ ∈ K.vertices)

@@ -120,7 +120,7 @@ theorem hwitC_hderivC_of_hdistC_Cg {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     intro x hx v hvt hTv hvσ hage tr hq
     exact (hn x hx v hvt hTv tr hq.le).2 hage (hvσ.trans_le (σ n).2.2)
 
-theorem hwitC_hderivC_of_hPN_anyPos_Cg :
+theorem exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of_dist_le_withCurvatureLowerBound :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (K : ℕ → RetainedCoreHistory.{u}),
@@ -225,7 +225,7 @@ theorem hwitC_hderivC_of_hPN_anyPos_Cg :
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
     (strictMono_shiftSub hφ N) D T Kc hD hT hKc h
 
-theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg
+theorem exists_subseq_forall_depthExtendable_of_anyTimeWithCurvatureLowerBound
     {Cg : ℝ}
     (K : ℕ → RetainedCoreHistory.{u})
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
@@ -363,7 +363,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ((∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hW⟩ := hwitC_hderivC_of_hPN_anyPos_Cg.{u}
+  obtain ⟨ε₀, hε₀, hW⟩ := exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of_dist_le_withCurvatureLowerBound.{u}
   refine ⟨ε₀, hε₀, fun hacc => ?_⟩
   obtain ⟨hwC, hdC⟩ := hW K ts ys R r L Tn aSeed haT hsT has p seedTrace hhalf
     htime hR hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀ hgood hwin

@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
 import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
-import DifferentialGeometry.Topology.PiecewiseLinear.Transition361
+import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
 
 open Set Topology
 open scoped Manifold

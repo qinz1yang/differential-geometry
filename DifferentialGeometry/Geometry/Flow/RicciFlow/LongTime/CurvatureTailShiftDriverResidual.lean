@@ -133,7 +133,7 @@ def TailShiftDriverResidual {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Dif
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE3 K σ y qK T₀K recordsK ∧
+          pointwiseCapWindowAvoidanceResidual K σ y qK T₀K recordsK ∧
           (∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2) ∧
           (∀ n, (K n).EventSlabsDerivative Ctime (Q n) (Fin.last (K n).eventCount)) ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -318,7 +318,7 @@ def TailShiftDriverResidualWithDerivative {P : OrientedThreeStage.{u}} {g : P.Me
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE3 K σ y qK T₀K recordsK ∧
+          pointwiseCapWindowAvoidanceResidual K σ y qK T₀K recordsK ∧
           (∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2) ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
             (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -438,7 +438,7 @@ theorem driver_residual_with_derivative_of_tail_shift
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (ha₀ : 0 < a₀) (hC2 : 0 ≤ C2)
     (h : TailShiftDriverResidualWithDerivative F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvResE_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    timeDerivativeDriverResidualEstimateWithCurvatureLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -756,7 +756,7 @@ theorem driverResidualData_of_timeDerivativeTailShiftDriverResidualEstimateWithC
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_DT_Cg (Cg := Cg) (P := P) (g := g) (F := F) (q := q)
+  exists_cutoffRecords_and_forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound (Cg := Cg) (P := P) (g := g) (F := F) (q := q)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb) (T₀ := T₀) (Qt := Qt)
     hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
@@ -846,7 +846,7 @@ theorem depthExtendable_of_timeDerivativeTailShiftDriverResidualEstimateWithCurv
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  hDext_of_drvRes_DT_Cg hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+  forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
     (driver_residual_with_derivative_of_tail_shift hder hanti ha₀ hC2 hres)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

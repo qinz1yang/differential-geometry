@@ -26,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem false_of_selection_eventSlab_lateHI_prefix_full_with_pointwise_bounds :
+theorem false_of_selection_eventSlab_lateHamiltonIvey_prefix_full_with_pointwise_bounds :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∀ C : ℝ, 1 ≤ C →

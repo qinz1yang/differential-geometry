@@ -48,7 +48,7 @@ theorem linD2Cancel_norm (L : V ≃L[ℝ] V) {t : ℝ} (ht : 0 < t)
     (v w x : V) :
     ‖linD2Cancel L t v w f x‖ ≤
       ‖L.symm v‖ * ‖L.symm w‖ * (linHalfConst L K : ℝ) *
-        heatScale34 t * heatC2Half V := by
+        heatScaleThreeQuartersInv t * heatC2Half V := by
   unfold linD2Cancel
   exact heatD2Cancel_norm ht (linPull_holder L hf) (L.symm v) (L.symm w) (L.symm x)
 
@@ -59,7 +59,7 @@ theorem linD2Cancel_op (L : V ≃L[ℝ] V) {t : ℝ} (ht : 0 < t)
     ‖linD2Cancel L t v w f x‖ ≤
       (‖(L.symm : V →L[ℝ] V)‖ * ‖v‖) *
         (‖(L.symm : V →L[ℝ] V)‖ * ‖w‖) *
-        (linHalfConst L K : ℝ) * heatScale34 t * heatC2Half V := by
+        (linHalfConst L K : ℝ) * heatScaleThreeQuartersInv t * heatC2Half V := by
   refine (linD2Cancel_norm L ht hf v w x).trans ?_
   have hv : ‖L.symm v‖ ≤ ‖(L.symm : V →L[ℝ] V)‖ * ‖v‖ :=
     (L.symm : V →L[ℝ] V).le_opNorm v
@@ -70,8 +70,8 @@ theorem linD2Cancel_op (L : V ≃L[ℝ] V) {t : ℝ} (ht : 0 < t)
         (‖(L.symm : V →L[ℝ] V)‖ * ‖w‖) :=
     mul_le_mul hv hw (norm_nonneg _)
       (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  have hs : 0 ≤ heatScale34 t := by
-    unfold heatScale34
+  have hs : 0 ≤ heatScaleThreeQuartersInv t := by
+    unfold heatScaleThreeQuartersInv
     exact (Real.rpow_pos_of_pos ht _).le
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right

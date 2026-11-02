@@ -2,7 +2,7 @@ import Mathlib.Topology.Bases
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Thurston.QuaternionPrismHopfInvariance
 import DifferentialGeometry.Geometry.Thurston.QuaternionPrismQuotientAction
-import DifferentialGeometry.Geometry.Thurston.QuaternionQ8CircleBundleRaw
+import DifferentialGeometry.Geometry.Thurston.QuaternionOrderEightHopfCircleBundle
 
 set_option autoImplicit false
 

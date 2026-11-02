@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdP6Scal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCurvHI
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSectionalLowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedReduce
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromTracedRegion
 import DifferentialGeometry.Topology.ThreeManifold.EventData

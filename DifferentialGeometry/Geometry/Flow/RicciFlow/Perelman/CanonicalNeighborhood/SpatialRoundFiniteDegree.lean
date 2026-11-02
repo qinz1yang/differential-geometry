@@ -12,15 +12,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem spatialRound_volume_lower_div_fundamental_degree
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M} {U : Set M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M} {U : Set M}
     (D : SpatialRoundComponent g eps x U) (y₀ : U) :
     Finite (FundamentalGroup U y₀) ∧ 0 < Nat.card (FundamentalGroup U y₀) ∧
     ENNReal.ofReal ((4 * Real.sqrt 3 * Real.pi / (Nat.card (FundamentalGroup U y₀) : ℝ)) /
         (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-      riemannianVolumeMeasure I3 M g U := by
+      riemannianVolumeMeasure ThreeSpaceModel M g U := by
   let _ := D.topology
   let _ := D.charted
   let _ := D.smooth
@@ -86,7 +86,7 @@ theorem spatialRound_volume_lower_div_fundamental_degree
     exact ENNReal.ofReal_ne_zero_iff.mpr (by positivity)
   have hchain : ENNReal.ofReal (Real.sqrt ((2 * Q) ^ 3)) *
       ENNReal.ofReal ((4 * Real.sqrt 3 * Real.pi / (Nat.card (FundamentalGroup U y₀) : ℝ)) / (Q * Real.sqrt Q)) ≤
-      ENNReal.ofReal (Real.sqrt ((2 * Q) ^ 3)) * riemannianVolumeMeasure I3 M g U := by
+      ENNReal.ofReal (Real.sqrt ((2 * Q) ^ 3)) * riemannianVolumeMeasure ThreeSpaceModel M g U := by
     rw [hprod]
     exact hvolZ.trans hlower
   exact (ENNReal.mul_le_mul_iff_right hB0 ENNReal.ofReal_ne_top).mp hchain

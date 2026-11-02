@@ -132,7 +132,7 @@ theorem boundedFactorGrid_cappedTopLayer_integral_flat
         ((iteratedCovGrad (I := I) g₀ 0 2 2 P).toSection x) ≤ Lam ^ 2 :=
     hΛsup_low 2 (le_refl 2)
   have hGNv := fun (i₀ : ℕ) (hi₀ : 1 ≤ i₀) (j : ℕ) (hj0 : 0 < j) (hji : j < i₀) =>
-    jetGNInterp (I := I) (M := M) g₀ P hCgn_ch hLam_nn hΛsup_v2 i₀ hi₀ j hj0 hji
+    iteratedCovGrad_gagliardoNirenberg_interpolation (I := I) (M := M) g₀ P hCgn_ch hLam_nn hΛsup_v2 i₀ hi₀ j hj0 hji
   set b : M → ℕ → ℝ := fun x l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
   have hcont : ∀ l : ℕ, Continuous (fun x => b x l) :=

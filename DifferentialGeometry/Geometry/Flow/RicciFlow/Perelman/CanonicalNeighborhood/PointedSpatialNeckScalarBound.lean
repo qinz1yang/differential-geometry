@@ -21,8 +21,8 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem exists_eventually_spatialNeck_scalar_upper_bound :
     ∃ alpha : ℝ, 0 < alpha ∧ alpha < 1 / 32 ∧
-      ∀ (X : PointedRiemannianSeq.{u, 0, 0} I3)
-        (L : PointedRiemannianManifold.{u, 0, 0} I3) (subseq : ℕ → ℕ)
+      ∀ (X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel)
+        (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (subseq : ℕ → ℕ)
         (Phi : PointedRiemannianConvergenceMaps X L subseq)
         (C : MetricConvergenceData Phi),
         (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) →
@@ -112,12 +112,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 theorem metricScalarAt_le_of_eventually_comparable_spatialNeck
-    {X : PointedRiemannianSeq.{u, 0, 0} I3}
-    {L : PointedRiemannianManifold.{u, 0, 0} I3} {subseq : ℕ → ℕ}
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+    {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X L subseq)
     (conv : MetricConvergenceData F)
     (hcanonical : ∀ i, conv.domain i =

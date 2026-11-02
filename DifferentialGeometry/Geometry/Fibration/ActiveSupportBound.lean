@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyCounts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
 import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
 
 set_option autoImplicit false
@@ -22,7 +22,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-def fc07ActiveBound : ℝ :=
+def activeSupportBound : ℝ :=
   modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 200 + 1 / 3)) / modelVolume (-(1 ^ 2)) 3 (1 / 3) +
     modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 2000000 + 1 / 3)) /
       modelVolume (-(1 ^ 2)) 3 (1 / 3) +
@@ -64,22 +64,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricNA
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNA
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCA
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem input_packet
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+theorem localChartFamily_support_bounds
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (p : X) :
@@ -89,7 +89,7 @@ theorem input_packet
         (tsupport (P.slim.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard +
       {j | j ∈ P.edge.centres ∧
         (tsupport (P.edge.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard +
-      (zeroMeetingList P.zero p 10).ncard ≤ fc07ActiveBound ∧
+      (zeroMeetingList P.zero p 10).ncard ≤ activeSupportBound ∧
     (∀ j ∈ P.circle.centres, (tsupport (P.circle.cutoff j) ∩ ball p (10 * ρ p)).Nonempty →
       ρ j / ρ p ∈ Icc (1 / 2) 2 ∧ dist j p ≤ (10 + 2 * 102) * ρ p ∧
         ball p (10 * ρ p) ⊆ ball j ((102 + 4 * 10) * ρ j) ∧
@@ -143,7 +143,7 @@ theorem input_packet
   have hz := ncard_zeroMeetingList_le_one P.zero hρL he hT0 p (ℓ := 10) (by norm_num) hsmall
   have hz' : ((zeroMeetingList P.zero p 10).ncard : ℝ) ≤ 1 := by exact_mod_cast hz
   refine ⟨?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_, ?_, hzero.2⟩
-  · unfold fc07ActiveBound
+  · unfold activeSupportBound
     exact add_le_add (add_le_add (add_le_add hcirc hslim) hedge) hz'
   · exact P.toLocalChartFamily.circle_support_scale_buffer hΛ hj (R := 10) (by norm_num)
       (by rw [max_eq_right (by norm_num)]; nlinarith only [hLΛ, hΛΔ]) (by norm_num) hmeet

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDeriv
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZClosed
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelClosed
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 
 set_option autoImplicit false
 
@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-def edgeComparisonTolerances : C14Tol where
+def edgeComparisonTolerances : LocalChartFamilyTolerances where
   γT := 1
   θs := 1 / 2
   θe := 1 / 2

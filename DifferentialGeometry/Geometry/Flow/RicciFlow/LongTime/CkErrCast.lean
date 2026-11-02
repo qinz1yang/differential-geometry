@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ckErr_S45_cast_stage (H : FiniteVolumeHyperbolicModel.{u}) {P P' : OrientedThreeStage.{u}}
+theorem metricPullbackError_cast_stage (H : FiniteVolumeHyperbolicModel.{u}) {P P' : OrientedThreeStage.{u}}
     (hP : P = P') (g' : P.Metric) (g'' : P'.Metric) (hg : HEq g' g'') (c : ℝ)
     (f : H.Carrier → P.Carrier) (k : ℕ) (p : H.Carrier) :
     metricPullbackError H g'' c (fun q => cast (congrArg OrientedThreeStage.Carrier hP) (f q)) k p =
@@ -45,7 +45,7 @@ theorem h0_defect_of_post {P : OrientedThreeStage.{u}} {g : P.Metric} (O : Obser
   refine h0_defect H K j0 ht hact _ U (contMDiffOn_cast hP f U hF)
     (isSmoothEmbedding_cast_stage hP (fun x : U => f x) hemb) B hBU hδ hδη ?_
   intro j hj p hp
-  rw [ckErr_S45_cast_stage H hP _ _ hm t⁻¹ f j p]
+  rw [metricPullbackError_cast_stage H hP _ _ hm t⁻¹ f j p]
   exact hck j hj p hp
 
 end DifferentialGeometry.RicciFlow.LongTime

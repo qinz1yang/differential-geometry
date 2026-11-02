@@ -51,7 +51,7 @@ private theorem regional_buffer_radius_bounds_BCG2 {Δ κ b β₁ β₂ : ℝ}
       (le_add_of_nonneg_right hβ1i.le)).trans htail
   · exact (le_add_of_nonneg_left (add_pos hbase hbi).le).trans htail
 
-theorem exists_regional_chartFamilyEAB (K : ℕ) (hK : 5 ≤ K) :
+theorem exists_regional_chartFamily_withCircleAdaptedCentresAndEdgeFamily (K : ℕ) (hK : 5 ≤ K) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
       ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧

@@ -80,8 +80,8 @@ theorem residualNear_subset_interior : ∀ F : Rw.slim.ResidualFace,
   | .inl ⟨.inr F, _⟩ => Rw.cusp.near_interior F.1
   | .inr e => Rw.slim.endNear_interior e
 
-theorem residualSet_subset_boundaryM2 (F : Rw.slim.ResidualFace) :
-    Rw.slim.residualSet F ⊆ Rw.slim.boundaryM2 :=
+theorem residualSet_subset_slimBoundary (F : Rw.slim.ResidualFace) :
+    Rw.slim.residualSet F ⊆ Rw.slim.residualBoundary :=
   subset_iUnion (Rw.slim.residualSet) F
 
 theorem residualSet_inl_disjoint
@@ -214,7 +214,7 @@ theorem residualFace_eq_of_mem_region {x : W.Carrier} (hx : x ∈ Rw.circle.regi
     (hF' : x ∈ Rw.slim.residualSet F') : F = F' := by
   obtain ⟨y, hyc, rfl⟩ := hx
   have hfr : Rw.circle.proj y ∈ frontier Rw.circle.cbase :=
-    Rw.mem_frontier_cbase_of_fibre hyc ⟨y, rfl, rfl⟩ (Rw.residualSet_subset_boundaryM2 F hF)
+    Rw.mem_frontier_cbase_of_fibre hyc ⟨y, rfl, rfl⟩ (Rw.residualSet_subset_slimBoundary F hF)
   by_contra hne
   rcases F with F | e <;> rcases F' with F' | e'
   · exact Set.disjoint_left.1 (Rw.residualSet_inl_disjoint fun h => hne (congrArg _ h)) hF hF'
@@ -234,7 +234,7 @@ theorem mem_baseTrace_of_mem_residualSet {x : Rw.circle.domain}
     (hxG : (x : W.Carrier) ∈ Rw.slim.residualSet G) :
     Rw.circle.proj x ∈ Rw.baseTrace (.horizontal G) := by
   have hxf : (x : W.Carrier) ∈ Rw.circle.fibre (Rw.circle.proj x) := ⟨x, rfl, rfl⟩
-  have hfr := Rw.mem_frontier_cbase_of_fibre hxc hxf (Rw.residualSet_subset_boundaryM2 G hxG)
+  have hfr := Rw.mem_frontier_cbase_of_fibre hxc hxf (Rw.residualSet_subset_slimBoundary G hxG)
   obtain ⟨f, hf⟩ := Rw.exists_mem_baseTrace hfr
   rcases f with G' | C
   · have hGG : G' = G := Rw.residualFace_eq_of_mem_region

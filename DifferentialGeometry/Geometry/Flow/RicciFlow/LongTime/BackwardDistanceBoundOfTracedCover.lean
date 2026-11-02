@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSurvivalClosure
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedBallSurvivalDistance
 
 set_option autoImplicit false
 

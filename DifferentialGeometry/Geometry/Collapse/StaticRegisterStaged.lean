@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdp06
+import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
 
 set_option autoImplicit false
 
@@ -21,7 +21,7 @@ theorem ClosedStaticThresholds.withCollarβ₂_below {D : ClosedEarlyData}
   ΔLow_ge := fun _ _ _ _ => le_rfl
   errorsUp_le := fun _ _ _ => le_rfl
   sectionUp_le := fun _ _ _ _ => le_rfl
-  lfr29W_le := fun _ _ _ _ _ => le_rfl
+  coarseBorderScale_le := fun _ _ _ _ _ => le_rfl
   endpointUp_le := fun _ _ _ _ _ _ => le_rfl
   σcolUp_le := fun _ _ _ _ _ _ _ => le_rfl
   scaleUp_le := fun _ _ _ _ => le_rfl

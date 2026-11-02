@@ -60,8 +60,8 @@ private theorem exists_riemannianEDistOf_eq_of_lt {E : Type*} [NormedAddCommGrou
   exact lt_tsub_iff_left.mpr hsum
 
 private theorem ball_subset_image_closedBall_of_spatialNeck {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {v : M} (nk : SpatialNeck g eps v)
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {v : M} (nk : SpatialNeck g eps v)
     (z : Cylinder) {R : ℝ} (hR : 0 < R) (hz : |z.2| + R < eps⁻¹) :
     riemannianBallOf (scaleMetric (metricScalarAt g v) nk.Q_pos g) (nk.map z)
         (R * Real.sqrt (1 - eps)) ⊆
@@ -93,10 +93,10 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
     (whole : W.domain.carrier = connectedComponent x)
     (sec : SecLower g (C2⁻¹ * metricScalarAt g x) W.domain.carrier)
     (hvolU : ENNReal.ofReal (C2⁻¹ / (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-      riemannianVolumeMeasure I3 P.Carrier g W.domain.carrier)
+      riemannianVolumeMeasure ThreeSpaceModel P.Carrier g W.domain.carrier)
     {r : ℝ} (hr : 0 < r) (hcurv : r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1) :
     ENNReal.ofReal (1 / (27 * max C1 1 ^ 3 * max C2 1) * r ^ 3) ≤
-      riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r) := by
+      riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
   set A := max C1 1 with hAdef
   set B := max C2 1 with hBdef
   have hA : 1 ≤ A := le_max_right _ _
@@ -114,7 +114,7 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
   have hball : riemannianBallOf g x L ⊆ W.domain.carrier := by
     rw [whole]
     exact DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen
-      (I := I3) g x L
+      (I := ThreeSpaceModel) g x L
   have hdomain : W.domain.carrier ⊆ riemannianBallOf g x L := by
     refine W.inside_ball.trans (DifferentialGeometry.riemannianBallOf_mono g x ?_)
     have hrad : W.radius ≤ A / Real.sqrt Q :=
@@ -122,10 +122,10 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
     have hApos : 0 ≤ A / Real.sqrt Q := by positivity
     rw [hLdef, mul_div_assoc]
     linarith
-  have hRic : ∀ y ∈ riemannianBallOf g x L, ∀ v : TangentSpace I3 y,
-      0 ≤ ricciTensor (I := I3) g y v v := by
+  have hRic : ∀ y ∈ riemannianBallOf g x L, ∀ v : TangentSpace ThreeSpaceModel y,
+      0 ≤ ricciTensor (I := ThreeSpaceModel) g y v v := by
     intro y hy v
-    have hs : Geometry.Riemannian.SectionalBoundedBelowAt (I := I3) g y (C2⁻¹ * Q) :=
+    have hs : Geometry.Riemannian.SectionalBoundedBelowAt (I := ThreeSpaceModel) g y (C2⁻¹ * Q) :=
       fun a b => sec y (hball hy) a b
     have hlow := Geometry.Riemannian.ricci_lower_of_sectionalBoundedBelowAt g y hs v
     have hinner : 0 ≤ g.inner y v v := by
@@ -145,7 +145,7 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
   have hinv : B⁻¹ ≤ C2⁻¹ := inv_anti₀ (zero_lt_one.trans_le hC2) hB
   have hQs : 0 < Q * Real.sqrt Q := mul_pos hQ hsQ
   have hU : ENNReal.ofReal (B⁻¹ / (Q * Real.sqrt Q)) ≤
-      riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x L) :=
+      riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x L) :=
     (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hinv hQs.le)).trans
       (hvolU.trans (measure_mono hdomain))
   have hcoef : 1 / (27 * A ^ 3 * B) * r ^ 3 = (r / L) ^ 3 * (B⁻¹ / (Q * Real.sqrt Q)) := by
@@ -160,15 +160,15 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
 private theorem ricci_lower_on_domain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {x : P.Carrier} {eps C1 C2 : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x) {B : ℝ}
     (hB : C2 ≤ B) (hBpos : 0 < B) :
-    ∀ y ∈ W.domain.carrier, ∀ v : TangentSpace I3 y,
+    ∀ y ∈ W.domain.carrier, ∀ v : TangentSpace ThreeSpaceModel y,
       -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) *
           (3 * Real.sqrt (B * metricScalarAt g x)) ^ 2) * g.inner y v v ≤
-        ricciTensor (I := I3) g y v v := by
+        ricciTensor (I := ThreeSpaceModel) g y v v := by
   intro y hy v
   have hQ : 0 < metricScalarAt g x := W.Q_pos
   have hrm : Real.sqrt (normSq0S g y 4 (metricRm04At g y)) ≤ B * metricScalarAt g x :=
     (W.rm_bound y hy).trans (mul_le_mul_of_nonneg_right hB hQ.le)
-  have hlow := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := I3) g hrm v
+  have hlow := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := ThreeSpaceModel) g hrm v
   have hinner : 0 ≤ g.inner y v v := by
     rcases eq_or_ne v 0 with hv | hv
     · subst v
@@ -272,14 +272,14 @@ private theorem ball_volume_near_tube {P : OrientedThreeStage.{u}} {g : P.Metric
     {v : P.Carrier} (nk : SpatialNeck g eps v) (hmap : ∀ z, cap.tubeMap z = nk.map z)
     {ν : ℝ}
     (hvol : ∀ (z : Cylinder) (ρ : ℝ), 0 < ρ → ρ ≤ 1 → |z.2| + ρ < eps⁻¹ →
-      ENNReal.ofReal (ν * ρ ^ 3) ≤ riemannianVolumeMeasure I3 P.Carrier
+      ENNReal.ofReal (ν * ρ ^ 3) ≤ riemannianVolumeMeasure ThreeSpaceModel P.Carrier
         (scaleMetric (metricScalarAt g v) nk.Q_pos g)
         (riemannianBallOf (scaleMetric (metricScalarAt g v) nk.Q_pos g) (nk.map z) ρ))
     {w w' : P.Carrier} (hwT : w ∈ cap.tube) {s : ℝ} (hs : 0 < s)
     (hsle : s ≤ 1 / (4 * Real.sqrt (metricScalarAt g v)))
     (hww' : riemannianEDistOf g w w' < ENNReal.ofReal (1 / (2 * Real.sqrt (metricScalarAt g v)))) :
     ENNReal.ofReal (ν * s ^ 3) ≤
-      riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g w' s) := by
+      riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g w' s) := by
   have hsQv : 0 < Real.sqrt (metricScalarAt g v) := Real.sqrt_pos.mpr nk.Q_pos
   obtain ⟨z₀, hz₀, hz₀eq⟩ : ∃ z₀ ∈ (univ : Set (Sphere 2)) ×ˢ Icc (0 : ℝ) 1,
       cap.tubeMap z₀ = w := by
@@ -380,13 +380,13 @@ private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
     {v : P.Carrier} (nk : SpatialNeck g eps v) (hmap : ∀ z, cap.tubeMap z = nk.map z)
     {ν : ℝ} (hν : 0 < ν)
     (hvol : ∀ (z : Cylinder) (ρ : ℝ), 0 < ρ → ρ ≤ 1 → |z.2| + ρ < eps⁻¹ →
-      ENNReal.ofReal (ν * ρ ^ 3) ≤ riemannianVolumeMeasure I3 P.Carrier
+      ENNReal.ofReal (ν * ρ ^ 3) ≤ riemannianVolumeMeasure ThreeSpaceModel P.Carrier
         (scaleMetric (metricScalarAt g v) nk.Q_pos g)
         (riemannianBallOf (scaleMetric (metricScalarAt g v) nk.Q_pos g) (nk.map z) ρ))
     {r : ℝ} (hr : 0 < r) (hcurv : r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1) :
     ENNReal.ofReal (Real.exp (-(12 * max C1 1 * Real.sqrt (max C2 1))) * ν *
         min (1 / (4 * Real.sqrt (max C2 1))) 5000 ^ 3 / (64 * max C1 1 ^ 3) * r ^ 3) ≤
-      riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r) := by
+      riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
   have hApos : 0 < max C1 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hBpos : 0 < max C2 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hB : C2 ≤ max C2 1 := le_max_left _ _
@@ -451,10 +451,10 @@ private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
       ring
     linarith
   have hvolw := ball_volume_near_tube cap nk hmap hvol hwT hs hsle hww'
-  have hRic : ∀ y ∈ riemannianBallOf g x D, ∀ v : TangentSpace I3 y,
+  have hRic : ∀ y ∈ riemannianBallOf g x D, ∀ v : TangentSpace ThreeSpaceModel y,
       -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) *
           (3 * Real.sqrt (max C2 1 * metricScalarAt g x)) ^ 2) * g.inner y v v ≤
-        ricciTensor (I := I3) g y v v := fun y hy =>
+        ricciTensor (I := ThreeSpaceModel) g y v v := fun y hy =>
     ricci_lower_on_domain W hB hBpos y (hBx hy)
   have hmain :=
     Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_ratio_ge_of_ricci_lower g
@@ -490,7 +490,7 @@ private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
         exact ENNReal.ofReal_le_ofReal hreal
     _ ≤ ENNReal.ofReal (Real.exp (-(3 * Real.sqrt (max C2 1 * metricScalarAt g x) *
           ((3 - 1 : ℕ) : ℝ) * D)) * (r / (2 * D)) ^ 3) *
-          riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x D) :=
+          riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x D) :=
         mul_le_mul' le_rfl (hvolw.trans (measure_mono hsub))
     _ ≤ _ := hmain
 
@@ -537,7 +537,7 @@ theorem exists_ball_volume_of_spatialCanonicalWitness_of_simplyConnected (ε C1 
       SimplyConnectedSpace (connectedComponent x) → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r) := by
+        riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
   obtain ⟨κ₄, hκ₄, h₄⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u} ε C1 C2
   obtain ⟨κr, hκr, hround⟩ := exists_ball_volume_of_spatialRoundComponent.{u} C1 C2
   refine ⟨min κ₄ κr, lt_min hκ₄ hκr, ?_⟩

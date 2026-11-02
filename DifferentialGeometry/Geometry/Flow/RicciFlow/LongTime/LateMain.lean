@@ -62,7 +62,7 @@ theorem false_of_selection_eventSlab_late_closed_Cg :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -190,7 +190,7 @@ theorem false_of_selection_eventSlab_late_closed_Cg :
     refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
     exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
   have hqR' : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n := fun n => (hqR n).le.trans_eq (hRn n).symm
-  have hUVG := ObservedHistory.hUVG_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2' Kh Tn
+  have hUVG := ObservedHistory.global_canonical_scalar_control_of_selection_with_variable_threshold (Ctime' := Ctime') (Cg := Cg) hC2' Kh Tn
     aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR hclosG
   have hbirthA : ∀ᶠ n : ℕ in atTop, ∀ i hi b,
       1 ≤ (fun _ : ℕ => a₀) n * ((recordsK n i hi).static b).neck.scale := by
@@ -211,7 +211,7 @@ theorem false_of_selection_eventSlab_late_closed_Cg :
       ((K n).toHistory.event i).incoming.flow
       (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀ n)) phi :=
     fun n i s hs x => hpinchK0 n i s hs.1 x
-  have hbcad := ObservedHistory.hbcad_lateHI_of_slice_data (a₀ := fun _ => a₀) hεcone hκ hphi
+  have hbcad := ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_eventual_slice_data (a₀ := fun _ => a₀) hεcone hκ hphi
     (by linarith) htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchW hslabK Kh hKh σ
     y
     R hσ hRpos hqR' hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQ hUVG

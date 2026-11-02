@@ -77,7 +77,7 @@ theorem exists_local_chart_sections
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
           ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        ∃ L : LocalChartPacketsD (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+        ∃ L : LocalChartAtlasWithEdgeDisk (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
             σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V,
           (∀ j (hj : j ∈ L.circle.centres), ∃ sec : ball (0 : ℝ²) (23 / 4) → X i, Continuous sec ∧
             ∀ a, (let c := L.circle.chart j hj;

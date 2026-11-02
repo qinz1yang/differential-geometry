@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementClosedBCF2KApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainGaf04
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
+import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementClosedApplications
+import DifferentialGeometry.Geometry.Fibration.MarkerTubeExactness
 
 set_option autoImplicit false
 
@@ -50,11 +50,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM}
 
 theorem adjust_marker_eq (Φ : BoundaryInteriorSlots S) (st : Fin 3)
-    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
-    (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)
+    (a : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+    (ℓ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)
     (hJQ : ∀ y, ℓ (Φ.stageProj st y) = ℓ y)
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} {c : ℝ}
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} {c : ℝ}
     (hy : ℓ (Φ.stageProj st (a (Φ.stageProj st y))) = c) (hψ : Φ.cutoff st y = 1) :
     ℓ (Φ.adjust st a y) = c :=
   adjustmentMap_marker (Φ.stageQ st) (Φ.stageProj st)
@@ -64,7 +64,7 @@ end Adjust
 
 theorem stage_output_marker_const {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] {k Kj : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
-    {P : H → Submodule ℝ H} (O : Cfs15StageOutput k Kj ε cw S T r P) (ℓ : H →L[ℝ] ℝ) {x : H}
+    {P : H → Submodule ℝ H} (O : CloudManifold k Kj ε cw S T r P) (ℓ : H →L[ℝ] ℝ) {x : H}
     (hx : x ∈ S) {c : ℝ} (hvx : ℓ x = c)
     (hcontrib : ∀ i ∈ S, (closedBall i (80 * ε⁻¹ * r i) ∩ ball x (8 * ε⁻¹ * r x)).Nonempty →
       (LinearMap.ker (ℓ : H →ₗ[ℝ] ℝ))ᗮ.starProjection i =
@@ -78,26 +78,26 @@ theorem stage_output_marker_const {H : Type*} [NormedAddCommGroup H] [InnerProdu
   rw [h, hvx]
 
 open Classical in
-def bcf02SigmaStrict (Δ : ℝ) : ℝ :=
-  if h : 2 ≤ Δ then Classical.choose (LocalPacketsOnBFRZ.strict_replacement h) else 1
+def strictEdgeReplacementScale (Δ : ℝ) : ℝ :=
+  if h : 2 ≤ Δ then Classical.choose (BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement h) else 1
 
 open Classical in
-def bcf02EtaStrict (Δ : ℝ) : ℝ :=
+def strictEdgeReplacementCutoff (Δ : ℝ) : ℝ :=
   if h : 2 ≤ Δ then
     Classical.choose (Classical.choose_spec
-      (LocalPacketsOnBFRZ.strict_replacement h)).2.2
+      (BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement h)).2.2
   else 1
 
-theorem bcf02SigmaStrict_eq {Δ : ℝ} (hΔ : 2 ≤ Δ) :
-    bcf02SigmaStrict Δ =
-      Classical.choose (LocalPacketsOnBFRZ.strict_replacement hΔ) := by
-  unfold bcf02SigmaStrict
+theorem strictEdgeReplacementScale_eq {Δ : ℝ} (hΔ : 2 ≤ Δ) :
+    strictEdgeReplacementScale Δ =
+      Classical.choose (BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement hΔ) := by
+  unfold strictEdgeReplacementScale
   rw [dite_eq_left hΔ]
 
-theorem bcf02EtaStrict_eq {Δ : ℝ} (hΔ : 2 ≤ Δ) :
-    bcf02EtaStrict Δ = Classical.choose (Classical.choose_spec
-      (LocalPacketsOnBFRZ.strict_replacement hΔ)).2.2 := by
-  unfold bcf02EtaStrict
+theorem strictEdgeReplacementCutoff_eq {Δ : ℝ} (hΔ : 2 ≤ Δ) :
+    strictEdgeReplacementCutoff Δ = Classical.choose (Classical.choose_spec
+      (BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement hΔ)).2.2 := by
+  unfold strictEdgeReplacementCutoff
   rw [dite_eq_left hΔ]
 
 section KernelApply
@@ -109,8 +109,8 @@ theorem strict_kernel_apply (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 
     (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000) (hn : 1140 * Δ ≤ 35 * (n : ℝ))
     (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hb : b < 1 / 1000000)
     (hs : s < 1 / 1000000) (hβ2 : β 2 < 1 / 1000000) {c₃ : ℝ} (hc₃ : c₃ ≤ Δ / 2)
-    (hσL : (bcf02SigmaStrict Δ)⁻¹ ≤ Lmax) (hbη : b ≤ bcf02EtaStrict Δ)
-    (h3b : 3 * b ≤ bcf02SigmaStrict Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (strictEdgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ strictEdgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ strictEdgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000) {Y : Type}
     (E : W.pieceInterior ⊤ → Y) (π₂ : Y → Y) (u v : W.pieceInterior ⊤ → Y → ℝ)
     (hERR : letI := inducedMetricSpace S.completion.metric
@@ -152,10 +152,10 @@ theorem strict_kernel_apply (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 
       S.family.edgeB.cutoff j q = 1 ∧ v j (π₂ (E q)) = S.rho j := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hspec := Classical.choose_spec (LocalPacketsOnBFRZ.strict_replacement hΔ)
+  have hspec := Classical.choose_spec (BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement hΔ)
   have hη := Classical.choose_spec hspec.2.2
-  rw [bcf02SigmaStrict_eq hΔ] at hσL h3b
-  rw [bcf02EtaStrict_eq hΔ] at hbη
+  rw [strictEdgeReplacementScale_eq hΔ] at hσL h3b
+  rw [strictEdgeReplacementCutoff_eq hΔ] at hbη
   obtain ⟨j, hj, hηj, hζj, hv, -⟩ := hη.2 W g S.completion.metric S.completion.inner_le S.rho
     S.rho_pos S.scale_spec.2.2.2.2 (c₃ := c₃) hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hc₃ hσL hbη
     h3b hbH hLΛ hμΔ oM S.family E π₂ u v hERR hFM i hi q hq hηq htq hq35 hZ hS
@@ -163,16 +163,16 @@ theorem strict_kernel_apply (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 
 
 end KernelApply
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem edgeBlockV_eq_markerCLM {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 1)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.edgeBlockV j y = S.markerCLM
       (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩)) y := by
   let _ := inducedMetricSpace S.completion.metric
@@ -184,7 +184,7 @@ theorem edgeBlockV_eq_markerCLM {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCen
 
 include C in
 theorem g₂_marker
-    (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)
+    (ℓ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)
     (hJQ : ∀ y, ℓ ((actualSlots S).stageProj 1 y) = ℓ y) {p : W.Carrier} {c : ℝ}
     (hψ : (actualSlots S).cutoff 1 (C.toChain.g₁ p) = 1)
     (hy : ℓ ((C.toChain.slot 1).map ((actualSlots S).stageProj 1 (C.toChain.g₁ p))) = c) :
@@ -202,24 +202,24 @@ theorem E_edge_marker {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 1)
   let _ := S.completion.complete
   have hj' : j ∈ S.family.edgeB.centres := hj
   have hnot : (Sum.inl (Sum.inr (Sum.inr (Sum.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩))) :
-      S.IntTag ⊕ Fin S.packet.cusp.count) ∉
+      S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∉
       (actualSlots S).stageTagsAug 2 :=
     fun h => S.edgeBTag_notMem_stageTags_two _ (Finset.inl_mem_disjSum.mp h)
-  have hblock : ∀ y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count),
+  have hblock : ∀ y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count),
       ((actualSlots S).stageProj 2 y)
         (Sum.inl (Sum.inr (Sum.inr (Sum.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩)))) = 0 := by
     intro y
     simp only [BoundaryInteriorSlots.stageProj, blockRestrict_apply, hnot, ite_false]
-  have h0 : ∀ y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count),
+  have h0 : ∀ y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count),
       S.markerCLM (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩))
         ((actualSlots S).stageProj 2 y) = 0 := by
     intro y
-    change blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    change blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl (Sum.inr (Sum.inr (Sum.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩))))
       ((actualSlots S).stageProj 2 y) = 0
     rw [blockMarkerCLM_apply, hblock y]
     simp
-  have hP : ∀ u : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count),
+  have hP : ∀ u : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count),
       ((actualSlots S).stageQ 2).starProjection u =
         (actualSlots S).stageProj 2 u := fun u =>
     DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) 2) u
@@ -315,17 +315,17 @@ theorem edge_full_marker
     _ = S.rho j := hg2
 
 theorem stageProj_block (st : Fin 3) {t : S.IntTag} (ht : t ∈ S.stageTags st)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     (actualSlots S).stageProj st y (Sum.inl t) = y (Sum.inl t) := by
-  have hiff : (Sum.inl t : S.IntTag ⊕ Fin S.packet.cusp.count) ∈
+  have hiff : (Sum.inl t : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∈
       (actualSlots S).stageTagsAug st ↔ t ∈ S.stageTags st :=
     Finset.inl_mem_disjSum
   simp only [BoundaryInteriorSlots.stageProj, blockRestrict_apply, hiff.mpr ht, ite_true]
 
 theorem edgeBlockU_eq_vector {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 1)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.edgeBlockU j y = (blockVectorCLM
-      (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+      (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl (S.markerTag (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))))
       y) 0 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -335,44 +335,44 @@ theorem edgeBlockU_eq_vector {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentre
   rw [dite_eq_left hj']
   rfl
 
-theorem norm_blockVector_le (t : S.IntTag ⊕ Fin S.packet.cusp.count)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
-    ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t y‖ ≤ ‖y‖ := by
+theorem norm_blockVector_le (t : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count)
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
+    ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t y‖ ≤ ‖y‖ := by
   have h := ContinuousLinearMap.le_of_opNorm_le
-    (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t)
-    (norm_blockVectorCLM_le (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t) y
+    (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t)
+    (norm_blockVectorCLM_le (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t) y
   rw [one_mul] at h
   exact h
 
-theorem norm_vector_le_add (t : S.IntTag ⊕ Fin S.packet.cusp.count)
-    (y y' : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
-    ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t y‖ ≤
-      ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t y'‖ +
+theorem norm_vector_le_add (t : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count)
+    (y y' : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
+    ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t y‖ ≤
+      ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t y'‖ +
         ‖y - y'‖ := by
   have h := norm_blockVector_le t (y - y')
   rw [map_sub] at h
-  calc _ = ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t y' +
-        (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t y -
-          blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t y')‖ := by
+  calc _ = ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t y' +
+        (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t y -
+          blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t y')‖ := by
         rw [add_sub_cancel]
     _ ≤ _ := norm_add_le _ _
     _ ≤ _ := by linarith only [h]
 
-theorem abs_vector_sub_le (t : S.IntTag ⊕ Fin S.packet.cusp.count)
-    (y y' : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
-    |(blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t y).ofLp 0 -
-      (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t y').ofLp 0| ≤
+theorem abs_vector_sub_le (t : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count)
+    (y y' : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
+    |(blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t y).ofLp 0 -
+      (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t y').ofLp 0| ≤
         ‖y - y'‖ := by
   have h := norm_blockVector_le t (y - y')
   rw [map_sub] at h
   refine le_trans ?_ h
   rw [← Real.norm_eq_abs]
   exact PiLp.norm_apply_le (blockVectorCLM
-    (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t y -
-    blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) t y') 0
+    (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t y -
+    blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) t y') 0
 
 theorem abs_edgeBlockU_sub_le {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 1)
-    (y y' : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y y' : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     |S.edgeBlockU j y - S.edgeBlockU j y'| ≤ ‖y - y'‖ := by
   rw [edgeBlockU_eq_vector hj, edgeBlockU_eq_vector hj]
   exact abs_vector_sub_le _ y y'
@@ -410,7 +410,7 @@ theorem edgeVector_original {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres
     (x : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
-    blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl (S.markerTag (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))))
       (S.boundaryOriginalMap x.val) =
         (S.rho j * S.family.edgeB.cutoff j x) •
@@ -434,7 +434,7 @@ theorem edge_vector_norm_lt {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres
     (hη : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       |S.family.edgeB.coord j x| < 2 * Δ) (hΔ : 2 ≤ Δ) :
-    ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl (S.markerTag (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))))
       ((actualSlots S).stageProj 1 (C.toChain.E x.val))‖ < 3 * Δ * S.rho j := by
   let _ := inducedMetricSpace S.completion.metric
@@ -457,10 +457,10 @@ theorem edge_vector_norm_lt {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres
   have herr := C.err_le
     (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩) : S.MarkerIdx) hpos
   have hF := edgeVector_original hj x
-  have hproj : blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+  have hproj : blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl (S.markerTag (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))))
       ((actualSlots S).stageProj 1 (C.toChain.E x.val)) =
-      blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+      blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl (S.markerTag (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))))
       (C.toChain.E x.val) := by
     rw [blockVectorCLM_apply, blockVectorCLM_apply, stageProj_block 1 htag]
@@ -468,7 +468,7 @@ theorem edge_vector_norm_lt {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres
     (Sum.inl (S.markerTag (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))))
     (C.toChain.E x.val) (S.boundaryOriginalMap x.val)
   rw [hproj]
-  have hnorm : ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+  have hnorm : ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl (S.markerTag (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))))
       (S.boundaryOriginalMap x.val)‖ = S.rho j * |S.family.edgeB.coord j x| := by
     rw [hF, hζ, mul_one, norm_smul, norm_planeAxis, Real.norm_eq_abs, abs_of_pos hr]
@@ -487,8 +487,8 @@ theorem strict_replacement (Z : BoundaryZeroDomains C.toChain Bs)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hn : 1140 * Δ ≤ 35 * (n : ℝ)) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000) (hβ2 : β 2 < 1 / 1000000)
-    (hσL : (bcf02SigmaStrict Δ)⁻¹ ≤ Lmax) (hbη : b ≤ bcf02EtaStrict Δ)
-    (h3b : 3 * b ≤ bcf02SigmaStrict Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (strictEdgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ strictEdgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ strictEdgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000) :
     letI := inducedMetricSpace S.completion.metric
     ∀ q : W.pieceInterior ⊤, q.val ∈ Kc.M₂ → ∀ i ∈ S.stageCentres 1,
@@ -497,10 +497,10 @@ theorem strict_replacement (Z : BoundaryZeroDomains C.toChain Bs)
       ∃ m : S.MarkerIdx, S.markerStage m = 1 ∧
         |S.edgeEta (S.markerCentre m) q| < 2 * Δ ∧
         S.intCutoff (S.markerTag m) q = 1 ∧
-        blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+        blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
             (Sum.inl (S.markerTag m)) (C.toChain.stageMap 1 q.val) =
           S.rho (S.markerCentre m) ∧
-        ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+        ‖blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
             (Sum.inl (S.markerTag m)) (C.toChain.stageMap 1 q.val)‖ /
               S.rho (S.markerCentre m) < 3 * Δ := by
   let _ := inducedMetricSpace S.completion.metric
@@ -513,7 +513,7 @@ theorem strict_replacement (Z : BoundaryZeroDomains C.toChain Bs)
     intro j hj x
     have hj' : j ∈ S.family.edgeB.centres := hj
     unfold BoundarySupplyCore.edgeEta
-    rw [dite_eq_left hj', S.family.edgeB.coord_BAUGA_of_mem hj']
+    rw [dite_eq_left hj', S.family.edgeB.coord_eq_coordOfMem_of_mem hj']
   have hERR : ∀ j ∈ S.family.edgeB.centres, ∀ x : W.pieceInterior ⊤,
       |S.edgeBlockU j ((actualSlots S).stageProj 1 (C.toChain.E x.val)) -
         S.rho j * (S.family.edgeB.coord j x * S.family.edgeB.cutoff j x)| <
@@ -546,6 +546,6 @@ theorem strict_replacement (Z : BoundaryZeroDomains C.toChain Bs)
     have hvlt := C.edge_vector_norm_lt hjs hζj hηj hΔ
     exact (div_lt_iff₀ (S.rho_pos j)).mpr hvlt
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

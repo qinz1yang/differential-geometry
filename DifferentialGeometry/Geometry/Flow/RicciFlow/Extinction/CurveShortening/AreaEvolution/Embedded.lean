@@ -43,7 +43,7 @@ theorem rfs_csf_embedded_area (B : RicciBackground (I := I) (M := M) D a b)
     (curveOfLoopFamily γ).smooth_slice hγ htcc
   have himm : ∀ x, Width.loopVelocity (I := I) gamma.toContinuousLoop x ≠ 0 :=
     fun x => hi x t htcc
-  obtain ⟨u, sigma, htrace, hconf, hharm, hmin⟩ := Width.conformal_disk_producer
+  obtain ⟨u, sigma, htrace, hconf, hharm, hmin⟩ := Width.exists_conformal_harmonic_minimizing_disk_of_isContractibleLoop
     (B.family.metric t) hdim gamma hslice (hemb t htcc) himm (hctr t htcc)
   exact leastArea_slope_le_of_conformal_minimizing_disk B hdim γ hγ hi hemb t ht
     (hctr t htcc) u sigma htrace hconf hharm hmin

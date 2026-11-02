@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateHB
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongCertificateHeadHP
 
 set_option autoImplicit false

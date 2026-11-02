@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZero
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroApplications
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximationAndZeroShellSplitting
+import DifferentialGeometry.Geometry.Collapse.ZeroShellSplitting
 import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
 import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
 
@@ -136,22 +136,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
 
 local instance instMetricNZ_SGP3
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNZ_SGP3
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCZ_SGP3
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem LocalChartPacketsZ.zero_adapted_phys
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+theorem LocalChartAtlasWithZeroShell.zero_adapted_phys
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     {k : X} (hk : k ∈ P.zero.centres) {x : X} (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius)
@@ -281,7 +281,7 @@ theorem LocalChartPacketsZ.zero_adapted_phys
     exact ht'
 
 theorem zero_derivative_comparison
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     {θ E δr : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 ≤ E)
     (hEθ : E < θ ^ 2 / 10 ^ 6) (hδ : 0 < δr) (hδθ : δr < θ ^ 2 / 10 ^ 6) (hσs : 0 < σs)
@@ -452,7 +452,7 @@ theorem zero_derivative_comparison
   exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
 
 theorem zero_value_comparison
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     {i : X} (hi : i ∈ P.slim.centres) {k : X} (hk : k ∈ P.zero.centres) {a₀ E vs : ℝ}
     (ha₀ : a₀ = 1 ∨ a₀ = -1)
@@ -524,7 +524,7 @@ local instance instMetricNRVZ_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -533,7 +533,7 @@ local instance instChartedNRVZ_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -542,7 +542,7 @@ local instance instMetricCRVZ_SGP3 {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -554,7 +554,7 @@ theorem zero_derivative_value_comparison_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ 
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
@@ -591,21 +591,21 @@ theorem zero_derivative_value_comparison_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ 
   have hβref : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (θ ^ 2 / (2 * 10 ^ 6) / 100) :=
     hβ1.trans (min_le_right _ _)
   obtain ⟨a₀, ha₀, hal⟩ := hR0 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-    V ζ Λz P.toLocalChartPacketsZ hβ2 hβη hLmax hΛ hLΛ he hT i hi k hk hmeet
+    V ζ Λz P.toLocalChartAtlasWithZeroShell hβ2 hβη hLmax hΛ hLΛ he hT i hi k hk hmeet
   obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
   obtain ⟨-, O, hOo, hOsub, hOc⟩ :=
-    (zero_meeting_clauses P.toLocalChartPacketsR hΛ he hT0 i hℓ hsmall).2 k hk hmeet
+    (zero_meeting_clauses P.toLocalChartAtlasWithResidual hΛ he hT0 i hℓ hsmall).2 k hk hmeet
   have hri := hρ i
   refine ⟨a₀, ha₀, hal, fun x hx w => ?_, fun x hx => ?_⟩
   · obtain ⟨h1, h2, -, h4⟩ :=
-      zero_adapted_ratio P.toLocalChartPacketsZ hΛ he hT0 hΛzT i hℓ hsmall hk hmeet x hx
+      zero_adapted_ratio P.toLocalChartAtlasWithZeroShell hΛ he hT0 hΛzT i hℓ hsmall hk hmeet x hx
     have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.zero.zero k hk).radial x :=
       (hOc.contMDiffAt (hOo.mem_nhds (hOsub hx))).mdifferentiableAt (by simp)
     have hlipρ : |ρ x - ρ i| ≤ Λ * dist x i := by
       have h := P.lipschitz_scale.dist_le_mul x i
       rwa [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h
     obtain ⟨hρ1, hρ2⟩ := rho_ratio hri hΛ hlipρ hx hLΛ
-    exact zero_derivative_comparison P.toLocalChartPacketsZ hΔ hθ hθ1 hE.le hEθ hδr0 hδrθ hσs
+    exact zero_derivative_comparison P.toLocalChartAtlasWithZeroShell hΔ hθ hθ1 hE.le hEθ hδr0 hδrθ hσs
       hσθ hζ hζθ hζL hβref hi hk ha₀ hal hx h1 h2 h4 hdiff hρ1 hρ2 w
   · have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
       refine _root_.Metric.ball_subset_ball ?_ hx
@@ -613,8 +613,8 @@ theorem zero_derivative_value_comparison_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ 
         (by positivity) hri.le
       norm_num at this ⊢
       linarith only [this]
-    have hv := zero_value_comparison P.toLocalChartPacketsZ hi hk ha₀ hal
-      (fun x hx => P.toLocalChartPacketsRV.slim_value_sgpRaw hi hx) hΔ0.le hxL
+    have hv := zero_value_comparison P.toLocalChartAtlasWithZeroShell hi hk ha₀ hal
+      (fun x hx => P.toLocalChartAtlasWithSlimValue.slim_value_sgpRaw hi hx) hΔ0.le hxL
     have ht : (ρ i)⁻¹ * dist x i < 95 / 100 * (1000000 * Δ) :=
       inv_mul_dist_lt_of_mem_ball hri hx
     have hb := zero_budget (L := 1000000 * Δ) hθ (by positivity)

@@ -29,22 +29,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
 
 local instance instMetricNZ_RFC23
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNZ_RFC23
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCZ_RFC23
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem zero_overlap_radius_and_circle_reach
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hΛz : 20 * Λz ≤ T) (hζ : 0 < ζ) (hζ1 : ζ ≤ 1 / 1000)
@@ -58,14 +58,14 @@ theorem zero_overlap_radius_and_circle_reach
       ∃ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) x), g.inner x w₀ w₀ = 1 ∧
         ScaledGeodesicReaches g hmetric x w₀ y ∧
         397 * ρ i ≤ dist x y ∧ dist x y ≤ (400 + 3 * β 2) * ρ i ∧
-        ‖circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i y -
-          circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x -
+        ‖circleRaw P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i y -
+          circleRaw P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i x -
           (400 : ℝ) • ξ‖ < 2 * β 2 ∧
         x ∈ ball i (200 * ρ i) ∧ y ∈ ball i (201 * 10000 * ρ i) ∧ 201 * ρ i < dist x y ∧
         y ∈ ball i (1000 * ρ i) ∧ ρ i < dist x y ∧ ζ * dist x y < ρ i := by
-  let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+  let P' := P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas
   have hri := hρ i
-  have hin := circle_zero_shell_inputs P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hΛz i hk hmeet
+  have hin := circle_zero_shell_inputs P.toLocalChartAtlasWithResidual hΛ hΔ hLΛ he hT hΛz i hk hmeet
   obtain ⟨-, -, hΛi⟩ := hin i (mem_ball_self (by positivity))
   refine ⟨hΛi, fun x hx => ?_⟩
   obtain ⟨h1, h2, -⟩ := hin x hx
@@ -88,7 +88,7 @@ theorem zero_overlap_radius_and_circle_reach
   exact ⟨y, w₀, hw₀, hgy, hD1, hD2, hlift, hxi, hyi, hsep, hTR, by linarith, hfar⟩
 
 theorem zero_radial_mvfderiv_approx_dist_quotient
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hΛz : 20 * Λz ≤ T) (hζ : 0 < ζ) (hζ1 : ζ ≤ 1 / 1000)

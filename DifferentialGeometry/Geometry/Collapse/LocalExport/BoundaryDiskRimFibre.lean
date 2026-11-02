@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimFibreEFE
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 
 set_option autoImplicit false
@@ -35,9 +35,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {D : BoundaryAugmentedData S (actualSlots S)} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
-variable (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+variable (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
 
 theorem stageMap_zero_eq_E (p : W.Carrier) : C.stageMap 0 p = C.E p :=
   stageProj_zero S (C.E p)
@@ -56,17 +56,17 @@ theorem edgeData_eq_of_stageMap_zero_eq {p q : W.Carrier}
       S.heightCoord (C.E p) / S.scaleMarker (C.E p)
     rw [hE]
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
-namespace BoundaryWholeFiberSpecV2b
+namespace BoundarySmoothWholeFiberSpec
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
-  (WF : BoundaryWholeFiberSpecV2b C Bs)
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+  (WF : BoundarySmoothWholeFiberSpec C Bs)
 include WF
 
 omit WF in
 theorem circleFibre_subset_rim
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 1)
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} (hy : y ∈ Bs.base 1)
     {p : W.Carrier} (hp : p ∈ Bs.fibre 1 y) (hT : C.heightRatio p = 4 * Δ) :
     Bs.fibre 0 (C.stageMap 0 p) ⊆ Bs.fibre 1 y ∩ {q | C.heightRatio q = 4 * Δ} := by
   intro q hq
@@ -80,7 +80,7 @@ theorem circleFibre_subset_rim
   exact ⟨by rw [mem_preimage, hqy]; exact hy, le_of_eq hqT⟩
 
 theorem rim_eq_circleFibre_of_mem_source
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 1)
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} (hy : y ∈ Bs.base 1)
     {p : W.Carrier} (hp : p ∈ Bs.fibre 1 y) (hT : C.heightRatio p = 4 * Δ)
     (h0 : p ∈ Bs.source 0) :
     Bs.fibre 1 y ∩ {q | C.heightRatio q = 4 * Δ} = Bs.fibre 0 (C.stageMap 0 p) := by
@@ -129,6 +129,6 @@ theorem diskRim_of_rim_subset_source
   fun y hy p hp hT => ⟨hrim y hy p hp hT,
     WF.rim_eq_circleFibre_of_mem_source hy hp hT (hrim y hy p hp hT)⟩
 
-end BoundaryWholeFiberSpecV2b
+end BoundarySmoothWholeFiberSpec
 
 end DifferentialGeometry.Geometry.Collapse

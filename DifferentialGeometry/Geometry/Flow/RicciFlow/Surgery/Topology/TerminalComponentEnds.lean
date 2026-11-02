@@ -18,7 +18,7 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
       δ ≤ η → 26000 * δ ≤ ε → 0 ≤ A → 1 ≤ C →
       ∀ y : D.slab.terminalRegularOpen, metricScalarAt D.terminal.metric y ≤ A →
         ¬ IsCompact (connectedComponent y) →
-      let U := connectedComponentOpen (I := I3) y
+      let U := connectedComponentOpen (I := ThreeSpaceModel) y
       let g := D.terminal.metric.restrictOpen U
       ∀ (ι : Type v) [Finite ι] (point : ι → U) (neck : ∀ i, SpatialNeck g δ (point i))
         (level : ι → ℝ) (W : Set U),
@@ -43,19 +43,19 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
                 metricScalarAt g w < C * metricScalarAt g x)) →
         ∃ (K : Set U) (m : ℕ) (origin : Fin m → ι) (Θ : Fin m → Cylinder → U)
           (charts : ChartedSpace (EuclideanHalfSpace 3) K)
-          (collar : ∀ i, SmoothTwoSidedCollar I2 I3 (fun z => Θ i (z, 0))),
+          (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun z => Θ i (z, 0))),
           W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
           Function.Injective origin ∧ frontier K ⊆ frontier W ∧
           (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
           {x : U | metricScalarAt g x ≤ A} ⊆ interior K ∧
           {x : U | metricScalarAt g x ≤ ((D.parameters.protectedRadius D.endTime)^2)⁻¹}
             ⊆ interior K ∧
-          (∀ i, ContMDiffOn IC I3 ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+          (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
             InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
             IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
             (let V : TopologicalSpace.Opens Cylinder :=
               ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-             IsSmoothEmbedding IC I3 ∞ (fun z : V => Θ i z)) ∧
+             IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : V => Θ i z)) ∧
             Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
             (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
               T ≤ t → B < metricScalarAt g (Θ i (z, t.val))) ∧
@@ -70,7 +70,7 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
           K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ ∧
           (let _ := charts
            IsManifold (𝓡∂ 3) ∞ K ∧
-             IsSmoothEmbedding (𝓡∂ 3) I3 ∞ (Subtype.val : K → U) ∧
+             IsSmoothEmbedding (𝓡∂ 3) ThreeSpaceModel ∞ (Subtype.val : K → U) ∧
              (∀ x : K, (𝓡∂ 3).IsBoundaryPoint x ↔ x.val ∈ frontier K) ∧
              (∀ x : K, (𝓡∂ 3).IsInteriorPoint x ↔ x.val ∈ interior K) ∧
              Subtype.val '' ((𝓡∂ 3).boundary K) = frontier K ∧
@@ -87,7 +87,7 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
   refine ⟨η, hη, ?_⟩
   intro D δ ε A C Λ hδη hδε hA hC y hy hnoncompact U g ι _ point neck level W
     hW hreg hlow hprotected hupper hlevel hpair hfront hexterior
-  let _ : ConnectedSpace U := connectedComponentOpen_connectedSpace (I := I3) y
+  let _ : ConnectedSpace U := connectedComponentOpen_connectedSpace (I := ThreeSpaceModel) y
   let _ : NoncompactSpace U :=
     ⟨fun hcompact => hnoncompact (isCompact_iff_isCompact_univ.mpr hcompact)⟩
   have hclosed : IsClosed (U : Set D.slab.terminalRegularOpen) := isClosed_connectedComponent

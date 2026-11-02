@@ -62,7 +62,7 @@ private theorem analytic_and_nodal_arcs_of_weak_inverse_gauge
         hPunit
         (hanalytic 0 (mem_ball_self (half_pos hR))) hgerm hv0 hDv0
 
-theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_zero_germ_or_smooth_nodal_arcs
+theorem CuspIncompressibility.morrey_regular_collision_zero_germ_or_smooth_nodal_arcs
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -185,7 +185,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_zero_germ_o
       hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
       T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk,
       K, hKmeas, hKeq, hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral⟩ :=
-      CuspIncompressibility.ConsumerAudit.morrey_regular_collision_weak_inverse_gauge_with_contact
+      _root_.CuspIncompressibility.morrey_regular_collision_weak_inverse_gauge_with_contact
         hu hd3 ha hb hab hvalue hDa hDb hnot
   let v : ℂ → ℝ := fun y => Q N (X (e₁.symm (e.symm y)) - X a) -
     Q N (X (e₂.symm (e.symm y)) - X a)

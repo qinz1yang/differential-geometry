@@ -69,7 +69,7 @@ private lemma pureRFrozenDiffOp0_eq_fixedFramePureRSection
   rw [pureRFrozenDirCLM_apply, pureRDirCLMFixedFrame, sum_apply]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [pureRDirCLMSummandFixedFrame, LinearMap.coe_toContinuousLinearMap',
-    pureRDirLMSummandFixedFrame,
+    curvatureOnlyDirectionSummandFixedFrame,
     LinearMap.coe_mk, AddHom.coe_mk, pureRFrozenSlot0_covGrad_eq (I := I) (M := M) g s S B x i]
 
 omit [BoundarylessManifold I M] in

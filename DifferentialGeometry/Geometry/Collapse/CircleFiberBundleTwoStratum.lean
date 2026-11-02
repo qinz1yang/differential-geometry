@@ -45,7 +45,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem eventually_circle_packets_two_stratum (hdim : Module.finrank ℝ E = 3) :
+theorem eventually_circleFiberBundle_twoStratum (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β : ℕ → ℝ, 0 < β 2 → β 2 ≤ β₀ → ∀ σ : ℝ, 0 < σ → σ < 1 → σ ≤ a₂ →
       ∀ Λ : ℝ, 0 < Λ → Λ * 2000000 ≤ 1 / 100 → ∃ w₀ : ℝ, 0 < w₀ ∧
@@ -127,7 +127,7 @@ theorem eventually_circle_packets_two_stratum (hdim : Module.finrank ℝ E = 3) 
           ∀ x : X i, ((J ∩ {j | x ∈ ball j (2000000 * ρ j)}).ncard : ℝ) ≤
             modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
               modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) := by
-  obtain ⟨a₂, ha₂, hCF1⟩ := exists_circle_packet_at_scale.{uE, uH, u, 0, 0}
+  obtain ⟨a₂, ha₂, hCF1⟩ := exists_circleFiberBundle_at_scale.{uE, uH, u, 0, 0}
   refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hpack⟩ := hCF1 γ hγ hγone
   refine ⟨β₀, hβ₀, hβ₀a, fun β hβ hββ₀ σ hσ hσ1 hσa Λ hΛ hΛsmall => ?_⟩
@@ -208,7 +208,7 @@ theorem eventually_circle_packets_two_stratum (hdim : Module.finrank ℝ E = 3) 
       hpack E H I (X i) (g i) (hmetric i) Y p a (ρ p) (hρpos p) C c
         (Metric.arbitrarily_short_curves_of_metric_segments hCseg) hCdim hCcomp hσa hββ₀ f F
         (hsec1 p)
-    have htsupp := @tsupport_subset_of_circle_packet (X i) ℝ²
+    have htsupp := @tsupport_subset_of_ball_enclosure (X i) ℝ²
       ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p η ζ hη.continuousOn h102 hζnz
     have hρinv : 0 < (ρ p)⁻¹ := inv_pos.mpr (hρpos p)
     refine ⟨C, mC, c, hCc, hCp, hCdim, hCcomp, ⟨f⟩, Y, mY, a, F, η, hη, hrank, hq, hlip, hclose,

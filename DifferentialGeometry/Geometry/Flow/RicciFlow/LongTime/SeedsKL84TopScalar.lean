@@ -99,11 +99,11 @@ theorem top_scalar_le {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g
           ((sliceTowerHistory s).activeStage u) u) x0 ≤ 4 * A / r0 ^ 2 := by
   obtain ⟨L, hL, hdef⟩ := canonical_volume_deficit.{u} Hp.C1 Hp.C2
   refine ⟨256 * L ^ 2 + 1, by nlinarith, fun s u hus x0 r0 hr0 hrad ε hε hEuc => ?_⟩
-  have hg : RiemannianMetricComplete (I := I3) ((sliceTowerHistory s).stageMetric
+  have hg : RiemannianMetricComplete (I := ThreeSpaceModel) ((sliceTowerHistory s).stageMetric
       ((sliceTowerHistory s).activeStage u) u) :=
     RiemannianMetricComplete.of_compact _
   have h := DifferentialGeometry.Geometry.metricScalarAt_le_of_almost_euclidean_balls
-    (I := I3) (by simp [ThreeSpace]) L hL
+    (I := ThreeSpaceModel) (by simp [ThreeSpace]) L hL
     ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) hg
     ((Hp.parameters.neckRadius u ^ 2)⁻¹)
     (fun z hz => by

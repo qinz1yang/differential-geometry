@@ -18,10 +18,10 @@ structure PartialBoundaryThresholdValidity (K : ℕ) (D : BoundaryEarlyData)
   P_ge_sgp : sgpProfileBound ≤ D.P
   P_ge_zero : zeroProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
-  Ξ_cfs15 : ∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) (D.Ξ j)
+  Ξ_cfs15 : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
   Ξ_range : ∀ (st : ClosedStage D.toClosedEarlyData) j,
-    Cfs15ModulusAt (gafStageDim j) K (5 / 3) (D.Ξ j) (st.Γ j)
-  threshold_le_threeSplittingExclusionThreshold : ∀ ϑ sh bc, (T.interior ϑ sh bc).lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
+    smoothingModulusAt (gafStageDim j) K (5 / 3) (D.Ξ j) (st.Γ j)
+  threshold_le_threeSplittingExclusionThreshold : ∀ ϑ sh bc, (T.interior ϑ sh bc).threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : ∀ ϑ sh bc, (T.interior ϑ sh bc).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
 
 structure BoundaryStrategyRefines {D : BoundaryEarlyData} (T U : BoundaryThresholdsWithDetailedErrors D) :
@@ -46,7 +46,7 @@ theorem β₃_le (hv : PartialBoundaryThresholdValidity K D T) (R : BoundaryRegi
 
 theorem toClosed_threshold_le_and_integral_sinh_sq (hv : PartialBoundaryThresholdValidity K D T)
     (ϑ : Fin 3 → ℝ) (sh bc : ℝ) :
-    (T.toClosed ϑ sh bc).lc18 ≤ threeSplittingExclusionThreshold.{0, 0} ∧
+    (T.toClosed ϑ sh bc).threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0} ∧
       (T.toClosed ϑ sh bc).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 :=
   ⟨hv.threshold_le_threeSplittingExclusionThreshold ϑ sh bc, hv.I₁_eq ϑ sh bc⟩
 
@@ -83,7 +83,7 @@ def boundaryThresholds (K : ℕ) : BoundaryThresholdsWithDetailedErrors (boundar
   bcgUp_pos := fun _ _ => one_pos
   interior := fun _ _ _ =>
     { partialRowsStrategy (boundaryEarlyData K).toClosedEarlyData with
-      lc18 := threeSplittingExclusionThreshold.{0, 0}
+      threeSplittingExclusionBound := threeSplittingExclusionThreshold.{0, 0}
       threeSplittingExclusionBound_pos := threeSplittingExclusionThreshold_pos
       I₁ := ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
       I₁_pos := VolumeComparison.sectionalThree_hyperbolic_integral_pos }
@@ -115,7 +115,7 @@ protected theorem BoundaryStrategyRefines.refl {D : BoundaryEarlyData} (T : Boun
     { Nb_eq := rfl, cw_eq := rfl, I₁_eq := rfl, LmaxLow_eq := rfl, endpointUp_eq := rfl,
       circleUp_le := fun _ _ _ _ => le_rfl, threeSplittingExclusionBound_le := le_rfl, β₂Up_le := fun _ _ _ => le_rfl,
       ΔLow_ge := fun _ _ _ _ => le_rfl, errorsUp_le := fun _ _ _ => le_rfl,
-      sectionUp_le := fun _ _ _ _ => le_rfl, lfr29W_le := fun _ _ _ _ _ => le_rfl,
+      sectionUp_le := fun _ _ _ _ => le_rfl, coarseBorderScale_le := fun _ _ _ _ _ => le_rfl,
       σcolUp_le := fun _ _ _ _ _ _ _ => le_rfl, scaleUp_le := fun _ _ _ _ => le_rfl,
       wUp_le := fun _ _ _ _ _ => le_rfl, splitUp_le := fun _ _ _ _ _ => le_rfl,
       β₁Up_le := fun _ _ _ _ _ _ => le_rfl, T₀Low_ge := fun _ _ _ _ _ _ _ => le_rfl,

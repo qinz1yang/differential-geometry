@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCircleTrivAtOCL
+import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimBase
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimSmoothGen
 
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -26,29 +26,29 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem exists_rim_point (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
+theorem exists_rim_point (A : SmoothStageBases S) (hNb : T.Nb = maxNb)
     (hcw : T.cw = maxCw) {w : S.blockSpace} (hw : w ∈ (S.goodCut B hT hεr).C₂) :
-    ∃ xs : S.chain.toGaf02ChainE.edgeSource,
-      S.chain.toGaf02ChainE.cutQ 1 xs.1 = w ∧
+    ∃ xs : S.chain.toStageChainWithPlanes.edgeSource,
+      S.chain.toStageChainWithPlanes.cutQ 1 xs.1 = w ∧
         S.chain.edgeHeightGlobal xs.1 = 4 * R.later.excl.Δ ∧
         xs.1 ∈ S.chain.circleDomain := by
   have hE := R.edpE_numerics hT hNb hcw
   have hfacts := (S.goodCut_facts B hT hεr).2.2.2
   obtain ⟨x', hx'E, hx'w⟩ := hw
-  have hx'reg : x' ∈ S.chain.toGaf02ChainE.edgeRegion := hx'E.2
+  have hx'reg : x' ∈ S.chain.toStageChainWithPlanes.edgeRegion := hx'E.2
   rw [S.chain.edgeRegion_eq] at hx'reg
   obtain ⟨⟨hW, hrat⟩, -⟩ := hx'reg
-  let cc : S.chain.toGaf02ChainE.edgeBaseOpens := ⟨⟨_, hW⟩, hrat⟩
-  obtain ⟨xs, hxs1, hxs2⟩ := S.chain.toGaf02ChainE.edge_rim_point R.two_le_Δ hE.2.2.1
+  let cc : S.chain.toStageChainWithPlanes.edgeBaseOpens := ⟨⟨_, hW⟩, hrat⟩
+  obtain ⟨xs, hxs1, hxs2⟩ := S.chain.toStageChainWithPlanes.edge_rim_point R.two_le_Δ hE.2.2.1
     hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
     R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
     hE.2.2.2.2.2.2.2.2 cc
-  have hq1 : S.chain.toGaf02ChainE.cutQ 1 xs.1 = S.chain.toGaf02ChainE.cutQ 1 x' :=
-    congrArg (fun v : S.chain.toGaf02ChainE.edgeBaseOpens =>
+  have hq1 : S.chain.toStageChainWithPlanes.cutQ 1 xs.1 = S.chain.toStageChainWithPlanes.cutQ 1 x' :=
+    congrArg (fun v : S.chain.toStageChainWithPlanes.edgeBaseOpens =>
       ((v : S.chain.toChain.finalBase 1) : S.blockSpace)) hxs1
   have hxT : S.chain.edgeHeightGlobal xs.1 = 4 * R.later.excl.Δ := hxs2
   have hhx : S.toE.toRowsSource.height xs.1 = R.edgeLevel := by
@@ -56,18 +56,18 @@ theorem exists_rim_point (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
     exact hxT
   have hM2 : xs.1 ∈ (S.goodCut B hT hεr).M₂ :=
     S.goodCut_edge_saturated B hT hεr hNb hcw hx'E hq1 (le_of_eq hhx)
-  have hxE : xs.1 ∈ S.chain.toGaf02ChainE.cutEdgeSet (S.goodCut B hT hεr).K₃.carrier :=
+  have hxE : xs.1 ∈ S.chain.toStageChainWithPlanes.cutEdgeSet (S.goodCut B hT hεr).K₃.carrier :=
     ⟨hM2, S.chain.mem_edgeRegion_of_source xs.2 (le_of_eq hxT)⟩
   have hx3 : xs.1 ∈ (S.goodCut B hT hεr).M₃ :=
-    S.chain.rim_mem_cutM3 A hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1 hE.2.2.2.2.1
+    S.chain.rim_mem_cutRemainder A hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1 hE.2.2.2.2.1
       hE.2.2.2.2.2.1 hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.2
       (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃ (S.goodCut B hT hεr).D₃_eq
       (S.goodCut B hT hεr).K₃_req (S.goodCut B hT hεr).K₃_faces
       (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr) hxE hxT
   exact ⟨xs, hq1.trans hx'w, hxT, S.chain.mem_circleDomain_of_projection_mem_base_and_circleRatio (hfacts hx3).1 (hfacts hx3).2⟩
 
-theorem edge_parent_of_below (A : SmoothStageBases74 S) (zero : ZeroDomainExit S) :
-    ∀ y, S.chain.toGaf02ChainE.cutQ 1 y ∈
+theorem edge_parent_of_below (A : SmoothStageBases S) (zero : ZeroDomainExit S) :
+    ∀ y, S.chain.toStageChainWithPlanes.cutQ 1 y ∈
         (S.closedStagesAt B hT hεr A zero).ιedge ''
           ((S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen : Set _) →
       S.toE.toRowsSource.height y ≤ (S.closedStagesAt B hT hεr A zero).A.edge.level →
@@ -82,23 +82,23 @@ theorem edge_parent_of_below (A : SmoothStageBases74 S) (zero : ZeroDomainExit S
   rw [(S.closedStagesAt B hT hεr A zero).edge_ident.parent_eq]
   exact ⟨y, hU, rfl⟩
 
-theorem contMDiffOn_rimBase (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
+theorem contMDiffOn_rimBase (A : SmoothStageBases S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (G : CircleCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (G : CircleCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (rimBase : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (rimBase : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).Base →
-      (circleBundle74 (S.closedStagesAt B hT hεr A zero).A
+      (circleBundleOfCut (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut G).Base)
-    (hrim : ∀ c ∈ (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (hrim : ∀ c ∈ (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
           (S.closedStagesAt B hT hεr A zero).cut F).cbase,
-        (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+        (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
           (S.closedStagesAt B hT hεr A zero).cut F).rim c =
-        (circleBundle74 (S.closedStagesAt B hT hεr A zero).A
+        (circleBundleOfCut (S.closedStagesAt B hT hεr A zero).A
           (S.closedStagesAt B hT hεr A zero).cut G).fibre (rimBase c)) :
-    ContMDiffOn (𝓡 1) (𝓡 2) ∞ rimBase (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    ContMDiffOn (𝓡 1) (𝓡 2) ∞ rimBase (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase := by
   have hE := R.edpE_numerics hT hNb hcw
   have hg7 := R.numerics hT
@@ -106,21 +106,21 @@ theorem contMDiffOn_rimBase (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
   let _ := A.circleChartedSpace
   have := A.edge_isManifold1.1
   have hle : (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen ≤
-      S.chain.toGaf02ChainE.edgeBaseOpens := fun b hb =>
+      S.chain.toStageChainWithPlanes.edgeBaseOpens := fun b hb =>
     ((S.goodCut_bases B hT hεr).1 hb).2
-  let j : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  let j : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).Base →
-      S.chain.toGaf02ChainE.edgeBaseOpens := TopologicalSpace.Opens.inclusion hle
+      S.chain.toStageChainWithPlanes.edgeBaseOpens := TopologicalSpace.Opens.inclusion hle
   let τ := Diffeomorph.opensTop (I := 𝓡 2)
     (N := (S.closedStagesAt B hT hεr A zero).A.circle.Base)
   have hj : ContMDiff (𝓡 1) (𝓡 1) ∞ j := contMDiff_inclusion (n := ∞) hle
-  let rb : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  let rb : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).Base → S.chain.circleBaseOpens :=
     fun c => τ (rimBase c)
-  have hX₁ : ∀ cc ∈ (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  have hX₁ : ∀ cc ∈ (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase,
-      ∃ y : S.chain.toGaf02ChainE.edgeSource, S.chain.toGaf02ChainE.edgeProj y = j cc ∧
-        S.chain.toGaf02ChainE.edgeHeight y = 4 * R.later.excl.Δ ∧
+      ∃ y : S.chain.toStageChainWithPlanes.edgeSource, S.chain.toStageChainWithPlanes.edgeProj y = j cc ∧
+        S.chain.toStageChainWithPlanes.edgeHeight y = 4 * R.later.excl.Δ ∧
           (y : M.X) ∈ S.chain.circleDomain := by
     intro cc hcc
     have hw : (S.closedStagesAt B hT hεr A zero).ιedge cc.1 ∈ (S.goodCut B hT hεr).C₂ := by
@@ -131,34 +131,34 @@ theorem contMDiffOn_rimBase (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     apply Subtype.ext
     apply Subtype.ext
     exact hq
-  have hrb : ∀ cc ∈ (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  have hrb : ∀ cc ∈ (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase,
-      ∀ y : S.chain.toGaf02ChainE.edgeSource, S.chain.toGaf02ChainE.edgeProj y = j cc →
-        S.chain.toGaf02ChainE.edgeHeight y = 4 * R.later.excl.Δ →
+      ∀ y : S.chain.toStageChainWithPlanes.edgeSource, S.chain.toStageChainWithPlanes.edgeProj y = j cc →
+        S.chain.toStageChainWithPlanes.edgeHeight y = 4 * R.later.excl.Δ →
         ∀ hy : (y : M.X) ∈ S.chain.circleDomain,
           S.chain.circleProj ⟨y.1, hy⟩ = rb cc := by
     intro cc hcc y hyj hyT hy
-    have hq1 : S.chain.toGaf02ChainE.cutQ 1 y.1 =
+    have hq1 : S.chain.toStageChainWithPlanes.cutQ 1 y.1 =
         (S.closedStagesAt B hT hεr A zero).ιedge cc.1 :=
-      congrArg (fun v : S.chain.toGaf02ChainE.edgeBaseOpens =>
+      congrArg (fun v : S.chain.toStageChainWithPlanes.edgeBaseOpens =>
         ((v : S.chain.toChain.finalBase 1) : S.blockSpace)) hyj
     have hhy : S.toE.toRowsSource.height y.1 =
         (S.closedStagesAt B hT hεr A zero).A.edge.level := by
       rw [S.height_eq, (S.closedStagesAt B hT hεr A zero).edge_level,
         ClosedStaticRegister.edgeLevel]
       exact hyT
-    have hmem : M.ψ.toEquiv y.1 ∈ (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    have hmem : M.ψ.toEquiv y.1 ∈ (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).rim cc := by
-      rw [edgeBundle74_rim_eq (S.closedStagesAt B hT hεr A zero).cut M.ψ.toEquiv
-        (S.chain.toGaf02ChainE.cutQ 1) (S.closedStagesAt B hT hεr A zero).ιedge
+      rw [edgeBundle_rim_eq (S.closedStagesAt B hT hεr A zero).cut M.ψ.toEquiv
+        (S.chain.toStageChainWithPlanes.cutQ 1) (S.closedStagesAt B hT hεr A zero).ιedge
         S.toE.toRowsSource.height F
         (S.closedStagesAt B hT hεr A zero).edge_ident.proj_eq
         (S.closedStagesAt B hT hεr A zero).edge_ident.emb.injective
         (S.edge_parent_of_below B hT hεr A zero)
         (S.closedStagesAt B hT hεr A zero).edge_height cc]
       exact ⟨y.1, ⟨hq1, hhy⟩, rfl⟩
-    rw [hrim cc hcc, circleBundle74_fibre_eq (S.closedStagesAt B hT hεr A zero).cut
-      M.ψ.toEquiv (S.chain.toGaf02ChainE.cutQ 0)
+    rw [hrim cc hcc, circleBundle_fibre_eq (S.closedStagesAt B hT hεr A zero).cut
+      M.ψ.toEquiv (S.chain.toStageChainWithPlanes.cutQ 0)
       (S.closedStagesAt B hT hεr A zero).ιcircle G
       (S.closedStagesAt B hT hεr A zero).circle_ident.proj_eq
       (S.closedStagesAt B hT hεr A zero).circle_ident.emb.injective
@@ -174,35 +174,35 @@ theorem contMDiffOn_rimBase (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
     hE.2.2.2.2.2.2.2.2 j hj _ rb hrb hX₁
   have h2 : ContMDiffOn (𝓡 1) (𝓡 2) ∞ (fun c => τ.symm (rb c))
-      (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+      (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).cbase :=
     τ.symm.contMDiff.comp_contMDiffOn hsm
   exact h2.congr fun c _ => (τ.symm_apply_apply (rimBase c)).symm
 
-theorem exists_rimBase_contMDiffOn (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
+theorem exists_rimBase_contMDiffOn (A : SmoothStageBases S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (G : CircleCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (G : CircleCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut) :
-    ∃ rimBase : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    ∃ rimBase : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).Base →
-      (circleBundle74 (S.closedStagesAt B hT hεr A zero).A
+      (circleBundleOfCut (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut G).Base,
-      ContMDiffOn (𝓡 1) (𝓡 2) ∞ rimBase (edgeBundle74
+      ContMDiffOn (𝓡 1) (𝓡 2) ∞ rimBase (edgeBundleOfCut
         (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).cbase ∧
-      ∀ c ∈ (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+      ∀ c ∈ (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
           (S.closedStagesAt B hT hεr A zero).cut F).cbase,
-        (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+        (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
           (S.closedStagesAt B hT hεr A zero).cut F).rim c =
-        (circleBundle74 (S.closedStagesAt B hT hεr A zero).A
+        (circleBundleOfCut (S.closedStagesAt B hT hεr A zero).A
           (S.closedStagesAt B hT hεr A zero).cut G).fibre (rimBase c) := by
   obtain ⟨rimBase, hrim⟩ := S.exists_rimBase B hT hεr A zero hNb hcw F G
   exact ⟨rimBase, S.contMDiffOn_rimBase B hT hεr A zero hNb hcw F G rimBase hrim, hrim⟩
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

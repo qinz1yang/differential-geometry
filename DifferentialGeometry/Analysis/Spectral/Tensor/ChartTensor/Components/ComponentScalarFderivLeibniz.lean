@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.POUFDerivBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChartAtlasPartitionOfUnityDerivativeBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
 
 noncomputable section

@@ -36,13 +36,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-abbrev MarkerIndex (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+abbrev MarkerIndex (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
     Type :=
   L.circle.finite_centres.toFinset ⊕ L.slim.finite_centres.toFinset ⊕
     L.edgeB.finite_centres.toFinset
 
-def markerTag (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
+def markerTag (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) :
     MarkerIndex L → BlockTag L Z
@@ -50,35 +50,35 @@ def markerTag (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s 
   | .inr (.inl j) => .inr (.inl j)
   | .inr (.inr j) => .inr (.inr (.inl j))
 
-def markerCentre (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def markerCentre (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
     MarkerIndex L → X
   | .inl j => j.1
   | .inr (.inl j) => j.1
   | .inr (.inr j) => j.1
 
-def markerDomain (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def markerDomain (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
     MarkerIndex L → ℝ
   | .inl _ => 200
   | .inr (.inl _) => 1000000 * Δ
   | .inr (.inr _) => 100 * Δ
 
-def markerCutoff (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def markerCutoff (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
     MarkerIndex L → X → ℝ
   | .inl j => L.circle.cutoff j
   | .inr (.inl j) => L.slim.cutoff j
   | .inr (.inr j) => L.edgeB.cutoff j
 
-def markerValue (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
+def markerValue (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
     γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : MarkerIndex L)
     (y : BlockSpace (fun _ : BlockTag L Z => ℝ²)) : ℝ :=
   (y (markerTag L Z i)).snd
 
 theorem lipschitzWith_markerValue
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : MarkerIndex L)
         :
@@ -86,7 +86,7 @@ theorem lipschitzWith_markerValue
   lipschitzWith_blockSnd (markerTag L Z i)
 
 theorem mem_marker_ball_of_markerCutoff_ne_zero
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ)
     (i : MarkerIndex L) (p : X) (hp : markerCutoff L i p ≠ 0) :
     p ∈ ball (markerCentre L i) (markerDomain L i * ρ (markerCentre L
@@ -109,7 +109,7 @@ theorem mem_marker_ball_of_markerCutoff_ne_zero
     linarith
 
 theorem markerValue_globalBlockMap
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ)
     (i : MarkerIndex L) (p : X) :

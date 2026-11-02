@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -336,7 +336,7 @@ theorem hscaleSep_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hRdef k]
     exact h)
 
-theorem hfootE_of_localBCD_records {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_exists_cutoffRecord_with_neck_scale_separation_of_local_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     {q : CutoffParameters}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
@@ -425,8 +425,8 @@ theorem hfootE_of_localBCD_records {P : OrientedThreeStage.{u}} {g : P.Metric}
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk) :=
-  hfootE_of_terminalBCD hε0 hε hC1f hC2f hm0 hm1 hkk
-    (hBCDE_of_localBCD hlocBCD (hscaleSep_of_records hcan hder
+  eventually_nonempty_bufferedFootprintData_of_terminal_scalar_bound hε0 hε hC1f hC2f hm0 hm1 hkk
+    (terminal_scalar_bound_of_local_scalar_bound_and_scale_separation hlocBCD (hscaleSep_of_records hcan hder
       (tendsto_delta_of_accuracyDecay q hS1)
       (hrec_of_lateRecords (late_records_of_supply hS14))))
 

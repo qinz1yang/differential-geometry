@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeDifferential
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
 
 set_option autoImplicit false
 
@@ -51,7 +51,7 @@ theorem boundary_height_differential_eq_edge_coord {θ ν Δ : ℝ} (hθ : 0 < �
       letI := inducedMetricSpace ĝ
       ∀ (_ : CompleteSpace (W.pieceInterior ⊤)) (U₁ U₂ Ue₁ Ue₂ : Set (W.pieceInterior ⊤)),
       (∀ x ∈ U₁, ENNReal.ofReal 5 < distanceToBoundary W g x) →
-      LocalPacketsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      LocalChartFamilyWithZeroModelsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁ U₂ →
       ∀ (E : EdgeFamilyOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) β Δ σc μ b s b' s' ε γc βc Ue₁ Ue₂),
@@ -120,8 +120,8 @@ theorem boundary_height_differential_eq_edge_coord {θ ν Δ : ℝ} (hθ : 0 < �
   obtain ⟨t₀, f, hf⟩ := hKL
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (hEU hj)
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
-  obtain ⟨-, hdistC⟩ := consumer_domain_completion W g ĝ heq ρ hρ hη0 hbcp hn j hj5
-  obtain ⟨himgC, -⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := η⁻¹ / 4)
+  obtain ⟨-, hdistC⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ hη0 hbcp hn j hj5
+  obtain ⟨himgC, -⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ (C := η⁻¹ / 4)
     (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
@@ -192,7 +192,7 @@ theorem boundary_height_differential_eq_edge_coord {θ ν Δ : ℝ} (hθ : 0 < �
   have hρΔ : 4 * (106 * Δ) * ρ j ≤ 1 := by
     have h1 : 4 * (106 * Δ) * ρ j ≤ 2 * (ρ j * (400 * Δ + 1)) := by nlinarith only [hρj, hΔ]
     linarith only [h1, hρθ, hθ2]
-  obtain ⟨-, hdistC'⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := 106 * Δ)
+  obtain ⟨-, hdistC'⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ (C := 106 * Δ)
     (by linarith only [hΔ]) hbcp hnC j hj5
   have hpos : ∀ x : W.pieceInterior ⊤, dist x j < 20 * Δ * ρ j → ∃ p ∈ cuspDomain,
       (P.cusp.collar bb).toFun p = x.val ∧ 19 < p.2.val 0 ∧ p.2.val 0 < 91 := by
@@ -215,7 +215,7 @@ theorem boundary_height_differential_eq_edge_coord {θ ν Δ : ℝ} (hθ : 0 < �
     (fun x hx u => by
       obtain ⟨p, hp, hpx, hz19, hz91⟩ := hpos x hx
       have hD : ENNReal.ofReal 4 ≤ distanceToBoundary W g x :=
-        le_of_lt (lt_distanceToBoundary_of_consumer W g ĝ heq ρ hρ (C := 106 * Δ)
+        le_of_lt (distanceToBoundary_gt_of_metric_eq_on_ge_four W g ĝ heq ρ hρ (C := 106 * Δ)
           (by linarith only [hΔ]) hbcp hnC j hj5 hρΔ x (by nlinarith only [hx, hΔ, hρj]))
       exact abs_mvfderiv_affineHeight_completion_le W g ĝ P hK hε1000 heq bb hp
         (by linarith only [hz19]) (by linarith only [hz91]) x hpx.symm hD (P.height bb j) hρj u)
@@ -263,7 +263,7 @@ theorem edge_differential_edgeB {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) 
       letI := inducedMetricSpace ĝ
       ∀ (_ : CompleteSpace (W.pieceInterior ⊤)) (U₁ U₂ Ue₁ Ue₂ : Set (W.pieceInterior ⊤)),
       (∀ x ∈ U₁, ENNReal.ofReal 5 < distanceToBoundary W g x) →
-      ∀ (F : LocalPacketsOnB (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      ∀ (F : LocalChartFamilyWithEdgeFamilyOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
         (j : W.pieceInterior ⊤) (hj : j ∈ F.edgeB.centres) (bb : Fin P.cusp.count),
         (∃ x ∈ tsupport (P.block bb),
@@ -287,7 +287,7 @@ theorem edge_differential_edgeB {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) 
   have hEU : F.edgeB.centres ⊆ U₁ := fun k hk =>
     F.edgeB_domain k hk (mem_ball_self (by have := hρ k; positivity))
   exact h W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ20 hβΔ hσL h3b hbH hb6 hs6
-    hμ hσc0 hσcθ hbθ hεθ hwθ hLb hB5 hnC hcN U₁ U₂ Ue₁ Ue₂ hU₁ F.toLocalPacketsOn F.edgeB hEU j hj
+    hμ hσc0 hσcθ hbθ hεθ hwθ hLb hB5 hnC hcN U₁ U₂ Ue₁ Ue₂ hU₁ F.toLocalChartFamilyWithZeroModelsOn F.edgeB hEU j hj
     bb hmeet
 
 end DifferentialGeometry.Geometry.Collapse

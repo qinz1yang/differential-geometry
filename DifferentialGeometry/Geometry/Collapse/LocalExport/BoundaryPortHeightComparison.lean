@@ -153,25 +153,25 @@ theorem EdgeFamilyOn.collar_height
     exact h1c
 
 local instance instMetricN_TCP04_KA5_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP04_KA5_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP04_KA5_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem exists_unit_vector_height_saturation
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i)) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 5) (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) {t hh : X → ℝ}
@@ -244,7 +244,7 @@ theorem exists_unit_vector_height_saturation
   exact ⟨w₀, hw₀, by linarith, by linarith⟩
 
 theorem norm_mvfderiv_sub_comp_le_of_long_test
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i)) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 5) (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) {t hh : X → ℝ}
@@ -366,7 +366,7 @@ theorem norm_mvfderiv_sub_comp_le_of_long_test
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
 theorem circle_chart_height_value_comparison
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 < θ) {t : X → ℝ}
     (A : ℝ² →L[ℝ] ℝ¹)
@@ -430,7 +430,7 @@ theorem circle_chart_height_value_comparison
     _ = θ / 2 := by field_simp; ring
 
 theorem height_comparison_of_collar
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hγ : γ ≤ θ ^ 2 / 100000) (hγc : 0 < γc) (hγcθ : γc ≤ θ ^ 2 / 100000)
@@ -527,7 +527,7 @@ theorem exists_height_raw_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < �
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ} {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-      (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+      (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
           vs U₁ U₂ Ue₁ Ue₂),
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → βc ≤ ηc → σ⁻¹ ≤ Lmax →
       ∀ i, i ∈ P.circle.centres → ∀ hh : X → ℝ,
@@ -567,7 +567,7 @@ theorem circle_chart_height_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ} {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-      (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+      (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
           vs U₁ U₂ Ue₁ Ue₂),
       0 ≤ Λ → 1200 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -612,7 +612,7 @@ theorem circle_chart_height_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
   obtain ⟨q, hqt, hqD⟩ := hmeet
   obtain ⟨q', hq'D, hq'⟩ := mem_closure_iff.mp hqt _ isOpen_ball hqD
   obtain ⟨-, hq'j, hq'η, hq't⟩ := P.edgeB.mem_of_cutoff_ne_zero hΔ0 hq'
-  obtain ⟨-, -, -, hedge, -, -⟩ := active_support_packet P hΛ (by linarith) hμ hτ hLΛ hLmax he hT
+  obtain ⟨-, -, -, hedge, -, -⟩ := active_support_ncard_sum_le_and_local_geometry P hΛ (by linarith) hμ hτ hLΛ hLmax he hT
       i
   obtain ⟨hratio, hdist, hsub1, -, -⟩ := hedge j hj ⟨q, hqt, hqD⟩
   have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith only [hΛ, hLΛ, hΔ, hΔ0]

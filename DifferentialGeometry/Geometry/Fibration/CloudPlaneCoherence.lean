@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.CloudPacketsApplications
+import DifferentialGeometry.Geometry.Fibration.CloudScaleBounds
 import DifferentialGeometry.Geometry.Metric.AffineCloudBindings
 
 set_option autoImplicit false
@@ -58,42 +58,42 @@ section Clouds
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem fc04Set_mono {θ θ' : ℝ} (h : θ ≤ θ') : fc04Set L Z θ ⊆ fc04Set L Z θ' := by
+theorem circleCloudSet_mono {θ θ' : ℝ} (h : θ ≤ θ') : circleCloudSet L Z θ ⊆ circleCloudSet L Z θ' := by
   rintro p ⟨j, hj, hη⟩
   exact ⟨j, hj, hη.trans h⟩
 
-theorem fc27EdgeSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
-    fc27EdgeSet L θ ⊆ fc27EdgeSet L θ' := by
+theorem edgeCloudSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
+    edgeCloudSet L θ ⊆ edgeCloudSet L θ' := by
   rintro p ⟨j, hj, hη, ht⟩
   exact ⟨j, hj, hη.trans (mul_le_mul_of_nonneg_right h hΔ),
     ht.trans (mul_le_mul_of_nonneg_right h hΔ)⟩
 
-theorem fc27SlimSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
-    fc27SlimSet L θ ⊆ fc27SlimSet L θ' := by
+theorem slimCloudSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
+    slimCloudSet L θ ⊆ slimCloudSet L θ' := by
   rintro p ⟨j, hj, hη⟩
   refine ⟨j, hj, hη.trans ?_⟩
   have h5 : (0 : ℝ) ≤ 10 ^ 5 * Δ := by positivity
   nlinarith
 
 theorem first_cloud {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLsg : L' * sg ≤ 1 / 5)
-    (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)))
-    (hdim : ∀ x ∈ cgpGlobalMap L Z '' fc04Set L Z 7, Module.finrank ℝ (plane x) = 2)
+    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)))
+    (hdim : ∀ x ∈ cgpGlobalMap L Z '' circleCloudSet L Z 7, Module.finrank ℝ (plane x) = 2)
     (hδ : 0 < δc) (hδsmall : δc < min (1 / (4 * (5 / 3)))
       (min (1 / (2 * (L' * (5 / 3) + 3))) (1 / (4 * (5 / 3 + 1)))))
-    (hcloud : ∀ x ∈ cgpGlobalMap L Z '' fc04Set L Z 7,
-      hausdorffEDist (cgpGlobalMap L Z '' fc04Set L Z 8 ∩
+    (hcloud : ∀ x ∈ cgpGlobalMap L Z '' circleCloudSet L Z 7,
+      hausdorffEDist (cgpGlobalMap L Z '' circleCloudSet L Z 8 ∩
           ball x (scaleRadius (cgpScaleTag L Z) sg x / δc))
-        ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) ∩
+        ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
           ball x (scaleRadius (cgpScaleTag L Z) sg x / δc)) ≤
         ENNReal.ofReal (δc * scaleRadius (cgpScaleTag L Z) sg x)) :
-    ∀ x ∈ cgpGlobalMap L Z '' fc04Set L Z 7, ∀ y ∈ cgpGlobalMap L Z '' fc04Set L Z 7,
+    ∀ x ∈ cgpGlobalMap L Z '' circleCloudSet L Z 7, ∀ y ∈ cgpGlobalMap L Z '' circleCloudSet L Z 7,
       dist y x ≤ L' * max (scaleRadius (cgpScaleTag L Z) sg x)
         (scaleRadius (cgpScaleTag L Z) sg y) →
       ‖(plane x)ᗮ.starProjection (y - x)‖ ≤ δc * scaleRadius (cgpScaleTag L Z) sg x ∧
         ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
   obtain ⟨hr, -, hmc⟩ := first_cloud_scale L Z hsg.le hLsg
-  refine of_scale_ratio _ _ (image_mono (fc04Set_mono L Z (by norm_num))) _ ?_ 2
+  refine of_scale_ratio _ _ (image_mono (circleCloudSet_mono L Z (by norm_num))) _ ?_ 2
     plane hdim hL' ?_ hδ hδsmall hcloud
   · rintro _ ⟨p, -, rfl⟩
     rw [hr]
@@ -102,28 +102,28 @@ theorem first_cloud {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLsg : L'
     exact hmc _ ⟨p, rfl⟩ _ ⟨q, rfl⟩ (by rw [max_comm]; exact hd)
 
 theorem edge_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (select : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
-    (hselect : ∀ x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8,
-      cgpProjMap L Z (cgpQ2Tags L Z) (select x) = x)
+    (select : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
+    (hselect : ∀ x ∈ cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 8,
+      cgpProjMap L Z (cgpEdgeProjectionTags L Z) (select x) = x)
     {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLsg : L' * sg ≤ 1 / 5)
-    (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)))
-    (hdim : ∀ x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 7,
+    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)))
+    (hdim : ∀ x ∈ cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 7,
       Module.finrank ℝ (plane x) = 1)
     (hδ : 0 < δc) (hδsmall : δc < min (1 / (4 * (5 / 3)))
       (min (1 / (2 * (L' * (5 / 3) + 3))) (1 / (4 * (5 / 3 + 1)))))
-    (hcloud : ∀ x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 7,
-      hausdorffEDist (cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8 ∩
+    (hcloud : ∀ x ∈ cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 7,
+      hausdorffEDist (cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 8 ∩
           ball x (sg * ρ (select x) / δc))
-        ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) ∩
+        ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
           ball x (sg * ρ (select x) / δc)) ≤ ENNReal.ofReal (δc * (sg * ρ (select x)))) :
-    ∀ x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 7,
-      ∀ y ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 7,
+    ∀ x ∈ cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 7,
+      ∀ y ∈ cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 7,
       dist y x ≤ L' * max (sg * ρ (select x)) (sg * ρ (select y)) →
       ‖(plane x)ᗮ.starProjection (y - x)‖ ≤ δc * (sg * ρ (select x)) ∧
         ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
-  have hsub := image_mono (f := cgpProjMap L Z (cgpQ2Tags L Z))
-    (fc27EdgeSet_mono L (by linarith) (by norm_num : (7 : ℝ) ≤ 8))
+  have hsub := image_mono (f := cgpProjMap L Z (cgpEdgeProjectionTags L Z))
+    (edgeCloudSet_mono L (by linarith) (by norm_num : (7 : ℝ) ≤ 8))
   have hmc := edge_cloud_mcb L Z hΔ hΛ hsmall select hselect hsg.le (by linarith) hLsg
   refine of_scale_ratio _ _ hsub (fun x => sg * ρ (select x))
     (fun x _ => mul_pos hsg (hρ _)) 1 plane hdim hL' ?_ hδ hδsmall hcloud
@@ -131,28 +131,28 @@ theorem edge_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * �
   exact hmc x (hsub hx) y (hsub hy) (by rw [max_comm]; exact hd)
 
 theorem slim_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (select : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
-    (hselect : ∀ x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8,
-      cgpProjMap L Z (cgpQ3Tags L Z) (select x) = x)
+    (select : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
+    (hselect : ∀ x ∈ cgpProjMap L Z (cgpSlimProjectionTags L Z) '' slimCloudSet L 8,
+      cgpProjMap L Z (cgpSlimProjectionTags L Z) (select x) = x)
     {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLsg : L' * sg ≤ 1 / 5)
-    (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)))
-    (hdim : ∀ x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 7,
+    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)))
+    (hdim : ∀ x ∈ cgpProjMap L Z (cgpSlimProjectionTags L Z) '' slimCloudSet L 7,
       Module.finrank ℝ (plane x) = 1)
     (hδ : 0 < δc) (hδsmall : δc < min (1 / (4 * (5 / 3)))
       (min (1 / (2 * (L' * (5 / 3) + 3))) (1 / (4 * (5 / 3 + 1)))))
-    (hcloud : ∀ x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 7,
-      hausdorffEDist (cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8 ∩
+    (hcloud : ∀ x ∈ cgpProjMap L Z (cgpSlimProjectionTags L Z) '' slimCloudSet L 7,
+      hausdorffEDist (cgpProjMap L Z (cgpSlimProjectionTags L Z) '' slimCloudSet L 8 ∩
           ball x (sg * ρ (select x) / δc))
-        ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) ∩
+        ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
           ball x (sg * ρ (select x) / δc)) ≤ ENNReal.ofReal (δc * (sg * ρ (select x)))) :
-    ∀ x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 7,
-      ∀ y ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 7,
+    ∀ x ∈ cgpProjMap L Z (cgpSlimProjectionTags L Z) '' slimCloudSet L 7,
+      ∀ y ∈ cgpProjMap L Z (cgpSlimProjectionTags L Z) '' slimCloudSet L 7,
       dist y x ≤ L' * max (sg * ρ (select x)) (sg * ρ (select y)) →
       ‖(plane x)ᗮ.starProjection (y - x)‖ ≤ δc * (sg * ρ (select x)) ∧
         ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
-  have hsub := image_mono (f := cgpProjMap L Z (cgpQ3Tags L Z))
-    (fc27SlimSet_mono L (by linarith) (by norm_num : (7 : ℝ) ≤ 8))
+  have hsub := image_mono (f := cgpProjMap L Z (cgpSlimProjectionTags L Z))
+    (slimCloudSet_mono L (by linarith) (by norm_num : (7 : ℝ) ≤ 8))
   have hmc := slim_cloud_mcb L Z hΔ hΛ hsmall select hselect hsg.le (by linarith) hLsg
   refine of_scale_ratio _ _ hsub (fun x => sg * ρ (select x))
     (fun x _ => mul_pos hsg (hρ _)) 1 plane hdim hL' ?_ hδ hδsmall hcloud

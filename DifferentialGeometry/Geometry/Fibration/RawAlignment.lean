@@ -38,7 +38,7 @@ def realProdFinOneIsometry : WithLp 2 (ℝ × Y) ≃ᵢ WithLp 2 (EuclideanSpace
     simp only [WithLp.toLp_fst, WithLp.toLp_snd]
     rw [PiLp.dist_single_same]
 
-theorem realProdFinOneIsometry_KA3_apply_fst (z : WithLp 2 (ℝ × Y)) :
+theorem realProdFinOneIsometry_apply_fst (z : WithLp 2 (ℝ × Y)) :
     (realProdFinOneIsometry Y z).fst = EuclideanSpace.single 0 z.fst := rfl
 
 end RealLine
@@ -190,7 +190,7 @@ section Raw
 
 open Classical in
 def circleRaw
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : X) : X → ℝ² :=
   if hj : j ∈ P.circle.centres then fun x =>
     letI := (P.circleAdapted j hj).instY
@@ -251,8 +251,8 @@ theorem exists_edge_split
   obtain ⟨f, hf⟩ := exists_kla_basepoint hcen' C.split
   exact ⟨C.Y, C.instY, C.q, f, fun x => by rw [hf x]⟩
 
-theorem circleRaw_KA3_eq
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+theorem circleRaw_eq_fst_split
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {j : X} (hj : j ∈ P.circle.centres) (x : X) :
     circleRaw P j x = letI := (P.circleAdapted j hj).instY
       (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
@@ -260,7 +260,7 @@ theorem circleRaw_KA3_eq
   unfold circleRaw
   rw [dite_eq_left hj]
 
-theorem slimRaw_KA3_eq (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem slimRawFirstCoord_eq_fst_split (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ L.slim.centres) (x : X) :
     slimRawFirstCoord L j x = letI := (L.slim.centre j hj).instZ
       (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
@@ -283,7 +283,7 @@ theorem circle_no_three (Cf : CircleFamily 𝓘(ℝ, E3) X ρ hρ β) {i : X}
     _ _ _ _ _ _ f hν hβ3⟩⟩
 
 theorem sectional
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ ≤ 1) (hL : σ⁻¹ ≤ Lmax) (i : X) :
     ∀ y, dist y i < σ⁻¹ * ρ i → SectionalBoundedBelowAt g y (-(σ * (ρ i ^ 2)⁻¹)) := by
   intro y hy
@@ -297,17 +297,17 @@ theorem sectional
   nlinarith [mul_nonneg (mul_nonneg hσ.le hr2.le) (sub_nonneg.mpr hσ1)]
 
 local instance instMetricN_TCP02_KA3
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP02_KA3
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP02_KA3
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -318,7 +318,7 @@ theorem exists_raw_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-      (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
         V),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -360,7 +360,7 @@ theorem exists_raw_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0
   have hsec₁ := sectional P hσ₁ (by linarith) hL₁ i
   have hsec₂ := sectional P hσ₂ (by linarith) hL₂ i
   have hno := circle_no_three P.circle hi hν3 hβ3
-  obtain ⟨-, hcirc, hslim, hedge, -, -⟩ := input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  obtain ⟨-, hcirc, hslim, hedge, -, -⟩ := localChartFamily_support_bounds P hΛ hΔ hμ hτ hLΛ hLmax he hT i
   let Ai := P.circleAdapted i hi
   have hψ3 : 3 * β 2 ≤ σ₁ := hβ2σ.trans hσ₁'
   have hψ3' : 3 * β 2 ≤ σ₂ := hβ2σ.trans hσ₂'
@@ -371,7 +371,7 @@ theorem exists_raw_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0
       hratio.1 hratio.2 (by rw [dist_comm]; linarith) hsec₂ hno Aj.Y Ai.Y Aj.instY Ai.instY
       Aj.a Ai.a (β 2) (β 2) hβ2 hψ3' Aj.split Ai.split
     refine ⟨Λ', hΛ', fun x hx => ?_⟩
-    rw [circleRaw_KA3_eq P hj, circleRaw_KA3_eq P hi, circleRaw_KA3_eq P hj]
+    rw [circleRaw_eq_fst_split P hj, circleRaw_eq_fst_split P hi, circleRaw_eq_fst_split P hj]
     exact hal x hx
   · obtain ⟨-, hratio, hdist, -⟩ := hslim j hj hmeet
     let Sj := P.slim.centre j hj
@@ -381,8 +381,8 @@ theorem exists_raw_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0
       hratio.1 hratio.2 (by rw [dist_comm]; nlinarith [hρ i]) hsec₁ hno Sj.Z Ai.Y Sj.instZ
       Ai.instY Sj.z Ai.a (β 1) (β 2) hβ1 hψ3 f Ai.split
     refine ⟨Λ', hΛ', fun x hx => ?_⟩
-    rw [circleRaw_KA3_eq P hi, slimRaw_KA3_eq P.toLocalChartFamily hj,
-      slimRaw_KA3_eq P.toLocalChartFamily hj]
+    rw [circleRaw_eq_fst_split P hi, slimRawFirstCoord_eq_fst_split P.toLocalChartFamily hj,
+      slimRawFirstCoord_eq_fst_split P.toLocalChartFamily hj]
     have h := hal x hx
     rw [hf x, hf i] at h
     exact h
@@ -393,7 +393,7 @@ theorem exists_raw_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0
       hratio.1 hratio.2 (by rw [dist_comm]; nlinarith [hρ i]) hsec₁ hno Y Ai.Y mY Ai.instY
       q Ai.a b (β 2) hb hψ3 f' Ai.split
     refine ⟨Λ', hΛ', fun x hx => ?_⟩
-    rw [circleRaw_KA3_eq P hi, ← hf x, ← hf i]
+    rw [circleRaw_eq_fst_split P hi, ← hf x, ← hf i]
     have h := hal x hx
     rw [hf' x, hf' i] at h
     exact h

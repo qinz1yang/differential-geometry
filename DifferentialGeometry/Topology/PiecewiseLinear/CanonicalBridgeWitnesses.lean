@@ -27,7 +27,7 @@ variable [DecidableEq E3] {X Y : ℤ → Geometry.SimplicialComplex ℝ E3}
 theorem HasCanonicalBridgeWitnesses.of_null_splits
     (hX : HasCanonicalBridgeWitnesses X T'')
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (window : Finset ℤ)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (window : Finset ℤ)
     (hpath : Relation.ReflTransGen (fun U V =>
       IsCanonicalSurface U (fun j => φ '' S j) T'' I P' a b ∧
       IsCanonicalSurface V (fun j => φ '' S j) T'' I P' a b ∧

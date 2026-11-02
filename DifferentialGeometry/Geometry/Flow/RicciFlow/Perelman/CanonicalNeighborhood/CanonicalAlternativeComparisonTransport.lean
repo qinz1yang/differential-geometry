@@ -13,11 +13,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
 theorem CanonicalAlternative.exists_transport_tolerance_of_metricComparisonOn
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := P) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
     {alpha eps C a b t rho R margin : ℝ} {x : P} {W : Set P}
     (A : CanonicalAlternative S eps C x t W)
     (hshape : (∃ Ln, A = .neck Ln) ∨ ∃ Lc deep, A = .cap Lc deep)
@@ -32,16 +32,16 @@ theorem CanonicalAlternative.exists_transport_tolerance_of_metricComparisonOn
       (∀ i, b ≤ t - 2 * (S.scalar t (Lc.chain.centers i))⁻¹) ∧
       (∀ i, ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, (Lc.chain.necks i).map y ∈ K) ∧
       0 < margin ∧ 0 ≤ rho ∧ 3 * rho < R ∧
-      riemannianClosedBallOf (I := I3) (S.base.metric t) x R ⊆ K ∧
-      Lc.tube ⊆ riemannianClosedBallOf (I := I3) (S.base.metric t) x rho ∧
+      riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x R ⊆ K ∧
+      Lc.tube ⊆ riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x rho ∧
       ∀ y ∈ Lc.tube,
         10000 / Real.sqrt (S.scalar t x) + margin ≤ metricDistance (S.base.metric t) x y) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-        [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N],
-      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := I3) (M := N) D'), IsSolutionOn S' →
+        [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
+      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
       Icc a t ⊆ D'.carrier → Ioo a t ⊆ D'.regular →
-      ∀ F : PartialDiffeomorph I3 I3 P N ∞, (V : Set P) ⊆ F.source →
+      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞, (V : Set P) ⊆ F.source →
       MetricComparisonOn S.base.metric S'.base.metric F V (Icc b t) ⌈(2 * alpha)⁻¹⌉₊ delta →
       Nonempty (CanonicalAlternative S' (2 * alpha) C (F x) t (F '' W)) := by
   rcases hshape with ⟨Ln, rfl⟩ | ⟨Lc, deep, rfl⟩

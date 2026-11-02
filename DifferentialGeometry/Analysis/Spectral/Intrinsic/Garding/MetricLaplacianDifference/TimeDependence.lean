@@ -32,7 +32,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-noncomputable def lapDiffA2
+noncomputable def lapDiffL2
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) (s : Real) :
@@ -193,14 +193,14 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem eventually_lapDiffA2_apply_scalarH2Core
+theorem eventually_lapDiffL2_apply_scalarH2Core
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∀ᶠ s in 𝓝 (0 : Real),
       ∀ v : ScalarH2Core (I := I) (M := M) (g_fam (T : Real)),
-        lapDiffA2 (I := I) (M := M) g_fam T s v.1 =
+        lapDiffL2 (I := I) (M := M) g_fam T s v.1 =
           lapDiffCore (I := I) (M := M) (g_fam (T : Real))
             (g_fam ((T : Real) - s)) v := by
   let rho : Real → Real := fun s =>
@@ -219,7 +219,7 @@ theorem eventually_lapDiffA2_apply_scalarH2Core
   exact lapDiffOp_apply_scalarH2Core (I := I) (M := M)
     (g_fam (T : Real)) (g_fam ((T : Real) - s)) v hs.le
 
-theorem lapDiffA2_bound
+theorem lapDiffL2_norm_bound
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
@@ -230,7 +230,7 @@ theorem lapDiffA2_bound
         ∀ v : TensorHs (I := I) (M := M)
             (g_fam (T : Real)) 0 0 2,
           (Function.support v.coeff).Finite →
-            ‖lapDiffA2 (I := I) (M := M) g_fam T s v‖ <=
+            ‖lapDiffL2 (I := I) (M := M) g_fam T s v‖ <=
               omega s * ‖v‖ := by
   obtain ⟨C, hC, hop⟩ :=
     lapDiffOp_norm (I := I) (M := M) (g_fam (T : Real))
@@ -253,20 +253,20 @@ theorem lapDiffA2_bound
   filter_upwards [hsmall] with s hs
   intro v hv
   calc
-    ‖lapDiffA2 (I := I) (M := M) g_fam T s v‖ <=
-        ‖lapDiffA2 (I := I) (M := M) g_fam T s‖ * ‖v‖ :=
-      (lapDiffA2 (I := I) (M := M) g_fam T s).le_opNorm v
+    ‖lapDiffL2 (I := I) (M := M) g_fam T s v‖ <=
+        ‖lapDiffL2 (I := I) (M := M) g_fam T s‖ * ‖v‖ :=
+      (lapDiffL2 (I := I) (M := M) g_fam T s).le_opNorm v
     _ <= omega s * ‖v‖ := by
       apply mul_le_mul_of_nonneg_right _ (norm_nonneg v)
-      simpa only [lapDiffA2, omega, rho] using
+      simpa only [lapDiffL2, omega, rho] using
         hop (g_fam ((T : Real) - s)) hs.le
 
-theorem lapDiffA2_zero
+theorem lapDiffL2_norm_tendsto_zero
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
-    Tendsto (fun s : Real => ‖lapDiffA2 (I := I) (M := M) g_fam T s‖)
+    Tendsto (fun s : Real => ‖lapDiffL2 (I := I) (M := M) g_fam T s‖)
       (𝓝 0) (𝓝 0) := by
   obtain ⟨C, hC, hop⟩ :=
     lapDiffOp_norm (I := I) (M := M) (g_fam (T : Real))
@@ -287,10 +287,10 @@ theorem lapDiffA2_zero
       (by norm_num)
   apply squeeze_zero'
     (Filter.Eventually.of_forall fun s => norm_nonneg
-      (lapDiffA2 (I := I) (M := M) g_fam T s))
+      (lapDiffL2 (I := I) (M := M) g_fam T s))
     _ hupper
   filter_upwards [hsmall] with s hs
-  simpa only [lapDiffA2, rho] using
+  simpa only [lapDiffL2, rho] using
     hop (g_fam ((T : Real) - s)) hs.le
 
 end LapDiffOperator

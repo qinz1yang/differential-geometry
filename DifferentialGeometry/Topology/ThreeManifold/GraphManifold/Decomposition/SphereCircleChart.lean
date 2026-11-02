@@ -36,7 +36,7 @@ def opensDiffeoOfForall (U : TopologicalSpace.Opens M) (hU : ∀ x, x ∈ U) :
   contMDiff_toFun := contMDiff_subtype_val
   contMDiff_invFun x := codRestr_contMDiffAt (V := U) (f := id) hU (contMDiffAt_id (x := x))
 
-theorem opensDiffeoOfForall_CIRCA_apply (U : TopologicalSpace.Opens M) (hU : ∀ x, x ∈ U)
+theorem opensDiffeoOfForall_apply (U : TopologicalSpace.Opens M) (hU : ∀ x, x ∈ U)
     (x : U) : opensDiffeoOfForall (I := I) U hU x = x.val :=
   rfl
 
@@ -54,7 +54,7 @@ def opensProdDiffeo (U : TopologicalSpace.Opens M) (V : TopologicalSpace.Opens (
     codRestr_contMDiffAt (V := V) (f := fun q : U × N => (q.1.1, q.2))
       (fun q => (hV _).2 q.1.2) ((contMDiff_subtype_val.prodMap contMDiff_id) q)
 
-theorem opensProdDiffeo_CIRCA_apply (U : TopologicalSpace.Opens M)
+theorem opensProdDiffeo_apply (U : TopologicalSpace.Opens M)
     (V : TopologicalSpace.Opens (M × N)) (hV : ∀ p, p ∈ V ↔ p.1 ∈ U) (p : V) :
     opensProdDiffeo (I := I) (J := J) U V hV p = (⟨p.1.1, (hV p.1).1 p.2⟩, p.1.2) :=
   rfl

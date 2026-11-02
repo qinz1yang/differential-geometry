@@ -28,10 +28,10 @@ def radialJunctions : Junctions carrier boundary radialZeros radialCuspCores rad
   rim_fibre c _ := radial_rim_fibre c
   edge_region := radial_edge_region
   local_faces := radial_local_faces
-  region_eq := radial_M3_circle
-  frontier_M2 := radial_frontier_boundary
+  region_eq := radialThirdRegion_eq_circleRegion
+  frontier_slimExcisedRegion_eq_residualBoundary := radial_frontier_boundary
   region_boundary := radial_region_boundary
-  slim_M2 := radial_slim
+  slim_union_inter_slimExcisedRegion_eq_iUnion_endSet := radial_slim
   shared_removed := radial_shared_removed
 
 def radialLabelledTubes : LabelledCornerTubes radialJunctions where

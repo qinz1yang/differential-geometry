@@ -196,7 +196,7 @@ omit [NeZero (Module.finrank ℝ E)]
   [CompactSpace M]
   [T2Space M]
   [SigmaCompactSpace M] in
-theorem invGramB2Bound
+theorem invGram_principalOsc_le
     {ι : Type*}
     (gSeq : ι → SmoothRiemannianMetric I M)
     (α : M) {K : Set M}
@@ -227,7 +227,7 @@ omit [NeZero (Module.finrank ℝ E)]
   [CompactSpace M]
   [T2Space M]
   [SigmaCompactSpace M] in
-theorem invGramB2Quarter
+theorem invGram_principalOsc_le_quarter
     {ι : Type*}
     (gSeq : ι → SmoothRiemannianMetric I M)
     (α : M) {K : Set M}
@@ -255,7 +255,7 @@ theorem invGramB2Quarter
         (fun i j => chartInvGramOnE (I := I) (gSeq k) α i j
           (extChartAt I α x)) D2u‖
         ≤ (L * fineOscRadius r₀ L K₂) * ∑ i, ∑ j, ‖D2u i j‖ :=
-          invGramB2Bound (I := I) (M := M) gSeq α hr₀ hL_nn hK₂_nn
+          invGram_principalOsc_le (I := I) (M := M) gSeq α hr₀ hL_nn hK₂_nn
             hcollar hL k hx hy D2u
     _ ≤ ((1 : ℝ) / 4) * ∑ i, ∑ j, ‖D2u i j‖ :=
       mul_le_mul_of_nonneg_right (fineOsc_coeff_lt hL_nn hK₂_nn).le

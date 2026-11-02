@@ -140,8 +140,8 @@ structure ClosedThresholds (D : ClosedEarlyData) where
   cw_nonneg : ∀ st, 0 ≤ cw st
   circleUp : ClosedStage D → ℝ → ℝ → ℝ → ℝ
   circleUp_pos : ∀ st θs θe θ₂, 0 < circleUp st θs θe θ₂
-  lc18 : ℝ
-  beta3UpperBound_pos : 0 < lc18
+  beta3UpperBound : ℝ
+  beta3UpperBound_pos : 0 < beta3UpperBound
   β₂Up : ClosedStage D → ClosedCircleRequests → ℝ → ℝ
   β₂Up_pos : ∀ st ci β₃, 0 < β₂Up st ci β₃
   ΔLow : ClosedStage D → ClosedCircleRequests → ℝ → ℝ → ℝ
@@ -149,8 +149,8 @@ structure ClosedThresholds (D : ClosedEarlyData) where
   errorsUp_pos : ∀ st ci ex, 0 < errorsUp st ci ex
   sectionUp : ClosedStage D → ClosedCircleRequests → ClosedExclusions → ℝ
   sectionUp_pos : ∀ st ci ex, 0 < sectionUp st ci ex
-  lfr29W : ClosedStage D → ClosedCircleRequests → ClosedExclusions → ℝ
-  lfr29W_pos : ∀ st ci ex, 0 < lfr29W st ci ex
+  borderParameterBound : ClosedStage D → ClosedCircleRequests → ClosedExclusions → ℝ
+  borderParameterBound_pos : ∀ st ci ex, 0 < borderParameterBound st ci ex
   endpointUp : ClosedStage D → ClosedCircleRequests → ClosedExclusions → ℝ
   endpointUp_pos : ∀ st ci ex, 0 < endpointUp st ci ex
   σcol : ℝ
@@ -170,9 +170,9 @@ structure ClosedThresholds (D : ClosedEarlyData) where
   β₁Up_pos : ∀ st ci ex er sc b, 0 < β₁Up st ci ex er sc b
   T₀Low : ClosedStage D → ClosedCircleRequests → ClosedExclusions → ClosedErrors →
     ClosedScales → ℝ → ℝ → ℝ
-  lpa02V : ClosedStage D → ClosedCircleRequests → ClosedExclusions → ClosedErrors →
+  splittingUpperScale : ClosedStage D → ClosedCircleRequests → ClosedExclusions → ClosedErrors →
     ClosedScales → ℝ → ℝ → ℝ → ℝ
-  T₀_le_lpa02V : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ lpa02V st ci ex er sc b β₁ T₀
+  T₀_le_lpa02V : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ splittingUpperScale st ci ex er sc b β₁ T₀
   tailLow : ClosedStage D → ClosedCircleRequests → ClosedExclusions → ClosedErrors →
     ClosedScales → ClosedSplittings → ℕ
   H : ℕ → ℝ
@@ -215,7 +215,7 @@ structure ClosedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : Close
   δ_pos : 0 < circle.δ
   δ_lt : circle.δ < min (circle.θ₂ ^ 2 / 10 ^ 8) (T.circleUp st circle.θs circle.θe circle.θ₂)
   β₃_pos : 0 < excl.β₃
-  β₃_lt : excl.β₃ < T.lc18
+  β₃_lt : excl.β₃ < T.beta3UpperBound
   β₂_pos : 0 < excl.β₂
   β₂_lt : excl.β₂ < min (T.β₂Up st circle excl.β₃) (1 / 10 ^ 6)
   Δ_gt : max (10 ^ 6) (max (100 / excl.β₂) (T.ΔLow st circle excl.β₃ excl.β₂)) < excl.Δ
@@ -234,9 +234,9 @@ structure ClosedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : Close
   μ_pos : 0 < err.μ
   μ_lt : err.μ < min (1 / 10 ^ 8) (T.sectionUp st circle excl)
   b'_pos : 0 < err.b'
-  b'_lt : err.b' < min (T.lfr29W st circle excl) (1 / 10 ^ 8)
+  b'_lt : err.b' < min (T.borderParameterBound st circle excl) (1 / 10 ^ 8)
   s'_pos : 0 < err.s'
-  s'_lt : err.s' < min (T.lfr29W st circle excl) (1 / 10 ^ 8)
+  s'_lt : err.s' < min (T.borderParameterBound st circle excl) (1 / 10 ^ 8)
   s_pos : 0 < err.s
   s_lt : err.s < min (1 / 10 ^ 5 * min err.b' err.s') (T.endpointUp st circle excl)
   Λ_pos : 0 < scale.Λ
@@ -255,7 +255,7 @@ structure ClosedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : Close
   β₁_lt : split.β₁ < min (T.β₁Up st circle excl err scale split.b) excl.β₂
   T₀_ge : max (1600 * closedLongLength excl) (T.T₀Low st circle excl err scale split.b split.β₁)
     ≤ split.T₀
-  V_eq : split.V = T.lpa02V st circle excl err scale split.b split.β₁ split.T₀
+  V_eq : split.V = T.splittingUpperScale st circle excl err scale split.b split.β₁ split.T₀
   tail_ge : T.tailLow st circle excl err scale split ≤ tail
   H_gt : ∀ α, tail ≤ α → 400 * split.V < T.H α
   edpβ_pos : 0 < edpβ
@@ -362,7 +362,7 @@ theorem exists_closedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : 
     (lt_min (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
       (show 0 < β₂ / (4 * Δ) by positivity))
   obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
-  have hW := T.lfr29W_pos st ci ex
+  have hW := T.borderParameterBound_pos st ci ex
   obtain ⟨b', hb', hb'l⟩ := exists_pos_lt (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   obtain ⟨s', hs', hs'l⟩ := exists_pos_lt (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   obtain ⟨s, hs, hsl⟩ := exists_pos_lt
@@ -395,7 +395,7 @@ theorem exists_closedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : 
     (lt_min (T.splitUp_pos st ci ex er sc) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
   obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_pos_lt (lt_min (T.β₁Up_pos st ci ex er sc b) hβ₂)
   let T₀ := max (1600 * closedLongLength ex) (T.T₀Low st ci ex er sc b β₁)
-  let sp : ClosedSplittings := ⟨b, β₁, T₀, T.lpa02V st ci ex er sc b β₁ T₀⟩
+  let sp : ClosedSplittings := ⟨b, β₁, T₀, T.splittingUpperScale st ci ex er sc b β₁ T₀⟩
   obtain ⟨α₀, hα₀⟩ := (tendsto_atTop.mp T.H_tendsto (400 * sp.V + 1)).exists_forall_of_atTop
   refine ⟨{
     circle := ci, excl := ex, err := er, scale := sc, split := sp

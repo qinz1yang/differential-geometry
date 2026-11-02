@@ -56,7 +56,7 @@ theorem enclosures_and_cutoff_of_residual_estimate :
         ∃ ζ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ζ ∧ HasCompactSupport ζ ∧
           (∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → ζ x = 1) ∧ ∀ x, ζ x ≠ 0 → x ∈ ball q 200 := by
   obtain ⟨β₀, hβ₀, -, hrow⟩ :=
-    exists_circle_packet_of_residual.{uE, uH, u, w} (γ := 1 / 20) (by norm_num)
+    exists_circleFiberBundle_of_residual.{uE, uH, u, w} (γ := 1 / 20) (by norm_num)
       (by norm_num)
   refine ⟨β₀, hβ₀, ?_⟩
   intro E instNorm instSpace instFinite instNe H instTop I instBoundary

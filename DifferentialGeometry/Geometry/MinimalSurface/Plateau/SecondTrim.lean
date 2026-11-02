@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
 
 noncomputable section

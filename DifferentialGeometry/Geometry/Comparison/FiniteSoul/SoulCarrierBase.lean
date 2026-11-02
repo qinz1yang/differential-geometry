@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircleR7A
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
 import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 

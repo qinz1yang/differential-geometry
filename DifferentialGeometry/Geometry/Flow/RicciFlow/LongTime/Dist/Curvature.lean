@@ -30,7 +30,7 @@ theorem activeStage_eq_castSucc (H : ObservedHistory.{u}) (e : Fin H.eventCount)
   have := H.time_strictMono.monotone hs
   linarith
 
-theorem inFixedHI_stage (H : ObservedHistory.{u}) {a₀ : ℝ}
+theorem inFixedHamiltonIveyRegion_stage (H : ObservedHistory.{u}) {a₀ : ℝ}
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
       InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (τ : Icc (0 : ℝ) H.horizon) (k : Fin (H.eventCount + 1)) (hk : H.activeStage τ = k)
@@ -39,7 +39,7 @@ theorem inFixedHI_stage (H : ObservedHistory.{u}) {a₀ : ℝ}
   subst hk
   exact hpin τ x
 
-theorem sqrt_rmNormSq_le_of_HI_scalar {X : Type*} [TopologicalSpace X]
+theorem sqrt_rmNormSq_le_of_hamiltonIvey_scalar {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
     (g : SmoothRiemannianMetric ThreeModel X) (x : X) {a₀ τ Q C : ℝ} (ha₀ : 0 ≤ a₀)
     (hτ : 0 < τ) (hQ : 0 < Q) (hQτ : 1 ≤ Q * τ) (hC : 0 ≤ C)
@@ -58,7 +58,7 @@ theorem sqrt_rmNormSq_le_of_HI_scalar {X : Type*} [TopologicalSpace X]
   have hscal' : metricScalarAt g x ≤ C / (Real.sqrt Q)⁻¹ ^ 2 := by
     rw [hs2, div_inv_eq_mul]
     exact hscalar
-  have h := FILL910.A04b_rm_le_of_pinching_at_time_scale g x ha₀ hτ (by linarith : τ / 2 ≤ τ)
+  have h := LongTime.sqrt_normSq_rm_le_of_pinching_at_time_scale g x ha₀ hτ (by linarith : τ / 2 ≤ τ)
     hs one_pos hsb hC hfixed hscal'
   rw [hs2, one_pow, mul_one, div_inv_eq_mul] at h
   exact h
@@ -176,9 +176,9 @@ theorem hRm_of_seed_pinching (H : ObservedHistory.{u})
         (H.activeStage s) hk _ _ z hzr
     exact h.trans hKr
   · have hfix : InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage s) t) (a₀ + t) z :=
-      H.inFixedHI_stage hpin τ (H.activeStage s) hk z
+      H.inFixedHamiltonIveyRegion_stage hpin τ (H.activeStage s) hk z
     have hQt : 1 ≤ Q * t := by nlinarith
-    exact (sqrt_rmNormSq_le_of_HI_scalar _ z ha₀ (by linarith) hQ hQt hC hfix
+    exact (sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ z ha₀ (by linarith) hQ hQt hC hfix
       (hscal x hx t h1 h2 h3 z hz)).trans hKC
 
 theorem hRic_of_seed_pinching (H : ObservedHistory.{u})
@@ -244,10 +244,10 @@ theorem hRic_of_seed_pinching (H : ObservedHistory.{u})
           e.castSucc hk _ _ z hzr
       exact h.trans hKr
     · have hfix : InFixedHamiltonIveyRegion (H.stageMetric e.castSucc t') (a₀ + t') z :=
-        H.inFixedHI_stage hpin τ e.castSucc hk z
+        H.inFixedHamiltonIveyRegion_stage hpin τ e.castSucc hk z
       have hvt : (s : ℝ) - θ / Q < t' := lt_of_le_of_lt hθv ht1
       have hQt : 1 ≤ Q * t' := by nlinarith
-      exact (sqrt_rmNormSq_le_of_HI_scalar _ z ha₀ (by linarith) hQ hQt hC hfix
+      exact (sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ z ha₀ (by linarith) hQ hQt hC hfix
         (hscal x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z hz)).trans hKC
   have hg : 0 ≤ (H.stageMetric e.castSucc t').inner z ξ ξ := metric_inner_self_nonneg _ z ξ
   have hK' : K ≤ 1 / ℓ ^ 2 := by
@@ -298,7 +298,7 @@ theorem seq_scale_bounds {K R r : ℝ} (hK1 : 1 ≤ K) (hR : 0 < R) (hr : 0 < r)
       field_simp
     exact heq.le
 
-theorem hgeom_smooth_ric_of_K0_pinching (Hs : ℕ → ObservedHistory.{u})
+theorem exists_uniformRmNormSqBound_and_ricciTensorBound_of_pinching (Hs : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
     (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))

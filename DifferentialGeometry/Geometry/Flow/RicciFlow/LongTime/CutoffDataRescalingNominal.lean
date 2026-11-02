@@ -189,7 +189,7 @@ theorem hdistC_of_native_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ
       n).rescale (c n) (hc n)).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data (fun n => ((Ko n).rescale (c n) (hc n)).toHistory) σ
+    (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses (fun n => ((Ko n).rescale (c n) (hc n)).toHistory) σ
       y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) ((Ko n).rescale (c n) (hc n)).toHistory.horizon) (haT : ∀ n,

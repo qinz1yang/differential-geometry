@@ -252,7 +252,7 @@ theorem hdist_Kdata_pointwise_eventPrefix (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ �
     (fun n => (K n).hasSmallParabolicCurvature_eventPrefix (j n) (hjt n) (htj n) (Te n)
       (Tn n) (hTe n) (pe n) (pT n) (hpE n) (hsmallK n))
     (fun n => by rw [haE n, hTe n]; exact hclockK n) hX ha₀
-    (fun n => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) q T₀
+    (fun n => (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) q T₀
     (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n))
     (fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     hacc0 hm hDm D T hD hT

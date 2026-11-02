@@ -118,7 +118,7 @@ theorem exists_outward_field_margin_of_isCompact [SigmaCompactSpace M] [Complete
       have := hc'K x hx u hu
       linarith)
 
-theorem exists_endpoint_band_field [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
+theorem exists_outward_band_field [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -192,7 +192,7 @@ theorem exists_band_field_inner_lower_bound_and_level_preserving_homeomorph [NeZ
         ∃ e : ({x : M // infDist x S = c} × Icc a b) ≃ₜ {x : M // infDist x S ∈ Icc a b},
           ∀ y, ((e.symm y).2 : ℝ) = infDist (y : M) S := by
   obtain ⟨V, hV, hVR, O, hO, hAO, hOout, -, -, -, -, -, -, -, -, e, -, -, he3, -⟩ :=
-    exists_endpoint_band_field g hr hnorm hS hSne hA ha hc hbandA w hwunit hwout
+    exists_outward_band_field g hr hnorm hS hSne hA ha hc hbandA w hwunit hwout
   exact ⟨V, hV, O, hO, hAO, fun x hx u hu y ε hε hε8 hyu =>
     one_half_lt_inner_of_outward_field g x hε hε8 (hVR x) (hOout x hx u hu) hyu, e, he3⟩
 

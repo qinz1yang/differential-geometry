@@ -25,7 +25,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
 namespace ObservedHistory
 
-theorem canonicalLateTimeCore_of_jointWN_no :
+theorem canonicalLateTimeCore_of_joint_weak_noncollapsing_event_data :
     (∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -1017,7 +1017,7 @@ theorem canonicalLateTimeCore_of_jointD_no :
   obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
-  obtain ⟨epsW, hepsW, hB⟩ := (canonicalLateTimeCore_of_jointWN_no.{u} hkerJ)
+  obtain ⟨epsW, hepsW, hB⟩ := (canonicalLateTimeCore_of_joint_weak_noncollapsing_event_data.{u} hkerJ)
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
@@ -1195,7 +1195,7 @@ theorem canonicalLateTimeCore_of_jointD_no :
   refine hnotKo n ⟨i, hi, hl, A', b, x, hA', hx, ?_⟩
   exact time_conv (hc n) ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
 
-theorem canonicalLateCore_of_jointWN_no :
+theorem canonicalLateCore_of_joint_weak_noncollapsing_event_data :
     (∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -2083,7 +2083,7 @@ theorem canonicalLateCore_of_jointD_no :
   obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
-  obtain ⟨epsW, hepsW, hB⟩ := (canonicalLateCore_of_jointWN_no.{u} hkerJ)
+  obtain ⟨epsW, hepsW, hB⟩ := (canonicalLateCore_of_joint_weak_noncollapsing_event_data.{u} hkerJ)
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩

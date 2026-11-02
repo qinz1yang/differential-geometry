@@ -14,8 +14,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-  [SigmaCompactSpace M] {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+  [SigmaCompactSpace M] {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps epsc C1 C2 t : ℝ} {p y : M}
 
 theorem CanonicalWitness.scalar_le_mul_scalar_of_cap_on_spatial_neck_frontier

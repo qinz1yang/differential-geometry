@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGoodCg
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarCeiling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative

@@ -40,13 +40,13 @@ theorem BoundarySupplyCore.markerCutoffW_val
   · exact S.slimCutoffW_val j q
   · exact S.edgeCutoffW_val j q
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
 include C in
 theorem budgets :
@@ -159,7 +159,7 @@ theorem markers (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 
     · exact h2.2 m p hζ _ (right_mem_segment ℝ _ _)
     · exact h3.2 m p hζ _ (right_mem_segment ℝ _ _)
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 section Raw
 

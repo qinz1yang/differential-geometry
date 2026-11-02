@@ -51,15 +51,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 section FlowOn
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
-def flowOn (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I3 N) :
-    SolutionOn (I := I3) (M := N) D :=
+def flowOn (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel N) :
+    SolutionOn (I := ThreeSpaceModel) (M := N) D :=
   { base := { metric := g } }
 
 omit [T2Space N] [SigmaCompactSpace N] in
 @[simp] theorem flowOn_metric (D : RealTimeInterval)
-    (g : ℝ → SmoothRiemannianMetric I3 N) (t : ℝ) :
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel N) (t : ℝ) :
     (flowOn (N := N) D g).base.metric t = g t :=
   rfl
 
@@ -68,7 +68,7 @@ end FlowOn
 structure StaticTerminalLimit (X : FlowSequence.{u}) (depthBound : ℝ) where
   carrier_window : ∀ i, Set.Icc (-depthBound) 0 ⊆ (X.interval i).carrier
   regular_window : ∀ i, Set.Ioo (-depthBound) 0 ⊆ (X.interval i).regular
-  space : PointedRiemannianManifold.{u, 0, 0} I3
+  space : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
   maps : PointedRiemannianConvergenceMaps (X.atTime 0) space subseq
@@ -100,7 +100,7 @@ theorem StaticTerminalLimit.open_window_subset_regular {X : FlowSequence.{u}} {d
 
 structure TerminalBackwardSlab {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (D : RealTimeInterval) where
-  solution : SolutionOn (I := I3) (M := L.space.M) D
+  solution : SolutionOn (I := ThreeSpaceModel) (M := L.space.M) D
   isSolution : IsSolutionOn solution
   terminal : solution.base.metric 0 = L.space.metric
   subseq : ℕ → ℕ
@@ -114,7 +114,7 @@ structure TerminalBackwardSlab {X : FlowSequence.{u}} {depthBound : ℝ}
 
 def TerminalBackwardSlab.pointed {X : FlowSequence.{u}} {depthBound : ℝ}
     {L : StaticTerminalLimit X depthBound} {D : RealTimeInterval}
-    (B : TerminalBackwardSlab L D) : PointedFlowData.{u, 0, 0} I3 D where
+    (B : TerminalBackwardSlab L D) : PointedFlowData.{u, 0, 0} ThreeSpaceModel D where
   M := L.space.M
   topology := L.space.topology
   charted := L.space.charted
@@ -139,12 +139,12 @@ theorem TerminalBackwardSlab.pointed_atTime_zero {X : FlowSequence.{u}} {depthBo
          t2 := L.space.t2
          t2TangentBundle := L.space.t2TangentBundle
          basepoint := L.space.basepoint
-         metric := m } : PointedRiemannianManifold.{u, 0, 0} I3))
+         metric := m } : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel))
     B.terminal
 
 def IsSlabLimit {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta)
-    (g : ℝ → SmoothRiemannianMetric I3 L.space.M) : Prop :=
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M) : Prop :=
   g 0 = L.space.metric ∧ ∃ k : ℕ → ℕ, ∃ hk : StrictMono k,
     ConvergesOn (subsequenceMaps L.maps k hk)
       (flowOn (N := L.space.M)
@@ -152,7 +152,7 @@ def IsSlabLimit {X : FlowSequence.{u}} {depthBound : ℝ}
 
 def SlabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (delta : ℝ) (k : ℕ → ℕ)
-    (g : ℝ → SmoothRiemannianMetric I3 L.space.M) : Prop :=
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M) : Prop :=
   ∀ K : Set L.space.M, IsCompact K → ∀ a b : ℝ, a ≤ b →
     Set.Icc a b ⊆ Set.Icc (-delta) 0 → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps →
       ∀ᶠ i in Filter.atTop,
@@ -163,7 +163,7 @@ def SlabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
 theorem convergesOn_of_slabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) :
     ConvergesOn (subsequenceMaps L.maps k hk)
       (flowOn (N := L.space.M)
@@ -178,31 +178,31 @@ theorem convergesOn_of_slabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
 theorem isSlabLimit_of_slabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M} (hg0 : g 0 = L.space.metric)
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M} (hg0 : g 0 = L.space.metric)
     (hcomp : SlabComparison L delta k g) :
     IsSlabLimit L delta hd g :=
   ⟨hg0, k, hk, convergesOn_of_slabComparison L hd hle hk hcomp⟩
 
 def SlabLimitExists {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (delta : ℝ) : Prop :=
-  ∃ g : ℝ → SmoothRiemannianMetric I3 L.space.M, g 0 = L.space.metric ∧
+  ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, g 0 = L.space.metric ∧
     ∃ k : ℕ → ℕ, StrictMono k ∧ SlabComparison L delta k g
 
 def SlabLimitIsFlow {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsSlabLimit L delta hd g →
+  ∀ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
     IsSolutionOn (flowOn (N := L.space.M)
       (RealTimeInterval.closed (-delta) 0 (by linarith)) g)
 
 def SlabLimitSliceGeometry {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsSlabLimit L delta hd g →
+  ∀ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
     (∀ t ∈ Set.Icc (-delta) 0, MetricComplete { L.space with metric := g t }) ∧
       ∀ t ∈ Set.Icc (-delta) 0, SecLower (g t) 0 Set.univ
 
 def SlabLimitCurvatureBound {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsSlabLimit L delta hd g →
+  ∀ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
     ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ Set.Icc (-delta) 0 → ∃ C : ℝ,
       ∀ t ∈ Set.Icc a b, ∀ x : L.space.M,
         FlowMetricBall.rmNormSq (flowOn (N := L.space.M)
@@ -212,7 +212,7 @@ theorem exists_terminalBackwardFlow_of_delta {X : FlowSequence.{u}} {depthBound 
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
     (hle : delta ≤ depthBound)
     (h1 : SlabLimitExists L delta) (h2 : SlabLimitIsFlow L delta hd) :
-    ∃ g : ℝ → SmoothRiemannianMetric I3 L.space.M,
+    ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M,
       IsSlabLimit L delta hd g ∧
         IsSolutionOn (flowOn (N := L.space.M)
           (RealTimeInterval.closed (-delta) 0 (by linarith)) g) := by
@@ -265,24 +265,24 @@ theorem terminalJetContinuous_of_terminalBackwardSlab
     {depthBound : ℝ} {L : StaticTerminalLimit X depthBound} {delta : ℝ}
     (hd : 0 < delta)
     (B : TerminalBackwardSlab L (RealTimeInterval.closed (-delta) 0 (by linarith))) :
-    TerminalJetContinuous (I := I3) B.pointed 0 := by
+    TerminalJetContinuous (I := ThreeSpaceModel) B.pointed 0 := by
   intro k x v
   exact solution_nablaKRm04_eval_continuousWithinAt_terminal
     B.solution B.isSolution (a := -delta) (b := 0)
     (by linarith) (fun t ht => ht) (fun t ht => ht) k x v
 
-def FlowSequence.ofPointedFlowSeq (Y : PointedFlowSeq.{u, 0, 0} (I := I3)) :
+def FlowSequence.ofPointedFlowSeq (Y : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)) :
     FlowSequence.{u} where
   interval _ := Y.D
   term i := Y.term i
 
 @[simp] theorem FlowSequence.ofPointedFlowSeq_interval
-    (Y : PointedFlowSeq.{u, 0, 0} (I := I3)) (i : ℕ) :
+    (Y : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)) (i : ℕ) :
     (FlowSequence.ofPointedFlowSeq Y).interval i = Y.D :=
   rfl
 
 @[simp] theorem FlowSequence.ofPointedFlowSeq_atTime
-    (Y : PointedFlowSeq.{u, 0, 0} (I := I3)) (t : ℝ) :
+    (Y : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)) (t : ℝ) :
     (FlowSequence.ofPointedFlowSeq Y).atTime t = Y.atTime t :=
   rfl
 
@@ -375,46 +375,46 @@ theorem first_backward_slab_of_terminal_limit_slab_inputs {kappa sigma : ℝ} {P
   exact first_backward_slab_of_terminal L hdepth hb han
 
 theorem metricSourceCapture_of_metric_lower_crossModel
-    {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f)
     (hcomplete : MetricComplete P) {L : ℝ} (hL : 0 < L)
     (hlower : ∀ R : ℝ, 0 < R → ∀ᶠ i in Filter.atTop,
-      riemannianClosedBallOf (I := I3) P.metric P.basepoint R ⊆
+      riemannianClosedBallOf (I := ThreeSpaceModel) P.metric P.basepoint R ⊆
         (F.partialDiffeomorph i).source ∧
-      ∀ y ∈ riemannianClosedBallOf (I := I3) P.metric P.basepoint R,
-        ∀ v : TangentSpace I3 y,
+      ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) P.metric P.basepoint R,
+        ∀ v : TangentSpace ThreeSpaceModel y,
           P.metric.inner y v v ≤ L ^ 2 * (X.obj (f i)).metric.inner
             (F.partialDiffeomorph i y)
-            (mfderiv I3 I3 (F.partialDiffeomorph i) y v)
-            (mfderiv I3 I3 (F.partialDiffeomorph i) y v)) :
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y v)) :
     MetricSourceCapture F := by
   simpa only [MetricSourceCapture] using
     _root_.DifferentialGeometry.CheegerGromovCompactness.metricSourceCapture_of_metric_lower_crossModel
-      (I := I3) F hcomplete hL hlower
+      (I := ThreeSpaceModel) F hcomplete hL hlower
 
 theorem isCompact_closure_source_of_subset_closedBall
-    {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f)
     (hcomplete : MetricComplete P)
     (hbounded : ∀ i, ∃ R : ℝ,
       (F.partialDiffeomorph i).source ⊆
-        riemannianClosedBallOf (I := I3) P.metric P.basepoint R) :
+        riemannianClosedBallOf (I := ThreeSpaceModel) P.metric P.basepoint R) :
     ∀ i, IsCompact (closure (F.partialDiffeomorph i).source) := by
   exact _root_.DifferentialGeometry.Topology.isCompact_closure_source_of_subset_closedBall
-    (I := I3) F hcomplete hbounded
+    (I := ThreeSpaceModel) F hcomplete hbounded
 
 theorem metricScalarAt_limit_le_of_eventually_le
-    {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f)
     (conv : MetricConvergenceData F)
     (hcanonical : ∀ k, conv.domain k =
       CanonicalMetricCompactness.canonicalSourceData F k)
     (C : ℝ) (h : ∀ x : P.M, ∀ᶠ i in Filter.atTop,
-      metricScalarAt (I := I3) (X.obj (f i)).metric (F.partialDiffeomorph i x) ≤ C) :
-    ∀ x : P.M, metricScalarAt (I := I3) P.metric x ≤ C :=
+      metricScalarAt (I := ThreeSpaceModel) (X.obj (f i)).metric (F.partialDiffeomorph i x) ≤ C) :
+    ∀ x : P.M, metricScalarAt (I := ThreeSpaceModel) P.metric x ≤ C :=
   fun x => le_of_tendsto
     (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
-      (I := I3) (X := X) (L := P) (subseq := f) (Phi := F) conv hcanonical x)
+      (I := ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Phi := F) conv hcanonical x)
     (h x)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -230,7 +230,7 @@ theorem hsepT_of_hsepX {r : ℝ} (hr : 0 < r)
 end ObservedHistory
 
 open ObservedHistory in
-theorem crossingDepthHI_extend_noJ10_sepT
+theorem depthExtendable_of_lateHamiltonIvey
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -403,7 +403,7 @@ theorem crossingDepthHI_extend_noJ10_sepT
     linarith only [this, hQb1]
   have hCgQb : max Cg 1 ≤ Qb :=
     (max_le ((le_max_right _ _).trans (le_max_left _ _)) (le_max_right _ _)).trans hQaQb
-  obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.crossingTracedHI_no hphi recordsF hHI
+  obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.isTracedRegion_of_scalar_bound_and_no_capWindowPoint hphi recordsF hHI
     hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG
     (eventually_one_le_of_tendsto hRlim (fun _ => rfl)) hnot hT₀
     (A := A) (T := Tg) (Q := Qb) hA hTg0 hQb1
@@ -480,7 +480,7 @@ theorem crossingDepthHI_extend_noJ10_sepT
     (has n) (ys n) (L n) haS hwt B hscalC (recordsX n) (hDmX n) hnc hscale'
   have hgV := hgoodV_scalC hC2 KH (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀X n)
     (hpinX n) (hsT n) (has n) (ys n) (L n) hR' (hgood n) hCgQb haS hwt
-    (hUSCtop_extendAt (H n) (hend n) (G n) (hGi n) (hat n) (hts n) _)
+    (riemannianEDist_lt_near_left_at_extendAt_horizon (H n) (hend n) (G n) (hGi n) (hat n) (hts n) _)
     haL hdepth hRa' B hscalC hℓ hKℓ hℓr hKr hKC hℓρ hρL ((hT₀X n).trans haS) (recordsX n)
     (hOldX n) (hcanX n) ((haccX n).trans (hεn.trans (min_le_right _ _))) (hDmX n) hprotC hx
     (hfinX n) hmarg
@@ -488,7 +488,7 @@ theorem crossingDepthHI_extend_noJ10_sepT
 
 namespace ObservedHistory
 
-theorem drvSlots_K_of_J10_sepT
+theorem exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -615,7 +615,7 @@ theorem drvSlots_K_of_J10_sepT
     (Ctime' := Ctime') (Cg := Cg) hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT
     hsmall hclock seedTrace a₀X ha₀X hpinX ys R L hR hRlim hL hgood hwin hRa qX T₀X hT₀X recordsX
     hOldX hcanX hDmX haccX hmX hsepT hfinX
-  have hextE := crossingDepthHI_extend_noJ10_sepT hphi recordsF hHI hend hGi hcan hδF hqcan hpar
+  have hextE := depthExtendable_of_lateHamiltonIvey hphi recordsF hHI hend hGi hcan hδF hqcan hpar
     hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
     hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX
     hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepT hfinX

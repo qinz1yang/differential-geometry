@@ -56,7 +56,7 @@ theorem HasBoundaryFixedPLEmbedding.exists_annulus_of_essential_boundary [Decida
     (hK : IsCombinatorialManifoldWithBoundary 2 K) (hconn : IsConnected K.space)
     {S : Set E3} (hS : IsCombinatorialSolidTorus S)
     (h : HasBoundaryFixedPLEmbedding 2 K (frontier S))
-    (h286 : Moise286) (n : ℕ) (G : Fin n → Set E3) (hn : 0 < n)
+    (h286 : AnnularComponentBetweenPLSpheres) (n : ℕ) (G : Fin n → Set E3) (hn : 0 < n)
     (hG : ∀ i, IsPLSphere 1 (G i)) (hdis : Pairwise fun i j => Disjoint (G i) (G j))
     (hboundary : (boundaryComplex 2 K).space = ⋃ i, G i)
     (hess : ∀ i, ¬ boundsDiskIn (G i) (frontier S)) :

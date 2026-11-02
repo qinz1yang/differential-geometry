@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FaceIndependence
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
-import DifferentialGeometry.Geometry.Fibration.StageChainEdp01
+import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 import DifferentialGeometry.Analysis.InnerProductSpace.Conorm
 import DifferentialGeometry.Analysis.Normed.Euclidean
@@ -32,24 +32,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 local instance instMetricN_EDPEh
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_EDPEh
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_EDPEh
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem Gaf02Chain.edge_height
+theorem StageChain.edge_height
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
+    (C : StageChain L.toLocalChartAtlas Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) {j : X} (hj : j ∈ L.edge.centres) :
@@ -90,8 +90,8 @@ theorem Gaf02Chain.edge_height
     intro p hp hη ht3 ht5
     have hrp := hρ p
     have hsp := (C.scale_pos p).2
-    have hq := scale_ratio_ball L.toLocalChartPackets hΛ hp
-    have hz := edgeMarker_eq_one L.toLocalChartPackets hΔ0 hj hp
+    have hq := scale_ratio_ball L.toLocalChartAtlas hΛ hp
+    have hz := edgeMarker_eq_one L.toLocalChartAtlas hΔ0 hj hp
       (by linarith only [hη, hΔ0]) ht3 (by linarith only [ht5, hΔ0])
     have hAv := (C.heightAxis_value p).1
     rw [hz, one_mul] at hAv
@@ -159,7 +159,7 @@ theorem Gaf02Chain.edge_height
       rw [hsqrt] at h
       exact h
     have b2 : |mvfderiv 𝓘(ℝ, E3) ρ p W| ≤ Λ * ρ j := by
-      have h := abs_mvfderiv_scale_le L.toLocalChartPackets hΛ p W
+      have h := abs_mvfderiv_scale_le L.toLocalChartAtlas hΛ p W
       rw [hsqrt] at h
       exact h
     have hjF : j ∈ L.edge.finite_centres.toFinset := (Set.Finite.mem_toFinset _).mpr hj
@@ -259,10 +259,10 @@ theorem mvfderiv_homotopyPair {f₁ f₂ h₁ h₂ : M → ℝ} {x : M} (τ : �
 
 end Pair
 
-theorem Gaf02Chain.edge_homotopy_conorm
+theorem StageChain.edge_homotopy_conorm
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
+    (C : StageChain L.toLocalChartAtlas Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
@@ -348,10 +348,10 @@ theorem Gaf02Chain.edge_homotopy_conorm
     DifferentialGeometry.Analysis.conorm_homotopy _ _ _ ha hab hθ.1 hθ.2 ξ hξ
   exact ⟨W, hW, by rw [hpair W]; exact hlt⟩
 
-theorem Gaf02Chain.edge_trace
+theorem StageChain.edge_trace
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
+    (C : StageChain L.toLocalChartAtlas Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) {j : X} (hj : j ∈ L.edge.centres) :
@@ -456,10 +456,10 @@ theorem Gaf02Chain.edge_trace
     · have := (abs_lt.mp hfin).2
       linarith only [this, hhs, hΔ]
 
-theorem Gaf02Chain.edge_vertical_rank
+theorem StageChain.edge_vertical_rank
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
+    (C : StageChain L.toLocalChartAtlas Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)

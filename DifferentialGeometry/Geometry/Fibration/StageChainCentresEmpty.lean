@@ -17,8 +17,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -26,12 +26,12 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-theorem plateau_eq_empty_of_centres_empty (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K
+theorem plateau_eq_empty_of_centres_empty (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K
     σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) {st : Fin 3} (h : gafStageCentres P st = ∅) :
     gafStagePlateau P st = ∅ :=
-  Gaf02Chain.plateau_eq_empty_of_inactive h
+  StageChain.plateau_eq_empty_of_inactive h
 
-theorem domain5_eq_empty_of_centres_empty (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K
+theorem domain5_eq_empty_of_centres_empty (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K
     σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) {st : Fin 3} (h : gafStageCentres P st = ∅) :
     gafStageDomain5 P st = ∅ := by
   refine Set.eq_empty_iff_forall_notMem.mpr fun p hp => ?_
@@ -49,13 +49,13 @@ theorem domain5_eq_empty_of_centres_empty (P : LocalChartPackets X g hmetric ρ 
     have h' : P.slim.centres = ∅ := h
     exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
 
-namespace Gaf02Chain
+namespace StageChain
 
-variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem stageCutoff_eq_zero_of_centres_empty (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem stageCutoff_eq_zero_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw)
     {st : Fin 3} (h : gafStageCentres P st = ∅) (p : X) :
     gafStageCutoff P st (C.stageIn st p) = 0 := by
   by_contra hne
@@ -63,52 +63,52 @@ theorem stageCutoff_eq_zero_of_centres_empty (C : Gaf02Chain P Kj Ξ Γ S eg c c
   rw [gafCloud_eq_empty P h] at hx
   exact hx
 
-theorem stageOut_eq_stageIn_of_centres_empty (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem stageOut_eq_stageIn_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw)
     {st : Fin 3} (h : gafStageCentres P st = ∅) : C.stageOut st = C.stageIn st := by
   funext p
   rw [C.stageOut_eq_adjust st p, adjustmentMap_apply,
     C.stageCutoff_eq_zero_of_centres_empty h p, zero_smul, add_zero]
 
-theorem stageMap_of_centres_empty (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
+theorem stageMap_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     (h : gafStageCentres P st = ∅) (p : X) :
     C.stageMap st p =
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.stageIn st p) := by
   unfold stageMap
   rw [C.stageOut_eq_stageIn_of_centres_empty h]
 
-theorem zeroSet_subset_tube (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
-    {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+theorem zeroSet_subset_tube (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3)
+    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ (C.slot st).zeroSet) :
     ∃ y ∈ gafCloud P.toLocalChartFamily P.zero st,
       w ∈ ball y (20 * (Ξ st)⁻¹ * (S st * ρ (C.sel st y))) := by
   cases hO : C.slot st with
   | active O =>
-    rw [hO, Gaf02StageSlot.zeroSet_active] at hw
+    rw [hO, StageSlot.zeroSet_active] at hw
     obtain ⟨y, hy, hwy⟩ := exists_selected_mem_ball O hw
     exact ⟨y, O.I_subset hy, hwy⟩
   | inactive h =>
     rw [hO] at hw
     exact absurd hw (Set.notMem_empty w)
 
-theorem zeroSet_eq_empty_of_centres_empty (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
+theorem zeroSet_eq_empty_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     (h : gafStageCentres P st = ∅) : (C.slot st).zeroSet = ∅ := by
   refine Set.eq_empty_iff_forall_notMem.mpr fun w hw => ?_
   obtain ⟨y, hy, -⟩ := C.zeroSet_subset_tube st hw
   rw [gafCloud_eq_empty P h] at hy
   exact hy
 
-theorem markedPatch_eq_empty_of_centres_empty (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem markedPatch_eq_empty_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw)
     {st : Fin 3} (h : gafStageCentres P st = ∅) {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E]
-    (u : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] E)
-    (v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) (R ℓ : ℝ) :
+    (u : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] E)
+    (v : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) (R ℓ : ℝ) :
     markedPatch (C.slot st).zeroSet u v R ℓ = ∅ := by
   refine Set.eq_empty_iff_forall_notMem.mpr fun w hw => ?_
   have hw' : w ∈ (C.slot st).zeroSet := hw.1
   rw [C.zeroSet_eq_empty_of_centres_empty h] at hw'
   exact hw'
 
-theorem markedBase_subset_zeroSet_BASP (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+theorem markedBase_subset_zeroSet_BASP (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     C.markedBase st ⊆ (C.slot st).zeroSet := by
   fin_cases st
   · change (⋃ j, C.circlePatch j) ⊆ (C.slot 0).zeroSet
@@ -118,21 +118,21 @@ theorem markedBase_subset_zeroSet_BASP (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st
   · change (⋃ j, C.slimPatch j) ⊆ (C.slot 2).zeroSet
     exact Set.iUnion_subset fun j w hw => hw.1
 
-theorem markedBase_eq_empty_of_centres_empty (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem markedBase_eq_empty_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw)
     {st : Fin 3} (h : gafStageCentres P st = ∅) : C.markedBase st = ∅ :=
   Set.eq_empty_of_subset_empty
     ((C.markedBase_subset_zeroSet_BASP st).trans (C.zeroSet_eq_empty_of_centres_empty h).le)
 
-theorem finalBase_eq_empty_of_centres_empty (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem finalBase_eq_empty_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw)
     {st : Fin 3} (h : gafStageCentres P st = ∅) : C.finalBase st = ∅ := by
   unfold finalBase
   rw [C.markedBase_eq_empty_of_centres_empty h, Set.image_empty]
 
-theorem rfDomain_eq_empty_of_centres_empty (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem rfDomain_eq_empty_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw)
     {st : Fin 3} (h : gafStageCentres P st = ∅) :
     gafStagePlateau P st ∩ C.stageMap st ⁻¹' C.markedBase st = ∅ := by
   rw [plateau_eq_empty_of_centres_empty P h, Set.empty_inter]
 
-end Gaf02Chain
+end StageChain
 
 end DifferentialGeometry.Geometry.Collapse

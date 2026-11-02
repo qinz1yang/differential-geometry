@@ -27,9 +27,9 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open Perelman.CanonicalNeighborhood in
 theorem scalar_shift_mul_le_of_window_harnack
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
-    {G : ℝ → SmoothRiemannianMetric I3 P.M}
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {T : ℝ} (hT : 0 < T)
+    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}
+    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
       (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
     (hcomplete : ∀ t ∈ Ioo (-T) 0, RiemannianMetricComplete (G t))
     (hcone : ∀ t ∈ Ioo (-T) 0, ∀ x : P.M,
@@ -38,38 +38,38 @@ theorem scalar_shift_mul_le_of_window_harnack
       metricScalarAt (G t) x ≤ C)
     {t₁ t₂ : ℝ} (h₁ : -T < t₁) (h12 : t₁ ≤ t₂) (h₂ : t₂ ≤ 0) (x : P.M) :
     (t₁ + T) * metricScalarAt (G t₁) x ≤ (t₂ + T) * metricScalarAt (G t₂) x := by
-  have : IsManifold I3 1 P.M := inferInstance
+  have : IsManifold ThreeSpaceModel 1 P.M := inferInstance
   let D : RealTimeInterval := RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
-  let S : SolutionOn (I := I3) (M := P.M) D := { base.metric := G }
+  let S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D := { base.metric := G }
   have hreg : D.regular = Ioo (-T) 0 := rfl
   have hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
       ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ y : P.M,
-        Tensor0SBundle.normSq0S (I := I3) (S.base.metric t) y 4 (S.base.rm04 t y) ≤ C := by
+        Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (S.base.metric t) y 4 (S.base.rm04 t y) ≤ C := by
     intro a b hab
     obtain ⟨C, hC⟩ := hbd a b (by simpa only [hreg] using hab)
     refine ⟨3 * C ^ 2, fun t ht y => ?_⟩
     have htr : t ∈ Ioo (-T) 0 := by simpa only [hreg] using hab ht
-    have hnn : curvatureOperatorLowerBoundAt (I := I3) (S.base.metric t) y
+    have hnn : curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) (S.base.metric t) y
         ⟨S.base.rm04 t y, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I3) (S.base.metric t) y⟩ 0 := by
+          (I := ThreeSpaceModel) (S.base.metric t) y⟩ 0 := by
       intro n c v w
       have h := (mem_algebraicCurvatureOperatorNonnegativeCone.mp (hcone t htr y)) n c v w
       rw [zero_mul, add_zero]
       exact h
     have hsq := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
-      (I := I3) S (by simp) t y hnn
+      (I := ThreeSpaceModel) S (by simp) t y hnn
     have hR0 : 0 ≤ metricScalarAt (G t) y :=
       metricScalarAt_nonnegative_of_curvatureOperator_nonnegative (G t) y (hcone t htr y)
     have hRC : metricScalarAt (G t) y ≤ C := hC t ht y
-    have hnorm0 : 0 ≤ Perelman.FlowMetricBall.rmNormSq (I := I3) S t y :=
-      Tensor0SBundle.normSq0S_nonneg (I := I3) (S.base.metric t) y 4 (S.base.rm04 t y)
+    have hnorm0 : 0 ≤ Perelman.FlowMetricBall.rmNormSq (I := ThreeSpaceModel) S t y :=
+      Tensor0SBundle.normSq0S_nonneg (I := ThreeSpaceModel) (S.base.metric t) y 4 (S.base.rm04 t y)
     have hscal : S.scalar t y = metricScalarAt (G t) y := rfl
     rw [hscal] at hsq
     have h3 : (Real.sqrt 3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-    have hsq2 : Perelman.FlowMetricBall.rmNormSq (I := I3) S t y ≤
+    have hsq2 : Perelman.FlowMetricBall.rmNormSq (I := ThreeSpaceModel) S t y ≤
         (Real.sqrt 3 * metricScalarAt (G t) y) ^ 2 := by
-      calc Perelman.FlowMetricBall.rmNormSq (I := I3) S t y
-          = (Real.sqrt (Perelman.FlowMetricBall.rmNormSq (I := I3) S t y)) ^ 2 :=
+      calc Perelman.FlowMetricBall.rmNormSq (I := ThreeSpaceModel) S t y
+          = (Real.sqrt (Perelman.FlowMetricBall.rmNormSq (I := ThreeSpaceModel) S t y)) ^ 2 :=
             (Real.sq_sqrt hnorm0).symm
         _ ≤ (Real.sqrt 3 * metricScalarAt (G t) y) ^ 2 :=
             pow_le_pow_left₀ (Real.sqrt_nonneg _) hsq 2
@@ -78,11 +78,11 @@ theorem scalar_shift_mul_le_of_window_harnack
       have : metricScalarAt (G t) y ^ 2 ≤ C ^ 2 := pow_le_pow_left₀ hR0 hRC 2
       linarith
     exact hsq2.trans hfin
-  have hcompS : ∀ t ∈ D.regular, RiemannianMetricComplete (I := I3) (S.base.metric t) :=
+  have hcompS : ∀ t ∈ D.regular, RiemannianMetricComplete (I := ThreeSpaceModel) (S.base.metric t) :=
     fun t ht => hcomplete t (by simpa only [hreg] using ht)
   have hconeS : ∀ t ∈ D.regular, ∀ y : P.M,
-      metricAlgebraicCurvatureTensorAt (I := I3) (M := P.M) (S.base.metric t) y ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := I3) (M := P.M) :=
+      metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := P.M) (S.base.metric t) y ∈
+        algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) (M := P.M) :=
     fun t ht y => hcone t (by simpa only [hreg] using ht) y
   have hinterior : ∀ s : ℝ, t₁ ≤ s → s < 0 →
       (t₁ + T) * metricScalarAt (G t₁) x ≤ (s + T) * metricScalarAt (G s) x := by
@@ -94,7 +94,7 @@ theorem scalar_shift_mul_le_of_window_harnack
         intro r hr
         rw [hreg]
         exact ⟨ha.trans_le hr.1, hr.2.trans_lt hs0⟩
-      have hmono := hamilton_scalar_clock_monotoneOn (I := I3) S hGsol hcompS hcurv hconeS
+      have hmono := hamilton_scalar_clock_monotoneOn (I := ThreeSpaceModel) S hGsol hcompS hcurv hconeS
         hat hregA x
       exact hmono ⟨le_rfl, h1s⟩ ⟨h1s, le_rfl⟩ h1s
     have hleft : Tendsto (fun a : ℝ => (t₁ - a) * metricScalarAt (G t₁) x)
@@ -139,9 +139,9 @@ theorem scalar_shift_mul_le_of_window_harnack
       exact le_rfl
 
 theorem scalar_le_div_of_window_harnack
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
-    {G : ℝ → SmoothRiemannianMetric I3 P.M}
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {T : ℝ} (hT : 0 < T)
+    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}
+    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
       (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
     (hcomplete : ∀ t ∈ Ioo (-T) 0, RiemannianMetricComplete (G t))
     (hcone : ∀ t ∈ Ioo (-T) 0, ∀ x : P.M,
@@ -158,9 +158,9 @@ theorem scalar_le_div_of_window_harnack
   linarith
 
 theorem neg_scalar_div_le_deriv_of_window_harnack
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
-    {G : ℝ → SmoothRiemannianMetric I3 P.M}
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {T : ℝ} (hT : 0 < T)
+    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}
+    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
       (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
     (hcomplete : ∀ t ∈ Ioo (-T) 0, RiemannianMetricComplete (G t))
     (hcone : ∀ t ∈ Ioo (-T) 0, ∀ x : P.M,
@@ -169,7 +169,7 @@ theorem neg_scalar_div_le_deriv_of_window_harnack
       metricScalarAt (G t) x ≤ C)
     {t : ℝ} (ht : t ∈ Ioo (-T) 0) (x : P.M) :
     -metricScalarAt (G t) x / (t + T) ≤ deriv (fun s : ℝ => metricScalarAt (G s) x) t := by
-  have : IsManifold I3 1 P.M := inferInstance
+  have : IsManifold ThreeSpaceModel 1 P.M := inferInstance
   have hpos : 0 < t + T := by linarith [ht.1]
   let D : RealTimeInterval := RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
   have hreg : D.regular = Ioo (-T) 0 := rfl
@@ -199,9 +199,9 @@ theorem neg_scalar_div_le_deriv_of_window_harnack
   linarith
 
 theorem edist_step_of_window_harnack
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
-    {G : ℝ → SmoothRiemannianMetric I3 P.M}
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {T : ℝ} (hT : 0 < T)
+    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}
+    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
       (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
     (hcomplete : ∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t))
     (hcone : ∀ t ∈ Ioo (-T) 0, ∀ x : P.M,
@@ -215,7 +215,7 @@ theorem edist_step_of_window_harnack
         ENNReal.ofReal (24 * Real.sqrt K * (Real.sqrt (b + T) - Real.sqrt (a + T))) := by
   have hcompl : ∀ s ∈ Icc a b, RiemannianMetricComplete (G s) :=
     fun s hs => hcomplete s ⟨ha.trans_le hs.1, hs.2.trans hb⟩
-  have hRic : ∀ s ∈ Ioo a b, ∀ z : P.M, ∀ ξ : TangentSpace I3 z,
+  have hRic : ∀ s ∈ Ioo a b, ∀ z : P.M, ∀ ξ : TangentSpace ThreeSpaceModel z,
       ricciTensor (G s) z ξ ξ ≤ (3 * K / (s + T)) * (G s).inner z ξ ξ := by
     intro s hs z ξ
     have hsreg : s ∈ Ioo (-T) 0 := ⟨ha.trans hs.1, hs.2.trans_le hb⟩
@@ -238,9 +238,9 @@ theorem edist_step_of_window_harnack
     hT hK hGsol ha hab hb h4 hcompl hRic p x hfin
 
 theorem edist_le_add_of_window_harnack
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {T : ℝ} (hT : 0 < T)
-    {G : ℝ → SmoothRiemannianMetric I3 P.M}
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {T : ℝ} (hT : 0 < T)
+    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}
+    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
       (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
     (hcomplete : ∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t))
     (hcone : ∀ t ∈ Ioo (-T) 0, ∀ x : P.M,
@@ -263,23 +263,23 @@ theorem edist_le_add_of_window_harnack
     hT hK.le hstep ht hfin
 
 theorem harnack_window_limit
-    {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric I3 (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
     (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hPc : MetricComplete P) (hconn : ConnectedSpace P.M) {V : ℕ → TopologicalSpace.Opens P.M}
     (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
     {N : ℕ → ℕ} (hVF : ∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j)
     {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph I3 I3 ∞ (φ k j hj)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)}
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
     (hWF : ∀ k, ∀ᶠ j in atTop, ((W k (f j) : Set (X.obj (f j)).M)) ⊆ F.target j)
     {T : ℝ} (hT : 0 < T) {c τ : ℕ → ℝ} (hτ : ∀ k, 0 < τ k) (hcτ : ∀ k, c k < τ k)
     (hcmono : Monotone c) (hcT : ∀ s ∈ Ioc (-T) 0, ∃ k, -c k < s)
-    {G : ℝ → SmoothRiemannianMetric I3 P.M} (hG0 : G 0 = P.metric)
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M} (hG0 : G 0 = P.metric)
+    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
       (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
@@ -288,7 +288,7 @@ theorem harnack_window_limit
           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := I3) (M := W k n)
+      SolutionOn (I := ThreeSpaceModel) (M := W k n)
         (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))))
     {Q : ℕ → ℝ} (hQ : Tendsto Q atTop atTop) {Phi : ℝ → ℝ}
     (hPhi : Perelman.AdmissiblePinchingFunction Phi)
@@ -321,7 +321,7 @@ theorem harnack_window_limit
           Ctime * metricScalarAt (h k n s) z ^ 2)
     (hpar : (∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t)) →
       Perelman.ParabolicallyKappaNoncollapsedBelowScale ({ base.metric := G } :
-        SolutionOn (I := I3) (M := P.M)
+        SolutionOn (I := ThreeSpaceModel) (M := P.M)
           (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) κ 1)
     (happrox : ∀ A Dd : ℝ, ∃ C : ℝ, ∀ k : ℕ, ∀ τ ∈ Icc (-c k) 0, τ < 0 → ∀ᶠ n in atTop,
       ∀ z x : W k n, metricScalarAt (h k n τ) z ≤ A →
@@ -345,7 +345,7 @@ theorem harnack_window_limit
     exact ⟨CheegerGromovCompactness.MetricComplete.complete P hPc⟩
   have hcomplete : ∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t) := fun t ht =>
     complete_at_earlier_time_of_ricci_nonnegative
-      ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+      ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
         (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) hGsol
       (a := t) (b := 0) (fun r hr => ⟨ht.1.trans_le hr.1, hr.2⟩)
       (fun r hr => ⟨ht.1.trans hr.1, hr.2⟩)
@@ -366,23 +366,23 @@ theorem harnack_window_limit
     fun t ht x => neg_scalar_div_le_deriv_of_window_harnack hT hGsol hcompI hconeI hbd ht x⟩
 
 theorem drift_window_limit
-    {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric I3 (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
     (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hPc : MetricComplete P) (hconn : ConnectedSpace P.M) {V : ℕ → TopologicalSpace.Opens P.M}
     (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
     {N : ℕ → ℕ} (hVF : ∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j)
     {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph I3 I3 ∞ (φ k j hj)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)}
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
     (hWF : ∀ k, ∀ᶠ j in atTop, ((W k (f j) : Set (X.obj (f j)).M)) ⊆ F.target j)
     {T : ℝ} (hT : 0 < T) {c τ : ℕ → ℝ} (hτ : ∀ k, 0 < τ k) (hcτ : ∀ k, c k < τ k)
     (hcmono : Monotone c) (hcT : ∀ s ∈ Ioc (-T) 0, ∃ k, -c k < s)
-    {G : ℝ → SmoothRiemannianMetric I3 P.M} (hG0 : G 0 = P.metric)
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M} (hG0 : G 0 = P.metric)
+    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
       (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
@@ -391,7 +391,7 @@ theorem drift_window_limit
           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := I3) (M := W k n)
+      SolutionOn (I := ThreeSpaceModel) (M := W k n)
         (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))))
     {Q : ℕ → ℝ} (hQ : Tendsto Q atTop atTop) {Phi : ℝ → ℝ}
     (hPhi : Perelman.AdmissiblePinchingFunction Phi)
@@ -424,7 +424,7 @@ theorem drift_window_limit
           Ctime * metricScalarAt (h k n s) z ^ 2)
     (hpar : (∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t)) →
       Perelman.ParabolicallyKappaNoncollapsedBelowScale ({ base.metric := G } :
-        SolutionOn (I := I3) (M := P.M)
+        SolutionOn (I := ThreeSpaceModel) (M := P.M)
           (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) κ 1)
     (happrox : ∀ A Dd : ℝ, ∃ C : ℝ, ∀ k : ℕ, ∀ τ ∈ Icc (-c k) 0, τ < 0 → ∀ᶠ n in atTop,
       ∀ z x : W k n, metricScalarAt (h k n τ) z ≤ A →
@@ -447,7 +447,7 @@ theorem drift_window_limit
       hcmono hcT hψ hconv hQ hPhi hpinch
   have hcompl0 : RiemannianMetricComplete (G 0) :=
     hG0.symm ▸ ⟨CheegerGromovCompactness.MetricComplete.complete P hPc⟩
-  let S : SolutionOn (I := I3) (M := P.M)
+  let S : SolutionOn (I := ThreeSpaceModel) (M := P.M)
       (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩) := { base.metric := G }
   have hcomplete : ∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t) := fun t ht =>
     complete_at_earlier_time_of_ricci_nonnegative S hGsol

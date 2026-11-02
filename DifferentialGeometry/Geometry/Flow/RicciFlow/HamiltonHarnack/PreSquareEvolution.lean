@@ -148,7 +148,7 @@ private theorem pre_square_mixed_contraction
         _ = ∑ d, ∑ e, R d a e b * U d e := by
           refine Finset.sum_congr rfl fun d _ => ?_
           refine Finset.sum_congr rfl fun e _ => ?_
-          rw [hU e d, hRm.swap12 a d e b]
+          rw [hU e d, hRm.antisymm12 a d e b]
           ring
     have hlast :
         (∑ d, ∑ e, R e d a b * U d e) =
@@ -158,7 +158,7 @@ private theorem pre_square_mixed_contraction
             ∑ d, ∑ e, -(R d e a b * U d e) := by
           refine Finset.sum_congr rfl fun d _ => ?_
           refine Finset.sum_congr rfl fun e _ => ?_
-          rw [hRm.swap12 e d a b]
+          rw [hRm.antisymm12 e d a b]
           ring
         _ = _ := by simp only [Finset.sum_neg_distrib]
     simp only [add_mul, Finset.sum_add_distrib] at hzero
@@ -175,7 +175,7 @@ private theorem pre_square_mixed_contraction
               ∑ d, ∑ e, -(R d a e b * U d e) := by
             refine Finset.sum_congr rfl fun d _ => ?_
             refine Finset.sum_congr rfl fun e _ => ?_
-            rw [hRm.swap34 d a b e]
+            rw [hRm.antisymm34 d a b e]
             ring
           _ = _ := by simp only [Finset.sum_neg_distrib]
       _ = _ := by rw [hbase]; ring
@@ -242,7 +242,7 @@ private theorem pre_square_mixed_contraction
         refine Finset.sum_congr rfl fun c _ => ?_
         refine Finset.sum_congr rfl fun d _ => ?_
         refine Finset.sum_congr rfl fun e _ => ?_
-        rw [hRm.swap34 a b e d, hRm.pair a b d e]
+        rw [hRm.antisymm34 a b e d, hRm.pair a b d e]
         ring
       _ = 2 * L1 := by rw [hL1]; ring
   have hLeft :
@@ -280,7 +280,7 @@ private theorem mixed_evolution_contraction
           ((1 / clock.elapsed) * W c)) -
       4 * (∑ e, ∑ a, ∑ b, ∑ c, ∑ d,
         nablaR e a b d c *
-          hamiltonTestJetDU clock Ric
+          hamiltonTestJetDerivU clock Ric
             (fun i j => if i = j then 1 else 0) W e a b * U c d) =
       hamiltonBlockPreSquareP
         (fun a b c d => R a b d c)
@@ -309,7 +309,7 @@ private theorem mixed_evolution_contraction
     refine Finset.sum_congr rfl fun c _ => ?_
     refine Finset.sum_congr rfl fun d _ => ?_
     refine Finset.sum_congr rfl fun e _ => ?_
-    rw [(hNablaRm a).pair d e b c, (hNablaRm a).swap34 b c e d]
+    rw [(hNablaRm a).pair d e b c, (hNablaRm a).antisymm34 b c e d]
     ring
   have hF2 : F2 = -F := by
     unfold F2 F
@@ -321,7 +321,7 @@ private theorem mixed_evolution_contraction
     refine Finset.sum_congr rfl fun c _ => ?_
     refine Finset.sum_congr rfl fun d _ => ?_
     refine Finset.sum_congr rfl fun e _ => ?_
-    rw [(hNablaRm a).swap12 c b e d]
+    rw [(hNablaRm a).antisymm12 c b e d]
     ring
   have hG : G = F := by
     have hExpand : G = (1 / 2 : Real) * F - (1 / 2 : Real) * F2 := by
@@ -372,7 +372,7 @@ private theorem mixed_evolution_contraction
     refine Finset.sum_congr rfl fun b _ => ?_
     refine Finset.sum_congr rfl fun c _ => ?_
     refine Finset.sum_congr rfl fun d _ => ?_
-    rw [(hNablaRm a).swap12 b a d c]
+    rw [(hNablaRm a).antisymm12 b a d c]
     ring
   have hH1 : H1 = Q := by
     unfold H1 Q
@@ -431,10 +431,10 @@ private theorem mixed_evolution_contraction
   have hDK :
       (∑ e, ∑ a, ∑ b, ∑ c, ∑ d,
         nablaR e a b d c *
-          hamiltonTestJetDU clock Ric
+          hamiltonTestJetDerivU clock Ric
             (fun i j => if i = j then 1 else 0) W e a b * U c d) =
         G + (1 / (4 * clock.elapsed) : Real) * H := by
-    unfold G H hamiltonTestJetDU
+    unfold G H hamiltonTestJetDerivU
     calc
       (∑ e, ∑ a, ∑ b, ∑ c, ∑ d,
           nablaR e a b d c *
@@ -473,7 +473,7 @@ private theorem mixed_evolution_contraction
           P a b c * U a b * ((1 / clock.elapsed) * W c)) -
         4 * (∑ e, ∑ a, ∑ b, ∑ c, ∑ d,
           nablaR e a b d c *
-            hamiltonTestJetDU clock Ric
+            hamiltonTestJetDerivU clock Ric
               (fun i j => if i = j then 1 else 0) W e a b * U c d) =
         4 * A := by
     rw [hLP, hLW, hDK, hD, hG, hH]
@@ -487,7 +487,7 @@ private theorem mixed_evolution_contraction
         P a b c * U a b * ((1 / clock.elapsed) * W c)) -
       4 * (∑ e, ∑ a, ∑ b, ∑ c, ∑ d,
         nablaR e a b d c *
-          hamiltonTestJetDU clock Ric
+          hamiltonTestJetDerivU clock Ric
             (fun i j => if i = j then 1 else 0) W e a b * U c d) =
       hamiltonBlockPreSquareP (fun a b c d => R a b d c) P U W
   rw [hReduced]
@@ -520,7 +520,7 @@ private theorem hamilton_w2_derivative_terms
         (∑ a, ∑ b, (∑ e, nablaP e e a b) * W a * W b) -
       4 * (∑ e, ∑ a, ∑ b, ∑ c,
         nablaP e a b c *
-          hamiltonTestJetDU clock Ric
+          hamiltonTestJetDerivU clock Ric
             (fun i j => if i = j then 1 else 0) W e a b * W c) = 0 := by
   classical
   let AR := ∑ e, ∑ a, ∑ b, ∑ c,
@@ -622,10 +622,10 @@ private theorem hamilton_w2_derivative_terms
   have hJet :
       (∑ e, ∑ a, ∑ b, ∑ c,
         nablaP e a b c *
-          hamiltonTestJetDU clock Ric
+          hamiltonTestJetDerivU clock Ric
             (fun i j => if i = j then 1 else 0) W e a b * W c) =
         AR + (1 / (2 * clock.elapsed)) * D := by
-    unfold hamiltonTestJetDU
+    unfold hamiltonTestJetDerivU
     have hRicExpand :
         (∑ e, ∑ a, ∑ b, ∑ c,
           nablaP e a b c *
@@ -711,9 +711,9 @@ private theorem hamilton_w2_curvature_contraction
     (hTrace : curvatureRicciTraceComponents R Ric) :
     (∑ e, ∑ a, ∑ b, ∑ c, ∑ d,
       R a b d c *
-        hamiltonTestJetDU clock Ric
+        hamiltonTestJetDerivU clock Ric
           (fun i j => if i = j then 1 else 0) W e a b *
-        hamiltonTestJetDU clock Ric
+        hamiltonTestJetDerivU clock Ric
           (fun i j => if i = j then 1 else 0) W e c d) =
       (∑ a, ∑ b, ∑ c, ∑ d, ∑ e,
         R a d e b * Ric c d * Ric c e * W a * W b) +
@@ -723,13 +723,13 @@ private theorem hamilton_w2_curvature_contraction
       (1 / (4 * clock.elapsed ^ 2)) *
         ∑ a, ∑ b, Ric a b * W a * W b := by
   have hjet (e a b : Idx) :
-      hamiltonTestJetDU clock Ric (fun i j => if i = j then 1 else 0) W e a b =
+      hamiltonTestJetDerivU clock Ric (fun i j => if i = j then 1 else 0) W e a b =
         (1 / 2 : Real) *
           ((Ric e a + (1 / (2 * clock.elapsed)) *
               (if e = a then 1 else 0)) * W b -
             (Ric e b + (1 / (2 * clock.elapsed)) *
               (if e = b then 1 else 0)) * W a) := by
-    unfold hamiltonTestJetDU
+    unfold hamiltonTestJetDerivU
     field_simp [HarnackClock.elapsed_ne_zero clock]
     ring
   simpa only [hjet] using
@@ -778,13 +778,13 @@ private theorem covector_evolution_contraction
           ((1 / clock.elapsed) * W a) * W b) -
       4 * (∑ e, ∑ a, ∑ b, ∑ c,
         nablaP e a b c *
-          hamiltonTestJetDU clock Ric
+          hamiltonTestJetDerivU clock Ric
             (fun i j => if i = j then 1 else 0) W e a b * W c) -
       2 * (∑ e, ∑ a, ∑ b, ∑ c, ∑ d,
         R a b d c *
-          hamiltonTestJetDU clock Ric
+          hamiltonTestJetDerivU clock Ric
             (fun i j => if i = j then 1 else 0) W e a b *
-          hamiltonTestJetDU clock Ric
+          hamiltonTestJetDerivU clock Ric
             (fun i j => if i = j then 1 else 0) W e c d) =
       hamiltonBlockPreSquareM
         (fun a b c d => R a b d c)
@@ -811,13 +811,13 @@ private theorem covector_evolution_contraction
     R a d e b * Ric c d * Ric c e * W a * W b
   let J := ∑ e, ∑ a, ∑ b, ∑ c,
     nablaP e a b c *
-      hamiltonTestJetDU clock Ric
+      hamiltonTestJetDerivU clock Ric
         (fun i j => if i = j then 1 else 0) W e a b * W c
   let A := ∑ e, ∑ a, ∑ b, ∑ c, ∑ d,
     R a b d c *
-      hamiltonTestJetDU clock Ric
+      hamiltonTestJetDerivU clock Ric
         (fun i j => if i = j then 1 else 0) W e a b *
-      hamiltonTestJetDU clock Ric
+      hamiltonTestJetDerivU clock Ric
         (fun i j => if i = j then 1 else 0) W e c d
   have hReaction :
       (∑ a, ∑ b,
@@ -995,7 +995,7 @@ theorem hamiltonBlockRawProduct_eq_pre_square
         (hamiltonMEvolutionReactionComponent clock R Ric nablaRic nablaP
           (fun a b => ∑ e, nablaP e e a b))
         (fun e a b c d => nablaR e a b d c) nablaP
-        (hamiltonTestJetDU clock Ric (fun a b => if a = b then 1 else 0) W)
+        (hamiltonTestJetDerivU clock Ric (fun a b => if a = b then 1 else 0) W)
         (fun a => (1 / clock.elapsed) * W a) U W =
       hamiltonBlockPreSquare
         (fun a b c d => R a b d c)
@@ -1009,7 +1009,7 @@ theorem hamiltonBlockRawProduct_eq_pre_square
   let LM := hamiltonMEvolutionReactionComponent clock R Ric nablaRic nablaP
     (fun a b => ∑ e, nablaP e e a b)
   let DK := fun e a b c d => nablaR e a b d c
-  let DU := hamiltonTestJetDU clock Ric (fun a b => if a = b then 1 else 0) W
+  let DU := hamiltonTestJetDerivU clock Ric (fun a b => if a = b then 1 else 0) W
   let LW := fun a => (1 / clock.elapsed) * W a
   let U2 := ∑ a, ∑ b, ∑ c, ∑ d, LK a b c d * U a b * U c d
   let UW :=

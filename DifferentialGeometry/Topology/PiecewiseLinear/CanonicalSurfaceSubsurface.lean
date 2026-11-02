@@ -17,7 +17,7 @@ variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → 
 
 theorem IsCanonicalNullSplit.preserves_subsurface_embeddings [DecidableEq E3]
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) {X Y : ℤ → Geometry.SimplicialComplex ℝ E3} {i : ℤ}
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) {X Y : ℤ → Geometry.SimplicialComplex ℝ E3} {i : ℤ}
     (hX : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (hY : IsCanonicalSurface Y (fun j => φ '' S j) T'' I P' a b)
     (hstep : IsCanonicalNullSplit (fun j => φ '' S j) T'' i X Y)
@@ -58,7 +58,7 @@ theorem IsCanonicalNullSplit.preserves_subsurface_embeddings [DecidableEq E3]
 
 theorem IsCanonicalTower.subsurface_embeddings_of_null_splits [DecidableEq E3]
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) {X Y : ℤ → Geometry.SimplicialComplex ℝ E3} (window : Finset ℤ)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) {X Y : ℤ → Geometry.SimplicialComplex ℝ E3} (window : Finset ℤ)
     (hmodel : ∀ j, HasEssentialBoundaryPLEmbeddings (X j) (T'' (2 * j + 1)))
     (hpath : Relation.ReflTransGen (fun U V =>
       IsCanonicalSurface U (fun j => φ '' S j) T'' I P' a b ∧

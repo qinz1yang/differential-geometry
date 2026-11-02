@@ -41,17 +41,17 @@ theorem surjective_mfderiv_congr_BBP {F : Type*} [NormedAddCommGroup F] [NormedS
   subst h
   exact hs
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem circleKappa_later (j : S.CircleIdx)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.circleKappa j (C.toChain.later 0 x) = S.circleKappa j x := by
   have h := C.toChain.later_retains 0 (.inl j) rfl x
   unfold BoundarySupplyCore.circleKappa
@@ -62,7 +62,7 @@ theorem circleKappa_later (j : S.CircleIdx)
 
 include C in
 theorem edgeKappa_later (j : S.EdgeIdx)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.edgeKappa j (C.toChain.later 1 x) = S.edgeKappa j x := by
   have h := C.toChain.later_retains 1 (.inr (.inr j)) rfl x
   unfold BoundarySupplyCore.edgeKappa
@@ -107,6 +107,6 @@ theorem submersion_edge (hσ : σc ≤ 1 / 4) (hb' : b ≤ 1 / (1000 * Δ))
   exact surjective_mfderiv_congr_BBP (C.edge_kappa_eq j)
     (C.stage_submersion_edge hσ hb' j hq hη hh)
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

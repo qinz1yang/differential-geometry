@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEJAInhabitant
+import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroIsolationRow
 
 set_option autoImplicit false
@@ -22,21 +22,21 @@ attribute [local instance] dihedralTinyMetricSpace
 
 theorem exists_dihedralTiny_zero_block_isolation (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainEJA (dihedralTinyRowPackets β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw
+      (C : StageChainWithAdjustmentBound (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw
         (1 / 100000)),
-      (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero.centres.Nonempty ∧
+      (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.centres.Nonempty ∧
       200 * c 2 / (1600 * (1000000 * 1200)) < 1 / 1000 ∧
-      ∀ (i : (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero.finite_centres.toFinset)
+      ∀ (i : (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.finite_centres.toFinset)
         (p : dihedralZeroSource),
         ‖C.toChain.E p (.inr (.inr (.inr (.inl i)))) -
-            cgpGlobalMap (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).toLocalChartFamily
-              (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero p (.inr (.inr (.inr (.inl i))))‖ <
+            cgpGlobalMap (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartFamily
+              (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero p (.inr (.inr (.inr (.inl i))))‖ <
           200 * c 2 / (1600 * (1000000 * 1200)) *
-            ((dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero.zero i.1
+            ((dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.zero i.1
               ((Set.Finite.mem_toFinset _).mp i.2)).radius := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
     exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
-  obtain ⟨hδ, hrow⟩ := C.toGaf02ChainE.zeroBlock_isolation_row
+  obtain ⟨hδ, hrow⟩ := C.toStageChainWithPlanes.zeroBlock_isolation_row
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨dihedralTinyBase, rfl⟩, hδ,
     fun i p => ((hrow i).2 p).1 2⟩
 

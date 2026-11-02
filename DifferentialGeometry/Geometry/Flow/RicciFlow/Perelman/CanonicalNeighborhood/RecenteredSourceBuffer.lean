@@ -76,9 +76,9 @@ theorem exists_uniform_recentered_backward_curvature_bound
   refine ⟨hsubset.trans hcarrier, ?_⟩
   intro y v hd hv
   let : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-  have hfin := DifferentialGeometry.riemannianEDistOf_ne_top (I := I3)
+  have hfin := DifferentialGeometry.riemannianEDistOf_ne_top (I := ThreeSpaceModel)
     ((X.term i).S.base.metric s) z y
-  have hball : y ∈ riemannianClosedBallOf (I := I3)
+  have hball : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
       ((X.term i).S.base.metric s) z (c / Real.sqrt L) :=
     (ENNReal.le_ofReal_iff_toReal_le hfin (div_pos hc (Real.sqrt_pos.mpr hL)).le).mpr
       (by simpa only [metricDistance] using hd.trans hrle)

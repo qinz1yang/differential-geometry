@@ -24,21 +24,21 @@ theorem continuous_pushHeight : Continuous fun p : ℝ × ℝ => pushHeight p.1 
   unfold pushHeight
   fun_prop
 
-def halfPt_CPC2 (s : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max s 0) (le_max_right s 0)
+def halfSpacePosPart (s : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max s 0) (le_max_right s 0)
 
-theorem continuous_halfPt_CPC2 : Continuous halfPt_CPC2 :=
+theorem continuous_halfSpacePosPart : Continuous halfSpacePosPart :=
   Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
     (continuous_pi fun _ => continuous_id.max continuous_const)) _
 
-theorem halfPt_val_CPC2 (s : ℝ) : (halfPt_CPC2 s).val 0 = max s 0 := rfl
+theorem halfSpacePosPart_val (s : ℝ) : (halfSpacePosPart s).val 0 = max s 0 := rfl
 
 def pushColl (τ : ℝ) (q : Torus × EuclideanHalfSpace 1) : Torus × EuclideanHalfSpace 1 :=
-  (q.1, halfPt_CPC2 (pushHeight τ (q.2.val 0)))
+  (q.1, halfSpacePosPart (pushHeight τ (q.2.val 0)))
 
 theorem continuous_pushColl :
     Continuous fun p : ℝ × (Torus × EuclideanHalfSpace 1) => pushColl p.1 p.2 := by
   unfold pushColl
-  refine continuous_snd.fst.prodMk (continuous_halfPt_CPC2.comp
+  refine continuous_snd.fst.prodMk (continuous_halfSpacePosPart.comp
     (continuous_pushHeight.comp (continuous_fst.prodMk ?_)))
   exact (EuclideanSpace.proj (0 : Fin 1)).continuous.comp
     (continuous_subtype_val.comp (continuous_snd.comp continuous_snd))
@@ -117,22 +117,22 @@ theorem pushMap_of_not_mem (τ : ℝ) {p : C.Carrier} (hp : ∀ j, p ∉ (T.coll
   rw [pushMap, dite_eq_right (fun ⟨j, hj⟩ => hp j hj)]
 
 def shell (j : Fin n) : Set C.Carrier :=
-  (T.collar j) '' ((fun p : Torus × ℝ => (p.1, halfPt_CPC2 p.2)) '' (Set.univ ×ˢ Set.Icc 0 (1 / 2)))
+  (T.collar j) '' ((fun p : Torus × ℝ => (p.1, halfSpacePosPart p.2)) '' (Set.univ ×ˢ Set.Icc 0 (1 / 2)))
 
 theorem shell_subset_source (j : Fin n) :
-    ((fun p : Torus × ℝ => (p.1, halfPt_CPC2 p.2)) '' (Set.univ ×ˢ Set.Icc (0 : ℝ) (1 / 2))) ⊆
+    ((fun p : Torus × ℝ => (p.1, halfSpacePosPart p.2)) '' (Set.univ ×ˢ Set.Icc (0 : ℝ) (1 / 2))) ⊆
       (T.collar j).source := by
   rintro _ ⟨⟨t, s⟩, ⟨-, hs⟩, rfl⟩
   rw [T.source_eq]
-  change (halfPt_CPC2 s).val 0 < 1
-  rw [halfPt_val_CPC2, max_eq_left hs.1]
+  change (halfSpacePosPart s).val 0 < 1
+  rw [halfSpacePosPart_val, max_eq_left hs.1]
   linarith [hs.2]
 
 theorem isCompact_shell (j : Fin n) : IsCompact (shell T j) := by
   refine IsCompact.image_of_continuousOn ?_ ((T.collar j).contMDiffOn.continuousOn.mono
     (shell_subset_source T j))
   exact (isCompact_univ.prod isCompact_Icc).image
-    (continuous_fst.prodMk (continuous_halfPt_CPC2.comp continuous_snd))
+    (continuous_fst.prodMk (continuous_halfSpacePosPart.comp continuous_snd))
 
 theorem shell_subset_target (j : Fin n) : shell T j ⊆ (T.collar j).target := by
   rintro _ ⟨q, hq, rfl⟩
@@ -146,8 +146,8 @@ theorem half_lt_of_not_mem_shell {j : Fin n} {p : C.Carrier} (hp : p ∈ (T.coll
   set q := (T.collar j).symm p with hq
   refine ⟨q, ⟨(q.1, (q.2.val 0)), ⟨Set.mem_univ _, q.2.property, hle⟩, ?_⟩, ?_⟩
   · refine Prod.ext rfl ?_
-    change halfPt_CPC2 (q.2.val 0) = q.2
-    rw [halfPt_CPC2]
+    change halfSpacePosPart (q.2.val 0) = q.2
+    rw [halfSpacePosPart]
     exact halfPoint_eq_self q.2 (le_max_right _ _) (max_eq_left q.2.property)
   · exact (T.collar j).right_inv' hp
 

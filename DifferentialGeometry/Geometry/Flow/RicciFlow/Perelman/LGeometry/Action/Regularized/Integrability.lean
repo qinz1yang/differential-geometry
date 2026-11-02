@@ -32,7 +32,7 @@ variable {D : RealTimeInterval}
 theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) (hab : a ≤ b) (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
@@ -104,7 +104,7 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one
 theorem intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) (hab : a ≤ b) (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :

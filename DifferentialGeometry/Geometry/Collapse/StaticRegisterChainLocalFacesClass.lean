@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -25,15 +25,15 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem frontier_classification (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
+theorem frontier_classification (A : SmoothStageBases S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
+    (Rw : CutRows (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (F : JunctionFaceFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (F : JunctionFaceFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut Rw)
     (rimBase : Rw.edge.Base → Rw.circle.Base)
     (hrim : ∀ c ∈ Rw.edge.cbase, Rw.edge.rim c = Rw.circle.fibre (rimBase c))
@@ -50,6 +50,6 @@ theorem frontier_classification (A : SmoothStageBases74 S) (zero : ZeroDomainExi
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

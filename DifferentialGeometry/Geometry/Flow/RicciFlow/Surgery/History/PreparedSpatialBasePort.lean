@@ -130,12 +130,12 @@ theorem exists_prepared_spatial_base_with_small_test_margin
     canonical := by
       intro t ht
       exact False.elim ((not_lt_of_ge t.2.1) ht)
-    C1S := 1
-    C2S := 1
-    C1S_ge_one := le_rfl
-    C2S_ge_one := le_rfl
-    C1S_le := one_le_strongC1 C.C1_ge_one _
-    C2S_le := one_le_strongC2 C.C2_ge_one _ _
+    spatialRadiusCoefficient := 1
+    spatialScalarComparison := 1
+    spatialRadiusCoefficient_ge_one := le_rfl
+    spatialScalarComparison_ge_one := le_rfl
+    spatialRadiusCoefficient_le := one_le_strongC1 C.C1_ge_one _
+    spatialScalarComparison_le := one_le_strongC2 C.C2_ge_one _ _
     strong_threshold_le := by
       rw [hqStrong]
       exact (le_max_right _ _).trans hthreshold

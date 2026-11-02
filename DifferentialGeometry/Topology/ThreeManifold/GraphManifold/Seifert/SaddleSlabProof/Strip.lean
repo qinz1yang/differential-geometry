@@ -29,7 +29,7 @@ theorem exists_gradientLikeStrip_of_charts [I.Boundaryless] [IsManifold I ∞ M]
   set B : Set M := ⋃ q : {q // q ∈ crit},
     (chart q.1 q.2).χ '' {y | morseNorm n y < (chart q.1 q.2).r₀} with hBdef
   have hBopen : IsOpen B := isOpen_iUnion fun q => (chart q.1 q.2).isOpen_image_of_lt
-    (by linarith [(chart q.1 q.2).hr₀R, (chart q.1 q.2).hRR', (chart q.1 q.2).hr₀])
+    (by linarith [(chart q.1 q.2).hr₀R, (chart q.1 q.2).normalFormRadius_lt_chartBallRadius, (chart q.1 q.2).hr₀])
   set Kreg := f ⁻¹' Icc a b \ B with hKdef
   have hKc : IsCompact Kreg := hf.compact.diff hBopen
   have hKreg : ∀ x ∈ Kreg, ¬ Morse.IsCriticalPointAt I f x := by

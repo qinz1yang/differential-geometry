@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -53,7 +53,7 @@ theorem velocity_of_heq_curve (cores : PersistentHyperbolicCores F K) {a0 b0 : �
         (hrh.trans (F.observation.horizon_eq P0.n).le)
         (hI.2.trans (F.observation.horizon_eq P0.n).le)
     refine eq_of_heq ?_
-    refine (heq_stageDiffeo_ST_apply hstage _).trans ?_
+    refine (heq_stageDiffeo_apply hstage _).trans ?_
     refine (hr4 hr3.le).trans ?_
     refine hag.symm.trans ?_
     exact survivorMap_heq_of_eq H _ _ _ hact _ _ _ _ _
@@ -206,7 +206,7 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
     have hΦ' : ∀ i, ∀ x ∈ range (E.truncation i).inclusion,
         Φd t t₀ (z i (t, x)) = z i (t₀, x) := fun i x hx => hmap i t htIcc t₀ ht₀Icc x hx
     refine ⟨hp, ?_, ?_, ?_⟩
-    · rw [hmeq t hnoI, postMetricAt_ST_of_eq F.observation hp,
+    · rw [hmeq t hnoI, postMetricAt_of_eq F.observation hp,
         Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     · intro θ
       rw [hγ t₀ ht₀.le θ, hγ t hE θ]
@@ -276,7 +276,7 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
   refine ⟨Ioo a b, Dt, S.base.metric, fun t => isotopyDiffeo hι₀inj hself hcoc hsmX t₀ t,
     isOpen_Ioo, hτab, hS.smoothMetric,
     Filter.mem_of_superset (isOpen_Ioo.mem_nhds ⟨ha0t, htb0⟩) hDreg,
-    (hmeq t₀ ⟨ha0t, htb0⟩).trans (postMetricAt_ST_self _ _), ?_, ?_, ?_, ?_, ?_⟩
+    (hmeq t₀ ⟨ha0t, htb0⟩).trans (postMetricAt_self _ _), ?_, ?_, ?_, ?_, ?_⟩
   · intro t ht x A B
     have hts : t ∈ Ioo a0 b0 := hIno t (Ioo_subset_Icc_self ht)
     have hd := (hS.equation ⟨t, hDreg hts⟩ x A B).hasDerivAt (Dt.regular_mem_nhds (hDreg hts))
@@ -312,7 +312,7 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
       obtain ⟨hp, -, h2, -⟩ := hlast r hr hE
       have h3 := h2 (s : loopCircle)
       rw [hγ r hE (s : loopCircle)] at h3
-      exact (heq_stageDiffeo_ST_apply hp _).symm.trans (heq_of_eq h3)
+      exact (heq_stageDiffeo_apply hp _).symm.trans (heq_of_eq h3)
   · intro t ht hE
     obtain ⟨hp, h1, h2, h3⟩ := hlast t ht hE
     exact ⟨stageDiffeo hp, h1, h2, h3⟩

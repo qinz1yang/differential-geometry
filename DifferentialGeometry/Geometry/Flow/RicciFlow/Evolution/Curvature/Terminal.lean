@@ -36,7 +36,7 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
     ContinuousWithinAt (fun t =>
       (roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-        ricciDrift04 (S.family.metric t) x)
+        ricciDrift (S.family.metric t) x)
           (fun q => coordinateFrameAtToBasis (I := I) x (m q))) (Set.Iio b) b := by
   classical
   let basis := coordinateFrameAtToBasis (I := I) x
@@ -94,7 +94,7 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
       exact tendsto_finsetSum _ fun f _ => tendsto_finsetSum _ fun r _ =>
         tendsto_finsetSum _ fun e _ => tendsto_finsetSum _ fun q _ =>
           (((hInv f r).mul (hInv e q)).mul (hRm _)).mul (hRm _)
-  have hDrift : ContinuousWithinAt (fun t => ricciDrift04 (S.family.metric t) x
+  have hDrift : ContinuousWithinAt (fun t => ricciDrift (S.family.metric t) x
       (fun q => basis (m q))) (Set.Iio b) b := by
     have hv : vec4 (basis (m 0)) (basis (m 1)) (basis (m 2)) (basis (m 3)) =
         fun q => basis (m q) := by
@@ -104,7 +104,7 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
       (hinv t) (m 0) (m 1) (m 2) (m 3)
     rw [hv] at heq
     change ContinuousWithinAt (fun t => Tensor0SSpace.eval
-      (ricciDrift04 (S.family.metric t) x) (fun q => basis (m q))) (Set.Iio b) b
+      (ricciDrift (S.family.metric t) x) (fun q => basis (m q))) (Set.Iio b) b
     simp_rw [heq]
     refine ((ContinuousWithinAt.add ?_ ?_).add ?_).add ?_
     all_goals
@@ -120,11 +120,11 @@ theorem riemann_tensor_hasDerivWithinAt_terminal_of_solution
     HasDerivWithinAt (fun t => S.base.rm04 t x)
       (roughLap0SField (S.family.metric b) (S.base.rm04 b) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.family.metric b) (S.base.rm04 b) x -
-        ricciDrift04 (S.family.metric b) x) (Set.Iic b) b := by
+        ricciDrift (S.family.metric b) x) (Set.Iic b) b := by
   let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x
   let rhs := fun t => roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
     (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-    ricciDrift04 (S.family.metric t) x
+    ricciDrift (S.family.metric t) x
   have hd : HasDerivWithinAt (fun t => e (S.base.rm04 t x)) (e (rhs b)) (Set.Iic b) b := by
     apply ContinuousMultilinearMap.hasDerivWithinAt_of_basis_eval
       (coordinateFrameAtToBasis (I := I) x)
@@ -155,7 +155,7 @@ theorem riemann_hasDerivWithinAt_terminal_of_solution
     HasDerivWithinAt (fun t => S.base.rm04 t x v)
       (roughLap0SField (S.family.metric b) (S.base.rm04 b) x v -
         2 * curvatureQuadraticCombination (S.family.metric b) (S.base.rm04 b) x v -
-        ricciDrift04 (S.family.metric b) x v) (Set.Iic b) b := by
+        ricciDrift (S.family.metric b) x v) (Set.Iic b) b := by
   let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x
   let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ v
   have h := (ev.comp e.toContinuousLinearMap).hasFDerivAt.comp_hasDerivWithinAt b
@@ -163,7 +163,7 @@ theorem riemann_hasDerivWithinAt_terminal_of_solution
   change HasDerivWithinAt (fun t => S.base.rm04 t x v)
     ((roughLap0SField (S.family.metric b) (S.base.rm04 b) x -
       (2 : ℝ) • curvatureQuadraticCombination (S.family.metric b) (S.base.rm04 b) x -
-      ricciDrift04 (S.family.metric b) x) v) (Set.Iic b) b at h
+      ricciDrift (S.family.metric b) x) v) (Set.Iic b) b at h
   simpa only [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using h
 
 end DifferentialGeometry.RicciFlow

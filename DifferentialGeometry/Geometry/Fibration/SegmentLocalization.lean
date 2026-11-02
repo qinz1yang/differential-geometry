@@ -47,7 +47,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 theorem cgpMarkerCutoff_mem_Icc
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
-    (hΔ : 0 < Δ) (i : CGPMarkerIndex L.toLocalChartFamily) (p : X) :
+    (hΔ : 0 < Δ) (i : RetainedMarkerIndex L.toLocalChartFamily) (p : X) :
     cgpMarkerCutoff L.toLocalChartFamily i p ∈ Icc (0 : ℝ) 1 := by
   rcases i with j | j | j
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -65,10 +65,10 @@ theorem cgpMarkerCutoff_mem_Icc
 
 theorem cgpGlobalMap_markerBlock
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
-    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : CGPMarkerIndex L) (p : X) :
-    blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) (cgpMarkerTag L Z i) (cgpGlobalMap L Z p) =
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : RetainedMarkerIndex L) (p : X) :
+    blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (cgpMarkerTag L Z i) (cgpGlobalMap L Z p) =
         (ρ (cgpMarkerCentre L i) * cgpMarkerCutoff L i p) • cgpCoord L Z (cgpMarkerTag L Z i) p ∧
-      blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) (cgpMarkerTag L Z i) (cgpGlobalMap L Z p) =
+      blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (cgpMarkerTag L Z i) (cgpGlobalMap L Z p) =
         ρ (cgpMarkerCentre L i) * cgpMarkerCutoff L i p := by
   rcases i with j | j | j <;> exact ⟨rfl, rfl⟩
 
@@ -76,7 +76,7 @@ theorem cgpMarkerCutoff_scale
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (i : CGPMarkerIndex L) (p : X) (hp : 0 < cgpMarkerCutoff L i p) :
+    (i : RetainedMarkerIndex L) (p : X) (hp : 0 < cgpMarkerCutoff L i p) :
     3 * ρ (cgpMarkerCentre L i) / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ (cgpMarkerCentre L i) / 4 := by
   refine (retained_cloud_marker_radius_bounds L Z hΔ hσs hσs1 hΛ hsmall).1 i p ?_
   rw [cgpMarker, ← blockMarkerCLM_apply, (cgpGlobalMap_markerBlock L Z i p).2]
@@ -86,23 +86,23 @@ theorem segment_localization
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (E : X → BlockSpace (fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)) {c₃ ℓ : ℝ}
-    (hc₃ : c₃ < 1 / 1000) (hℓ : 1 ≤ ℓ) (i : CGPMarkerIndex L.toLocalChartFamily)
+    (E : X → BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)) {c₃ ℓ : ℝ}
+    (hc₃ : c₃ < 1 / 1000) (hℓ : 1 ≤ ℓ) (i : RetainedMarkerIndex L.toLocalChartFamily)
     (hAM0 : ∀ p, ∀ τ ∈ Icc (0 : ℝ) 1, cgpMarkerCutoff L.toLocalChartFamily i p = 0 →
-      |blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)
+      |blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)
           (cgpMarkerTag L.toLocalChartFamily Z i)
           ((1 - τ) • cgpGlobalMap L.toLocalChartFamily Z p + τ • E p)| ≤
         ρ (cgpMarkerCentre L.toLocalChartFamily i) / 32)
     (hAE : ∀ p, ‖E p - cgpGlobalMap L.toLocalChartFamily Z p‖ < c₃ * ρ p) :
     ∀ p, ∀ τ ∈ Icc (0 : ℝ) 1,
       9 / 10 * ρ (cgpMarkerCentre L.toLocalChartFamily i) <
-        blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)
+        blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)
           (cgpMarkerTag L.toLocalChartFamily Z i)
           ((1 - τ) • cgpGlobalMap L.toLocalChartFamily Z p + τ • E p) →
-      ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)
+      ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)
           (cgpMarkerTag L.toLocalChartFamily Z i)
           ((1 - τ) • cgpGlobalMap L.toLocalChartFamily Z p + τ • E p)‖ ≤
-        4 * ℓ * blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)
+        4 * ℓ * blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)
           (cgpMarkerTag L.toLocalChartFamily Z i)
           ((1 - τ) • cgpGlobalMap L.toLocalChartFamily Z p + τ • E p) →
       0 < cgpMarkerCutoff L.toLocalChartFamily i p ∧
@@ -122,24 +122,24 @@ theorem marker_bounds
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (E : X → BlockSpace (fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)) {c₃ ℓ : ℝ}
-    (hc₃ : c₃ < 1 / 1000) (hℓ : 1 ≤ ℓ) (i : CGPMarkerIndex L.toLocalChartFamily)
+    (E : X → BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)) {c₃ ℓ : ℝ}
+    (hc₃ : c₃ < 1 / 1000) (hℓ : 1 ≤ ℓ) (i : RetainedMarkerIndex L.toLocalChartFamily)
     (hAM0 : ∀ p, cgpMarkerCutoff L.toLocalChartFamily i p = 0 →
-      |blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)
+      |blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)
           (cgpMarkerTag L.toLocalChartFamily Z i) (E p)| ≤
         ρ (cgpMarkerCentre L.toLocalChartFamily i) / 32)
     (hAE : ∀ p, ‖E p - cgpGlobalMap L.toLocalChartFamily Z p‖ < c₃ * ρ p) :
     ∀ p, 9 / 10 * ρ (cgpMarkerCentre L.toLocalChartFamily i) <
-        blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)
+        blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)
           (cgpMarkerTag L.toLocalChartFamily Z i) (E p) →
-      blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)
+      blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)
           (cgpMarkerTag L.toLocalChartFamily Z i) (E p) <
         (1 + 1 / 800) * ρ (cgpMarkerCentre L.toLocalChartFamily i) ∧
-      (‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)
+      (‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)
           (cgpMarkerTag L.toLocalChartFamily Z i) (E p)‖ <
-          4 * ℓ * blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)
+          4 * ℓ * blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)
             (cgpMarkerTag L.toLocalChartFamily Z i) (E p) →
-        ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)
+        ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)
           (cgpMarkerTag L.toLocalChartFamily Z i) (E p)‖ <
           11 / 2 * ℓ * ρ (cgpMarkerCentre L.toLocalChartFamily i)) := by
   have hΔ0 : 0 < Δ := by linarith
@@ -157,11 +157,11 @@ theorem first_inclusion
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (E : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {c₃ ℓ : ℝ} (hc₃ : c₃ < 1 / 1000)
-    (hℓ : 1 ≤ ℓ) (i : CGPMarkerIndex L)
+    (E : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {c₃ ℓ : ℝ} (hc₃ : c₃ < 1 / 1000)
+    (hℓ : 1 ≤ ℓ) (i : RetainedMarkerIndex L)
     (hAE : ∀ p, ‖E p - cgpGlobalMap L Z p‖ < c₃ * ρ p) :
     ∀ p, cgpMarkerCutoff L i p = 1 → ‖cgpCoord L Z (cgpMarkerTag L Z i) p‖ ≤ 7 / 2 * ℓ →
-      ‖blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) (cgpMarkerTag L Z i) (E p)‖ <
+      ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (cgpMarkerTag L Z i) (E p)‖ <
         4 * ℓ * ρ (cgpMarkerCentre L i) :=
   norm_lt_four_mul_of_full_marker (cgpGlobalMap L Z) E (blockVectorCLM (cgpMarkerTag L Z i))
     (norm_blockVectorCLM_le _) (cgpMarkerCutoff L i) ρ (cgpCoord L Z (cgpMarkerTag L Z i))
@@ -169,36 +169,36 @@ theorem first_inclusion
     (cgpMarkerCutoff_scale L Z hΔ hσs hσs1 hΛ hsmall i) hAE
 
 local instance instMetricNSL
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNSL
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCSL
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem stageOne_plateau
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
-    (Q : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (Q : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     [Q.HasOrthogonalProjection]
-    (Pst : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-    (J : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] W)
+    (Pst : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (J : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] W)
     (hJQ : ∀ y, J (Q.starProjection y) = J y) {c : W} {p : X}
     (hp : ∃ j : P.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
       ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 6)
     (hPst : J (Pst (Q.starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p))) = c) :
-    J (adjustmentMap Q Pst (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
+    J (adjustmentMap Q Pst (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
       (gafCircleVector P) (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p)) = c :=
   adjustmentMap_apply_eq Q Pst _ J hJQ hPst
     (Or.inl ((stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1).2.2.1 p hp))

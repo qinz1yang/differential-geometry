@@ -26,24 +26,24 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
 theorem good_point_derivatives {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → interior D.carrier ⊆ D.regular →
           ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
           ∀ x t, Nonempty (WindowedModelWitness eps kappa S x t) →
-            (∀ v : TangentSpace I3 x, |scalarDifferential S t x v| ≤
+            (∀ v : TangentSpace ThreeSpaceModel x, |scalarDifferential S t x v| ≤
               2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
                 Real.sqrt ((S.base.metric t).inner x v v)) ∧
             |derivWithin (fun s => S.scalar s x) (Set.Iic t) t| ≤ C * S.scalar t x ^ 2 := by
   exact good_point_derivatives_of_modelCurvatureBound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
-      (I := I3) (by simp [ThreeSpace]) hkappa)
+      (I := ThreeSpaceModel) (by simp [ThreeSpace]) hkappa)
 
 theorem local_propagation {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
@@ -68,7 +68,7 @@ theorem first_backward_slab {kappa sigma : ℝ} {Phi : ℝ → ℝ}
           Nonempty (BackwardExtension L (RealTimeInterval.closed (-delta) 0 (by linarith))) := by
   exact exists_backward_extension_of_model_curvature_bound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
-      (I := I3) (by simp [ThreeSpace]) hkappa) hsigma hPhi
+      (I := ThreeSpaceModel) (by simp [ThreeSpace]) hkappa) hsigma hPhi
 
 theorem uniform_moving_slice_propagation {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :

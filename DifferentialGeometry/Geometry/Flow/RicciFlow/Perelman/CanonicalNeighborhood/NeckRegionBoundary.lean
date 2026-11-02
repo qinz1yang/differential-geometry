@@ -16,12 +16,12 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surg
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 omit [T2Space M] in
 theorem SpatialNeck.isCompact_image_slab
-    {g : SmoothRiemannianMetric I3 M} {eps a b : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (ha : -eps⁻¹ < a) (hb : b < eps⁻¹) :
     IsCompact (nk.map '' (univ ×ˢ Icc a b)) := by
   apply (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
@@ -31,7 +31,7 @@ theorem SpatialNeck.isCompact_image_slab
 
 omit [T2Space M] in
 theorem SpatialNeck.isOpen_image_openSlab
-    {g : SmoothRiemannianMetric I3 M} {eps a b : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (ha : -eps⁻¹ ≤ a) (hb : b ≤ eps⁻¹) :
     IsOpen (nk.map '' (univ ×ˢ Ioo a b)) := by
   apply nk.map.toOpenPartialHomeomorph.isOpen_image_of_subset_source
@@ -40,7 +40,7 @@ theorem SpatialNeck.isOpen_image_openSlab
   exact nk.domain ⟨hy.1, ha.trans_lt hy.2.1, hy.2.2.trans_le hb⟩
 
 theorem SpatialNeck.frontier_image_slab
-    {g : SmoothRiemannianMetric I3 M} {eps a b : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (ha : -eps⁻¹ < a) (hb : b < eps⁻¹) (hab : a ≤ b) :
     frontier (nk.map '' (univ ×ˢ Icc a b)) = nk.map '' (univ ×ˢ ({a, b} : Set ℝ)) := by
   have hsub : univ ×ˢ Icc a b ⊆ nk.map.source := by

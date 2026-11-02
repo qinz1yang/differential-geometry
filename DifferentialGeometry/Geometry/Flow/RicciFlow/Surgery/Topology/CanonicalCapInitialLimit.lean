@@ -176,7 +176,7 @@ theorem exists_uniform_canonical_cap_window_convergence_and_uniform_scalar_deriv
                   (∀ v : neckBuffer epsilon, ∃ y : standardCapWindow D,
                     y.val = (r₀ + v.val.2) • (v.val.1 : ThreeSpace) ∧ nk.map v.val = Φ y) ∧
                   frontier K.carrier = range (fun y : Sphere 2 => nk.map (y, 0)) ∧
-                  IsSmoothEmbedding I2 I3 ∞ (fun y : Sphere 2 => nk.map (y, 0)) ∧
+                  IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y, 0)) ∧
                   (∀ y : Sphere 2, ∀ t ∈ Ioo (-epsilon⁻¹) epsilon⁻¹,
                     nk.map (y, t) ∈ K.carrier ↔ t ≤ 0) ∧
                   |metricScalarAt metric (Φ p) - 1| ≤ epsilon ∧
@@ -449,7 +449,7 @@ theorem exists_uniform_canonical_cap_window_convergence_and_scalar_derivative_bo
                   (∀ v : neckBuffer epsilon, ∃ y : standardCapWindow D,
                     y.val = (r₀ + v.val.2) • (v.val.1 : ThreeSpace) ∧ nk.map v.val = Φ y) ∧
                   frontier K.carrier = range (fun y : Sphere 2 => nk.map (y, 0)) ∧
-                  IsSmoothEmbedding I2 I3 ∞ (fun y : Sphere 2 => nk.map (y, 0)) ∧
+                  IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y, 0)) ∧
                   (∀ y : Sphere 2, ∀ t ∈ Ioo (-epsilon⁻¹) epsilon⁻¹,
                     nk.map (y, t) ∈ K.carrier ↔ t ≤ 0) ∧
                   |metricScalarAt metric (Φ p) - 1| ≤ epsilon ∧
@@ -601,7 +601,7 @@ theorem exists_uniform_canonical_cap_window_convergence_at_vanishing_age
                   (∀ v : neckBuffer epsilon, ∃ y : standardCapWindow D,
                     y.val = (r₀ + v.val.2) • (v.val.1 : ThreeSpace) ∧ nk.map v.val = Φ y) ∧
                   frontier K.carrier = range (fun y : Sphere 2 => nk.map (y, 0)) ∧
-                  IsSmoothEmbedding I2 I3 ∞ (fun y : Sphere 2 => nk.map (y, 0)) ∧
+                  IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y, 0)) ∧
                   (∀ y : Sphere 2, ∀ t ∈ Ioo (-epsilon⁻¹) epsilon⁻¹,
                     nk.map (y, t) ∈ K.carrier ↔ t ≤ 0) ∧
                   |metricScalarAt metric (Φ p) - 1| ≤ epsilon ∧

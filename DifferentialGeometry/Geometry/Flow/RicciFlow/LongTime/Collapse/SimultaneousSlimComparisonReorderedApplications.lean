@@ -115,7 +115,7 @@ theorem eventually_slim_zero_fibres_smooth_sphere_or_torus_reordered
             Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓡 2⟯ Metric.sphere (0 : E3) 1) ∨
               Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯
                 (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) := by
-  have H := eventually_simultaneous_slim_packets_with_comparison_reordered.{u} hσs hσs1 K hK A hA
+  have H := eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison.{u} hσs hσs1 K hK A hA
   refine Exists.elim H fun a₂ H => ⟨a₂, H.1, fun γ hγ hγ1 => ?_⟩
   refine Exists.elim (H.2 γ hγ hγ1) fun β₀ H =>
     ⟨β₀, H.1, H.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩

@@ -153,7 +153,7 @@ private theorem mdifferentiableAt_trivialSection_iff
   simp
 
 omit [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
-theorem mdifferentiableAt_MLF0_iff_scalar
+theorem mdifferentiableAt_continuousMultilinearMap_arity_zero_iff_scalar
     (f : M → ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) (x : M) :
     MDifferentiableAt I 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) f x ↔
     MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => f y 0) x := by
@@ -162,7 +162,7 @@ theorem mdifferentiableAt_MLF0_iff_scalar
   simpa using h
 
 omit [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
-theorem contMDiffAt_MLF0_iff_scalar
+theorem contMDiffAt_continuousMultilinearMap_arity_zero_iff_scalar
     (n : WithTop ℕ∞)
     (f : M → ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) (x : M) :
     ContMDiffAt I 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) n f x ↔

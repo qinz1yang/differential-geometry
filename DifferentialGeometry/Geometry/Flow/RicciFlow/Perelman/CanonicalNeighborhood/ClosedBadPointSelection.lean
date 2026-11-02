@@ -13,10 +13,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] {D : RealTimeInterval}
+  [IsManifold ThreeSpaceModel ∞ M] {D : RealTimeInterval}
 
 private theorem exists_bad_point_of_floor_weight
-    (S : SolutionOn (I := I3) (M := M) D) (o : TangentOrientationSection M)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M)
     {eps kappa T K depth : ℝ} (hdepth : 0 ≤ depth)
     (hK : ∀ y s, s ∈ Set.Icc (0 : ℝ) T → S.scalar s y ≤ K) :
     ∀ n : ℕ, ∀ y s, ⌊K / S.scalar s y⌋₊ = n →
@@ -60,7 +60,7 @@ private theorem exists_bad_point_of_floor_weight
       exact hex ⟨y', s', hs', hRy', hcon⟩
 
 theorem exists_closed_window_bad_point
-    (S : SolutionOn (I := I3) (M := M) D) (o : TangentOrientationSection M)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M)
     {eps kappa T K depth : ℝ} (hdepth : 0 ≤ depth)
     (hwindow : Set.Icc 0 T ⊆ D.carrier)
     (hK : ∀ y s, s ∈ Set.Icc 0 T → S.scalar s y ≤ K)

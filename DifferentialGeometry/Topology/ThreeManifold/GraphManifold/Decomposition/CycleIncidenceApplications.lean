@@ -12,10 +12,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballChartsH1bA_ASMCYC2 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsCycleIncidenceApplications : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothH1bA_ASMCYC2 : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothCycleIncidenceApplications : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 namespace DecompositionCertificate

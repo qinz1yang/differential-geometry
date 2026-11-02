@@ -26,7 +26,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem exists_selected_zero_packets_with_joint_zero_witness
+theorem exists_uniform_zeroModelFamily_with_jointZeroWitness
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1)
     {cap : ℝ} (hcap : 0 < cap) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ ε < cap ∧ 0 < δ' ∧ 0 < Λ' ∧
@@ -47,7 +47,7 @@ theorem exists_selected_zero_packets_with_joint_zero_witness
             A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
     ∀ (Λ w : ℝ), 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
     ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ i in atTop,
-      Lpa02Witness (g i) K Λ w ε e T V δ ∧
+      radialConeWitness (g i) K Λ w ε e T V δ ∧
       ∀ (ρ : X i → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
         (∀ p, ρ p ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
       ∃ (N C : X i → Type) (mN : ∀ b, MetricSpace (N b)) (_ : ∀ b, ChartedSpace E3 (N b))
@@ -69,7 +69,7 @@ theorem exists_selected_zero_packets_with_joint_zero_witness
         ∃ Z : ZeroModelFamily I3 (X i) (g i) ρ hρ β N C o δ ε e T V,
           (∀ c (hc : c ∈ Z.centres), ∃ t ∈ Icc T V, ∃ ht : 0 < t,
             (Z.zero c hc).radius = t * ρ c ∧
-              Lpa02WitnessAt (g i) K ε e δ c (ρ c) t (hρ c) ht) ∧
+              radialConeWitnessAt (g i) K ε e δ c (ρ c) t (hρ c) ht) ∧
           (∀ c (hc : c ∈ Z.centres), ∀ q, dist c q ≤ 10 * (Z.zero c hc).radius →
             T / 20 ≤ (Z.zero c hc).radius / ρ q) ∧
           (∀ c (hc : c ∈ Z.centres), ∀ y ∈ ball c (400 * (Z.zero c hc).radius),
@@ -142,7 +142,7 @@ theorem exists_selected_zero_packets_with_joint_zero_witness
   have instNZ_LPA02 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   obtain ⟨εa, δa, Λa, hεa, hεa4, hδa, hΛa, hAl⟩ :=
-    exists_selected_zero_packets_of_aligned_metric.{0, 0} (E := E3) (H := E3) (I := I3)
+    exists_zero_splitting_cover_of_aligned_metric.{0, 0} (E := E3) (H := E3) (I := I3)
       (finrank_euclideanSpace_fin) hβ hβone hβζ hζone
   obtain ⟨ε₄, δ₄, Λ₄, hε₄, -, hδ₄, -, h73⟩ :=
     selected_center_adapted_coordinate_of_original_buffer.{0, 0} (E := E3) (H := E3) (I := I3)
@@ -377,7 +377,7 @@ theorem lpa05_selected_zero_packets_capped_of_WIT
               Disjoint (tsupport fun x => annularCutoff cutoffProfile ((Z.zero c hc).radial x))
                 (tsupport fun x => annularCutoff cutoffProfile ((Z.zero c' hc').radial x)) := by
   obtain ⟨ε, δ', Λ', hε, hε4, hεcap, hδ', hΛ', h⟩ :=
-    exists_selected_zero_packets_with_joint_zero_witness hβ hβone hβζ hζone hcap
+    exists_uniform_zeroModelFamily_with_jointZeroWitness hβ hβone hβζ hζone hcap
   refine ⟨ε, δ', Λ', hε, hε4, hεcap, hδ', hΛ', ?_⟩
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder Λ w hΛ hw hwc
   obtain ⟨V, hTV, δ, hδ0, hδδ', h⟩ := h T hT hTΛ e he he1 X g hmetric α hα hstand K hK A hA hder Λ w

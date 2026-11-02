@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelectedCoresConsumerZQ
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreRows
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongCertificateHeadHP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryEdgeRestriction
 
@@ -37,9 +37,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
-variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem boundary_rows_of_decomposition74
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
@@ -53,25 +53,25 @@ theorem boundary_rows_of_decomposition74
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (bcf02Sigma Δ)⁻¹ ≤ Lmax) (hbη : b ≤ bcf02Eta Δ)
-    (h3b : 3 * b ≤ bcf02Sigma Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ)
-    (hrim : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hrim : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆
           frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ⊆
           Kc.remainder)
-    (hlift : ∀ (dec : BoundaryDecompositionV2b C.toChain)
-      (zc : BoundaryZeroCuspExit74b C.toChain dec),
-      ∃ X : BoundaryLandingExits74b C.toChain dec, X.zc = zc) :
-    ∃ dec : BoundaryDecompositionV2b C.toChain,
-      BoundaryGeometricExports74V32 C.toChain dec ∧
-      ∃ Et : BoundaryTori W S.packet.cusp.count,
-        (∀ i, range (Et.torusMap i) = S.packet.cusp.component i) ∧
-        ∃ Rw : Rows W Et, BoundaryRowsLink74b C.toChain dec Et Rw := by
+    (hlift : ∀ (dec : BoundaryDecompositionSourceBufferedFive C.toChain)
+      (zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec),
+      ∃ X : BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc) :
+    ∃ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
+      BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
+      ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
+        (∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i) ∧
+        ∃ Rw : Rows W Et, BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw := by
   obtain ⟨dec, geom⟩ := C.exists_boundary_geometric_exports_with_edge_restriction hβ2 hγ hd hK hn hμ hτ
     hσc hbA hC hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1 hb hs hσL
     hbη h3b hbH hLΛ hμΔ h3βc hγ0 hrim
@@ -91,23 +91,23 @@ theorem boundary_graphPresentation
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (bcf02Sigma Δ)⁻¹ ≤ Lmax) (hbη : b ≤ bcf02Eta Δ)
-    (h3b : 3 * b ≤ bcf02Sigma Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ)
-    (hrim : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hrim : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆
           frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ⊆
           Kc.remainder)
-    (hlift : ∀ (dec : BoundaryDecompositionV2b C.toChain)
-      (zc : BoundaryZeroCuspExit74b C.toChain dec),
-      ∃ X : BoundaryLandingExits74b C.toChain dec, X.zc = zc) :
-    ∃ Et : BoundaryTori W S.packet.cusp.count,
+    (hlift : ∀ (dec : BoundaryDecompositionSourceBufferedFive C.toChain)
+      (zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec),
+      ∃ X : BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc) :
+    ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
-        ∀ i, range (Et.torusMap i) = S.packet.cusp.component i := by
+        ∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i := by
   obtain ⟨-, -, Et, hEt, Rw, -⟩ := C.boundary_rows_of_decomposition74 hβ2 hγ hd hK
     hn hμ hτ hσc hbA hC hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1 hb
     hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hrim hlift
@@ -125,31 +125,31 @@ theorem exists_boundaryDecomposition_with_rimProductCertificate_of_rimInclusion_
     (hθ : θ < 1 / 100)
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
-    (hσL : (bcf02Sigma Δ)⁻¹ ≤ Lmax) (hbη : b ≤ bcf02Eta Δ)
-    (h3b : 3 * b ≤ bcf02Sigma Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000)
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ)
-    (hrim : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (hrim : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆
           frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ⊆
           Kc.remainder)
-    (hlift : ∀ (dec : BoundaryDecompositionV2b C.toChain)
-      (zc : BoundaryZeroCuspExit74b C.toChain dec),
-      ∃ X : BoundaryLandingExits74b C.toChain dec, X.zc = zc) :
-    ∃ dec : BoundaryDecompositionV2b C.toChain,
-      BoundaryGeometricExports74V32 C.toChain dec ∧
-      ∃ Et : BoundaryTori W S.packet.cusp.count,
-        (∀ i, range (Et.torusMap i) = S.packet.cusp.component i) ∧
-        ∃ Rw : Rows W Et, BoundaryRowsLink74b C.toChain dec Et Rw ∧
+    (hlift : ∀ (dec : BoundaryDecompositionSourceBufferedFive C.toChain)
+      (zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec),
+      ∃ X : BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc) :
+    ∃ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
+      BoundaryGeometricExportsWithCircleCorners C.toChain dec ∧
+      ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
+        (∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i) ∧
+        ∃ Rw : Rows W Et, BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw ∧
           Nonempty (StrongCertificate W Et) := by
   obtain ⟨dec, geom, Et, hEt, Rw, L⟩ := C.boundary_rows_of_decomposition74 hβ2 hγ hd
     hK hn hμ hτ hσc hbA hC hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1
     hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hrim hlift
   exact ⟨dec, geom, Et, hEt, Rw, L, Decomposition.exists_strongCertificate_of_rows Rw⟩
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

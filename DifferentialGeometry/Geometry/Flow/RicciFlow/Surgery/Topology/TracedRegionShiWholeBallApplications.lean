@@ -27,7 +27,7 @@ theorem curvatureDerivativeNorm_le_whole_ball_of_isTracedRegion (H : ObservedHis
           C₀ / Real.sqrt (τ / 2) ^ m / s ^ (m + 2) := by
   intro q hq
   rw [curvatureDerivativeNorm_eq_curvDerivNorm]
-  exact A11b_shi_whole_ball_of_isTracedRegion H t p hτ hs hC₀ htr m q hq
+  exact ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion H t p hτ hs hC₀ htr m q hq
 
 theorem shi_whole_ball_of_isParabolicallyRmControlledBall (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) {s : ℝ} (hs : 0 < s)
@@ -43,6 +43,6 @@ theorem shi_whole_ball_of_isParabolicallyRmControlledBall (H : ObservedHistory.{
     field_simp
     ring
   rw [e2, e1] at htr
-  exact A11b_shi_whole_ball_of_isTracedRegion H t p (by norm_num) hs (by norm_num) htr m
+  exact ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion H t p (by norm_num) hs (by norm_num) htr m
 
 end FILL910

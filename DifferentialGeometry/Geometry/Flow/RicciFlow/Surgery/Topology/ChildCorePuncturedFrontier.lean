@@ -77,7 +77,7 @@ theorem childCoreSimplyConnected_of_componentwisePuncturedCore
   fun c => E.simplyConnectedSpace_childCore_of_puncturedCoreComponent c (h c)
 
 theorem child_simplyConnected_of_frontiers
-    (hcover : E.childCoreCapCoverProducer)
+    (hcover : E.childCoreCapCoverExists)
     (hpc : E.ComponentwisePuncturedCoreSimpleConnected)
     (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).Carrier] :
@@ -86,7 +86,7 @@ theorem child_simplyConnected_of_frontiers
     (fun c' h' => Classical.choice (hcover c' h')) (fun c' => hpc c') c
 
 theorem child_simplyConnected_of_frontiers_apply
-    (hcover : E.childCoreCapCoverProducer)
+    (hcover : E.childCoreCapCoverExists)
     (hpc : E.ComponentwisePuncturedCoreSimpleConnected)
     (c : ConnectedComponents Q.Carrier)
     (h : SimplyConnectedSpace (P.component (E.childParent c)).Carrier) :

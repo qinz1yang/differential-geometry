@@ -30,8 +30,8 @@ private local instance : ConnectedSpace (Sphere 2) :=
       (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
   {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
@@ -42,14 +42,14 @@ theorem SpatialNeck.exists_diffeomorph_graph_in_product_chart
     {s : ℝ} (hs : s ∈ Ioo (-eps⁻¹) eps⁻¹)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), I3⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V)
     (himage : ∀ q : Sphere 2, nk.map (q, s) ∈ V)
     {η : ℝ} (hη : η ≤ 1 / 4) (hsmallη : 720 * η < metricScalarAt g p / 16)
     (hsmall : ∀ y : V, y.val ∈ range (fun q : Sphere 2 => nk.map (q, s)) → ∀ m : ℕ, m ≤ 2 →
       metricDerivNorm m (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ η) :
-    ∃ (ψ : N ≃ₘ⟮J, I2⟯ Sphere 2) (a : N → ℝ), ContMDiff J 𝓘(ℝ) ∞ a ∧
+    ∃ (ψ : N ≃ₘ⟮J, SphereModel⟯ Sphere 2) (a : N → ℝ), ContMDiff J 𝓘(ℝ) ∞ a ∧
       ∀ z : N, (Φ.symm ⟨nk.map (ψ z, s), himage (ψ z)⟩).val = (z, a z) := by
   exact exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_chart
     (fun q : Sphere 2 => nk.map (q, s)) (nk.isSmoothEmbedding_level (abs_lt.mpr hs))
@@ -61,7 +61,7 @@ theorem SpatialNeck.interior_eq_empty_of_frontier_in_product_chart
     {s : ℝ} (hs : s ∈ Ioo (-eps⁻¹) eps⁻¹)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), I3⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V)
     {K : Set M} (hK : IsCompact K) (hKV : K ⊆ V)
     (hfront : frontier K = range (fun q : Sphere 2 => nk.map (q, s)))
     {η : ℝ} (hη : η ≤ 1 / 4) (hsmallη : 720 * η < metricScalarAt g p / 16)

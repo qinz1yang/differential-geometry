@@ -413,7 +413,7 @@ theorem slabDeriv {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R) :=
     (le_of_eq e.symm).trans (hstop.trans hbud)
-  exact K.toHistory.deriv_of_hgood_slab_Cg_P6SD haT hsT has seedTrace y R L hgood i v' hv'.1 hv'.2
+  exact K.toHistory.scalar_deriv_le_of_good_slab haT hsT has seedTrace y R L hgood i v' hv'.1 hv'.2
     hav' (hv'v.le.trans hvσ) hLτ _ _ _ hstay hRx.le
 
 end RetainedCoreHistory
@@ -786,7 +786,7 @@ theorem ObservedHistory.terminal_slab_scalar_control_of_guarded_selection {eps C
         hτv' hτ1') τ le_rfl hτv hτ1 hτ2 z ⟨hz, hg⟩
   · intro x hx v' hv' hBv' hRx hg
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (K n).deriv_of_hgood_final_P6SD (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (K n).abs_deriv_within_scalar_le_of_good_terminal_slab (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hg hv'.2.le hv'.1) hRx.le
   · intro i first hf z hz Btr v' hv' hBv' hg hRx
@@ -1757,7 +1757,7 @@ theorem ObservedHistory.backward_scalar_bound_of_guarded_selection
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   subst hKh
-  have hUVC := Topology.ObservedHistory.hUVC_of_selection_Cg_guarded (Ctime' := Ctime') (Cg := Cg) hC2
+  have hUVC := Topology.ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection (Ctime' := Ctime') (Cg := Cg) hC2
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hTnK hT₀ hrX hsmall hclock
     aP haP hpin hRa T₀X hT₀X hOldX

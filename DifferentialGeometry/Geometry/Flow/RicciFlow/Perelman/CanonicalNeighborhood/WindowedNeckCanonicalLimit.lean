@@ -28,7 +28,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 private theorem neck_image_constant_bounds (c : ℝ) (hc : 0 < c) :
     let C := max (sourceCurvatureBound 3 c)
@@ -54,13 +54,13 @@ private theorem neck_image_constant_bounds (c : ℝ) (hc : 0 < c) :
   exact ⟨hC4, hCcurv, hCgrad, hCtime, hCinv2, hCinv4, hCtwo⟩
 
 theorem CanonicalWitness.eventually_neck_image_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
@@ -87,7 +87,7 @@ theorem CanonicalWitness.eventually_neck_image_of_windowed_models
           (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) := by
   let _ : TopologicalSpace L.M := L.topology
   let _ : ChartedSpace ThreeSpace L.M := L.charted
-  let _ : IsManifold I3 ∞ L.M := L.smooth
+  let _ : IsManifold ThreeSpaceModel ∞ L.M := L.smooth
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   let C := max (sourceCurvatureBound 3 C2)
@@ -96,7 +96,7 @@ theorem CanonicalWitness.eventually_neck_image_of_windowed_models
   obtain ⟨hC4, hCcurv, hCgrad, hCtime, hCinv2, hCinv4, hCtwo⟩ :=
     neck_image_constant_bounds C2 hC2
   have hv : K.alternative.requiresVolume := by rw [hneck]; trivial
-  let Psi (i : ℕ) : PartialDiffeomorph I3 I3 L.M (M (phi i)) ∞ :=
+  let Psi (i : ℕ) : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (M (phi i)) ∞ :=
     partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   have hsource : ∀ᶠ i in atTop, K.domain.carrier ⊆ (Psi i).source := by
     have hh := WindowedModelWitness.eventually_composed_comparison hS W hdelta
@@ -205,16 +205,16 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_of_windowed_models_of_neck
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
@@ -241,7 +241,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_neck
           (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) := by
   let _ : TopologicalSpace L.M := L.topology
   let _ : ChartedSpace ThreeSpace L.M := L.charted
-  let _ : IsManifold I3 ∞ L.M := L.smooth
+  let _ : IsManifold ThreeSpaceModel ∞ L.M := L.smooth
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   let C := max (sourceCurvatureBound 3 C2)
@@ -261,7 +261,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_neck
   have hv : K.alternative.requiresVolume := by
     rw [hnk]
     trivial
-  let Psi (i : ℕ) : PartialDiffeomorph I3 I3 L.M (M (phi i)) ∞ :=
+  let Psi (i : ℕ) : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (M (phi i)) ∞ :=
     partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   have hsource : ∀ᶠ i in atTop, K.domain.carrier ⊆ (Psi i).source := by
     have hh := WindowedModelWitness.eventually_composed_comparison hS W hdelta

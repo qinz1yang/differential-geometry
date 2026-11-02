@@ -23,7 +23,7 @@ def vertexLayer (Rw : Rows W E) : VertexLayer W where
   vertexCount := Rw.zero.count + (n + Rw.slim.count)
   vertex k := Rw.rowVertex (rowIndexEquiv Rw k)
 
-theorem vertexLayer_G1_vertexCount (Rw : Rows W E) :
+theorem vertexLayer_vertexCount (Rw : Rows W E) :
     (vertexLayer Rw).vertexCount = Rw.zero.count + (n + Rw.slim.count) :=
   rfl
 
@@ -31,7 +31,7 @@ def vertexModelLink (Rw : Rows W E) : VertexModelLink Rw (vertexLayer Rw) where
   index := rowIndexEquiv Rw
   vertex_eq _ := rfl
 
-theorem vertexModelLink_G1_index (Rw : Rows W E)
+theorem vertexModelLink_index (Rw : Rows W E)
     (k : Fin (vertexLayer Rw).vertexCount) :
     (vertexModelLink Rw).index k = rowIndexEquiv Rw k :=
   rfl
@@ -57,7 +57,7 @@ def portLayer (Rw : Rows W E) (V : VertexLayer W) (vlink : VertexModelLink Rw V)
     rw [vlink.image_eq, Equiv.apply_symm_apply]
     exact Rw.cusp.collar_owned i
 
-theorem portLayer_G1_externalOwner (Rw : Rows W E) (V : VertexLayer W)
+theorem portLayer_externalOwner (Rw : Rows W E) (V : VertexLayer W)
     (vlink : VertexModelLink Rw V) (i : Fin n) :
     (portLayer Rw V vlink).externalOwner i = vlink.index.symm (.inr (.inl i)) :=
   rfl

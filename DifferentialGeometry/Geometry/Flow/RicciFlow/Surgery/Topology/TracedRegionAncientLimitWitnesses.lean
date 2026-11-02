@@ -16,16 +16,16 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 universe u
 
 variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N] [T2Space N]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
   [SigmaCompactSpace N]
 
 omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N] in
-private theorem exists_isometric_inverse_of_injective (g : SmoothRiemannianMetric I3 M)
-    {f : N → M} (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Injective f) (w : N) :
-    ∃ e : PartialDiffeomorph I3 I3 M N ∞, e.source = range f ∧ (∀ y, e (f y) = y) ∧
-      ∀ z ∈ e.source, ∀ v u : TangentSpace I3 z,
-        (localPullMetric g f hf).inner (e z) (mfderiv I3 I3 e z v) (mfderiv I3 I3 e z u) =
+private theorem exists_isometric_inverse_of_injective (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    {f : N → M} (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f) (w : N) :
+    ∃ e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞, e.source = range f ∧ (∀ y, e (f y) = y) ∧
+      ∀ z ∈ e.source, ∀ v u : TangentSpace ThreeSpaceModel z,
+        (localPullMetric g f hf).inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z u) =
           g.inner z v u := by
   obtain ⟨d, hs, ht, hd⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hf.isLocalDiffeomorphOn univ) isOpen_univ ⟨w, trivial⟩ hinj.injOn
@@ -46,8 +46,8 @@ private theorem exists_isometric_inverse_of_injective (g : SmoothRiemannianMetri
   have hcomp := mfderiv_comp z (d.mdifferentiableAt (by decide) (hsrc (d.symm z)))
     (d.symm.mdifferentiableAt (by decide) hz)
   rw [hloc.mfderiv_eq, mfderiv_id] at hcomp
-  have hinv : ∀ a : TangentSpace I3 z,
-      mfderiv I3 I3 d (d.symm z) (mfderiv I3 I3 d.symm z a) = a := fun a =>
+  have hinv : ∀ a : TangentSpace ThreeSpaceModel z,
+      mfderiv ThreeSpaceModel ThreeSpaceModel d (d.symm z) (mfderiv ThreeSpaceModel ThreeSpaceModel d.symm z a) = a := fun a =>
     (DFunLike.congr_fun hcomp a).symm
   have hval : d (d.symm z) = z := d.right_inv' hz'
   rw [localPullMetric_inner]
@@ -57,8 +57,8 @@ private theorem exists_isometric_inverse_of_injective (g : SmoothRiemannianMetri
   subst hval
   rfl
 
-def SpatialCanonicalWitness.localPullOfInjective {g : SmoothRiemannianMetric I3 M}
-    {eps C1 C2 : ℝ} {f : N → M} (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Injective f)
+def SpatialCanonicalWitness.localPullOfInjective {g : SmoothRiemannianMetric ThreeSpaceModel M}
+    {eps C1 C2 : ℝ} {f : N → M} (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
     {w : N} (W : SpatialCanonicalWitness g eps C1 C2 (f w)) {R : ℝ} (hR : 2 * W.radius < R)
     (hcpt : IsCompact (riemannianClosedBallOf g (f w) R))
     (hsrc : riemannianClosedBallOf g (f w) R ⊆ range f)
@@ -74,8 +74,8 @@ def SpatialCanonicalWitness.localPullOfInjective {g : SmoothRiemannianMetric I3 
     (fun c d hc i z hz => hspec.1 ▸ hcap c d hc i z hz)
 
 theorem SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective
-    {g : SmoothRiemannianMetric I3 M} {eps C1 C2 alpha : ℝ} {f : N → M}
-    (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Injective f)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 alpha : ℝ} {f : N → M}
+    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
     {w : N} {W : SpatialCanonicalWitness g eps C1 C2 (f w)} (hW : W.capTubeHasNeckChart alpha)
     {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf g (f w) R))
     (hsrc : riemannianClosedBallOf g (f w) R ⊆ range f)
@@ -95,8 +95,8 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective
       fun c d hc v nk hnk z hz => by rw [hspec.1]; exact hchart c d hc v nk hnk z hz)
 
 theorem exists_spatialCanonicalWitness_scaleMetric_localPullMetric
-    {g : SmoothRiemannianMetric I3 M} {eps C1 C2 alpha : ℝ} {f : N → M}
-    (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Injective f) {c : ℝ} (hc : 0 < c)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 alpha : ℝ} {f : N → M}
+    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f) {c : ℝ} (hc : 0 < c)
     {w : N} (W : SpatialCanonicalWitness g eps C1 C2 (f w)) (hW : W.capTubeHasNeckChart alpha)
     {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf g (f w) R))
     (hsrc : riemannianClosedBallOf g (f w) R ⊆ range f)
@@ -163,8 +163,8 @@ theorem abs_derivWithin_parabolic_le_of_abs_derivWithin_le {φ : ℝ → ℝ} {t
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric
-    {h : ℝ → SmoothRiemannianMetric I3 N} {G : ℝ → SmoothRiemannianMetric I3 M} {f : N → M}
-    (hf : IsLocalDiffeomorph I3 I3 ∞ f) {Q t s C : ℝ} (hQ : 0 < Q) (hC : 0 ≤ C)
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {f : N → M}
+    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) {Q t s C : ℝ} (hQ : 0 < Q) (hC : 0 ≤ C)
     (heq : ∀ᶠ s' in 𝓝[Iic s] s, h s' = scaleMetric Q hQ (localPullMetric (G (t + s' / Q)) f hf))
     (hs : h s = scaleMetric Q hQ (localPullMetric (G (t + s / Q)) f hf)) (z : N)
     (hb : |derivWithin (fun v => metricScalarAt (G v) (f z)) (Iic (t + s / Q)) (t + s / Q)| ≤

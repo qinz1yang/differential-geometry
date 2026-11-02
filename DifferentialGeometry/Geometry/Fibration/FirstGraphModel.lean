@@ -92,28 +92,28 @@ theorem tcpNetwork_bounds {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs : ∀
 
 end Network
 
-def tcpNetworkK : ℝ := 10 * (fc07ActiveBound + 1) ^ 2 * tcpProfileBound ^ 3
+def tcpNetworkK : ℝ := 10 * (activeSupportBound + 1) ^ 2 * tcpProfileBound ^ 3
 
 def tcpBlockBound : ℝ :=
-  50 * (tcpProfileBound + 1) + 4 * (fc07ActiveBound + 1) *
-    (Real.sqrt (fc07ActiveBound + 1) * (2 + 20 * tcpNetworkK) +
-      24 * Real.sqrt (fc07ActiveBound + 1) * tcpNetworkK)
+  50 * (tcpProfileBound + 1) + 4 * (activeSupportBound + 1) *
+    (Real.sqrt (activeSupportBound + 1) * (2 + 20 * tcpNetworkK) +
+      24 * Real.sqrt (activeSupportBound + 1) * tcpNetworkK)
 
-def tcpGraphConst : ℝ := (fc07ActiveBound + 3) * tcpBlockBound
+def tcpGraphConst : ℝ := (activeSupportBound + 3) * tcpBlockBound
 
 theorem one_le_tcpBlockBound : 1 ≤ tcpBlockBound := by
   have hP := tcpProfileBound_spec.1
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   have hK : 0 ≤ tcpNetworkK := by rw [tcpNetworkK]; positivity
   rw [tcpBlockBound]
-  have : 0 ≤ 4 * (fc07ActiveBound + 1) *
-      (Real.sqrt (fc07ActiveBound + 1) * (2 + 20 * tcpNetworkK) +
-        24 * Real.sqrt (fc07ActiveBound + 1) * tcpNetworkK) := by positivity
+  have : 0 ≤ 4 * (activeSupportBound + 1) *
+      (Real.sqrt (activeSupportBound + 1) * (2 + 20 * tcpNetworkK) +
+        24 * Real.sqrt (activeSupportBound + 1) * tcpNetworkK) := by positivity
   linarith
 
 theorem one_le_tcpGraphConst : 1 ≤ tcpGraphConst := by
   have h1 := one_le_tcpBlockBound
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   rw [tcpGraphConst]
   nlinarith
 
@@ -131,26 +131,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def tcpEdgeInput (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (Se : Finset L.edge.finite_centres.toFinset) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a : ℝ²) : EuclideanSpace ℝ (Option Se) :=
+    (Se : Finset L.edge.finite_centres.toFinset) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a : ℝ²) : EuclideanSpace ℝ (Option Se) :=
   tcpEdgeRows (fun o => Option.elim o Bτ fun j => A1 (.inr (.inr (.inl j.1)))) a +
     WithLp.toLp 2 (fun o => Option.elim o cτ fun j => c1 (.inr (.inr (.inl j.1))))
 
 open Classical in
 def tcpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
-    (t : CGPTag L Z) → ℝ² → WithLp 2 (ℝ² × ℝ)
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
+    (t : GlobalBlockIndex L Z) → ℝ² → WithLp 2 (ℝ² × ℝ)
   | .inl j =>
       if j.1 = i then fun a => WithLp.toLp 2 (a, 1)
-      else if (.inl j : CGPTag L Z) ∈ S then
+      else if (.inl j : GlobalBlockIndex L Z) ∈ S then
         fun a => scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump : ℝ² → ℝ)
           (Ac (.inl j) a + cc (.inl j))
       else 0
   | .inr (.inl j) =>
-      if (.inr (.inl j) : CGPTag L Z) ∈ S then
+      if (.inr (.inl j) : GlobalBlockIndex L Z) ∈ S then
         fun a => blockLift (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
           (A1 (.inr (.inl j)) a + c1 (.inr (.inl j))))
       else 0
@@ -160,7 +160,7 @@ def tcpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
           (tcpEdgeInput L Z Se A1 c1 Bτ cτ a) (some ⟨j, hj⟩))
       else 0
   | .inr (.inr (.inr (.inl k))) =>
-      if (.inr (.inr (.inr (.inl k))) : CGPTag L Z) ∈ S then
+      if (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex L Z) ∈ S then
         fun a => blockLift (zeroModelBlock
           ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
           (A1 (.inr (.inr (.inr (.inl k)))) a + c1 (.inr (.inr (.inr (.inl k))))))
@@ -172,9 +172,9 @@ def tcpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
 
 def tcpModelGraph (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) : ℝ² → BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) : ℝ² → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
   orthogonalBlocks (tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
 
 end Model
@@ -211,15 +211,15 @@ theorem tcp_own_bounds :
 
 theorem tcpBlockBound_ge :
     50 * (tcpProfileBound + 1) ≤ tcpBlockBound ∧
-      4 * (fc07ActiveBound + 1) *
-        (Real.sqrt (fc07ActiveBound + 1) * (2 + 20 * tcpNetworkK) +
-          24 * Real.sqrt (fc07ActiveBound + 1) * tcpNetworkK) ≤ tcpBlockBound := by
+      4 * (activeSupportBound + 1) *
+        (Real.sqrt (activeSupportBound + 1) * (2 + 20 * tcpNetworkK) +
+          24 * Real.sqrt (activeSupportBound + 1) * tcpNetworkK) ≤ tcpBlockBound := by
   have hP := tcpProfileBound_spec.1
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   have hK : 0 ≤ tcpNetworkK := by rw [tcpNetworkK]; positivity
-  have h1 : 0 ≤ 4 * (fc07ActiveBound + 1) *
-      (Real.sqrt (fc07ActiveBound + 1) * (2 + 20 * tcpNetworkK) +
-        24 * Real.sqrt (fc07ActiveBound + 1) * tcpNetworkK) := by positivity
+  have h1 : 0 ≤ 4 * (activeSupportBound + 1) *
+      (Real.sqrt (activeSupportBound + 1) * (2 + 20 * tcpNetworkK) +
+        24 * Real.sqrt (activeSupportBound + 1) * tcpNetworkK) := by positivity
   rw [tcpBlockBound]
   constructor <;> linarith
 
@@ -268,7 +268,7 @@ theorem tcp_lifted_block_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDi
   exact h
 
 theorem tcp_network_block_bounds {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 ≤ Δ)
-    (s : ι → ℝ) (hs : ∀ j, s j ∈ Icc (1 / 2) 2) (hcard : (Fintype.card ι : ℝ) ≤ fc07ActiveBound)
+    (s : ι → ℝ) (hs : ∀ j, s j ∈ Icc (1 / 2) 2) (hcard : (Fintype.card ι : ℝ) ≤ activeSupportBound)
     (A : Option ι → ℝ² →L[ℝ] ℝ) (hA : ∀ o, ‖A o‖ ≤ 2) (u₀ : EuclideanSpace ℝ (Option ι))
     (o : Option ι) (a : ℝ²) :
     ‖fderiv ℝ (fun a => blockLift (tcpNetwork Δ s (tcpEdgeRows A a + u₀) o)) a‖ ≤
@@ -276,10 +276,10 @@ theorem tcp_network_block_bounds {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 �
       ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (tcpNetwork Δ s (tcpEdgeRows A a + u₀) o)))
         a‖ ≤ tcpBlockBound := by
   have hP := tcpProfileBound_spec.1
-  have hN1 := one_le_fc07ActiveBound
+  have hN1 := one_le_activeSupportBound
   set n : ℝ := (Fintype.card ι : ℝ) with hn
   have hn0 : 0 ≤ n := Nat.cast_nonneg _
-  set NB : ℝ := fc07ActiveBound with hNB
+  set NB : ℝ := activeSupportBound with hNB
   have hNB1 : 1 ≤ NB := hN1
   have hnNB : n + 1 ≤ NB + 1 := add_le_add hcard (le_refl 1)
   have hK : 10 * (n + 1) ^ 2 * tcpProfileBound ^ 3 ≤ tcpNetworkK := by
@@ -382,8 +382,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 theorem tcpEdgeInput_eq (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (Se : Finset L.edge.finite_centres.toFinset) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
+    (Se : Finset L.edge.finite_centres.toFinset) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
     tcpEdgeInput L Z Se A1 c1 Bτ cτ = fun a =>
       tcpEdgeRows (fun o => Option.elim o Bτ fun j => A1 (.inr (.inr (.inl j.1)))) a +
         WithLp.toLp 2 (fun o => Option.elim o cτ fun j => c1 (.inr (.inr (.inl j.1)))) :=
@@ -393,9 +393,9 @@ open Classical in
 theorem contDiff_tcpModelComponent
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (t : CGPTag L Z) :
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (t : GlobalBlockIndex L Z) :
     ContDiff ℝ ∞ (tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t) := by
   have hU : ContDiff ℝ ∞ (tcpEdgeInput L Z Se A1 c1 Bτ cτ) := by
     rw [tcpEdgeInput_eq]
@@ -440,18 +440,18 @@ theorem contDiff_tcpModelComponent
 theorem contDiff_tcpModelGraph
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
     ContDiff ℝ ∞ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) :=
   contDiff_orthogonalBlocks (contDiff_tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
 
 theorem tcpModelGraph_own
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (j : L.circle.finite_centres.toFinset)
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (j : L.circle.finite_centres.toFinset)
     (hj : j.1 = i) (a : ℝ²) :
     tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ a (.inl j) = WithLp.toLp 2 (a, 1) := by
   change tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ (.inl j) a = _
@@ -460,28 +460,28 @@ theorem tcpModelGraph_own
 theorem tcpModelGraph_scale
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a : ℝ²) :
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a : ℝ²) :
     tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ a (cgpScaleTag L Z) = WithLp.toLp 2 (0, 1) :=
   rfl
 
 open Classical in
 def tcpModelActive (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset) :
-    Finset (CGPTag L Z) :=
-  S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : CGPTag L Z)) ∪ {cgpScaleTag L Z, cgpEdgeTag L Z}
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset) :
+    Finset (GlobalBlockIndex L Z) :=
+  S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : GlobalBlockIndex L Z)) ∪ {cgpScaleTag L Z, cgpEdgeTag L Z}
 
 open Classical in
 theorem tcpModelComponent_eq_zero
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
-    (hown : ∀ j : L.circle.finite_centres.toFinset, j.1 = i → (.inl j : CGPTag L Z) ∈ S)
-    (t : CGPTag L Z) (ht : t ∉ tcpModelActive L Z S Se) :
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
+    (hown : ∀ j : L.circle.finite_centres.toFinset, j.1 = i → (.inl j : GlobalBlockIndex L Z) ∈ S)
+    (t : GlobalBlockIndex L Z) (ht : t ∉ tcpModelActive L Z S Se) :
     tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t = 0 := by
   have hS : t ∉ S := fun h => ht (Finset.mem_union_left _ (Finset.mem_union_left _ h))
   rcases t with j | j | j | k | q
@@ -518,16 +518,16 @@ theorem scale_block_bounds (b : ℝ²) :
 theorem tcp_network_component_bounds
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (Se : Finset L.edge.finite_centres.toFinset) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
+    (Se : Finset L.edge.finite_centres.toFinset) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
     (hE : ∀ j ∈ Se, ‖A1 (.inr (.inr (.inl j)))‖ ≤ 2 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ fc07ActiveBound) (o : Option Se) (b : ℝ²) :
+    (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ activeSupportBound) (o : Option Se) (b : ℝ²) :
     ‖fderiv ℝ (fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (tcpEdgeInput L Z Se A1 c1 Bτ cτ a) o)) b‖ ≤ tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (tcpEdgeInput L Z Se A1 c1 Bτ cτ a) o))) b‖ ≤ tcpBlockBound := by
   have hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2 := fun k => (hE k.1 k.2).2
-  have hcard : (Fintype.card Se : ℝ) ≤ fc07ActiveBound := by
+  have hcard : (Fintype.card Se : ℝ) ≤ activeSupportBound := by
     rw [Fintype.card_coe]
     exact hcountE
   have hA : ∀ o' : Option Se,
@@ -544,18 +544,18 @@ open Classical in
 theorem tcpModelComponent_bounds
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
-    (hC : ∀ j : L.circle.finite_centres.toFinset, j.1 ≠ i → (.inl j : CGPTag L Z) ∈ S →
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
+    (hC : ∀ j : L.circle.finite_centres.toFinset, j.1 ≠ i → (.inl j : GlobalBlockIndex L Z) ∈ S →
       ‖Ac (.inl j)‖ ≤ 1 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hS : ∀ j : L.slim.finite_centres.toFinset, (.inr (.inl j) : CGPTag L Z) ∈ S →
+    (hS : ∀ j : L.slim.finite_centres.toFinset, (.inr (.inl j) : GlobalBlockIndex L Z) ∈ S →
       ‖A1 (.inr (.inl j))‖ ≤ 1 ∧ 99 / 100 ≤ ρ j.1 / ρ i)
-    (hZ : ∀ k : Z.finite_centres.toFinset, (.inr (.inr (.inr (.inl k))) : CGPTag L Z) ∈ S →
+    (hZ : ∀ k : Z.finite_centres.toFinset, (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex L Z) ∈ S →
       ‖A1 (.inr (.inr (.inr (.inl k))))‖ ≤ 1 ∧
         1 ≤ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
     (hE : ∀ j ∈ Se, ‖A1 (.inr (.inr (.inl j)))‖ ≤ 2 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ fc07ActiveBound) (t : CGPTag L Z) (b : ℝ²) :
+    (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ activeSupportBound) (t : GlobalBlockIndex L Z) (b : ℝ²) :
     ‖fderiv ℝ (tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t) b‖ ≤ tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ (tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t)) b‖ ≤
         tcpBlockBound := by
@@ -597,16 +597,16 @@ open Classical in
 theorem tcpModelActive_card_le
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (hcount : (S.card : ℝ) + Se.card ≤ fc07ActiveBound + 1) :
-    ((tcpModelActive L Z S Se).card : ℝ) ≤ fc07ActiveBound + 3 := by
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (hcount : (S.card : ℝ) + Se.card ≤ activeSupportBound + 1) :
+    ((tcpModelActive L Z S Se).card : ℝ) ≤ activeSupportBound + 3 := by
   have h1 : (tcpModelActive L Z S Se).card ≤
-      (S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : CGPTag L Z))).card +
-        ({cgpScaleTag L Z, cgpEdgeTag L Z} : Finset (CGPTag L Z)).card := Finset.card_union_le _ _
-  have h2 : (S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : CGPTag L Z))).card ≤
+      (S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : GlobalBlockIndex L Z))).card +
+        ({cgpScaleTag L Z, cgpEdgeTag L Z} : Finset (GlobalBlockIndex L Z)).card := Finset.card_union_le _ _
+  have h2 : (S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : GlobalBlockIndex L Z))).card ≤
       S.card + Se.card :=
     (Finset.card_union_le _ _).trans (Nat.add_le_add_left Finset.card_image_le _)
-  have h3 : ({cgpScaleTag L Z, cgpEdgeTag L Z} : Finset (CGPTag L Z)).card ≤ 2 :=
+  have h3 : ({cgpScaleTag L Z, cgpEdgeTag L Z} : Finset (GlobalBlockIndex L Z)).card ≤ 2 :=
     Finset.card_le_two
   have h4 : (tcpModelActive L Z S Se).card ≤ S.card + Se.card + 2 := by omega
   have h5 : ((tcpModelActive L Z S Se).card : ℝ) ≤ (S.card : ℝ) + Se.card + 2 := by
@@ -617,24 +617,24 @@ open Classical in
 theorem firstGraph_model_bounds
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
-    (hown : ∀ j : L.circle.finite_centres.toFinset, j.1 = i → (.inl j : CGPTag L Z) ∈ S)
-    (hC : ∀ j : L.circle.finite_centres.toFinset, j.1 ≠ i → (.inl j : CGPTag L Z) ∈ S →
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
+    (hown : ∀ j : L.circle.finite_centres.toFinset, j.1 = i → (.inl j : GlobalBlockIndex L Z) ∈ S)
+    (hC : ∀ j : L.circle.finite_centres.toFinset, j.1 ≠ i → (.inl j : GlobalBlockIndex L Z) ∈ S →
       ‖Ac (.inl j)‖ ≤ 1 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hS : ∀ j : L.slim.finite_centres.toFinset, (.inr (.inl j) : CGPTag L Z) ∈ S →
+    (hS : ∀ j : L.slim.finite_centres.toFinset, (.inr (.inl j) : GlobalBlockIndex L Z) ∈ S →
       ‖A1 (.inr (.inl j))‖ ≤ 1 ∧ 99 / 100 ≤ ρ j.1 / ρ i)
-    (hZ : ∀ k : Z.finite_centres.toFinset, (.inr (.inr (.inr (.inl k))) : CGPTag L Z) ∈ S →
+    (hZ : ∀ k : Z.finite_centres.toFinset, (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex L Z) ∈ S →
       ‖A1 (.inr (.inr (.inr (.inl k))))‖ ≤ 1 ∧
         1 ≤ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
     (hE : ∀ j ∈ Se, ‖A1 (.inr (.inr (.inl j)))‖ ≤ 2 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hB : ‖Bτ‖ ≤ 2) (hcount : (S.card : ℝ) + Se.card ≤ fc07ActiveBound + 1)
-    (hcountE : (Se.card : ℝ) ≤ fc07ActiveBound) (a : ℝ²) :
+    (hB : ‖Bτ‖ ≤ 2) (hcount : (S.card : ℝ) + Se.card ≤ activeSupportBound + 1)
+    (hcountE : (Se.card : ℝ) ≤ activeSupportBound) (a : ℝ²) :
     ‖fderiv ℝ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) a‖ ≤ tcpGraphConst ∧
       ‖fderiv ℝ (fderiv ℝ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ)) a‖ ≤ tcpGraphConst := by
   have hB0 : 0 ≤ tcpBlockBound := le_trans zero_le_one one_le_tcpBlockBound
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   have hblock := tcpModelComponent_bounds L Z i S Se Ac cc A1 c1 Bτ cτ hΔ hC hS hZ hE hB
     hcountE
   have hmain := orthogonalBlocks_support_bounds
@@ -642,7 +642,7 @@ theorem firstGraph_model_bounds
     (tcpModelActive L Z S Se) hB0 (tcpModelComponent_eq_zero L Z i S Se Ac cc A1 c1 Bτ cτ hown)
     (fun t _ b => (hblock t b).1) (fun t _ b => (hblock t b).2) a
   have hcard := tcpModelActive_card_le L Z S Se hcount
-  have hsq : Real.sqrt ((tcpModelActive L Z S Se).card : ℝ) ≤ fc07ActiveBound + 3 := by
+  have hsq : Real.sqrt ((tcpModelActive L Z S Se).card : ℝ) ≤ activeSupportBound + 3 := by
     rw [Real.sqrt_le_left (by linarith)]
     nlinarith [Nat.cast_nonneg (α := ℝ) (tcpModelActive L Z S Se).card]
   have hfin : Real.sqrt ((tcpModelActive L Z S Se).card : ℝ) * tcpBlockBound ≤

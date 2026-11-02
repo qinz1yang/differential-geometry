@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparisonRV
+import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparison
 import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
 
 set_option autoImplicit false
@@ -45,7 +45,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def egpTagSign (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (aS aE aZ : X → ℝ) :
-    CGPTag L Z → ℝ
+    GlobalBlockIndex L Z → ℝ
   | .inl _ => 1
   | .inr (.inl j) => signClamp (aS j.1)
   | .inr (.inr (.inl j)) => signClamp (aE j.1)
@@ -53,7 +53,7 @@ def egpTagSign (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b 
   | .inr (.inr (.inr (.inr _))) => 1
 
 def egpTagShift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
-    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : CGPTag L Z → ℝ
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : GlobalBlockIndex L Z → ℝ
   | .inl _ => 0
   | .inr (.inl j) => ρ j.1 / ρ i * sgpRaw L.slim j.1 i
   | .inr (.inr (.inl j)) => ρ j.1 / ρ i * egpRaw L.edge j.1 i
@@ -65,7 +65,7 @@ def egpTagShift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b
 theorem abs_egpTagSign_le
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (aS aE aZ : X → ℝ)
-    (t : CGPTag L Z) : |egpTagSign L Z aS aE aZ t| ≤ 1 := by
+    (t : GlobalBlockIndex L Z) : |egpTagSign L Z aS aE aZ t| ≤ 1 := by
   rcases t with j | j | j | k | q
   · simp [egpTagSign]
   · exact abs_signClamp_le _
@@ -84,22 +84,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_KC4
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_KC4
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_KC4
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem edgeGraph_tags
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσc : σc ≤ 1)
     {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ 1) {i : X} (hi : i ∈ P.edge.centres)
@@ -130,7 +130,7 @@ theorem edgeGraph_tags
             |(P.zero.zero k hk).radius / ρ i * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial y w -
               aZ k * mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) y w| < θ)
     {x : X} (hx : x ∈ ball i (100 * Δ * ρ i)) (hη : |P.edge.coord i x| ≤ 8 * Δ)
-    (ht : cgpHeight P.toLocalChartFamily x ≤ 8 * Δ) (t : CGPTag P.toLocalChartFamily P.zero) :
+    (ht : cgpHeight P.toLocalChartFamily x ≤ 8 * Δ) (t : GlobalBlockIndex P.toLocalChartFamily P.zero) :
     (egpModelListed P.toLocalChartFamily P.zero i t →
       ‖(ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x t -
           egpModelComponent P.toLocalChartFamily P.zero i
@@ -147,7 +147,7 @@ theorem edgeGraph_tags
             4 * (50 * (egpProfileConst + 1)) * θ) ∧
       (¬ egpModelListed P.toLocalChartFamily P.zero i t →
         x ∉ tsupport (cgpCutoff P.toLocalChartFamily P.zero t) ∨
-          t ∉ cgpQ2Tags P.toLocalChartFamily P.zero) := by
+          t ∉ cgpEdgeProjectionTags P.toLocalChartFamily P.zero) := by
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hri := hρ i
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := P.lipschitz_scale
@@ -167,9 +167,9 @@ theorem edgeGraph_tags
     intro w hw
     refine (P.edge.abs_deriv_le_max hi hx w hw).trans ?_
     exact max_le (by linarith only [hσc]) (by norm_num)
-  obtain ⟨sgn, hsgn⟩ : ∃ f : CGPTag P.toLocalChartFamily P.zero → ℝ,
+  obtain ⟨sgn, hsgn⟩ : ∃ f : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ,
       f = egpTagSign P.toLocalChartFamily P.zero aS aE aZ := ⟨_, rfl⟩
-  obtain ⟨c, hcdef⟩ : ∃ f : CGPTag P.toLocalChartFamily P.zero → ℝ,
+  obtain ⟨c, hcdef⟩ : ∃ f : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ,
       f = egpTagShift P.toLocalChartFamily P.zero i := ⟨_, rfl⟩
   have hsignBound : ∀ tag, |sgn tag| ≤ 1 := by
     intro tag
@@ -294,7 +294,7 @@ theorem edgeGraph_tags
 
 open Classical in
 theorem edgeGraph_point
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσc : σc ≤ 1)
     {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ 1) {i : X} (hi : i ∈ P.edge.centres)
@@ -326,32 +326,32 @@ theorem edgeGraph_point
               aZ k * mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) y w| < θ)
     {x : X} (hx : x ∈ ball i (100 * Δ * ρ i)) (hη : |P.edge.coord i x| ≤ 8 * Δ)
     (ht : cgpHeight P.toLocalChartFamily x ≤ 8 * Δ) :
-    ‖(ρ i)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) x -
+    ‖(ρ i)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) x -
         egpModelGraph P.toLocalChartFamily P.zero i
           (egpTagSign P.toLocalChartFamily P.zero aS aE aZ)
           (egpTagShift P.toLocalChartFamily P.zero i) (P.edge.coord i x)‖ ≤
-        (egp02ListBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) ∧
+        (edgeSlimListCountBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
         ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)) x w -
+            (cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) x w -
           fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i
             (egpTagSign P.toLocalChartFamily P.zero aS aE aZ)
             (egpTagShift P.toLocalChartFamily P.zero i)) (P.edge.coord i x)
             (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w)‖ ≤
-          (egp02ListBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) := by
+          (edgeSlimListCountBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) := by
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
   have hF : MDifferentiableAt 𝓘(ℝ, E3)
-      𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
       (cgpGlobalMap P.toLocalChartFamily P.zero) x :=
     (rowE P.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ hΔΛ (by linarith)
       x).mdifferentiableAt (by simp)
   have htag := fun t => edgeGraph_tags P hΛ hΔ hLΛ hμ hτ he hT hσc hθ0 hθ1 hi aS aE aZ hEe hEs
     hEz hx hη ht t
-  obtain ⟨sgn, hsgn⟩ : ∃ f : CGPTag P.toLocalChartFamily P.zero → ℝ,
+  obtain ⟨sgn, hsgn⟩ : ∃ f : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ,
       f = egpTagSign P.toLocalChartFamily P.zero aS aE aZ := ⟨_, rfl⟩
-  obtain ⟨c, hcdef⟩ : ∃ f : CGPTag P.toLocalChartFamily P.zero → ℝ,
+  obtain ⟨c, hcdef⟩ : ∃ f : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ,
       f = egpTagShift P.toLocalChartFamily P.zero i := ⟨_, rfl⟩
   rw [← hsgn, ← hcdef] at htag ⊢
   obtain ⟨hB0, -, -, -⟩ := block_bounds
@@ -362,7 +362,7 @@ theorem edgeGraph_point
     fun t => (contDiff_egpModelComponent P.toLocalChartFamily P.zero i sgn c t).differentiable
       (by simp)
   have hQ : ∀ t, egpModelListed P.toLocalChartFamily P.zero i t →
-      t ∈ cgpQ2Tags P.toLocalChartFamily P.zero := by
+      t ∈ cgpEdgeProjectionTags P.toLocalChartFamily P.zero := by
     intro t hl
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
     rcases t with j | j | j | k | q
@@ -373,7 +373,7 @@ theorem edgeGraph_point
     · exact hl.elim
   have hfin : ((Finset.univ.filter (egpModelListed P.toLocalChartFamily P.zero i)).card : ℝ) *
       (4 * (50 * (egpProfileConst + 1)) * θ) ≤
-      (egp02ListBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) :=
+      (edgeSlimListCountBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) :=
     mul_le_mul_of_nonneg_right hcard hδ
   constructor
   · refine (norm_le_card_mul_of_blocks _
@@ -381,7 +381,7 @@ theorem edgeGraph_point
     · intro t htS
       have hl := (Finset.mem_filter.mp htS).2
       rw [PiLp.sub_apply, PiLp.smul_apply]
-      change ‖(ρ i)⁻¹ • blockRestrict (cgpQ2Tags P.toLocalChartFamily P.zero)
+      change ‖(ρ i)⁻¹ • blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
           (cgpGlobalMap P.toLocalChartFamily P.zero x) t -
         egpModelComponent P.toLocalChartFamily P.zero i sgn c t (P.edge.coord i x)‖ ≤ _
       rw [blockRestrict_apply]
@@ -391,11 +391,11 @@ theorem edgeGraph_point
       have hl : ¬ egpModelListed P.toLocalChartFamily P.zero i t := fun h =>
         htS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
       rw [PiLp.sub_apply, PiLp.smul_apply]
-      change (ρ i)⁻¹ • blockRestrict (cgpQ2Tags P.toLocalChartFamily P.zero)
+      change (ρ i)⁻¹ • blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
           (cgpGlobalMap P.toLocalChartFamily P.zero x) t -
         egpModelComponent P.toLocalChartFamily P.zero i sgn c t (P.edge.coord i x) = 0
       rw [blockRestrict_apply]
-      by_cases hQt : t ∈ cgpQ2Tags P.toLocalChartFamily P.zero
+      by_cases hQt : t ∈ cgpEdgeProjectionTags P.toLocalChartFamily P.zero
       · simp only [hQt, ↓reduceIte]
         rcases (htag t).2 hl with hxs | hQ'
         · exact (unlisted_tag P.toLocalChartFamily P.zero i sgn c t hl hxs 0).1
@@ -403,11 +403,11 @@ theorem edgeGraph_point
       · simp only [hQt, ↓reduceIte, smul_zero, hcomp0 t hl]
         simp
   · intro w hw
-    have hfun : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) =
-        fun y => blockRestrict (cgpQ2Tags P.toLocalChartFamily P.zero)
+    have hfun : cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) =
+        fun y => blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
           (cgpGlobalMap P.toLocalChartFamily P.zero y) := rfl
     have hD := mvfderiv_continuousLinearMap_comp_apply (I := 𝓘(ℝ, E3))
-      (blockRestrict (cgpQ2Tags P.toLocalChartFamily P.zero))
+      (blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero))
       (f := cgpGlobalMap P.toLocalChartFamily P.zero) hF w
     rw [hfun]
     have hcompD : ∀ t, mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w t =
@@ -433,7 +433,7 @@ theorem edgeGraph_point
       have hl : ¬ egpModelListed P.toLocalChartFamily P.zero i t := fun h =>
         htS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
       rw [PiLp.sub_apply, PiLp.smul_apply, blockRestrict_apply, hΦD t]
-      by_cases hQt : t ∈ cgpQ2Tags P.toLocalChartFamily P.zero
+      by_cases hQt : t ∈ cgpEdgeProjectionTags P.toLocalChartFamily P.zero
       · simp only [hQt, ↓reduceIte]
         rw [hcompD t]
         rcases (htag t).2 hl with hxs | hQ'

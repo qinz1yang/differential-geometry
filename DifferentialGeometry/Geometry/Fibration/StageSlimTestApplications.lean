@@ -64,12 +64,12 @@ theorem slim_test {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
-        ∃ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
             Module.finrank ℝ (plane x) = gafStageDim 2 ∧
               plane x ≤ gafStageQ P.toLocalChartFamily P.zero 2) ∧
-          (∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+          (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
               cgpProjMap P.toLocalChartFamily P.zero
                 (gafStageTags P.toLocalChartFamily P.zero 2) (sel x) = x) →
@@ -77,17 +77,17 @@ theorem slim_test {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
               hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 2 ∩
                   ball x (sg * ρ (sel x) / Γ))
                 ((AffineSubspace.mk' x (plane x) :
-                    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) ∧
           ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
             ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
-            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
+            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
               x →
             let Pq := (plane x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
             Function.Surjective Pq ∧
             (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                (cgpQ3Tags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+                (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
               eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
             (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
               1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
@@ -97,7 +97,7 @@ theorem slim_test {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
   exact h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P.toLocalChartPacketsRVZ
+    P.toLocalChartAtlasWithSlimValueAndZeroShell
 
 theorem slim_stage (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ), 0 < θ 2 ∧
@@ -117,11 +117,11 @@ theorem slim_stage (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
             0 < σs → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 →
             0 < ζ → ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
             εr < θs / (100 * (1000000 * Δ)) → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
-            ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+            ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
               cgpProjMap P.toLocalChartFamily P.zero
                 (gafStageTags P.toLocalChartFamily P.zero 2) (sel x) = x) →
-            ∃ W : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+            ∃ W : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
               W ⊆ ⋃ q ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
                 ball q (Ξ 2 Γ * (sg * ρ (sel q))) ∧
               ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,

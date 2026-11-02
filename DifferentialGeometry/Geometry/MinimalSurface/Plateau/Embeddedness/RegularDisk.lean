@@ -257,7 +257,7 @@ private theorem morrey_regular_collision_graph_germs_of_no_transverse
     obtain ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
       hdisj, he₁, he₂, hei₁, hei₂, hOo, haO, hOsub, hh₁, hh₂, hw, _,
       A, beta, c, hA, hbeta, hc, hpde⟩ :=
-      CuspIncompressibility.ConsumerAudit.morrey_regular_collision_elliptic_height_difference
+      CuspIncompressibility.morrey_regular_collision_elliptic_height_difference
         hu hd3 ha hb hab hvalue hDa hDb (hNoTransverse a ha b hb hab hvalue hDa hDb)
   let h₁ : ℂ → ℝ := fun y => Q N (X (e₁.symm y) - X a)
   let h₂ : ℂ → ℝ := fun y => Q N (X (e₂.symm y) - X a)

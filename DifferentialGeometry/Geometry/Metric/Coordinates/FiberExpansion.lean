@@ -13,7 +13,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-theorem gON_expand (g : SmoothRiemannianMetric I M) (x : M)
+theorem eq_sum_inner_smul_of_orthonormal (g : SmoothRiemannianMetric I M) (x : M)
     {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
     (e : ι → TangentSpace I x)
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)

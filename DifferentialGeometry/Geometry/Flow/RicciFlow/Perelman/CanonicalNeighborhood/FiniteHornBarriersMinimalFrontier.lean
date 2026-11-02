@@ -24,9 +24,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.sigmaCompact
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+theorem not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -69,7 +69,7 @@ theorem not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric I3 W} (H : 
   linarith
 
 omit [SigmaCompactSpace W] in
-theorem finite_horn_barriers_of_neckEndScale {g : SmoothRiemannianMetric I3 W}
+theorem finite_horn_barriers_of_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : FiniteHorn g) (_endData : EndGeometry H) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -78,19 +78,19 @@ theorem finite_horn_barriers_of_neckEndScale {g : SmoothRiemannianMetric I3 W}
     (hscale : NeckEndScale g H ray d) : Nonempty (HornBarriers H ray d) :=
   nonempty_hornBarriers_of_neckEndScale g H ray d hd hzero hlarge hscale
 
-theorem boundedAtDistanceShell_of_terminalDerivativeBoundProducer
+theorem boundedAtDistanceShell_of_terminalDerivativeBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : TerminalDerivativeBoundProducer.{u} kappa sigma Phi) :
+    (h : TerminalDerivativeBoundShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi := by
   obtain ⟨e, he, hb⟩ := h
-  obtain ⟨e', he', hb'⟩ := bounded_curvature_at_distance_of_terminalDerivativeBoundProducer
+  obtain ⟨e', he', hb'⟩ := bounded_curvature_at_distance_of_terminalDerivativeBoundShell
     ⟨e, he, fun eps' hp' hle' X' => hb eps' hp' hle' X'⟩
   exact ⟨e', he', fun eps hp hle X => (hb' eps hp hle X).1⟩
 
-theorem finite_horn_construction_of_terminalDerivativeBoundProducer
+theorem finite_horn_construction_of_terminalDerivativeBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
-    (h : TerminalDerivativeBoundProducer.{u} kappa sigma Phi) :
+    (h : TerminalDerivativeBoundShell.{u} kappa sigma Phi) :
     ∃ alphaMax collarMin : ℝ, 0 < alphaMax ∧ alphaMax < 1 / 11 ∧ 0 < collarMin ∧
       ∀ alpha : ℝ, 0 < alpha → alpha ≤ alphaMax → ∀ collar : ℝ, collarMin ≤ collar →
         ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -98,7 +98,7 @@ theorem finite_horn_construction_of_terminalDerivativeBoundProducer
             FiniteControlledRadius X → ∃ H : RealizedFiniteHorn X.toFlowSequence,
               H.horn.neckPrecision = alpha ∧ collar ≤ H.horn.collarDepth :=
   finite_horn_construction_of_boundedAtDistanceShell hkappa hsigma hPhi
-    (boundedAtDistanceShell_of_terminalDerivativeBoundProducer h)
+    (boundedAtDistanceShell_of_terminalDerivativeBoundShell h)
 
 theorem not_nonempty_finiteControlledRadius_of_boundedAtDistance
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)

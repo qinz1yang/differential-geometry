@@ -20,17 +20,17 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 universe u
 
 private theorem curvatureOperatorLowerBoundAt_mono_three {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) (x : M)
-    (A : algebraicCurvatureTensorSubmodule (I := I3) (M := M) x) {K K' : ℝ}
-    (h : curvatureOperatorLowerBoundAt (I := I3) g x A K) (hK : K ≤ K') :
-    curvatureOperatorLowerBoundAt (I := I3) g x A K' := by
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M)
+    (A : algebraicCurvatureTensorSubmodule (I := ThreeSpaceModel) (M := M) x) {K K' : ℝ}
+    (h : curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) g x A K) (hK : K ≤ K') :
+    curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) g x A K' := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I3) g x hdim
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) g x hdim
   exact (DimensionThree.curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
-      (I := I3) g basis horth).mpr
+      (I := ThreeSpaceModel) g basis horth).mpr
     (((DimensionThree.curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
-      (I := I3) g basis horth).mp h).trans hK)
+      (I := ThreeSpaceModel) g basis horth).mp h).trans hK)
 
 private theorem rescalePinchingFunction_antitone_scale {Phi : ℝ → ℝ}
     (hPhi : Perelman.AdmissiblePinchingFunction Phi) {A₀ A : ℝ} (hA₀ : 0 < A₀)
@@ -219,7 +219,7 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
       ∀ v ∈ Icc a' b', ∀ y, Perelman.FlowMetricBall.rmNormSq S3 v y ≤ K := by
     intro a' b' _ hsub
     obtain ⟨K, _, hK⟩ := exists_curvature_bound_on_carrier_interval_of_isSolutionOn
-      (I := I3) (M := U) S3 hS3 hsub
+      (I := ThreeSpaceModel) (M := U) S3 hS3 hsub
     refine ⟨K, fun v hv y => ?_⟩
     have h := hK v hv y
     simpa only [Perelman.FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply,
@@ -227,7 +227,7 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
   have hhyp : ClosedModelHypotheses S3 kappa' 1
       (Perelman.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) :=
     { isSolution := hS3
-      complete := fun v _ => RiemannianMetricComplete.of_compact (I := I3) (M := U)
+      complete := fun v _ => RiemannianMetricComplete.of_compact (I := ThreeSpaceModel) (M := U)
         (S3.base.metric v)
       curvature := hcurv
       pinching := hpin3

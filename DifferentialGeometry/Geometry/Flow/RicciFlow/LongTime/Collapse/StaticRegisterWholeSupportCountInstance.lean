@@ -38,9 +38,9 @@ theorem exists_partialClosedThresholdValidityRows_wholeCounts (K : ℕ) (hK : 10
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       ∀ (R : ClosedStaticRegister (earlyDataShared K) T) (δ εr Λz : ℝ) (m : ℕ)
         (M : ClosedModel (Wseq m) (gseq m)) (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (i : M.X),
-        (tcp01CircleList F.family.toLocalChartFamily i).ncard +
-            (tcp01EdgeList F.family.toLocalChartFamily i).ncard +
-            (tcp01SlimList F.family.toLocalChartFamily i).ncard +
+        (circleSupportCentres F.family.toLocalChartFamily i).ncard +
+            (edgeSupportCentres F.family.toLocalChartFamily i).ncard +
+            (slimSupportCentres F.family.toLocalChartFamily i).ncard +
             (zeroMeetingList F.family.zero i 10).ncard ≤ (earlyDataShared K).N := by
   obtain ⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hC⟩ := earlyDataShared_fields K
   obtain ⟨T, hTU, hH, hlc, hfam, hsc, hrows⟩ :=

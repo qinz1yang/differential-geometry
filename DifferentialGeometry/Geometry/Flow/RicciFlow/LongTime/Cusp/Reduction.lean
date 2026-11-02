@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.A08ReductionCoreMY
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CanonicalMetricAgreeMY
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExteriorDiskOpenSubset
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CanonicalMetricAgreement
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
 import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.SpanningDiskRegularity
 import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaHCAT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaComparison
 
 set_option autoImplicit false
 noncomputable section

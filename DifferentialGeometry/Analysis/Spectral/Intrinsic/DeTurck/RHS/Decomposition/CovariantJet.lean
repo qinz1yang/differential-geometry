@@ -90,7 +90,7 @@ theorem rhsDecompositionTop_joint
       (δ := δ) (δ' := δ) := by
   have hRic0 :=
     riemannPalatiniDecompositionC2Family_covariantJetJointSmoothness
-      (I := I) (M := M) g T hδ hδZ ricciDecompositionQA ricciDecompositionQB
+      (I := I) (M := M) g T hδ hδZ ricciDecompositionPermutations ricciDecompositionPairedPermutations
   have hRic := covariantJetJoint_smul (I := I) (M := M) g (2 : ℝ) _ hRic0
   have hLie := lieDecomposition2_joint (I := I) (M := M) g T hδ_lt hδ hδZ
   have hDecomposition := covariantJetJoint_add (I := I) (M := M) g _ _ hRic hLie

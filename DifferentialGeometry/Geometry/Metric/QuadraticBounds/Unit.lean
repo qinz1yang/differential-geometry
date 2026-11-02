@@ -237,11 +237,11 @@ theorem metricUnit_quadCont
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) 2) :
     Continuous (fun p : MetricUnitTangent (I := I) (M := M) g =>
-      quad02 (I := I) (M := M)
+      tensorQuadraticForm (I := I) (M := M)
         (A (MetricUnitTangent.base (I := I) (M := M) p))
         (MetricUnitTangent.vec (I := I) (M := M) p)) := by
   change Continuous (fun p : {p : TangentBundle I M //
-    g.inner p.proj p.2 p.2 = 1} => quad02 (I := I) (M := M) (A p.1.proj) p.1.2)
+    g.inner p.proj p.2 p.2 = 1} => tensorQuadraticForm (I := I) (M := M) (A p.1.proj) p.1.2)
   convert
     (DifferentialGeometry.Geometry.continuous_quad02_tangentBundle
       (I := I) (M := M) A).comp continuous_subtype_val using 1

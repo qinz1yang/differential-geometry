@@ -35,7 +35,7 @@ def planeSwap : WithLp 2 (ℝ × ℝ) ≃ᵢ WithLp 2 (ℝ × ℝ) where
     simp only [WithLp.toLp_fst, WithLp.toLp_snd]
     ring_nf
 
-theorem planeSwap_KA5_apply_fst (z : WithLp 2 (ℝ × ℝ)) : (planeSwap z).fst = z.snd := rfl
+theorem planeSwap_apply_fst (z : WithLp 2 (ℝ × ℝ)) : (planeSwap z).fst = z.snd := rfl
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
@@ -188,22 +188,22 @@ theorem EdgeFamily.collar_height
       exact h1c
 
 local instance instMetricN_TCP04_KA5
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP04_KA5
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP04_KA5
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem height_component_saturation
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i)) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 5) (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) {t hh : X → ℝ}
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
@@ -276,7 +276,7 @@ theorem height_component_saturation
   exact ⟨w₀, hw₀, by linarith only [hown, hγ0], by linarith only [href, hγc, hE0]⟩
 
 theorem height_derivative_comparison
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i)) (hγc : 0 < γc)
     (hγc1 : γc ≤ 1 / 5) (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) {t hh : X → ℝ}
     (hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) t x)
@@ -401,7 +401,7 @@ theorem height_derivative_comparison
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
 theorem height_value
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 < θ) {t : X → ℝ}
     (A : ℝ² →L[ℝ] ℝ¹)
     (hdiff : ∀ z ∈ ball i (10 * ρ i), MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) t z)
@@ -464,7 +464,7 @@ theorem height_value
     _ = θ / 2 := by field_simp; ring
 
 theorem high
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hγ : γ ≤ θ ^ 2 / 100000) (hγc : 0 < γc) (hγcθ : γc ≤ θ ^ 2 / 100000)
     (hβ2 : β 2 ≤ θ ^ 2 / 200000) {t hh : X → ℝ}
@@ -559,7 +559,7 @@ theorem height_raw_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-      (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
         V),
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → βc ≤ ηc → σ⁻¹ ≤ Lmax →
       ∀ i, i ∈ P.circle.centres → ∀ hh : X → ℝ,
@@ -588,7 +588,7 @@ theorem height_raw_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν
   have hmain := hal z hz
   rw [hφ z, hφ i, div_self hri.ne', one_smul, one_smul, sub_right_comm, single_zero_sub]
     at hmain
-  rw [circleRaw_KA3_eq P hi]
+  rw [circleRaw_eq_fst_split P hi]
   exact hmain
 
 theorem height_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
@@ -598,7 +598,7 @@ theorem height_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-      (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
         V),
       0 ≤ Λ → 1200 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -642,7 +642,7 @@ theorem height_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 
   obtain ⟨q', hq'D, hq'⟩ := mem_closure_iff.mp hqt _ isOpen_ball hqD
   obtain ⟨-, hq'j, hq'η, hq't⟩ := P.edge.mem_of_cutoff_ne_zero hΔ0 hq'
   obtain ⟨-, -, -, hedge, -, -⟩ :=
-    input_packet P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
+    localChartFamily_support_bounds P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
   obtain ⟨hratio, hdist, hsub1, -, -⟩ := hedge j hj ⟨q, hqt, hqD⟩
   have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith only [hΛ, hLΛ, hΔ]
   have hnear : infDist i ({j} : Set X) ≤ 30 * Δ * ρ i := by

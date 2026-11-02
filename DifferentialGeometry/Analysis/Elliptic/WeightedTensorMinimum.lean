@@ -34,20 +34,20 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
       A y (vec2 (I := I) u w) = A y (vec2 (I := I) w u))
     (hmin : ∀ y : M, ∀ w : TangentSpace I y,
       g.inner y w w = 1 →
-        quad02 (I := I) (M := M) (A x) v ≤
-          quad02 (I := I) (M := M) (A y) w) :
-    0 ≤ quad02 (I := I) (M := M)
+        tensorQuadraticForm (I := I) (M := M) (A x) v ≤
+          tensorQuadraticForm (I := I) (M := M) (A y) w) :
+    0 ≤ tensorQuadraticForm (I := I) (M := M)
       (weightedRoughLaplacian0S (I := I) g f A x) v := by
   classical
-  let κ : Real := quad02 (I := I) (M := M) (A x) v
+  let κ : Real := tensorQuadraticForm (I := I) (M := M) (A x) v
   let metric := metricTensorField (I := I) g
   let B := A - κ • metric
   have hBpsd : ∀ y : M, ∀ w : TangentSpace I y,
-      0 ≤ quad02 (I := I) (M := M) (B y) w := by
+      0 ≤ tensorQuadraticForm (I := I) (M := M) (B y) w := by
     intro y w
     by_cases hw : w = 0
     · subst hw
-      have hzero : quad02 (I := I) (M := M) (B y) (0 : TangentSpace I y) = 0 := by
+      have hzero : tensorQuadraticForm (I := I) (M := M) (B y) (0 : TangentSpace I y) = 0 := by
         with_unfolding_all exact (B y).map_coord_zero (0 : Fin 2) rfl
       rw [hzero]
     · have hrpos : 0 < g.inner y w w := g.pos y w hw
@@ -61,26 +61,26 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
         rw [hu_def, metric_smul2]
         field_simp [hrne]
         linarith [hrr]
-      have hκu : κ ≤ quad02 (I := I) (M := M) (A y) u :=
+      have hκu : κ ≤ tensorQuadraticForm (I := I) (M := M) (A y) u :=
         hmin y u huunit
       have hwu : r • u = w := by
         simp [hu_def, hrne]
-      have hAw : quad02 (I := I) (M := M) (A y) w =
-          r * r * quad02 (I := I) (M := M) (A y) u := by
+      have hAw : tensorQuadraticForm (I := I) (M := M) (A y) w =
+          r * r * tensorQuadraticForm (I := I) (M := M) (A y) u := by
         rw [← hwu, tensor02_smul2]
       have hmul := mul_le_mul_of_nonneg_right hκu
         (by positivity : (0 : Real) ≤ r * r)
       change 0 ≤
-        quad02 (I := I) (M := M) (A y) w - κ * g.inner y w w
+        tensorQuadraticForm (I := I) (M := M) (A y) w - κ * g.inner y w w
       rw [hAw, ← hrr]
       nlinarith
-  have hBnull : quad02 (I := I) (M := M) (B x) v = 0 := by
-    change quad02 (I := I) (M := M) (A x) v - κ * g.inner x v v = 0
+  have hBnull : tensorQuadraticForm (I := I) (M := M) (B x) v = 0 := by
+    change tensorQuadraticForm (I := I) (M := M) (A x) v - κ * g.inner x v v = 0
     rw [hvunit]
     simp [κ]
   have hBsym : ∀ y : M, ∀ u w : TangentSpace I y,
-      eval02 (I := I) (M := M) (B y) u w =
-        eval02 (I := I) (M := M) (B y) w u := by
+      tensorBilinearEval (I := I) (M := M) (B y) u w =
+        tensorBilinearEval (I := I) (M := M) (B y) w u := by
     intro y u w
     change A y (vec2 (I := I) u w) - κ * g.inner y u w =
       A y (vec2 (I := I) w u) - κ * g.inner y w u
@@ -88,13 +88,13 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
   have hkerL : ∀ w : TangentSpace I x,
       B x (vec2 (I := I) v w) = 0 := by
     intro w
-    change eval02 (I := I) (M := M) (B x) v w = 0
+    change tensorBilinearEval (I := I) (M := M) (B x) v w = 0
     exact psd_null_left (I := I) (M := M) (B x) (hBsym x)
       (hBpsd x) hBnull w
   have hkerR : ∀ w : TangentSpace I x,
       B x (vec2 (I := I) w v) = 0 := by
     intro w
-    change eval02 (I := I) (M := M) (B x) w v = 0
+    change tensorBilinearEval (I := I) (M := M) (B x) w v = 0
     exact psd_null_right (I := I) (M := M) (B x) (hBsym x)
       (hBpsd x) hBnull w
   let cov := LeviCivita (I := I) g
@@ -115,12 +115,12 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
       (I := I) (M := M) B Slots
     simpa [phi, Slots, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hraw
   have hphix : phi x = 0 := by
-    simpa [phi, hV, quad02, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hBnull
+    simpa [phi, hV, tensorQuadraticForm, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hBnull
   have hlocalmin : IsLocalMin phi x := by
     refine Filter.Eventually.of_forall ?_
     intro y
     rw [hphix]
-    simpa [phi, quad02, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hBpsd y (V y)
+    simpa [phi, tensorQuadraticForm, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hBpsd y (V y)
   let du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) 1 := duSec (I := I) phi hphi
   let Hess : (y : M) →
@@ -184,10 +184,10 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
       (by simpa [phi, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hphideriv)
       (fun _ => hcovV X)
     simpa [hX, phi, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hz
-  have hweightedB : 0 ≤ quad02 (I := I) (M := M)
+  have hweightedB : 0 ≤ tensorQuadraticForm (I := I) (M := M)
       (weightedRoughLaplacian0S (I := I) g f B x) v := by
     rw [weightedRoughLaplacian0S]
-    unfold quad02
+    unfold tensorQuadraticForm
     rw [Tensor0SSpace.sub_apply, roughLap0STensor_apply,
       tensor0S_curry_apply_cons]
     rw [show (fun _ : Fin 2 => v) = vec2 (I := I) v v by

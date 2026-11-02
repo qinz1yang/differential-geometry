@@ -197,7 +197,7 @@ theorem capWindow_trace_localDt :
       1 ≤ a₀ * ((records j hj).static b).neck.scale →
     |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤
         (Ctime₀ : ℝ) * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace I3 y,
+      ∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
           (Ctime₀ : ℝ) * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.base.metric t).inner y v v) := by

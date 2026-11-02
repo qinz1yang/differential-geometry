@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainCircleCover
-import DifferentialGeometry.Geometry.Fibration.StageChainZeroExclusionM1
+import DifferentialGeometry.Geometry.Fibration.ZeroBallExclusion
 
 set_option autoImplicit false
 
@@ -27,11 +27,11 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
 theorem not_mem_zero_stratum_of_mem_remainder
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) {q : X}
+      V vs ζ Λz} (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) {q : X}
     (hq : q ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
       zspDomain P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) :
     q ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0 := by
@@ -48,13 +48,13 @@ theorem not_mem_zero_stratum_of_mem_remainder
     nlinarith
   linarith
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 theorem remainder_subset_X₁ {cadj : ℝ}
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ)
+      V vs ζ Λz} (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ)
     (hγ1 : γ ≤ 3 / 4) {M₂ A : Set X}
     (hzero : ∀ x ∈ M₂, x ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0)
     (hS : ∀ x ∈ M₂, ∀ k (hk : k ∈ P.slim.centres), dist x k < 9 * Δ * ρ k →
@@ -62,16 +62,16 @@ theorem remainder_subset_X₁ {cadj : ℝ}
     (hA : M₂ ∩ ({x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily
         P.zero (C.toChain.E x)) / C.toChain.scale x < 4 * Δ} ∩
       {x | ∃ k : P.toLocalChartFamily.edge.finite_centres.toFinset,
-        blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl k))) (C.toChain.E x) = ρ k.1 ∧
-        ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl k))) (C.toChain.E x)‖ < 4 * Δ * ρ k.1}) ⊆ A) :
     M₂ \ Subtype.val '' interior (Subtype.val ⁻¹' A : Set M₂) ⊆
       {x | (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x) ∈
-        C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets} := by
+        C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas} := by
   obtain ⟨-, hΔ1, -, -, -, -, -, -, hσs0, hσs1, -⟩ := C.toChain.std
   rintro x ⟨hxM, hxA⟩
-  rcases C.toGaf02ChainE.coverage_by_zero_circle_slim_or_interior hσc x with h0 | ⟨j, hj, hx⟩ | ⟨j, hj, hx⟩ | hint
+  rcases C.toStageChainWithPlanes.coverage_by_zero_circle_slim_or_interior hσc x with h0 | ⟨j, hj, hx⟩ | ⟨j, hj, hx⟩ | hint
   · exact absurd h0 (hzero x hxM)
   · exact C.circle_ball_mem_X₁ hγ hγ1 ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ hx
   · exfalso
@@ -95,6 +95,6 @@ theorem remainder_subset_X₁ {cadj : ℝ}
     rintro y ⟨hy, hyM⟩
     exact hA ⟨hyM, interior_subset hy⟩
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

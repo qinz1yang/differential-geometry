@@ -119,7 +119,7 @@ def d1DuhamelConst (v : V) (K : ℝ≥0) : ℝ :=
   ‖v‖ * (K : ℝ) * heatC1 V
 
 def d1DuhamelMajor (v : V) (K : ℝ≥0) (t s : ℝ) : ℝ :=
-  d1DuhamelConst v K * heatScale12 (t - s)
+  d1DuhamelConst v K * heatScaleHalfInv (t - s)
 
 omit [Nontrivial V] in
 theorem d1DuhamelMajor_intble {t : ℝ} (v : V) (K : ℝ≥0) :
@@ -131,7 +131,7 @@ theorem d1DuhamelMajor_int {t : ℝ} (v : V) (K : ℝ≥0) :
     ∫ s : ℝ in 0..t, d1DuhamelMajor v K t s =
       d1DuhamelConst v K * (2 * t ^ (1 / 2 : ℝ)) := by
   unfold d1DuhamelMajor
-  rw [intervalIntegral.integral_const_mul, timeScale12_int]
+  rw [intervalIntegral.integral_const_mul, intervalIntegral_heatScaleHalfInv_comp_sub]
 
 def heatD1Duhamel (t : ℝ) (v : V)
     (f : ℝ → BoundedContinuousFunction V F) (x : V) : F :=
@@ -166,7 +166,7 @@ theorem heatD1Duhamel_int {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
     _ ≤ (‖v‖ * (heatScale (t - s))⁻¹ * heatC1 V) * (K : ℝ) :=
       mul_le_mul_of_nonneg_left (hf s ⟨hs.1.le, hs.2⟩) hcoef
     _ = d1DuhamelMajor v K t s := by
-      rw [← heatScale12_eq hpos]
+      rw [← heatScaleHalfInv_eq hpos]
       unfold d1DuhamelMajor d1DuhamelConst
       ring
 
@@ -203,7 +203,7 @@ theorem heatD1Duhamel_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
             (K : ℝ) :=
           mul_le_mul_of_nonneg_left (hf s ⟨hs.1.le, hs.2.le⟩) hcoef
         _ = d1DuhamelMajor v K t s := by
-          rw [← heatScale12_eq hpos]
+          rw [← heatScaleHalfInv_eq hpos]
           unfold d1DuhamelMajor d1DuhamelConst
           ring
     _ = d1DuhamelConst v K * (2 * t ^ (1 / 2 : ℝ)) :=

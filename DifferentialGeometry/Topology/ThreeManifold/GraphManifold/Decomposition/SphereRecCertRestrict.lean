@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleBallVertex
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrantProducer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
 
 set_option autoImplicit false
 
@@ -13,10 +13,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskCharts_ASMSPH2R : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance closedCellDiskChartedSpaceRestriction : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmooth_ASMSPH2R : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance closedCellDiskIsManifoldRestriction : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 section OfMap

@@ -19,10 +19,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem nonempty_positiveComponent_of_ball_cap_cover
-    {K : Set M} (B : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+    {K : Set M} (B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (hB : Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source)
     (cap : CapCore K)
     (hcover : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪ K = univ) :
@@ -97,10 +97,10 @@ theorem isPoincareStandard_of_positiveComponent
       (isPoincareStandard_of_antipodal_presentation
         pr.quotient pr.isLocalDiffeomorph pr.onto pr.fibers)
 
-variable [IsManifold I3 ∞ M] [T2Space M]
+variable [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem isPoincareStandard_of_ball_cap_cover_generic
-    {K : Set M} (B : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+    {K : Set M} (B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (hB : Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source)
     (cap : CapCore K)
     (hcover : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪ K = univ) :

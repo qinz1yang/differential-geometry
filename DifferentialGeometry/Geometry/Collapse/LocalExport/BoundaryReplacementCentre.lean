@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
 
 set_option autoImplicit false
 
@@ -79,17 +79,17 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricNOn
-    (P : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
+    (P : LocalChartFamilyWithZeroModelsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
       U₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNOn
-    (P : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
+    (P : LocalChartFamilyWithZeroModelsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
       U₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCOn
-    (P : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
+    (P : LocalChartFamilyWithZeroModelsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
       U₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -97,7 +97,7 @@ theorem EdgeFamilyOn.coord_self
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
     (hj : j ∈ F.centres) : F.coord j j = 0 := by
   obtain ⟨Y, mY, q, f, h0, -⟩ := F.exists_split hj
-  rw [F.coord_BAUGA_of_mem hj]
+  rw [F.coord_eq_coordOfMem_of_mem hj]
   exact h0
 
 theorem EdgeFamilyOn.coord_lipschitz
@@ -109,7 +109,7 @@ theorem EdgeFamilyOn.coord_lipschitz
       max (1 + σc) 0 / ρ j * dist y z := by
     rw [Real.coe_toNNReal']
     field_simp
-  rw [F.coord_BAUGA_of_mem hj]
+  rw [F.coord_eq_coordOfMem_of_mem hj]
   unfold Collapse.EdgeFamilyOn.coordOfMem
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -130,7 +130,7 @@ theorem SlimCentreOn.coord_self {β₁ : ℝ} {j : X}
     (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : S.coord j = 0 := by
   have hr := hρ j
   unfold Collapse.SlimCentreOn.coord
-  let P := S.packet
+  let P := S.zeroLevelChart
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
@@ -151,7 +151,7 @@ theorem SlimCentreOn.abs_coord_sub_le {β₁ : ℝ} {j : X}
     calc |S.coord y - S.coord z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) := h'
       _ = (1 + σs) * (ρ j)⁻¹ * dist y z := by ring
   unfold Collapse.SlimCentreOn.coord
-  let P := S.packet
+  let P := S.zeroLevelChart
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
@@ -165,8 +165,8 @@ theorem SlimCentreOn.abs_coord_sub_le {β₁ : ℝ} {j : X}
   rw [hK, Real.dist_eq] at h
   exact h
 
-theorem LocalPacketsOn.zero_exclusion
-    (P : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
+theorem LocalChartFamilyWithZeroModelsOn.zero_exclusion
+    (P : LocalChartFamilyWithZeroModelsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁
       U₂) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hT : 1000 * Δ ≤ T)
     {p q : X} (hpU : p ∈ U₁) (hp : p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0)
     (hqp : dist q p < 6 * Δ * ρ p) :
@@ -223,8 +223,8 @@ theorem ChartFamilyOn.slim_exclusion
     hΔ hΛ hΔΛ hσs1 (hρ k) hscale
     (hsub (mem_ball_self (mul_pos hΔ (hρ p)))) hqp (dist_triangle q p k) hcoord dist_nonneg⟩
 
-theorem LocalPacketsOnBFR.edgeB_centre_stratum_one
-    (F : LocalPacketsOnBFR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+theorem LocalChartFamilyWithRankBoundOn.edgeB_centre_stratum_one
+    (F : LocalChartFamilyWithRankBoundOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) (hb : b < 1 / 1000000) (hs : s < 1 / 1000000)
     (hβ2 : β 2 < 1 / 1000000) {j : X} (hj : j ∈ F.edgeB.centres)
     (h0 : j ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0) :
@@ -237,8 +237,8 @@ theorem LocalPacketsOnBFR.edgeB_centre_stratum_one
   change scaledSplittingRank.{0, 0} ρ hρ β j = 1
   omega
 
-theorem LocalPacketsOnBFR.centre_decision
-    (F : LocalPacketsOnBFR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+theorem LocalChartFamilyWithRankBoundOn.centre_decision
+    (F : LocalChartFamilyWithRankBoundOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100)
     (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hb : b < 1 / 1000000)
     (hs : s < 1 / 1000000) (hβ2 : β 2 < 1 / 1000000) {i : X} (hi : i ∈ F.edgeB.centres) {q : X}
@@ -256,7 +256,7 @@ theorem LocalPacketsOnBFR.centre_decision
   have h0 : i ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0 := by
     intro h0
     obtain ⟨z, hz, -, hqz⟩ :=
-      F.toLocalPacketsOn.zero_exclusion hΔ hΛ hΔΛ hT hiU h0 hqi
+      F.toLocalChartFamilyWithZeroModelsOn.zero_exclusion hΔ hΛ hΔΛ hT hiU h0 hqi
     exact absurd (hZ z hz) (not_le.mpr hqz)
   have h1 := F.edgeB_centre_stratum_one hΔ hb hs hβ2 hi h0
   refine ⟨h1, fun hsl => ?_⟩

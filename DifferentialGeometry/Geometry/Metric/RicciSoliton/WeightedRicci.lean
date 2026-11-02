@@ -819,7 +819,7 @@ private theorem gradientRicciSoliton_roughRicci_component
               (cov gradSection x (basis i))) := by
     simp_rw [hCodazziTerm]
     simp only [Finset.sum_add_distrib]
-  have hNabla20 : Nabla20SRealizesAt (I := I) 2
+  have hNabla20 : SecondNablaRealizesAt (I := I) 2
       (leviCivitaConnectionOfMetric (I := I) g) Ric nablaRic x
       (nabla2Ric x) := by
     constructor
@@ -1022,7 +1022,7 @@ private theorem gradientRicciSoliton_roughRicci_component
       funext q
       fin_cases q <;> rfl
     rw [hvec]
-    simp [oneUp02CompAt,
+    simp [raisedSecondCompAt,
       identityInvMetric, diagonalInvMetric]
   have hRmMapSub (i : Idx) (U V : TangentSpace I x) :
       Rm04 x (vec4 (I := I) (basis i) (basis a) (basis b) (U - V)) =

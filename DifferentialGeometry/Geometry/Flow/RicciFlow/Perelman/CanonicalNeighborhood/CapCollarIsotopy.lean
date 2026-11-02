@@ -15,15 +15,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_isotopy_image_tube_strip
     (cap : LocalCap S eps x t U) :
-    ∃ d : ℝ, 0 < d ∧ d < 1 ∧ ∃ F : ℝ → M ≃ₘ⟮I3, I3⟯ M,
-      ContMDiff (𝓘(ℝ).prod I3) I3 ∞ (fun q : ℝ × M => F q.1 q.2) ∧
-      ContMDiff (𝓘(ℝ).prod I3) I3 ∞ (fun q : ℝ × M => (F q.1).symm q.2) ∧
-      F 0 = Diffeomorph.refl I3 M ∞ ∧
+    ∃ d : ℝ, 0 < d ∧ d < 1 ∧ ∃ F : ℝ → M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M,
+      ContMDiff (𝓘(ℝ).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun q : ℝ × M => F q.1 q.2) ∧
+      ContMDiff (𝓘(ℝ).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun q : ℝ × M => (F q.1).symm q.2) ∧
+      F 0 = Diffeomorph.refl ThreeSpaceModel M ∞ ∧
       (∀ s, F s x = x ∧ (F s).symm x = x) ∧
       (∀ s, F s '' U = U ∧ (F s).symm '' U = U) ∧
       (∀ s ∈ Icc (0 : ℝ) 1,
@@ -91,12 +91,12 @@ theorem LocalCap.exists_isotopy_image_tube_strip
         rw [prodMap_image_prod, image_id, hinterval]
 
 theorem LocalCap.exists_isotopy_with_strict_tube_depth [PreconnectedSpace M]
-    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric I3 M) {r : ℝ}
+    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric ThreeSpaceModel M) {r : ℝ}
     (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ metricDistance g x y) :
-    ∃ F : ℝ → M ≃ₘ⟮I3, I3⟯ M,
-      ContMDiff (𝓘(ℝ).prod I3) I3 ∞ (fun q : ℝ × M => F q.1 q.2) ∧
-      ContMDiff (𝓘(ℝ).prod I3) I3 ∞ (fun q : ℝ × M => (F q.1).symm q.2) ∧
-      F 0 = Diffeomorph.refl I3 M ∞ ∧
+    ∃ F : ℝ → M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M,
+      ContMDiff (𝓘(ℝ).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun q : ℝ × M => F q.1 q.2) ∧
+      ContMDiff (𝓘(ℝ).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun q : ℝ × M => (F q.1).symm q.2) ∧
+      F 0 = Diffeomorph.refl ThreeSpaceModel M ∞ ∧
       (∀ s, F s x = x ∧ (F s).symm x = x) ∧
       (∀ s, F s '' U = U ∧ (F s).symm '' U = U) ∧
       (∀ s ∈ Ioc (0 : ℝ) 1, ∃ r' : ℝ, r < r' ∧

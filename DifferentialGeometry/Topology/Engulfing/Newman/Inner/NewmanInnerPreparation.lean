@@ -16,7 +16,7 @@ variable {E M : Type*} [DecidableEq E] [NormedAddCommGroup E]
 
 structure NewmanInnerGeometry (K L : SimplicialComplex ℝ E) (F : C(K.space, M))
     (X : Set M) (raw : E → EuclideanSpace ℝ (Fin n)) (Y : Set E) (p : ℕ) where
-  gp : FiniteGPFaceModel K raw
+  gp : FiniteGeneralPositionFaceModel K raw
   affine : ∀ s ∈ K.faces, ∃ A : E →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
     EqOn raw A (convexHull ℝ (s : Set E))
   injective : ∀ s ∈ K.faces, InjOn raw (convexHull ℝ (s : Set E))

@@ -1,11 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExitsOfRows74
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomainsFc35
-import DifferentialGeometry.Geometry.Fibration.StageChainEdp02Row
-import DifferentialGeometry.Geometry.Fibration.StageChainEdp03Row
-import DifferentialGeometry.Geometry.Fibration.StageChainFc36Row
-import DifferentialGeometry.Geometry.Fibration.StageChainFc37Row
-import DifferentialGeometry.Geometry.Fibration.StageChainFc38Row
+import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+import DifferentialGeometry.Geometry.Fibration.StageChainZeroDomainExtraction
+import DifferentialGeometry.Geometry.Fibration.EdgeBaseTotal
+import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties
+import DifferentialGeometry.Geometry.Fibration.SlimPieceBundle
+import DifferentialGeometry.Geometry.Fibration.EdgeDiskBundleSublevel
+import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
 
 set_option autoImplicit false
 
@@ -90,32 +90,32 @@ theorem gamma_add_beta_lt
 
 end ClosedStaticRegister
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-  {S : ClosedChainEZRowsSource K R M δ εr Λz}
+  {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
 
-theorem edge_row (S : ClosedChainEZRowsSource K R M δ εr Λz) :
-    type_of% (S.chain.toGaf02ChainE.row R.two_le_Δ) :=
-  S.chain.toGaf02ChainE.row R.two_le_Δ
+theorem edge_row (S : ClosedChainOrientedRowsSource K R M δ εr Λz) :
+    type_of% (S.chain.toStageChainWithPlanes.row R.two_le_Δ) :=
+  S.chain.toStageChainWithPlanes.row R.two_le_Δ
 
-theorem edge_height_row (N : ClosedRowsNumericsAt74 S) :
-    type_of% (S.chain.toGaf02ChainE.edge_height_row R.two_le_Δ
+theorem edge_height_row (N : ClosedRowsNumerics S) :
+    type_of% (S.chain.toStageChainWithPlanes.edge_height_row R.two_le_Δ
       R.stage.c_two_bounds.2.2.1 (R.chain_scale_small N.nb_eq N.cw_eq) R.later.ε_pos.le
       (R.eps_lt N.strategy_below).2 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
       R.qe_le_thousandth_RNUM (R.b_mul_le_RNUM N.strategy_below)
       (R.collar_le N.strategy_below).1 (R.collar_le N.strategy_below).2.1.le
       (R.collar_le N.strategy_below).2.2.le) :=
-  S.chain.toGaf02ChainE.edge_height_row R.two_le_Δ
+  S.chain.toStageChainWithPlanes.edge_height_row R.two_le_Δ
     R.stage.c_two_bounds.2.2.1 (R.chain_scale_small N.nb_eq N.cw_eq) R.later.ε_pos.le
     (R.eps_lt N.strategy_below).2 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
     R.qe_le_thousandth_RNUM (R.b_mul_le_RNUM N.strategy_below)
     (R.collar_le N.strategy_below).1 (R.collar_le N.strategy_below).2.1.le
     (R.collar_le N.strategy_below).2.2.le
 
-theorem edge_disk_bundle_partial_row (N : ClosedRowsNumericsAt74 S) :
+theorem edge_disk_bundle_partial_row (N : ClosedRowsNumerics S) :
     type_of% (S.chain.edge_disk_bundle_partial_row R.two_le_Δ
       R.stage.c_two_bounds.2.2.1 (R.chain_scale_small N.nb_eq N.cw_eq) R.later.ε_pos.le
       (R.eps_lt N.strategy_below).2 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
@@ -129,20 +129,20 @@ theorem edge_disk_bundle_partial_row (N : ClosedRowsNumericsAt74 S) :
     (R.collar_le N.strategy_below).1 (R.collar_le N.strategy_below).2.1.le
     (R.collar_le N.strategy_below).2.2.le
 
-theorem circle_remainder_partial_row (N : ClosedRowsNumericsAt74 S) :
+theorem circle_remainder_partial_row (N : ClosedRowsNumerics S) :
     type_of% (S.chain.circle_remainder_partial_row (R.beta_two_le N.strategy_below)
       (R.gamma_add_beta_lt N.strategy_below) N.eps_lt N.qe_le N.gamma_nonneg N.gamma_le) :=
   S.chain.circle_remainder_partial_row (R.beta_two_le N.strategy_below)
     (R.gamma_add_beta_lt N.strategy_below) N.eps_lt N.qe_le N.gamma_nonneg N.gamma_le
 
-theorem zeroDomain_extraction (N : ClosedRowsNumericsAt74 S) :
-    ∀ k, type_of% (S.chain.toGaf02ChainE.zeroDomain_extraction N.eps_lt N.e_le k) := fun k =>
-  S.chain.toGaf02ChainE.zeroDomain_extraction N.eps_lt N.e_le k
+theorem zeroDomain_extraction (N : ClosedRowsNumerics S) :
+    ∀ k, type_of% (S.chain.toStageChainWithPlanes.zeroDomain_extraction N.eps_lt N.e_le k) := fun k =>
+  S.chain.toStageChainWithPlanes.zeroDomain_extraction N.eps_lt N.e_le k
 
-theorem exists_slimPiece_decomposition (N : ClosedRowsNumericsAt74 S) :
-    type_of% (S.chain.zsp0405_row N.eps_lt) :=
-  S.chain.zsp0405_row N.eps_lt
+theorem exists_slimPiece_decomposition (N : ClosedRowsNumerics S) :
+    type_of% (S.chain.exists_slim_piece_decomposition N.eps_lt) :=
+  S.chain.exists_slim_piece_decomposition N.eps_lt
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

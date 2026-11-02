@@ -377,8 +377,8 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing_of_freshKappa :
               ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
                 (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
   obtain ⟨ε₁, hε₁, hG1⟩ := exists_canonicalCenterFamily_of_not_tracedRegion.{u}
-  obtain ⟨ε₂, hε₂, hW⟩ := hwitC_hderivC_of_hPN_anyPos_le.{u}
-  obtain ⟨ε₃, hε₃, hKap⟩ := hkappaC_R4frame_of_fresh.{u}
+  obtain ⟨ε₂, hε₂, hW⟩ := exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of_dist_le_atHalfDepth.{u}
+  obtain ⟨ε₃, hε₃, hKap⟩ := exists_kappa_volume_lower_bound_of_freshness.{u}
   refine ⟨min (min ε₁ ε₂) ε₃, lt_min (lt_min hε₁ hε₂) hε₃, ?_⟩
   intro P g F ε C1 C2 Ctime pF records hcanF hacc hord hrad hε hεX hεN hεcone hC20 q hanti hδq
     recQ hrecent hfine hTD hsupA hsepWK Cst hsurvive hextend hbcadC Aseed hA T r
@@ -387,9 +387,9 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing_of_freshKappa :
     hrecent (1 / (2 * ((k : ℝ) + 1)))
       (one_div_pos.mpr (mul_pos two_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) one_pos)))
   obtain ⟨Tδ, hTδ0, hTδ⟩ := exists_late_recenter hδq
-  obtain ⟨phi, hphi, hpinK, -⟩ := hpinch_core_of_HIProp F
+  obtain ⟨phi, hphi, hpinK, -⟩ := exists_admissiblePinchingFunction_of_hamiltonIvey F
     (fun n => by
-      obtain ⟨a, ha, h⟩ := exists_initialHI F
+      obtain ⟨a, ha, h⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
       exact ⟨a, ha, fun x => h n x⟩)
     (fun n => ⟨pF, ⟨records n⟩⟩)
   obtain ⟨κA, hκA, Tf, hsupK⟩ := hsupA Aseed hA
@@ -425,7 +425,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing_of_freshKappa :
   have hRc : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     linarith only [h, hcmpL n, hRpos n]
-  have hhK := hK_R4center_of_env F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
+  have hhK := exists_anchored_scalar_bound_of_cutoff_records F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
     hphi hA hκA hsupK ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat
     hts hy' hcross hslab hclose hcompR hcmp hcmpL hgood' hΘ h2R
@@ -508,7 +508,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing_of_freshKappa :
         filter_upwards [hwin' T' hT'] with n hn x _ v hvt hv tr
         have hvw : (1 / 2 : ℝ) ≤ v := by linarith only [hone n, hn, hv]
         have hvj : (v : ℝ) < (K n).time (i n).succ := lt_of_le_of_lt hvt (hslab n).2
-        exact ObservedHistory.curvatureLB_stage_of_eventPinched (K n) (hpinK ind c hc n) v hvw
+        exact ObservedHistory.curvature_operator_lower_bound_of_event_pinched (K n) (hpinK ind c hc n) v hvw
           (i n) hvj _) hε hεX hεN (Cs := 4) (qs := fun n => 4 * R n) (fun _ => le_rfl) hwC (Cq := 4)
     (qcan := fun n => 4 * R n) (fun _ => le_rfl) hdC hhbcadC
   exact false_of_depthExtendable_of_bad hσd hr hRpos (hDE T hT) hbadTR

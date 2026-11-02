@@ -326,7 +326,7 @@ theorem false_of_jointPrefixN_eventRerun8 {η₁ : ℝ}
   have hclosG := hclosG_of_firstExit Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl
     (fun n => (Ho n).toHistory.hpin_rescale (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
-  refine false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_dec hη hε hεW hεX
+  refine false_of_selected_event_interior_late_hamilton_ivey_conditional_kappa_only_no_cap_window_decoupled hη hε hεW hεX
     hεN hεcone hC1 hC2 hCt hC2' hPhi (K := K) (Q := fun n => c n * Qs n)
     (T₀ := fun n => max 1 (T₀g n / c n)) (p := fun n => (p n).rescale (c n) (hc n))
     (pF := fun n => (pF n).rescale (c n) (hc n)) (a₀ := fun n => a₀ n / c n)

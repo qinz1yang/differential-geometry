@@ -36,21 +36,21 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-def StrictWitness (S : SolutionOn (I := I3) (M := M) D)
+def StrictWitness (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (eps kappa : ℝ) (x : M) (t : ℝ) : Prop :=
   ∃ W : WindowedModelWitness eps kappa S x t,
     ∀ a b : ℕ, a + 2 * b ≤ modelOrder eps →
       ∀ s ∈ Set.Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
+        ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
           W.model.basepoint (modelRadius eps),
-          tensor02CovDerivNormWith (I := I3) a (W.comparison.jet b s)
+          tensor02CovDerivNormWith (I := ThreeSpaceModel) a (W.comparison.jet b s)
             (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps
 
 omit [SigmaCompactSpace M] in
-theorem oriented_witness_mono (S : SolutionOn (I := I3) (M := M) D)
+theorem oriented_witness_mono (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1)
     {x : M} {t : ℝ}
@@ -61,7 +61,7 @@ theorem oriented_witness_mono (S : SolutionOn (I := I3) (M := M) D)
   obtain ⟨W, oN, hO⟩ := hw
   exact ⟨W.monoOfRegular hS hde he hreg, oN, hO⟩
 
-theorem strict_model_witness_open (S : SolutionOn (I := I3) (M := M) D)
+theorem strict_model_witness_open (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (hS : IsSolutionOn S) {eps kappa : ℝ}
     (U : Set (M × ℝ)) (hU : IsOpen U)
     (hadmissible : ∀ q ∈ U,
@@ -76,7 +76,7 @@ theorem strict_model_witness_open (S : SolutionOn (I := I3) (M := M) D)
               ∀ s ∈ Set.Icc (-modelDepth eps) 0,
                 ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
                   W.model.basepoint (modelRadius eps),
-                  tensor02CovDerivNormWith (I := I3) a (W.comparison.jet b s)
+                  tensor02CovDerivNormWith (I := ThreeSpaceModel) a (W.comparison.jet b s)
                     (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps} := by
     ext q
     constructor
@@ -99,16 +99,16 @@ theorem witness_of_ancient_extension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   let Fm := subsequenceMaps L.maps A.extension.subseq A.extension.strictMono
   have hzero : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
     simp
-  have hmet : RiemannianMetricComplete (I := I3) (A.extension.solution.base.metric 0) :=
-    ⟨MetricComplete.complete (I := I3) (A.extension.pointed.atTime (I := I3) 0)
+  have hmet : RiemannianMetricComplete (I := ThreeSpaceModel) (A.extension.solution.base.metric 0) :=
+    ⟨MetricComplete.complete (I := ThreeSpaceModel) (A.extension.pointed.atTime (I := ThreeSpaceModel) 0)
       (A.ancient.complete 0 hzero)⟩
   have hab : -modelDepth eps ≤ 0 := neg_nonpos.mpr (inv_nonneg.mpr heps.le)
   have hmem0 : (0 : ℝ) ∈ Set.Icc (-modelDepth eps) 0 := ⟨hab, le_rfl⟩
   have hsub : Set.Icc (-modelDepth eps) 0 ⊆ ancientTimeInterval.carrier :=
     fun s hs => by rw [ancientTimeInterval_carrier]; exact hs.2
-  let Kb := riemannianClosedBallOf (I := I3) (A.extension.solution.base.metric 0)
+  let Kb := riemannianClosedBallOf (I := ThreeSpaceModel) (A.extension.solution.base.metric 0)
     A.extension.pointed.basepoint (modelRadius eps + 1)
-  let Ks := riemannianClosedBallOf (I := I3) (A.extension.solution.base.metric 0)
+  let Ks := riemannianClosedBallOf (I := ThreeSpaceModel) (A.extension.solution.base.metric 0)
     A.extension.pointed.basepoint (modelRadius eps)
   have hKb : IsCompact Kb := RiemannianMetricComplete.closedEBall_isCompact hmet _ _
   have hKs : IsCompact Ks := RiemannianMetricComplete.closedEBall_isCompact hmet _ _
@@ -129,7 +129,7 @@ theorem witness_of_ancient_extension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     filter_upwards [htend.eventually (Filter.eventually_ge_atTop (modelDepth eps / 2))] with i hi
     linarith
   have hcap : ∀ᶠ i in Filter.atTop,
-      riemannianBallOf (I := I3) ((X.term (L.subseq (A.extension.subseq i))).S.base.metric 0)
+      riemannianBallOf (I := ThreeSpaceModel) ((X.term (L.subseq (A.extension.subseq i))).S.base.metric 0)
         (X.term (L.subseq (A.extension.subseq i))).basepoint (modelRadius eps - 1) ⊆
         (Fm.partialDiffeomorph i) '' (Fm.partialDiffeomorph i).source := by
     filter_upwards [A.extension.strictMono.tendsto_atTop.eventually
@@ -197,13 +197,13 @@ theorem witness_of_ancient_extension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   · exact hbigI.2.1
   · exact hbase_eq
   · intro q hq
-    have hq' : q ∈ riemannianClosedBallOf (I := I3)
+    have hq' : q ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
         (rescaledMetric (X.term (L.subseq (A.extension.subseq i))).S 0
           ((X.term (L.subseq (A.extension.subseq i))).S.scalar 0
             (X.term (L.subseq (A.extension.subseq i))).basepoint) hQpos 0)
         (X.term (L.subseq (A.extension.subseq i))).basepoint (modelRadius eps - 1 + eta) :=
       (le_of_lt hq).trans (ENNReal.ofReal_le_ofReal (by linarith))
-    have hq'' : q ∈ riemannianClosedBallOf (I := I3)
+    have hq'' : q ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
         (rescaledMetric (X.term (L.subseq (A.extension.subseq i))).S 0
           ((X.term (L.subseq (A.extension.subseq i))).S.scalar 0
             (X.term (L.subseq (A.extension.subseq i))).basepoint) hQpos 0)
@@ -251,8 +251,8 @@ theorem abstract_model_theorem {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
       failure)
 
 theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle I3 M)] {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    [T2Space (TangentBundle ThreeSpaceModel M)] {T : ℝ} (hT : 0 < T)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ eps : ℝ, 0 < eps → eps < 1 →
       ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ico 0 T → Q0 ≤ S.scalar t x →
@@ -260,17 +260,17 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
   classical
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨kappa₀, hkappa₀, hbelow⟩ :=
-    spatial_no_local_collapsing (I := I3) (M := M) hT S hS hdim (rho := 1) one_pos
+    spatial_no_local_collapsing (I := ThreeSpaceModel) (M := M) hT S hS hdim (rho := 1) one_pos
   obtain ⟨kappa, hkappa, hkeq⟩ : ∃ kappa : ℝ, 0 < kappa ∧ modelNoncollapseFactor * kappa = kappa₀ :=
     ⟨kappa₀ / modelNoncollapseFactor, div_pos hkappa₀ modelNoncollapseFactor_pos,
       mul_div_cancel₀ _ modelNoncollapseFactor_pos.ne'⟩
   refine ⟨kappa, hkappa, fun eps heps heps1 => ?_⟩
   obtain ⟨K, hKpos, hKinit⟩ :=
     DifferentialGeometry.Geometry.Curvature.DimensionThree.exists_curvatureOperatorLowerBoundAt_metricRm04
-      (I := I3) (M := M) (S.base.metric 0) hdim
-  have hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := I3) (S.base.metric 0) x
+      (I := ThreeSpaceModel) (M := M) (S.base.metric 0) hdim
+  have hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) (S.base.metric 0) x
       ⟨S.base.rm04 0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I3) (S.base.metric 0) x⟩ K := by
+        (I := ThreeSpaceModel) (S.base.metric 0) x⟩ K := by
     intro x
     simpa only [SolutionFamily.rm04, metricRm04_apply] using hKinit x
   obtain ⟨Phi0, hPhi0, hPhi0ge⟩ := exists_admissiblePinchingFunction_ge
@@ -293,17 +293,17 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
     abstract_model_theorem (eps := eps) (kappa := kappa) (sigma := sigma) (Phi := Phi')
       heps heps1 hkappa hsigma hPhi'
   obtain ⟨C2, hC2nn, hC2⟩ := exists_curvature_bound_on_carrier_interval_of_isSolutionOn
-    (I := I3) (M := M) S hS (a := 0) (b := T / 2)
+    (I := ThreeSpaceModel) (M := M) S hS (a := 0) (b := T / 2)
     (by intro s hs; exact ⟨hs.1, lt_of_le_of_lt hs.2 (by linarith only [hT])⟩)
   let Msc : ℝ := (3:ℝ) ^ 2 * Real.sqrt C2
   have hMsc : ∀ s ∈ Set.Icc 0 (T / 2), ∀ y : M, S.scalar s y ≤ Msc := by
     intro s hs y
-    have h1 := scalar_abs_le_rm (I := I3) (S.base.metric s) y
-    have h2 : normSq0S (I := I3) (S.base.metric s) y 4
-        (metricRm04At (I := I3) (S.base.metric s) y) ≤ C2 := by
+    have h1 := scalar_abs_le_rm (I := ThreeSpaceModel) (S.base.metric s) y
+    have h2 : normSq0S (I := ThreeSpaceModel) (S.base.metric s) y 4
+        (metricRm04At (I := ThreeSpaceModel) (S.base.metric s) y) ≤ C2 := by
       have h := hC2 s hs y
       simpa only [SolutionOn.family_metric] using h
-    have h3 : Module.finrank ℝ (TangentSpace I3 y) = Module.finrank ℝ ThreeSpace := rfl
+    have h3 : Module.finrank ℝ (TangentSpace ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
     rw [h3, hdim] at h1
     refine le_trans (le_abs_self _) (le_trans h1 ?_)
     refine mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt h2) (by positivity)
@@ -334,26 +334,26 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
   have hT3sub : Set.Icc 0 T3 ⊆ (RealTimeInterval.closedOpen 0 T hT).carrier := by
     intro s hs
     exact ⟨hs.1, lt_of_le_of_lt hs.2 hT3lt⟩
-  have himpinch : PhiAlmostNonnegative (I := I3) (M := M) S (Set.Icc 0 T3) Phi := by
-    have hprop := curvatureOperatorRegionPropagationOn_of_initial_lower_bound (I := I3) (M := M)
+  have himpinch : PhiAlmostNonnegative (I := ThreeSpaceModel) (M := M) S (Set.Icc 0 T3) Phi := by
+    have hprop := curvatureOperatorRegionPropagationOn_of_initial_lower_bound (I := ThreeSpaceModel) (M := M)
       S hS hT3nn hKpos (by simpa using hT3sub)
       (by intro s hs; exact ⟨hs.1, by linarith only [hs.2, hT3lt]⟩) hdim hinit
     intro t' ht' y
     obtain ⟨basis, horth, _⟩ := hprop t' (by simpa using ht') y
-    have hbound : -leastCurvatureOperatorEigenvalueAt (I := I3) (S.base.metric t') y
+    have hbound : -leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel) (S.base.metric t') y
         ⟨S.base.rm04 t' y, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I3) (S.base.metric t') y⟩ ≤ hamiltonIveyPinchingBound K (S.scalar t' y) := by
+          (I := ThreeSpaceModel) (S.base.metric t') y⟩ ≤ hamiltonIveyPinchingBound K (S.scalar t' y) := by
       refine le_csInf ⟨1 * max (S.scalar t' y) 0 + 2 * 1 * K * Real.exp (2 + (2 * (1:ℝ))⁻¹),
         1, one_pos, rfl⟩ ?_
       rintro a ⟨d, hd, rfl⟩
       have hmain := hamilton_ivey_asymptotic_pinching_of_curvatureOperatorRegionPropagationOn
-        (I := I3) (M := M) S hKpos hd hprop t' (by simpa using ht') y
-      have hpinch : -leastCurvatureOperatorEigenvalueAt (I := I3) (S.base.metric t') y
+        (I := ThreeSpaceModel) (M := M) S hKpos hd hprop t' (by simpa using ht') y
+      have hpinch : -leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel) (S.base.metric t') y
           ⟨S.base.rm04 t' y, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I3) (S.base.metric t') y⟩ ≤
-          DimensionThree.pinchHeight3 (leastCurvatureOperatorEigenvalueAt (I := I3)
+            (I := ThreeSpaceModel) (S.base.metric t') y⟩ ≤
+          DimensionThree.pinchHeight3 (leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel)
             (S.base.metric t') y ⟨S.base.rm04 t' y,
-              metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I3) (S.base.metric t') y⟩) :=
+              metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := ThreeSpaceModel) (S.base.metric t') y⟩) :=
         le_max_left _ _
       have hden : (1 : ℝ) ≤ 1 + 2 * K * (t' - 0) := by
         have h2 : 0 ≤ 2 * K * (t' - 0) :=
@@ -366,9 +366,9 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
       have hmax : d * S.scalar t' y ≤ d * max (S.scalar t' y) 0 :=
         mul_le_mul_of_nonneg_left (le_max_left _ _) hd.le
       linarith only [hmain, hpinch, hfrac, hmax]
-    have hkey : -leastCurvatureOperatorEigenvalueAt (I := I3) (S.base.metric t') y
+    have hkey : -leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel) (S.base.metric t') y
         ⟨S.base.rm04 t' y, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I3) (S.base.metric t') y⟩ ≤ Phi (S.scalar t' y) := by
+          (I := ThreeSpaceModel) (S.base.metric t') y⟩ ≤ Phi (S.scalar t' y) := by
       rcases le_total 0 (S.scalar t' y) with hR | hR
       · have h1 := hPhi0ge (S.scalar t' y) hR
         have hexp : (0:ℝ) ≤ K * Real.exp 3 := hKexp.le
@@ -378,17 +378,17 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
         have h2 := hPhi0.pos (S.scalar t' y)
         dsimp only [Phi]
         linarith only [hbound, h1, h2]
-    have heq := DimensionThree.leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := I3)
+    have heq := DimensionThree.leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := ThreeSpaceModel)
       (S.base.metric t') y basis horth ⟨S.base.rm04 t' y,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I3) (S.base.metric t') y⟩
-    rw [DimensionThree.curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le (I := I3)
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := ThreeSpaceModel) (S.base.metric t') y⟩
+    rw [DimensionThree.curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le (I := ThreeSpaceModel)
       (S.base.metric t') basis horth (A := ⟨S.base.rm04 t' y,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I3) (S.base.metric t') y⟩)
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := ThreeSpaceModel) (S.base.metric t') y⟩)
       (K := Phi (S.scalar t' y)), ← heq]
     exact hkey
   have hbase0 : (0:ℝ) ∈ (RealTimeInterval.closedOpen 0 T hT).carrier := ⟨le_rfl, hT⟩
   let Dpar : RealTimeInterval := parabolicInterval (RealTimeInterval.closedOpen 0 T hT) 0 A hbase0
-  let SI : SolutionOn (I := I3) (M := M) Dpar := parabolicSolution (I := I3) (M := M) S 0 A hA hbase0
+  let SI : SolutionOn (I := ThreeSpaceModel) (M := M) Dpar := parabolicSolution (I := ThreeSpaceModel) (M := M) S 0 A hA hbase0
   have hcar : Dpar.carrier = Set.Ico 0 (A * T) := by
     dsimp only [Dpar]
     simpa using parabolicInterval_closedOpen_carrier (T := T) (τ := 0) (R := A) hT hA hbase0
@@ -405,7 +405,7 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
     dsimp only [T'']
     exact mul_lt_mul_of_pos_left hT3lt hA
   let D'' : RealTimeInterval := RealTimeInterval.closed 0 T'' (by linarith only [hT''1])
-  let S'' : SolutionOn (I := I3) (M := M) D'' := SI.timeRestrict D''
+  let S'' : SolutionOn (I := ThreeSpaceModel) (M := M) D'' := SI.timeRestrict D''
   have hsub'' : D''.carrier ⊆ Dpar.carrier := by
     intro s hs
     rw [hcar]
@@ -414,16 +414,16 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
     intro s hs
     rw [hregcar]
     exact ⟨hs.1, lt_of_lt_of_le hs.2 hT''lt.le⟩
-  have hSI : IsSolutionOn SI := parabolicSolution_isSolutionOn (I := I3) (M := M) S hS 0 A hA hbase0
-  have hS'' : IsSolutionOn S'' := isSolutionOn_timeRestrict (I := I3) (M := M) hSI hsub'' hreg''
-  have hpin_para : PhiAlmostNonnegative (I := I3) (M := M) SI
+  have hSI : IsSolutionOn SI := parabolicSolution_isSolutionOn (I := ThreeSpaceModel) (M := M) S hS 0 A hA hbase0
+  have hS'' : IsSolutionOn S'' := isSolutionOn_timeRestrict (I := ThreeSpaceModel) (M := M) hSI hsub'' hreg''
+  have hpin_para : PhiAlmostNonnegative (I := ThreeSpaceModel) (M := M) SI
       {s : ℝ | parabolicTime 0 A s ∈ Set.Icc 0 T3} Phi' :=
-    phiAlmostNonnegative_paraSolution (I := I3) (M := M) S hA hbase0 himpinch
+    phiAlmostNonnegative_paraSolution (I := ThreeSpaceModel) (M := M) S hA hbase0 himpinch
   have hnoncollapse : ParabolicallyKappaNoncollapsedBelowScale S''
       (modelNoncollapseFactor * kappa) sigma := by
     rw [hkeq]
     apply parabolicallyKappaNoncollapsedBelowScale_of_spatially
-    have hpara := parabolic_spatial_noncollapse (I := I3) (M := M) S 0 A hA hbase0 kappa₀ 1
+    have hpara := parabolic_spatial_noncollapse (I := ThreeSpaceModel) (M := M) S 0 A hA hbase0 kappa₀ 1
       hbelow
     have hres := spatiallyKappaNoncollapsed_timeRestrict (S := SI) (D' := D'') hsub'' hpara
     have hle : sigma ≤ Real.sqrt A * 1 := by
@@ -436,12 +436,12 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
       ∀ s ∈ Set.Icc a b, ∀ y : M, FlowMetricBall.rmNormSq S'' s y ≤ C := by
     intro a b hab hsubab
     obtain ⟨C, hCnn, hC⟩ := exists_curvature_bound_on_carrier_interval_of_isSolutionOn
-      (I := I3) (M := M) S'' hS'' hsubab
+      (I := ThreeSpaceModel) (M := M) S'' hS'' hsubab
     refine ⟨C, fun s hs y => ?_⟩
     have h := hC s hs y
     simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply,
       SolutionOn.family_metric] using h
-  have hpin : PhiAlmostNonnegative (I := I3) (M := M) S'' D''.carrier Phi' := by
+  have hpin : PhiAlmostNonnegative (I := ThreeSpaceModel) (M := M) S'' D''.carrier Phi' := by
     intro s hs y
     have hs' : parabolicTime 0 A s ∈ Set.Icc 0 T3 := by
       have hs2 : s ≤ T'' := hs.2
@@ -454,7 +454,7 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
     exact hpin_para s hs' y
   have hhyp : ClosedModelHypotheses S'' kappa sigma Phi' :=
     { isSolution := hS''
-      complete := fun s _ => RiemannianMetricComplete.of_compact (I := I3) (M := M) (S''.base.metric s)
+      complete := fun s _ => RiemannianMetricComplete.of_compact (I := ThreeSpaceModel) (M := M) (S''.base.metric s)
       curvature := hcurv
       pinching := hpin
       noncollapse := hnoncollapse }
@@ -502,8 +502,8 @@ theorem buffered_canonical_pullback :
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
         ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
           ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-            (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
+            [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
             IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
             Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
             OrientedWitness S o delta kappa x t → Nonempty (CanonicalWitness S eps C1 C2 x t) := by
@@ -533,9 +533,9 @@ theorem smooth_canonical_neighborhood :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-          [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-          (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+          [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+          (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
           (_hS : IsSolutionOn S) (_o : TangentOrientationSection M),
           ∃ Qcan : ℝ, 0 < Qcan ∧ ∀ x t, t ∈ Set.Ico 0 T → Qcan ≤ S.scalar t x →
             Nonempty (CanonicalWitness S eps C1 C2 x t) := by
@@ -557,10 +557,10 @@ theorem smooth_canonical_neighborhood :
     interior_mono W.window_mem
 
 theorem fixed_kappa_compactness {kappa : ℝ} (hkappa : 0 < kappa)
-    (X : ℕ → PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (X : ℕ → PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (hX : ∀ i, IsAncientKappaSolution kappa (X i))
     (hbase : ∀ i, PointedFlowScalarAtBase (X i) 1) :
-    ∃ (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    ∃ (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
       (f : ℕ → ℕ), StrictMono f ∧ IsAncientKappaSolution kappa L ∧
         PointedFlowScalarAtBase L 1 ∧
         ∃ F : PointedRiemannianConvergenceMaps
@@ -572,13 +572,13 @@ theorem fixed_kappa_compactness {kappa : ℝ} (hkappa : 0 < kappa)
 theorem high_curvature_derivatives (a b : ℕ) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-        [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+        [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+        (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
         (_hS : IsSolutionOn S) (_o : TangentOrientationSection M),
         ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S, ∀ x t,
           t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-          ∀ y ∈ riemannianBallOf (I := I3) (S.base.metric t) x (eta / Real.sqrt (S.scalar t x)),
+          ∀ y ∈ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x (eta / Real.sqrt (S.scalar t x)),
             0 < S.scalar t y ∧ J.norm a b t y ≤
               C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) := by
   obtain ⟨B, hB, hmodel⟩ :=
@@ -599,7 +599,7 @@ theorem high_curvature_derivatives (a b : ℕ) :
   · intro s hs z hz
     rw [Real.sq_sqrt (hB 2).le]
     exact hmodel kappa W.model W.model_ancient W.model_scalar_base 2 z hz s hs.2
-  · exact (show riemannianEDistOf (I := I3) (S.base.metric t) x y <
+  · exact (show riemannianEDistOf (I := ThreeSpaceModel) (S.base.metric t) x y <
       ENNReal.ofReal (eta / Real.sqrt (S.scalar t x)) from hy).le
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

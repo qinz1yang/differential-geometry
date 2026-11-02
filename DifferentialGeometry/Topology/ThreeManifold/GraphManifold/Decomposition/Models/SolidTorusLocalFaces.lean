@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusCornerPointsSTR
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRimsSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusCornerPoints
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRims
 
 set_option autoImplicit false
 
@@ -9,9 +9,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance carrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -186,7 +186,7 @@ theorem exists_localFaces_of_mem_frontier : ∀ c ∈ frontier rows.circle.cbase
         · exact hA'
         · exact hV'
 
-theorem corner_V32_nonempty :
+theorem exists_corner_rimBase_localFaces_card_two :
     ∃ (e : rows.edge.EdgeEnd) (U : TopologicalSpace.Opens rows.circle.Base),
       rimBase e.1 ∈ U ∧
       ∃ (L : Finset Lab) (φ : Lab → rows.circle.Base → ℝ),
@@ -208,4 +208,4 @@ theorem corner_V32_nonempty :
   rw [hL]
   exact Finset.card_pair labVert_ne_labBall
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus

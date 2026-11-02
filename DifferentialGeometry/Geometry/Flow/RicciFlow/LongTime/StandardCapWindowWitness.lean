@@ -17,7 +17,7 @@ universe u
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1HN p6X2HN p6CtimeHN p6Bad htransMBadHN)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling retainedFirstParameter retainedSecondParameter retainedTimeCeiling p6Bad retainedTransitionMargin)
 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
@@ -33,7 +33,7 @@ theorem capWindow_witness_of_late_linked_records (Γ : ClosedBirthConstants) {P 
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
           ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : ThreeBall),
             ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric Γ.epsilon
-              (LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ) (LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ)
+              (LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ) (LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ)
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)),
               W.capTubeHasNeckChart Γ.epsilon := by
   intro ind c hc Kh i hlate

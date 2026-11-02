@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDihedralInhabitant
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsInhabitants
+import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyPEmpty
 import DifferentialGeometry.Geometry.Fibration.StageChainRow
 
 set_option autoImplicit false
@@ -29,7 +29,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-theorem gafCloudEnlarged_eq_empty (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s
+theorem gafCloudEnlarged_eq_empty (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V)
     {st : Fin 3} (h : gafStageCentres P st = ∅) :
     gafCloudEnlarged P.toLocalChartFamily P.zero st = ∅ := by
@@ -52,9 +52,9 @@ theorem gafCloudEnlarged_eq_empty (P : LocalChartPackets X g hmetric ρ hρ Λ �
       simp_all
   simp [gafCloudEnlarged, hcore]
 
-theorem isEmpty_gaf02Chain_of_isEmpty [IsEmpty X]
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) : IsEmpty (Gaf02Chain P Kj Ξ Γ S eg c cw) :=
+theorem isEmpty_chain_of_isEmpty [IsEmpty X]
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) : IsEmpty (StageChain P Kj Ξ Γ S eg c cw) :=
   ⟨fun C => IsEmpty.false (C.sel 0 0)⟩
 
 end Generic
@@ -70,27 +70,27 @@ local instance metricSpacePEmpty : MetricSpace PEmpty.{1} :=
 local instance chartedSpacePEmpty : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
-theorem isEmpty_gaf02Chain_pempty {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+theorem isEmpty_chain_pempty {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-    (P : LocalChartPackets PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
+    (P : LocalChartAtlas PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
       (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) : IsEmpty (Gaf02Chain P Kj Ξ Γ S eg c cw) :=
-  isEmpty_gaf02Chain_of_isEmpty P Kj Ξ Γ S eg c cw
+    (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) : IsEmpty (StageChain P Kj Ξ Γ S eg c cw) :=
+  isEmpty_chain_of_isEmpty P Kj Ξ Γ S eg c cw
 
 end PEmpty
 
-abbrev dihedralTinyStdPackets :
+abbrev dihedralTinyZeroCurvatureEdgeFamily :
     LocalChartFamilyWithZeroCurvatureAndEdgeSections dihedralZeroSource dihedralTinyMetric dihedralTiny_hmetric
       dihedralTinyRho dihedralTinyRho_pos 0 (fun _ => 0) 1 0 0 0 0 0 0 0 0 0 0 0
       (4 * (10 + 2 * (2000000 * 1) + 1 / 3)) 0 0 (1 / 2) 0 (1 / 100) 1600000000 1600000000 0 0 0 :=
-  dihedral_chartPackets (fun _ _ _ => by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  dihedralChartFamilyWithZeroCurvatureAndEdgeSections (fun _ _ _ => by norm_num) (by norm_num) (by norm_num) (by norm_num)
     le_rfl (by norm_num) (by norm_num) (by norm_num) le_rfl
 
 abbrev dihedralTinyStdBase :
-    LocalChartPackets dihedralZeroSource dihedralTinyMetric dihedralTiny_hmetric
+    LocalChartAtlas dihedralZeroSource dihedralTinyMetric dihedralTiny_hmetric
       dihedralTinyRho dihedralTinyRho_pos 0 (fun _ => 0) 1 0 0 0 0 0 0 0 0 0 0 0
       (4 * (10 + 2 * (2000000 * 1) + 1 / 3)) 0 0 (1 / 2) 0 (1 / 100) 1600000000 1600000000 :=
-  dihedralTinyStdPackets.toLocalChartPackets
+  dihedralTinyZeroCurvatureEdgeFamily.toLocalChartAtlas
 
 theorem dihedralTinyStd_stageCentres (st : Fin 3) :
     gafStageCentres dihedralTinyStdBase st = ∅ := by
@@ -114,8 +114,8 @@ theorem dihedralTinyStd_std :
       (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by
   norm_num
 
-theorem exists_gaf02Chain_inactive (Kj : ℕ) (cw : Fin 3 → ℝ) :
-    ∃ (Ξ Γ S eg c : Fin 3 → ℝ) (C : Gaf02Chain dihedralTinyStdBase Kj Ξ Γ S eg c cw),
+theorem exists_inactive_chain (Kj : ℕ) (cw : Fin 3 → ℝ) :
+    ∃ (Ξ Γ S eg c : Fin 3 → ℝ) (C : StageChain dihedralTinyStdBase Kj Ξ Γ S eg c cw),
       (∀ st, ∃ h, C.slot st = .inactive h) ∧
       C.E = cgpGlobalMap dihedralTinyStdBase.toLocalChartFamily dihedralTinyStdBase.zero ∧
       ∀ p, C.scale p = dihedralTinyRho p := by
@@ -123,7 +123,7 @@ theorem exists_gaf02Chain_inactive (Kj : ℕ) (cw : Fin 3 → ℝ) :
   have hc : ∀ st x, x ∉ gafCloud dihedralTinyStdBase.toLocalChartFamily
       dihedralTinyStdBase.zero st := fun st x => by
     rw [dihedralTinyStd_cloud st]; exact notMem_empty x
-  let C : Gaf02Chain dihedralTinyStdBase Kj (fun j => Ξ j (Γ j)) Γ S eg c cw :=
+  let C : StageChain dihedralTinyStdBase Kj (fun j => Ξ j (Γ j)) Γ S eg c cw :=
     { std := dihedralTinyStd_std
       numbers := hnum
       sel := fun _ _ => dihedralTinyBase
@@ -142,26 +142,26 @@ theorem exists_gaf02Chain_inactive (Kj : ℕ) (cw : Fin 3 → ℝ) :
   have hid := C.inactive_stage_id
   have hE : C.E = cgpGlobalMap dihedralTinyStdBase.toLocalChartFamily
       dihedralTinyStdBase.zero := by
-    rw [Gaf02Chain.E, Gaf02Chain.g₂, Gaf02Chain.g₁, hid.1 _ rfl, hid.2.1 _ rfl, hid.2.2 _ rfl]
+    rw [StageChain.E, StageChain.g₂, StageChain.g₁, hid.1 _ rfl, hid.2.1 _ rfl, hid.2.2 _ rfl]
     rfl
   refine ⟨fun j => Ξ j (Γ j), Γ, S, eg, c, C, fun st => ⟨_, rfl⟩, hE, fun p => ?_⟩
-  rw [Gaf02Chain.scale, hE]
+  rw [StageChain.scale, hE]
   exact gafScaleMarker_globalMap _ _ p
 
-theorem exists_cfs15StageOutput_dihedralTiny (st : Fin 3) (Kj : ℕ) {Ξ : ℝ} (hΞ : 0 < Ξ)
+theorem exists_stage_output_dihedralTiny (st : Fin 3) (Kj : ℕ) {Ξ : ℝ} (hΞ : 0 < Ξ)
     (hΞ1 : Ξ ≤ 1 / 10) :
-    ∃ cw : ℝ, 0 ≤ cw ∧ ∀ (sel : BlockSpace (fun _ : CGPTag
+    ∃ cw : ℝ, 0 ≤ cw ∧ ∀ (sel : BlockSpace (fun _ : GlobalBlockIndex
         dihedralTinyStdBase.toLocalChartFamily dihedralTinyStdBase.zero => ℝ²) →
           dihedralZeroSource)
-      (plane : BlockSpace (fun _ : CGPTag dihedralTinyStdBase.toLocalChartFamily
-        dihedralTinyStdBase.zero => ℝ²) → Submodule ℝ (BlockSpace (fun _ : CGPTag
+      (plane : BlockSpace (fun _ : GlobalBlockIndex dihedralTinyStdBase.toLocalChartFamily
+        dihedralTinyStdBase.zero => ℝ²) → Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex
           dihedralTinyStdBase.toLocalChartFamily dihedralTinyStdBase.zero => ℝ²)))
       (sg : ℝ),
-      Nonempty (Cfs15StageOutput (gafStageDim st) Kj Ξ cw
+      Nonempty (CloudManifold (gafStageDim st) Kj Ξ cw
         (gafCloud dihedralTinyStdBase.toLocalChartFamily dihedralTinyStdBase.zero st)
         (gafCloudEnlarged dihedralTinyStdBase.toLocalChartFamily dihedralTinyStdBase.zero
           st) (fun x => sg * dihedralTinyRho (sel x)) plane) := by
-  obtain ⟨cw, hcw, δ₀, hδ₀, hout⟩ := exists_cfs15StageOutput (gafStageDim st) Kj 1 Ξ le_rfl hΞ
+  obtain ⟨cw, hcw, δ₀, hδ₀, hout⟩ := exists_cloudManifold (gafStageDim st) Kj 1 Ξ le_rfl hΞ
     hΞ1
   refine ⟨cw, hcw, fun sel plane sg => ?_⟩
   have hS := dihedralTinyStd_cloud st
@@ -174,8 +174,8 @@ theorem exists_cfs15StageOutput_dihedralTiny (st : Fin 3) (Kj : ℕ) {Ξ : ℝ} 
     (fun x hx => absurd hx (by rw [hT]; exact notMem_empty x))
     (fun x hx => absurd hx (by rw [hS]; exact notMem_empty x))
 
-theorem exists_gaf02Chain_active (Kj : ℕ) :
-    ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (C : Gaf02Chain dihedralTinyStdBase Kj Ξ Γ S eg c cw),
+theorem exists_active_chain (Kj : ℕ) :
+    ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (C : StageChain dihedralTinyStdBase Kj Ξ Γ S eg c cw),
       (∀ st, ∃ O, C.slot st = .active O) ∧
       C.E = cgpGlobalMap dihedralTinyStdBase.toLocalChartFamily dihedralTinyStdBase.zero ∧
       ∀ p, C.scale p = dihedralTinyRho p := by
@@ -209,11 +209,11 @@ theorem exists_gaf02Chain_active (Kj : ℕ) :
       change Ξ 2 (Γ 2) ≤ 1 / 10
       linarith
   choose cw hcw hout using fun j : Fin 3 =>
-    exists_cfs15StageOutput_dihedralTiny j Kj ((hpos j).1) (hΞle j)
+    exists_stage_output_dihedralTiny j Kj ((hpos j).1) (hΞle j)
   have hc : ∀ st x, x ∉ gafCloud dihedralTinyStdBase.toLocalChartFamily
       dihedralTinyStdBase.zero st := fun st x => by
     rw [dihedralTinyStd_cloud st]; exact notMem_empty x
-  let C : Gaf02Chain dihedralTinyStdBase Kj (fun j => Ξ j (Γ j)) Γ S eg c cw :=
+  let C : StageChain dihedralTinyStdBase Kj (fun j => Ξ j (Γ j)) Γ S eg c cw :=
     { std := dihedralTinyStd_std
       numbers := hnum
       sel := fun _ _ => dihedralTinyBase
@@ -232,15 +232,15 @@ theorem exists_gaf02Chain_active (Kj : ℕ) :
   have hid := C.empty_family_stage_id
   have hE : C.E = cgpGlobalMap dihedralTinyStdBase.toLocalChartFamily
       dihedralTinyStdBase.zero := by
-    rw [Gaf02Chain.E, Gaf02Chain.g₂, Gaf02Chain.g₁, hid.1 rfl, hid.2.1 rfl, hid.2.2 rfl]
+    rw [StageChain.E, StageChain.g₂, StageChain.g₁, hid.1 rfl, hid.2.1 rfl, hid.2.2 rfl]
     rfl
   refine ⟨fun j => Ξ j (Γ j), Γ, S, eg, c, cw, C, fun st => ⟨_, rfl⟩, hE, fun p => ?_⟩
-  rw [Gaf02Chain.scale, hE]
+  rw [StageChain.scale, hE]
   exact gafScaleMarker_globalMap _ _ p
 
 theorem core_dihedralTiny (Kj : ℕ) (cw : Fin 3 → ℝ) :
-    ∃ (Ξ Γ S eg c : Fin 3 → ℝ) (C : Gaf02Chain dihedralTinyStdBase Kj Ξ Γ S eg c cw),
-      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag dihedralTinyStdBase.toLocalChartFamily
+    ∃ (Ξ Γ S eg c : Fin 3 → ℝ) (C : StageChain dihedralTinyStdBase Kj Ξ Γ S eg c cw),
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex dihedralTinyStdBase.toLocalChartFamily
         dihedralTinyStdBase.zero => ℝ²)) ∞ C.E ∧
       (∀ p, ‖C.E p - cgpGlobalMap dihedralTinyStdBase.toLocalChartFamily
         dihedralTinyStdBase.zero p‖ < c 2 * dihedralTinyRho p) ∧
@@ -249,7 +249,7 @@ theorem core_dihedralTiny (Kj : ℕ) (cw : Fin 3 → ℝ) :
           dihedralTinyStdBase.zero) p w‖ ≤
             Hd * Real.sqrt (dihedralTinyMetric.inner p w w)) ∧
       ∀ p, 0 < C.scale p := by
-  obtain ⟨Ξ, Γ, S, eg, c, C, -, -, -⟩ := exists_gaf02Chain_inactive Kj cw
+  obtain ⟨Ξ, Γ, S, eg, c, C, -, -, -⟩ := exists_inactive_chain Kj cw
   exact ⟨Ξ, Γ, S, eg, c, C, C.stage_smooth.2.2, C.stage_error_lt.2.2, C.stage_derivative_lt.2.2,
     fun p => (C.scale_pos p).2⟩
 

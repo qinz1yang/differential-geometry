@@ -86,7 +86,7 @@ end Coordinate
 section Tags
 
 theorem edge_graph_own_block
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j))
@@ -144,7 +144,7 @@ theorem edge_graph_own_block
   exact ⟨rfl, rfl⟩
 
 theorem edge_graph_edge_block
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j))
@@ -243,7 +243,7 @@ theorem edge_graph_edge_block
     hv hd
 
 theorem edge_graph_slim_block
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ) {i : X}
     (sgn c : BlockTag L Z → ℝ) (j : L.slim.finite_centres.toFinset)
@@ -286,7 +286,7 @@ theorem edge_graph_slim_block
     have h := L.slim_cutoff_apply hjc y
     have hy' : dist y j < 10 ^ 6 * Δ * ρ j := hy
     simp only [hy', ↓reduceIte] at h
-    rw [L.slim.cutoff_BCNT_of_mem hjc, h, hcjdef]
+    rw [L.slim.cutoff_eq_centre_cutoff_of_mem hjc, h, hcjdef]
     rfl
   have hψev : (fun y => L.slim.cutoff j y - sgpProfile (10 ^ 5 * Δ) (cj y)) =ᶠ[𝓝 x]
       fun _ => (0 : ℝ) := by
@@ -335,7 +335,7 @@ theorem edge_graph_slim_block
     hv hd
 
 theorem edge_graph_zero_block
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {i : X}
     (sgn c : BlockTag L Z → ℝ) (k : Z.finite_centres.toFinset)
@@ -419,7 +419,7 @@ theorem edge_graph_zero_block
     hv hd
 
 theorem edge_graph_unlisted_block
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (sgn c : BlockTag L Z → ℝ) (t : BlockTag L Z) (hl : ¬ edgeModelListed L Z i t) {x

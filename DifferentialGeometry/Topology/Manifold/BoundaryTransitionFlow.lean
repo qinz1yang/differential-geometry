@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import DifferentialGeometry.Topology.Diffeomorph.BoundaryFlow
-import DifferentialGeometry.Topology.Manifold.RelativeCollarTransitionProducer
+import DifferentialGeometry.Topology.Manifold.DoubleSeamChart
 
 open Set Filter
 open scoped ContDiff Manifold Topology

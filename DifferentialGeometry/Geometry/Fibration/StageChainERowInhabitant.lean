@@ -20,9 +20,9 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace
 
-theorem exists_gaf02ChainE_row_dihedralTiny (Kj : ℕ) :
+theorem exists_dihedralTiny_chainWithPlanes (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainE (dihedralTinyRowPackets β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
+      (C : StageChainWithPlanes (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
       0 < β₂ ∧ 0 < γc ∧ 0 < σs ∧ 0 < ζ ∧ C.x₀ = dihedralTinyBase := by
   obtain ⟨θ, Ξ, c, Γ, S, eg, cw, hj, -, -, -, σ, η₂, γ₀, ηc, θt, hσ, -, hη₂, hγ₀, -, hηc, hθt,
     -, hrow⟩ := chainE_row Kj (ν := 1 / 20) (cadj := 1) (by norm_num)
@@ -70,7 +70,7 @@ theorem exists_gaf02ChainE_row_dihedralTiny (Kj : ℕ) :
   have hL3 : Lc₂ ≤ Lmax := ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
   have hq : β₂ ≤ 1 / 4 := by linarith
   have hθt2 : (0 : ℝ) ≤ θt ^ 2 / 1000 := by positivity
-  obtain ⟨C, hC⟩ := hrow' (dihedralTinyRowPackets β₂ γ₀ Lmax σs ζ hq) le_rfl (by norm_num)
+  obtain ⟨C, hC⟩ := hrow' (dihedralTinyBetaFamily β₂ γ₀ Lmax σs ζ hq) le_rfl (by norm_num)
     (by norm_num) (by norm_num) hL0 (by norm_num) le_rfl le_rfl (by norm_num) le_rfl hθt2
     (by rw [zero_mul]; positivity) (by rw [dihedralTinyRowBeta_three]; norm_num)
     (by rw [dihedralTinyRowBeta_three]; norm_num)
@@ -86,13 +86,13 @@ theorem exists_gaf02ChainE_row_dihedralTiny (Kj : ℕ) :
 
 theorem chainE_core_dihedralTiny (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainE (dihedralTinyRowPackets β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
+      (C : StageChainWithPlanes (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
       (∀ p, 0 < C.scale p ∧ |C.scale p - dihedralTinyRho p| < c 0 * dihedralTinyRho p) ∧
       (∀ j, Ξ j < 1 / (2 * gafGraphOmega)) ∧
       ∀ j (Rr rx : ℝ), 0 < Rr → 9 / 20 * S j * Rr ≤ rx → S j * Rr / 100 < rx / 4 := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
-    exists_gaf02ChainE_row_dihedralTiny Kj
+    exists_dihedralTiny_chainWithPlanes Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, C.core.1, C.core.2.2.1,
-    fun j _ _ hR hrx => (C.rough.one_sheet_BAS j hR hrx).2.1⟩
+    fun j _ _ hR hrx => (C.rough.one_sheet_budget j hR hrx).2.1⟩
 
 end DifferentialGeometry.Geometry.Collapse

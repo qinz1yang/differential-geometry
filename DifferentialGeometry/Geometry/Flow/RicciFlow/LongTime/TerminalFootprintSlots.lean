@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFreshWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarKernel
@@ -30,7 +30,7 @@ private theorem radius_le_of_four_mul_le_gate_P6F4 (rad l s : ℝ) (hs : 0 < s)
     (2 * rad) * (2 * s) = (4 * rad) * s := by ring
     _ ≤ l * s := mul_le_mul_of_nonneg_right h hs.le
 
-theorem hlocBCD_of_localSupplies_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localTerminalScalarBound_at_regularCrossing_of_localSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     {q : CutoffParameters}
     (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
@@ -796,10 +796,10 @@ theorem exists_buffered_footprint_of_terminal_scalar_bound {P : OrientedThreeSta
   filter_upwards [hB] with k hk
   intro p' q hq hcross
   have hRq : R k = metricScalarAt ((Kh k).event (i k)).outputMetric q :=
-    (hRdef k).trans ((Kh k).scalar_eq_of_heq_P6PF (i k) (hi k) hq)
+    (hRdef k).trans ((Kh k).metricScalarAt_eq_of_heq_stage (i k) (hi k) hq)
   obtain ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩ := hk p' q hq hcross
   rw [hRq] at hR'
-  exact (Kh k).footprintData_of_terminalBCD (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
+  exact (Kh k).nonempty_bufferedFootprintData_of_terminal_scalar_bound (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (lt_of_lt_of_eq (hRpos k) hRq) ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩
 
 theorem hfootE_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -1220,7 +1220,7 @@ theorem hfootE_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨κ, hκ, Tf, hsup⟩ := hsupA Aseed hA
   apply exists_buffered_footprint_of_terminal_scalar_bound hε0 hε hC1f hC2f hm0 hm1 hkk
   apply exists_cutoff_record_and_scalar_bound_of_local_scalar_bound (hscaleSep := hscaleSep)
-  apply hlocBCD_of_localSupplies_gate hεle hκ hphi hmargin hrecords hpinch hderivL hgradL
+  apply localTerminalScalarBound_at_regularCrossing_of_localSupplies hεle hκ hphi hmargin hrecords hpinch hderivL hgradL
   apply local_kappa_of_seedWindow (nr := fun s => q.neckRadius (4 * s / 3)) hAs hκ hsup
   exact controlled_ball_subset_seed_ball_of_gate (nr := fun s => q.neckRadius (4 * s / 3)) hAs hmargin
     (hdistLA Aseed hA)

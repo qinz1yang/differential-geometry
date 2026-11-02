@@ -88,7 +88,7 @@ theorem exists_inner_jets_of_traced_region
     change riemannianEDistOf g z z < ENNReal.ofReal s
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hs
-  have hb := FILL910.A11b_shi_whole_ball_of_isTracedRegion
+  have hb := ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion
     H t z hτ hs hC0 htr m z hzself
   change curvDerivNorm m g z ≤ D m / s ^ (m + 2) at hb
   have hrescale : D m / s ^ (m + 2) =

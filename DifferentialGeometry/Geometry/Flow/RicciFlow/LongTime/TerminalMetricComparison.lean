@@ -180,7 +180,7 @@ def BufferedFootprintData.ofTerminal {E : MetricCutCapEvent P Q a s} {p : P.Carr
     (v : ℕ → ℝ) (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s))
     (hQ : 0 < metricScalarAt E.outputMetric q)
     (hfoot : ∀ᶠ n in atTop,
-      riemannianClosedBallOf (I := I3) (E.incoming.flow.base.metric (v n)) p
+      riemannianClosedBallOf (I := ThreeSpaceModel) (E.incoming.flow.base.metric (v n)) p
         ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
           Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (v n)) p)) ⊆ U) :
     E.BufferedFootprintData p q ηout C1 C2 m k where

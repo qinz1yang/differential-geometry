@@ -28,7 +28,7 @@ theorem exists_initial_postScalarBarrier (P : OrientedThreeStage.{u}) (g : P.Met
     exists_pos_inFixedHamiltonIveyRegion_and_scalar_lower_bound g
   refine ⟨a / 2, by positivity, ?_⟩
   intro F p records
-  apply A03b_postMetric_scalar_lower F p records (by positivity)
+  apply LongTime.postMetric_scalar_lower_bound F p records (by positivity)
   intro x
   convert hscalar x using 1
   ring
@@ -42,7 +42,7 @@ theorem postMetric_curvature_bound_at_time_scale {P : OrientedThreeStage.{u}} {g
     Real.sqrt (normSq0S (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) x 4
       (metricRm04At (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) x)) ≤
       2 * Real.sqrt 3 * (CR / 2 + max CR (2 * Real.exp 4 * b ^ 2)) / s ^ 2 :=
-  A04b_rm_le_of_pinching_at_time_scale _ x ha₀ ht (by linarith) hs hb hsb hCR hfixed hscalar
+  LongTime.sqrt_normSq_rm_le_of_pinching_at_time_scale _ x ha₀ ht (by linarith) hs hb hsb hCR hfixed hscalar
 
 theorem exists_initial_postPinchingCurvatureBound (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
@@ -55,7 +55,7 @@ theorem exists_initial_postPinchingCurvatureBound (P : OrientedThreeStage.{u}) (
           Real.sqrt (normSq0S (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) x 4
             (metricRm04At (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) x)) ≤
             2 * Real.sqrt 3 * (CR / 2 + max CR (2 * Real.exp 4 * b ^ 2)) / s ^ 2 := by
-  obtain ⟨a₀, ha₀, hpinch⟩ := A04a_postMetric_pinching P g
+  obtain ⟨a₀, ha₀, hpinch⟩ := LongTime.exists_postMetric_fixed_hamilton_ivey_region P g
   refine ⟨a₀, ha₀, ?_⟩
   intro F p records t s b CR ht hs hb hsb hCR x hscalar
   exact postMetric_curvature_bound_at_time_scale F ha₀.le ht hs hb hsb hCR x
@@ -66,7 +66,7 @@ theorem exists_oneTower_noncollapsed_envelope {P : OrientedThreeStage.{u}} {g : 
     (hn : ∀ n, (F.tower.history n).NoncollapsedBefore (κ n) (ρ n) (n : ℝ)) :
     ∃ κ' : ℝ → ℝ, (∀ t, 0 ≤ t → 0 < κ' t) ∧ AntitoneOn κ' (Ici 0) ∧
       ∀ n, (F.tower.history n).NoncollapsedBefore (κ' n) (ρ n) (n : ℝ) := by
-  obtain ⟨κ', hpos, hanti, hle⟩ := A07_antitone_positive_envelope κ hκ
+  obtain ⟨κ', hpos, hanti, hle⟩ := Analysis.Calculus.exists_antitone_positive_envelope κ hκ
   refine ⟨κ', hpos, hanti, ?_⟩
   intro n t p r ht hr hball
   exact (mul_le_mul' (ENNReal.ofReal_le_ofReal (hle n)) le_rfl).trans

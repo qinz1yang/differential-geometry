@@ -1,13 +1,13 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExitsOfRows74
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomainsFc35
-import DifferentialGeometry.Geometry.Fibration.StageChainEdp02Row
-import DifferentialGeometry.Geometry.Fibration.StageChainEdp03Row
-import DifferentialGeometry.Geometry.Fibration.StageChainFc36Row
-import DifferentialGeometry.Geometry.Fibration.StageChainFc37Row
-import DifferentialGeometry.Geometry.Fibration.StageChainFc38Row
+import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+import DifferentialGeometry.Geometry.Fibration.StageChainZeroDomainExtraction
+import DifferentialGeometry.Geometry.Fibration.EdgeBaseTotal
+import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties
+import DifferentialGeometry.Geometry.Fibration.SlimPieceBundle
+import DifferentialGeometry.Geometry.Fibration.EdgeDiskBundleSublevel
+import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumerics
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainFc36Row
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundleBase
 
 set_option autoImplicit false
 
@@ -32,17 +32,17 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 end ClosedStaticRegister
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-  {S : ClosedChainEZRowsSource K R M δ εr Λz}
+  {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
 
-theorem slim_bundle_row (N : ClosedRowsNumericsAt74 S) (hK : 5 ≤ K) :
+theorem slim_bundle_row (N : ClosedRowsNumerics S) (hK : 5 ≤ K) :
     type_of% (S.chain.slim_bundle_row N.eps_lt hK) :=
   S.chain.slim_bundle_row N.eps_lt hK
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

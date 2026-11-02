@@ -63,16 +63,16 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (a b c : ℝ), |a| ≤ 3 → |b| ≤ 3 → |c - a| < 1 / 2 →
           Disjoint (range (fun q : Sphere 2 => nk₀.map (q, a)))
             (range (fun q : Sphere 2 => nk₁.map (q, b))) →
           ∀ (u₀ u₁ : Sphere 2), nk₀.map (u₀, c) = nk₁.map (u₁, b) →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ)
-            (K : CompactDomain M) (F : PartialDiffeomorph IC I3 Cylinder M ∞),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a| < 3 / 5) ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
+            (K : CompactDomain M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a| < 3 / 5) ∧
             ((∀ q, a < h q) ∨ (∀ q, h q < a)) ∧ h u₀ = c ∧
             (∀ q, nk₀.map (q, h q) = nk₁.map (η q, b)) ∧
             K.carrier = nk₀.map '' {z : Cylinder | z.2 ∈ uIcc a (h z.1)} ∧
@@ -207,8 +207,8 @@ theorem exists_spatial_neck_half_collar_avoids_sphere_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (a b ν A : ℝ), |a| ≤ 3 → |b| ≤ 3 → (ν = 1 ∨ ν = -1) →
           A < (1 - 4323 * eps) * metricScalarAt g p₀ →
@@ -269,8 +269,8 @@ theorem exists_spatial_neck_complement_half_collar_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (ι : Type v) (p : ι → M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ),
           (∀ i, |a i| ≤ 3) →
           Pairwise (fun i j => Disjoint (range (fun q : Sphere 2 => (nk i).map (q, a i)))
@@ -360,8 +360,8 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (ι : Type v) (p : ι → M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ) (s : Finset ι),
           (∀ i ∈ s, |a i| ≤ 3) →
           ∃ t : Finset ι, t ⊆ s ∧
@@ -373,8 +373,8 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error
               u.card ≤ t.card) ∧
             (s.Nonempty → t.Nonempty) ∧
             ∀ i ∈ s, i ∉ t → ∃ j ∈ t,
-              ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-                ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a j| < d) ∧
+              ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+                ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a j| < d) ∧
                 (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
                 (∀ q, (nk j).map (q, h q) = (nk i).map (η q, a i)) ∧
                 range (fun q : Sphere 2 => (nk i).map (q, a i)) =
@@ -411,8 +411,8 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (ι : Type v) (p : ι → M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ) (s : Finset ι),
           (∀ i ∈ s, |a i| ≤ 3) →
           ∃ t : Finset ι, t ⊆ s ∧
@@ -424,8 +424,8 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance :
               u.card ≤ t.card) ∧
             (s.Nonempty → t.Nonempty) ∧
             ∀ i ∈ s, i ∉ t → ∃ j ∈ t,
-              ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-                ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a j| < 1 / 10) ∧
+              ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+                ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a j| < 1 / 10) ∧
                 (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
                 (∀ q, (nk j).map (q, h q) = (nk i).map (η q, a i)) ∧
                 range (fun q : Sphere 2 => (nk i).map (q, a i)) =

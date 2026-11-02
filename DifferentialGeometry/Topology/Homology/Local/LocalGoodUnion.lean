@@ -56,9 +56,9 @@ theorem union {A B : Set X} (hA : IsClosed A) (hB : IsClosed B) (gA : localGood 
     rw [relativeHomologyMap_id_apply_relativeHomologyMap_id_apply _ _ (compl_mapsTo (Or.inr hx : x ∈ A ∪ B))]
     exact hα x (Or.inr hx)
 
-theorem of_finite_convex (hn : 1 ≤ n) (m : ℕ) (C : Fin m → Set (EU.{u} n))
+theorem of_finite_convex (hn : 1 ≤ n) (m : ℕ) (C : Fin m → Set (EuclideanSpaceULift.{u} n))
     (hC : ∀ j, Convex ℝ (C j) ∧ IsCompact (C j)) :
-    localGood R (TopCat.of (EU n)) n (⋃ j, C j) := by
+    localGood R (TopCat.of (EuclideanSpaceULift n)) n (⋃ j, C j) := by
   induction m with
   | zero => exact (empty _ _).of_eq (Set.iUnion_of_empty C).symm
   | succ m ih =>

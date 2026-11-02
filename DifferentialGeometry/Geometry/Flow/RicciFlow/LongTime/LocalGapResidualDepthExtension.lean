@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 
 namespace ObservedHistory
 
-def HgwResJ8E
+def localGapResidualAtEightRadiusWithDepthExtension
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
     (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)

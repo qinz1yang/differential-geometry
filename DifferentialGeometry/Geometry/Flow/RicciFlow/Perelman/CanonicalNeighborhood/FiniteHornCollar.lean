@@ -14,21 +14,21 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W]
+  [IsManifold ThreeSpaceModel ∞ W]
 
 theorem exists_finiteHorn_collar_shortening_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ i, ∀ x ∈ H.subend i,
-      ∃ (F : PartialDiffeomorph IC I3 Cylinder W ∞) (p : Sphere 2),
+      ∃ (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
         F (p, 0) = x ∧ univ ×ˢ Icc (-H₀) H₀ ⊆ F.source ∧
         ∃ hQ : 0 < metricScalarAt g x, ∀ gamma : ℝ → Cylinder,
-          ContMDiffOn 𝓘(ℝ, ℝ) IC 1 gamma (Icc (0 : ℝ) 1) →
+          ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 gamma (Icc (0 : ℝ) 1) →
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ univ ×ˢ Icc (-H₀) H₀) →
           (gamma 0).2 = 0 → (gamma 1).2 = 0 →
           (∃ s ∈ Icc (0 : ℝ) 1, H₀ ≤ |(gamma s).2|) →
           ∃ shortcut : ℝ → W,
             shortcut 0 = F (gamma 0) ∧ shortcut 1 = F (gamma 1) ∧
-            ContMDiffOn 𝓘(ℝ, ℝ) I3 1 shortcut (Icc (0 : ℝ) 1) ∧
+            ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 shortcut (Icc (0 : ℝ) 1) ∧
             (∀ s ∈ Icc (0 : ℝ) 1, shortcut s ∈ F '' (univ ×ˢ ({0} : Set ℝ))) ∧
             metricPathELength (scaleMetric (metricScalarAt g x) hQ g) shortcut 0 1 +
                 ENNReal.ofReal (1 / 2 : ℝ) <

@@ -29,8 +29,8 @@ theorem exists_windowedModelWitness_normalized_mixedCurvatureNorm_bound
     (K : ℝ) (hK : 0 ≤ K) (p q : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D},
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D},
         IsSolutionOn S → ∀ {eps kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness eps kappa S x t), eps ≤ 1 / 4 →
         Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular → t ∈ D.regular →
@@ -47,23 +47,23 @@ theorem exists_windowedModelWitness_normalized_mixedCurvatureNorm_bound
   let F := parabolicSolution S t (S.scalar t x) W.scalar_pos W.time_mem
   have hF : IsSolutionOn F :=
     parabolicSolution_isSolutionOn S hS t _ W.scalar_pos W.time_mem
-  let : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
-  let : IsManifold I3 2 M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold ThreeSpaceModel 2 M := IsManifold.of_le (n := ∞) (by decide)
   have hzero : (0 : ℝ) ∈ (parabolicInterval D t (S.scalar t x) W.time_mem).regular := by
     simpa only [parabolicInterval_regular, Set.mem_ofPred_eq, parabolicTime_zero] using ht
-  have hdim : Module.finrank ℝ (TangentSpace I3 x) = 3 := by
+  have hdim : Module.finrank ℝ (TangentSpace ThreeSpaceModel x) = 3 := by
     change Module.finrank ℝ ThreeSpace = 3
     simp [ThreeSpace]
-  obtain ⟨basis, hON⟩ := exists_orthonormalBasisAt (I := I3) (F.base.metric 0) x hdim
+  obtain ⟨basis, hON⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) (F.base.metric 0) x hdim
   obtain ⟨_, hcomp⟩ := hP F hF 0 hzero x basis
-  have hjet (j : ℕ) : curvDerivNorm (I := I3) j (F.base.metric 0) x ≤
+  have hjet (j : ℕ) : curvDerivNorm (I := ThreeSpaceModel) j (F.base.metric 0) x ≤
       windowedShiConstant K j := by
     have hsq := W.normalized_terminal_curvature_derivative_bound
       hS heps hK hregular hmodel j
     have hC : 0 ≤ windowedShiConstant K j :=
       mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) (sourceCurvatureBound_pos 3 hK).le
     have hb := Real.sqrt_le_iff.mpr ⟨hC, hsq⟩
-    exact (congrArg Real.sqrt (curvNormSq_eq (I := I3) F j 0 x)).le.trans hb
+    exact (congrArg Real.sqrt (curvNormSq_eq (I := ThreeSpaceModel) F j 0 x)).le.trans hb
   have hb := norm_le_curvatureJetPolynomialNormBound F 0 basis hON P
     (mixedCurvatureTensor F p q 0 x) hcomp (windowedShiConstant K) (fun j _ => hjet j)
   exact hb.trans (le_add_of_nonneg_left zero_le_one)
@@ -72,8 +72,8 @@ theorem exists_windowedModelWitness_mixedCurvatureNorm_bound
     (K : ℝ) (hK : 0 ≤ K) (p q : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D},
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D},
         IsSolutionOn S → ∀ {eps kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness eps kappa S x t), eps ≤ 1 / 4 →
         Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular → t ∈ D.regular →
@@ -125,8 +125,8 @@ theorem exists_windowedModelWitness_normalized_mixedCurvatureNorm_bound_on_inner
     (K : ℝ) (hK : 0 ≤ K) (p q : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D},
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D},
         IsSolutionOn S → ∀ {eps kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness eps kappa S x t), eps ≤ 1 / 4 →
         Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular → t ∈ D.regular →
@@ -157,20 +157,20 @@ theorem exists_windowedModelWitness_normalized_mixedCurvatureNorm_bound_on_inner
     · exact hzero
   obtain ⟨hball, hcurv⟩ := W.unitBall_compact_curvature_bound heps hK hmodel
     (a := -1) (by norm_num)
-  have hball' : IsCompact {z : M | riemannianEDistOf (I := I3) (F.base.metric (-1)) x z ≤
+  have hball' : IsCompact {z : M | riemannianEDistOf (I := ThreeSpaceModel) (F.base.metric (-1)) x z ≤
       ENNReal.ofReal (Real.sqrt K0 / Real.sqrt K0)} := by
     rw [div_self hsqrt.ne']
     exact hball
   have hcurv' : ∀ s ∈ Icc (-1 : ℝ) (-1 + 1), ∀ z : M,
-      riemannianEDistOf (I := I3) (F.base.metric (-1)) x z ≤
+      riemannianEDistOf (I := ThreeSpaceModel) (F.base.metric (-1)) x z ≤
         ENNReal.ofReal (Real.sqrt K0 / Real.sqrt K0) →
-      curvDerivNormSq (I := I3) 0 (F.base.metric s) z ≤ K0 ^ 2 := by
+      curvDerivNormSq (I := ThreeSpaceModel) 0 (F.base.metric s) z ≤ K0 ^ 2 := by
     intro s hs z hz
     rw [div_self hsqrt.ne'] at hz
     exact hcurv s ⟨by linarith [hs.1], by linarith [hs.2]⟩ z hz
   have hhalf : Real.sqrt K0 / (2 * Real.sqrt K0) = (1 : ℝ) / 2 := by
     field_simp
-  have hy' : riemannianEDistOf (I := I3) (F.base.metric (-1)) x y ≤
+  have hy' : riemannianEDistOf (I := ThreeSpaceModel) (F.base.metric (-1)) x y ≤
       ENNReal.ofReal (Real.sqrt K0 / (2 * Real.sqrt K0)) := by
     rw [hhalf]
     exact hy
@@ -182,8 +182,8 @@ theorem exists_windowedModelWitness_mixedCurvatureNorm_bound_on_inner_ball
     (K : ℝ) (hK : 0 ≤ K) (p q : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D},
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D},
         IsSolutionOn S → ∀ {eps kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness eps kappa S x t), eps ≤ 1 / 4 →
         Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular → t ∈ D.regular →
@@ -237,8 +237,8 @@ theorem exists_windowedModelWitness_mixedCurvatureNorm_bound_on_terminal_ball
     (K : ℝ) (hK : 0 ≤ K) (p q : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D},
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D},
         IsSolutionOn S → ∀ {eps kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness eps kappa S x t), eps ≤ 1 / 4 →
         Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular → t ∈ D.regular →
@@ -307,8 +307,8 @@ theorem exists_windowedModelWitness_scalar_weighted_mixedCurvatureNorm_bound
     (K : ℝ) (hK : 0 ≤ K) (p q : ℕ) :
     ∃ C rho : ℝ, 0 < C ∧ 0 < rho ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D},
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D},
         IsSolutionOn S → ∀ {eps kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness eps kappa S x t), eps ≤ 1 / 4 →
         Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular → t ∈ D.regular →

@@ -1154,7 +1154,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
           (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) W1) := by
     apply sub_eq_iff_eq_add.mpr
     exact (congrArg (fun C : SmoothCcTensor g₀ 3 2 => iteratedCovGrad (I := I) g₀ 3 2 i C)
-      (ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0
+      (ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCast
         (I := I) (M := M) g₀ g₁)).trans
       ((CurvatureCoefficientDifferenceJetTower.iteratedCovGrad_operatorFieldComposition_eq_coefficient_head_add_tail (I := I) (M := M) g₀ 3 1 2 K1 W1 i).trans
         (add_comm _ _))

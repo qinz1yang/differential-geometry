@@ -5,7 +5,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decompositio
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.PathIntegral
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.MovingPairTrace
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.H2H4
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.DeTurckLieFirstOrderBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.RicciConnectionDifferenceFirstOrderBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
@@ -2460,7 +2460,7 @@ private theorem selfTop_joint
     g (-2 : ℝ) _ hparam
   have hpal :=
     riemannPalatiniDecompositionC2Family_covariantJetJointSmoothness
-      (I := I) (M := M) g T hδ hδZ ricciDecompositionQA ricciDecompositionQB
+      (I := I) (M := M) g T hδ hδZ ricciDecompositionPermutations ricciDecompositionPairedPermutations
   have hdecomposition := covariantJetJoint_smul (I := I) (M := M)
     g (2 : ℝ) _ hpal
   have hdecomposition' : linearizedRicciCovariantJetJointSmoothness
@@ -2544,7 +2544,7 @@ private theorem rhs_self_decomposition
     rw [ricciDecomposition2,
       riemannPalatiniDecomposition_eq_curvatureActionKernel_symm
         (I := I) (M := M) g T hδ hδZ
-        ricciDecompositionQA ricciDecompositionQB (fun _ => rfl) s,
+        ricciDecompositionPermutations ricciDecompositionPairedPermutations (fun _ => rfl) s,
       hsymm, smul_smul]
     rfl
   rw [rhsDecomposition_eq (I := I) (M := M) g g_bg T
@@ -3931,7 +3931,7 @@ private theorem fourtrace_h2_rf
         (_hδ : gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g P) δ),
       covariantJetNormSq (I := I) (M := M) g 2
-          (ricciCometricFourTraceCastG0 (I := I) g g₁) ≤
+          (ricciCometricFourTraceCoefficient (I := I) g g₁) ≤
         K * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) := by
   classical
   obtain ⟨K₀, hK₀, htrace⟩ :=
@@ -3948,7 +3948,7 @@ private theorem fourtrace_h2_rf
       fourTraceArgPerm0321
   let R₃ : SmoothCcTensor g 4 2 :=
     reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F
-      fourTraceArgPerm2301
+      fourTraceArgumentDoubleTransposition
   have hF :
       covariantJetNormSq (I := I) (M := M) g 2 F ≤
         K₀ * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) := by
@@ -3971,7 +3971,7 @@ private theorem fourtrace_h2_rf
       covariantJetNormSq (I := I) (M := M) g 2 R₃ =
         covariantJetNormSq (I := I) (M := M) g 2 F := by
     exact reindex_h2 (I := I) (M := M) g 4 2 F
-      fourTraceArgPerm2301
+      fourTraceArgumentDoubleTransposition
   have h12 :
       covariantJetNormSq (I := I) (M := M) g 2 (R₁ + R₂) ≤
         4 * covariantJetNormSq (I := I) (M := M) g 2 F := by
@@ -3994,10 +3994,10 @@ private theorem fourtrace_h2_rf
     have hF0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g F
     nlinarith only [h, h123, hF0]
   have hcomb :
-      ricciCometricFourTraceCastG0 (I := I) g g₁ =
+      ricciCometricFourTraceCoefficient (I := I) g g₁ =
         ((1 : ℝ) / 2) • (R₁ + R₂ - F - R₃) := by
     simpa only [F, R₁, R₂, R₃] using
-      ricciCometricFourTraceCastG0_eq_reindex_combination
+      ricciCometricFourTraceCoefficient_eq_reindex_combination
         (I := I) g g₁
   rw [hcomb, covariantJetNormSq_smul]
   have hJ0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
@@ -4261,7 +4261,7 @@ private def reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks
         (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
           (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
           (connectionDifferenceContrInsertionInnerField (I := I) g g₁))))
-    innerCoreInPerm10
+    innerContractionInputSwap
 
 private def nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo
     (g g₁ : SmoothRiemannianMetric I M) :
@@ -4283,7 +4283,7 @@ private def reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo
       (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
         (connectionDifferenceContravariantInsertionField (I := I) g g₁)
         (connectionDifferenceContrInsertionInnerField (I := I) g g₁)))
-    innerCoreInPerm10
+    innerContractionInputSwap
 
 private def directConnectionDifferenceKernelTerm_cycleZeroOneTwo
     (g g₁ : SmoothRiemannianMetric I M) :
@@ -4305,7 +4305,7 @@ private def reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroT
         (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
           (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
           (connectionDifferenceContrInsertionInnerField (I := I) g g₁))))
-    innerCoreInPerm10
+    innerContractionInputSwap
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem ricciConnectionDifferenceQuadraticKernel_eq_sum
@@ -4464,7 +4464,7 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
         (connectionDifferenceContrInsertionInnerField (I := I) g g₁) := by
     have hs := hp_slot (I := I) (M := M) g P hc
     have hr := hp_reindex (I := I) (M := M) g P
-      innerCoreInPerm10 hs
+      innerContractionInputSwap hs
     rw [connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend (I := I) (M := M) g g₁]
     exact hr
   have houter :
@@ -4561,7 +4561,7 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
       H2Poly (I := I) (M := M) g P 2 K1
         (reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks (I := I) (M := M) g g₁) := by
     have hr := hp_reindex (I := I) (M := M) g P
-      innerCoreInPerm10 h1r
+      innerContractionInputSwap h1r
     exact hr
   have h2 :
       H2Poly (I := I) (M := M) g P 2 K2
@@ -4575,7 +4575,7 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
       H2Poly (I := I) (M := M) g P 2 K3
         (reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo (I := I) (M := M) g g₁) := by
     have hr := hp_reindex (I := I) (M := M) g P
-      innerCoreInPerm10 h3r
+      innerContractionInputSwap h3r
     exact hr
   have h4 :
       H2Poly (I := I) (M := M) g P 2 K4
@@ -4589,7 +4589,7 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
       H2Poly (I := I) (M := M) g P 2 K5
         (reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroTwo (I := I) (M := M) g g₁) := by
     have hr := hp_reindex (I := I) (M := M) g P
-      innerCoreInPerm10 h5r
+      innerContractionInputSwap h5r
     exact hr
   have h01 :
       H2Poly (I := I) (M := M) g P 2 K01
@@ -4624,14 +4624,14 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
     exact hp_add (I := I) (M := M) g P h01234 h5
   have ht :
       H2Poly (I := I) (M := M) g P 1 Kt
-        (ricciCometricFourTraceCastG0 (I := I) g g₁) := by
+        (ricciCometricFourTraceCoefficient (I := I) g g₁) := by
     refine ⟨hKt, ?_⟩
     have hraw := htrace g₁ P hP htie hδ_le hδ0 hδ
     have h23 := covariantJetNormSq_mono (I := I) (M := M) g
       (by decide : 2 ≤ 3) P
     calc
       covariantJetNormSq (I := I) (M := M) g 2
-          (ricciCometricFourTraceCastG0 (I := I) g g₁) ≤
+          (ricciCometricFourTraceCoefficient (I := I) g g₁) ≤
         Kt * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) := hraw
       _ ≤ Kt * (1 + covariantJetNormSq (I := I) (M := M) g 3 P) :=
         mul_le_mul_of_nonneg_left (add_le_add le_rfl h23) hKt
@@ -4651,7 +4651,7 @@ private theorem aa_h2_of
         covariantJetNormSq (I := I) (M := M) g 2
             (connectionDifferenceSection (I := I) g₁ g) ≤ Q →
         covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCastG0 (I := I) g g₁) ≤ Qt →
+            (ricciCometricFourTraceCoefficient (I := I) g g₁) ≤ Qt →
         covariantJetNormSq (I := I) (M := M) g 2
             (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g g₁) ≤
           C * Qt * Q ^ 2 := by
@@ -4760,7 +4760,7 @@ private theorem aa_h2_of
         (connectionDifferenceContrInsertionInnerField (I := I) g g₁) := by
     have hs := hp_slot (I := I) (M := M) g Z hc
     have hr := hp_reindex (I := I) (M := M) g Z
-      innerCoreInPerm10 hs
+      innerContractionInputSwap hs
     simpa only [fr,
       connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend] using hr
   have houter :
@@ -4868,7 +4868,7 @@ private theorem aa_h2_of
         (reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks (I := I) (M := M) g g₁) := by
     unfold reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks
     have hr := hp_reindex (I := I) (M := M) g Z
-      innerCoreInPerm10 h1r
+      innerContractionInputSwap h1r
     convert hr using 1;
       simp only [D1]; ring
   have h2 :
@@ -4886,7 +4886,7 @@ private theorem aa_h2_of
         (reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo (I := I) (M := M) g g₁) := by
     unfold reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo
     have hr := hp_reindex (I := I) (M := M) g Z
-      innerCoreInPerm10 h3r
+      innerContractionInputSwap h3r
     convert hr using 1;
       simp only [D3]; ring
   have h4 :
@@ -4904,7 +4904,7 @@ private theorem aa_h2_of
         (reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroTwo (I := I) (M := M) g g₁) := by
     unfold reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroTwo
     have hr := hp_reindex (I := I) (M := M) g Z
-      innerCoreInPerm10 h5r
+      innerContractionInputSwap h5r
     convert hr using 1;
       simp only [D5]; ring
   have h01 :
@@ -4950,7 +4950,7 @@ private theorem aa_h2_of
       simp only [Dker]; ring
   have ht :
       H2Poly (I := I) (M := M) g Z 0 Qt
-        (ricciCometricFourTraceCastG0 (I := I) g g₁) := by
+        (ricciCometricFourTraceCoefficient (I := I) g g₁) := by
     simpa only [H2Poly, pow_zero, mul_one] using And.intro hQt htrace
   have hout := hp_app_of (I := I) (M := M) g Z C242 hC242
     (h242 _ _) ht hk
@@ -5655,11 +5655,11 @@ private theorem ricciConnectionDifferenceQuadratic_action_tame_bound
     mul_nonneg hKt (by positivity)
   have htrace' :
       covariantJetNormSq (I := I) (M := M) g 2
-          (ricciCometricFourTraceCastG0 (I := I) g g₁) ≤
+          (ricciCometricFourTraceCoefficient (I := I) g g₁) ≤
         Kt * (1 + R ^ 2) := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2
-          (ricciCometricFourTraceCastG0 (I := I) g g₁) ≤
+          (ricciCometricFourTraceCoefficient (I := I) g g₁) ≤
         Kt * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) :=
           htrace g₁ P hP htie hδ_le hδ0 hδ
       _ ≤ Kt * (1 + R ^ 2) := by
@@ -6994,7 +6994,7 @@ private theorem cometric_h2_rf
   have hΛ₀0 : 0 ≤ Λ₀ :=
     mul_nonneg (Nat.cast_nonneg _) hδ₀0
   obtain ⟨Λ, F, hΛ, hF, hcast⟩ :=
-    cometricCastG0_order0sup_jetL2_radiusFree
+    cometricDoubleTraceCast_fiberNormSq_sup_and_jetL2_bound_of_pointwise_norm_bound
       (I := I) (M := M) g aStar hδ₀ hΛ₀0
   refine ⟨F 2, hF 2, ?_⟩
   intro g₁ P hP htie δ hδ_le hδ0 hδ
@@ -7020,7 +7020,7 @@ private theorem cometric_h2_rf
     _ ≤ F 2 * (1 + covariantJetNormSq (I := I) (M := M) g 3 P) :=
       mul_le_mul_of_nonneg_left (add_le_add le_rfl h23) (hF 2)
 
-theorem exists_cometricCastG0_covariantJetNormSq_two_bound
+theorem exists_cometricDoubleTraceCast_covariantJetNormSq_two_bound
     (g : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
     ∃ K : ℝ, 0 ≤ K ∧
@@ -7044,7 +7044,7 @@ theorem exists_cometricCastG0_covariantJetNormSq_two_bound
   have hΛ₀0 : 0 ≤ Λ₀ :=
     mul_nonneg (Nat.cast_nonneg _) hδ₀0
   obtain ⟨Λ, F, hΛ, hF, hcast⟩ :=
-    cometricCastG0_order0sup_jetL2_radiusFree
+    cometricDoubleTraceCast_fiberNormSq_sup_and_jetL2_bound_of_pointwise_norm_bound
       (I := I) (M := M) g aStar hδ₀ hΛ₀0
   refine ⟨F 2, hF 2, ?_⟩
   intro g₁ P hP htie δ hδ_le hδ0 hδ
@@ -7081,7 +7081,7 @@ theorem exists_reindexedCometricDoubleTrace_covariantJetNormSq_two_bound
           (reindexedCometricDoubleTrace (I := I) (M := M) g g₁) ≤
         K * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) := by
   obtain ⟨Kc, hKc, hc⟩ :=
-    exists_cometricCastG0_covariantJetNormSq_two_bound (I := I) (M := M) g hδ₀0 hδ₀
+    exists_cometricDoubleTraceCast_covariantJetNormSq_two_bound (I := I) (M := M) g hδ₀0 hδ₀
   let fr : ℝ := Module.finrank ℝ E
   let K : ℝ := fr * Kc
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
@@ -11897,7 +11897,7 @@ private theorem lieTrace_h2_rf
           unfold covariantJetNormSq
           apply Finset.sum_congr rfl
           intro q _
-          exact lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq
+          exact lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq
             (I := I) (M := M) g g₁ σ q
     _ = covariantJetNormSq (I := I) (M := M) g 2
         (reindexedPureTrace (I := I) (M := M) g g₁ 2
@@ -12186,7 +12186,7 @@ private theorem ricciOne_h2_rf
   intro g₁ P hP htie δ hδ_le hδ0 hδ
   have ht :
       H2Poly (I := I) (M := M) g P 1 Kt
-        (ricciCometricFourTraceCastG0 (I := I) g g₁) := by
+        (ricciCometricFourTraceCoefficient (I := I) g g₁) := by
     refine ⟨hKt, ?_⟩
     have h23 := covariantJetNormSq_mono (I := I) (M := M) g
       (by omega : 2 ≤ 3) P
@@ -12197,7 +12197,7 @@ private theorem ricciOne_h2_rf
   have hout :=
     hp_app_of (I := I) (M := M) g P C hC
       (happ
-        (ricciCometricFourTraceCastG0 (I := I) g g₁)
+        (ricciCometricFourTraceCoefficient (I := I) g g₁)
         (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g g₁))
       ht hk
   rw [linearizedRicciConnectionDifferenceOrder1CoeffField_eq_ccOperatorFieldComp

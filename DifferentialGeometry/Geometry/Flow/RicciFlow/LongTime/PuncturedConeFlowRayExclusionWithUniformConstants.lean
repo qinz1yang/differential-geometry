@@ -38,7 +38,7 @@ theorem not_exists_punctured_cone_flow_ray
           2 ≤ pBase.modelOrder → (Rmod ≤ pBase.modelRadius ∧ mmod ≤ pBase.modelOrder) →
           CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -124,7 +124,7 @@ theorem not_exists_punctured_cone_flow_ray
         2 ≤ pBase.modelOrder → (Rmod ≤ pBase.modelRadius ∧ mmod ≤ pBase.modelOrder) →
         CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+        surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -20,7 +20,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
-theorem hBCDE_of_localBCD_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem terminalScalarBound_of_localScalarBound_and_neckScaleWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f : ℝ}
     {Aseed : ℝ} {q : CutoffParameters}
     (hlocBCD :
@@ -197,7 +197,7 @@ theorem hBCDE_of_localBCD_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (div_lt_div_iff_of_pos_right hsq).mpr
     (lt_of_le_of_lt (le_abs_self _) (lt_add_one _))
 
-theorem hfootE_of_terminalBCD_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_bufferedFootprintData_of_terminalScalarBound_and_neckScaleWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     {Aseed : ℝ} {q : CutoffParameters}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
@@ -322,10 +322,10 @@ theorem hfootE_of_terminalBCD_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
   filter_upwards [hB] with k hk
   intro p' q hq hcross
   have hRq : R k = metricScalarAt ((Kh k).event (i k)).outputMetric q :=
-    (hRdef k).trans ((Kh k).scalar_eq_of_heq_P6PF (i k) (hi k) hq)
+    (hRdef k).trans ((Kh k).metricScalarAt_eq_of_heq_stage (i k) (hi k) hq)
   obtain ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩ := hk p' q hq hcross
   rw [hRq] at hR'
-  exact (Kh k).footprintData_of_terminalBCD (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
+  exact (Kh k).nonempty_bufferedFootprintData_of_terminal_scalar_bound (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (lt_of_lt_of_eq (hRpos k) hRq) ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

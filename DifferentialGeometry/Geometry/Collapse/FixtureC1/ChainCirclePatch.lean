@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainJA
-import DifferentialGeometry.Geometry.Fibration.StageChainEGaf07Circle
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
+import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
 
 set_option autoImplicit false
 
@@ -30,19 +30,19 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem Gaf02ChainE.circle_patch_centre (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem StageChainWithPlanes.circle_patch_centre (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    ∃ w ∈ C.toChain.finalBase 0, gafCircleVector P.toLocalChartPackets i w = 0 ∧
-      gafCircleMarker P.toLocalChartPackets i w = ρ i.1 ∧
+    ∃ w ∈ C.toChain.finalBase 0, gafCircleVector P.toLocalChartAtlas i w = 0 ∧
+      gafCircleMarker P.toLocalChartAtlas i w = ρ i.1 ∧
       (∃ w' ∈ C.toChain.circlePatch i, C.toChain.laterTransport 0 w' = w) ∧
       ∃ p : X, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) = w := by
   have h05 := C.circle_marker_and_chart i
   have h0 : (0 : ℝ²) ∈ ball (0 : ℝ²) (11 / 2 * 1) := mem_ball_self (by norm_num)
   obtain ⟨w, hw, hw0⟩ := h05.2.2.1.surjOn h0
   have hρi := hρ i.1
-  have hu : gafCircleVector P.toLocalChartPackets i w = 0 := by
+  have hu : gafCircleVector P.toLocalChartAtlas i w = 0 := by
     exact (smul_eq_zero.mp
-      (show (ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i w = 0 from hw0)).resolve_left
+      (show (ρ i.1)⁻¹ • gafCircleVector P.toLocalChartAtlas i w = 0 from hw0)).resolve_left
         (inv_ne_zero hρi.ne')
   have hmem : w ∈ C.toChain.laterTransport 0 '' C.toChain.circlePatch i := by
     exact (congrArg (fun s => w ∈ s) (C.toChain.finalBase_inter_circle i)).mp hw
@@ -51,22 +51,22 @@ theorem Gaf02ChainE.circle_patch_centre (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
 
 end Patch
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   (R : ClosedStaticRegister (earlyDataShared K) T)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}) {Kf : ℕ} {δ εr Λz : ℝ}
-  (C : Gaf02ChainEJA (torRegPackets R hT hlc Kf δ εr Λz) K
+  (hlc : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0}) {Kf : ℕ} {δ εr Λz : ℝ}
+  (C : StageChainWithAdjustmentBound (torusRegularChartFamily R hT hlc Kf δ εr Λz) K
     (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig R.stage.e R.stage.c
     (stageCwAt R.stage) (registerCadj K))
 
 theorem torRegChain_patch :
-    type_of% (C.toGaf02ChainE.circle_patch_centre ⟨torRegOrigin R,
-      (Set.Finite.mem_toFinset _).mpr (torRegPackets_origin_mem R hT hlc)⟩) :=
-  C.toGaf02ChainE.circle_patch_centre _
+    type_of% (C.toStageChainWithPlanes.circle_patch_centre ⟨torRegOrigin R,
+      (Set.Finite.mem_toFinset _).mpr (torusRegularChartFamily_origin_mem_circle R hT hlc)⟩) :=
+  C.toStageChainWithPlanes.circle_patch_centre _
 
 end DifferentialGeometry.Geometry.Collapse

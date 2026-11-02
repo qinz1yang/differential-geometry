@@ -58,11 +58,11 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField
   deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
   deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection
-  deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib
-  domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA
-  deTurckLieSecondOrderDivSlotPermAT traceHessianCoeff_toSection)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA deTurckLieSecondOrderDivSlotPermATranspose traceHessianCoeff_toSection)
+
+
+
+
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
 open Analysis.Parabolic.TensorSpectral
@@ -124,7 +124,7 @@ theorem exists_linearizedRicci_orderZero_topTerm_bound
       riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionField_le
       (I := I) (M := M) g₀ hδ₀ hδ₀half
     obtain ⟨KA, hKA_nn, hKA⟩ :=
-      exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffField_window
+      exists_ricciOrderZeroCommutatorCoefficientField_fiberNormSq_jet_le_gridWindow
         (I := I) (M := M) g₀ hδ₀
     obtain ⟨KB, hKB_nn, hKB⟩ :=
       riemannianFiberNormSq_iteratedCovGrad_bgRDiffDecompositionRemainderField_boundedFactorGridWindow_le
@@ -180,7 +180,7 @@ theorem exists_linearizedRicci_orderZero_topTerm_bound
             (I := I) (M := M) g₀ g₁ =
         (((Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0CoeffField
             (I := I) (M := M) g₀ g₁
-          + DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroAACommCoeffField
+          + DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroConnectionDifferenceCommutatorCoefficientField
               (I := I) (M := M) g₀ g₁)
           + Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
               (I := I) (M := M) g₀ g₁)
@@ -239,7 +239,7 @@ theorem exists_linearizedRicci_orderZero_topTerm_bound
       (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0CoeffField
         (I := I) (M := M) g₀ g₁)).toSection x with hT1_def
     set T2 : TensorRSSpace 2 (2 + i) I x := (iteratedCovGrad (I := I) g₀ 2 2 i
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroAACommCoeffField
+      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroConnectionDifferenceCommutatorCoefficientField
         (I := I) (M := M) g₀ g₁)).toSection x with hT2_def
     set T3 : TensorRSSpace 2 (2 + i) I x := (iteratedCovGrad (I := I) g₀ 2 2 i
       (Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField

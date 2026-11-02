@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
 import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
@@ -245,23 +245,23 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 def bdCircleList
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (p : X) (r : ℝ) : Set X :=
   {j | j ∈ F.circle.centres ∧ (tsupport (F.circle.cutoff j) ∩ ball p r).Nonempty}
 
 def bdEdgeBList
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (p : X) (r : ℝ) : Set X :=
   {j | j ∈ F.edgeB.centres ∧ (tsupport (F.edgeB.cutoff j) ∩ ball p r).Nonempty}
 
 def bdSlimList
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (p : X) (r : ℝ) : Set X :=
   {j | j ∈ F.slim.centres ∧ (tsupport (F.slim.cutoff j) ∩ ball p r).Nonempty}
 
-namespace LocalPacketsOnB
+namespace LocalChartFamilyWithEdgeFamilyOn
 
-variable (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+variable (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
   V vs U₁ U₂ Ue₁ Ue₂)
 
 theorem bdCircleList_finite (p : X) (r : ℝ) : (bdCircleList F p r).Finite :=
@@ -331,13 +331,13 @@ theorem whole_support_count (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (p : X) :
     (bdCircleList F p (10 * ρ p)).ncard + (bdEdgeBList F p (10 * ρ p)).ncard +
-      (bdSlimList F p (10 * ρ p)).ncard ≤ tcp01SupportBound := by
-  apply nat_le_tcp01SupportBound
+      (bdSlimList F p (10 * ρ p)).ncard ≤ supportCountBound := by
+  apply nat_le_supportCountBound
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg (by linarith) hΛ
   have hc := F.circle_count hΛ (by nlinarith) (by nlinarith) p
   have hs := F.slim_count hΔ hΛ (by nlinarith) hLmax p
   have he := F.edgeB_count hΔ hΛ (by nlinarith) (by nlinarith) p
-  unfold tcp01SupportBoundReal
+  unfold supportCountBoundReal
   push_cast
   linarith
 
@@ -345,8 +345,8 @@ theorem whole_count (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (i : X) :
     (bdEdgeBList F i (20 * Δ * ρ i)).ncard + (bdSlimList F i (20 * Δ * ρ i)).ncard ≤
-      tcp01SupportBound := by
-  apply nat_le_tcp01SupportBound
+      supportCountBound := by
+  apply nat_le_supportCountBound
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
   have hE := F.toChartFamilyQOn.whole_count_of_buffer hΛ F.edgeB.finite_centres
@@ -361,12 +361,12 @@ theorem whole_count (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (fun j _ => (F.slim.tsupport_cutoff_subset j).trans
       (_root_.Metric.closedBall_subset_closedBall (by have := hρ j; nlinarith)))
     F.slim.disjoint_centres i
-  have hE' := hE.trans (fc08Ratio_mono (r := 4 * (20 + 2 * 100 + 1 / 3))
+  have hE' := hE.trans (negative_modelVolume_ratio_mono (r := 4 * (20 + 2 * 100 + 1 / 3))
     (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num) (by norm_num))
-  have hS' := hS.trans (fc08Ratio_mono (r := 4 * (20 + 2 * 910000 + 1 / 3))
+  have hS' := hS.trans (negative_modelVolume_ratio_mono (r := 4 * (20 + 2 * 910000 + 1 / 3))
     (t := 4 * (10 + 2 * 2000000 + 1 / 3)) (by norm_num) (by norm_num))
-  have h3 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
-  unfold tcp01SupportBoundReal
+  have h3 := negative_modelVolume_ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
+  unfold supportCountBoundReal
   push_cast
   unfold bdEdgeBList bdSlimList
   linarith
@@ -374,8 +374,8 @@ theorem whole_count (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
 theorem bdSlimList_ncard_le_wholeSupportBound (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (i : X) :
-    (bdSlimList F i (950000 * Δ * ρ i)).ncard ≤ tcp01SupportBound := by
-  apply nat_le_tcp01SupportBound
+    (bdSlimList F i (950000 * Δ * ρ i)).ncard ≤ supportCountBound := by
+  apply nat_le_supportCountBound
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
   have hS := F.toChartFamilyQOn.whole_count_of_buffer hΛ F.slim.finite_centres
@@ -385,11 +385,11 @@ theorem bdSlimList_ncard_le_wholeSupportBound (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (fun j _ => (F.slim.tsupport_cutoff_subset j).trans
       (_root_.Metric.closedBall_subset_closedBall (by have := hρ j; nlinarith)))
     F.slim.disjoint_centres i
-  have hS' := hS.trans (fc08Ratio_mono (r := 4 * (950000 + 2 * 910000 + 1 / 3))
+  have hS' := hS.trans (negative_modelVolume_ratio_mono (r := 4 * (950000 + 2 * 910000 + 1 / 3))
     (t := 4 * (10 + 2 * 2000000 + 1 / 3)) (by norm_num) (by norm_num))
-  have h1 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num)
-  have h3 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
-  unfold tcp01SupportBoundReal
+  have h1 := negative_modelVolume_ratio_nonneg (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num)
+  have h3 := negative_modelVolume_ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
+  unfold supportCountBoundReal
   unfold bdSlimList
   linarith
 
@@ -399,7 +399,7 @@ theorem pointwise_le (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (F.circle.centres ∩ {j | x ∈ tsupport (F.circle.cutoff j)}).ncard +
       (F.slim.centres ∩ {j | x ∈ tsupport (F.slim.cutoff j)}).ncard +
       (F.edgeB.centres ∩ {j | x ∈ tsupport (F.edgeB.cutoff j)}).ncard ≤
-        tcp01SupportBound := by
+        supportCountBound := by
   have hx : x ∈ ball x (10 * ρ x) := mem_ball_self (by have := hρ x; positivity)
   have hc : (F.circle.centres ∩ {j | x ∈ tsupport (F.circle.cutoff j)}).ncard ≤
       (bdCircleList F x (10 * ρ x)).ncard :=
@@ -413,14 +413,14 @@ theorem pointwise_le (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
   have h := F.whole_support_count hΛ hΔ hLΛ hLmax x
   omega
 
-end LocalPacketsOnB
+end LocalChartFamilyWithEdgeFamilyOn
 
 end Lists
 
 section BFRZ
 
-attribute [local instance] LocalPacketsOn.instMetricN LocalPacketsOn.instChartedN
-  LocalPacketsOn.instMetricC
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN LocalChartFamilyWithZeroModelsOn.instChartedN
+  LocalChartFamilyWithZeroModelsOn.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -430,7 +430,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
 theorem zero_list_le_one
-    (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ) (hℓΔ : ℓ ≤ 950000 * Δ) :
@@ -445,51 +445,51 @@ theorem zero_list_le_one
   linarith
 
 theorem support_count
-    (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (p : X) :
-    (bdCircleList F.toLocalPacketsOnB p (10 * ρ p)).ncard +
-        (bdEdgeBList F.toLocalPacketsOnB p (10 * ρ p)).ncard +
-        (bdSlimList F.toLocalPacketsOnB p (10 * ρ p)).ncard ≤ tcp01SupportBound ∧
+    (bdCircleList F.toLocalChartFamilyWithEdgeFamilyOn p (10 * ρ p)).ncard +
+        (bdEdgeBList F.toLocalChartFamilyWithEdgeFamilyOn p (10 * ρ p)).ncard +
+        (bdSlimList F.toLocalChartFamilyWithEdgeFamilyOn p (10 * ρ p)).ncard ≤ supportCountBound ∧
       (zeroMeetingListOn F.zero p 10).ncard ≤ 1 :=
-  ⟨F.toLocalPacketsOnB.whole_support_count hΛ hΔ hLΛ hLmax p,
+  ⟨F.toLocalChartFamilyWithEdgeFamilyOn.whole_support_count hΛ hΔ hLΛ hLmax p,
     zero_list_le_one F hΛ hΔ hLΛ he hT p (by norm_num) (by linarith)⟩
 
 theorem whole_count
-    (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (i : X) :
-    (bdEdgeBList F.toLocalPacketsOnB i (20 * Δ * ρ i)).ncard +
-        (bdSlimList F.toLocalPacketsOnB i (20 * Δ * ρ i)).ncard ≤ tcp01SupportBound ∧
+    (bdEdgeBList F.toLocalChartFamilyWithEdgeFamilyOn i (20 * Δ * ρ i)).ncard +
+        (bdSlimList F.toLocalChartFamilyWithEdgeFamilyOn i (20 * Δ * ρ i)).ncard ≤ supportCountBound ∧
       (zeroMeetingListOn F.zero i (20 * Δ)).ncard ≤ 1 :=
-  ⟨F.toLocalPacketsOnB.whole_count hΛ hΔ hLΛ hLmax i,
+  ⟨F.toLocalChartFamilyWithEdgeFamilyOn.whole_count hΛ hΔ hLΛ hLmax i,
     zero_list_le_one F hΛ hΔ hLΛ he hT i (by linarith) (by linarith)⟩
 
 theorem slim_count_le
-    (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (i : X) :
-    (bdSlimList F.toLocalPacketsOnB i (950000 * Δ * ρ i)).ncard ≤ tcp01SupportBound ∧
+    (bdSlimList F.toLocalChartFamilyWithEdgeFamilyOn i (950000 * Δ * ρ i)).ncard ≤ supportCountBound ∧
       (zeroMeetingListOn F.zero i (950000 * Δ)).ncard ≤ 1 :=
-  ⟨F.toLocalPacketsOnB.bdSlimList_ncard_le_wholeSupportBound hΛ hΔ hLΛ hLmax i,
+  ⟨F.toLocalChartFamilyWithEdgeFamilyOn.bdSlimList_ncard_le_wholeSupportBound hΛ hΔ hLΛ hLmax i,
     zero_list_le_one F hΛ hΔ hLΛ he hT i (by linarith) le_rfl⟩
 
 theorem pointwise_le
-    (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (x : X) :
     (F.circle.centres ∩ {j | x ∈ tsupport (F.circle.cutoff j)}).ncard +
       (F.slim.centres ∩ {j | x ∈ tsupport (F.slim.cutoff j)}).ncard +
       (F.edgeB.centres ∩ {j | x ∈ tsupport (F.edgeB.cutoff j)}).ncard ≤
-        tcp01SupportBound :=
-  F.toLocalPacketsOnB.pointwise_le hΛ hΔ hLΛ hLmax x
+        supportCountBound :=
+  F.toLocalChartFamilyWithEdgeFamilyOn.pointwise_le hΛ hΔ hLΛ hLmax x
 
 end BFRZ
 

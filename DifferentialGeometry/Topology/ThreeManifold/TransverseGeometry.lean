@@ -42,9 +42,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
-structure MinimizingArm (g : SmoothRiemannianMetric I3 M) (x : M) where
+structure MinimizingArm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M) where
   length : ℝ
   length_pos : 0 < length
   point : ℝ → M

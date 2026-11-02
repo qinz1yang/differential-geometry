@@ -12,8 +12,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
-  {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+  {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
   {ray : EndRay H.endpoint} {d : ℕ → ℝ}
 
 attribute [local instance] EndAngles.metric
@@ -64,10 +64,10 @@ universe u
 attribute [local instance] EndAngles.metric
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W]
+  [IsManifold ThreeSpaceModel ∞ W]
 
 theorem AnnularConvergence.exists_annular_selection
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g}
     {angles : EndAngles H} {ray : EndRay H.endpoint} {d : ℕ → ℝ}
     (C : AnnularConvergence H angles ray d) {Q : Type*}
     {a b : ℝ} (ha : 0 < a) (hab : a < b) (w : ℕ → Q → W)
@@ -120,7 +120,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
 
 attribute [local instance] EndAngles.metric
 
@@ -137,7 +137,7 @@ private theorem tendsto_of_compact_zero
   exact hzero z (eq_of_nhds_neBot (hcluster.clusterPt.mono hy))
 
 private theorem exists_convergent_annular_representatives
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
     [CompactSpace (UniformSpace.Completion angles.quotient)]
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
     {a b : ℝ} (ha : 0 < a) (hab : a < b)
@@ -157,7 +157,7 @@ private theorem tendsto_of_sub_tendsto_zero
   simpa only [sub_sub_cancel, sub_zero] using hf.sub hsub
 
 theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
     [CompactSpace (UniformSpace.Completion angles.quotient)]
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
     {a b lambda A : ℝ} (ha : 0 < a) (ha1 : a < 1) (h1b : 1 < b)
@@ -235,8 +235,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
-  {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+  {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
   {ray : EndRay H.endpoint} {d : ℕ → ℝ}
 
 attribute [local instance] EndAngles.metric
@@ -298,8 +298,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
-  {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+  {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
   {ray : EndRay H.endpoint} {d : ℕ → ℝ}
 
 attribute [local instance] EndAngles.metric

@@ -149,30 +149,30 @@ theorem ospD_lt : ospD < 1 / 50 := by
   unfold ospD
   linarith only [sqrt_two_lt]
 
-def ospK2 : ℝ := 1 / 25 - ospD ^ 2
+def mobiusRadialSqBase : ℝ := 1 / 25 - ospD ^ 2
 
-theorem ospK2_pos : 0 < ospK2 := by
-  unfold ospK2
+theorem mobiusRadialSqBase_pos : 0 < mobiusRadialSqBase := by
+  unfold mobiusRadialSqBase
   nlinarith only [ospD_pos, ospD_lt]
 
-def mobiusR (θ : ℝ) : ℝ := Real.sqrt (ospD ^ 2 * Real.sin θ ^ 2 + ospK2)
+def mobiusR (θ : ℝ) : ℝ := Real.sqrt (ospD ^ 2 * Real.sin θ ^ 2 + mobiusRadialSqBase)
 
-theorem mobiusR_arg_pos (θ : ℝ) : 0 < ospD ^ 2 * Real.sin θ ^ 2 + ospK2 := by
-  have := ospK2_pos
+theorem mobiusR_arg_pos (θ : ℝ) : 0 < ospD ^ 2 * Real.sin θ ^ 2 + mobiusRadialSqBase := by
+  have := mobiusRadialSqBase_pos
   positivity
 
 theorem mobiusR_pos (θ : ℝ) : 0 < mobiusR θ := Real.sqrt_pos.mpr (mobiusR_arg_pos θ)
 
-theorem mobiusR_sq (θ : ℝ) : mobiusR θ ^ 2 = ospD ^ 2 * Real.sin θ ^ 2 + ospK2 :=
+theorem mobiusR_sq (θ : ℝ) : mobiusR θ ^ 2 = ospD ^ 2 * Real.sin θ ^ 2 + mobiusRadialSqBase :=
   Real.sq_sqrt (mobiusR_arg_pos θ).le
 
 theorem mobiusR_sq_le (θ : ℝ) : mobiusR θ ^ 2 ≤ 1 / 25 := by
   rw [mobiusR_sq]
-  unfold ospK2
+  unfold mobiusRadialSqBase
   nlinarith only [Real.sin_sq_le_one θ, sq_nonneg ospD]
 
 theorem contDiff_mobiusR : ContDiff ℝ ∞ mobiusR := by
-  have h : ContDiff ℝ ∞ (fun θ : ℝ => ospD ^ 2 * Real.sin θ ^ 2 + ospK2) := by fun_prop
+  have h : ContDiff ℝ ∞ (fun θ : ℝ => ospD ^ 2 * Real.sin θ ^ 2 + mobiusRadialSqBase) := by fun_prop
   exact h.sqrt fun θ => (mobiusR_arg_pos θ).ne'
 
 theorem mobiusR_add_int_mul_pi (θ : ℝ) (n : ℤ) : mobiusR (θ + n * Real.pi) = mobiusR θ := by
@@ -279,7 +279,7 @@ theorem ospF_blowDown_shear (θ y : ℝ) :
     circleExp_re, circleExp_im]
   have hs := Real.sin_sq_add_cos_sq θ
   have hR := mobiusR_sq θ
-  unfold ospK2 ospD at hR
+  unfold mobiusRadialSqBase ospD at hR
   linear_combination hR + (mobiusR θ * y - (Real.sqrt 2 - 7 / 5) * Real.sin θ) ^ 2 * hs
 
 end Shear

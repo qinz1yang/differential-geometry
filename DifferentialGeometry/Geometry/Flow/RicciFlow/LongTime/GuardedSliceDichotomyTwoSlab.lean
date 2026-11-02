@@ -182,7 +182,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
         GF.flow.scalar v z ≤
           Q * GF.flow.scalar v w) := by
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ₀, hBw, hmain⟩ :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.hWBlocStarG_of_shortSLT_guarded.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
+    DifferentialGeometry.RicciFlow.Surgery.Topology.local_scalar_comparison_with_explicit_guard_of_short_time_lower_bound.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
       (1 / 2) (by norm_num)
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ₀, hBw, ?_, ?_⟩
   · intro K j p T₀ records hcan hR hord hacc hpinch v hv1 hv2 w q ρ hT₀ hq hqC hΛR hΛt hΛρ U hU hW
@@ -216,7 +216,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
     cases hGF
     refine hmain (K.prefixAt (Fin.last K.eventCount)) (K.prefixAt_time_last _) ((K.finalSlab
       hfin).restrictIncoming le_rfl hfin le_rfl)
-      (K.final_initial hfin) hv1 hv2 w q ρ hq hqC hΛR hΛt
+      (K.horizon_slab_initial_metric hfin) hv1 hv2 w q ρ hq hqC hΛR hΛt
       T₀ hT₀ (fun i hT => K.geometricCutoffRecordOfPrefix (Fin.last K.eventCount)
         (records (Fin.castLE (Nat.le_of_lt_succ (Fin.last K.eventCount).isLt) i) hT))
       (fun i hT b => hcan (Fin.castLE (Nat.le_of_lt_succ (Fin.last K.eventCount).isLt) i) hT b) hR

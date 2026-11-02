@@ -63,17 +63,17 @@ theorem hamiltonBlockQuadratic_nonneg_of_gram
   unfold hamiltonBlockQuadratic
   exact hamiltonBlockPolarized_diag_nonneg_of_gram Y X U W
 
-def hamiltonBlockPSD
+def hamiltonBlockPosSemidef
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
     (M : Idx -> Idx -> Real) : Prop :=
   ∀ (U : Idx -> Idx -> Real) (W : Idx -> Real),
     0 ≤ hamiltonBlockQuadratic K P M U W
 
-theorem hamiltonBlockPSD_of_gram
+theorem hamiltonBlockPosSemidef_of_gram
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     (Y : κ -> ι -> ι -> Real) (X : κ -> ι -> Real) :
-    hamiltonBlockPSD
+    hamiltonBlockPosSemidef
       (DifferentialGeometry.Analysis.Spectral.hamiltonGramK Y)
       (DifferentialGeometry.Analysis.Spectral.hamiltonGramP Y X)
       (DifferentialGeometry.Analysis.Spectral.hamiltonGramM X) := by
@@ -81,11 +81,11 @@ theorem hamiltonBlockPSD_of_gram
   rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
   exact DifferentialGeometry.Tensor.QuadraticForm.blockQuadraticForm_gram_nonneg Y X U W
 
-theorem hamiltonBlockPSD_iff_hamiltonQuadratic_nonneg
+theorem hamiltonBlockPosSemidef_iff_hamiltonQuadratic_nonneg
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
     (M : Idx -> Idx -> Real) :
-    hamiltonBlockPSD K P M ↔
+    hamiltonBlockPosSemidef K P M ↔
       ∀ (U : Idx -> Idx -> Real) (W : Idx -> Real),
         0 ≤ hamiltonQuadraticForm K P M U W := by
   constructor
@@ -96,7 +96,7 @@ theorem hamiltonBlockPSD_iff_hamiltonQuadratic_nonneg
     rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm K P M U W]
     exact h U W
 
-theorem hamiltonBlockPSD_iff_exists_gram_factorization
+theorem hamiltonBlockPosSemidef_iff_exists_gram_factorization
     {K : Idx -> Idx -> Idx -> Idx -> Real}
     {P : Idx -> Idx -> Idx -> Real}
     {M : Idx -> Idx -> Real}
@@ -104,7 +104,7 @@ theorem hamiltonBlockPSD_iff_exists_gram_factorization
     (hKSkew : ∀ a b c d, K a b c d = -K b a c d)
     (hPSkew : ∀ a b c, P a b c = -P b a c)
     (hMSymm : ∀ a b, M a b = M b a) :
-    hamiltonBlockPSD K P M ↔
+    hamiltonBlockPosSemidef K P M ↔
       ∃ (m : Nat) (Y : Fin m -> Idx -> Idx -> Real)
           (X : Fin m -> Idx -> Real),
         (∀ r a b, Y r a b = -Y r b a) ∧
@@ -158,7 +158,7 @@ def hamiltonBlockExactEvolution
     (U : Idx -> Idx -> Real) (W : Idx -> Real) : Real :=
   hamiltonBlockPreSquare K P M U W
 
-theorem hamiltonBlockPSD_reaction_nonneg_of_gram
+theorem hamiltonBlockPosSemidef_reaction_nonneg_of_gram
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     (Y : κ -> ι -> ι -> Real) (X : κ -> ι -> Real)
     (U : ι -> ι -> Real) (W : ι -> Real)
@@ -217,12 +217,12 @@ theorem hamiltonBlockJ_nonneg_of_psd_quadratic_eq_zero
     (hKSkew : forall a b c d, K a b c d = -K b a c d)
     (hPSkew : forall a b c, P a b c = -P b a c)
     (hMSymm : forall a b, M a b = M b a)
-    (hPSD : hamiltonBlockPSD K P M)
+    (hPSD : hamiltonBlockPosSemidef K P M)
     (hU : forall a b, U a b = -U b a)
     (hzero : hamiltonBlockQuadratic K P M U W = 0) :
     0 <= hamiltonBlockJ K P M U W := by
   obtain ⟨m, Y, X, hY, hK, hP, hM⟩ :=
-    (hamiltonBlockPSD_iff_exists_gram_factorization
+    (hamiltonBlockPosSemidef_iff_exists_gram_factorization
       (K := K) (P := P) (M := M) hKPair hKSkew hPSkew hMSymm).mp hPSD
   rw [hK, hP, hM] at hzero ⊢
   exact hamiltonBlockJ_nonneg_of_gram_quadratic_eq_zero
@@ -273,14 +273,14 @@ theorem hamiltonBlock_exact_evolution_nonneg_of_psd
     (hKSkew : ∀ a b c d, K a b c d = -K b a c d)
     (hPSkew : ∀ a b c, P a b c = -P b a c)
     (hMSymm : ∀ a b, M a b = M b a)
-    (hPSD : hamiltonBlockPSD K P M)
+    (hPSD : hamiltonBlockPosSemidef K P M)
     (hU : ∀ a b, U a b = -U b a) :
     0 ≤ hamiltonBlockExactEvolution K P M U W := by
   obtain ⟨m, Y, X, hY, hK, hP, hM⟩ :=
-    (hamiltonBlockPSD_iff_exists_gram_factorization
+    (hamiltonBlockPosSemidef_iff_exists_gram_factorization
       (K := K) (P := P) (M := M) hKPair hKSkew hPSkew hMSymm).mp hPSD
   rw [hK, hP, hM]
-  exact hamiltonBlockPSD_reaction_nonneg_of_gram Y X U W hY hU
+  exact hamiltonBlockPosSemidef_reaction_nonneg_of_gram Y X U W hY hU
 
 theorem hamiltonBlockSigma_eq_zero_of_psd_quadratic_eq_zero
     (K : Idx -> Idx -> Idx -> Idx -> Real)
@@ -291,12 +291,12 @@ theorem hamiltonBlockSigma_eq_zero_of_psd_quadratic_eq_zero
     (hKSkew : ∀ a b c d, K a b c d = -K b a c d)
     (hPSkew : ∀ a b c, P a b c = -P b a c)
     (hMSymm : ∀ a b, M a b = M b a)
-    (hPSD : hamiltonBlockPSD K P M)
+    (hPSD : hamiltonBlockPosSemidef K P M)
     (hzero : hamiltonBlockQuadratic K P M U W = 0)
     (a b : Idx) :
     hamiltonBlockSigma K P U W a b = 0 := by
   obtain ⟨m, Y, X, hY, hK, hP, hM⟩ :=
-    (hamiltonBlockPSD_iff_exists_gram_factorization
+    (hamiltonBlockPosSemidef_iff_exists_gram_factorization
       (K := K) (P := P) (M := M) hKPair hKSkew hPSkew hMSymm).mp hPSD
   rw [hK, hP, hM] at hzero
   rw [hK, hP]
@@ -354,14 +354,14 @@ theorem hamiltonShiftedBlockQuadratic_nonneg_of_origin
   exact add_nonneg hQ (mul_nonneg (le_of_lt (by
     exact one_div_pos.mpr (mul_pos (by norm_num) clock.elapsed_pos))) hRic)
 
-theorem hamiltonShiftedBlockPSD_of_origin
+theorem hamiltonShiftedBlockPosSemidef_of_origin
     (clock : HarnackClock)
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
     (M Ric : Idx -> Idx -> Real)
-    (hPSD : hamiltonBlockPSD K P M)
+    (hPSD : hamiltonBlockPosSemidef K P M)
     (hRic : ∀ (W : Idx -> Real), 0 ≤ ∑ a, ∑ b, Ric a b * W a * W b) :
-    hamiltonBlockPSD K P (hamiltonShiftedM clock M Ric) := by
+    hamiltonBlockPosSemidef K P (hamiltonShiftedM clock M Ric) := by
   intro U W
   change 0 ≤ hamiltonShiftedBlockQuadratic clock K P M Ric U W
   exact hamiltonShiftedBlockQuadratic_nonneg_of_origin clock K P M Ric U W
@@ -390,33 +390,33 @@ theorem hamiltonBlockQuadratic_nonneg_of_shifted_family
     all_goals ring
   · exact hRic
 
-theorem hamiltonShiftedBlockPSD_of_gram
+theorem hamiltonShiftedBlockPosSemidef_of_gram
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     (clock : HarnackClock)
     (Y : κ -> ι -> ι -> Real) (X : κ -> ι -> Real)
     (Ric : ι -> ι -> Real)
     (hRic : ∀ (W : ι -> Real), 0 ≤ ∑ a, ∑ b, Ric a b * W a * W b) :
-    hamiltonBlockPSD
+    hamiltonBlockPosSemidef
       (DifferentialGeometry.Analysis.Spectral.hamiltonGramK Y)
       (DifferentialGeometry.Analysis.Spectral.hamiltonGramP Y X)
       (hamiltonShiftedM clock
         (DifferentialGeometry.Analysis.Spectral.hamiltonGramM X) Ric) := by
-  exact hamiltonShiftedBlockPSD_of_origin clock
+  exact hamiltonShiftedBlockPosSemidef_of_origin clock
     (DifferentialGeometry.Analysis.Spectral.hamiltonGramK Y)
     (DifferentialGeometry.Analysis.Spectral.hamiltonGramP Y X)
     (DifferentialGeometry.Analysis.Spectral.hamiltonGramM X) Ric
-    (hamiltonBlockPSD_of_gram Y X) hRic
+    (hamiltonBlockPosSemidef_of_gram Y X) hRic
 
-theorem hamiltonBlockPSD_of_shifted_family
+theorem hamiltonBlockPosSemidef_of_shifted_family
     {ι : Type*} [Fintype ι]
     (t : Real)
     (K : ι -> ι -> ι -> ι -> Real)
     (P : ι -> ι -> ι -> Real)
     (M Ric : ι -> ι -> Real)
     (hshift : ∀ (α : Real) (hα : α < t),
-      hamiltonBlockPSD K P (hamiltonShiftedM ⟨α, t, hα⟩ M Ric))
+      hamiltonBlockPosSemidef K P (hamiltonShiftedM ⟨α, t, hα⟩ M Ric))
     (hRic : ∀ (W : ι -> Real), 0 ≤ ∑ a, ∑ b, Ric a b * W a * W b) :
-    hamiltonBlockPSD K P M := by
+    hamiltonBlockPosSemidef K P M := by
   intro U W
   exact hamiltonBlockQuadratic_nonneg_of_shifted_family t K P M Ric
     U W (fun α hα => hshift α hα U W) (hRic W)
@@ -461,7 +461,7 @@ theorem hamilton_trace_from_shifted
     (M Ric : ι -> ι -> Real)
     (v dR : ι -> Real)
     (hshift : ∀ (α : Real) (hα : α < t),
-      hamiltonBlockPSD (fun a b c d => R a b d c) P
+      hamiltonBlockPosSemidef (fun a b c d => R a b d c) P
         (hamiltonShiftedM ⟨α, t, hα⟩ M Ric))
     (hRic : ∀ (W : ι -> Real), 0 ≤ ∑ a, ∑ b, Ric a b * W a * W b)
     (hPFirst : ∀ a, (∑ c, P c a c) = -(1 / 2 : Real) * dR a)

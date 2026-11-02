@@ -1008,7 +1008,7 @@ theorem exists_diagonal_selection_of_truncated_kernel_gap :
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
   intro hkerJ
-  obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws_T_P6KT2c.{u}
+  obtain ⟨c₀, hc₀, hall⟩ := noCapWindowPoint_of_scalarLowerBound.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
   intro η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hC1 hC2 hCt C1 C2 Ctime hC2' P g F q Ctime₀ T₀

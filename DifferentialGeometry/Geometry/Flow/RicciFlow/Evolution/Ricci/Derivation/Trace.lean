@@ -262,7 +262,7 @@ theorem rm04OutputSkew_regular
     forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x) := by
   intro t x
-  exact DifferentialGeometry.Geometry.Connection.rm04OutputSkew_ofMC
+  exact DifferentialGeometry.Geometry.Connection.riemannTensorOutputSkew_of_metricCompatible
     (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
     (connSmoothOfSolution (I := I) S (t : Real))
     (DifferentialGeometry.Geometry.Connection.metricCompatible_of_isLeviCivita
@@ -287,7 +287,7 @@ theorem rm04FirstBianchi_regular
     forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
       DifferentialGeometry.Geometry.Curvature.FirstBianchiAt (I := I) (Rm04 (t : Real) x) := by
   intro t x
-  exact DifferentialGeometry.Geometry.Connection.firstBianchi_ofTF
+  exact DifferentialGeometry.Geometry.Connection.firstBianchiAt_of_torsionFree_realizes
     (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
     (connSmoothOfSolution (I := I) S (t : Real))
     (DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
@@ -314,7 +314,7 @@ theorem rm04PairSymm_regular
         Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 W X Y Z) =
           Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 Y Z W X) := by
   intro t x
-  exact DifferentialGeometry.Geometry.Connection.rm04PairSymm_ofLC
+  exact DifferentialGeometry.Geometry.Connection.riemannTensorPairSymmetry_of_leviCivita
     (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
     (connSmoothOfSolution (I := I) S (t : Real))
     (lcAt_regular (I := I) S t) (Rm04 (t : Real))

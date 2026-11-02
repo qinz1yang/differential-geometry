@@ -14,7 +14,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hRQ_of_hQsrho (q : CutoffParameters) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
+theorem le_mul_of_rescaled_neckRadius_bounds (q : CutoffParameters) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
     (Tn Tno R Qs : ℕ → ℝ) (hcT : ∀ n, c n * Tn n = Tno n)
     (hQρ : ∀ n, R n ≤ ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹)
     (hQsρ : ∀ n, (q.neckRadius (Tno n) ^ 2)⁻¹ ≤ Qs n) :

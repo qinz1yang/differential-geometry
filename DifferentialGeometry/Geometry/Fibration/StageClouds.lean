@@ -36,25 +36,25 @@ section Defs
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-def gafStageTags : Fin 3 → Finset (CGPTag L Z) := ![Finset.univ, cgpQ2Tags L Z, cgpQ3Tags L Z]
+def gafStageTags : Fin 3 → Finset (GlobalBlockIndex L Z) := ![Finset.univ, cgpEdgeProjectionTags L Z, cgpSlimProjectionTags L Z]
 
-def gafStageCore : Fin 3 → Set X := ![fc04Set L Z 7, fc27EdgeSet L 7, fc27SlimSet L 7]
+def gafStageCore : Fin 3 → Set X := ![circleCloudSet L Z 7, edgeCloudSet L 7, slimCloudSet L 7]
 
-def gafStageEnlargement : Fin 3 → Set X := ![fc04Set L Z 8, fc27EdgeSet L 8, fc27SlimSet L 8]
+def gafStageEnlargement : Fin 3 → Set X := ![circleCloudSet L Z 8, edgeCloudSet L 8, slimCloudSet L 8]
 
-def gafCloud (st : Fin 3) : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²)) :=
+def gafCloud (st : Fin 3) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :=
   cgpProjMap L Z (gafStageTags L Z st) '' gafStageCore L Z st
 
-def gafCloudEnlarged (st : Fin 3) : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²)) :=
+def gafCloudEnlarged (st : Fin 3) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :=
   cgpProjMap L Z (gafStageTags L Z st) '' gafStageEnlargement L Z st
 
 theorem gafCloud_subset_enlarged (hΔ : 0 ≤ Δ) (st : Fin 3) :
     gafCloud L Z st ⊆ gafCloudEnlarged L Z st := by
   refine image_mono ?_
   fin_cases st
-  · exact fc04Set_mono L Z (by norm_num)
-  · exact fc27EdgeSet_mono L hΔ (by norm_num)
-  · exact fc27SlimSet_mono L hΔ (by norm_num)
+  · exact circleCloudSet_mono L Z (by norm_num)
+  · exact edgeCloudSet_mono L hΔ (by norm_num)
+  · exact slimCloudSet_mono L hΔ (by norm_num)
 
 end Defs
 
@@ -62,7 +62,7 @@ theorem gafCloud_mcb
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
-    (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
     {sg L' : ℝ} (hsg : 0 ≤ sg) (hL' : 0 ≤ L') (hLsg : L' * sg ≤ 1 / 5) :
     ∀ x ∈ gafCloudEnlarged L Z st, ∀ y ∈ gafCloudEnlarged L Z st,
@@ -90,25 +90,25 @@ theorem gafCloud_mcb
 variable {Lmax τ γ : ℝ}
 
 local instance instMetricNSC
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNSC
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCSC
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem stage_inputs
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e ≤ 1 / 8)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)
-    (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
         (sel x) = x)
@@ -126,7 +126,7 @@ theorem stage_inputs
   have hΔ0 : 0 < Δ := by linarith
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
-  obtain ⟨-, hc⟩ := continuous_cgpProjMap_packets P hΛ hΔ0 hμ hτ hΔΛ he
+  obtain ⟨-, hc⟩ := continuous_cgpGlobalMap_and_cgpProjMap P hΛ hΔ0 hμ hτ hΔΛ he
     (gafStageTags P.toLocalChartFamily P.zero st)
   obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
   have hL' : 0 ≤ 128 * εa⁻¹ := by positivity

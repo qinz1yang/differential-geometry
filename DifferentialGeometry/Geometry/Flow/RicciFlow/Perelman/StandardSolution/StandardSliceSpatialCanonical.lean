@@ -95,11 +95,11 @@ private theorem radial_neck_image_eq {eps r c : ℝ} (heps : 0 < eps) (hr : 1 < 
 private theorem exists_tip_spatialCanonicalWitness
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)
     (hD : 0 < D) :
-    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric I3 ThreeSpace,
+    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
       (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
       (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
-      (∀ y (v : TangentSpace I3 y),
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
+      (∀ y (v : TangentSpace ThreeSpaceModel y),
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
       (∀ y v : ThreeSpace, StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
       (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * StandardCap.metric.inner y v v) →
@@ -377,11 +377,11 @@ private theorem exists_tip_spatialCanonicalWitness
 private theorem exists_uniform_spatialCanonicalWitness_of_radial_far_region
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)
     (hD : 0 < D) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ g : SmoothRiemannianMetric I3 ThreeSpace,
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
       (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
       (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
-      (∀ y (v : TangentSpace I3 y),
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
+      (∀ y (v : TangentSpace ThreeSpaceModel y),
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
       (∀ y v : ThreeSpace, StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
       (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * StandardCap.metric.inner y v v) →
@@ -449,8 +449,8 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts
       rw [show (3 : ℝ) ^ 2 = 9 by norm_num]
       exact mul_le_mul_of_nonneg_left hrm (by norm_num)
     exact (le_abs_self _).trans (habs.trans hle)
-  have hG : ∀ y (v : TangentSpace I3 y),
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (S.val.metric t)) y v)| ≤
+  have hG : ∀ y (v : TangentSpace ThreeSpaceModel y),
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.val.metric t)) y v)| ≤
         9 * Cd * Real.sqrt ((S.val.metric t).inner y v v) := by
     intro y v
     have h := Perelman.CanonicalNeighborhood.abs_scalarDifferential_le S.val.toSolutionOn t y v

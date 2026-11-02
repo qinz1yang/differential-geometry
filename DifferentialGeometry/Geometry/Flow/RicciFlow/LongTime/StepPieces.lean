@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.S7Embed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
 
 set_option autoImplicit false
 

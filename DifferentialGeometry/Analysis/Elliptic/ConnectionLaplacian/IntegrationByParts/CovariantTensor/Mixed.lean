@@ -215,19 +215,19 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
         (TensorRSSpace.toModel (tensorCovDerivAt (I := I) (M := M) g r s T b X))
         (TensorRSSpace.toModel (v.toSection b)) := rfl
 
-def dirichletVFRS
+def dirichletVFMixed
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) (b : M) :
     TangentSpace I b :=
   metricSharp (I := I) g b (dirichletFormRS (I := I) (M := M) g r s T v b)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-lemma inner_dirichletVFRS
+lemma inner_dirichletVFMixed
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) (b : M)
     (X : TangentSpace I b) :
-    g.inner b (dirichletVFRS (I := I) (M := M) g r s T v b) X =
+    g.inner b (dirichletVFMixed (I := I) (M := M) g r s T v b) X =
       dirichletFormRS (I := I) (M := M) g r s T v b X := by
-  rw [dirichletVFRS]
+  rw [dirichletVFMixed]
   exact inner_metricSharp (I := I) g b (dirichletFormRS (I := I) (M := M) g r s T v b) X
 
 omit [CompactSpace M] in
@@ -285,10 +285,10 @@ private lemma dirichletFormRS_chartBasis_component_contMDiffOn
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-lemma dirichletVFRS_contMDiff
+lemma dirichletVFMixed_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : M => TotalSpace.mk' E b (dirichletVFRS (I := I) (M := M) g r s T v b)) :=
+      (fun b : M => TotalSpace.mk' E b (dirichletVFMixed (I := I) (M := M) g r s T v b)) :=
   metricSharp_contMDiff_total (I := I) g
     (cv := fun b : M => dirichletFormRS (I := I) (M := M) g r s T v b)
     (fun α j => dirichletFormRS_chartBasis_component_contMDiffOn
@@ -298,15 +298,15 @@ def dirichletVFSectionRS
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
   ContMDiffSection.mk
-    (fun b : M => dirichletVFRS (I := I) (M := M) g r s T v b)
-    (dirichletVFRS_contMDiff (I := I) (M := M) g r s T v)
+    (fun b : M => dirichletVFMixed (I := I) (M := M) g r s T v b)
+    (dirichletVFMixed_contMDiff (I := I) (M := M) g r s T v)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 @[simp] lemma dirichletVFSectionRS_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) (b : M) :
     dirichletVFSectionRS (I := I) (M := M) g r s T v b =
-      dirichletVFRS (I := I) (M := M) g r s T v b := rfl
+      dirichletVFMixed (I := I) (M := M) g r s T v b := rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 private lemma divergence_dirichletVFRS_summand_eq
@@ -347,7 +347,7 @@ private lemma divergence_dirichletVFRS_summand_eq
       tensorInnerScalar (I := I) (M := M) g r s
         (covDerivAlongVFSectionRS (I := I) (M := M) g r s T.toSection B) v.toSection := by
     funext y
-    rw [hZ_def, dirichletVFSectionRS_apply, inner_dirichletVFRS, dirichletFormRS_apply,
+    rw [hZ_def, dirichletVFSectionRS_apply, inner_dirichletVFMixed, dirichletFormRS_apply,
       tensorInnerScalar_apply, covDerivAlongVFSectionRS_apply]
     rfl
   have hprod : tangentSectionAction (I := I) B
@@ -387,7 +387,7 @@ private lemma divergence_dirichletVFRS_summand_eq
             ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
               ((B : ∀ y, TangentSpace I y) b))))
         (TensorRSSpace.toModel (v.toSection b)) := by
-    rw [hZ_def, dirichletVFSectionRS_apply, inner_dirichletVFRS, dirichletFormRS_apply]
+    rw [hZ_def, dirichletVFSectionRS_apply, inner_dirichletVFMixed, dirichletFormRS_apply]
   have hsecond := covDerivAlongRS_covDerivAlongVFSectionRS_eq (I := I) (M := M) g r s T.toSection B
     b
   have hsummand : g.inner b
@@ -503,7 +503,7 @@ private lemma tensorCovDerivPointwiseInnerRS_eq_smoothOrthoFrame_diag
   rw [hframe_eq i, tangentSpaceModelContinuousLinearEquiv_apply]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-lemma divergence_dirichletVFRS_eq
+lemma divergence_dirichletVFMixed_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (hint : LoweringIntertwinerRS (I := I) (M := M) g r s)
     (T v : SmoothCcTensor g r s) (b : M) :
@@ -576,7 +576,7 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs_of_
     by_contra hZb
     have hpos := g.pos b (Z b) hZb
     have hinner : g.inner b (Z b) (Z b) = 0 := by
-      rw [hZ_def, dirichletVFSectionRS_apply, inner_dirichletVFRS,
+      rw [hZ_def, dirichletVFSectionRS_apply, inner_dirichletVFMixed,
         dirichletFormRS_apply]
       change tensorInnerPointwise (I := I) (M := M) g r s b _ (v.toFun b) = 0
       rw [hvb, tensorInnerPointwise_zero_right]
@@ -591,7 +591,7 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs_of_
             (TensorRSSpace.toModel (v.toSection b)) := by
     intro b
     rw [hZ_def]
-    exact divergence_dirichletVFRS_eq (I := I) (M := M) g r s hint T v b
+    exact divergence_dirichletVFMixed_eq (I := I) (M := M) g r s hint T v b
   rw [integral_congr_ae (Filter.Eventually.of_forall hpt)] at hdiv_zero
   have hcross_int : Integrable
       (fun b : M => tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v b) μ :=

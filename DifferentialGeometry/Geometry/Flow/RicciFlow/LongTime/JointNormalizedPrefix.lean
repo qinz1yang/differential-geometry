@@ -292,7 +292,7 @@ theorem canonicalLateCore_of_jointW :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore F ε C1 C2 := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selected_eventInterior_lateHI_cond_kappaOnly.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selected_event_interior_late_hamilton_ivey_conditional_kappa_only.{u}
   obtain ⟨Phi, hPhi, hK⟩ := KdataRescale.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone

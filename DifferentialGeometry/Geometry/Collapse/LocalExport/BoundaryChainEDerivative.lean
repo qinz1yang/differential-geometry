@@ -136,8 +136,8 @@ theorem adjust_step_deriv_abstract {H : Type*} [NormedAddCommGroup H]
 
 theorem adjust_eq_adjustmentMap {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots S) (st : Fin 3)
-    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (a : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     Φ.adjust st a = adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (a y))
       (Φ.cutoff st) :=
   rfl
@@ -149,7 +149,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 
 theorem deriv_step_tube (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     {st : Fin 3} {Ξs : ℝ} (hΞ : 0 ≤ Ξs) (hsg : 0 < Sg st)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (q : W.pieceInterior ⊤) (hcore : q ∈ (actualSlots S).stageCore st)
     {E : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 3 * Sg st / 10)
     (hyv : ‖y - S.boundaryOriginalMap q.val‖ ≤ E * S.rho q.val) :
@@ -208,10 +208,10 @@ theorem deriv_step_core (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ S
     (σ : BoundaryStageSlot DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 ≤ Ξs) (hsg : 0 < Sg st)
     (hψI : ∀ z, (actualSlots S).cutoff st z ∈ Icc (0 : ℝ) 1)
-    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (q : W.pieceInterior ⊤) (hcore : q ∈ (actualSlots S).stageCore st)
     (hy : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) y q.val)
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) y q.val)
     {E : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 3 * Sg st / 10)
     (hyv : ‖y q.val - S.boundaryOriginalMap q.val‖ ≤ E * S.rho q.val)
     (hψd : DifferentiableAt ℝ ((actualSlots S).cutoff st) (y q.val)) {bcut : ℝ}
@@ -229,7 +229,7 @@ theorem deriv_step_core (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ S
         mvfderiv W.model S.boundaryOriginalMap q.val v‖ ≤
       ((5 / 3 * Ξs * Sg st + (1 + Ξs) * E) * bcut * (L + H₀) + Ξs * (L + H₀) + eg st +
         2 * H₀) * Real.sqrt (g.inner q.val v v) := by
-  have : FiniteDimensional ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+  have : FiniteDimensional ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
     inferInstance
   dsimp only [BoundaryInteriorSlots.adjust]
   have hx : (actualSlots S).stageProj st (S.boundaryOriginalMap q.val) ∈
@@ -239,7 +239,7 @@ theorem deriv_step_core (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ S
   have hball := htube.2.1
   have ha' := htube.2.2
   have hk := adjust_step_deriv_abstract
-    (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     ((actualSlots S).stageQ st)
     (DP.stagePlane st ((actualSlots S).stageProj st (S.boundaryOriginalMap q.val)))
     (DP.plane_le_stageQ st _ hx) σ.map ((actualSlots S).cutoff st) (y q.val)
@@ -251,8 +251,8 @@ theorem deriv_step_core (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ S
     (deriv_step_normal (st := st) DP q hcore v) (hprior v)
   have hΨd := hk.1
   have hc := mvfderiv_comp_apply_of_differentiableAt
-    (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
-    (H' := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+    (H' := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (I := W.model) (M := W.Carrier) hy hΨd v
   rw [hc]
   exact hk.2
@@ -262,10 +262,10 @@ theorem deriv_step (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     (σ : BoundaryStageSlot DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 ≤ Ξs) (hsg : 0 < Sg st)
     (hψI : ∀ z, (actualSlots S).cutoff st z ∈ Icc (0 : ℝ) 1)
-    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (p : W.Carrier)
     (hy : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) y p)
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) y p)
     (hloc : y p ∈ tsupport ((actualSlots S).cutoff st) →
       ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore st)
     {E : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 3 * Sg st / 10)
@@ -314,22 +314,22 @@ theorem deriv_step (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
         ‖mvfderiv W.model ((actualSlots S).adjust st σ.map ∘ y) p v -
           mvfderiv W.model S.boundaryOriginalMap p v‖ =
         ‖mvfderiv W.model y p v - mvfderiv W.model S.boundaryOriginalMap p v‖ :=
-      congrArg (fun u : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) =>
+      congrArg (fun u : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) =>
         ‖u - mvfderiv W.model S.boundaryOriginalMap p v‖) hstep
     exact hnorm.trans_le
       ((hprior v).trans (mul_le_mul_of_nonneg_right hbig (Real.sqrt_nonneg _)))
 
 end Step
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
-theorem segment_one (a b' : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+theorem segment_one (a b' : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     ((1 : ℝ) - 1) • a + (1 : ℝ) • b' = b' := by
   simp
 
@@ -359,7 +359,7 @@ theorem cutoff_deriv_one (p : W.Carrier) :
       bcut / S.rho p :=
     (congrArg (fun z => ‖fderiv ℝ ((actualSlots S).cutoff 1) z‖ ≤ bcut / S.rho p) e).mp
       h.2
-  have hopen : IsOpen {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) |
+  have hopen : IsOpen {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) |
       0 < S.scaleMarker z} :=
     isOpen_lt continuous_const S.scaleMarker.continuous
   exact ⟨(hB.1.contDiffAt (hopen.mem_nhds hpos)).differentiableAt (by simp), hd⟩
@@ -392,15 +392,15 @@ theorem cutoff_deriv (st : Fin 3) (p : W.Carrier) :
     rw [C.g₂_apply_of_augmentedPlane, C.g₁_apply_of_augmentedPlane]
     exact C.cutoff_deriv_two p
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem bder_nonneg (p : W.Carrier) : 0 ≤ bder := by
@@ -502,6 +502,6 @@ theorem stage_derivative_lt :
   · exact ⟨_, hN.2.2.2.2.2.2.2.2.1, C.deriv_lt_one⟩
   · exact ⟨_, hN.2.2.2.2.2.2.2.2.2.2.2.2.2, C.deriv_lt_two⟩
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

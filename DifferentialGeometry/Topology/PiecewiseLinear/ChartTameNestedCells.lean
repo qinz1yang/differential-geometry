@@ -3,7 +3,7 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Moise304Producer
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SphericalShellSeparation
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 
 open Set Topology
@@ -100,7 +100,7 @@ theorem isPLHomeomorphInto_symm_of_mem_maximalAtlas
 
 end MaximalAtlas
 
-theorem Moise305Tame.exists_isPLCellOn_of_mem_maximalAtlas
+theorem BicollaredNestedCellsContainPLBall.exists_isPLCellOn_of_mem_maximalAtlas
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3))}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M) {C₁ C₂ : Set M} (hC₂ : C₂ ⊆ c.source)

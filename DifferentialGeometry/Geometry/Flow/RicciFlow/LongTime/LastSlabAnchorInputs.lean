@@ -454,7 +454,7 @@ theorem topAnchorInputs_of_pickedBall_no {β : ℝ} (hβ : β ≤ 1 / 2)
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
       (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl)
-      (fun n => (K n).final_initial ((htl n).trans (htK n))) t yG := by
+      (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) t yG := by
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
   obtain ⟨hDlim, hDrad, hord, hacc, hθ⟩ := selectionSchedule_no hβ hpar hθcap
@@ -481,10 +481,10 @@ theorem topAnchorInputs_of_pickedBall_no {β : ℝ} (hβ : β ≤ 1 / 2)
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl) (s := fun n => (K n).horizon) (y := yG)
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
     records hcan hscale0 hRlim hRt (hT₀ β) hDlim hDrad hord hacc hθ hnot ?_
   refine hlocal_no (fun n => (K n).prefixAt_time_last _)
-    (fun n => (K n).final_initial ((htl n).trans (htK n))) hε hκ hphi hpin
+    (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) hε hκ hphi hpin
     hqthr hradii (fun Rad => (hpb Rad).mono fun n h => ⟨h.1, h.2.1⟩)
     (fun Rad => (hpb Rad).mono fun n h => ?_) hderE hderT
   exact (K n).tested_noncollapse ((htl n).trans (htK n))
@@ -588,7 +588,7 @@ theorem topAnchorInputs_of_hgood_no {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 /
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
       (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl)
-      (fun n => (K n).final_initial ((htl n).trans (htK n))) t yG := by
+      (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) t yG := by
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
   have hRlim' : Tendsto (fun n => (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl

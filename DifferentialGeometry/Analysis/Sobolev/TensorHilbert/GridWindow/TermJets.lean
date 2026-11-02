@@ -150,13 +150,13 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_markWindow (g₀ : SmoothR
       (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁) 1 KInn := by
     refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P
       (connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend (I := I) (M := M) g₀ g₁) ?_
-    exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerCoreInPerm10
+    exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerContractionInputSwap
       (hasMarkedGridWindow_slotExtend (I := I) (M := M) g₀ P hcdP)
   have hIns : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁) 1 KIns := by
     refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P
       (connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two (I := I) (M := M) g₀ g₁) ?_
-    exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P coreInPerm201
+    exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P connectionDifferenceContractionInputCycleZeroTwoOne
       (hasMarkedGridWindow_slotExtend (I := I) (M := M) g₀ P (hasMarkedGridWindow_slotExtend (I := I) (M := M) g₀ P hcdP))
   have hShapeA : ∀ (ρ : Equiv.Perm (Fin 4)) (ρ' : Equiv.Perm (Fin 3)),
       HasMarkedGridWindow (I := I) (M := M) g₀ P
@@ -204,15 +204,15 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_markWindow (g₀ : SmoothR
           (hasMarkedGridWindow_add (I := I) (M := M) g₀ P
             (hasMarkedGridWindow_add (I := I) (M := M) g₀ P
               (hasMarkedGridWindow_add (I := I) (M := M) g₀ P (hA' _ _)
-                (hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hA' _ _)))
+                (hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerContractionInputSwap (hA' _ _)))
               (hA' _ _))
-            (hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hB' _)))
+            (hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerContractionInputSwap (hB' _)))
           (hB' _))
-        (hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hA' _ _)))
+        (hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerContractionInputSwap (hA' _ _)))
     intro i
     exact le_of_eq (by ring)
   have hFT : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (ricciCometricFourTraceCastG0 (I := I) g₀ g₁) 0 Kft :=
+      (ricciCometricFourTraceCoefficient (I := I) g₀ g₁) 0 Kft :=
     hasMarkedGridWindow_of_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ P _ (fun n y => hft g₁ P htie hδ_le hδ0 hδ n y)
   simpa only [ricciConnectionDifferenceQuadraticTerm] using
     hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _

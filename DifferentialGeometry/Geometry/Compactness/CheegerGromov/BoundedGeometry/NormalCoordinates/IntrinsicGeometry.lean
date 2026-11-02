@@ -262,7 +262,7 @@ def FramedRm04Bound
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem framed_rm04_of_seq
+theorem framed_riemann_tensor_bound_of_seq
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hX : SeqBoundedGeometry (I := I) X) (k : Nat)
     (x : (X.obj k).M) (z : E) :
@@ -281,7 +281,7 @@ theorem framed_rm04_of_seq
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem intrinsic_rm04_of_seq
+theorem intrinsic_riemann_tensor_bound_of_seq
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hcomplete : SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
@@ -450,7 +450,7 @@ theorem framed_metric_jacobi
 open Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem framed_rm04_bounds
+theorem framed_metric_bounds_of_riemann_tensor_bound
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (hcomplete : MetricComplete (I := I) Y)
     (x : Y.M) (z v : E) {a K R Vb A Blo Bhi : Real}
@@ -966,13 +966,13 @@ theorem exists_uniform_framedMetricEquiv_radius
           hgeom.C 0 * r₀ ^ 2 ≤ K := by
     simp only [K, S]
     exact le_rfl
-  have hbounds := framed_rm04_bounds (I := I) (X.obj k)
+  have hbounds := framed_metric_bounds_of_riemann_tensor_bound (I := I) (X.obj k)
     (hcomplete.complete k) x z v
     (a := a) (K := K) (R := hgeom.C 0) (Vb := r₀)
     (A := ‖a • v‖) (Blo := (3 / 4 : Real) * ‖v‖)
     (Bhi := (5 / 4 : Real) * ‖v‖)
     ha hK hr₀.le hzJacobian hav hzRadius.le le_rfl hKbound
-    (framed_rm04_of_seq (I := I) hgeom k x z) hmodelLe hmodelGe
+    (framed_riemann_tensor_bound_of_seq (I := I) hgeom k x z) hmodelLe hmodelGe
   have hzGp : ‖z‖ < metricCoerciveExpRadius (I := I) (X.obj k).metric x := by
     rw [framedJacobiRadius] at hzJacobian
     have hpos := metricCoerciveExpRadius_pos (I := I) (X.obj k).metric x

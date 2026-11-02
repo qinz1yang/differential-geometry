@@ -16,7 +16,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
 def planeL : E3 →L[ℝ] ℝ² :=
   LinearMap.toContinuousLinearMap
@@ -76,12 +76,12 @@ theorem planePeriod_le_norm_planeL_latticeVec (Λ : TorusPeriods)
 
 theorem le_dist_of_ofReal_le (Λ : TorusPeriods) (a b : Tor Λ) (r : ℝ)
     (h : ENNReal.ofReal r ≤ riemannianEDistOf (torMetric Λ) a b) : r ≤ dist a b := by
-  rw [torMS_hmetric Λ a b] at h
+  rw [torusMetricSpace_riemannianEDist_eq_dist Λ a b] at h
   exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp h
 
 theorem dist_le_of_edist_le (Λ : TorusPeriods) (a b : Tor Λ) (r : ℝ) (hr : 0 ≤ r)
     (h : riemannianEDistOf (torMetric Λ) a b ≤ ENNReal.ofReal r) : dist a b ≤ r := by
-  rw [torMS_hmetric Λ a b] at h
+  rw [torusMetricSpace_riemannianEDist_eq_dist Λ a b] at h
   exact (ENNReal.ofReal_le_ofReal_iff hr).mp h
 
 theorem norm_planeL_le_dist_torPi (Λ : TorusPeriods) (x y : E3)

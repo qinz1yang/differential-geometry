@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersInteriorConfigG6C
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
+import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.InteriorLocalModel
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreCollarCertificate
 import DifferentialGeometry.Topology.FiberBundle.ProductChart
 
 set_option autoImplicit false
@@ -37,7 +37,7 @@ theorem exists_open_nbhd_image_of_chart {E Q Wt H : Type*} [TopologicalSpace E]
     ∃ V : Set H, IsOpen V ∧ f q ∈ V ∧ V ∩ Bs ⊆ f '' (X ∩ U') := by
   exact exists_open_image_of_product_chart σ φ O x₀ hσ hO hσr hφc hφr hφf hU' hqX hqy hqU
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -48,11 +48,11 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem isPreconnected_edgeFibre {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs)
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Bs.base 1) :
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs)
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} (hy : y ∈ Bs.base 1) :
     IsPreconnected (Bs.fibre 1 y) := by
   obtain ⟨ed, -⟩ := WF.edge_fibre y hy
   have := closedCell_preconnectedSpace 2
@@ -87,7 +87,7 @@ theorem edgeFaceSet_iff_of_stageMap_one_eq {Bs : Bases C.toChain}
     simp only [mem_inter_iff, mem_preimage, h2]
 
 theorem face_saturated_edge {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Zd : BoundaryZeroDefining C.toChain)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Zd : BoundaryZeroDefining C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
@@ -97,7 +97,7 @@ theorem face_saturated_edge {Bs : Bases C.toChain}
       q ∉ interior ((⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores) := by
   have hcomp := (C.cuspCore_on_boundary_chain_component hrd hrd4 hrdc hprem hθ).1
   have hspec := C.coreSpec_on_chain hrd hrd4 hrdc hprem hθ
-  let P : S.ZeroIdx ⊕ Fin S.packet.cusp.count → Set W.Carrier :=
+  let P : S.ZeroIdx ⊕ Fin S.boundaryCollar.cusp.count → Set W.Carrier :=
     Sum.elim C.toChain.actualZeroDomain C.toChain.cuspCore
   have hcl : ∀ j, IsClosed (P j) := by
     rintro (k | i)
@@ -139,7 +139,7 @@ theorem face_saturated_edge {Bs : Bases C.toChain}
     exact C.toChain.cuspFront_saturated 1 i hj hxr
 
 theorem M₁_saturated_edge {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Zd : BoundaryZeroDefining C.toChain)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Zd : BoundaryZeroDefining C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
@@ -154,9 +154,9 @@ theorem M₁_saturated_edge {Bs : Bases C.toChain}
     exact ⟨C.face_saturated_edge WF Zd hrd hrd4 hrdc hprem hθ p hpX q hqX hpq.symm hpM, hqX⟩
 
 theorem exists_open_nbhd_image_slim {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {U' : Set W.Carrier} (hU' : IsOpen U')
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) {U' : Set W.Carrier} (hU' : IsOpen U')
     {q : W.Carrier} (hqX : q ∈ Bs.source 2) (hqU : q ∈ U') :
-    ∃ V : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)), IsOpen V ∧
+    ∃ V : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)), IsOpen V ∧
       C.toChain.stageMap 2 q ∈ V ∧ V ∩ Bs.base 2 ⊆ C.toChain.stageMap 2 '' (Bs.source 2 ∩ U') := by
   have hy : C.toChain.stageMap 2 q ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ hqX
   rcases WF.slim_chart _ hy with h | h
@@ -168,7 +168,7 @@ theorem exists_open_nbhd_image_slim {Bs : Bases C.toChain}
       (hφ.isEmbedding.continuous) hr hf hU' hqX h0.symm hqU
 
 theorem relInterior_piece_of_stageMap_two_eq {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Zd : BoundaryZeroDefining C.toChain)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Zd : BoundaryZeroDefining C.toChain)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) {p q : W.Carrier}
@@ -207,7 +207,7 @@ theorem relInterior_piece_of_stageMap_two_eq {Bs : Bases C.toChain}
     fun r hr => hclaim r hr.1 hr.2⟩
 
 theorem edgePiece_saturated {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) :
@@ -226,7 +226,7 @@ theorem edgePiece_saturated {Bs : Bases C.toChain}
       hprem hθ Kc hpM.1 (C.stageMap_two_eq_of_one hpq.symm).symm hrel
 
 theorem horizontalFace_saturated_of_wholeFiberSpec {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) :
@@ -245,6 +245,6 @@ theorem horizontalFace_saturated_of_wholeFiberSpec {Bs : Bases C.toChain}
   exact ⟨C.edgeFaceSet_inter_M₂_subset_frontier Z hrd hrd4 hrdc hprem hθ Kc ℓ hqM.1 hqℓ,
     hqM.2⟩
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

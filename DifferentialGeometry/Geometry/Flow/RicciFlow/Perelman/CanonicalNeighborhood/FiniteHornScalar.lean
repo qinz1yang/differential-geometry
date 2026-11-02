@@ -13,10 +13,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W]
+  [IsManifold ThreeSpaceModel ∞ W]
 
 theorem metricScalarAt_tendsto_atTop_of_tendsto_endpoint
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     {α : Type v} {l : Filter α} {w : α → W}
     (hw : Filter.Tendsto (fun i => (w i : UniformSpace.Completion W)) l (nhds H.endpoint)) :
     Filter.Tendsto (fun i => metricScalarAt g (w i)) l Filter.atTop := by
@@ -28,7 +28,7 @@ theorem metricScalarAt_tendsto_atTop_of_tendsto_endpoint
   exact (hj _ (hball _ hi)).le
 
 theorem EndRay.metricScalarAt_tendsto_atTop
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (a : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (a : EndRay H.endpoint)
     {α : Type v} {l : Filter α} {d : α → ℝ}
     (hd : ∀ᶠ i in l, d i ∈ Set.Ioc 0 a.length)
     (hzero : Filter.Tendsto d l (nhds 0)) :
@@ -43,7 +43,7 @@ theorem EndRay.metricScalarAt_tendsto_atTop
 attribute [local instance] FiniteHorn.ambientMetric
 
 theorem not_continuousAt_ambient_scalar_extension
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (f : H.ambient → ℝ) (j : ℕ)
     (hscalar : ∀ w ∈ H.subend j, f (H.inclusion w) = metricScalarAt g w) :
     ¬ ContinuousAt f H.ambientEnd := by

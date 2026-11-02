@@ -21,11 +21,11 @@ universe u
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
 
-open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_CXOU2_pos)
+open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos)
 
 namespace ObservedHistory
 
-def BodyCT (ε C : ℝ) : Prop :=
+def BodyWithLastSlab (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
@@ -257,9 +257,9 @@ def BodyCT (ε C : ℝ) : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-theorem bodyT_of_bodyCT {ε C : ℝ} (h : BodyCT.{u} ε C) :
+theorem body_truncated_of_body_with_last_slab {ε C : ℝ} (h : BodyWithLastSlab.{u} ε C) :
     BodyT.{u} ε C := by
-  unfold BodyCT at h
+  unfold BodyWithLastSlab at h
   unfold BodyT
   intro
     a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25
@@ -274,16 +274,16 @@ theorem bodyT_of_bodyCT {ε C : ℝ} (h : BodyCT.{u} ε C) :
       hφ.tendsto_atTop.eventually (a69 D T hD hT))
     a70 a71 a72 a73 a74 a75 a76 a77 a78 a79 a80 a81 a82
 
-def KernelExpCT : Prop :=
+def KernelBodyWithLastSlab : Prop :=
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    BodyCT.{u} ε (LongTime.p6CoarseC.{u} ε)
+    BodyWithLastSlab.{u} ε (LongTime.p6CoarseC.{u} ε)
 
-theorem kernelExpT_of_kernelExpCT (h : KernelExpCT.{u}) : KernelExpT.{u} :=
+theorem kernel_truncated_of_kernel_body_with_last_slab (h : KernelBodyWithLastSlab.{u}) : KernelExpT.{u} :=
   fun ε hε h11 hW hX hN hc =>
-    @bodyT_of_bodyCT.{u} ε (LongTime.p6CoarseC.{u} ε) (h ε hε h11 hW hX hN hc)
+    @body_truncated_of_body_with_last_slab.{u} ε (LongTime.p6CoarseC.{u} ε) (h ε hε h11 hW hX hN hc)
 
-def KernelDecCT : Prop :=
+def KernelBodyWithLastSlabDecoupled : Prop :=
     ∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
     {ε : ℝ}
@@ -530,9 +530,9 @@ def KernelDecCT : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-theorem kernelDecT_of_kernelDecCT (h : KernelDecCT.{u}) :
+theorem kernel_decoupled_truncated_of_kernel_body_with_last_slab_decoupled (h : KernelBodyWithLastSlabDecoupled.{u}) :
     KernelDecT.{u} := by
-  unfold KernelDecCT at h
+  unfold KernelBodyWithLastSlabDecoupled at h
   unfold KernelDecT
   intro
     a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25

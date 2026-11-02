@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsRow
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyExhaustion
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFibre
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyFibres
 
 set_option autoImplicit false
 
@@ -37,7 +37,7 @@ local instance instMetricN_LPA06_LPA02b {X : Type} [MetricSpace X] [ChartedSpace
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-    (L : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (L : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (L.N a) :=
   L.instMetricN a
 
@@ -46,7 +46,7 @@ local instance instChartedN_LPA06_LPA02b {X : Type} [MetricSpace X] [ChartedSpac
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-    (L : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (L : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (L.N a) :=
   L.instChartedN a
 
@@ -55,7 +55,7 @@ local instance instMetricC_LPA06_LPA02b {X : Type} [MetricSpace X] [ChartedSpace
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-    (L : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (L : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (L.C a) :=
   L.instMetricC a
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.G3bTracedRegion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRestrictionBounds
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

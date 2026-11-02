@@ -54,10 +54,10 @@ theorem exists_slimCentre_loop {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσ
         ((loop ℓ).rescale R⁻¹ (inv_pos.mpr hR)) _
         j (WithLp.toLp 2 ((0 : ℝ), z))
         (β 1))) :
-    ∃ S : SlimCentre (LoopC ℓ) (loopMetric3 ℓ) (loopMS3_hmetric ℓ)
+    ∃ S : SlimCentre (LoopC ℓ) (loopMetric3 ℓ) (loopMetric3_riemannianEDist_eq_dist ℓ)
         (fun _ => R) (fun _ => hR) (β 1) Δ σs K
         j,
-      (let P := S.packet
+      (let P := S.zeroLevelChart
       letI := S.instZ
       let hMc : CompleteSpace (LoopC ℓ) := complete_of_compact
       letI := (loop ℓ).rescale ((fun _ : LoopC ℓ => R)
@@ -70,7 +70,7 @@ theorem exists_slimCentre_loop {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσ
           j)⁻¹ (inv_pos.mpr hR)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) (LoopC ℓ) :=
         radialScaledManifold (m := loop ℓ) (loopMetric3 ℓ)
-          (loopMS3_hmetric ℓ) ((fun _ : LoopC ℓ => R)
+          (loopMetric3_riemannianEDist_eq_dist ℓ) ((fun _ : LoopC ℓ => R)
             j)⁻¹ (inv_pos.mpr hR)
       letI : CompleteSpace (LoopC ℓ) :=
         ((loop ℓ).rescale_completeSpace_iff ((fun _ : LoopC ℓ => R)
@@ -84,7 +84,7 @@ theorem exists_slimCentre_loop {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσ
   have hspec := (Classical.choose_spec (exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1
     hvs K hK (slimVol_pos hR z₀) (slimA K R))).2
   obtain ⟨o⟩ := loopOrientation ℓ
-  refine hspec (β 1) hβ1 hβ0 (LoopC ℓ) (loopMetric3 ℓ) (loopMS3_hmetric ℓ) o
+  refine hspec (β 1) hβ1 hβ0 (LoopC ℓ) (loopMetric3 ℓ) (loopMetric3_riemannianEDist_eq_dist ℓ) o
     (fun _ => R) (fun _ => hR) j
     (4 * (β 1)⁻¹ + 5) (by linarith only) hJ ?_ ?_
   · intro x _
@@ -95,10 +95,10 @@ theorem exists_slimCentre_loop {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσ
         j 1).toReal
       have hfin : ballVolume (normalizedCenterMetric (loopMetric3 ℓ) R hR)
           j 1 ≠ ⊤ := by
-        rw [ballVolume_nCM]
+        rw [ballVolume_normalizedCenterMetric]
         exact ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
           (loopVolume_lt_top ℓ _).ne
-      rw [← ENNReal.ofReal_le_iff_le_toReal hfin, ballVolume_nCM]
+      rw [← ENNReal.ofReal_le_iff_le_toReal hfin, ballVolume_normalizedCenterMetric]
       have hw := (Classical.choose_spec (exists_loopMetric3_volume hR z₀)).2 ℓ a hℓ2
       have h1 : ENNReal.ofReal (slimVol hR z₀) = ENNReal.ofReal R⁻¹ ^ 3 *
           ENNReal.ofReal (Classical.choose (exists_loopMetric3_volume hR z₀)) := by

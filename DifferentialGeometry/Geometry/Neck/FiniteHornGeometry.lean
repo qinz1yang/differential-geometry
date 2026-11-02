@@ -49,14 +49,14 @@ open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-abbrev I3 := ThreeModel
+abbrev ThreeSpaceModel := ThreeModel
 abbrev Cylinder := Sphere 2 × ℝ
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def metricDistance (g : SmoothRiemannianMetric I3 M) (x y : M) : ℝ :=
-  (riemannianEDistOf (I := I3) g x y).toReal
+def metricDistance (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) : ℝ :=
+  (riemannianEDistOf (I := ThreeSpaceModel) g x y).toReal
 
 structure CompactDomain (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] where
   carrier : Set M
@@ -64,7 +64,7 @@ structure CompactDomain (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpa
   connected : IsConnected carrier
   regular_closed : closure (interior carrier) = carrier
   boundary_chart : ∀ x ∈ frontier carrier,
-    ∃ F : PartialDiffeomorph I3 I3 M ThreeSpace ∞,
+    ∃ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞,
       x ∈ F.source ∧ (F x) 0 = 0 ∧
       ∀ y ∈ F.source, (y ∈ carrier ↔ (F y) 0 ≤ 0)
 
@@ -74,12 +74,12 @@ structure MetricComparisonOn
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
     [T2Space N] [SigmaCompactSpace N]
-    (h : ℝ → SmoothRiemannianMetric J N) (g : ℝ → SmoothRiemannianMetric I3 M)
+    (h : ℝ → SmoothRiemannianMetric J N) (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
     (F : N → M) (U : Set N) (times : Set ℝ) (order : ℕ) (eps : ℝ) where
   pullback : ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
   pullback_eq : ∀ s, ∀ y ∈ U, ∀ (v : Fin 2 → TangentSpace J y),
     pullback s y v = (g s).inner (F y)
-      (mfderiv J I3 F y (v 0)) (mfderiv J I3 F y (v 1))
+      (mfderiv J ThreeSpaceModel F y (v 0)) (mfderiv J ThreeSpaceModel F y (v 1))
   jet : ℕ → ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
   jet_zero : ∀ s y v,
     jet 0 s y v = pullback s y v - (h s).inner y (v 0) (v 1)
@@ -94,32 +94,32 @@ structure MetricComparisonOn
 structure ProjectivePresentation
     (Z : Type*) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] where
   quotient : Sphere 3 → Z
-  smooth : ContMDiff (𝓡 3) I3 ∞ quotient
+  smooth : ContMDiff (𝓡 3) ThreeSpaceModel ∞ quotient
   onto : Function.Surjective quotient
   fibers : ∀ a b : Sphere 3,
     quotient a = quotient b ↔ a = b ∨ (a : EuclideanSpace ℝ (Fin 4)) = -(b : EuclideanSpace ℝ (Fin 4))
-  local_diffeo : ∀ a, Function.Bijective (mfderiv (𝓡 3) I3 quotient a)
+  local_diffeo : ∀ a, Function.Bijective (mfderiv (𝓡 3) ThreeSpaceModel quotient a)
 
 inductive CapCore (X : Set M) : Type (u + 1)
-  | ball (F : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+  | ball (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
       (contains : Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source)
       (image_eq : F '' Metric.closedBall (0 : ThreeSpace) 1 = X) : CapCore X
   | projective (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-      [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
+      [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
       (presentation : ProjectivePresentation Z)
-      (ball : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
+      (ball : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
       (contains_ball : Metric.closedBall (0 : ThreeSpace) 2 ⊆ ball.source)
-      (F : PartialDiffeomorph I3 I3 Z M ∞)
+      (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
       (contains : (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
       (image_eq : F '' (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ = X) : CapCore X
 
 inductive PositiveComponent (U : Set M) : Type (u + 1)
-  | sphere (F : PartialDiffeomorph (𝓡 3) I3 (Sphere 3) M ∞)
+  | sphere (F : PartialDiffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞)
       (source_eq : F.source = Set.univ) (target_eq : F.target = U) : PositiveComponent U
   | projective (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-      [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
+      [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
       (presentation : ProjectivePresentation Z)
-      (F : PartialDiffeomorph I3 I3 Z M ∞)
+      (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
       (source_eq : F.source = Set.univ) (target_eq : F.target = U) : PositiveComponent U
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

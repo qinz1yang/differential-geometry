@@ -17,9 +17,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {eps : ℝ}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {eps : ℝ}
 
-private structure StaticStoppedCap (g : SmoothRiemannianMetric I3 M) (eps : ℝ) where
+private structure StaticStoppedCap (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) where
   region : Set M
   cap : CapCore region
   point : M
@@ -29,12 +29,12 @@ private structure StaticStoppedCap (g : SmoothRiemannianMetric I3 M) (eps : ℝ)
   frontier_eq : frontier region = range (fun q : Sphere 2 => neck.map (q, level))
   stopped : ¬ Nonempty (SpatialNeck g eps (neck.map (neck.center, level)))
 
-private def StaticStoppedCap.center {g : SmoothRiemannianMetric I3 M} (T : StaticStoppedCap g eps) : M :=
+private def StaticStoppedCap.center {g : SmoothRiemannianMetric ThreeSpaceModel M} (T : StaticStoppedCap g eps) : M :=
   T.neck.map (T.neck.center, T.level)
 
 private theorem static_cap_frontier_nested_or_cover
     [PreconnectedSpace M]
-    {g : SmoothRiemannianMetric I3 M} {W U : Set M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {W U : Set M}
     (old : CapCore W) {p : M}
     (nk : SpatialNeck g eps p) {level : ℝ} (hlevel : |level| ≤ 4)
     (hfront : frontier W = range (fun q : Sphere 2 => nk.map (q, level)))
@@ -85,8 +85,8 @@ private theorem static_cap_frontier_nested_or_cover
 theorem exists_compact_spatial_neck_cap_cover_alternatives_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
-        (g : SmoothRiemannianMetric I3 M),
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
+        (g : SmoothRiemannianMetric ThreeSpaceModel M),
         (∀ x : M, ¬ Nonempty (SpatialNeck g eps x) →
           ∃ (K : CompactDomain M) (v : M) (nk : SpatialNeck g eps v) (a : ℝ),
             0 < metricScalarAt g x ∧ Nonempty (CapCore K.carrier) ∧ |a| ≤ 4 ∧

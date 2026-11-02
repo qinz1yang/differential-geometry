@@ -17,7 +17,7 @@ noncomputable def koszul (T : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) : E →L[
   T + T.flip -
     (ContinuousLinearMap.flipₗᵢ ℝ E E ℝ).toContinuousLinearEquiv.toContinuousLinearMap.comp T.flip
 
-theorem koszul_O52_apply (T : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) (a b c : E) :
+theorem koszul_apply (T : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) (a b c : E) :
     koszul T a b c = T a b c + T b a c - T c a b := by
   simp [koszul]
 
@@ -71,7 +71,7 @@ theorem koszul_pullback {P : F → F →L[ℝ] F →L[ℝ] ℝ} {Ψ : E → F} {
       koszul (fderiv ℝ P (Ψ y)) (fderiv ℝ Ψ y a) (fderiv ℝ Ψ y b) (fderiv ℝ Ψ y c) +
         2 * P (Ψ y) (fderiv ℝ (fderiv ℝ Ψ) y a b) (fderiv ℝ Ψ y c) := by
   have hsymm : IsSymmSndFDerivAt ℝ Ψ y := hΨ.isSymmSndFDerivAt (by simp)
-  rw [koszul_O52_apply, koszul_O52_apply, fderiv_pullbackForm_comp hP hΨ,
+  rw [koszul_apply, koszul_apply, fderiv_pullbackForm_comp hP hΨ,
     fderiv_pullbackForm_comp hP hΨ, fderiv_pullbackForm_comp hP hΨ,
     hsymm b a, hsymm c a, hsymm c b,
     hsym (fderiv ℝ (fderiv ℝ Ψ) y a c) (fderiv ℝ Ψ y b)]

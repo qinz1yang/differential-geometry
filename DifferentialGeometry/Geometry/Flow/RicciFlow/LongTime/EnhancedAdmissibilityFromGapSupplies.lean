@@ -25,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1std p6X2std p6Ctime p6BadC htransMBad)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.Surgery (PreparedSpatialChain)
@@ -57,8 +57,8 @@ theorem a12EnhancedFull_of_slots_loc_s14_hgw5
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       HgwResE2 F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀)
     (_hresJ8 :
@@ -84,10 +84,10 @@ theorem a12EnhancedFull_of_slots_loc_s14_hgw5
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-      HgwResJ8F F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀)
+      localGapResidualAtEightRadiusWithoutTerminalScalarControl F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀)
     (_hresJF :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -106,10 +106,10 @@ theorem a12EnhancedFull_of_slots_loc_s14_hgw5
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-      HgwResJF F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
+      localGapResidualAtFourRadiusAtHorizon F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
     (_hresJF8 :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -128,8 +128,8 @@ theorem a12EnhancedFull_of_slots_loc_s14_hgw5
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       localGapResidualAtEightRadiusAtHorizon F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
     (_hstaySlot :
@@ -146,8 +146,8 @@ theorem a12EnhancedFull_of_slots_loc_s14_hgw5
       pB.modelAccuracy ≤ εSel.{u} Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -218,8 +218,8 @@ theorem a12EnhancedFull_of_slots_loc_s14_hgw5
       pB.modelAccuracy ≤ εSel.{u} Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ Aseed : ℝ, 1 < Aseed →
         ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -283,11 +283,11 @@ theorem a12EnhancedFull_of_slots_loc_s14_hgw5
                     ((seedTrace k).point (i k).castSucc h1 h2) z ≤
                   riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
                     ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1),
-    DifferentialGeometry.RicciFlow.LongTime.A12EnhancedFullConclusion P g := by
+    DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g := by
   intro hkerJx hkerJ hkerFx hkerF8 hresJ hresJ8 hresJF hresJF8 hstaySlot hdistLA
   obtain ⟨Rn, mn, hslot⟩ := DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime_of_recent.{u} P g
   exact DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_collar P g Rn mn hslot
-    (hP6bTwoLevelTimeCollar_of_slots_loc_hgw5 P g hkerJx hkerJ hkerFx hkerF8 εSel.{u}
+    (canonicalLateTimeCore_of_kernel_and_gap_resolvents P g hkerJx hkerJ hkerFx hkerF8 εSel.{u}
       εSel_pos.{u} (fun _ _ => 4) (fun _ _ => le_rfl)
       hresJ hresJ8 hresJF hresJF8 (hinit_slot P g εSel.{u})
       (hrecT_slot P g εSel.{u}) hstaySlot hdistLA)

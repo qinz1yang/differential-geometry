@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Fibration.StageChainEdp01
+import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 
 set_option autoImplicit false
 

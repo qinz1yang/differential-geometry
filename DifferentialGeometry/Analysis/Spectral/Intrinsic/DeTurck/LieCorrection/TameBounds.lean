@@ -1140,7 +1140,7 @@ theorem lieCorrectionZero_normSq_le_scaled_of_pointwise (g₀ : SmoothRiemannian
   · exact integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ r₁ s₁ X
   · exact (integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ r₂ s₂ Y).const_mul c
 
-def lieCorrectionZeroPureDT (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
+def lieCorrectionZeroPureDeTurck (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
     SmoothCcTensor g₀ (s + 2) s where
   toSection :=
     { toFun := fun x : M =>
@@ -1150,9 +1150,9 @@ def lieCorrectionZeroPureDT (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-lemma lieCorrectionZeroPureDT_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMetric I M)
+lemma lieCorrectionZeroPureDeTurck_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMetric I M)
     (s : ℕ) :
-    lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ s =
+    lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s =
       ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
         (cometricDoubleTraceField (I := I) g₀ s)
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
@@ -1168,7 +1168,7 @@ lemma lieCorrectionZeroPureDT_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianM
   intro mm
   have hLHS : Tensor0SSpace.toModel
       ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ s).toSection x) Z) mm =
+        (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s).toSection x) Z) mm =
       ∑ c : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel Z
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
@@ -1176,7 +1176,7 @@ lemma lieCorrectionZeroPureDT_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianM
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g₁ x c x)) mm)) := by
     rw [show ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ s).toSection x) Z) =
+        (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s).toSection x) Z) =
         cometricDoubleTraceFib (I := I) g₁ s x Z from rfl]
     rw [cometricDoubleTraceFib_toModel (I := I) g₁ s x Z]
     rw [modelDoubleTrace_apply (E := E) s (cometricLmodel (I := I) g₁ x)]
@@ -1302,11 +1302,11 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
         (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ),
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ≤ R) →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) s x
-            ((lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ s).toSection x) ≤ Λ) ∧
+            ((lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s).toSection x) ≤ Λ) ∧
         (∀ i : ℕ, i ≤ a →
           ∑ q ∈ Finset.range (i + 1),
             ‖iteratedCovGrad (I := I) g₀ (s + 2) s q
-              (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ s)‖ ^ 2 ≤ F i) := by
+              (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s)‖ ^ 2 ≤ F i) := by
   classical
   obtain ⟨Λsf, Fsf, hΛsf_nn, hFsf_nn, hsf⟩ :=
     lieFirstOrder_sharpFlat_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
@@ -1324,7 +1324,7 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
         (mul_nonneg hfrpow_nn (hFsf_nn i)))), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hPball
   obtain ⟨hsfsup, hsfsum⟩ := hsf g₁ P htie hδ_le hδ0 hδ hPball
-  have hid := lieCorrectionZeroPureDT_eq_trace_fullRaised (I := I) (M := M) g₀ g₁ s
+  have hid := lieCorrectionZeroPureDeTurck_eq_trace_fullRaised (I := I) (M := M) g₀ g₁ s
   set W : SmoothCcTensor g₀ (s + 2) (s + 2) :=
     endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) with hW_def
@@ -1367,7 +1367,7 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
   have hpt : ∀ (q : ℕ) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) (s + q) x
         ((iteratedCovGrad (I := I) g₀ (s + 2) s q
-          (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ s)).toSection x) ≤
+          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s)).toSection x) ≤
       diagonalGridGrowthFactor (E := E) q * (c0 0 *
         ∑ l ∈ Finset.range (q + 1),
           riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) ((s + 2) + l) x
@@ -1388,7 +1388,7 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
               ((iteratedCovGrad (I := I) g₀ (s + 2) (s + 2) l W).toSection x) = 0 := by
       intro i' _ hi'0
       obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi'0
-      rw [iteratedCovGrad_succ_cometricDT_zero_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ s m]
+      rw [iteratedCovGrad_positive_cometricDoubleTraceField_eq_zero (I := I) (M := M) g₀ s m]
       rw [show ((0 : SmoothCcTensor g₀ (s + 2) (s + (m + 1))).toSection x) =
           (0 : TensorRSSpace (s + 2) (s + (m + 1)) I x) from by
         rw [SmoothCcTensor.toSection_zero]; rfl]
@@ -1434,7 +1434,7 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
     have happ : diagonalGridGrowthFactor (E := E) 0 = 1 := by
       rw [diagonalGridGrowthFactor, pow_zero]
     calc riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) s x
-          ((lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ s).toSection x)
+          ((lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s).toSection x)
         ≤ diagonalGridGrowthFactor (E := E) 0 * (c0 0 *
             riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) (s + 2) x (W.toSection x)) := h
       _ = c0 0 * riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) (s + 2) x
@@ -1456,7 +1456,7 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
           (iteratedCovGrad (I := I) g₀ (s + 2) (s + 2) l W)
     have hkey := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀
       (s + 2) (s + q)
-      (iteratedCovGrad (I := I) g₀ (s + 2) s q (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ s))
+      (iteratedCovGrad (I := I) g₀ (s + 2) s q (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s))
       (fun x => diagonalGridGrowthFactor (E := E) q * (c0 0 *
         ∑ l ∈ Finset.range (q + 1),
           riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) ((s + 2) + l) x
@@ -1858,19 +1858,19 @@ lemma lieCorrectionZero_traceStep_fiber (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin (p + 2))) (x : M) :
     (show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ (p + 2) p
-        (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ p) σ).toSection x) =
+        (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ p) σ).toSection x) =
     lieCorrectionZeroTraceStep (I := I) g₁ p σ x := by
   apply ContinuousLinearMap.ext
   intro D
   rw [show ((show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ (p + 2) p
-        (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ p) σ).toSection x) D) =
+        (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ p) σ).toSection x) D) =
       reindexCoefficientInputSlotsFiber (I := I) (p + 2) p σ x
         (show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
-          (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ p).toSection x) D from rfl]
+          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ p).toSection x) D from rfl]
   rw [reindexCoefficientInputSlotsFiber_apply (I := I) (p + 2) p σ x _ D]
   rw [show ((show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
-      (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ p).toSection x)
+      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ p).toSection x)
       (Tensor0SSpace.ofModel (ContinuousMultilinearMap.domDomCongr σ
         (Tensor0SSpace.toModel D)))) =
       cometricDoubleTraceFib (I := I) g₁ p x
@@ -1943,7 +1943,7 @@ def lieCorrectionZeroIVPerm : Equiv.Perm (Fin 3) := Equiv.swap (1 : Fin 3) 2
 
 noncomputable def lieCorrectionZeroVFlat (g₀ g₁ gB : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 0 1 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1)
+  ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1)
     (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)
 
 omit [SigmaCompactSpace M] in
@@ -1965,7 +1965,7 @@ lemma lieCorrectionZero_vflat_value (g₀ g₁ gB : SmoothRiemannianMetric I M) 
     rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
         (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB).toSection x) =
         (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1).toSection x).comp
+          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1).toSection x).comp
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
             (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB).toSection x) from rfl]
     rw [ContinuousLinearMap.comp_apply]
@@ -2064,7 +2064,7 @@ lemma lieCorrectionZero_iV_fiber (g₀ g₁ gB : SmoothRiemannianMetric I M) (x 
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 1 I x from
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 1
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
-          (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
+          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
         (slotExtendIter (I := I) (M := M) g₀ 0 1 2
           (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB))).toSection x) B =
     Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
@@ -2079,7 +2079,7 @@ lemma lieCorrectionZero_iV_fiber (g₀ g₁ gB : SmoothRiemannianMetric I M) (x 
   have hchain : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 1 I x from
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 1
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
-          (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
+          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
         (slotExtendIter (I := I) (M := M) g₀ 0 1 2
           (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB))).toSection x) B) =
       lieCorrectionZeroTraceStep (I := I) g₁ 1 lieCorrectionZeroIVPerm x
@@ -2087,12 +2087,12 @@ lemma lieCorrectionZero_iV_fiber (g₀ g₁ gB : SmoothRiemannianMetric I M) (x 
     rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 1 I x from
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 1
           (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
-            (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
+            (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
           (slotExtendIter (I := I) (M := M) g₀ 0 1 2
             (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB))).toSection x) B) =
         (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
           (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
-            (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm).toSection x)
+            (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm).toSection x)
           ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
             (slotExtendIter (I := I) (M := M) g₀ 0 1 2
               (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB)).toSection x) B) from rfl]
@@ -2259,7 +2259,7 @@ noncomputable def lieCorrectionZeroIVField (g₀ g₁ gB : SmoothRiemannianMetri
     SmoothCcTensor g₀ 2 1 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 1
     (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
-      (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
+      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
     (slotExtendIter (I := I) (M := M) g₀ 0 1 2 (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB))
 
 noncomputable def lieCorrectionZeroCdVField (g₀ g₁ gB : SmoothRiemannianMetric I M) :
@@ -2396,7 +2396,7 @@ open DifferentialGeometry.Analysis.Spectral.DeTurck (modelDoubleTrace_apply
 
 noncomputable def lieCorrectionZeroTr (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ)
     (σ : Equiv.Perm (Fin (p + 2))) : SmoothCcTensor g₀ (p + 2) p :=
-  reindexCoefficientInputSlots (I := I) (M := M) g₀ (p + 2) p (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ p) σ
+  reindexCoefficientInputSlots (I := I) (M := M) g₀ (p + 2) p (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ p) σ
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -2613,7 +2613,7 @@ lemma lieCorrectionZero_vb_fiber (g₀ g₁ : SmoothRiemannianMetric I M) (x : M
     (D : Tensor0SSpace 2 I x) :
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁).toSection x) D =
-    lieCorrectionZeroVBFib (I := I) g₀ g₁ x D := by
+    lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x D := by
   have h1 : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁).toSection x) D) =
       (2 : ℝ) • ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -2643,13 +2643,13 @@ lemma lieCorrectionZero_vb_fiber (g₀ g₁ : SmoothRiemannianMetric I M) (x : M
           (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
             ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) D)) from
     congrFun (congrArg DFunLike.coe h2) _]
-  rw [show lieCorrectionZeroVBFib (I := I) g₀ g₁ x D =
+  rw [show lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x D =
       (2 : ℝ) • (lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x
         ((DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) x
             (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x))
           (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
             ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) D))) from by
-    rw [lieCorrectionZeroVBFib]
+    rw [lieCorrectionZeroVectorBundleTraceFib]
     rw [smul_apply]
     rfl]
 
@@ -3487,7 +3487,7 @@ theorem lieCorrectionZero_total_decomp (g₀ g₁ g_bg : SmoothRiemannianMetric 
         (lieCorrectionZeroRiemannField (I := I) (M := M) g₀ g₁).toSection x) D) := rfl
   have hLHS : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (lieCorrectionZeroField (I := I) (M := M) g₀ g₁ g_bg).toSection x) D) =
-      lieCorrectionZeroInsertionFib (I := I) g₀ g₁ g_bg x D + lieCorrectionZeroVBFib (I := I) g₀ g₁ x D
+      lieCorrectionZeroInsertionFib (I := I) g₀ g₁ g_bg x D + lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x D
         + lieCorrectionZeroMixedConnectionFib (I := I) g₀ g₁ g_bg x D + lieCorrectionZeroRiemFib (I := I) g₀ g₁ x D := by
     rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         (lieCorrectionZeroField (I := I) (M := M) g₀ g₁ g_bg).toSection x) D) =
@@ -3922,7 +3922,7 @@ theorem lieCorrectionZero_vflat_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
   obtain ⟨hdt0, hdtL2⟩ := hdt g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hκ0, hκL2⟩ := hκ g₁ P htie hδ_le hδ0 hδ hPball
   exact lieCorrectionZero_composition_bounds (I := I) (M := M) g₀ 0 3 1 a
-    (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1) (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)
+    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)
     C2 hC2_nn hC2 Λdt Λκ Fdt Fκ hΛdt_nn hΛκ_nn hdt0 hκ0 hdtL2 hκL2
 
 theorem lieCorrectionZero_iVField_bounds (g₀ gB : SmoothRiemannianMetric I M) (a : ℕ)
@@ -3961,11 +3961,11 @@ theorem lieCorrectionZero_iVField_bounds (g₀ gB : SmoothRiemannianMetric I M) 
   obtain ⟨hdt0, hdtL2⟩ := hdt g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hvf0, hvfL2⟩ := hvf g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hre0, hreL2⟩ := lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 3 1
-    (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm Λdt Fdt a hdt0 hdtL2
+    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm Λdt Fdt a hdt0 hdtL2
   obtain ⟨hse0, hseL2⟩ := lieCorrectionZero_slotExtendIter_bounds (I := I) (M := M) g₀ 0 1 2
     (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB) Λvf Fvf a hvf0 hvfL2
   exact lieCorrectionZero_composition_bounds (I := I) (M := M) g₀ 2 3 1 a
-    (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1 (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
+    (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1 (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
     (slotExtendIter (I := I) (M := M) g₀ 0 1 2 (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB))
     C2 hC2_nn hC2 Λdt (fr2 * Λvf) Fdt (fun q => fr2 * Fvf q) hΛdt_nn
     (mul_nonneg hfr2_nn hΛvf_nn) hre0 hse0 hreL2 hseL2
@@ -4187,7 +4187,7 @@ theorem lieCorrectionZero_vectorBundleField_bounds (g₀ : SmoothRiemannianMetri
     (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀)
     C2i hC2i_nn hC2i ΛK Λiv FK Fiv hΛK_nn hΛiv_nn hK0 hiv0 hKL2 hivL2
   obtain ⟨htr0, htrL2⟩ := lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-    (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 2) lieCorrectionZeroVectorBundleTracePermutation Λdt2 Fdt2 a hdt20 hdt2L2
+    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) lieCorrectionZeroVectorBundleTracePermutation Λdt2 Fdt2 a hdt20 hdt2L2
   obtain ⟨hout0, houtL2⟩ := lieCorrectionZero_composition_bounds (I := I) (M := M) g₀ 2 4 2 a
     (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4
@@ -4288,7 +4288,7 @@ theorem lieCorrectionZero_amixHalf_bounds (g₀ g_bg : SmoothRiemannianMetric I 
   obtain ⟨hKb0, hKbL2⟩ := lieCorrectionZero_slotExtendIter_bounds (I := I) (M := M) g₀ 0 3 3
     (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g_bg) Λκb Fκb a hκb0 hκbL2
   obtain ⟨htr30, htr3L2⟩ := lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 5 3
-    (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 3) lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour Λdt3 Fdt3 a hdt30 hdt3L2
+    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 3) lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour Λdt3 Fdt3 a hdt30 hdt3L2
   obtain ⟨h10, h1L2⟩ := lieCorrectionZero_composition_bounds (I := I) (M := M) g₀ 2 5 3 a
     (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
     (slotExtendIter (I := I) (M := M) g₀ 0 3 2 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
@@ -4300,7 +4300,7 @@ theorem lieCorrectionZero_amixHalf_bounds (g₀ g_bg : SmoothRiemannianMetric I 
       (slotExtendIter (I := I) (M := M) g₀ 0 3 2 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)))
     C2b hC2b_nn hC2b ΛKb Λ1 FKb F1 hΛKb_nn hΛ1_nn hKb0 h10 hKbL2 h1L2
   obtain ⟨htr40, htr4L2⟩ := lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 6 4
-    (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 4) lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne Λdt4 Fdt4 a hdt40 hdt4L2
+    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 4) lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne Λdt4 Fdt4 a hdt40 hdt4L2
   obtain ⟨h30, h3L2⟩ := lieCorrectionZero_composition_bounds (I := I) (M := M) g₀ 2 6 4 a
     (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 6
@@ -4310,7 +4310,7 @@ theorem lieCorrectionZero_amixHalf_bounds (g₀ g_bg : SmoothRiemannianMetric I 
         (slotExtendIter (I := I) (M := M) g₀ 0 3 2 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))))
     C2c hC2c_nn hC2c Λdt4 Λ2 Fdt4 F2 hΛdt4_nn hΛ2_nn htr40 h20 htr4L2 h2L2
   obtain ⟨htr20, htr2L2⟩ := lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-    (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 2) σlast Λdt2 Fdt2 a hdt20 hdt2L2
+    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) σlast Λdt2 Fdt2 a hdt20 hdt2L2
   exact lieCorrectionZero_composition_bounds (I := I) (M := M) g₀ 2 4 2 a
     (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 σlast)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4
@@ -4401,7 +4401,7 @@ theorem lieCorrectionZero_riemannField_bounds (g₀ : SmoothRiemannianMetric I M
   intro g₁ P htie δ hδ_le hδ0 hδ hPball
   obtain ⟨hdt20, hdt2L2⟩ := hdt2 g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨htr0, htrL2⟩ := lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-    (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 2) lieCorrectionZeroRiemPerm2 Λdt2 Fdt2 a hdt20 hdt2L2
+    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) lieCorrectionZeroRiemPerm2 Λdt2 Fdt2 a hdt20 hdt2L2
   obtain ⟨hcomp0, hcompL2⟩ := lieCorrectionZero_composition_bounds (I := I) (M := M) g₀ 2 4 2 a
     (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2) (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
     C2 hC2_nn hC2 Λdt2 Λrr Fdt2 Frr hΛdt2_nn hΛrr_nn htr0 hΛrr htrL2 (fun i _ => le_rfl)

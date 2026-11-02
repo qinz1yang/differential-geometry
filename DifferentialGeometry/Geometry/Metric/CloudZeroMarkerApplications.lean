@@ -21,7 +21,7 @@ open Set Metric DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.MetricGeometry
 
-theorem actualCloud_zero_marker_bound_consumer :
+theorem zero_marker_segment_bound :
     let e : Fin 3 → EuclideanSpace ℝ (Fin 3) := fun j => EuclideanSpace.single j 1
     let V : Fin 3 → Submodule ℝ (EuclideanSpace ℝ (Fin 3)) := fun j => ℝ ∙ e j
     let y : EuclideanSpace ℝ (Fin 3) := e 0 + (1 / 10000 : ℝ) • e 2

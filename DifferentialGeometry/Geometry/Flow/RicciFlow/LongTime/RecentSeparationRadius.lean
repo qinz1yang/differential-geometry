@@ -104,7 +104,7 @@ theorem sepRhoPlusK_branch_of_recent {K : ℕ → RetainedCoreHistory.{u}}
   exact sepRhoPlus'_of_recentSupply (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hη n)
     (hηN n) (by linarith) (hTr n) hlate (hrec n i hi)
 
-theorem hpastJ6_of_recent {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem retained_boundary_scale_ge_of_recent_window {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {T₀ σ N c Tr η : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p)
@@ -178,7 +178,7 @@ theorem j6_on_tail_of_recent {Ho : ℕ → RetainedCoreHistory.{u}} {q : CutoffP
     linarith
   have hρc' : q.neckRadius (Tno (φ n)) ^ 2 ≤ c (φ n) / ((n : ℝ) + 1) :=
     (hρc (φ n)).trans (div_le_div_of_nonneg_left (hc (φ n)).le (Nat.cast_add_one_pos n) hnφ)
-  refine hpastJ6_of_recent (recordsK (φ n)) hanti hTno0 (Nat.cast_add_one_pos n)
+  refine retained_boundary_scale_ge_of_recent_window (recordsK (φ n)) hanti hTno0 (Nat.cast_add_one_pos n)
     (hc (φ n)) hρc' hlate (hηpos n).le (hηN n) hTrk
     (fun i' hi' s hs hm h => hTrp n s hs (φ n) i' hi' hm h) ?_ i hi b
   intro i' hi'

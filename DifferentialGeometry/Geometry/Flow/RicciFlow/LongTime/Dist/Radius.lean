@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hgeom_smooth_ric_of_K0_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1)
+theorem hgeom_smooth_ric_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1)
     (Hs : ℕ → ObservedHistory.{u})
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
@@ -131,7 +131,7 @@ theorem hgeom_smooth_ric_of_K0_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ
       (fun x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z hz =>
         hsc2 x hx v hav hvs hθv tr e h3 h4 t' ht1 ht2 ht3 z (hz.trans_le hball))
 
-theorem exists_hgeom_of_K0_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
+theorem exists_hgeom_of_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀ ≤ 1) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (Hs : ℕ → ObservedHistory.{u})
       (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
@@ -238,7 +238,7 @@ theorem exists_hgeom_of_K0_pinching_radius (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ 
   refine ⟨ε₀, hε₀, ?_⟩
   intro Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate a₀ ha₀ hpin
     hscal q T₀ records hcan hacc0 hm hDm hsepW D T hD hT
-  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_K0_pinching_radius ℓ₀ hℓ₀ Hs t p
+  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_pinching_radius ℓ₀ hℓ₀ Hs t p
     aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate ha₀ hpin hscal D T hD hT
   obtain ⟨C, hC, hevC⟩ := hscal D T hD hT
   refine ⟨ℓ, K, hℓ, hKℓ, ?_⟩

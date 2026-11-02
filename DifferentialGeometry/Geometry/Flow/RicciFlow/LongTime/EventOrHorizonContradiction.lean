@@ -188,7 +188,7 @@ theorem hbd8 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (c n * ((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -372,7 +372,7 @@ theorem hbd8 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -543,9 +543,9 @@ theorem hbd8 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (σ k : ℝ) = (Kh k).horizon)) → False :=
   @hbd P g F ε C1 C2 Ctime C1f C2f m η₁ C1₁ C2₁ kk Ctime₁
     hcapWL hfoot htrans hseedFP hcen
-    (@hrerunE8 η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
+    (@false_of_event_interior_without_spatial_canonical_time_control η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
       hC2' P g F hgapSS8) hlocH
-    (@hrerunF8 η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
+    (@false_of_eightfoldGap η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
       hC2' P g F hgapF8)
 
 end ObservedHistory

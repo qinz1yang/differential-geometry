@@ -63,7 +63,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_ev :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -301,7 +301,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_native :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data (fun n => (K n).toHistory) σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses (fun n => (K n).toHistory) σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -457,7 +457,7 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_native :
     exact hhalf n
   have hTn := tendsto_Tn_atTop Tn hlate
   have hsmallK := recordsK_smallness_of_native recordsK d.native hnomId
-  have hsepWK := sepWK_of_smallness recordsK (s := fun n => (σ n : ℝ)) hjt htT hhalf htime
+  have hsepWK := eventually_neck_scale_gt_of_smallness recordsK (s := fun n => (σ n : ℝ)) hjt htT hhalf htime
     hRpos hRr hTn hsel4 hδK hsmallK
   have hsepK := sepK_eventually_of_smallness hjt htT hhalf' htime hRpos hTn hsel4 hscaleK hδK
     hsmallK hη

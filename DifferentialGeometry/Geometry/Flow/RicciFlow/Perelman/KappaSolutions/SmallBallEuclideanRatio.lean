@@ -1,7 +1,7 @@
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmoothBallVolumeContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmoothSmallBallBounds
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityHGI
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityAtPositiveRadius
 
 set_option autoImplicit false
 

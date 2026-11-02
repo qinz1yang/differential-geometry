@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarBallProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNotDeterminedByScalarAndRmNormBounds
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
@@ -144,15 +144,15 @@ theorem terminalDerivativeBounds_of_uniformRmNormSqBound_and_ballNesting
   terminalDerivativeBounds_of_parabolicCurvatureBounds X
     (parabolicCurvatureBoundsAtBase_of_uniformRmNormSqBound_and_ballNesting X heps h hnest)
 
-abbrev UniformRmNormSqBoundProducer.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
+abbrev UniformRmNormSqBoundShell.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi, UniformRmNormSqBound X
 
-theorem terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricciTensorBoundProducer
+theorem terminalDerivativeBoundShell_of_uniformRmNormSqBoundShell_and_uniformRicciTensorBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hrm : UniformRmNormSqBoundProducer.{u} kappa sigma Phi)
-    (hric : RicciTensorBoundProducer.{u} kappa sigma Phi) :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi := by
+    (hrm : UniformRmNormSqBoundShell.{u} kappa sigma Phi)
+    (hric : UniformRicciTensorBound.{u} kappa sigma Phi) :
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi := by
   obtain ⟨K, hK, e₂, he₂, hric₂⟩ := hric
   obtain ⟨e₁, he₁, hrm₁⟩ := hrm
   refine ⟨min e₁ e₂, lt_min he₁ he₂, fun eps hp hle X => ?_⟩
@@ -161,15 +161,15 @@ theorem terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricc
   exact terminalDerivativeBounds_of_uniformRmNormSqBound_and_ballNesting X hp
     (hrm₁ eps hp (hle.trans (min_le_left e₁ e₂)) X) hnest
 
-theorem bounded_curvature_at_distance_of_uniformRmNormSqBoundProducer_and_ricciTensorBoundProducer
+theorem bounded_curvature_at_distance_of_uniformRmNormSqBoundShell_and_uniformRicciTensorBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hrm : UniformRmNormSqBoundProducer.{u} kappa sigma Phi)
-    (hric : RicciTensorBoundProducer.{u} kappa sigma Phi) :
+    (hrm : UniformRmNormSqBoundShell.{u} kappa sigma Phi)
+    (hric : UniformRicciTensorBound.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X ∧ TerminalDerivativeBounds X :=
-  bounded_curvature_at_distance_of_terminalDerivativeBoundProducer
-    (terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricciTensorBoundProducer
+  bounded_curvature_at_distance_of_terminalDerivativeBoundShell
+    (terminalDerivativeBoundShell_of_uniformRmNormSqBoundShell_and_uniformRicciTensorBound
       hrm hric)
 
 theorem exists_pointwise_bound_not_uniform :

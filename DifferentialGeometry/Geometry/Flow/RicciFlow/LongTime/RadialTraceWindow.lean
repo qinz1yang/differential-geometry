@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem native_trace_window_of_CC_radial (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_trace_window_of_cap_count_control_and_radial_trace (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rmod : ℝ) (mmod : ℕ)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}

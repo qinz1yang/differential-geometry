@@ -47,7 +47,7 @@ theorem galerkin_span
               IsConjGalerkinSubseq (I := I) (M := M) S T h u0 V phi ulim := by
   classical
   obtain ⟨ρ2, hρ2, hρ2one, hA2⟩ :=
-    lapA20_span (I := I) (M := M) S.family.metric hS.smoothMetric hab
+    lapDiff_short_time_uniform_bound_core_apply (I := I) (M := M) S.family.metric hS.smoothMetric hab
   obtain ⟨ρc, hρc, hρcone, hcritSpan⟩ :=
     scalar_crit_span (I := I) (M := M) S hS hab
   let ρ : Real := min ρ2 ρc
@@ -62,7 +62,7 @@ theorem galerkin_span
   obtain ⟨_hreg', Cmid, hCmid, hcrit⟩ :=
     hcritSpan T hT h hh hhc hleft
   obtain ⟨_C1, hcont1, _hbound1⟩ :=
-    conjA1_on (I := I) (M := M) S hS T hreg
+    exists_conjugateHeatPotentialOperator_bound_on_interval (I := I) (M := M) S hS T hreg
   let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
   let Inc : TensorHs (I := I) (M := M) q 0 0 2 →L[Real]
       TensorHs (I := I) (M := M) q 0 0 1 :=
@@ -75,7 +75,7 @@ theorem galerkin_span
       (Set.Icc (0 : Real) h) := by
     change ContinuousOn (fun s : Real =>
       lapDiff (I := I) (M := M) S.family.metric T s +
-        (conjA1 (I := I) (M := M) S T s).comp Inc) (Set.Icc 0 h)
+        (conjugateHeatPotentialOperator (I := I) (M := M) S T s).comp Inc) (Set.Icc 0 h)
     exact hcont2.add hPot
   have hG : IsConjGalerkinTime (I := I) (M := M) S T ⟨h⟩ :=
     exists_galerkin_solution_on (I := I) (M := M) S T hh (hhρ.trans hρone) hpert
@@ -114,7 +114,7 @@ theorem gallim_span
   obtain ⟨ρg, hρg, hρgone, hgal⟩ :=
     galerkin_span (I := I) (M := M) S hS hab
   obtain ⟨ρa, hρa, hρaone, hA20⟩ :=
-    lapA20_span (I := I) (M := M) S.family.metric hS.smoothMetric hab
+    lapDiff_short_time_uniform_bound_core_apply (I := I) (M := M) S.family.metric hS.smoothMetric hab
   let ρ : Real := min ρg ρa
   have hρ : 0 < ρ := lt_min hρg hρa
   have hρone : ρ ≤ 1 := (min_le_left ρg ρa).trans hρgone

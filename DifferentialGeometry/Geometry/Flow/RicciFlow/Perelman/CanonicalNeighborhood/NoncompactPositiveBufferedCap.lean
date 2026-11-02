@@ -27,7 +27,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem exists_bufferedCanonical_of_noncompact_ancient_positive
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
     (hsec : HasPositiveSectionalCurvature (F.S.base.metric 0)) (p : F.M)
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :

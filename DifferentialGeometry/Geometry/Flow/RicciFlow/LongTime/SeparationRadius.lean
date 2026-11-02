@@ -323,7 +323,7 @@ theorem sepRhoPlusK_branch_of_accuracy {K : ℕ → RetainedCoreHistory.{u}}
   exact sepRhoPlus'_of_accuracy (recordsK n i hi) b (hanti n) (hΛδ n i hi) hcn
     (by linarith) hlate hN (hacc n)
 
-theorem hpastJ6_of_accuracy {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem neck_scale_lower_bound_of_accuracy {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {T₀ σ N c : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p)
@@ -374,7 +374,7 @@ theorem j6_of_accuracy {Ho : ℕ → RetainedCoreHistory.{u}} {p : ℕ → Cutof
     linarith
   have hρeq : (p n).neckRadius (Tno n) = q.neckRadius (Tno n) := (hlink n (Tno n) hTno0).2
   have hρc' : (p n).neckRadius (Tno n) ^ 2 ≤ c n / ((n : ℝ) + 1) := hρeq ▸ hρc n
-  have h := hpastJ6_of_accuracy (recordsK n) hantip hTno0 (Nat.cast_add_one_pos n) (hc n)
+  have h := neck_scale_lower_bound_of_accuracy (recordsK n) hantip hTno0 (Nat.cast_add_one_pos n) (hc n)
     hρc' hlate (hNT n) haccp (hΛδ n) i hi b
   rwa [hρeq] at h
 

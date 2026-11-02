@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageTubes74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
 import DifferentialGeometry.Topology.Maps.ClosedMap
 
 set_option autoImplicit false
@@ -15,12 +15,12 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+  {D : CutChoice A}
 
-namespace StageCutRows74
+namespace CutRows
 
-variable (R : StageCutRows74 A D)
+variable (R : CutRows A D)
 
 theorem fibre_nonempty (c : R.circle.Base) : (R.circle.fibre c).Nonempty := by
   obtain ⟨x, hx⟩ := R.circle.proj_surjective c
@@ -29,7 +29,7 @@ theorem fibre_nonempty (c : R.circle.Base) : (R.circle.fibre c).Nonempty := by
 variable {R} {c : R.circle.Base} in
 theorem mem_cbase_iff_fibre_subset :
     c ∈ R.circle.cbase ↔ R.circle.fibre c ⊆ D.M₃ := by
-  have hreg := D.region_circleBundle74_eq_M₃ R.circleFacts
+  have hreg := D.region_circleBundleOfCut_eq_M₃ R.circleFacts
   constructor
   · rintro hc _ ⟨x, hx, rfl⟩
     rw [← hreg]
@@ -49,7 +49,7 @@ theorem mem_cbase_iff_fibre_subset :
 theorem exists_frontier_fibre_point {c : R.circle.Base} (hc : c ∈ frontier R.circle.cbase) :
     ∃ x ∈ R.circle.fibre c, x ∉ interior D.M₃ := by
   let M : Set R.circle.domain := R.circle.proj ⁻¹' R.circle.cbase
-  have hreg : R.circle.region = D.M₃ := D.region_circleBundle74_eq_M₃ R.circleFacts
+  have hreg : R.circle.region = D.M₃ := D.region_circleBundleOfCut_eq_M₃ R.circleFacts
   have hMclosed : IsClosed M :=
     R.circle.cbase_compact.isClosed.preimage R.circle.proj.continuous
   have hsurj : Surjective R.circle.proj := R.circle.proj_surjective
@@ -75,7 +75,7 @@ theorem exists_frontier_fibre_point {c : R.circle.Base} (hc : c ∈ frontier R.c
     simpa [himg] using hc
   obtain ⟨x, hxfr, hxc⟩ :=
     DifferentialGeometry.Topology.frontier_image_subset_image_frontier_of_isClosedMap
-      R.circle.proj.continuous (isClosedMap_circleBundle74 R.circleFacts) hsurj
+      R.circle.proj.continuous (isClosedMap_circleBundle_proj R.circleFacts) hsurj
       hMclosed hsat hfr
   refine ⟨x, ?_, ?_⟩
   · exact ⟨x, hxc, rfl⟩
@@ -113,6 +113,6 @@ theorem relInt_edgeSet_eq (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical)
     rw [← hreg]
     exact ⟨hxE, hsub hxE, hx⟩
 
-end StageCutRows74
+end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

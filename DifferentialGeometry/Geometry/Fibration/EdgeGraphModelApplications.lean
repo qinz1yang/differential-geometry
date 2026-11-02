@@ -33,7 +33,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem egpModelGraph_lower_bound
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {i : X}
-    (hi : i ∈ L.edge.centres) (sgn c : CGPTag L Z → ℝ) (a x : ℝ) :
+    (hi : i ∈ L.edge.centres) (sgn c : GlobalBlockIndex L Z → ℝ) (a x : ℝ) :
     ‖x‖ ≤ ‖fderiv ℝ (egpModelGraph L Z i sgn c) a x‖ := by
   let j : L.edge.finite_centres.toFinset := ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩
   have hcomp := fderiv_blockGraph_apply

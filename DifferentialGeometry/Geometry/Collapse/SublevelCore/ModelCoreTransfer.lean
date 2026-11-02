@@ -246,7 +246,7 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
       inter_subset_right) hfr hnot (modelPushedField j V)
     (modelPushedField_contMDiffOn j V hU hV) hZB hdir hmargin hdeff
 
-theorem exists_model_core_packet_repair (gN : SmoothRiemannianMetric I N)
+theorem exists_model_core_sublevel_isotopy (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
     (hlam1 : lam < 1 / 10) (hcpt : IsCompact (riemannianClosedBallOf gN n 10))

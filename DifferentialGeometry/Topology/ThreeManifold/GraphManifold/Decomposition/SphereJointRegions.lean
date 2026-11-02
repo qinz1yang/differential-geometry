@@ -39,7 +39,7 @@ theorem band_diff_region_subset_edge {x : sphereW.Carrier}
   · exact absurd h hxR
 
 theorem sphere_relInt_edge :
-    relInt (regionM2 sphereSlimPieces) sphereEdgeBundle.edgePiece =
+    relInt (slimExcisedRegion sphereSlimPieces) sphereEdgeBundle.edgePiece =
       sphereEdgeBundle.edgePiece \ sphereCircleBundle.region := by
   rw [sphere_regionM2]
   refine relInt_eq_diff_region (fun x hx => sphereHeight_edgePiece hx)
@@ -58,19 +58,19 @@ theorem sphere_relInt_edge :
     exact hpB.2
 
 theorem sphere_region_eq :
-    regionM3 sphereSlimPieces sphereEdgeBundle = sphereCircleBundle.region := by
-  have hcov : regionM2 sphereSlimPieces \ sphereCircleBundle.region ⊆
+    edgeExcisedRegion sphereSlimPieces sphereEdgeBundle = sphereCircleBundle.region := by
+  have hcov : slimExcisedRegion sphereSlimPieces \ sphereCircleBundle.region ⊆
       sphereEdgeBundle.edgePiece := by
     rw [sphere_regionM2]
     exact fun x hx => band_diff_region_subset_edge hx.1 hx.2
-  rw [regionM3, diff_relInt_eq hcov sphere_relInt_edge, inter_eq_left, sphere_regionM2]
+  rw [edgeExcisedRegion, diff_relInt_eq hcov sphere_relInt_edge, inter_eq_left, sphere_regionM2]
   exact sphereCircleRegion_subset_band
 
 theorem sphere_horizontalDisks_eq :
     sphereEdgeBundle.horizontalDisks =
-      sphereEdgeBundle.edgePiece ∩ sphereSlimPieces.boundaryM2 := by
+      sphereEdgeBundle.edgePiece ∩ sphereSlimPieces.residualBoundary := by
   ext x
-  simp only [EdgeBundle.horizontalDisks, SlimPieces.boundaryM2, mem_iUnion, mem_inter_iff]
+  simp only [EdgeBundle.horizontalDisks, SlimPieces.residualBoundary, mem_iUnion, mem_inter_iff]
   constructor
   · rintro ⟨e, he⟩
     have h : x ∈ sphereEdgeBundle.edgePiece ∩
@@ -85,7 +85,7 @@ theorem sphere_horizontalDisks_eq :
     exact ⟨e, he⟩
 
 theorem sphere_boundaryM2_subset_band {x : sphereW.Carrier}
-    (hx : x ∈ sphereSlimPieces.boundaryM2) :
+    (hx : x ∈ sphereSlimPieces.residualBoundary) :
     -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5 := by
   rw [sphere_boundaryM2] at hx
   rcases hx with h | h
@@ -97,7 +97,7 @@ theorem sphere_boundaryM2_subset_band {x : sphereW.Carrier}
     norm_num
 
 theorem sphere_relInt_horizontal :
-    relInt sphereSlimPieces.boundaryM2 sphereEdgeBundle.horizontalDisks =
+    relInt sphereSlimPieces.residualBoundary sphereEdgeBundle.horizontalDisks =
       sphereEdgeBundle.horizontalDisks \ sphereCircleBundle.region := by
   rw [sphere_horizontalDisks_eq]
   refine relInt_eq_diff_region inter_subset_right ?_ ?_
@@ -122,10 +122,10 @@ theorem sphere_relInt_horizontal :
       exact h
 
 theorem sphere_region_boundary :
-    sphereCircleBundle.region ∩ sphereSlimPieces.boundaryM2 =
-      sphereSlimPieces.boundaryM2 \
-        relInt sphereSlimPieces.boundaryM2 sphereEdgeBundle.horizontalDisks := by
-  have hcov : sphereSlimPieces.boundaryM2 \ sphereCircleBundle.region ⊆
+    sphereCircleBundle.region ∩ sphereSlimPieces.residualBoundary =
+      sphereSlimPieces.residualBoundary \
+        relInt sphereSlimPieces.residualBoundary sphereEdgeBundle.horizontalDisks := by
+  have hcov : sphereSlimPieces.residualBoundary \ sphereCircleBundle.region ⊆
       sphereEdgeBundle.horizontalDisks := by
     rw [sphere_horizontalDisks_eq]
     rintro x ⟨hxB, hxR⟩

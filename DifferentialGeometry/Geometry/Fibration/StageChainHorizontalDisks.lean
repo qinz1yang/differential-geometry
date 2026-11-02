@@ -24,8 +24,8 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -34,34 +34,34 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 section Disks
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 abbrev edgeHorizontal
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain C.slimBs) (Δ : ℝ) : Set X :=
-  frontier (C.edgeM2 K₃) ∩ Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}
+  frontier (C.edgeCarrier K₃) ∩ Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}
 
 abbrev edgeDisk
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (Δ : ℝ) (y : X) : Set X :=
-  {z | C.toGaf02ChainE.cutQ 1 z = C.toGaf02ChainE.cutQ 1 y ∧
-    C.toGaf02ChainE.edgeHeightGlobal z ≤ 4 * Δ}
+  {z | C.toStageChainWithPlanes.cutQ 1 z = C.toStageChainWithPlanes.cutQ 1 y ∧
+    C.toStageChainWithPlanes.edgeHeightGlobal z ≤ 4 * Δ}
 
 abbrev edgeRim
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (Δ : ℝ) (y : X) : Set X :=
-  {z | C.toGaf02ChainE.cutQ 1 z = C.toGaf02ChainE.cutQ 1 y ∧
-    C.toGaf02ChainE.edgeHeightGlobal z = 4 * Δ}
+  {z | C.toStageChainWithPlanes.cutQ 1 z = C.toStageChainWithPlanes.cutQ 1 y ∧
+    C.toStageChainWithPlanes.edgeHeightGlobal z = 4 * Δ}
 
 theorem edge_horizontal_disks
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (A : SmoothStageBasesOn74 C.toChain)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (A : SmoothStageBasis C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -94,7 +94,7 @@ theorem edge_horizontal_disks
       C.edgeDisk Δ y = C.edgeDisk Δ y' ∨
         Disjoint (C.edgeDisk Δ y) (C.edgeDisk Δ y')) ∧
     (∀ y ∈ C.edgeHorizontal K₃ Δ,
-      C.edgeDisk Δ y ⊆ connectedComponentIn (frontier (C.edgeM2 K₃)) y) ∧
+      C.edgeDisk Δ y ⊆ connectedComponentIn (frontier (C.edgeCarrier K₃)) y) ∧
     C.edgeHorizontal K₃ Δ = ⋃ y ∈ C.edgeHorizontal K₃ Δ, C.edgeDisk Δ y := by
   let _ := A.edgeChartedSpace1
   have _ : IsManifold (𝓡 1) ∞ (C.toChain.finalBase 1) := A.edge_isManifold1.1
@@ -113,7 +113,7 @@ theorem edge_horizontal_disks
   have hdisk : ∀ (x : C.edgeSource), C.edgeDisk Δ (x : X) =
       Subtype.val '' {x' : C.edgeSource | C.edgeProj x' = C.edgeProj x ∧
         C.edgeHeight x' ≤ 4 * Δ} := fun x =>
-    (C.toGaf02ChainE.edgeDisk_eq hΔ2 (C.edgeProj x)).symm
+    (C.toStageChainWithPlanes.edgeDisk_eq hΔ2 (C.edgeProj x)).symm
   have hdisk_sub : ∀ y ∈ C.edgeHorizontal K₃ Δ,
       C.edgeDisk Δ y ⊆ C.edgeHorizontal K₃ Δ := by
     intro y hy
@@ -134,7 +134,7 @@ theorem edge_horizontal_disks
     obtain ⟨x, rfl, -, -⟩ := hpt y hy
     have hw : ((C.edgeProj x : C.edgeBaseOpens) : C.toChain.finalBase 1).1 ∈
         C.edgeMarkedBase := ⟨(C.edgeProj x).1.2, (C.edgeProj x).2⟩
-    obtain ⟨φ, hφ, hr, hrim⟩ := C.toGaf02ChainE.edgeBase_fibre_disk hΔ2 hc hϑ hε0 hε hμ hτ
+    obtain ⟨φ, hφ, hr, hrim⟩ := C.toStageChainWithPlanes.edgeBase_fibre_disk hΔ2 hc hϑ hε0 hε hμ hτ
       hσc hb hγc hγc1 hβc1 hw
     exact ⟨φ, hφ, hr, hrim⟩
   refine ⟨hdiskmap, hdisk_sub, ?_, ?_, ?_, ?_⟩
@@ -145,7 +145,7 @@ theorem edge_horizontal_disks
     rw [hsat]
     exact ⟨x, ⟨hE1.1.isClosed.frontier_subset hxf, hxT⟩, rfl⟩
   · intro y hy y' hy'
-    by_cases hq : C.toGaf02ChainE.cutQ 1 y = C.toGaf02ChainE.cutQ 1 y'
+    by_cases hq : C.toStageChainWithPlanes.cutQ 1 y = C.toStageChainWithPlanes.cutQ 1 y'
     · left
       ext z
       simp only [Set.mem_ofPred_eq, hq]
@@ -165,6 +165,6 @@ theorem edge_horizontal_disks
 
 end Disks
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

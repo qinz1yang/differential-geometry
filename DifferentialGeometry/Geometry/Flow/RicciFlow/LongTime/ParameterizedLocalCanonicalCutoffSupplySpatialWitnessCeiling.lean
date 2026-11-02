@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedTwoLevelLocalCanonicalCutoffSupplyFromDiagonalProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedTwoLevelLocalCanonicalCutoffSupplyFromDiagonal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedSlabDerivative
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply
@@ -21,9 +21,9 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
 
 namespace ObservedHistory
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
-theorem parameterized_two_level_local_canonical_cutoff_supply_of_producers_with_spatial_witness_ceiling {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem parameterized_two_level_local_canonical_cutoff_supply_with_spatial_witness_ceiling {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -52,7 +52,7 @@ theorem parameterized_two_level_local_canonical_cutoff_supply_of_producers_with_
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJ8 (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
+    (hT₀ : ∀ n, fineLateThreshold (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
       (fun n => ζ Ctime₀ n) (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) a₀ records hP5L hδq
       hanti n ≤ T₀ n)
     (hJ11 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -84,9 +84,9 @@ theorem parameterized_two_level_local_canonical_cutoff_supply_of_producers_with_
           ∀ (hRpos : ∀ k, 0 < R k), (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,
@@ -188,9 +188,9 @@ theorem parameterized_two_level_local_canonical_cutoff_supply_of_producers_with_
           (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,
@@ -295,9 +295,9 @@ theorem parameterized_two_level_local_canonical_cutoff_supply_of_producers_with_
           (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,
@@ -393,9 +393,9 @@ theorem parameterized_two_level_local_canonical_cutoff_supply_of_producers_with_
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w)) :
-    hgapJ8_loc F q (LongTime.p6FineEta ε) (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-      (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-      (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime
+    localCanonicalCutoffSupplyOnEventSlabsWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+      (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+      (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime
       Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
   have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
@@ -406,7 +406,7 @@ theorem parameterized_two_level_local_canonical_cutoff_supply_of_producers_with_
       (fun _ => 0) hP5L hδq hanti
   have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    unfold lateThrJ8 at h
+    unfold fineLateThreshold at h
     rw [dif_pos hpos] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
@@ -485,7 +485,7 @@ theorem parameterized_two_level_local_canonical_cutoff_supply_of_producers_with_
   refine ⟨p, fun _ => q, fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
     recordsK, a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6, hJ7, hJ8W,
-    DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+    DifferentialGeometry.RicciFlow.LongTime.incoming_slab_derivative_bound_of_time_derivative_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
       ind _ (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _),
     hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
 end ObservedHistory

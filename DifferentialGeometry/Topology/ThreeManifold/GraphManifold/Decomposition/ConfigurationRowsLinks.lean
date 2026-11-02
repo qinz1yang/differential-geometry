@@ -1,0 +1,109 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonRows
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkRelations
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+
+theorem zeroLink_configuration (b : Bool) :
+    ∃ (ι : Type) (dom inner outer : ι → Set (configurationW b).Carrier)
+      (uv : ι → (configurationW b).Carrier → ℝ),
+      ZeroLink (Equiv.refl _) (configurationRows b).zero dom inner outer uv := by
+  cases b
+  · refine ⟨Fin 1, fun _ => univ, fun _ => ∅, fun _ => univ,
+      fun _ => wholeFunction standardThreeSphere, finCongr rfl, fun i => ?_⟩
+    refine ⟨?_, ?_, by simp, by simp, fun x _ => rfl, ?_⟩
+    · ext x
+      refine ⟨fun _ => ⟨x, mem_univ x, rfl⟩, fun _ => ?_⟩
+      have h := Set.ext_iff.1 zeroClosedPiece_cover x
+      exact h.2 (mem_univ x)
+    · change (wholePiece standardThreeSphere).map '' (𝓡∂ 3).boundary
+        (wholePiece standardThreeSphere).Piece = _
+      rw [wholePiece_boundary, image_empty, frontier_univ, image_empty]
+      rfl
+    · exact ⟨wholeFunction standardThreeSphere, univ, isOpen_univ, subset_univ _,
+        fun _ _ => rfl, fun _ => rfl⟩
+  · exact ⟨Fin 0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0,
+      finCongr rfl, fun i => i.elim0⟩
+
+theorem slimLink_configuration (b : Bool) :
+    ∃ (κ : Type) (comp : κ → Set (configurationW b).Carrier)
+      (slimSet : Set (configurationW b).Carrier),
+      SlimLink (Equiv.refl _) (configurationRows b).slim comp slimSet := by
+  cases b
+  · refine ⟨Fin 0, fun k => k.elim0, ∅, ?_, finCongr rfl, fun j => j.elim0⟩
+    rw [image_empty]
+    refine eq_empty_of_forall_notMem fun x hx => ?_
+    obtain ⟨j, -⟩ := mem_iUnion.1 hx
+    exact j.elim0
+  · refine ⟨Fin 1, fun _ => univ, univ, ?_, finCongr rfl, fun j => ?_⟩
+    · have h := Set.ext_iff.1 slimPieces_union
+      ext x
+      refine ⟨fun _ => ⟨x, mem_univ x, rfl⟩, fun _ => ?_⟩
+      exact (h x).2 (mem_univ x)
+    · have h := Set.ext_iff.1 (wholePiece_range sphereTwoTimesCircleLift)
+      ext x
+      refine ⟨fun _ => ⟨x, mem_univ x, rfl⟩, fun _ => ?_⟩
+      exact (h x).2 (mem_univ x)
+
+theorem edgeLink_configuration (b : Bool) :
+    EdgeLink (Equiv.refl (configurationW b).Carrier) (configurationRows b).edge
+      (fun _ => (0 : ℝ)) (fun _ => (0 : ℝ)) 0 ∅ ∅ ∅ ∅ := by
+  have : IsEmpty (configurationRows b).edge.Base := ⟨fun c => c.elim⟩
+  have hcb : (configurationRows b).edge.cbase = ∅ := rfl
+  have hsrc : ((configurationRows b).edge.source : Set (configurationW b).Carrier) = ∅ :=
+    TopologicalSpace.Opens.coe_bot
+  refine ⟨fun c => isEmptyElim c, Topology.IsEmbedding.of_subsingleton _, range_eq_empty _, ?_,
+    ?_, ?_, rfl, fun c => isEmptyElim c, fun c => isEmptyElim c, ?_⟩
+  · rw [hcb, image_empty]
+  · rw [hsrc, image_empty]
+  · intro x
+    exact (CircleRegion.false_of_bot (NoCuts.carrier (configurationQ b)) x).elim
+  · change (emptyEdges (configurationQ b)).edgePiece = _
+    rw [emptyEdgePiece, image_empty]
+    rfl
+
+theorem circleLink_configuration (b : Bool) :
+    CircleLink (Equiv.refl (configurationW b).Carrier) (configurationRows b).circle
+      (fun _ => (0 : ℝ)) ∅ ∅ ∅ ∅ := by
+  have : IsEmpty (configurationRows b).circle.Base := ⟨fun c => PEmpty.elim c⟩
+  have hcb : (configurationRows b).circle.cbase = ∅ := rfl
+  have hdom : ((configurationRows b).circle.domain : Set (configurationW b).Carrier) = ∅ :=
+    TopologicalSpace.Opens.coe_bot
+  refine ⟨fun c => isEmptyElim c, Topology.IsEmbedding.of_subsingleton _, range_eq_empty _, ?_,
+    ?_, ?_, fun c => isEmptyElim c, ?_⟩
+  · rw [hcb, image_empty]
+  · rw [hdom, image_empty]
+  · intro x
+    exact (CircleRegion.false_of_bot (NoCuts.carrier (configurationQ b)) x).elim
+  · change (emptyCircles (configurationQ b)).region = _
+    rw [emptyCircleRegion, image_empty]
+    rfl
+
+theorem regionsLink_configuration (b : Bool) :
+    ∃ M₁ M₂ M₃ : Set (configurationW b).Carrier,
+      RegionsLink (Equiv.refl _) (configurationRows b) M₁ M₂ M₃ := by
+  cases b
+  · refine ⟨∅, ∅, ∅, ?_, ?_, ?_⟩
+    · rw [image_empty]
+      exact zeroRegionM1
+    · rw [image_empty]
+      exact configurationRegionM2 false
+    · rw [image_empty]
+      exact configurationRegionM3 false
+  · refine ⟨univ, ∅, ∅, ?_, ?_, ?_⟩
+    · rw [image_univ]
+      exact (slimRegionM1.trans (Equiv.surjective _).range_eq.symm)
+    · rw [image_empty]
+      exact configurationRegionM2 true
+    · rw [image_empty]
+      exact configurationRegionM3 true
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

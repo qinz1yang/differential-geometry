@@ -85,7 +85,7 @@ theorem s8_of_smallVolSeed (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
     exact hacc₀
   have hS7 := largerBallAccuracySupply_diagonal q hδanti
   obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late
-    (localKappaLateSupply_of_envelope hS7 (localKappaP6B_of_wideScaled hwide)) A hA0
+    (localKappaLateSupply_of_envelope hS7 (localKappaSupply_of_wide_scaled hwide)) A hA0
   obtain ⟨κ', hκ', hsmall⟩ := hE hA0 hP3q hprofq hq records (hwin_of_linkedWindows hlink)
     hδanti hρanti hcanon hwide
   exact hspine A hA ⟨min κ₁ κ', lt_min hκ₁ hκ',
@@ -165,7 +165,7 @@ theorem exists_enhancedSurgeryProfileFull_of_small_volume_spine (P : OrientedThr
                 G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
-    A12EnhancedFullConclusion P g := by
+    enhancedSurgeryFullExistence P g := by
   have hpbase := hpbase_of_provider P g
   have hlinkfine : ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
       (S : PreparedSpatialChain pB Γ P g), LinkedAndFine S :=
@@ -319,7 +319,7 @@ theorem a12EnhancedFull_of_gaps_noK (P : OrientedThreeStage.{u}) (g : P.Metric)
                 G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
-    A12EnhancedFullConclusion P g :=
-  exists_enhancedSurgeryProfileFull_of_small_volume_spine P g (hKseed_of_producers P g) hspine hP6b hfull
+    enhancedSurgeryFullExistence P g :=
+  exists_enhancedSurgeryProfileFull_of_small_volume_spine P g (exists_localKappaWideScaledSupply P g) hspine hP6b hfull
 
 end DifferentialGeometry.RicciFlow.LongTime

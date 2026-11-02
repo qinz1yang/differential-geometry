@@ -62,7 +62,7 @@ end General
 
 section RealLine
 
-local instance nezero_finrank_real_row_F7LFR11b : NeZero (Module.finrank ℝ ℝ) :=
+local instance realRowDimension : NeZero (Module.finrank ℝ ℝ) :=
   ⟨by rw [Module.finrank_self]; decide⟩
 
 theorem realFrame_exactSplitting_regularity :

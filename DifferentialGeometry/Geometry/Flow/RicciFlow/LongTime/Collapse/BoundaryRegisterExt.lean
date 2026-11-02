@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementReg
 import DifferentialGeometry.Geometry.Fibration.StageChainRow
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyStaged
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBFRZ
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 
@@ -25,14 +25,14 @@ abbrev BoundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
 
 namespace BoundaryEarlyOverX
 
-variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
+variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
   (E : BoundaryEarlyOverX Θ χ)
 
 end BoundaryEarlyOverX
 
 section Values
 
-variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
+variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
   (E : BoundaryEarlyOverX Θ χ)
 
 end Values
@@ -74,7 +74,7 @@ theorem exists_boundarySequenceAssignmentX {K : ℕ} {hK : 10 ≤ K} {A : ℝ �
 
 namespace BoundaryRegisterOverX
 
-variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
+variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
   {E : BoundaryEarlyOverX Θ χ} {V : ℝ} (R : BoundaryRegisterOverX E V)
 
 end BoundaryRegisterOverX
@@ -83,7 +83,7 @@ theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w)
     (χ : BoundaryChainThresholds) :
     Nonempty (BoundaryEarlyChoicesX K hK A hA χ) := by
-  let t : C14Tol :=
+  let t : LocalChartFamilyTolerances :=
     { γT := 1
       θs := 1 / 2
       θe := 1 / 2
@@ -105,7 +105,7 @@ theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   have hϑ : 0 < min (1 / 200 : ℝ) χ.ϑ₀ := lt_min (by norm_num) χ.ϑ₀_pos
   obtain ⟨E, hEϑ, -, -, -, P, -, hM, -, hEP⟩ :=
     exists_boundaryEarlyChoices_staged K hK A hA t (fun _ => min (1 / 200 : ℝ) χ.ϑ₀)
-      (fun _ => hϑ) 0 le_rfl 1 le_rfl (tcp01SupportBound + 1) le_rfl (chiRequests χ)
+      (fun _ => hϑ) 0 le_rfl 1 le_rfl (supportCountBound + 1) le_rfl (chiRequests χ)
   have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams => q.γ) hEP
   have eβc : E.βc = P.βc := congrArg (fun q : BoundaryEarlyParams => q.βc) hEP
   have eγc : E.γc = P.γc := congrArg (fun q : BoundaryEarlyParams => q.γc) hEP
@@ -142,8 +142,8 @@ theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   have hΛ : P.Λ ≤ min (χ.eg 0 / (2000 * tcpGraphConst * P.Δ))
       (min (χ.eg 1 / (2000 * egpGraphConst * P.Δ)) (χ.eg 2 / (2000 * sgpGraphBound * P.Δ))) :=
     hM.Λ_le
-  have hb : P.b ≤ min (bcf02Eta P.Δ)
-      (min (bcf02Sigma P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
+  have hb : P.b ≤ min (edgeReplacementCutoff P.Δ)
+      (min (edgeReplacementScale P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
   have hσs : P.σs ≤ min (χ.θt ^ 2 / 1000)
       (min ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) (χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6))) :=
     hM.σs_le

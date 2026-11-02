@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskApplications
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFibre
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDiskApplications
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalEdgeDisk
 

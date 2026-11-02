@@ -20,10 +20,10 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling p6BadCHN badTransitionMargin)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling badSpatialWitnessCeiling badTransitionMargin)
 
 namespace ObservedHistory
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem eventually_exists_geometricCutoffRecord_and_no_capWindowPoint_of_not_hasSpatialCanonicalTimeControl (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
@@ -40,8 +40,8 @@ theorem eventually_exists_geometricCutoffRecord_and_no_capWindowPoint_of_not_has
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ (Rrad ζ₀ B Dcap : ℝ), 0 < ζ₀ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -121,7 +121,7 @@ theorem eventually_exists_geometricCutoffRecord_and_no_capWindowPoint_of_not_has
     RetainedCoreHistory.exists_scalar_lower_bound_of_cap_window_trace_late.{u}
   obtain ⟨Cbirth, hCb, hLL2⟩ := hLL (1 / 2) (by norm_num) (by norm_num) (LongTime.extendedTimeCeiling.{u} Γ)
   obtain ⟨Rw, -, m₀, -, ζw, δw, hζw, -, hδw, hLL3⟩ := hLL2 (|Dcap| + 1) (by positivity)
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   obtain ⟨εr, hεr, hεCb, hεcc, hεa⟩ := exists_eps hCb hcc ha₀
     (q₀.neckRadius_pos 0 le_rfl)
   obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp (hδlim.eventually (ge_mem_nhds
@@ -191,7 +191,7 @@ theorem eventually_exists_geometricCutoffRecord_and_no_capWindowPoint_of_not_has
     linarith only [hσ1]
   filter_upwards [hev1, Ioo_mem_nhdsLT hlo] with t ht2 htI
   rintro ⟨i', hT, hl, Btr, b, w, hw1, hw2, hw3⟩
-  exact nonCWP_point (hc k) hLL3 hcc hεCb hεcc hεa (records (ind k)) (records₀ (ind k))
+  exact false_of_not_cap_window_point (hc k) hLL3 hcc hεCb hεcc hεa (records (ind k)) (records₀ (ind k))
     (hpδ (ind k)) (hpρ (ind k)) (hprc (ind k)) (hlink (ind k))
     (fun i'' hi'' => (hid (ind k) i'' hi'').1)
     ((le_max_right _ _).trans (hD (ind k))) ((le_max_right _ _).trans (hord' (ind k)))

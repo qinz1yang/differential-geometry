@@ -16,10 +16,10 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surg
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem mul_metricDistance_ge_of_neckChain {g : SmoothRiemannianMetric I3 M}
+theorem mul_metricDistance_ge_of_neckChain {g : SmoothRiemannianMetric ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps L : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹)
     (c : ℕ → M) (nk : ∀ k, SpatialNeck g eps (c k)) {x : M} {i n : ℕ} (hin : i < n)
     (hstep : ∀ k, i ≤ k → k < n → c (k + 1) = (nk k).map ((nk k).center, L))
@@ -92,7 +92,7 @@ theorem mul_metricDistance_ge_of_neckChain {g : SmoothRiemannianMetric I3 M}
   have hcast : ((n - i : ℕ) : ℝ) * (A / 2) = A * ((n - i : ℕ) : ℝ) / 2 := by ring
   linarith
 
-theorem exists_minimizingArms_of_localNeckChain {g : SmoothRiemannianMetric I3 M}
+theorem exists_minimizingArms_of_localNeckChain {g : SmoothRiemannianMetric ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps L D : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹)
     (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, SpatialNeck g eps (c k)) {m : ℕ}
     (hstep : ∀ k < 2 * m, c (k + 1) = (nk k).map ((nk k).center, L))

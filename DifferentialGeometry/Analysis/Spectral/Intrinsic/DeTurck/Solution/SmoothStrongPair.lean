@@ -694,7 +694,7 @@ theorem smoothGeom_unique
   apply ccToHs_injective (I := I) (M := M) g₀ 2 (a : ℝ)
   simpa only [ccHs_eq_smoothHs] using hu
 
-theorem metricRD_unique
+theorem ricciDeTurckFlow_unique
     {D : RealTimeInterval}
     (G₁ G₂ : ℝ → SmoothRiemannianMetric I M)
     (hG₁ : MetricFamilySmoothOn (I := I) (M := M) D G₁)
@@ -807,7 +807,7 @@ theorem metricRD_unique
   dsimp only [Phi₁, Phi₂] at h
   rw [smoothCcTensorBilinForm_metricDifferenceCcTensor, smoothCcTensorBilinForm_metricDifferenceCcTensor] at h
   linarith
-theorem metricRD_local
+theorem ricciDeTurckFlow_local_unique
     {D : RealTimeInterval}
     (G₁ G₂ : ℝ → SmoothRiemannianMetric I M)
     (hG₁ : MetricFamilySmoothOn (I := I) (M := M) D G₁)
@@ -936,7 +936,7 @@ theorem metricRD_local
   have hIcc : Icc (0 : ℝ) T ⊆ S := fun _ ht => hIccpre (hsub ht)
   obtain ⟨hT1, hforce, hcontract⟩ := hbudget hT hTmix'
   refine ⟨T, hT, ?_⟩
-  exact metricRD_unique (I := I) (M := M) G₁ G₂ hG₁ hG₂ q g_bg c a ha
+  exact ricciDeTurckFlow_unique (I := I) (M := M) G₁ G₂ hG₁ hG₂ q g_bg c a ha
     hLip hmix hT hT1 hrho.le hB hforce hcontract hS hIcc hmap hmap
     hG₁0 hG₂0 hδ₀_lt
     (fun t ht => hsmall₁pre t (hsub ht))

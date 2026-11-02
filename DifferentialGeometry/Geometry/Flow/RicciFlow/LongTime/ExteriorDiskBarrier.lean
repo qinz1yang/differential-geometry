@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlowAT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TransportMapBarrierDV
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TransportMapAreaBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

@@ -22,11 +22,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)
     (hD : 0 < D) :
-    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric I3 ThreeSpace,
+    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
       (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
       (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
-      (∀ y (v : TangentSpace I3 y),
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
+      (∀ y (v : TangentSpace ThreeSpaceModel y),
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
       (∀ y v : ThreeSpace, StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
       (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * StandardCap.metric.inner y v v) →

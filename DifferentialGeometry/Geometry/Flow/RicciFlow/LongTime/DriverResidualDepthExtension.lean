@@ -308,7 +308,7 @@ theorem hDrvJ_of_drvRes2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact div_le_div_of_nonneg_right hNk (hc k).le
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK := fun (n : ℕ) =>
-    (F.tower.history (ind n)).hHI_rescale (hc n) (hHI0 (ind n))
+    (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (hHI0 (ind n))
   have hrecF := fun (n : ℕ) (i : Fin (K n).eventCount) =>
     (records (ind n) i).rescale (c n) (hc n)
   have hPK := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n)

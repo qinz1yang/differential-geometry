@@ -23,10 +23,10 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_CXOU2_pos p6CoarseC)
+open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos p6CoarseC)
 
 theorem false_of_jointPrefix_coarse :
-    KernelExpCT.{u} →
+    KernelBodyWithLastSlab.{u} →
     0 < LongTime.epsW.{u} ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     1 ≤ LongTime.p6CoarseC.{u} ε ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
@@ -340,7 +340,7 @@ theorem false_of_jointPrefix_coarse :
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
   intro hkerFx
-  refine ⟨epsW_CXOU2_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
+  refine ⟨LongTime.epsW_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   have hC := DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC.{u} ε
   exact ⟨hC, false_of_jointPrefix_exp_locC.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX
     hεN hεcone _ hC (hkerFx ε hε hsmall hεW hεX hεN hεcone)⟩

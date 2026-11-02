@@ -257,7 +257,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
         IsManifold.of_le (I := ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier)
           (n := ∞) (by decide)
       apply hslab (Fin.last H.eventCount) hk.symm H.horizon
-        ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl) (H.final_initial hlt) hder
+        ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl) (H.horizon_slab_initial_metric hlt) hder
         (ht't.trans_le t.2.2) hdbb
       intro z
       rw [ObservedHistory.stageMetric_last_of_lt (h := hlt)]

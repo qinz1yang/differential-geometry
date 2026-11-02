@@ -79,8 +79,8 @@ theorem outerSupply_ceiling {pB : CutoffParameters} {Γ : DifferentialGeometry.R
     (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
       q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) :
     AntitoneOn q.neckRadius (Ici 0) ∧
-      HistoryCanonicalSupply F q.neckRadius Γ.epsilon (C1P6.{u} X1 Γ)
-        (C2P6.{u} X2 Γ) ∧
+      HistoryCanonicalSupply F q.neckRadius Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+        (secondClosedTermCeiling.{u} X2 Γ) ∧
       TimeDerivativeSupply F q.neckRadius (max Γ.Ctime C.toNNReal) :=
   outerSupply_of_scrsPlus hS F q hF hq (oldC1_le.{u} X1 Γ)
     (oldC2_le.{u} X2 Γ) (le_max_left _ _)
@@ -108,13 +108,13 @@ theorem canonicalLateCore_of_jointD_scrsPlus :
       {Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
       (Tw : DifferentialGeometry.RicciFlow.LongTime.BlockTower pB Γ P g Cdist cMax Dstar εReserve),
       DifferentialGeometry.RicciFlow.LongTime.SameConstructionRetentionSupplyPlus Tw → Γ.epsilon = ε →
-      C ≤ DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} X1 Γ → C ≤ DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} X2 Γ →
+      C ≤ DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} X1 Γ → C ≤ DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} X2 Γ →
       ∀ {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters},
       F.tower = Tw.toChain.tower →
       (∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).delta t ∧
         q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).neckRadius t) →
-      ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C1 = DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} X1 Γ →
-      C2 = DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} X2 Γ → Ctime = max Γ.Ctime C.toNNReal →
+      ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C1 = DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} X1 Γ →
+      C2 = DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} X2 Γ → Ctime = max Γ.Ctime C.toNNReal →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)

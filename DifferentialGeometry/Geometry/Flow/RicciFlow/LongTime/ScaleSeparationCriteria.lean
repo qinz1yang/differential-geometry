@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hOpenJ10_of_scaleSeparation {pBase : CutoffParameters}
+theorem sq_mul_qcanSup_lt_scalar_of_qcanSup_lt_original_scalar {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ind : ℕ → ℕ) (r : ℕ → ℝ) (hr : ∀ k, 0 < r k)
@@ -31,10 +31,10 @@ theorem hOpenJ10_of_scaleSeparation {pBase : CutoffParameters}
     let c : ℕ → ℝ := fun k => r k ^ 2
     let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
     ∀ n, c n * Qs n < R n :=
-  hJ10_of_scaleSeparation S (fun k => F.tower.history (ind k)) (fun k => r k ^ 2)
+  rescaled_qcanSup_lt_scalar_of_qcanSup_lt_original_scalar S (fun k => F.tower.history (ind k)) (fun k => r k ^ 2)
     (fun k => pow_pos (hr k) 2) σ y R hRdef hsep
 
-theorem hOpenJ10_of_envelope {pBase : CutoffParameters}
+theorem sq_mul_lt_of_le_max {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ind : ℕ → ℕ) (r R Qt : ℕ → ℝ) (hQt : ∀ k, Qt k < R k) (hR1 : ∀ k : ℕ, (k : ℝ) + 1 < R k)
@@ -44,6 +44,6 @@ theorem hOpenJ10_of_envelope {pBase : CutoffParameters}
     let c : ℕ → ℝ := fun k => r k ^ 2
     let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
     ∀ n, c n * Qs n < R n :=
-  hJ10_of_envelope hQt hR1 henv
+  mul_lt_of_le_max hQt hR1 henv
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

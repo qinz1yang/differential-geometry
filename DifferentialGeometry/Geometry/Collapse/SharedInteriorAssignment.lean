@@ -123,7 +123,7 @@ theorem eventually_shared_interior_assignment (hdim : Module.finrank ℝ E = 3) 
           ∀ x : X i, ((J ∩ {j | x ∈ ball j (2000000 * ρ j)}).ncard : ℝ) ≤
             modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
               modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) := by
-  obtain ⟨a₂, ha₂, h1⟩ := eventually_circle_packets_two_stratum.{uE, uH, u} (E := E) (H := H)
+  obtain ⟨a₂, ha₂, h1⟩ := eventually_circleFiberBundle_twoStratum.{uE, uH, u} (E := E) (H := H)
     (I := I) hdim
   have hη := threeSplittingExclusionThreshold_pos.{u, 0}
   have hηsmall := threeSplittingExclusionThreshold_lt.{u, 0}

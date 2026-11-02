@@ -11,11 +11,11 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open Surgery.Topology
 
 theorem section_image_eq_restricted_neck_of_image_eq
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] (U : TopologicalSpace.Opens M)
-    {g : SmoothRiemannianMetric I3 M} {p : M} {hp : p ∈ U} {eps beta q : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {hp : p ∈ U} {eps beta q : ℝ}
     (nk : SpatialNeck g eps p) (parent : SpatialNeck (g.restrictOpen U) beta ⟨p, hp⟩)
-    (T : PartialDiffeomorph IC I3 Cylinder U ∞)
+    (T : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder U ∞)
     (hmap : ∀ z ∈ univ ×ˢ Ioo (-beta⁻¹) beta⁻¹, (parent.map z : M) = nk.map z)
     (himage : nk.map '' (univ ×ˢ ({0} : Set ℝ)) =
       (Subtype.val : U → M) '' (T '' (univ ×ˢ ({q} : Set ℝ)))) :
@@ -47,9 +47,9 @@ theorem section_image_eq_restricted_neck_of_image_eq
     exact (Subtype.ext heq : x = parent.map z) ▸ hx
 
 theorem half_slab_subset_restricted_neck
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] (U : TopologicalSpace.Opens M)
-    {g : SmoothRiemannianMetric I3 M} {p : M} {hp : p ∈ U} {eps beta : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {hp : p ∈ U} {eps beta : ℝ}
     (nk : SpatialNeck g eps p) (parent : SpatialNeck (g.restrictOpen U) beta ⟨p, hp⟩)
     (hmap : ∀ z ∈ univ ×ˢ Ioo (-beta⁻¹) beta⁻¹, (parent.map z : M) = nk.map z)
     {D : Set M} (hD : D ⊆ nk.map '' (univ ×ˢ Icc (-1 / 2 : ℝ) (1 / 2))) :

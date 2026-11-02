@@ -8,7 +8,7 @@ import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 import Mathlib.Data.Nat.Nth
 import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Topology.PiecewiseLinear.Transition361
+import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
 
 open Set Topology
 

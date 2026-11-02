@@ -87,25 +87,25 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_TCP03E_KA4_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP03E_KA4_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP03E_KA4_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem circle_test_at_scale
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ P.circle.centres) {x z : X} (hx : x ∈ ball j (200 * ρ j))
     (hz : z ∈ ball j (201 * 10000 * ρ j)) (hd : 201 * ρ j < dist x z)
@@ -152,7 +152,7 @@ theorem circle_test_at_scale
   exact hT
 
 theorem edge_test_at_scale
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.edgeB.centres) {x x' : X} (hx : x ∈ ball j (100 * Δ * ρ j))
     (hx' : x' ∈ ball j (1000 * Δ * ρ j)) (hd : 100 * Δ * ρ j < dist x x')
@@ -227,7 +227,7 @@ theorem edge_test_at_scale
   exact hT
 
 theorem edge_value_error_le
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.edgeB.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) :
     |L.edgeB.coord j x - edgeRawCoord L j x| < μ * Δ := by
@@ -255,7 +255,7 @@ theorem edge_value_error_le
     exact hxR
   exact C.value x hxB
 
-theorem exists_edge_raw_lift (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+theorem exists_edge_raw_lift (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.edgeB.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
     (ht : 0 ≤ t) (hroom : Rx + t + 2 * b ≤ b⁻¹) :
@@ -284,7 +284,7 @@ theorem exists_edge_raw_lift (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
   exact h2
 
 theorem edge_raw_distortion_le
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.edgeB.centres) {y z : X} (hy : (ρ j)⁻¹ * dist y j < b⁻¹)
     (hz : (ρ j)⁻¹ * dist z j < b⁻¹) :
@@ -307,7 +307,7 @@ theorem edge_raw_distortion_le
   linarith [(abs_le.mp hd).2]
 
 theorem edge_own_test_saturation
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.edgeB.centres) {x y : X} (hx100 : x ∈ ball j (100 * Δ * ρ j))
     (hy1000 : y ∈ ball j (1000 * Δ * ρ j)) (hΔ : 3 ≤ Δ) (hbpos : 0 < b) (hb1 : b ≤ 1 / 1000)
@@ -339,7 +339,7 @@ theorem edge_own_test_saturation
     (by linarith [(abs_lt.mp hlift).1]) hT, (abs_nonneg _).trans hT.le⟩
 
 theorem edge_reference_saturation
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edgeB.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x y z : X} (hx : x ∈ ball i (10 * ρ i))
@@ -423,7 +423,7 @@ theorem edge_reference_saturation
   linarith
 
 theorem edgeRaw_component_saturation
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edgeB.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
@@ -488,7 +488,7 @@ theorem edgeRaw_component_saturation
   exact ⟨hσc, w₀, hw₀, by linarith, by linarith⟩
 
 theorem edgeRaw_derivative_comparison
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edgeB.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
@@ -611,7 +611,7 @@ theorem edgeRaw_derivative_comparison
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
 theorem edgeRaw_value_comparison
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edgeB.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (hx100 : x ∈ ball j (100 * Δ * ρ j)) {E₀ : ℝ}
@@ -673,7 +673,7 @@ theorem edge_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ} {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-      (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+      (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
           vs U₁ U₂ Ue₁ Ue₂),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -714,7 +714,7 @@ theorem edge_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
   have hsec₁ := sectionalBoundedBelowAt_of_buffer P hσ₁ (by linarith only [hσ₁1]) hσL i
     (P.circle.centres_subset hi).1
   have hno := CircleFamilyOn.no_three P.circle hi hν3 hβ3
-  obtain ⟨-, -, -, hedge, -, -⟩ := active_support_packet P hΛ (by linarith) hμ hτ hLΛ hLmax he hT
+  obtain ⟨-, -, -, hedge, -, -⟩ := active_support_ncard_sum_le_and_local_geometry P hΛ (by linarith) hμ hτ hLΛ hLmax he hT
       i
   obtain ⟨hratio, hdist, hsub1, -, -⟩ := hedge j hj hmeet
   obtain ⟨-, -, -, hE1, -⟩ := active_support_comparison_row P hΛ (by linarith) hμ hτ hLΛ hLmax he hT hγ0 hi

@@ -26,7 +26,7 @@ theorem two_max_le {a Qb R : ℝ} (ha : 0 ≤ a) (hQb : 0 ≤ Qb) (hR : 1 ≤ R)
     nlinarith
 
 open ObservedHistory in
-theorem depthExtendable_add_of_crossingTracedHI
+theorem depthExtendable_add_of_crossingTracedRegionWithHamiltonIveyPinching
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -198,7 +198,7 @@ theorem depthExtendable_add_of_crossingTracedHI
     linarith only [hright, hQb1]
   have hCgQb : max Cg 1 ≤ Qb :=
     (max_le ((le_max_right _ _).trans (le_max_left _ _)) (le_max_right _ _)).trans hQaQb
-  obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.crossingTracedHI_no hphi recordsF hHI
+  obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.isTracedRegion_of_scalar_bound_and_no_capWindowPoint hphi recordsF hHI
     hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG
     (eventually_one_le_of_tendsto hRlim (fun _ => rfl)) hnot hT₀
     (A := A) (T := Tg) (Q := Qb) hA hTg0 hQb1
@@ -294,7 +294,7 @@ theorem depthExtendable_add_of_crossingTracedHI
     (has n) (ys n) (L n) haS hwt B hscalC (recordsX n) (hDmX n) hnc hscale'
   have hgV := hgoodV_scalC hC2 KH (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀X n)
     (hpinX n) (hsT n) (has n) (ys n) (L n) hR' (hgood n) hCgQb haS hwt
-    (hUSCtop_extendAt (H n) (hend n) (G n) (hGi n) (hat n) (hts n) _)
+    (riemannianEDist_lt_near_left_at_extendAt_horizon (H n) (hend n) (G n) (hGi n) (hat n) (hts n) _)
     haL hdepth hRa' B hscalC hℓ hKℓ hℓr hKr hKC hℓρ hρL ((hT₀X n).trans haS) (recordsX n)
     (hOldX n) (hcanX n) ((haccX n).trans (hεn.trans (min_le_right _ _))) (hDmX n) hprotC hx
     (hfinX n) hmarg

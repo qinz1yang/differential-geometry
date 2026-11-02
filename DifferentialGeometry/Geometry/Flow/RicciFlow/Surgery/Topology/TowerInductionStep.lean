@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctEventModelConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurgeryContinuationTowerProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurgeryContinuationTower
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -232,7 +232,7 @@ def appendEvent (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStage.{u}} {s : 
       exact (MetricCutCapEvent.transport_outputMetric_heq _ _ _ _ E.toMetricCutCapEvent).trans
         (ObservedHistory.extendMetric_last_heq (H.toHistory) Q E.outputMetric).symm
   finalSlab := fun h => absurd (by rw [ObservedHistory.extendTime_last] at h; exact h) (lt_irrefl s)
-  final_initial := fun h =>
+  horizon_slab_initial_metric := fun h =>
     False.elim (absurd (by rw [ObservedHistory.extendTime_last] at h; exact h) (lt_irrefl s))
 
 theorem appendEvent_horizon (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStage.{u}} {s : ℝ}
@@ -447,7 +447,7 @@ def extendHorizon (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
   event_initial := H.event_initial
   event_output := H.event_output
   finalSlab := fun _ => S
-  final_initial := fun _ => hS
+  horizon_slab_initial_metric := fun _ => hS
 
 theorem extendHorizon_eventCount (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)

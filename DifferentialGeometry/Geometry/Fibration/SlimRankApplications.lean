@@ -67,12 +67,12 @@ theorem exists_slim_rank_approximation_parameters {Δ β₂ eg : ℝ} (hΔ : 1 �
             |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤
               8 * 10 ^ 5 * Δ →
             ‖(ρ i.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero
-                (cgpQ3Tags P.toLocalChartFamily P.zero) x -
+                (cgpSlimProjectionTags P.toLocalChartFamily P.zero) x -
               sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc
                 ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                  (cgpQ3Tags P.toLocalChartFamily P.zero)) x w -
+                  (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) x w -
                 fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
                   ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
                   (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1
@@ -81,15 +81,15 @@ theorem exists_slim_rank_approximation_parameters {Δ β₂ eg : ℝ} (hΔ : 1 �
           ∀ p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
             |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
               7 * (10 ^ 5 * Δ) →
-            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
-              cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) p →
+            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
+              cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) p →
             let Tx := fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
               ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p)
             let Pq := Tx.range.orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
             Function.Surjective Pq ∧
             (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                (cgpQ3Tags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+                (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
               eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
             (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
               1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
@@ -98,6 +98,6 @@ theorem exists_slim_rank_approximation_parameters {Δ β₂ eg : ℝ} (hΔ : 1 �
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
   exact h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P.toLocalChartPacketsRVZ
+    P.toLocalChartAtlasWithSlimValueAndZeroShell
 
 end DifferentialGeometry.Geometry.Collapse

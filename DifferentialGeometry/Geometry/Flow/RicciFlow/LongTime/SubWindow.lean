@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hsub86N_window {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_backwardPointTrace_isTracedRegion_of_scalarBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
@@ -70,7 +70,7 @@ theorem hsub86N_window {P : OrientedThreeStage.{u}} {g : P.Metric}
           (κ₀ * r0) (τ₂ * r0 ^ 2) (C * Q * (r0 ^ 2)⁻¹) := by
   have hr2 : 0 < r0 ^ 2 := by positivity
   have hτ₁ : 0 < τ₁ := lt_of_lt_of_le hτ₂ hτ₂le
-  obtain ⟨a₂, ha₂, ha₂u, X₂, hX₂⟩ := hsub86N_trace Hp hP2 hscale s u hu0 hreg x0 hr0 hrad
+  obtain ⟨a₂, ha₂, ha₂u, X₂, hX₂⟩ := exists_backwardPointTrace_of_scalarBound Hp hP2 hscale s u hu0 hreg x0 hr0 hrad
     (A := A) (A' := A') (Cb := Cb) (β := r0 ^ 2 / (8 * A')) (C₁ := C₁) (τ₁ := τ₁) (τ₂ := τ₂) hA0
     hAA' hA'1 hCb hCbC rfl hτ₁def hτ₂ hτ₂le hC₁A hLu hrcI htop hnom
   have h1 : 0 < τ₁ * r0 ^ 2 := mul_pos hτ₁ hr2
@@ -85,7 +85,7 @@ theorem hsub86N_window {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨a₁, ha₁u, X₂.restrictFirst ((sliceTowerHistory s).activeStage_mono ha₂a₁)
     ((sliceTowerHistory s).activeStage_mono ha₁u), rfl, ?_⟩
   intro w haw hwu
-  exact hsub86N_point Hp hCrm hA'1 hQdef hQ hκdef hκ hKdef hK hΛs1 hΛsK hτs hexp hτ₂def hτ₂ hτ₂le
+  exact isTracedRegion_of_scalarBound Hp hCrm hA'1 hQdef hQ hκdef hκ hKdef hK hΛs1 hΛsK hτs hexp hτ₂def hτ₂ hτ₂le
     hC₁Λ s u hu0 hus hr0 hrad hr0A hLu hδ hnom ha₂ ha₂u X₂ hX₂ w (ha₂a₁.trans haw) hwu haw
 
 end DifferentialGeometry.RicciFlow.LongTime

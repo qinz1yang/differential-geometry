@@ -44,13 +44,13 @@ theorem surjective_mfderiv_comp_val {F : Type*} [NormedAddCommGroup F] [NormedSp
   obtain ⟨u, rfl⟩ := exists_mfderiv_val_eq q w
   exact ⟨u, (mvfderiv_comp_val W f q hf u).trans hw⟩
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem circle_submersion_interior (hβ : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (j : S.CircleIdx) (x : W.pieceInterior ⊤)
@@ -76,7 +76,7 @@ theorem isOpen_circle_source_interior :
   exact h.preimage continuous_subtype_val
 
 theorem circle_chart (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
-    (hd : γ + β 2 < 1 / 10) {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    (hd : γ + β 2 < 1 / 10) {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hy : y ∈ C.baseSet 0) :
     SmoothProductChartAt W.model (𝓡 1) (F := Circle) 2 (C.toChain.stageMap 0)
       (C.baseSource 0) (C.baseSet 0) y := by
@@ -108,7 +108,7 @@ theorem circle_chart (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hγ : 
     exact hmap₀
   obtain ⟨σ₀, Mk, Dset, hMk, hDo, hyMk, -, hσs, hσb, hσc⟩ :=
     exists_localRecord (N := W.pieceInterior ⊤) continuous_subtype_val
-      C.isOpen_circle_source_interior (C.continuous_native 0) (Zs := O.Z)
+      C.isOpen_circle_source_interior (C.continuous_native 0) (Zs := O.zeroSet)
       (fun p hp => C.toChain.native_scope 0 O hO p (C.baseSource_plateau 0 hp))
       (S.circleKappa j) (C.circleKappa_later j)
       (fun p _ => C.toChain.later_contDiffAt 0 p)
@@ -138,6 +138,6 @@ theorem circle_chart (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hγ : 
   obtain ⟨j', q, hq, -, -⟩ := C.circle_source_loc hp
   exact ⟨q, hq⟩
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

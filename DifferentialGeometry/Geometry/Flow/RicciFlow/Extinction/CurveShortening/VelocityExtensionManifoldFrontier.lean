@@ -20,7 +20,7 @@ variable [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace
     [hNonempty : Nonempty M] [SigmaCompactSpace M]
 variable {a b : ℝ}
 
-def LoopFamilyVelocityExtensionProducer (a b : ℝ) : Prop :=
+def LoopFamilyVelocityExtensionProperty (a b : ℝ) : Prop :=
   ∀ γ : ℝ → ContinuousFreeLoop M,
     (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) →
     (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b) →
@@ -28,8 +28,8 @@ def LoopFamilyVelocityExtensionProducer (a b : ℝ) : Prop :=
     LoopFamilyVelocityExtension (I := I) a b γ
 
 omit [CompleteSpace E] hNonempty in
-theorem rfs_csf_boundary_isotopy_of_velocityExtensionProducer
-    (h : LoopFamilyVelocityExtensionProducer (I := I) (M := M) a b)
+theorem loopFamily_boundary_isotopy_of_velocityExtensionProperty
+    (h : LoopFamilyVelocityExtensionProperty (I := I) (M := M) a b)
     (γ : ℝ → ContinuousFreeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
@@ -45,13 +45,13 @@ theorem rfs_csf_boundary_isotopy_of_velocityExtensionProducer
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] hBoundary hT2 hCompact hNonempty
   [SigmaCompactSpace M] in
-theorem loopFamilyVelocityExtensionProducer_of_allWindows
+theorem loopFamilyVelocityExtensionProperty_of_allWindows
     (h : ∀ (a' b' : ℝ) (γ : ℝ → ContinuousFreeLoop M),
       (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a' b') →
       (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a' b') →
       (∀ t ∈ Icc a' b', Topology.IsEmbedding (γ t)) →
       LoopFamilyVelocityExtension (I := I) a' b' γ) :
-    LoopFamilyVelocityExtensionProducer (I := I) (M := M) a b :=
+    LoopFamilyVelocityExtensionProperty (I := I) (M := M) a b :=
   fun γ hγ hi hemb => h a b γ hγ hi hemb
 
 end Manifold

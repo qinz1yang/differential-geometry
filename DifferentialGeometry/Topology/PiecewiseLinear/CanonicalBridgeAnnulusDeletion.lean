@@ -88,7 +88,7 @@ theorem IsCanonicalSurface.bridge_component_inter_even
 theorem IsCanonicalSurface.isSeparatorIn_after_delete_bridge_component
     (hX : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (hI : IsOpen I)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (hI : IsOpen I)
     (havoid : ∀ j : ℤ, Disjoint (φ '' S j) ({a, b} : Set E3))
     (i : ℤ) (c d : ConnectedComponents (X i).space) (hcd : c ≠ d)
     {J₀ J₁ K₀ K₁ : Set E3}

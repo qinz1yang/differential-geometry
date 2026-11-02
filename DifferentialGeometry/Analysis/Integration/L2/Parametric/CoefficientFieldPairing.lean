@@ -360,7 +360,7 @@ private theorem inner_pathIntegralCoeffField_data
         (fun t : ℝ => TensorRSSpace.toModel ((Φ t).toSection x)) volume 0 1 :=
       (hcontΦ.mono hSI).intervalIntegrable
     let LV : TensorRSModel 0 2 ℝ E →L[ℝ] ℝ :=
-      DifferentialGeometry.Tensor.TensorRSRiemannianBundle.innerModelCLMRS
+      DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorInnerModelContinuousLinearMap
         (I := I) (M := M) g 0 2 x (V.toFun x)
     change LV (TensorRSSpace.toModel (Ξ.toSection x)) = _
     rw [show Ξ = pathIntegralCoeffField (I := I) (M := M) g 0 2 Φ S hS hSI hjoint from rfl]
@@ -368,7 +368,7 @@ private theorem inner_pathIntegralCoeffField_data
     rw [← ContinuousLinearMap.intervalIntegral_comp_comm LV hΦInt]
     refine intervalIntegral.integral_congr (fun t _ => ?_)
     simp only [F]
-    rw [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.innerModelCLMRS_apply]
+    rw [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorInnerModelContinuousLinearMap_apply]
     rfl
   have hleft : Inner.inner ℝ V Ξ =
       ∫ x, (∫ t in (0 : ℝ)..1, F t x) ∂μ := by

@@ -25,8 +25,8 @@ theorem exists_uniform_canonicalWitness_with_cap_neck_charts_of_windowedModelWit
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 11) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ (delta : ℝ) (x : M) (t : ℝ)
           (W : WindowedModelWitness delta kappa S x t),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →

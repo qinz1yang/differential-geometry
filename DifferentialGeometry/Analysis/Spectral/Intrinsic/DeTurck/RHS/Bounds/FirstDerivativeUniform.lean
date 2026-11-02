@@ -34,7 +34,7 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem chartRHSD_pou_lip
+theorem chartDeTurckRHS_partialDeriv_uniform_lipschitz_on_pouAtlas
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
     {ι : Type*} (gBase : SmoothRiemannianMetric I M)
     (gSeq : ι → SmoothRiemannianMetric I M)
@@ -511,7 +511,7 @@ theorem chartRHSD_pou_lip
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
         (chartDeTurckVFComp (I := I) (gSeq k₂) gBase α l) (extChartAt I α b)| ≤ DV := by
     intro e l
-    exact DeTurckCoefficients.deTurckVFD_abs_le
+    exact DeTurckCoefficients.chartDeTurckVFComp_partialDeriv_abs_le
       (I := I) (M := M) (gSeq k₂) gBase α hy e l hD hMb.le
       (hD₂ e) (fun a c => hΓBackground₂ a c l) hMb₂ (fun a c => hΓDBackground₂ e a c l)
   have hVFD2₂ : ∀ e r l : Fin (Module.finrank ℝ E),
@@ -519,7 +519,7 @@ theorem chartRHSD_pou_lip
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r
           (chartDeTurckVFComp (I := I) (gSeq k₂) gBase α l)) (extChartAt I α b)| ≤ D2V := by
     intro e r l
-    exact DeTurckCoefficients.deTurckVFD2_le
+    exact DeTurckCoefficients.chartDeTurckVFComp_partialDeriv2_abs_le
       (I := I) (M := M) (gSeq k₂) gBase α hy e r l
       hMb.le hD hT hMb₂ hD₂ hT₂
       (fun a c => hΓBackground₂ a c l)
@@ -571,7 +571,7 @@ theorem chartRHSD_pou_lip
           W₂ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M)
             (gSeq k₁) (gSeq k₂) α (extChartAt I α b) := by
     intro e r l
-    exact DeTurckCoefficients.deTurckVFD2_sub
+    exact DeTurckCoefficients.chartDeTurckVFComp_partialDeriv2_sub_abs_le
       (I := I) (M := M) (gSeq k₁) (gSeq k₂) gBase α hy e r l
       hMb.le hD hT hCinv.le hCD.le hCT.le hMb₂ hD₂ hT₂
       (fun a c => hΓBackground₁ a c l)
@@ -605,7 +605,7 @@ theorem chartRHSD_pou_lip
       (gSeq k₁) (gSeq k₂) α (extChartAt I α b)) hRic hLie
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem chartRHSD_pou_bnd
+theorem chartDeTurckRHS_partialDeriv_uniform_bound_on_pouAtlas
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
     {ι : Type*} (gBase : SmoothRiemannianMetric I M)
     (gSeq : ι → SmoothRiemannianMetric I M)
@@ -869,7 +869,7 @@ theorem chartRHSD_pou_bnd
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
         (chartDeTurckVFComp (I := I) (gSeq k) gBase α l) (extChartAt I α b)| ≤ DV := by
     intro m l
-    simpa [DV, n] using DeTurckCoefficients.deTurckVFD_abs_le
+    simpa [DV, n] using DeTurckCoefficients.chartDeTurckVFComp_partialDeriv_abs_le
       (I := I) (M := M) (gSeq k) gBase α hy m l hD hMb.le
       (fun a c => hDG m a c) (fun a c => hΓdiff a c l) hMbG
       (fun a c => hdΓdiff m a c l)
@@ -878,7 +878,7 @@ theorem chartRHSD_pou_bnd
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
           (chartDeTurckVFComp (I := I) (gSeq k) gBase α l)) (extChartAt I α b)| ≤ D2V := by
     intro e m l
-    simpa [D2V, n] using DeTurckCoefficients.deTurckVFD2_le
+    simpa [D2V, n] using DeTurckCoefficients.chartDeTurckVFComp_partialDeriv2_abs_le
       (I := I) (M := M) (gSeq k) gBase α hy e m l hMb.le hD hT
       hMbG hDG hTG (fun a c => hΓdiff a c l)
       (fun r a c => hdΓdiff r a c l) (fun q r a c => hd2Γdiff q r a c l)
@@ -894,7 +894,7 @@ theorem chartRHSD_pou_bnd
       (I := I) (M := M) (gSeq k) gBase α hy d i j
       hQ₀_nn hQ₁_nn hV hDV (hQ₀ α hα k b hb) (hQ₁ α hα k b hb)
       (hQ₂ α hα k b hb) hVF hVFD hVFD2
-  refine (DeTurckCoefficients.chartRHSD_abs_le
+  refine (DeTurckCoefficients.chartDeTurckRHSComp_partialDeriv_abs_le
     (I := I) (M := M) gBase (gSeq k) α d i j hy hRicci hLie).trans ?_
   dsimp [C]
   linarith

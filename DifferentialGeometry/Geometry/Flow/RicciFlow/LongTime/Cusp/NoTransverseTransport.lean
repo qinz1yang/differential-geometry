@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollarHC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollar
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hNT_concl_of_trimmed
+theorem exists_radius_forall_noTransverse_of_trimmed
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -64,11 +64,11 @@ theorem hNT_concl_of_trimmed
                 mfderiv 𝓘(ℝ, ℂ) (𝓡 3) (diskExtension q) y))) := by
   intro U δ hδ hU G ι γU q hsm hMor hneg hbd
   obtain ⟨⟨ρ₀, hρ₀, hρ₀1, hcol, -⟩, -⟩ :=
-    trim_collar_of_HC_clauses t a ha ρ hρ hcvx γU q hsm hMor hbd hneg
+    exists_trim_collar_of_convex_profile t a ha ρ hρ hcvx γU q hsm hMor hbd hneg
   exact ⟨ρ₀, hρ₀, hρ₀1, fun r hr _ htrim =>
     noTransverse_of_trimmed hcol (hρ₀.trans hr) hr htrim⟩
 
-theorem hMY_concl_of_trimmed
+theorem exists_radius_forall_injective_and_immersion_extension_of_trimmed
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -109,11 +109,11 @@ theorem hMY_concl_of_trimmed
               Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
   intro U δ hδ hU G ι γU q hsm hMor hneg hbd
   obtain ⟨ρ₀, hρ₀, hρ₀1, hr⟩ :=
-    hNT_concl_of_trimmed t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
+    exists_radius_forall_noTransverse_of_trimmed t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
   exact ⟨ρ₀, hρ₀, hρ₀1, fun r hr0 hr1 htrim =>
-    hMY_concl_of_hNT t a ha ρ hρ hcvx γU q hsm hMor hneg hbd (hr r hr0 hr1 htrim)⟩
+    diskEmbedding_of_no_transverse_self_intersection t a ha ρ hρ hcvx γU q hsm hMor hneg hbd (hr r hr0 hr1 htrim)⟩
 
-theorem hMY_concl_of_c1_limit_trimmed
+theorem exists_radius_forall_injective_and_immersion_extension_of_c1_limit
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -163,14 +163,14 @@ theorem hMY_concl_of_c1_limit_trimmed
                 Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
   intro U δ hδ hU G ι γU q hsm hMor hneg hbd
   obtain ⟨⟨ρ₀, hρ₀, hρ₀1, hcol, -⟩, -⟩ :=
-    trim_collar_of_HC_clauses (P := P) (g := g) (F := F)
+    exists_trim_collar_of_convex_profile (P := P) (g := g) (F := F)
       t a ha ρ hρ hcvx γU q hsm hMor hbd hneg
   obtain ⟨⟨Q, hQ⟩, -⟩ :=
-    closed_rank_of_HC_clauses (P := P) (g := g) (F := F)
+    closedDisk_immersion_of_strictly_convex_barrier (P := P) (g := g) (F := F)
       t a ha ρ hρ hcvx γU q hsm hMor hbd
   refine ⟨ρ₀, hρ₀, hρ₀1, ?_⟩
   intro r hr hr1 v hv hinj hval hchart hder
-  refine hMY_concl_of_hNT (P := P) (g := g) (F := F)
+  refine diskEmbedding_of_no_transverse_self_intersection (P := P) (g := g) (F := F)
     t a ha ρ hρ hcvx γU q hsm hMor hneg hbd ?_
   exact noTransverse_of_c1_limit_trimmed
     (E := EuclideanSpace ℝ (Fin 3)) (M := U)

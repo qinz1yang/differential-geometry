@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.BanachIC
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.LocalFlowSmoothness
 
 open DifferentialGeometry.Analysis.ODE
 noncomputable section

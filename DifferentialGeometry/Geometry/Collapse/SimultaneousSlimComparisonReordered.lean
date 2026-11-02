@@ -216,7 +216,7 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
   exact ⟨Z, mZ, z, hD, αs, c, hc1, hc2, hc3, hc4, hP c,
     hmod β₁ hβ1 hβm1 X gR hnR o j hvol hcurv hsec Z z αs hD c⟩
 
-theorem eventually_simultaneous_slim_packets_with_comparison_reordered
+theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

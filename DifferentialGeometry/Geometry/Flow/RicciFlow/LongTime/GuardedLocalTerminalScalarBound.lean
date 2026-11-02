@@ -20,7 +20,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
-theorem hlocBCD_of_localSupplies_gate_late_guarded {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_terminal_scalar_bound_of_local_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     {q : CutoffParameters}
     (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cg : ℝ} {Cder Cgrad : ℝ≥0}

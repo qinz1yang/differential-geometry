@@ -5243,7 +5243,7 @@ theorem slideAnnulus_boundary {g : M → ℝ} (hg : MorseStrip I g a b)
       set d := D.chart x hx with hd
       refine ⟨D.inStrip x hx d.p_mem_image_ball, ?_⟩
       have hR := d.R_pos
-      have hU : IsOpen (d.χ '' {y | morseNorm n y < d.R}) := d.isOpen_image_of_lt d.hRR'.le
+      have hU : IsOpen (d.χ '' {y | morseNorm n y < d.R}) := d.isOpen_image_of_lt d.normalFormRadius_lt_chartBallRadius.le
       have hxU : x ∈ d.χ '' {y | morseNorm n y < d.R} := d.p_mem_image_lt hR
       have heq : g =ᶠ[𝓝 x] (morseNormalForm d.hk (g x) ∘ d.χ.symm) := by
         filter_upwards [hU.mem_nhds hxU] with w hw

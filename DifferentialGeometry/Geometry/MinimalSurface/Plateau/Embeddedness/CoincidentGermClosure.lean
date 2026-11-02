@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-namespace CuspIncompressibility.ConsumerAudit
+namespace CuspIncompressibility
 
 private theorem range_fderiv_le_of_coincident_germ_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -284,7 +284,7 @@ theorem morrey_image_germs_eq_of_regular_interior_collision_limit
   rw [← hmap₁, ← hmap₂, Filter.map_map, Filter.map_map]
   exact Filter.map_congr hgraphs
 
-end CuspIncompressibility.ConsumerAudit
+end CuspIncompressibility
 
 namespace IMS03Embeddedness
 
@@ -376,7 +376,7 @@ theorem morrey_coincident_germ_pairs_isClosed
     simpa only [diskExtension_coe] using p.2.2
   have hne : (p.1.1 : ℂ) ≠ (p.1.2 : ℂ) := fun h => p.2.1 (Subtype.ext h)
   have hgerm :=
-    CuspIncompressibility.ConsumerAudit.morrey_image_germs_eq_of_regular_interior_collision_limit
+    CuspIncompressibility.morrey_image_germs_eq_of_regular_interior_collision_limit
       hq hd3 ha hb hne hvalue
       (hrankInterior _ ha) (hrankInterior _ hb) hα hβ hgerms
   exact (hdisk _ ha).trans (hgerm.trans (hdisk _ hb).symm)

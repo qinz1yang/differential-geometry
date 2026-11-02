@@ -116,7 +116,7 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed_interval
     grow_cover := bf.grow_cover
     chi := bf.chi
     chi_smooth := bf.chi_smooth
-    chi01 := bf.chi01
+    chi_mem_Icc := bf.chi_mem_Icc
     chi_support := bf.chi_support
     chi_one := bf.chi_one }
   have hsrc' : SourceIsSigmaCompact Ψ := hsrc

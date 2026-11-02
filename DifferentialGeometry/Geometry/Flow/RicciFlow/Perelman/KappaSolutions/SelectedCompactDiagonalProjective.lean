@@ -29,32 +29,32 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_presentation_of_not_round
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
     (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop) :
     ∃ (b : ℝ) (_ : b < 0) (hbmem : b ∈ ancientTimeInterval.carrier)
       (q : ℕ → F.M) (N : ℕ) (hsigma : ∀ i, 0 < tau (i + N) + b)
-      (P : PointedRiemannianManifold.{u, 0, 0} I3) (phi : ℕ → ℕ)
+      (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (phi : ℕ → ℕ)
       (Phi : PointedCGHMaps
         (poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
           (fun i => tau (i + N)) (fun i => q (i + N)) hsigma) P phi)
-      (R : SmoothRiemannianMetric I3 P.M) (bf : BumpFamily Phi)
+      (R : SmoothRiemannianMetric ThreeSpaceModel P.M) (bf : BumpFamily Phi)
       (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
       (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt),
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
-        MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold I3)) ∧
+        MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold ThreeSpaceModel)) ∧
       IsSolutionOn ({ base := { metric := co.gInf } } :
-        SolutionOn (I := I3) (M := P.M) ancientTimeInterval) ∧
-      (∃ f : C^∞⟮I3, P.M; ℝ⟯, gradientRicciSoliton (co.gInf 0) f 1 ∧
+        SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) ∧
+      (∃ f : C^∞⟮ThreeSpaceModel, P.M; ℝ⟯, gradientRicciSoliton (co.gInf 0) f 1 ∧
         IsHamiltonNormalizedPotential (co.gInf 0) f ∧
         normalizedShrinkerMass (co.gInf 0) f = asymptoticReducedVolume F.S b p ∧
         normalizedShrinkerMass (co.gInf 0) f < 1 ∧
         NoncompactSpace P.M ∧
         NoncompactShrinkerIsometryModels
-          ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I3) (co.gInf 0) f ∧
-        ((∃ d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ P.M,
+          ({ P with metric := co.gInf 0 } : PointedRiemannianManifold ThreeSpaceModel) (co.gInf 0) f ∧
+        ((∃ d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ P.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0, Diffeomorph.pullbackMetricCross (co.gInf t) d =
         scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       (∀ x : SpatialNeckCylinder, f (d x) = 1 + x.2 ^ 2 / 4) ∧
@@ -71,14 +71,14 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
             (∀ y : spatialNeckBuffer eps, nk.map y.val = Phi.map (co.φ i) (e (y : SpatialNeckCylinder))) ∧
             nk.map '' (univ ×ˢ ({0} : Set ℝ)) =
               (Phi.map (co.φ i) ∘ e) '' (univ ×ˢ ({0} : Set ℝ))) ∨
-    (∃ d : (DifferentialGeometry.RealProjectivePlane × ℝ) ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ P.M,
+    (∃ d : (DifferentialGeometry.RealProjectivePlane × ℝ) ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ P.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0,
         localPullMetric (Diffeomorph.pullbackMetricCross (co.gInf t)
           (cylinderAntipodalQuotientDiffeomorph.trans d)) cylinderAntipodalQuotientMap
           cylinderAntipodalQuotientMap_isLocalDiffeomorph =
             scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       ∀ x : DifferentialGeometry.RealProjectivePlane × ℝ, f (d x) = 1 + x.2 ^ 2 / 4) ∨
-    (∃ d : DifferentialGeometry.Geometry.CylinderDiagonalQuotient ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ P.M,
+    (∃ d : DifferentialGeometry.Geometry.CylinderDiagonalQuotient ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ P.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0,
         localPullMetric (Diffeomorph.pullbackMetricCross (co.gInf t) d) cylinderDiagonalQuotientMap
           cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -138,14 +138,14 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
                   Nonempty (SmoothSideClosure (Phi.map (co.φ i) '' U)ᶜ (frontier (Phi.map (co.φ i) '' U))) ∧
                   range (fun z : Surgery.Topology.Sphere 2 => Phi.map (co.φ i) (d (cylinderDiagonalQuotientMap (z, L + 1)))) =
                     frontier (Phi.map (co.φ i) '' U) ∧
-                  Manifold.IsSmoothEmbedding I2 I3 ∞
+                  Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
                     (fun z : Surgery.Topology.Sphere 2 => Phi.map (co.φ i) (d (cylinderDiagonalQuotientMap (z, L + 1)))) ∧
-                  ∃ G : PartialDiffeomorph I3 I3 ThreeSpace F.M ∞,
+                  ∃ G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace F.M ∞,
                     Metric.closedBall (0 : ThreeSpace) 1 ⊆ G.source ∧
                     G '' Metric.ball (0 : ThreeSpace) 1 = (Phi.map (co.φ i) '' U)ᶜ ∧
                     G '' Metric.closedBall (0 : ThreeSpace) 1 = closure (Phi.map (co.φ i) '' U)ᶜ ∧
                     G '' Metric.sphere (0 : ThreeSpace) 1 = frontier (Phi.map (co.φ i) '' U) ∧
-                    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮I3, I3⟯ F.M,
+                    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ F.M,
                       (∀ z : Cylinder, z ∈ univ ×ˢ Icc (-(L + 1)) (L + 1) →
                         e (Geometry.cylinderDiagonalQuotientDiffeomorph (cylinderDiagonalQuotientMap z)).val =
                           Phi.map (co.φ i) (d (cylinderDiagonalQuotientMap z))) ∧
@@ -154,13 +154,13 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
                           (cylinderDiagonalQuotientMap (z.1, L + z.2))).val = cap'.tubeMap z) ∧
                       ∃ pr : ProjectivePresentation F.M,
                         (∀ a : Surgery.Topology.Sphere 3, pr.quotient a = e (realProjectiveSpaceQuotientMap a)) ∧
-                        ∃ D : ThreeSpace ≃ₘ⟮I3, I3⟯ ThreeSpace,
+                        ∃ D : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace,
                           D '' Metric.closedBall (0 : ThreeSpace) 1 = Metric.closedBall (0 : ThreeSpace) 1 ∧
                           (∀ z ∈ Metric.closedBall (0 : ThreeSpace) 1,
                             e (realProjectiveThreeAffineBallMap (L + 1) z) = G (D z)))))) ∧
       (∀ y : P.M, 0 < metricScalarAt (co.gInf 0) y) ∧
       IsAncientKappaSolution kappa (co.pointedFlow Phi rfl Subset.rfl) ∧
-      (∀ t : ℝ, t ≤ 0 → ∀ x : P.M, ∀ v w : TangentSpace I3 x,
+      (∀ t : ℝ, t ≤ 0 → ∀ x : P.M, ∀ v w : TangentSpace ThreeSpaceModel x,
         (co.gInf t).inner x v w = (co.gInf 0).inner x v w -
           2 * t * ricciTensor (co.gInf 0) x v w) ∧
       (∀ a c : ℝ, a ≤ c → c ≤ 0 → ∀ K : Set P.M, IsCompact K →
@@ -176,7 +176,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
           (backwardScaledMetric F.S (tau (phi (co.φ i) + N)) (htau (phi (co.φ i) + N)))
           (Phi.map (co.φ i)) K (Icc (1 : ℝ) 3) order eps)) ∧
       ∃ Psi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q)
-          ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I3)
+          ({ P with metric := co.gInf 0 } : PointedRiemannianManifold ThreeSpaceModel)
           (fun i => phi (co.φ i) + N),
         (∀ i, Psi.partialDiffeomorph i = Phi.partialDiffeomorph (co.φ i)) ∧
         ∃ C : MetricConvergenceData Psi,
@@ -188,7 +188,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
     exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round F hF hnotround p tau htau hescape
   obtain ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels, hcases⟩ := hf
   let _ : ConnectedSpace P.M := hconn
-  let Q : PointedRiemannianManifold.{u, 0, 0} I3 := { P with metric := co.gInf 0 }
+  let Q : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel := { P with metric := co.gInf 0 }
   let PsiDirect : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) Q
       (fun i => phi (co.φ i) + N) := {
     partialDiffeomorph i := Phi.partialDiffeomorph (co.φ i)

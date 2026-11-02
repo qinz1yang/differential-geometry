@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZClosed
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelClosed
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 
 set_option autoImplicit false
@@ -30,7 +30,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalPacketsOn.instMetricN LocalPacketsOn.instChartedN
-  LocalPacketsOn.instMetricC
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN LocalChartFamilyWithZeroModelsOn.instChartedN
+  LocalChartFamilyWithZeroModelsOn.instMetricC
 
 end DifferentialGeometry.Geometry.Collapse

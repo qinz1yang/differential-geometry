@@ -50,7 +50,7 @@ def StrongNecksFullOfCutoffClass (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Me
 theorem strong_necks_full_of_cutoff_class (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     StrongNecksFullOfCutoffClass P₀ g₀ := by
   intro B ε hB hε hεb
-  have hε' : ε < 1 / 11 := (hεb.trans_lt εStrong_C12X_lt).trans (by norm_num)
+  have hε' : ε < 1 / 11 := (hεb.trans_lt fullNeckAccuracy_lt_one_hundredth).trans (by norm_num)
   obtain ⟨Cx, hCx, hXB⟩ := strongSpatialCrossingContinuationFull_holds P₀ g₀ ε hε hεb
   intro C1 C2 C1s C2s qcan τmin Ctime Cgrad κ phi hC1 hC2 hC1s hC2s hqcan hτ hκ hphi
   obtain ⟨Dcap, θcap, q₀, mcap, hDcap, hθcap, -, hXq⟩ :=

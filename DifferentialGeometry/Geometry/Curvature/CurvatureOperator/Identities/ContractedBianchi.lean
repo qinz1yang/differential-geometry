@@ -665,7 +665,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem nablaCurvSec_swap23
+theorem nablaCurvSec_antisymm23
     (g : SmoothRiemannianMetric I M)
     {X Y Z W : Π b : M, TangentSpace I b} {x : M}
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
@@ -693,7 +693,7 @@ theorem nablaCurvSec_swap23
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem nablaCurvSec_metric_skew45
+theorem nablaCurvSec_metric_antisymm45
     (g : SmoothRiemannianMetric I M)
     {X Y Z W U : Π b : M, TangentSpace I b} {x : M}
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))

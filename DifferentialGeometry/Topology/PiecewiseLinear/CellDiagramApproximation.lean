@@ -86,7 +86,7 @@ def CellDiagram : Prop :=
       ∀ l, ∀ x ∈ sourceCell l, ∀ y ∈ carrier l, ∀ z ∈ carrier l, dist y z < η x
 
 theorem moise352Open_of_section34CellDiagram (hdiagram : CellDiagram.{u}) :
-    Moise352Open.{u} 3 := by
+    PLApproximationOfOpenSetEmbedding.{u} 3 := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ U hU h hh η hηc hηpos
   rcases isEmpty_or_nonempty M₁ with hM | hM
   · have hUe : U = ∅ := eq_empty_iff_forall_notMem.mpr fun x _ => (hM.false x).elim

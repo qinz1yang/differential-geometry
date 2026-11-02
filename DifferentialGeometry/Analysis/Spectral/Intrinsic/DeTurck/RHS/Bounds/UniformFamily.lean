@@ -336,7 +336,7 @@ theorem chartRHS_pou_bnd
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
         (chartDeTurckVFComp (I := I) (gSeq k) gBase α l) (extChartAt I α b)| ≤ DV := by
     intro m l
-    simpa [DV, n] using DeTurckCoefficients.deTurckVFD_abs_le
+    simpa [DV, n] using DeTurckCoefficients.chartDeTurckVFComp_partialDeriv_abs_le
       (I := I) (M := M) (gSeq k) gBase α hy m l hD hMb.le
       (hDG m) (hΓdiff (l := l)) hMbG (hdΓdiff m (l := l))
   have hRic :

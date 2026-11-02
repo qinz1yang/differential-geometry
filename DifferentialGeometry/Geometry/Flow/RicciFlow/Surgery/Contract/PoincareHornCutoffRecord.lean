@@ -403,9 +403,9 @@ theorem exists_neckRadius_horn_cutoff_history_extension_with_canonical_windows_a
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private theorem cap_neck_chart_mono_tolerances
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) D} {eps eps' C1 C2 : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps eps' C1 C2 : ℝ} {x : M} {t : ℝ}
     {W : CanonicalWitness S eps C1 C2 x t} (hW : W.capTubeHasNeckChart eps)
     (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
     (W.monoEps heps hsmall).capTubeHasNeckChart eps' := by

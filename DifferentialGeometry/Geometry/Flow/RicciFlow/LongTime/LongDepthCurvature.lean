@@ -63,7 +63,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanonicalScal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitPersistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDataAlignment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaModelCurvatureWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarLaplacianJet
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CoOrientedNeckChainReflection

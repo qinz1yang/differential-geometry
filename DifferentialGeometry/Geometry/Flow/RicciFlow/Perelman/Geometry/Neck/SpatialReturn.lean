@@ -12,9 +12,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem SpatialNeck.return_path_or_two_complement_components
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) (q : Sphere 2) :
     let S := range (fun u : Sphere 2 => nk.map (u, t))
     let a := nk.map (q, (-1 + t) / 2)
@@ -59,8 +59,8 @@ theorem SpatialNeck.return_path_or_two_complement_components
       hS.isOpen_compl.connectedComponentIn, hS.isOpen_compl.connectedComponentIn⟩
 
 private theorem SpatialNeck.exists_loop_crossing_center_once_of_return_path
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (q : Sphere 2)
     (γ : Path (nk.map (q, (-1 : ℝ) / 2)) (nk.map (q, (1 : ℝ) / 2)))
     (hγ : ∀ s, γ s ∉ range (fun u : Sphere 2 => nk.map (u, 0))) :
@@ -111,9 +111,9 @@ private theorem SpatialNeck.exists_loop_crossing_center_once_of_return_path
     rfl
 
 theorem SpatialNeck.loop_crossing_center_once_or_two_complement_components
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (q : Sphere 2) :
     let S := range (fun u : Sphere 2 => nk.map (u, 0))
     let a := nk.map (q, (-1 : ℝ) / 2)

@@ -86,7 +86,7 @@ private theorem chartKin_param
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M] in
 private theorem lScalar_param
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (hS : ScalarContinuousOn (I := I) (M := M) S)
     {Rn : Nat → Real} {R a b : Real} (hab : a ≤ b)
     (hRn : Tendsto Rn atTop (nhds R))
     {J : Set Real} (hJc : IsCompact J) (hJcar : J ⊆ D.carrier)
@@ -265,7 +265,7 @@ omit [NeZero (Module.finrank Real E)] [T2Space M] in
 private theorem lAction_head_param
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     {Rn : Nat → Real} {R a c : Real} (hac : a ≤ c)
     (hRn : Tendsto Rn atTop (nhds R)) (p : M)
     (alpha : Nat → Real → M) (gamma : Real → M)
@@ -422,7 +422,7 @@ private theorem rampDown_add_param {L : Real} (hL : 0 < L) (z w : E) :
 
 private def rampDownLMParam (L : Real) (hL : 0 < L) :
     E →ₗ[Real] timeH1 E L :=
-  timeH1.rampDownLM L hL
+  timeH1.rampDownLinearMap L hL
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem rampDown_lim_param {L : Real} (hL : 0 < L)
@@ -435,7 +435,7 @@ omit [NeZero (Module.finrank Real E)] [T2Space M] in
 theorem chart_head_T_lim
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     {Rn : Nat → Real} {R a c : Real} (hRn : Tendsto Rn atTop (nhds R))
     (hac : a < c) (p : M) (gamma : Real → M)
     (u₀ : timeH1 E (c - a))

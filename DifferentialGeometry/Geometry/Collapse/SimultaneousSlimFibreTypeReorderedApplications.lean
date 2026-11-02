@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCoverFixedDerivativeBounds
 
 set_option autoImplicit false
 
@@ -151,7 +151,7 @@ theorem eventually_slim_cutoffs_on_covering_balls_reordered
           (∀ x, ψ x ∈ Icc (0 : ℝ) 1) ∧ (∀ x ∈ ball j (2 * (Δ * ρ j)), ψ x = 1) ∧
           tsupport ψ ⊆ ball j (2000000 * (Δ * ρ j)) := by
   obtain ⟨a₂, ha₂, h⟩ :=
-    eventually_simultaneous_local_cover_with_slim_and_edge_packets_reordered.{uE, uH, u}
+    eventually_simultaneous_slim_cover_with_edge_coordinates_of_fixed_derivative_bounds.{uE, uH, u}
       (E := E) (H := H) (I := I) hdim hσs hσs1 K A hA
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1

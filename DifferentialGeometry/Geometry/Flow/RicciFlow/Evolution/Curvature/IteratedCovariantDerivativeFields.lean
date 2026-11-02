@@ -159,7 +159,7 @@ theorem iteratedRmComp_one_eq_nablaKRm04Field
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem iterRmLF_eq_nabla
+theorem iteratedRmComp_eq_nablaKRm04Field_of_isLocalFrameOn
     {Idx : Type*} [Fintype Idx]
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (frame : Idx → (y : M) → TangentSpace I y) {u : Set M}
@@ -238,7 +238,7 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm04_nabla20SRealizesAt
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (x : M) :
-    DifferentialGeometry.Tensor.RicciIdentity.Nabla20SRealizesAt (I := I) (4 + k)
+    DifferentialGeometry.Tensor.RicciIdentity.SecondNablaRealizesAt (I := I) (4 + k)
       (S.family.connection t) (nablaKRm04Field (I := I) S t k)
       (nablaKRm04Field (I := I) S t (k + 1)) x
       (nablaKRm04Field (I := I) S t (k + 2) x) := by

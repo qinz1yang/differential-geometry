@@ -39,7 +39,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FullyPul
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurveShortTime
 import DifferentialGeometry.Analysis.Calculus.CalculusBackground
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreBufferRCW
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreEscapePos
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreEscape
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreRecentre

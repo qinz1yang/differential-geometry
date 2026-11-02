@@ -37,247 +37,247 @@ theorem one_le_cs (ε : ℝ) : 1 ≤ canonicalWitnessSpatialCeiling.{u} ε := by
   · unfold canonicalWitnessSpatialCeiling
     rw [dite_eq_right h]
 
-def ctHN (ε : ℝ) : ℝ≥0 := max (canonicalWitnessTimeCeiling.{u} ε) (ctHNR.{u} ε)
+def combinedTimeCeiling (ε : ℝ) : ℝ≥0 := max (canonicalWitnessTimeCeiling.{u} ε) (jointDriverResidualUniformTimeBound.{u} ε)
 
-def csHN (ε : ℝ) : ℝ := max (canonicalWitnessSpatialCeiling.{u} ε) (csHNR.{u} ε)
+def combinedSpatialCeiling (ε : ℝ) : ℝ := max (canonicalWitnessSpatialCeiling.{u} ε) (jointDriverResidualUniformCoefficientBound.{u} ε)
 
-theorem one_le_csHN (ε : ℝ) : 1 ≤ csHN.{u} ε :=
+theorem one_le_combinedSpatialCeiling (ε : ℝ) : 1 ≤ combinedSpatialCeiling.{u} ε :=
   (one_le_cs.{u} ε).trans (le_max_left _ _)
 
-theorem csHN0_le_csHN (ε : ℝ) : canonicalWitnessSpatialCeiling.{u} ε ≤ csHN.{u} ε := le_max_left _ _
+theorem canonicalWitnessSpatialCeiling_le_combinedSpatialCeiling (ε : ℝ) : canonicalWitnessSpatialCeiling.{u} ε ≤ combinedSpatialCeiling.{u} ε := le_max_left _ _
 
-theorem ctHN0_le_ctHN (ε : ℝ) : canonicalWitnessTimeCeiling.{u} ε ≤ ctHN.{u} ε := le_max_left _ _
+theorem canonicalWitnessTimeCeiling_le_combinedTimeCeiling (ε : ℝ) : canonicalWitnessTimeCeiling.{u} ε ≤ combinedTimeCeiling.{u} ε := le_max_left _ _
 
-theorem csHNR_le_csHN (ε : ℝ) : csHNR.{u} ε ≤ csHN.{u} ε :=
+theorem retainedWitnessSpatialCeiling_le_combinedSpatialCeiling (ε : ℝ) : jointDriverResidualUniformCoefficientBound.{u} ε ≤ combinedSpatialCeiling.{u} ε :=
   le_max_right _ _
 
-theorem ctHNR_le_ctHN (ε : ℝ) : ctHNR.{u} ε ≤ ctHN.{u} ε :=
+theorem retainedWitnessTimeCeiling_le_combinedTimeCeiling (ε : ℝ) : jointDriverResidualUniformTimeBound.{u} ε ≤ combinedTimeCeiling.{u} ε :=
   le_max_right _ _
 
 def p6Coarse (η : ℝ) : ℝ :=
-  max (p6CoarseC.{u} η) (max (csHN.{u} η) ((ctHN.{u} η : ℝ≥0) : ℝ))
+  max (p6CoarseC.{u} η) (max (combinedSpatialCeiling.{u} η) ((combinedTimeCeiling.{u} η : ℝ≥0) : ℝ))
 
 def p6Bad (Γ : ClosedBirthConstants) : ℝ :=
   max (p6BadC.{u} Γ) (p6Coarse.{u} (p6FineEta Γ.epsilon))
 
-def p6X1HN (Γ : ClosedBirthConstants) : ℝ :=
-  max (p6X1std.{u} Γ)
+def retainedFirstParameter (Γ : ClosedBirthConstants) : ℝ :=
+  max (firstStandardAdditionalCeiling.{u} Γ)
     (max (2 * (max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ)))
-      (csHN.{u} Γ.epsilon))
+      (combinedSpatialCeiling.{u} Γ.epsilon))
 
-def p6X2HN (Γ : ClosedBirthConstants) : ℝ :=
-  max (p6X2std.{u} Γ)
-    (max (1200000 * p6Bad.{u} Γ) (csHN.{u} Γ.epsilon))
+def retainedSecondParameter (Γ : ClosedBirthConstants) : ℝ :=
+  max (secondStandardAdditionalCeiling.{u} Γ)
+    (max (1200000 * p6Bad.{u} Γ) (combinedSpatialCeiling.{u} Γ.epsilon))
 
-def p6CtimeHN (Γ : ClosedBirthConstants) : ℝ≥0 :=
+def retainedTimeCeiling (Γ : ClosedBirthConstants) : ℝ≥0 :=
   max (p6Ctime.{u} Γ)
-    (max (C1P6.{u} p6X1HN.{u} Γ).toNNReal (ctHN.{u} Γ.epsilon))
+    (max (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ).toNNReal (combinedTimeCeiling.{u} Γ.epsilon))
 
-theorem p6X1std_le_p6X1HN (Γ : ClosedBirthConstants) :
-    p6X1std.{u} Γ ≤ p6X1HN.{u} Γ := le_max_left _ _
+theorem standardFirstParameter_le_retainedFirstParameter (Γ : ClosedBirthConstants) :
+    firstStandardAdditionalCeiling.{u} Γ ≤ retainedFirstParameter.{u} Γ := le_max_left _ _
 
-theorem p6X2std_le_p6X2HN (Γ : ClosedBirthConstants) :
-    p6X2std.{u} Γ ≤ p6X2HN.{u} Γ := le_max_left _ _
+theorem standardSecondParameter_le_retainedSecondParameter (Γ : ClosedBirthConstants) :
+    secondStandardAdditionalCeiling.{u} Γ ≤ retainedSecondParameter.{u} Γ := le_max_left _ _
 
-theorem C1P6std_le (Γ : ClosedBirthConstants) :
-    C1P6.{u} p6X1std.{u} Γ ≤ C1P6.{u} p6X1HN.{u} Γ :=
-  max_le_max le_rfl (p6X1std_le_p6X1HN Γ)
+theorem firstCeiling_standard_le_retainedFirstCeiling (Γ : ClosedBirthConstants) :
+    firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ :=
+  max_le_max le_rfl (standardFirstParameter_le_retainedFirstParameter Γ)
 
-theorem C2P6std_le (Γ : ClosedBirthConstants) :
-    C2P6.{u} p6X2std.{u} Γ ≤ C2P6.{u} p6X2HN.{u} Γ :=
-  max_le_max le_rfl (p6X2std_le_p6X2HN Γ)
+theorem secondCeiling_standard_le_retainedSecondCeiling (Γ : ClosedBirthConstants) :
+    secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ :=
+  max_le_max le_rfl (standardSecondParameter_le_retainedSecondParameter Γ)
 
-theorem p6Ctime_le_p6CtimeHN (Γ : ClosedBirthConstants) :
-    p6Ctime.{u} Γ ≤ p6CtimeHN.{u} Γ := le_max_left _ _
+theorem standardTimeCeiling_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
+    p6Ctime.{u} Γ ≤ retainedTimeCeiling.{u} Γ := le_max_left _ _
 
-theorem Ctime_le_p6CtimeHN (Γ : ClosedBirthConstants) :
-    Γ.Ctime ≤ p6CtimeHN.{u} Γ :=
-  (Ctime_le_p6Ctime.{u} Γ).trans (p6Ctime_le_p6CtimeHN Γ)
+theorem birthTime_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
+    Γ.Ctime ≤ retainedTimeCeiling.{u} Γ :=
+  (Ctime_le_p6Ctime.{u} Γ).trans (standardTimeCeiling_le_retainedTimeCeiling Γ)
 
-theorem C1ceil_le (Γ : ClosedBirthConstants) :
-    C1ceil.{u} Γ ≤ C1P6.{u} p6X1HN.{u} Γ := le_max_left _ _
+theorem firstCeiling_le_retainedFirstCeiling (Γ : ClosedBirthConstants) :
+    surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ := le_max_left _ _
 
-theorem C2ceil_le (Γ : ClosedBirthConstants) :
-    C2ceil.{u} Γ ≤ C2P6.{u} p6X2HN.{u} Γ := le_max_left _ _
+theorem secondCeiling_le_retainedSecondCeiling (Γ : ClosedBirthConstants) :
+    surgerySecondCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ := le_max_left _ _
 
 theorem le_retainedFirstCeiling_of_le_standard {Γ : ClosedBirthConstants} {x : ℝ}
-    (h : x ≤ C1P6.{u} p6X1std.{u} Γ) :
-    x ≤ C1P6.{u} p6X1HN.{u} Γ := h.trans (C1P6std_le Γ)
+    (h : x ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) :
+    x ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ := h.trans (firstCeiling_standard_le_retainedFirstCeiling Γ)
 
 theorem le_retainedSecondCeiling_of_le_standard {Γ : ClosedBirthConstants} {x : ℝ}
-    (h : x ≤ C2P6.{u} p6X2std.{u} Γ) :
-    x ≤ C2P6.{u} p6X2HN.{u} Γ := h.trans (C2P6std_le Γ)
+    (h : x ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) :
+    x ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ := h.trans (secondCeiling_standard_le_retainedSecondCeiling Γ)
 
-theorem le_p6CtimeHN_of_std {Γ : ClosedBirthConstants} {x : ℝ≥0}
-    (h : x ≤ p6Ctime.{u} Γ) : x ≤ p6CtimeHN.{u} Γ :=
-  h.trans (p6Ctime_le_p6CtimeHN Γ)
+theorem le_retainedTimeCeiling_of_le_standard {Γ : ClosedBirthConstants} {x : ℝ≥0}
+    (h : x ≤ p6Ctime.{u} Γ) : x ≤ retainedTimeCeiling.{u} Γ :=
+  h.trans (standardTimeCeiling_le_retainedTimeCeiling Γ)
 
-theorem csHN_le (Γ : ClosedBirthConstants) :
-    csHN.{u} Γ.epsilon ≤ C1P6.{u} p6X1HN.{u} Γ :=
-  ((le_max_right _ _).trans (le_max_right _ _) : _ ≤ p6X1HN.{u} Γ).trans
-    (X_le p6X1HN.{u} Γ)
+theorem combinedSpatialCeiling_le_firstCeiling (Γ : ClosedBirthConstants) :
+    combinedSpatialCeiling.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ :=
+  ((le_max_right _ _).trans (le_max_right _ _) : _ ≤ retainedFirstParameter.{u} Γ).trans
+    (X_le retainedFirstParameter.{u} Γ)
 
 theorem combinedSpatialCeiling_le_retainedSecondCeiling (Γ : ClosedBirthConstants) :
-    csHN.{u} Γ.epsilon ≤ C2P6.{u} p6X2HN.{u} Γ :=
-  ((le_max_right _ _).trans (le_max_right _ _) : _ ≤ p6X2HN.{u} Γ).trans
-    (additional_term_le_second_closed_term_ceiling p6X2HN.{u} Γ)
+    combinedSpatialCeiling.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ :=
+  ((le_max_right _ _).trans (le_max_right _ _) : _ ≤ retainedSecondParameter.{u} Γ).trans
+    (additional_term_le_second_closed_term_ceiling retainedSecondParameter.{u} Γ)
 
-theorem ctHN_le_p6CtimeHN (Γ : ClosedBirthConstants) :
-    ctHN.{u} Γ.epsilon ≤ p6CtimeHN.{u} Γ :=
+theorem combinedTimeCeiling_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
+    combinedTimeCeiling.{u} Γ.epsilon ≤ retainedTimeCeiling.{u} Γ :=
   (le_max_right _ _).trans (le_max_right _ _)
 
 theorem p6CoarseC_le_p6Coarse (η : ℝ) :
     p6CoarseC.{u} η ≤ p6Coarse.{u} η := le_max_left _ _
 
-theorem csHN_le_p6Coarse (η : ℝ) :
-    csHN.{u} η ≤ p6Coarse.{u} η :=
+theorem combinedSpatialCeiling_le_coarseCeiling (η : ℝ) :
+    combinedSpatialCeiling.{u} η ≤ p6Coarse.{u} η :=
   (le_max_left _ _).trans (le_max_right _ _)
 
-theorem ctHN_le_p6Coarse (η : ℝ) :
-    ((ctHN.{u} η : ℝ≥0) : ℝ) ≤ p6Coarse.{u} η :=
+theorem combinedTimeCeiling_le_coarseCeiling (η : ℝ) :
+    ((combinedTimeCeiling.{u} η : ℝ≥0) : ℝ) ≤ p6Coarse.{u} η :=
   (le_max_right _ _).trans (le_max_right _ _)
 
 theorem one_le_p6Coarse (η : ℝ) : 1 ≤ p6Coarse.{u} η :=
   (one_le_p6CoarseC.{u} η).trans (p6CoarseC_le_p6Coarse η)
 
-theorem ctHN_le_toNNReal_p6Coarse (η : ℝ) :
-    ctHN.{u} η ≤ (p6Coarse.{u} η).toNNReal := by
-  have h := Real.toNNReal_le_toNNReal (ctHN_le_p6Coarse.{u} η)
+theorem combinedTimeCeiling_le_toNNReal_coarseCeiling (η : ℝ) :
+    combinedTimeCeiling.{u} η ≤ (p6Coarse.{u} η).toNNReal := by
+  have h := Real.toNNReal_le_toNNReal (combinedTimeCeiling_le_coarseCeiling.{u} η)
   rwa [Real.toNNReal_coe] at h
 
 theorem p6BadC_le_p6Bad (Γ : ClosedBirthConstants) :
     p6BadC.{u} Γ ≤ p6Bad.{u} Γ := le_max_left _ _
 
-theorem coarseHNFine_le_p6Bad (Γ : ClosedBirthConstants) :
+theorem coarseCeiling_fineEta_le_badConstant (Γ : ClosedBirthConstants) :
     p6Coarse.{u} (p6FineEta Γ.epsilon) ≤ p6Bad.{u} Γ := le_max_right _ _
 
 theorem coarseFine_le_p6Bad (Γ : ClosedBirthConstants) :
     p6CoarseC.{u} (p6FineEta Γ.epsilon) ≤ p6Bad.{u} Γ :=
-  (p6CoarseC_le_p6Coarse _).trans (coarseHNFine_le_p6Bad Γ)
+  (p6CoarseC_le_p6Coarse _).trans (coarseCeiling_fineEta_le_badConstant Γ)
 
 theorem one_le_p6Bad (Γ : ClosedBirthConstants) : 1 ≤ p6Bad.{u} Γ :=
   (one_le_p6BadC.{u} Γ).trans (p6BadC_le_p6Bad Γ)
 
-theorem C1ceil_le_p6Bad (Γ : ClosedBirthConstants) :
-    C1ceil.{u} Γ ≤ p6Bad.{u} Γ :=
-  (C1ceil_le_p6BadC.{u} Γ).trans (p6BadC_le_p6Bad Γ)
+theorem firstCeiling_le_badConstant (Γ : ClosedBirthConstants) :
+    surgeryFirstCeiling.{u} Γ ≤ p6Bad.{u} Γ :=
+  (firstCeiling_le_badPointConstant.{u} Γ).trans (p6BadC_le_p6Bad Γ)
 
-theorem C2ceil_le_p6Bad (Γ : ClosedBirthConstants) :
-    C2ceil.{u} Γ ≤ p6Bad.{u} Γ :=
-  (C2ceil_le_p6BadC.{u} Γ).trans (p6BadC_le_p6Bad Γ)
+theorem secondCeiling_le_badConstant (Γ : ClosedBirthConstants) :
+    surgerySecondCeiling.{u} Γ ≤ p6Bad.{u} Γ :=
+  (secondCeiling_le_badPointConstant.{u} Γ).trans (p6BadC_le_p6Bad Γ)
 
-theorem two_mul_badHN_le_p6X1HN (Γ : ClosedBirthConstants) :
-    2 * (max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ)) ≤ p6X1HN.{u} Γ :=
+theorem two_mul_badConstant_le_retainedFirstParameter (Γ : ClosedBirthConstants) :
+    2 * (max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ)) ≤ retainedFirstParameter.{u} Γ :=
   (le_max_left _ _).trans (le_max_right _ _)
 
-theorem mul1200k_badHN_le_p6X2HN (Γ : ClosedBirthConstants) :
-    1200000 * p6Bad.{u} Γ ≤ p6X2HN.{u} Γ :=
+theorem mul_1200000_badConstant_le_retainedSecondParameter (Γ : ClosedBirthConstants) :
+    1200000 * p6Bad.{u} Γ ≤ retainedSecondParameter.{u} Γ :=
   (le_max_left _ _).trans (le_max_right _ _)
 
-theorem p6BadCH2_le (Γ : ClosedBirthConstants) :
-    p6Bad.{u} Γ ≤ C1P6.{u} p6X1HN.{u} Γ := by
-  have h := (two_mul_badHN_le_p6X1HN.{u} Γ).trans (X_le p6X1HN.{u} Γ)
+theorem badConstant_le_firstCeiling (Γ : ClosedBirthConstants) :
+    p6Bad.{u} Γ ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ := by
+  have h := (two_mul_badConstant_le_retainedFirstParameter.{u} Γ).trans (X_le retainedFirstParameter.{u} Γ)
   have hs := Real.sqrt_nonneg (p6Bad.{u} Γ)
   have hm : p6Bad.{u} Γ ≤ max (p6Bad.{u} Γ) 9 := le_max_left _ _
   have h9 : (9 : ℝ) ≤ max (p6Bad.{u} Γ) 9 := le_max_right _ _
   linarith
 
 theorem badConstant_le_retainedSecondCeiling (Γ : ClosedBirthConstants) :
-    p6Bad.{u} Γ ≤ C2P6.{u} p6X2HN.{u} Γ := by
-  have h := (mul1200k_badHN_le_p6X2HN.{u} Γ).trans (additional_term_le_second_closed_term_ceiling p6X2HN.{u} Γ)
+    p6Bad.{u} Γ ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ := by
+  have h := (mul_1200000_badConstant_le_retainedSecondParameter.{u} Γ).trans (additional_term_le_second_closed_term_ceiling retainedSecondParameter.{u} Γ)
   have h1 := one_le_p6Bad.{u} Γ
   linarith
 
-theorem toNNReal_le_p6CtimeHN (Γ : ClosedBirthConstants) {x : ℝ}
-    (hx : x ≤ C1P6.{u} p6X1HN.{u} Γ) : x.toNNReal ≤ p6CtimeHN.{u} Γ :=
+theorem toNNReal_le_retainedTimeCeiling (Γ : ClosedBirthConstants) {x : ℝ}
+    (hx : x ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ) : x.toNNReal ≤ retainedTimeCeiling.{u} Γ :=
   (Real.toNNReal_le_toNNReal hx).trans
     ((le_max_left _ _).trans (le_max_right _ _))
 
-theorem badTimeHN_le_p6CtimeHN (Γ : ClosedBirthConstants) :
-    (p6Bad.{u} Γ).toNNReal ≤ p6CtimeHN.{u} Γ :=
-  toNNReal_le_p6CtimeHN Γ (p6BadCH2_le Γ)
+theorem badConstant_toNNReal_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
+    (p6Bad.{u} Γ).toNNReal ≤ retainedTimeCeiling.{u} Γ :=
+  toNNReal_le_retainedTimeCeiling Γ (badConstant_le_firstCeiling Γ)
 
-theorem coarseTime_le_p6CtimeHN (Γ : ClosedBirthConstants) :
-    (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ p6CtimeHN.{u} Γ :=
-  le_p6CtimeHN_of_std (coarseTime_le_p6Ctime.{u} Γ)
+theorem coarseConstant_toNNReal_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
+    (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ retainedTimeCeiling.{u} Γ :=
+  le_retainedTimeCeiling_of_le_standard (coarseTime_le_p6Ctime.{u} Γ)
 
 theorem coarse_le (Γ : ClosedBirthConstants) :
-    p6CoarseC.{u} Γ.epsilon ≤ C1P6.{u} p6X1HN.{u} Γ :=
+    p6CoarseC.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ :=
   le_retainedFirstCeiling_of_le_standard (coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
 
 theorem coarse_le_retainedSecondCeiling (Γ : ClosedBirthConstants) :
-    p6CoarseC.{u} Γ.epsilon ≤ C2P6.{u} p6X2HN.{u} Γ :=
+    p6CoarseC.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ :=
   le_retainedSecondCeiling_of_le_standard (coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ)
 
-theorem p6CtimeHN_bounds (Γ : ClosedBirthConstants) :
-    Γ.Ctime ≤ p6CtimeHN.{u} Γ ∧
-      (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ p6CtimeHN.{u} Γ :=
-  ⟨Ctime_le_p6CtimeHN Γ, coarseTime_le_p6CtimeHN Γ⟩
+theorem birthTime_and_coarseConstant_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
+    Γ.Ctime ≤ retainedTimeCeiling.{u} Γ ∧
+      (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ retainedTimeCeiling.{u} Γ :=
+  ⟨birthTime_le_retainedTimeCeiling Γ, coarseConstant_toNNReal_le_retainedTimeCeiling Γ⟩
 
-theorem coarseHNFineTime_le_p6CtimeHN (Γ : ClosedBirthConstants) :
-    (p6Coarse.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ p6CtimeHN.{u} Γ :=
-  toNNReal_le_p6CtimeHN Γ
-    ((coarseHNFine_le_p6Bad Γ).trans (p6BadCH2_le Γ))
+theorem coarseCeiling_fineEta_toNNReal_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
+    (p6Coarse.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ retainedTimeCeiling.{u} Γ :=
+  toNNReal_le_retainedTimeCeiling Γ
+    ((coarseCeiling_fineEta_le_badConstant Γ).trans (badConstant_le_firstCeiling Γ))
 
-theorem coarseFineTime_le_p6CtimeHN (Γ : ClosedBirthConstants) :
-    (p6CoarseC.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ p6CtimeHN.{u} Γ :=
-  toNNReal_le_p6CtimeHN Γ
-    ((coarseFine_le_p6Bad Γ).trans (p6BadCH2_le Γ))
+theorem coarseConstant_fineEta_toNNReal_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
+    (p6CoarseC.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ retainedTimeCeiling.{u} Γ :=
+  toNNReal_le_retainedTimeCeiling Γ
+    ((coarseFine_le_p6Bad Γ).trans (badConstant_le_firstCeiling Γ))
 
 theorem retainedTwoLevelDomination (Γ : ClosedBirthConstants) :
-    p6Bad.{u} Γ ≤ C1P6.{u} p6X1HN.{u} Γ ∧
-      p6Bad.{u} Γ ≤ C2P6.{u} p6X2HN.{u} Γ ∧
-      (p6Coarse.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ p6CtimeHN.{u} Γ :=
-  ⟨p6BadCH2_le Γ, badConstant_le_retainedSecondCeiling Γ, coarseHNFineTime_le_p6CtimeHN Γ⟩
+    p6Bad.{u} Γ ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ∧
+      p6Bad.{u} Γ ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ ∧
+      (p6Coarse.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ retainedTimeCeiling.{u} Γ :=
+  ⟨badConstant_le_firstCeiling Γ, badConstant_le_retainedSecondCeiling Γ, coarseCeiling_fineEta_toNNReal_le_retainedTimeCeiling Γ⟩
 
 theorem retainedTwoLevelDomination_of_le (Γ : ClosedBirthConstants) {Ctime Ctime₁ : ℝ≥0}
-    (hCt : p6CtimeHN.{u} Γ ≤ Ctime) (hCt₁ : Ctime₁ ≤ (p6Bad.{u} Γ).toNNReal) :
-    p6Bad.{u} Γ ≤ C1P6.{u} p6X1HN.{u} Γ ∧
-      p6Bad.{u} Γ ≤ C2P6.{u} p6X2HN.{u} Γ ∧ Ctime₁ ≤ Ctime :=
-  ⟨p6BadCH2_le Γ, badConstant_le_retainedSecondCeiling Γ,
-    hCt₁.trans ((badTimeHN_le_p6CtimeHN Γ).trans hCt)⟩
+    (hCt : retainedTimeCeiling.{u} Γ ≤ Ctime) (hCt₁ : Ctime₁ ≤ (p6Bad.{u} Γ).toNNReal) :
+    p6Bad.{u} Γ ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ∧
+      p6Bad.{u} Γ ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ ∧ Ctime₁ ≤ Ctime :=
+  ⟨badConstant_le_firstCeiling Γ, badConstant_le_retainedSecondCeiling Γ,
+    hCt₁.trans ((badConstant_toNNReal_le_retainedTimeCeiling Γ).trans hCt)⟩
 
-theorem hdomL_badHN (Γ : ClosedBirthConstants) :
+theorem badConstant_bounds_first_and_secondCeilings (Γ : ClosedBirthConstants) :
     2 * (max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ)) ≤
-        C1P6.{u} p6X1HN.{u} Γ ∧
-      1200000 * p6Bad.{u} Γ ≤ C2P6.{u} p6X2HN.{u} Γ :=
-  ⟨(two_mul_badHN_le_p6X1HN.{u} Γ).trans (X_le p6X1HN.{u} Γ),
-    (mul1200k_badHN_le_p6X2HN.{u} Γ).trans (additional_term_le_second_closed_term_ceiling p6X2HN.{u} Γ)⟩
+        firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ∧
+      1200000 * p6Bad.{u} Γ ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ :=
+  ⟨(two_mul_badConstant_le_retainedFirstParameter.{u} Γ).trans (X_le retainedFirstParameter.{u} Γ),
+    (mul_1200000_badConstant_le_retainedSecondParameter.{u} Γ).trans (additional_term_le_second_closed_term_ceiling retainedSecondParameter.{u} Γ)⟩
 
-def htransMBadHN (Γ : ClosedBirthConstants) : ℝ :=
+def retainedTransitionMargin (Γ : ClosedBirthConstants) : ℝ :=
   min (1 / 20) (1 / (10 * p6Bad.{u} Γ * Real.sqrt (p6Bad.{u} Γ)))
 
-theorem htransMBadHN_pos (Γ : ClosedBirthConstants) : 0 < htransMBadHN.{u} Γ := by
+theorem retainedTransitionMargin_pos (Γ : ClosedBirthConstants) : 0 < retainedTransitionMargin.{u} Γ := by
   have h1 := one_le_p6Bad.{u} Γ
   have hs : 0 < Real.sqrt (p6Bad.{u} Γ) := Real.sqrt_pos.mpr (by linarith)
   have hc : 0 < 10 * p6Bad.{u} Γ * Real.sqrt (p6Bad.{u} Γ) := by positivity
   exact lt_min (by norm_num) (by positivity)
 
 theorem hrestP_bad_numerics (Γ : ClosedBirthConstants) {C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (h1 : C1P6.{u} p6X1HN.{u} Γ ≤ C1)
-    (h2 : C2P6.{u} p6X2HN.{u} Γ ≤ C2)
-    (ht : p6CtimeHN.{u} Γ ≤ Ctime) :
+    (h1 : firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ≤ C1)
+    (h2 : secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ ≤ C2)
+    (ht : retainedTimeCeiling.{u} Γ ≤ Ctime) :
     p6Coarse.{u} (p6FineEta Γ.epsilon) ≤ p6Bad.{u} Γ ∧
       2 * (max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ)) ≤ C1 ∧
       1200000 * p6Bad.{u} Γ ≤ C2 ∧
       (p6Coarse.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ Ctime :=
-  ⟨coarseHNFine_le_p6Bad Γ, (hdomL_badHN.{u} Γ).1.trans h1,
-    (hdomL_badHN.{u} Γ).2.trans h2, (coarseHNFineTime_le_p6CtimeHN.{u} Γ).trans ht⟩
+  ⟨coarseCeiling_fineEta_le_badConstant Γ, (badConstant_bounds_first_and_secondCeilings.{u} Γ).1.trans h1,
+    (badConstant_bounds_first_and_secondCeilings.{u} Γ).2.trans h2, (coarseCeiling_fineEta_toNNReal_le_retainedTimeCeiling.{u} Γ).trans ht⟩
 
 theorem capCollar_le (Γ : ClosedBirthConstants) :
-    capCollarCs.{u} Γ.epsilon ≤ C1P6.{u} p6X1HN.{u} Γ :=
+    capCollarCs.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ :=
   le_retainedFirstCeiling_of_le_standard (cap_collar_constant_le_first_ceiling.{u} Γ)
 
 theorem capCollarCeiling_le_retainedSecondCeiling (Γ : ClosedBirthConstants) :
-    capCollarCs.{u} Γ.epsilon ≤ C2P6.{u} p6X2HN.{u} Γ :=
+    capCollarCs.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ :=
   le_retainedSecondCeiling_of_le_standard (capCollarCeiling_le_secondCeiling.{u} Γ)
 
 theorem capCs_le (Γ : ClosedBirthConstants) :
-    p6CapCs.{u} Γ.epsilon ≤ C1P6.{u} p6X1HN.{u} Γ :=
+    p6CapCs.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ :=
   le_retainedFirstCeiling_of_le_standard (capWitnessConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
 
 theorem capScalarCeiling_le_retainedSecondCeiling (Γ : ClosedBirthConstants) :
-    p6CapCs.{u} Γ.epsilon ≤ C2P6.{u} p6X2HN.{u} Γ :=
+    p6CapCs.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ :=
   le_retainedSecondCeiling_of_le_standard (capWitnessConstant_le_secondClosedTermCeiling_at_standard.{u} Γ)
 
 theorem capWitness_at_retainedFirstCeiling (Γ : ClosedBirthConstants) :
@@ -287,7 +287,7 @@ theorem capWitness_at_retainedFirstCeiling (Γ : ClosedBirthConstants) :
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m → ∀ x : ThreeBall,
       ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
-          (C1P6.{u} p6X1HN.{u} Γ) (C2P6.{u} p6X2HN.{u} Γ)
+          (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ) (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ)
           (S.inclusion (S.witness.cap x)),
         W.capTubeHasNeckChart Γ.epsilon := by
   obtain ⟨Rcap, mcap, εcap, -, hεcap, hW⟩ :=
@@ -295,8 +295,8 @@ theorem capWitness_at_retainedFirstCeiling (Γ : ClosedBirthConstants) :
   exact ⟨Rcap, mcap, εcap, hεcap, fun S hS h1 h2 h3 x =>
     hW S hS h1 h2 h3 _ _ (capCs_le Γ) (capScalarCeiling_le_retainedSecondCeiling Γ) x⟩
 
-theorem ctime_le_p6CtimeHN_of_fine {Γf Γ : ClosedBirthConstants}
-    (hfine : FineOf.{u} Γf Γ) : Γf.Ctime ≤ p6CtimeHN.{u} Γ :=
-  hfine.2.2.2.trans (Ctime_le_p6CtimeHN Γ)
+theorem birthTime_le_retainedTimeCeiling_of_fine {Γf Γ : ClosedBirthConstants}
+    (hfine : FineOf.{u} Γf Γ) : Γf.Ctime ≤ retainedTimeCeiling.{u} Γ :=
+  hfine.2.2.2.trans (birthTime_le_retainedTimeCeiling Γ)
 
 end DifferentialGeometry.RicciFlow.LongTime

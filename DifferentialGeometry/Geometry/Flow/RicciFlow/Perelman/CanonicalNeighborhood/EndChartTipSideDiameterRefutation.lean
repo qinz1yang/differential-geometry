@@ -15,9 +15,9 @@ open scoped _root_.Manifold ContDiff ENNReal
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem endChart_tipSide_pair_height_and_dist {g : SmoothRiemannianMetric I3 W}
+theorem endChart_tipSide_pair_height_and_dist {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))

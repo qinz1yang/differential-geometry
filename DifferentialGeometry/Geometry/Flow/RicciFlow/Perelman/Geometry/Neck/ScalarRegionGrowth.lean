@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {g : SmoothRiemannianMetric I3 M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
 
 theorem SpatialNeck.scalar_le_on_union_region
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
@@ -36,7 +36,7 @@ theorem SpatialNeck.scalar_le_on_union_region
 
 theorem SpatialNeck.scalar_le_on_union_slab
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
-    (P : PartialDiffeomorph IC I3 Cylinder M ∞) {W V : Set M}
+    (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) {W V : Set M}
     (hV : V = W ∪ P '' (univ ×ˢ Icc (0 : ℝ) 1)) (hp : p ∈ W)
     (hP : P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹))
     {B : ℝ} (hB : ∀ x ∈ W, metricScalarAt g x ≤ B) :

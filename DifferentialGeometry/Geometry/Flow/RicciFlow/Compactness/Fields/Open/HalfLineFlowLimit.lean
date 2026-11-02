@@ -163,7 +163,7 @@ noncomputable def smoothFlowLimitSubsequenceOfHalfLineMetricData
       have hLmN : ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
           L.S.family.metric t = co.gInf t :=
         fun t ht => hLm t ht.2
-      have hbridge := ofRP_supOn_convergence (I := I) Φ R bf hsrc htgt (-(n : Real)) 0
+      have hbridge := restrictPullback_derivNormSupOn_tendsto_zero (I := I) Φ R bf hsrc htgt (-(n : Real)) 0
         (HalfLineMetricConvergenceData.atWindow Φ co n) (L.S.family.metric) hLmN K hK p ε hε
       obtain ⟨k0, hk0⟩ := hbridge
       exact ⟨k0, fun k hk t ht => hk0 k hk t (hsub' ht)⟩

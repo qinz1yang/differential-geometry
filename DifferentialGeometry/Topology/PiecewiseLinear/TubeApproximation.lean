@@ -38,7 +38,7 @@ variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {D Dbd : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
   {h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
 
-theorem exists_section33HandleFrame (h323 : Moise323) (ht : IsTube K N C D Dbd h N') {ε : ℝ}
+theorem exists_section33HandleFrame (h323 : TubeHandleDecompositionRefinement) (ht : IsTube K N C D Dbd h N') {ε : ℝ}
     (hsmall : ∀ v ∈ K.vertices, ∀ x ∈ C v, ∀ y ∈ C v, dist (h x) (h y) < ε / 4) :
     ∃ (Ec Eint Ebd : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3)))
       (Cpp : EuclideanSpace ℝ (Fin 3) → Set (EuclideanSpace ℝ (Fin 3))),
@@ -87,8 +87,8 @@ theorem exists_section33HandleFrame (h323 : Moise323) (ht : IsTube K N C D Dbd h
     fun v hv x hx y hy => (hV v hv).2 x (hsub v hv hx) y (hsub v hv hy)⟩
 
 open Classical in
-theorem moise331_of_moise323_of_moise324_of_moise264Orientable (h323 : Moise323) (h324 : Moise324)
-    (h264 : Moise264Orientable) : Moise331 := by
+theorem moise331_of_moise323_of_moise324_of_moise264Orientable (h323 : TubeHandleDecompositionRefinement) (h324 : PseudoCellLocalDisk)
+    (h264 : orientableLoopTheorem) : PLGraphEmbeddingApproximation := by
   intro L hfin hdim hedge hconn hend U hU hLU h hh ε hε
   obtain ⟨T, L', C, D, Dbd, hTfin, hsub, hLT, hT, hDN, hNU, hend', ht, -, hCsmall⟩ :=
     exists_section33TubeFrame L hdim hedge hend hU hLU hh hε

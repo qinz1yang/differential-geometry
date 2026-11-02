@@ -599,7 +599,7 @@ theorem redLength_hasDeriv_of_rm
       rfl)
   simpa only [y, gamma] using hred
 
-theorem redLength_HJ_of_rm
+theorem redLength_hamilton_jacobi_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (hg : RiemannianMetricComplete (S.base.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →

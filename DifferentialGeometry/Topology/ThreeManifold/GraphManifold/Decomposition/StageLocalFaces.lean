@@ -15,16 +15,16 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+  {D : CutChoice A}
 
-namespace StageCutRows74
+namespace CutRows
 
-variable (R : StageCutRows74 A D)
+variable (R : CutRows A D)
 
-theorem localFaces_assemble [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
+theorem localFaces_assemble [IsEmpty (Fin n)] (F : JunctionFaceFacts A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet)
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (rimBase : R.edge.Base → R.circle.Base)
     (hrim : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c))
     (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical) (hsub : D.edgeSet ⊆ D.M₂)
@@ -62,6 +62,6 @@ theorem localFaces_assemble [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
       (hconstH (F.horizontal e)) b U heU hb hbreg hCU hNeq
   · exact R.localFaces_horizontal F hKR Fl (hconstH Fl) hx₀ hx₀F hnoE
 
-end StageCutRows74
+end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

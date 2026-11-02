@@ -18,10 +18,10 @@ theorem exists_spatial_neck_return_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
-          (g : SmoothRiemannianMetric I3 M) (p p' : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p p' : M)
           (nk : SpatialNeck g eps p) (nk' : SpatialNeck g eps p')
-          (f : Sphere 2 → ℝ), ContMDiff I2 𝓘(ℝ) ∞ f →
+          (f : Sphere 2 → ℝ), ContMDiff SphereModel 𝓘(ℝ) ∞ f →
           (∀ q, |f q| < 1 / 10) → f nk.center = 0 →
           ∀ (W : Set M) (a : ℝ), |a| ≤ 4 → closure (interior W) = W →
           frontier W = range (fun q => nk.map (q, f q)) ∪
@@ -31,9 +31,9 @@ theorem exists_spatial_neck_return_annulus_tolerance :
           (∃ δ : ℝ, 0 < δ ∧ ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
           ∀ (v u : Sphere 2) (b : ℝ), f v < b → b ≤ 3 →
           nk.map (v, b) = nk'.map (u, a) →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ)
-            (A : PartialDiffeomorph IC I3 Cylinder M ∞),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
+            (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
             (∀ q, |h q - b| < 1 / 10) ∧ h v = b ∧
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q t, A (q, t) = nk.map (q, f q + (h q - f q) * t)) ∧

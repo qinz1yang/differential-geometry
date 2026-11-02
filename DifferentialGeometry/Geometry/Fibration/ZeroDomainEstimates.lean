@@ -65,7 +65,7 @@ theorem cgpGlobalMap_zeroBlock
 theorem original_radial
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) :
@@ -91,7 +91,7 @@ theorem original_radial
 theorem original_annulus
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) :

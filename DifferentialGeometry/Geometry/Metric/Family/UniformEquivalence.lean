@@ -100,7 +100,7 @@ theorem exists_metric_equivalence_bound_on_compact_time
     · exact ((G t).pos x v hv).le
   have huAbs := hupper t ht x v
   have hlAbs := hlower t ht x v
-  simp only [quad02, metricTensorField_apply, GRef, stationaryMetricFamily] at huAbs hlAbs
+  simp only [tensorQuadraticForm, metricTensorField_apply, GRef, stationaryMetricFamily] at huAbs hlAbs
   have hu : (G t).inner x v v ≤ C₁ * gRef.inner x v v :=
     (le_abs_self _).trans huAbs
   have hl : gRef.inner x v v ≤ C₂ * (G t).inner x v v :=

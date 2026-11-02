@@ -29,15 +29,15 @@ theorem exists_prepared_uniform_trace_window
         pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         LargerBallCanonicalLateSupply F Γ.epsilon
-          (C1P6.{u} p6X1std.{u} Γ)
-          (C2P6.{u} p6X2std.{u} Γ) →
+          (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+          (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) →
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 : ℝ, 4 ≤ H0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ lam0 β0 : ℝ, 0 < lam0 ∧ 0 < β0 ∧
         ∀ m : ℝ, 1 / 2 ≤ m → ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ n : ℕ,
         let H := (F.tower.history n).toHistory
-        let C1 := C1P6.{u} p6X1std.{u} Γ
-        let C2 := C2P6.{u} p6X2std.{u} Γ
+        let C1 := firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ
+        let C2 := secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         let Q := H0 * (r ^ 2)⁻¹
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
@@ -91,7 +91,7 @@ theorem exists_prepared_uniform_trace_window
   intro d0 Δ γ hd0 hΔ hγ hbuffer
   obtain ⟨k0, lam0, β0, _hk0, hlam0, hβ0, hscale⟩ :=
     exists_uniform_seed_window_scale hH0
-      Γ.Ctime (C2P6.{u} p6X2std.{u} Γ).toNNReal hΔ hγ
+      Γ.Ctime (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ).toNNReal hΔ hγ
   refine ⟨lam0, β0, hlam0, hβ0, ?_⟩
   intro m hm
   let k := k0 * (m + 1)

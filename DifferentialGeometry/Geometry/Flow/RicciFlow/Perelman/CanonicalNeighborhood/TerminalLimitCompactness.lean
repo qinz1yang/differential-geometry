@@ -28,7 +28,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem NormalizedSequence.localCurvatureJetBound_atTime_zero
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (h : TerminalDerivativeBounds X) :
-    KappaSolutions.LocalCurvatureJetBound (I := I3) (X.toFlowSequence.atTime 0) := by
+    KappaSolutions.LocalCurvatureJetBound (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0) := by
   intro rho hrho a
   obtain ⟨C, hC⟩ := h rho hrho a
   refine ⟨max C 0, le_max_right _ _, Filter.Eventually.of_forall fun i y hy => ?_⟩
@@ -43,7 +43,7 @@ theorem NormalizedSequence.exists_oriented_metric_compact_limit
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) {kappa' : ℝ}
     (hnc : X.TerminalSliceNoncollapsed kappa') (hd : TerminalDerivativeBounds X) :
-    ∃ P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0),
+    ∃ P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0),
       (∀ k, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
       ConnectedSpace P.limit.M ∧ MetricSourceCapture P.maps ∧
@@ -53,7 +53,7 @@ theorem NormalizedSequence.exists_oriented_metric_compact_limit
         (P.maps.partialDiffeomorph (i + 1)).source) ∧
       (∃ o : TangentOrientationSection P.limit.M,
         ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-          ∃ hf : Function.Bijective (mfderiv I3 I3 (P.maps.partialDiffeomorph i) y),
+          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
             PreservesTangentOrientationAt o (X.orientation (P.subseq i))
               (P.maps.partialDiffeomorph i) y hf) ∧
       MetricNoncollapsed P.limit kappa' (Set.Ioc 0 1) := by

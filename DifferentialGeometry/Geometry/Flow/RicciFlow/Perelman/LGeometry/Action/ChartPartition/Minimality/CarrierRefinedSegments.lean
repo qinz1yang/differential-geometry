@@ -28,7 +28,7 @@ omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last (m + 2)) = b)

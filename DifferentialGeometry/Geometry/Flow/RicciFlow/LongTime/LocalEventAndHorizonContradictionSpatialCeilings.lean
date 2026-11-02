@@ -21,9 +21,9 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
 
 namespace ObservedHistory
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
-theorem false_of_jointPrefix_eventRerun8_loc_P6KT2c_CHN :
+theorem false_of_joint_prefix_event_and_local_canonical_cutoff_supply_with_spatial_witness_ceilings :
     NotKKernelDecT.{u} →
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -64,9 +64,9 @@ theorem false_of_jointPrefix_eventRerun8_loc_P6KT2c_CHN :
           ∀ (hRpos : ∀ k, 0 < R k), (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,
@@ -251,9 +251,9 @@ theorem false_of_jointPrefix_eventRerun8_loc_P6KT2c_CHN :
             (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
             Tendsto L atTop atTop →
             (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-              (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-              (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-              (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+              (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+              (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+              (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
             (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
               (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
               ∀ z : ((Kh k).stageAt v).Carrier,
@@ -292,13 +292,13 @@ theorem false_of_jointPrefix_eventRerun8_loc_P6KT2c_CHN :
   have hη : 0 < LongTime.p6FineEta ε ∧ LongTime.p6FineEta ε < 1 / 11 :=
     ⟨LongTime.p6FineEta_pos hε, (LongTime.p6FineEta_le ε).trans_lt ((half_lt_self hε).trans hsmall)⟩
   exact hB (η₁ := LongTime.p6FineEta ε) hη hε hεW hεX hεN hεcone
-    (C1₁ := LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-    (C2₁ := LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-    (Ctime₁ := (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal) (LongTime.p6CoarseC_le_p6CoarseCHN
-      _) (LongTime.p6CoarseC_le_p6CoarseCHN _) (Real.toNNReal_le_toNNReal (LongTime.p6CoarseC_le_p6CoarseCHN
+    (C1₁ := LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+    (C2₁ := LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+    (Ctime₁ := (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal) (LongTime.coarseCanonicalConstant_le_coarseSpatialWitnessCeiling
+      _) (LongTime.coarseCanonicalConstant_le_coarseSpatialWitnessCeiling _) (Real.toNNReal_le_toNNReal (LongTime.coarseCanonicalConstant_le_coarseSpatialWitnessCeiling
         _)) hC2'
 
-theorem false_of_jointPrefix_finalRerun8_loc_P6KT2c_CHN
+theorem false_of_joint_prefix_terminal_slab_and_local_canonical_cutoff_supply_with_spatial_witness_ceilings
     (hkerF8 : KernelDecT.{u}) {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -334,9 +334,9 @@ theorem false_of_jointPrefix_finalRerun8_loc_P6KT2c_CHN
           ∀ (hRpos : ∀ k, 0 < R k), (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,
@@ -581,9 +581,9 @@ theorem false_of_jointPrefix_finalRerun8_loc_P6KT2c_CHN
             (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
             Tendsto L atTop atTop →
             (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-              (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-              (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-              (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+              (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+              (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+              (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
             (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
               (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
               ∀ z : ((Kh k).stageAt v).Carrier,
@@ -616,14 +616,14 @@ theorem false_of_jointPrefix_finalRerun8_loc_P6KT2c_CHN
           False := by
   have hη : 0 < LongTime.p6FineEta ε ∧ LongTime.p6FineEta ε < 1 / 11 :=
     ⟨LongTime.p6FineEta_pos hε, (LongTime.p6FineEta_le ε).trans_lt ((half_lt_self hε).trans hsmall)⟩
-  have hcoarse := LongTime.p6CoarseC_le_p6CoarseCHN.{u} (LongTime.p6FineEta ε)
+  have hcoarse := LongTime.coarseCanonicalConstant_le_coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)
   exact false_of_jointPrefixV_finalRerun8_loc.{u}
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q)
     hkerF8 (η₁ := LongTime.p6FineEta ε)
-    (C1₁ := LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-    (C2₁ := LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-    (Ctime₁ := (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal)
+    (C1₁ := LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+    (C2₁ := LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+    (Ctime₁ := (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal)
     hη hε hεW hεX hεN hεcone hcoarse hcoarse
       (Real.toNNReal_le_toNNReal hcoarse) hC2' T₀ Qt hgapJF8
 

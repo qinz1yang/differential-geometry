@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
 import DifferentialGeometry.Analysis.InnerProductSpace.Variation
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEL
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEulerLagrange
 
 noncomputable section
 

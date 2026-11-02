@@ -23,7 +23,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1std p6X2std p6Ctime p6BadC htransMBad)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -369,8 +369,8 @@ theorem eventually_tracedRegion_of_tracedRegionTower :
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ (pF : CutoffParameters) (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
@@ -482,8 +482,8 @@ theorem eventually_tracedRegion_of_tracedRegionTower :
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ Aseed : ℝ, 1 < Aseed →
         ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -560,7 +560,7 @@ theorem eventually_tracedRegion_of_tracedRegionTower :
   obtain ⟨Ktr, hK, hTRf⟩ := exists_fun_of_forall_exists hcon
   have hC2' : 1 ≤ C2 := by
     rw [hC2]
-    exact DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling.{u} LongTime.p6X2std.{u} Γ
+    exact DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ
   have hte : StandardCap.transitionEnd + 10 < LongTime.capWindowRadius + 1 := by
     unfold LongTime.capWindowRadius
     linarith only [StandardCap.transitionEnd_pos]

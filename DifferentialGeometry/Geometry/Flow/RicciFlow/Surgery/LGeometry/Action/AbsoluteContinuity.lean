@@ -1032,7 +1032,7 @@ theorem exists_subsequence_stageRegularizedAction_le_of_tendsto_at_observed_time
     have hMet : MetricFamilySmoothOn (I := ThreeModel)
         (RealTimeInterval.closed (H.time (H.activeStage t)) t.val ht.le) S.flow.family.metric :=
       S.equation.smoothMetric
-    have hSc : ScalarSTContOn S.flow := ⟨S.equation.scalarCont⟩
+    have hSc : ScalarContinuousOn S.flow := ⟨S.equation.scalarCont⟩
     exact intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
       (I := ThreeModel) S.flow hMet hSc
       T u v huv.le (alpha n) (halpha n) hclock

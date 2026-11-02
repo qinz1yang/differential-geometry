@@ -71,10 +71,10 @@ theorem exists_descended_of_fibreConst (R : CircleBundle W)
 
 section Corner
 
-variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A}
+variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+  {D : CutChoice A}
 
-theorem cornerT_descends (R : StageCutRows74 A D) (N : TopologicalSpace.Opens R.circle.Base)
+theorem cornerT_descends (R : CutRows A D) (N : TopologicalSpace.Opens R.circle.Base)
     (hsrc : ∀ x : R.circle.domain, R.circle.proj x ∈ N → (x : W.Carrier) ∈ R.edge.source)
     (hconst : ∀ x y : R.circle.domain, R.circle.proj x ∈ N → R.circle.proj y = R.circle.proj x →
       R.cornerT x = R.cornerT y) :
@@ -85,7 +85,7 @@ theorem cornerT_descends (R : StageCutRows74 A D) (N : TopologicalSpace.Opens R.
     if hz : z ∈ R.edge.source then R.edge.height ⟨z, hz⟩ - R.edge.level else 0
   have hcT : ∀ x : R.circle.domain, (x : W.Carrier) ∈ R.edge.source →
       R.cornerT x = f x.1 := fun x hx => by
-    simp only [StageCutRows74.cornerT, f, hx, ↓reduceDIte]
+    simp only [CutRows.cornerT, f, hx, ↓reduceDIte]
   have hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f (R.circle.tube (N : Set R.circle.Base)) := by
     intro z hz
     obtain ⟨x, hx, rfl⟩ := hz

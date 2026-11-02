@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 
-noncomputable def roundQuotientUC
+noncomputable def roundSphereQuotientOfUniversalCover
     {Q : Type*} [TopologicalSpace Q]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
     [IsManifold (𝓡 n) ∞ Q] [T2Space Q] [SigmaCompactSpace Q]

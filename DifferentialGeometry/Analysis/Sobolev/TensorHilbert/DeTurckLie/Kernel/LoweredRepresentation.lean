@@ -495,7 +495,7 @@ noncomputable def deTurckLieConnectionDifferenceDerivativeLoweredPerturbCc (g₀
     (endoSlotZeroCcTensor (I := I) (M := M) g₀ 3 (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))
     (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg)
 
-noncomputable def deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (g₀ : SmoothRiemannianMetric I M)
+noncomputable def deTurckLieConnectionDifferenceDerivativeLoweredLinearizedCc (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (g₁ g_bg : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 0 4 :=
   deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg +

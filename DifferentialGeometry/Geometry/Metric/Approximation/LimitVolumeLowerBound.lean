@@ -31,7 +31,7 @@ theorem PointedGHConverges.eventually_normalizedHausdorffMeasure_ball_lower_boun
     ∃ v : ℝ, 0 < v ∧ ∀ᶠ n in atTop,
       ENNReal.ofReal v ≤ normalizedHausdorffMeasure 3 (ball (p n) 2) := by
   have : CompleteSpace X := hconv.complete_space
-  obtain ⟨q, hq, a, b, hpacket⟩ := exists_rank_three_packet_near_of_dimH_gt_two
+  obtain ⟨q, hq, a, b, hpacket⟩ := exists_rank_three_pairedAngleComparison_near_of_dimH_gt_two
     (hconv.arbitrarily_short_curves hcurves) hcompX hdimlo hdimhi x (r := 1 / 4) (ε := 1 / 320000) (by norm_num) (by norm_num)
   obtain ⟨a₀, A, ha₀, _, habounds⟩ := hpacket.exists_positive_anchor_bounds (by norm_num)
     (by linarith [Real.pi_gt_three])

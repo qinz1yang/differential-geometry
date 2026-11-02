@@ -3,7 +3,7 @@ import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 import DifferentialGeometry.Topology.Embedding.Lift
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.AddCircle.CircleSimpHGI
+import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 
 set_option autoImplicit false
 

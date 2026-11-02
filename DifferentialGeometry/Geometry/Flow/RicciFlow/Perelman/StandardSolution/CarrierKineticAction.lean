@@ -234,7 +234,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 theorem lRegLag_integrable_chart_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : ℝ) (hab : a ≤ b) (p : M) (alpha : ℝ → M)
     (u : timeH1 E (b - a))
     (hsrc : MapsTo alpha (Icc a b) (chartAt H p).source)

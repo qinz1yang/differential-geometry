@@ -1,11 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
 import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Fibration.StageEdgeTestPP
+import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
 import DifferentialGeometry.Geometry.Fibration.StageFirstScale
 import DifferentialGeometry.Geometry.Fibration.StageNearApplications
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Fibration.StageChainEdp01
+import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainInstance
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainPbr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRealization
@@ -42,12 +42,12 @@ theorem static (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
         ∃ M : ClosedModel (Wseq m) (gseq m),
           M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧
           ∃ F : ClosedFamilyInstanceDensity K R M δ εr Λz,
-            ∃ sel : Fin 3 → BlockSpace (fun _ : CGPTag F.family.toLocalChartFamily F.family.zero =>
+            ∃ sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily F.family.zero =>
                 ℝ²) → M.X,
               (∀ st, ∀ x ∈ gafCloudEnlarged F.family.toLocalChartFamily F.family.zero st,
                 cgpProjMap F.family.toLocalChartFamily F.family.zero
                   (gafStageTags F.family.toLocalChartFamily F.family.zero st) (sel st x) = x) ∧
-              ∃ C : Gaf02Chain F.family.toLocalChartPackets K
+              ∃ C : StageChain F.family.toLocalChartAtlas K
                   (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
                   R.stage.e R.stage.c (stageCwAt R.stage),
                 C.sel = sel ∧ ∀ p : M.X,
@@ -65,7 +65,7 @@ theorem static (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   obtain ⟨M, F, hF⟩ := hδ.2.2 m hm
   have : ConnectedSpace (Wseq m).Carrier := (hf m).connected
   have : Nonempty M.X := ⟨M.ψ.symm (Classical.arbitrary (Wseq m).Carrier)⟩
-  obtain ⟨sel, hsel⟩ := exists_gafSelection F.family.toLocalChartPackets
+  obtain ⟨sel, hsel⟩ := exists_gafSelection F.family.toLocalChartAtlas
   obtain ⟨C, hC⟩ := hF.2.2.2.2.2.2 sel hsel
   exact ⟨M, M.metric_eq, F, sel, hsel, C, hC.1, fun p => (hC.2 p).2⟩
 
@@ -86,12 +86,12 @@ theorem reduction (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x
         ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m),
             ∃ F : ClosedFamilyInstanceDensity K R M δ εr Λz,
-              ∃ sel : Fin 3 → BlockSpace (fun _ : CGPTag F.family.toLocalChartFamily
+              ∃ sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily
                   F.family.zero => ℝ²) → M.X,
                 (∀ st, ∀ x ∈ gafCloudEnlarged F.family.toLocalChartFamily F.family.zero st,
                   cgpProjMap F.family.toLocalChartFamily F.family.zero
                     (gafStageTags F.family.toLocalChartFamily F.family.zero st) (sel st x) = x) ∧
-                Nonempty (Gaf02Chain F.family.toLocalChartPackets K
+                Nonempty (StageChain F.family.toLocalChartAtlas K
                   (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
                   R.stage.e R.stage.c (stageCwAt R.stage)) := by
   by_cases h : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧

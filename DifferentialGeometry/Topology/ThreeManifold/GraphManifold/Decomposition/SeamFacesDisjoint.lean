@@ -23,9 +23,9 @@ variable (Rw : Rows W E)
 def rowBoundary (a : Rw.slim.RowIndex) : Set W.Carrier :=
   (Rw.rowPiece a).map '' (𝓡∂ 3).boundary (Rw.rowPiece a).Piece
 
-theorem regionM2_subset : regionM2 Rw.slim ⊆ Rw.circle.region ∪ Rw.edge.edgePiece := by
+theorem regionM2_subset : slimExcisedRegion Rw.slim ⊆ Rw.circle.region ∪ Rw.edge.edgePiece := by
   intro x hx
-  by_cases h : x ∈ relInt (regionM2 Rw.slim) Rw.edge.edgePiece
+  by_cases h : x ∈ relInt (slimExcisedRegion Rw.slim) Rw.edge.edgePiece
   · right
     obtain ⟨y, hy, rfl⟩ := h
     exact (interior_subset hy : y ∈ Subtype.val ⁻¹' Rw.edge.edgePiece)
@@ -34,10 +34,10 @@ theorem regionM2_subset : regionM2 Rw.slim ⊆ Rw.circle.region ∪ Rw.edge.edge
     exact ⟨hx, h⟩
 
 theorem newEndSet_subset_regionM2 (e : Rw.slim.NewEnd) :
-    Rw.slim.endSet e.1 ⊆ regionM2 Rw.slim := by
+    Rw.slim.endSet e.1 ⊆ slimExcisedRegion Rw.slim := by
   intro x hx
   have h : x ∈ ⋃ e : Rw.slim.NewEnd, Rw.slim.endSet e.1 := mem_iUnion.2 ⟨e, hx⟩
-  rw [← Rw.junctions.slim_M2] at h
+  rw [← Rw.junctions.slim_union_inter_slimExcisedRegion_eq_iUnion_endSet] at h
   exact h.2
 
 theorem newEnd_disjoint_residualNeighbour (e : Rw.slim.NewEnd)

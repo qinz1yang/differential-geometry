@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 omit [SigmaCompactSpace N] in
 private theorem tensor_metric_cov_norm_le (g : SmoothRiemannianMetric I N) (a : ℕ) (y : N) :
@@ -31,7 +31,7 @@ private theorem tensor_metric_cov_norm_le (g : SmoothRiemannianMetric I N) (a : 
   | succ a => rw [covNorm_self_succ]; exact Real.sqrt_nonneg _
 
 def MetricComparisonOn.staticRescale
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps delta : ℝ}
     (C : MetricComparisonOn h g F U J order eps) {t : ℝ} (ht : t ∈ J)
     (q c : ℝ) (hq : 0 < q) (hc : 0 < c) (hdelta : 0 ≤ delta)
@@ -115,10 +115,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
   {M : Type*} [TopologicalSpace M]
   [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
 def MetricComparisonOn.staticRescaleOfOneLe
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps eta delta : ℝ}
     (C : MetricComparisonOn h g F U J order eps) {t : ℝ} (ht : t ∈ J)
     (q c : ℝ) (hq : 1 ≤ q) (hc : 0 < c) (heps : 0 ≤ eps)

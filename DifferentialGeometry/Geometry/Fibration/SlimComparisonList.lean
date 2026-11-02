@@ -26,17 +26,17 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricNS_ZERO
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNS_ZERO
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCS_ZERO
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -45,7 +45,7 @@ theorem SlimCentre.dist_lt_of_abs_coord_le {β₁ : ℝ} {j : X}
     (hη : |c.coord x| ≤ 905 * 10 ^ 3 * Δ) : dist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j := by
   have hr := hρ j
   have hd : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball hr hx
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -64,7 +64,7 @@ theorem SlimCentre.dist_lt_of_abs_coord_le {β₁ : ℝ} {j : X}
 theorem sgpSlimList_ncard_le
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
-    ((sgpSlimList L.slim i).ncard : ℝ) ≤ egp02SlimCount := by
+    ((sgpSlimList L.slim i).ncard : ℝ) ≤ slimChartCountBound := by
   have hsub : sgpSlimList L.slim i ⊆
       L.slim.centres ∩ {j | i ∈ ball j (2000000 * (Δ * ρ j))} := by
     intro j hj
@@ -92,12 +92,12 @@ theorem sgpSlimList_ncard_le
   exact (Nat.cast_le.mpr hS).trans (L.slim.multiplicity i)
 
 theorem slim_comparison_list
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) {i : X}
     (hi : i ∈ P.slim.centres) :
     i ∈ sgpSlimList P.slim i ∧
-    ((sgpSlimList P.slim i).ncard : ℝ) ≤ egp02SlimCount ∧
+    ((sgpSlimList P.slim i).ncard : ℝ) ≤ slimChartCountBound ∧
     (∀ j ∈ sgpSlimList P.slim i, 99 / 100 < ρ j / ρ i ∧ ρ j / ρ i < 101 / 100 ∧
       dist i j < 2 * (1000000 * Δ) * ρ i) ∧
     (∀ k₁ (hk₁ : k₁ ∈ P.zero.centres) k₂ (hk₂ : k₂ ∈ P.zero.centres),

@@ -126,7 +126,7 @@ theorem locallyLipschitzOn_infDist_hittingTime [NeZero (Module.finrank ℝ E)] [
     hrate (lipschitz_infDist_pt S).locallyLipschitz
     (locallyLipschitz_of_contMDiff_prod_finite g hr hnorm hΦ)
 
-theorem exists_endpoint_band_field_lipschitz [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
+theorem exists_outward_band_field_lipschitz [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -149,7 +149,7 @@ theorem exists_endpoint_band_field_lipschitz [NeZero (Module.finrank ℝ E)] [Si
         ∃ e : ({x : M // infDist x S = c} × Icc a b) ≃ₜ {x : M // infDist x S ∈ Icc a b},
           ∀ p, (e p : M) = Φ (hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1 := by
   obtain ⟨V, hV, hVR, O, hO, hAO, -, Φ, hΦ, hΦ0, hΦadd, hder, hrate, -, -, e, he1, -⟩ :=
-    exists_endpoint_band_field g hr hnorm hS hSne hA ha hc hbandA w hwunit hwout
+    exists_outward_band_field g hr hnorm hS hSne hA ha hc hbandA w hwunit hwout
   have hbandU : (fun x => infDist x S) ⁻¹' Icc a b ⊆ O ∩ Sᶜ := fun x hx =>
     ⟨hAO (hbandA hx), fun hxS => by
       have h0 : infDist x S = 0 := infDist_zero_of_mem hxS

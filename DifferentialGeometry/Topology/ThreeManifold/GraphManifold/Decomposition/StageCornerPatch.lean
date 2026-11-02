@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageTubes74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
 
 set_option autoImplicit false
 
@@ -48,14 +48,14 @@ end SlimPieces
 
 section Patch
 
-variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {R : StageCutRows74 A D}
+variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} {R : CutRows A D}
 
-theorem exists_cornerPatch (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
+theorem exists_cornerPatch (F : JunctionFaceFacts A D R) (G : JunctionRimFacts A D R)
     (e : R.edge.EdgeEnd) :
     ∃ N : TopologicalSpace.Opens R.circle.Base, G.rimBase e.1 ∈ N ∧
       ∀ x : R.circle.domain, R.circle.proj x ∈ N → (x : W.Carrier) ∈ R.edge.source ∧
         (x : W.Carrier) ∈ R.slimPieces.residualNear (F.horizontal e) := by
-  have hcl : IsClosedMap R.circle.proj := isClosedMap_circleBundle74 R.circleFacts
+  have hcl : IsClosedMap R.circle.proj := isClosedMap_circleBundle_proj R.circleFacts
   let U : Set W.Carrier := (R.edge.source : Set W.Carrier) ∩
     (R.slimPieces.residualNear (F.horizontal e) : Set W.Carrier)
   have hU : IsOpen U := R.edge.source.isOpen.inter (R.slimPieces.residualNear _).isOpen

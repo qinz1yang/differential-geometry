@@ -57,7 +57,7 @@ theorem wl_continuity {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)
     (hwin : ∀ t ∈ Icc (-ε₀) ε₀, ∀ s ∈ Icc 0 L,
       c s + t • X s ∈ W ∧ deriv c s + t • deriv X s ≠ 0) :
-    ContinuousOn (fun p : ℝ × ℝ => wlG1 ρ (c p.2) (X p.2) (deriv c p.2) (deriv X p.2) p.1)
+    ContinuousOn (fun p : ℝ × ℝ => weightedLengthSliceDeriv ρ (c p.2) (X p.2) (deriv c p.2) (deriv X p.2) p.1)
       (Icc (-ε₀) ε₀ ×ˢ Icc 0 L) ∧
     ContinuousOn (fun p : ℝ × ℝ => wlG2 ρ (c p.2) (X p.2) (deriv c p.2) (deriv X p.2) p.1)
       (Icc (-ε₀) ε₀ ×ˢ Icc 0 L) ∧
@@ -139,25 +139,25 @@ theorem weightedLength_variation_wl {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → 
     (hX0 : X 0 = 0) (hXL : X L = 0)
     (hmin : ∀ η : ℝ → ℂ, ContDiff ℝ 1 η → (∀ s ∈ Icc 0 L, η s ∈ W) → η 0 = c 0 → η L = c L →
       ∫ s in (0 : ℝ)..L, ρ (c s) * ‖deriv c s‖ ≤ ∫ s in (0 : ℝ)..L, ρ (η s) * ‖deriv η s‖) :
-    IntervalIntegrable (fun s => wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) 0)
+    IntervalIntegrable (fun s => weightedLengthSliceDeriv ρ (c s) (X s) (deriv c s) (deriv X s) 0)
         MeasureTheory.volume 0 L ∧
     IntervalIntegrable (fun s => wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) 0)
         MeasureTheory.volume 0 L ∧
-    (∫ s in (0 : ℝ)..L, wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) 0) = 0 ∧
+    (∫ s in (0 : ℝ)..L, weightedLengthSliceDeriv ρ (c s) (X s) (deriv c s) (deriv X s) 0) = 0 ∧
     0 ≤ ∫ s in (0 : ℝ)..L, wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) 0 := by
   obtain ⟨ε₀, hε₀, hwin⟩ := exists_variation_window hW hc hX hcW hreg
   obtain ⟨hG1c, hG2c, hFc⟩ := wl_continuity hW hρ hc hX hwin
-  have hc1 : ContinuousOn (fun s => wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) 0) (Icc 0 L) :=
+  have hc1 : ContinuousOn (fun s => weightedLengthSliceDeriv ρ (c s) (X s) (deriv c s) (deriv X s) 0) (Icc 0 L) :=
     continuousOn_slice_zero
-      (G := fun ε s => wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) ε) hε₀ hG1c
+      (G := fun ε s => weightedLengthSliceDeriv ρ (c s) (X s) (deriv c s) (deriv X s) ε) hε₀ hG1c
   have hc2 : ContinuousOn (fun s => wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) 0) (Icc 0 L) :=
     continuousOn_slice_zero
       (G := fun ε s => wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) ε) hε₀ hG2c
   obtain ⟨h3, h4⟩ :=
     DifferentialGeometry.Analysis.weightedLength_firstVariation_eq_zero_and_secondVariation_nonneg
       hW hρ hL hc hX hcW hreg hX0 hXL hmin
-  have h3' : (∫ s in (0 : ℝ)..L, wlG1 ρ (c s) (X s) (deriv c s) (deriv X s) 0) = 0 := by
-    simpa only [wlG1, zero_smul, add_zero] using h3
+  have h3' : (∫ s in (0 : ℝ)..L, weightedLengthSliceDeriv ρ (c s) (X s) (deriv c s) (deriv X s) 0) = 0 := by
+    simpa only [weightedLengthSliceDeriv, zero_smul, add_zero] using h3
   have h4' : 0 ≤ ∫ s in (0 : ℝ)..L, wlG2 ρ (c s) (X s) (deriv c s) (deriv X s) 0 := by
     simpa only [wlG2, zero_smul, add_zero] using h4
   exact ⟨hc1.intervalIntegrable_of_Icc hL, hc2.intervalIntegrable_of_Icc hL, h3', h4'⟩
@@ -181,7 +181,7 @@ theorem weightedLength_variation {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ
         ρ (c s) * ((‖deriv X s‖ ^ 2 - (inner ℝ (deriv c s) (deriv X s) / ‖deriv c s‖) ^ 2) /
           ‖deriv c s‖)) := by
   obtain ⟨h1, h2, h3, h4⟩ := weightedLength_variation_wl hW hρ hL hc hX hcW hreg hX0 hXL hmin
-  simp only [wlG1, wlG2, zero_smul, add_zero] at h1 h2 h3 h4
+  simp only [weightedLengthSliceDeriv, wlG2, zero_smul, add_zero] at h1 h2 h3 h4
   exact ⟨h1, h2, h3, h4⟩
 
 end DifferentialGeometry.Geometry

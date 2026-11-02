@@ -29,12 +29,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [SigmaCompactSpace M] {W : Type*} [MetricSpace W]
 
 theorem solution_not_rescaled_cone_limit
     {tau : ℝ} (htau : 0 < tau)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
     (hS : IsSolutionOn S)
     (hmetric : ∀ a b : M, edist a b = riemannianEDistOf (S.base.metric 0) a b)
     (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ)
@@ -61,14 +61,14 @@ theorem solution_not_rescaled_cone_limit
     (fun t ht a _ v w => hsec t ht a (mem_univ _) v w)
     ⟨p, hpU, hscalar⟩
 
-private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} I3) :
+private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
 theorem riemannian_rescaled_cone_solution_exclusion
-    [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
-    (gW : SmoothRiemannianMetric I3 W)
+    [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+    (gW : SmoothRiemannianMetric ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
     {q0 : UniformSpace.Completion W} {d : ℝ}
     (cone : DifferentialGeometry.Toponogov.PuncturedConeApproximation q0 d)
@@ -76,9 +76,9 @@ theorem riemannian_rescaled_cone_solution_exclusion
     (hAtop : Tendsto A atTop atTop) (lower B : ℝ) (hlower : 0 < lower)
     (hcenter : ∀ᶠ n in atTop, dist (x n : UniformSpace.Completion W) q0 /
       (1 / Real.sqrt (A n)) ∈ Icc lower B)
-    (P : PointedRiemannianManifold.{0, 0, 0} I3) (hpath : PathConnectedSpace P.M)
+    (P : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
     (tau : ℝ) (htau : 0 < tau)
-    (S : SolutionOn (I := I3) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
     (C : ℕ → P.M → W) (hS : IsSolutionOn S) (hterminal : S.base.metric 0 = P.metric)
     (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ)
     (hscalar : metricScalarAt P.metric P.basepoint ≠ 0)

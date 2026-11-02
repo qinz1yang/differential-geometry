@@ -68,10 +68,10 @@ section Crossing
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_scalar_eq_of_metricDistance_le {M : Type u}
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] [PreconnectedSpace M]
     {D : RealTimeInterval}
-    {S : DifferentialGeometry.RicciFlow.SolutionOn (I := I3) (M := M) D}
+    {S : DifferentialGeometry.RicciFlow.SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {s : ℝ} {z y : M} {A B D₀ : ℝ}
     (hA : S.scalar s z ≤ A) (hAB : A < B) (hBy : B ≤ S.scalar s y)
     (hD₀ : 0 ≤ D₀) (hd : metricDistance (S.base.metric s) z y ≤ D₀) :
@@ -81,7 +81,7 @@ theorem exists_scalar_eq_of_metricDistance_le {M : Type u}
   obtain ⟨w, hw, hzw, hwy⟩ :=
     DifferentialGeometry.Geometry.Metric.exists_eq_of_le_of_le_of_metricDistance_le
       (S.base.metric s)
-      (DifferentialGeometry.RicciFlow.scalarSmoothOfSolution (I := I3) S s).continuous
+      (DifferentialGeometry.RicciFlow.scalarSmoothOfSolution (I := ThreeSpaceModel) S s).continuous
       hA hAB hBy hD₀ (by simpa only [metricDistance] using hd)
   exact ⟨w, hw, by simpa only [metricDistance] using hzw,
     by simpa only [metricDistance] using hwy⟩
@@ -124,7 +124,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     have h1 : A + 1 ≤ B := le_max_left _ _
     linarith
   choose i hi hdep hsca s hs z w y hz hw hy hzw hwy using hX
-  have smoothOne : ∀ n : ℕ, IsManifold I3 1 ((X n).term (i n)).M := fun n =>
+  have smoothOne : ∀ n : ℕ, IsManifold ThreeSpaceModel 1 ((X n).term (i n)).M := fun n =>
     inferInstance
   have hdepth_pos : ∀ n, 0 < (X n).depth (i n) := fun n => (X n).depth_pos (i n)
   have hdepth_buf : ∀ n, eps⁻¹ ≤ (X n).depth (i n) := fun n => (X n).depth_buffer (i n)
@@ -183,7 +183,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       Filter.atTop Filter.atTop := by
     refine Filter.tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     nlinarith [hsca n, hB3]
-  let termFn : ∀ n, PointedFlowData.{u, 0, 0} I3 (Dfun n) := fun n => {
+  let termFn : ∀ n, PointedFlowData.{u, 0, 0} ThreeSpaceModel (Dfun n) := fun n => {
     M := ((X n).term (i n)).M
     topology := ((X n).term (i n)).topology
     charted := ((X n).term (i n)).charted
@@ -399,10 +399,10 @@ theorem recenteredScalarBoundBeyondRadius_of_coneExclusion
     (hconstruction : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps →
       eps ≤ epsStar → ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         Nonempty (FiniteControlledRadius X) → Nonempty (RealizedFiniteHorn X.toFlowSequence))
-    (hcone : FiniteHornConeLimitProducer.{u} kappa sigma Phi) :
+    (hcone : FiniteHornConeLimitShell.{u} kappa sigma Phi) :
     RecenteredScalarBoundBeyondRadius.{u} kappa sigma Phi 1 :=
   recenteredScalarBoundBeyondRadius_of_boundedAtDistanceShell
-    (boundedAtDistance_of_curvatureEscapeRealization_of_finiteHornConstruction_of_coneLimitProducer
+    (boundedAtDistance_of_curvatureEscapeRealization_of_finiteHornConstruction_of_coneLimit
       hesc hconstruction hcone)
 
 theorem recentered_source_bound_of_boundedAtDistanceShell

@@ -15,13 +15,13 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_proper_neck_product_of_fresh_slabs_eq_on_first_slab
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] [CompactlyCoherentSpace M]
-    (g : SmoothRiemannianMetric I3 M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
     (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n))
     (hcompact : ∀ B : ℝ, IsCompact {x : M | metricScalarAt g x ≤ B})
-    (P : ℕ → PartialDiffeomorph IC I3 Cylinder M ∞)
-    (η : ℕ → Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
+    (P : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (η : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (P n).source)
     (hseam : ∀ n z, P (n + 1) (z, 0) = P n (η n z, 1))
     (hadjacent : ∀ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -34,12 +34,12 @@ theorem exists_proper_neck_product_of_fresh_slabs_eq_on_first_slab
       P n '' (univ ×ˢ Icc (0 : ℝ) 1))
  :
     ∃ Θ : Cylinder → M,
-      ContMDiffOn IC I3 ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+      ContMDiffOn CylinderModel ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
       (let U : TopologicalSpace.Opens Cylinder :=
         ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-       IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ z)) ∧
+       IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
       Θ '' (univ ×ˢ Ici (0 : ℝ)) = ⋃ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
       (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ (z, t) = P 0 (z, t)) ∧
       (∀ n : ℕ, Θ '' (univ ×ˢ Icc (n : ℝ) ((n : ℝ) + 1)) =
@@ -105,13 +105,13 @@ theorem exists_proper_neck_product_of_fresh_slabs_eq_on_first_slab
       (metricScalarAt g) hcompact _ hproper B⟩
 
 theorem exists_proper_neck_product_of_fresh_slabs
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] [CompactlyCoherentSpace M]
-    (g : SmoothRiemannianMetric I3 M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
     (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n))
     (hcompact : ∀ B : ℝ, IsCompact {x : M | metricScalarAt g x ≤ B})
-    (P : ℕ → PartialDiffeomorph IC I3 Cylinder M ∞)
-    (η : ℕ → Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
+    (P : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (η : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (P n).source)
     (hseam : ∀ n z, P (n + 1) (z, 0) = P n (η n z, 1))
     (hadjacent : ∀ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -124,12 +124,12 @@ theorem exists_proper_neck_product_of_fresh_slabs
       P n '' (univ ×ˢ Icc (0 : ℝ) 1))
  :
     ∃ Θ : Cylinder → M,
-      ContMDiffOn IC I3 ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+      ContMDiffOn CylinderModel ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
       (let U : TopologicalSpace.Opens Cylinder :=
         ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-       IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ z)) ∧
+       IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
       Θ '' (univ ×ˢ Ici (0 : ℝ)) = ⋃ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
       (∀ z, Θ (z, 0) = P 0 (z, 0)) ∧
       (∀ n : ℕ, Θ '' (univ ×ˢ Icc (n : ℝ) ((n : ℝ) + 1)) =
@@ -143,10 +143,10 @@ theorem exists_proper_neck_product_of_fresh_slabs
     fun z => hfirst z 0 ⟨le_rfl, zero_le_one⟩, hstrip, hscalar⟩
 
 theorem scalar_le_on_first_slab_of_neck_product
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p)
-    (P : PartialDiffeomorph IC I3 Cylinder M ∞) (Theta : Cylinder → M)
+    (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) (Theta : Cylinder → M)
     (hfirst : ∀ z t, t ∈ Icc (0 : ℝ) 1 → Theta (z, t) = P (z, t))
     (hcontrolled : P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) :
     ∀ z t, t ∈ Icc (0 : ℝ) 1 →
@@ -156,9 +156,9 @@ theorem scalar_le_on_first_slab_of_neck_product
   exact (nk.scalar_bounds_on_image_window (hcontrolled ⟨(z, t), ⟨mem_univ _, ht⟩, rfl⟩)).2
 
 theorem scalar_le_on_first_slab_of_original_base_bound
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
-    (nk : SpatialNeck g eps p) (P : PartialDiffeomorph IC I3 Cylinder M ∞)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+    (nk : SpatialNeck g eps p) (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     (Theta : Cylinder → M) (S : Set M) (hp : p ∈ S) (B : ℝ)
     (hB : ∀ x ∈ S, metricScalarAt g x ≤ B)
     (hfirst : ∀ z t, t ∈ Icc (0 : ℝ) 1 → Theta (z, t) = P (z, t))

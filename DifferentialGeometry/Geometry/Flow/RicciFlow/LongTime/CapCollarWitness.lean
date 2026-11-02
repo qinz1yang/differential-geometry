@@ -102,8 +102,8 @@ theorem exists_collarWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : 
     rw [localPullMetric_inner, scaleMetric_inner]
     exact S'.window_inner y v w
   obtain ⟨hRout, hjout⟩ := hjet S' hεjet h4m z (show ‖z.val‖ < Dw by linarith)
-  have hgradOut : ∀ w : TangentSpace I3 (S'.window z),
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (S'.window z) w)| ≤
+  have hgradOut : ∀ w : TangentSpace ThreeSpaceModel (S'.window z),
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (S'.window z) w)| ≤
         C2 * metricScalarAt E.outputMetric (S'.window z) *
           Real.sqrt (metricScalarAt E.outputMetric (S'.window z)) *
           Real.sqrt (E.outputMetric.inner (S'.window z) w w) := by
@@ -123,8 +123,8 @@ theorem exists_collarWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : 
       E.outputMetric) S'.window S'.window_isLocalDiffeomorph) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hg]
-    have hgradG' : ∀ v : TangentSpace I3 z,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt S'.witness.windowMetric) z v)| ≤
+    have hgradG' : ∀ v : TangentSpace ThreeSpaceModel z,
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt S'.witness.windowMetric) z v)| ≤
           C2 * metricScalarAt S'.witness.windowMetric z *
             Real.sqrt (metricScalarAt S'.witness.windowMetric z) *
             Real.sqrt (S'.witness.windowMetric.inner z v v) := by

@@ -21,8 +21,8 @@ open private RecordedNeckSphere RecordedNeckSphere.map RecordedNeckSphere.range_
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
 
 private theorem CapCore.exists_extension_of_spatial_neck_frontier
     {W : Set M} (cap : CapCore W)
@@ -32,7 +32,7 @@ private theorem CapCore.exists_extension_of_spatial_neck_frontier
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, 0}))
     (hneck : Nonempty (SpatialNeck g eps (old.map (old.center, a)))) :
     ∃ (V : Set M) (p : M) (nk : SpatialNeck g eps p)
-      (A : PartialDiffeomorph IC I3 Cylinder M ∞),
+      (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
       Nonempty (CapCore V) ∧ W ⊆ V ∧ closure (interior V) = V ∧
       frontier V = range (fun q : Sphere 2 => nk.map (q, 3)) ∧
       p ∈ frontier W ∧
@@ -46,7 +46,7 @@ private theorem CapCore.exists_extension_of_spatial_neck_frontier
   classical
   have hW := cap.closure_interior_carrier
   let sphere : RecordedNeckSphere g eps :=
-    RecordedNeckSphere.mk x old a ha (Diffeomorph.refl I2 (Sphere 2) ∞)
+    RecordedNeckSphere.mk x old a ha (Diffeomorph.refl SphereModel (Sphere 2) ∞)
   let S : NeckFrontierState g eps Unit :=
     NeckFrontierState.mk W cap.isCompact_carrier cap.nonempty_carrier hW Finset.univ
       (fun _ => sphere)
@@ -121,8 +121,8 @@ private structure CapNeckRegion where
 theorem exists_spatial_neck_cap_frontier_non_neck_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M]
-        (g : SmoothRiemannianMetric I3 M) (W : Set M),
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+        (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Set M),
         CapCore W →
         ∀ (x : M) (initial : SpatialNeck g eps x) (a : ℝ), |a| ≤ 4 →
           frontier W = range (fun q : Sphere 2 => initial.map (q, a)) →

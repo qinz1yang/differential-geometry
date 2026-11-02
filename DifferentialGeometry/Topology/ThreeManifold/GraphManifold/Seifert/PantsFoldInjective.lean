@@ -301,7 +301,7 @@ theorem foldMap_im_pos {z : ℂ} (hz : z ∈ triangleInterior) : 0 < (foldMap z)
     simpa using this
   by_cases hl : foldLens z
   · rw [foldMap_of_lens h0 hh hl, bridgeTwo_im, bridgeIm2]
-    exact mul_pos hz.2.2.2 (Real.sqrt_pos.2 (bridgeQ2_pos hy))
+    exact mul_pos hz.2.2.2 (Real.sqrt_pos.2 (bridgeTwoImagSq_pos hy))
   · rw [foldMap_of_not_lens h0 hh hl]
     exact cornerInf_im_pos hy hz.2.1 hz.2.2.1
 

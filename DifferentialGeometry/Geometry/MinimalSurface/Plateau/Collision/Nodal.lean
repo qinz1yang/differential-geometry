@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3C
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AModel
+import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalModel
 
 set_option autoImplicit false
 

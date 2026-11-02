@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.LocallyConvex.Separation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OldPortCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponentsEIM
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
 import DifferentialGeometry.Geometry.Collapse.LocalExport.Inhabitants.CircleChart
 
 set_option autoImplicit false

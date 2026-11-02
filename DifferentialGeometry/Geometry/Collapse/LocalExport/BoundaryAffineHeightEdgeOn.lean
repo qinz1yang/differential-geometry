@@ -26,7 +26,7 @@ theorem edge_value_of_split_of_centres_subset {θ ν Δ : ℝ} (hθ : 0 < θ) (h
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X},
-      LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁ U₂ →
+      LocalChartFamilyWithZeroModelsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁ U₂ →
       ∀ (E : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc Ue₁ Ue₂),
       E.centres ⊆ U₁ → σ⁻¹ ≤ Lmax → 3 * b ≤ σ → b * (2 * (20 * Δ + 1)) ≤ 1 → b < 1 / 1000000 →
       s < 1 / 1000000 → μ * Δ ≤ θ / 4 →
@@ -114,7 +114,7 @@ theorem exists_sign_raw_alignment {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
       letI := inducedMetricSpace ĝ
       ∀ (_ : CompleteSpace (W.pieceInterior ⊤)) (U₁ U₂ Ue₁ Ue₂ : Set (W.pieceInterior ⊤)),
       (∀ x ∈ U₁, ENNReal.ofReal 5 < distanceToBoundary W g x) →
-      LocalPacketsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      LocalChartFamilyWithZeroModelsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁ U₂ →
       ∀ (E : EdgeFamilyOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) β Δ σc μ b s b' s' ε γc βc Ue₁ Ue₂),
@@ -171,8 +171,8 @@ theorem exists_sign_raw_alignment {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
   obtain ⟨t₀, f, hf⟩ := hKL
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (hEU hj)
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
-  obtain ⟨-, hdistC⟩ := consumer_domain_completion W g ĝ heq ρ hρ hη0 hbcp hn j hj5
-  obtain ⟨himgC, -⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := η⁻¹ / 4)
+  obtain ⟨-, hdistC⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ hη0 hbcp hn j hj5
+  obtain ⟨himgC, -⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ (C := η⁻¹ / 4)
     (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC

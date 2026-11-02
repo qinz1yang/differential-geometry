@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ObstructionOfIncompressible
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWGlueWA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyBarrierHbDegDV
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierDegree
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -22,7 +22,7 @@ section Top
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem false_of_top_routeW_WA' {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
+theorem no_prescribedCuspMeridianTop_of_comparison_and_eventTransport {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (M : PrescribedCuspMeridianTop cores)
     (hcmp : ∀ (t₀ : ℝ)
       (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
@@ -199,7 +199,7 @@ end Top
 
 section Main
 
-theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA'
+theorem hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -314,9 +314,9 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA'
   hasAttainedExteriorAreaObstructionAfter_of_injective F (L.decomposition j C) fun s x => by
     by_contra hcomp
     obtain ⟨M⟩ := exists_primitive_meridian_top K hK δ ⟨H⟩ hdec L j hj C s x hcomp
-    exact false_of_top_routeW_WA' H M hcmp (hbarW M) (hrightE M) (hleftE M)
+    exact no_prescribedCuspMeridianTop_of_comparison_and_eventTransport H M hcmp (hbarW M) (hrightE M) (hleftE M)
 
-theorem hasExteriorAreaObstructionAfter_of_routeW_WA'
+theorem hasExteriorAreaObstructionAfter_of_comparison_and_eventTransport
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -428,7 +428,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA'
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation s).inner p w w) :
     hasExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  (hasAttainedExteriorAreaObstructionAfter_of_routeW_WA' K hK δ H hdec L j hj C hcmp hbarW
+  (hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport K hK δ H hdec L j hj C hcmp hbarW
     hrightE hleftE).toObstruction
 
 end Main

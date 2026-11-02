@@ -125,7 +125,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 @[simp] theorem harmonicMapFlowUnknown_zero
     (q : SmoothRiemannianMetric I M) (x : M) :
     harmonicMapFlowUnknown (I := I) q (0 : SmoothCcTensor q 0 1) x = 0 := by
-  change harmonicMapFlowUnknownLM (I := I) q x 0 = 0
+  change harmonicMapFlowUnknownLinearMap (I := I) q x 0 = 0
   exact map_zero _
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -223,13 +223,13 @@ theorem harmonicMapFlowSpectralLaunch_contMDiff
   refine hsum.congr (fun p => ?_)
   simp only [harmonicMapFlowSpectralLaunch, harmonicMapFlowSpectralInclusion_apply]
   apply congrArg (TotalSpace.mk' E p.2)
-  change harmonicMapFlowUnknownLM (I := I) q p.2
+  change harmonicMapFlowUnknownLinearMap (I := I) q p.2
       (∑ j : {i // i ∈ S},
         p.1 j • eigenvectorSmooth (I := I) (M := M) q 0 1 j.1) = _
   rw [map_sum]
   apply Finset.sum_congr rfl
   intro j _
-  rw [map_smul, harmonicMapFlowUnknownLM_apply]
+  rw [map_smul, harmonicMapFlowUnknownLinearMap_apply]
 
 omit [BoundarylessManifold I M] [ConnectedSpace M] in
 theorem harmonicMapFlowSpectralChart

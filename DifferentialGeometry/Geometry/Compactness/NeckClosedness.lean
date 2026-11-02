@@ -22,7 +22,7 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} I3} {L : PointedRiemannianManifold.{u, 0, 0} I3}
+variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
   {f : ℕ → ℕ} {F : PointedRiemannianConvergenceMaps X L f}
 
 private theorem endpoint_midpoint_bounds {r rho : ℝ} (hr : 0 < r) (hrho : r < rho) :

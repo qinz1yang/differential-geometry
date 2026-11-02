@@ -12,8 +12,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+  [IsManifold ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 theorem SpatialNeck.closed_unit_band_subset_interior_of_frontier_level_two
     (nk : SpatialNeck g eps p) {K : Set M} {b : ℝ} (hb : b = -2 ∨ b = 2)

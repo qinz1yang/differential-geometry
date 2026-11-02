@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarBound
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -21,7 +21,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
-theorem hBCDE_of_localBCD_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem terminalScalarBound_of_localScalarBound_and_seedVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f : ℝ}
     {Aseed : ℝ}
     (hlocBCD :
@@ -178,7 +178,7 @@ theorem hBCDE_of_localBCD_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (div_lt_div_iff_of_pos_right hsq).mpr
     (lt_of_le_of_lt (le_abs_self _) (lt_add_one _))
 
-theorem hfootE_of_terminalBCD_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_bufferedFootprintData_of_terminalScalarBound_and_seedVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     {Aseed : ℝ}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
@@ -283,10 +283,10 @@ theorem hfootE_of_terminalBCD_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
   filter_upwards [hB] with k hk
   intro p' q hq hcross
   have hRq : R k = metricScalarAt ((Kh k).event (i k)).outputMetric q :=
-    (hRdef k).trans ((Kh k).scalar_eq_of_heq_P6PF (i k) (hi k) hq)
+    (hRdef k).trans ((Kh k).metricScalarAt_eq_of_heq_stage (i k) (hi k) hq)
   obtain ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩ := hk p' q hq hcross
   rw [hRq] at hR'
-  exact (Kh k).footprintData_of_terminalBCD (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
+  exact (Kh k).nonempty_bufferedFootprintData_of_terminal_scalar_bound (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (lt_of_lt_of_eq (hRpos k) hRq) ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩
 
 theorem hfootE_of_localSupplies_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -683,7 +683,7 @@ theorem hfootE_of_localSupplies_seedVol {P : OrientedThreeStage.{u}} {g : P.Metr
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk) := by
-  obtain ⟨QA, hQA, hloc⟩ := hlocBCD_of_localSupplies
+  obtain ⟨QA, hQA, hloc⟩ := local_terminal_scalar_bound_of_local_margins
     (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (Aseed := Aseed) (κ := κ) (Cg := Cg) (Cder := Cder) (Cgrad := Cgrad) (phi := phi)
     hεle hκ hphi hmargin hrecords hpinch hderivL hgradL hkappaL
@@ -698,8 +698,8 @@ theorem hfootE_of_localSupplies_seedVol {P : OrientedThreeStage.{u}} {g : P.Metr
   obtain ⟨pp, Rc, hδ, hsc⟩ := hs
   have hsq : 0 < Real.sqrt (R k) := Real.sqrt_pos.mpr (hRpos k)
   have hRq : R k = metricScalarAt ((Kh k).event (i k)).outputMetric q :=
-    (hRdef k).trans ((Kh k).scalar_eq_of_heq_P6PF (i k) (hi k) hq)
-  refine (Kh k).footprintData_of_terminalBCD (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
+    (hRdef k).trans ((Kh k).metricScalarAt_eq_of_heq_stage (i k) (hi k) hq)
+  refine (Kh k).nonempty_bufferedFootprintData_of_terminal_scalar_bound (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (lt_of_lt_of_eq (hRpos k) hRq)
     ⟨pp, Rc, QA * R k,
       (|17 / 16 * (8 * C1f + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt C2f)| + 1) / Real.sqrt (R k),
@@ -708,7 +708,7 @@ theorem hfootE_of_localSupplies_seedVol {P : OrientedThreeStage.{u}} {g : P.Metr
   exact (div_lt_div_iff_of_pos_right hsq).mpr
     (lt_of_le_of_lt (le_abs_self _) (lt_add_one _))
 
-theorem hfootEA_of_localSupplies_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_bufferedFootprintData_of_localSupplies_and_seedVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m : ℝ} {kk : ℕ}
     (hεle : ε ≤ coneAccuracy) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
@@ -1108,7 +1108,7 @@ theorem hfootEA_of_localSupplies_seedVol {P : OrientedThreeStage.{u}} {g : P.Met
   exact hfootE_of_localSupplies_seedVol hεle hκ hphi hmargin hrecords hpinch hderivL hgradL
     hk hscaleSep hε0 hε hC1f hC2f hm0 hm1 hkk
 
-theorem hfootESV_of_hfootE {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_bufferedFootprintData_with_seedVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hfootE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),

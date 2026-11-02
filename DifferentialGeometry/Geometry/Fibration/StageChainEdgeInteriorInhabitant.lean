@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInteriorApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainZeroExclusionM1Inhabitant
+import DifferentialGeometry.Geometry.Fibration.DihedralZeroExclusion
 
 set_option autoImplicit false
 
@@ -20,15 +20,15 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace
 
-theorem exists_gaf02ChainEJA_rowsZe_gc_dihedralTiny (Kj : ℕ) (L' : ℝ) :
+theorem exists_dihedralTiny_chain_with_gamma_bounds (Kj : ℕ) (L' : ℝ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainEJA
+      (C : StageChainWithAdjustmentBound
         (dihedralRowZe β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
         Kj Ξ Γ S eg c cw (1 / 100000)),
       0 < β₂ ∧ β₂ < 1 / 1000000 ∧ L' ≤ Lmax ∧ 0 < γc ∧ γc ≤ 1 / 100 ∧
       C.x₀ = dihedralTinyBase := by
   obtain ⟨θ, Ξ, c, Γ, S, eg, cw, hj, -, -, -, σ, η₂, γ₀, ηc, θt, hσ, -, hη₂, hγ₀, -, hηc, hθt,
-    -, hrow⟩ := chainEJA_row Kj (ν := 1 / 20) (cadj := 1 / 100000) (by norm_num)
+    -, hrow⟩ := exists_chain_parameters_of_nu Kj (ν := 1 / 20) (cadj := 1 / 100000) (by norm_num)
       (by norm_num) (by norm_num)
   obtain ⟨-, -, -, -, -, -, -, heg0, -⟩ := hj 0
   obtain ⟨-, -, -, -, -, -, -, heg1, -⟩ := hj 1
@@ -100,62 +100,62 @@ theorem exists_gaf02ChainEJA_rowsZe_gc_dihedralTiny (Kj : ℕ) (L' : ℝ) :
 section Generic
 
 variable {β₂ γc Lmax σs ζ : ℝ}
-  (PZ : ChartPacketsWithZeroSublevelTypes dihedralZeroSource dihedralTinyMetric dihedralTiny_hmetric
+  (PZ : LocalChartFamilyWithZeroSublevelTypes dihedralZeroSource dihedralTinyMetric dihedralTiny_hmetric
     dihedralTinyRho dihedralTinyRho_pos 0 (dihedralTinyRowBeta β₂) 1200 σs 0 0 0 0 0 0 0
     0 γc 0 Lmax 0 0 (1 / 2) 0 (1 / 1000) (1600 * (1000000 * 1200)) (1600 * (1000000 * 1200)) 0 ζ 0
     dihedralTinyOrientation)
 
 theorem edge_interior_dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-    (C : Gaf02ChainEJA PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw
+    (C : StageChainWithAdjustmentBound PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw
       (1 / 100000)) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) :
-    interior ({x | (gafStageQ PZ.toLocalChartPackets.toLocalChartFamily
-          PZ.toLocalChartPackets.zero 1).starProjection (C.toChain.E x) ∈
+    interior ({x | (gafStageQ PZ.toLocalChartAtlas.toLocalChartFamily
+          PZ.toLocalChartAtlas.zero 1).starProjection (C.toChain.E x) ∈
             C.toChain.finalBase 1 ∧
-        ∃ k : PZ.toLocalChartPackets.edge.finite_centres.toFinset,
-          9 / 10 * dihedralTinyRho k.1 < blockMarkerCLM (V := fun _ : CGPTag
-              PZ.toLocalChartPackets.toLocalChartFamily PZ.toLocalChartPackets.zero => ℝ²)
-            (.inr (.inr (.inl k))) ((gafStageQ PZ.toLocalChartPackets.toLocalChartFamily
-              PZ.toLocalChartPackets.zero 1).starProjection (C.toChain.E x)) ∧
-          ‖blockVectorCLM (V := fun _ : CGPTag PZ.toLocalChartPackets.toLocalChartFamily
-              PZ.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k)))
-            ((gafStageQ PZ.toLocalChartPackets.toLocalChartFamily
-              PZ.toLocalChartPackets.zero 1).starProjection (C.toChain.E x))‖ <
-          4 * 1200 * blockMarkerCLM (V := fun _ : CGPTag PZ.toLocalChartPackets.toLocalChartFamily
-              PZ.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k)))
-            ((gafStageQ PZ.toLocalChartPackets.toLocalChartFamily
-              PZ.toLocalChartPackets.zero 1).starProjection (C.toChain.E x))} ∩
+        ∃ k : PZ.toLocalChartAtlas.edge.finite_centres.toFinset,
+          9 / 10 * dihedralTinyRho k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex
+              PZ.toLocalChartAtlas.toLocalChartFamily PZ.toLocalChartAtlas.zero => ℝ²)
+            (.inr (.inr (.inl k))) ((gafStageQ PZ.toLocalChartAtlas.toLocalChartFamily
+              PZ.toLocalChartAtlas.zero 1).starProjection (C.toChain.E x)) ∧
+          ‖blockVectorCLM (V := fun _ : GlobalBlockIndex PZ.toLocalChartAtlas.toLocalChartFamily
+              PZ.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k)))
+            ((gafStageQ PZ.toLocalChartAtlas.toLocalChartFamily
+              PZ.toLocalChartAtlas.zero 1).starProjection (C.toChain.E x))‖ <
+          4 * 1200 * blockMarkerCLM (V := fun _ : GlobalBlockIndex PZ.toLocalChartAtlas.toLocalChartFamily
+              PZ.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k)))
+            ((gafStageQ PZ.toLocalChartAtlas.toLocalChartFamily
+              PZ.toLocalChartAtlas.zero 1).starProjection (C.toChain.E x))} ∩
       ({p | PZ.edge.smoothing p / dihedralTinyRho p ≤ 7 / 20 * 1200} ∪
         {p | 0 < C.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-          PZ.toLocalChartPackets.toLocalChartFamily PZ.toLocalChartPackets.zero (C.toChain.E p)) /
+          PZ.toLocalChartAtlas.toLocalChartFamily PZ.toLocalChartAtlas.zero (C.toChain.E p)) /
             C.toChain.scale p ≤ 4 * 1200})) =
-    {x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector PZ.toLocalChartPackets.toLocalChartFamily
-        PZ.toLocalChartPackets.zero (C.toChain.E x)) / C.toChain.scale x < 4 * 1200} ∩
-      {x | ∃ k : PZ.toLocalChartPackets.edge.finite_centres.toFinset,
-        blockMarkerCLM (V := fun _ : CGPTag PZ.toLocalChartPackets.toLocalChartFamily
-            PZ.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (C.toChain.E x) =
+    {x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector PZ.toLocalChartAtlas.toLocalChartFamily
+        PZ.toLocalChartAtlas.zero (C.toChain.E x)) / C.toChain.scale x < 4 * 1200} ∩
+      {x | ∃ k : PZ.toLocalChartAtlas.edge.finite_centres.toFinset,
+        blockMarkerCLM (V := fun _ : GlobalBlockIndex PZ.toLocalChartAtlas.toLocalChartFamily
+            PZ.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (C.toChain.E x) =
           dihedralTinyRho k.1 ∧
-        ‖blockVectorCLM (V := fun _ : CGPTag PZ.toLocalChartPackets.toLocalChartFamily
-            PZ.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (C.toChain.E x)‖ <
+        ‖blockVectorCLM (V := fun _ : GlobalBlockIndex PZ.toLocalChartAtlas.toLocalChartFamily
+            PZ.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (C.toChain.E x)‖ <
           4 * 1200 * dihedralTinyRho k.1} := by
   have hΔ : (2 : ℝ) ≤ 1200 := by norm_num
   have hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * 0 * 1200 <
       (1 : ℝ) / 1000000 := by rw [mul_zero, zero_mul]; norm_num
   have hε : (0 : ℝ) < 1 := by norm_num
   have hβ : (0 : ℝ) ≤ 1 / 100000 := by norm_num
-  exact interior_edgeBase_eq (P := PZ) C.toGaf02ChainE hΔ C.c_lt_adj hϑ le_rfl hε hγc hγc1
+  exact interior_edgeBase_eq (P := PZ) C.toStageChainWithPlanes hΔ C.c_lt_adj hϑ le_rfl hε hγc hγc1
     hβ
 
 end Generic
 
 theorem exists_edge_interior_dihedralTiny (Kj : ℕ) (L' : ℝ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainEJA
+      (C : StageChainWithAdjustmentBound
         (dihedralRowZe β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
         Kj Ξ Γ S eg c cw (1 / 100000)),
       0 < β₂ ∧ β₂ < 1 / 1000000 ∧ L' ≤ Lmax ∧ 0 < γc ∧ γc ≤ 1 / 100 ∧
       (dihedralRowZe β₂ γc Lmax σs ζ h).edge.centres = ∅ ∧ C.x₀ = dihedralTinyBase := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, hβ₂1, hL, hγc, hγc1, hC⟩ :=
-    exists_gaf02ChainEJA_rowsZe_gc_dihedralTiny Kj L'
+    exists_dihedralTiny_chain_with_gamma_bounds Kj L'
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, hβ₂1, hL, hγc, hγc1, rfl, hC⟩
 
 end DifferentialGeometry.Geometry.Collapse

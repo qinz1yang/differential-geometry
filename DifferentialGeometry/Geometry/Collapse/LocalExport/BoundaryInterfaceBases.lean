@@ -33,18 +33,18 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
-def stageMap (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) (st : Fin 3) :
-    W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
+def stageMap (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ) (st : Fin 3) :
+    W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
   fun p => Φ.stageProj st (C.E p)
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
-structure BoundaryGaf02Bases (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) : Type where
+structure BoundaryStageBases (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ) : Type where
   source : Fin 3 → Set W.Carrier
   isOpen_source : ∀ st, st ≠ 1 → IsOpen (source st)
-  base : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+  base : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
   image_eq : ∀ st, C.stageMap st '' source st = base st
   circle_source_eq : source 0 = C.stageMap 0 ⁻¹' base 0
   edge_source_eq : source 1 = C.stageMap 1 ⁻¹' base 1 ∩ {p | C.heightRatio p ≤ 4 * Δ}
@@ -83,28 +83,28 @@ structure BoundaryGaf02Bases (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bde
   proper : ∀ st, ∀ Kc ⊆ base st, IsCompact Kc → IsCompact (source st ∩ C.stageMap st ⁻¹' Kc)
   rank_eq : ∀ st, ∀ p ∈ source st, Module.finrank ℝ (LinearMap.range
     ((mvfderiv W.model (C.stageMap st) p :
-        TangentSpace W.model p →L[ℝ] BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
-      TangentSpace W.model p →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) =
+        TangentSpace W.model p →L[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
+      TangentSpace W.model p →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) =
     gafStageDim st
-  base_subset_zeroSet : ∀ st (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
+  base_subset_zeroSet : ∀ st (O : CloudManifold (gafStageDim st) Kj (Ξ st) (cw st)
       (Φ.stageCloud st) (Φ.stageCloudEnlarged st) (D.stageRadius st (Sg st)) (D.stagePlane st)),
     C.slot st = .active O →
-      base st ⊆ cfs15ZeroSet (Ξ st) (D.stageRadius st (Sg st)) (D.stagePlane st) O.hI
+      base st ⊆ cloudZeroSet (Ξ st) (D.stageRadius st (Sg st)) (D.stagePlane st) O.hI
   inactive_empty : ∀ st (hc : Φ.stageCore st = ∅) (he : Φ.stageEnlargement st = ∅),
     C.slot st = .inactive hc he → source st = ∅ ∧ base st = ∅
 
-namespace BoundaryGaf02Bases
+namespace BoundaryStageBases
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
 
-def fibre (Bs : BoundaryGaf02Bases C) (st : Fin 3)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) : Set W.Carrier :=
+def fibre (Bs : BoundaryStageBases C) (st : Fin 3)
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) : Set W.Carrier :=
   Bs.source st ∩ C.stageMap st ⁻¹' {y}
 
-end BoundaryGaf02Bases
+end BoundaryStageBases
 
-structure BoundaryWholeFiberSpec (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-    (Bs : BoundaryGaf02Bases C) : Prop where
+structure BoundaryWholeFiberSpec (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
+    (Bs : BoundaryStageBases C) : Prop where
   circle_fibre : ∀ y ∈ Bs.base 0, Nonempty (Bs.fibre 0 y ≃ₜ Circle)
   slim_fibre : ∀ y ∈ Bs.base 2, Nonempty (Bs.fibre 2 y ≃ₜ Circle × Circle)
   edge_fibre : ∀ y ∈ Bs.base 1, ∃ ed : Bs.fibre 1 y ≃ₜ ClosedCell 2,
@@ -112,7 +112,7 @@ structure BoundaryWholeFiberSpec (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut
       Bs.fibre 1 y ∩ {p | C.heightRatio p = 4 * Δ}
   source_buffered : ∀ st, Bs.source st ⊆ {p | ENNReal.ofReal 10 < distanceToBoundary W g p}
 
-structure BoundaryInitialCoresSpec (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) :
+structure BoundaryInitialCoresSpec (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ) :
     Type where
   count : ℕ
   core : Fin count → Set W.Carrier
@@ -148,7 +148,7 @@ structure BoundaryInitialCoresSpec (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bc
 
 namespace BoundaryInitialCoresSpec
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
 
 def union (ZC : BoundaryInitialCoresSpec C) : Set W.Carrier :=
   ⋃ k, ZC.core k

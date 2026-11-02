@@ -13,7 +13,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section CylinderReparametrization
 
-def cylinderAxialReflection : PartialDiffeomorph IC IC Cylinder Cylinder ∞ where
+def cylinderAxialReflection : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ where
   toPartialEquiv :=
     { toFun := fun y : Cylinder => (y.1, -y.2)
       invFun := fun y : Cylinder => (y.1, -y.2)
@@ -43,12 +43,12 @@ theorem cylinderAxialReflection_axial_fderiv (z : Cylinder) :
   rw [h]
   simp
 
-def cylinderAxialReflectionTangent (y : Cylinder) (v : TangentSpace IC y) :
-    TangentSpace IC (cylinderAxialReflection y) :=
+def cylinderAxialReflectionTangent (y : Cylinder) (v : TangentSpace CylinderModel y) :
+    TangentSpace CylinderModel (cylinderAxialReflection y) :=
   (v.1, -v.2)
 
 theorem CylinderReference.inner_axialReflection (h : CylinderReference) {s : ℝ} (hs : s ≤ 0)
-    (y : Cylinder) (v w : TangentSpace IC y) :
+    (y : Cylinder) (v w : TangentSpace CylinderModel y) :
     (h.metric s).inner (cylinderAxialReflection y)
         (cylinderAxialReflectionTangent y v) (cylinderAxialReflectionTangent y w) =
       (h.metric s).inner y v w := by
@@ -56,7 +56,7 @@ theorem CylinderReference.inner_axialReflection (h : CylinderReference) {s : ℝ
   simp only [cylinderAxialReflection_apply, cylinderAxialReflectionTangent, neg_mul_neg]
   ac_rfl
 
-def cylinderAxialShift (c : ℝ) : PartialDiffeomorph IC IC Cylinder Cylinder ∞ where
+def cylinderAxialShift (c : ℝ) : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ where
   toPartialEquiv :=
     { toFun := fun y : Cylinder => (y.1, y.2 + c)
       invFun := fun y : Cylinder => (y.1, y.2 - c)
@@ -107,19 +107,19 @@ end Composition
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {eps t : ℝ} {x : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.transition_eq_symm_of_map_eq_trans {nk₀ nk₁ : StrongNeck S eps x t}
-    {ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞} (h : nk₁.map = ψ.trans nk₀.map) :
+    {ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞} (h : nk₁.map = ψ.trans nk₀.map) :
     ∀ y ∈ nk₀.map.source, nk₁.map.symm (nk₀.map y) = ψ.symm y := by
   intro y hy
   rw [h, PartialDiffeomorph.trans_symm_apply ψ nk₀.map hy]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.transition_axial_fderiv_eq_of_map_eq_trans {nk₀ nk₁ : StrongNeck S eps x t}
-    {ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞} (h : nk₁.map = ψ.trans nk₀.map)
+    {ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞} (h : nk₁.map = ψ.trans nk₀.map)
     {z : Cylinder} (hz : z ∈ nk₀.map.source) :
     fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 =
       fderiv ℝ (fun a : ℝ => (ψ.symm (z.1, a)).2) z.2 1 := by

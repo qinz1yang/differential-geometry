@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEGaf07Circle
+import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
 import DifferentialGeometry.Geometry.Fibration.StageChainZeroFaces
 
@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 theorem frontier_disjoint_iUnion {Y ι : Type*} [TopologicalSpace Y] [Finite ι]
     (Zs : ι → Set Y) (hcl : ∀ i, IsClosed (Zs i))
@@ -64,9 +64,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem Gaf02ChainE.face_saturated
+theorem StageChainWithPlanes.face_saturated
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} {Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw} (hεr : εr < 1 / 2) (st : Fin 3)
+      V vs ζ Λz} {Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw} (hεr : εr < 1 / 2) (st : Fin 3)
     {k : P.zero.finite_centres.toFinset} {p q : X}
     (hpq : (gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.E p) =
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.E q)) :
@@ -75,23 +75,23 @@ theorem Gaf02ChainE.face_saturated
   rw [(Ĉ.zeroDomain_isCompact_and_defined hεr k).2.2.1]
   exact (Ĉ.toChain.zero_face_saturated st k hpq).2.1
 
-theorem Gaf02ChainE.whole_fibre
+theorem StageChainWithPlanes.whole_fibre
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) (st : Fin 3)
+      V vs ζ Λz} (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) (st : Fin 3)
     (k : P.zero.finite_centres.toFinset) {p : X}
     (hp : p ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)) :
     (fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.E q)) ⁻¹'
         {(gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.E p)} ⊆
       frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) := fun _ hq =>
-  (Collapse.Gaf02ChainE.face_saturated (Ĉ := Ĉ) (k := k) hεr st
+  (Collapse.StageChainWithPlanes.face_saturated (Ĉ := Ĉ) (k := k) hεr st
     (show _ = _ from hq.symm)).mp hp
 
-theorem Gaf02ChainEJA.circle_fibre {cadj : ℝ}
+theorem StageChainWithAdjustmentBound.circle_fibre {cadj : ℝ}
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hβ : β 2 ≤ 1 / 10000000)
+      V vs ζ Λz} (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (hβ : β 2 ≤ 1 / 10000000)
     (hd : γ + β 2 < 1 / 10) (hεr : εr < 1 / 2)
-    {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hw : w ∈ C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets) :
+    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    (hw : w ∈ C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas) :
     ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ⊆
         interior (⋃ k : P.zero.finite_centres.toFinset,
           zspDomain P.toLocalChartFamily P.zero k C.E) ∨
@@ -105,14 +105,14 @@ theorem Gaf02ChainEJA.circle_fibre {cadj : ℝ}
           frontier (zspDomain P.toLocalChartFamily P.zero k C.E) := by
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
       IsClosed (zspDomain P.toLocalChartFamily P.zero k C.E) := fun k =>
-    (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).1.isClosed
+    (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed
   obtain ⟨hfrk, hfrU⟩ := frontier_disjoint_iUnion
     (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k C.E)
-    hclk (fun k k' hkk => C.toGaf02ChainE.disjoint hεr hkk)
+    hclk (fun k k' hkk => C.toStageChainWithPlanes.disjoint hεr hkk)
   obtain ⟨i, hi⟩ := mem_iUnion.mp hw.2
   have hcon : IsConnected
       ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w}) :=
-    (Gaf02ChainE.circle_whole_fibre C.toGaf02ChainE C.c_two_lt hβ hd w hw.1 i hi.1
+    (StageChainWithPlanes.circle_whole_fibre C.toStageChainWithPlanes C.c_two_lt hβ hd w hw.1 i hi.1
         hi.2).2.2.2
   have hsat : ∀ k : P.zero.finite_centres.toFinset,
       ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' {w} ∩
@@ -123,7 +123,7 @@ theorem Gaf02ChainEJA.circle_fibre {cadj : ℝ}
     have hpq : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) =
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E q) :=
       (show _ = w from hpF).trans (show _ = w from hq).symm
-    exact (Gaf02ChainE.face_saturated (Ĉ := C.toGaf02ChainE) (k := k) hεr 0
+    exact (StageChainWithPlanes.face_saturated (Ĉ := C.toStageChainWithPlanes) (k := k) hεr 0
       hpq).mp hp
   refine ⟨?_, hsat⟩
   by_cases hmeet : ∃ k : P.zero.finite_centres.toFinset,
@@ -155,12 +155,12 @@ theorem Gaf02ChainEJA.circle_fibre {cadj : ℝ}
     · exact Or.inl h
     · exact Or.inr (h.trans (compl_subset_compl.mpr interior_subset_closure))
 
-theorem Gaf02ChainEJA.circle_saturated {cadj : ℝ}
+theorem StageChainWithAdjustmentBound.circle_saturated {cadj : ℝ}
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hβ : β 2 ≤ 1 / 10000000)
+      V vs ζ Λz} (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (hβ : β 2 ≤ 1 / 10000000)
     (hd : γ + β 2 < 1 / 10) (hεr : εr < 1 / 2) :
     (∀ p q : X, (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) p ∈
-        (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets) → (fun p =>
+        (C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas) → (fun p =>
             (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) p = (fun p =>
                 (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) q →
       (p ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
@@ -170,26 +170,26 @@ theorem Gaf02ChainEJA.circle_saturated {cadj : ℝ}
     (interior (⋃ k : P.zero.finite_centres.toFinset,
         zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ ∩ (fun p => (gafStageQ
             P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' (C.toChain.finalBase 0
-                ∩ gaf07CircleRatio P.toLocalChartPackets) =
+                ∩ circleRatio P.toLocalChartAtlas) =
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹'
-          (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets) ∩ (fun p =>
+          (C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas) ∩ (fun p =>
               (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹' ((fun p =>
                   (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) '' ((interior
                       (⋃ k : P.zero.finite_centres.toFinset,
                           zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ ∩ (fun p =>
                               (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p))
-                                  ⁻¹' (C.toChain.finalBase 0 ∩ gaf07CircleRatio
-                                      P.toLocalChartPackets))) ∧
+                                  ⁻¹' (C.toChain.finalBase 0 ∩ circleRatio
+                                      P.toLocalChartAtlas))) ∧
     IsClosed ((↑) ⁻¹' ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p))
         '' ((interior (⋃ k : P.zero.finite_centres.toFinset,
             zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ ∩ (fun p => (gafStageQ
                 P.toLocalChartFamily P.zero 0).starProjection (C.E p)) ⁻¹'
-                    (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets))) :
-                        Set ↥(C.toChain.finalBase 0 ∩ gaf07CircleRatio
-                            P.toLocalChartPackets)) := by
+                    (C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas))) :
+                        Set ↥(C.toChain.finalBase 0 ∩ circleRatio
+                            P.toLocalChartAtlas)) := by
   have hsat : ∀ p q : X,
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) p ∈
-          (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets) → (fun p =>
+          (C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas) → (fun p =>
               (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) p = (fun p =>
                   (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p)) q →
       (p ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
@@ -211,10 +211,10 @@ theorem Gaf02ChainEJA.circle_saturated {cadj : ℝ}
       exact ⟨hpX, p, ⟨hp, hpX⟩, rfl⟩
     · rintro ⟨hpX, q, ⟨hq, hqX⟩, hqp⟩
       exact ⟨(hsat q p hqX hqp).mp hq, hpX⟩
-  · have hprop := (C.toChain.proper 0 (C.toChain.finalBase 0 ∩ gaf07CircleRatio
-      P.toLocalChartPackets)).1
+  · have hprop := (C.toChain.proper 0 (C.toChain.finalBase 0 ∩ circleRatio
+      P.toLocalChartAtlas)).1
     have hcl : IsClosed {x : (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
-        (C.E p)) ⁻¹' (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets) | (x
+        (C.E p)) ⁻¹' (C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas) | (x
             : X) ∈ (interior (⋃ k : P.zero.finite_centres.toFinset,
                 zspDomain P.toLocalChartFamily P.zero k C.E))ᶜ} :=
       isOpen_interior.isClosed_compl.preimage continuous_subtype_val
@@ -226,10 +226,10 @@ theorem Gaf02ChainEJA.circle_saturated {cadj : ℝ}
     · rintro ⟨⟨p, hpX⟩, hp, hpw⟩
       exact ⟨p, ⟨hp, hpX⟩, congrArg Subtype.val hpw⟩
 
-theorem Gaf02ChainE.closed_zero_component {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem StageChainWithPlanes.closed_zero_component {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    {Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw}
+    {Ĉ : StageChainWithPlanes P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw}
     (hεr : εr < 1 / 2) {k : P.zero.finite_centres.toFinset} :
     frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) = ∅ ↔
       zspDomain P.toLocalChartFamily P.zero k Ĉ.E = univ := by

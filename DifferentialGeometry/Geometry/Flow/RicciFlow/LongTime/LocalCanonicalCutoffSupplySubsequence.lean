@@ -21,7 +21,7 @@ universe u
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
-def hgapJF_locC
+def localCanonicalCutoffSupplyAlongSubsequences
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) : Prop :=
@@ -272,7 +272,7 @@ def hgapJF_locC
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-def hgapJF8_locC
+def localCanonicalCutoffSupplyAlongSubsequencesWithSpatialCeilings
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (η₁ C1₁ C2₁ : ℝ) (Ctime₁ : ℝ≥0)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
@@ -523,12 +523,12 @@ def hgapJF8_locC
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-theorem hgapJF_locC_of_loc
+theorem local_canonical_cutoff_supply_along_subsequences_of_local_canonical_cutoff_supply
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (T₀ Qt : ℕ → ℝ)
-    (h : hgapJF_loc F q ε C1 C2 Ctime T₀ Qt) :
-    hgapJF_locC F q ε C1 C2 Ctime T₀ Qt := by
+    (h : localCanonicalCutoffSupply F q ε C1 C2 Ctime T₀ Qt) :
+    localCanonicalCutoffSupplyAlongSubsequences F q ε C1 C2 Ctime T₀ Qt := by
   intro A _h0 ind Ho Tno pTo r hr _h1 _h2 _h3 _h4 c hc K Kh Tn pT aSeed haT _h5 _h6 _h7 _h8
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24
@@ -543,12 +543,12 @@ theorem hgapJF_locC_of_loc
   intro c18 φ hφ D T Kc hD hT _ _
   exact Filter.Eventually.filter_mono hφ.tendsto_atTop (c18 D T hD hT)
 
-theorem hgapJF8_locC_of_loc
+theorem local_canonical_cutoff_supply_along_subsequences_with_spatial_ceilings_of_local_canonical_cutoff_supply_with_spatial_ceilings
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (η₁ C1₁ C2₁ : ℝ) (Ctime₁ : ℝ≥0)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ)
-    (h : hgapJF8_loc F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt) :
-    hgapJF8_locC F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
+    (h : localCanonicalCutoffSupplyWithSpatialCeilings F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt) :
+    localCanonicalCutoffSupplyAlongSubsequencesWithSpatialCeilings F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
   intro A _h0 ind Ho Tno pTo r hr _h1 _h2 _h3 _h4 c hc K Kh Tn pT aSeed haT _h5 _h6 _h7 _h8
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24

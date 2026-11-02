@@ -67,7 +67,7 @@ end Contract
 
 section Payment
 
-theorem kswHU_of_pickedCenter {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ} {Cgrad : ℝ≥0}
+theorem canonical_witness_and_scalar_differential_bound_and_volume_lower_bound_of_pickedCenter {Dw Dd Rad Tc θ₀ Rn Cg ρ κ ε C1 C2 : ℝ} {Cgrad : ℝ≥0}
     {K : RetainedCoreHistory.{u}} {σ : Icc (0 : ℝ) K.toHistory.horizon}
     {y : (K.toHistory.stageAt σ).Carrier} (hθ₀ : 0 ≤ θ₀) (hRn : 0 < Rn)
     (hPC : PickedCenterNeighborhood Dw (Dd + Rad) Tc θ₀ Rn (Cg * Rn) ρ κ ε C1 C2 Cgrad
@@ -152,7 +152,7 @@ end Payment
 
 section T1
 
-theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter
+theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -275,10 +275,10 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter
   have hvT : (σ n : ℝ) - -σ₁ / R n ≤ v := by
     rw [neg_div, sub_neg_eq_add]
     exact hvσ1
-  exact kswHU_of_pickedCenter hθ₀.le (hRpos n) hn j' v hv1 hv2 hvT (by linarith) x₁ hx₁
+  exact canonical_witness_and_scalar_differential_bound_and_volume_lower_bound_of_pickedCenter hθ₀.le (hRpos n) hn j' v hv1 hv2 hvT (by linarith) x₁ hx₁
     hjσ tr w hzw hRw
 
-theorem ObservedHistory.shallowSliceRC_of_pickedCenter
+theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedCenter
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -348,10 +348,10 @@ theorem ObservedHistory.shallowSliceRC_of_pickedCenter
         (2 * Dw / Real.sqrt (R n)) (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
       PickedCenterNeighborhood Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ ε C1 C2
         Cgrad (K n) (σ n) (y n)) :
-    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R := by
+    Topology.ObservedHistory.shallowSliceCurvatureDichotomy η₃ Lc (fun n => (K n).toHistory) σ y R := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
-    Topology.ObservedHistory.hsliceR_lateHI_core_pickedCenter (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+    Topology.ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
       hθ₀ hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA
       hpinchK0 hslabK σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV
       A Dd hA hDd

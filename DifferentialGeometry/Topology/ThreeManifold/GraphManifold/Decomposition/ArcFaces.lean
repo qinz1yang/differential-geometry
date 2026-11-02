@@ -16,7 +16,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-  {Pr : PreparedGraphManifoldRows W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
+  {Pr : PreparedGraphManifoldRows W E} {safe : SafeNeighbourhoods Pr.rows}
 
 def AdaptedEdgeRimWithLocalCorners.defIndex (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (G : Pr.rows.slim.ResidualFace) : Fin A.circ.definingCount :=
@@ -276,10 +276,10 @@ theorem AdaptedEdgeRimWithLocalCorners.face_diff_region_subset (A : AdaptedEdgeR
   rw [sf.face_eq_resLabel] at hxG
   set G := sf.resLabel f
   rw [A.labelled.circleLink.region_eq] at hxr
-  have hxB : x ∈ Pr.rows.slim.boundaryM2 := mem_iUnion.2 ⟨G, hxG⟩
-  have hxrel : x ∈ relInt Pr.rows.slim.boundaryM2 Pr.rows.edge.horizontalDisks := by
+  have hxB : x ∈ Pr.rows.slim.residualBoundary := mem_iUnion.2 ⟨G, hxG⟩
+  have hxrel : x ∈ relInt Pr.rows.slim.residualBoundary Pr.rows.edge.horizontalDisks := by
     by_contra hn
-    have : x ∈ Pr.rows.circle.region ∩ Pr.rows.slim.boundaryM2 := by
+    have : x ∈ Pr.rows.circle.region ∩ Pr.rows.slim.residualBoundary := by
       rw [Pr.rows.junctions.region_boundary]
       exact ⟨hxB, hn⟩
     exact hxr this.1

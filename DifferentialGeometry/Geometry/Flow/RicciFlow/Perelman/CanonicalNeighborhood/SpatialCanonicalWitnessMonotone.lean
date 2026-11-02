@@ -15,8 +15,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric I3 M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M}
 
 def SpatialOrderedNeckChain.monoEps {eps eps' : ℝ} {V : Set M}
     (c : SpatialOrderedNeckChain g eps V) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
@@ -65,7 +65,7 @@ def SpatialRoundComponent.monoEps {eps eps' : ℝ} {x : M} {U : Set M}
     SpatialRoundComponent g eps' x U := by
   letI : TopologicalSpace R.Z := R.topology
   letI : ChartedSpace ThreeSpace R.Z := R.charted
-  letI : IsManifold I3 ∞ R.Z := R.smooth
+  letI : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
   letI : T2Space R.Z := R.t2
   letI : CompactSpace R.Z := R.compact
   letI : ConnectedSpace R.Z := R.connected

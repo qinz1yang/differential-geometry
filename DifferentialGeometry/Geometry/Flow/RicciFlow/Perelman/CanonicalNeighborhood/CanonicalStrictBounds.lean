@@ -14,8 +14,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
 theorem CanonicalWitness.one_le_comparison_constant
@@ -57,7 +57,7 @@ theorem CanonicalWitness.strict_curvature_volume_reserves
         Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
       (W.alternative.requiresVolume →
         ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-          riemannianVolumeMeasure I3 M (S.base.metric t) W.domain.carrier) := by
+          riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t) W.domain.carrier) := by
   let C := max C1 C2 + 1
   have hc1 : C1 < C := by dsimp only [C]; linarith [le_max_left C1 C2]
   have hc2 : C2 < C := by dsimp only [C]; linarith [le_max_right C1 C2]
@@ -82,27 +82,27 @@ theorem CanonicalWitness.strict_curvature_volume_reserves
       (W.volume hvolume)
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem sectional_area_nonneg (g : SmoothRiemannianMetric I3 M) (y : M)
-    (v w : TangentSpace I3 y) :
+private theorem sectional_area_nonneg (g : SmoothRiemannianMetric ThreeSpaceModel M) (y : M)
+    (v w : TangentSpace ThreeSpaceModel y) :
     0 ≤ g.inner y v v * g.inner y w w - (g.inner y v w) ^ 2 := by
-  let K : InnerProductSpace.Core ℝ (TangentSpace I3 y) :=
+  let K : InnerProductSpace.Core ℝ (TangentSpace ThreeSpaceModel y) :=
     g.toRiemannianMetric.toCore y
-  have hK : ContinuousAt (fun z : TangentSpace I3 y => K.inner z z) 0 :=
+  have hK : ContinuousAt (fun z : TangentSpace ThreeSpaceModel y => K.inner z z) 0 :=
     g.toRiemannianMetric.continuousAt y
   have hKb : Bornology.IsVonNBounded ℝ
-      {z : TangentSpace I3 y | RCLike.re (K.inner z z) < 1} :=
+      {z : TangentSpace ThreeSpaceModel y | RCLike.re (K.inner z z) < 1} :=
     g.toRiemannianMetric.isVonNBounded y
-  let : NormedAddCommGroup (TangentSpace I3 y) :=
+  let : NormedAddCommGroup (TangentSpace ThreeSpaceModel y) :=
     K.toNormedAddCommGroupOfTopology hK hKb
-  let : InnerProductSpace ℝ (TangentSpace I3 y) :=
+  let : InnerProductSpace ℝ (TangentSpace ThreeSpaceModel y) :=
     InnerProductSpace.ofCoreOfTopology K hK hKb
-  have hinner (a b : TangentSpace I3 y) : inner ℝ a b = g.inner y a b := rfl
+  have hinner (a b : TangentSpace ThreeSpaceModel y) : inner ℝ a b = g.inner y a b := rfl
   have hcs := real_inner_mul_inner_self_le v w
   rw [hinner v w, hinner v v, hinner w w] at hcs
   nlinarith
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem SecLower.mono {g : SmoothRiemannianMetric I3 M} {a b : ℝ} {U : Set M}
+theorem SecLower.mono {g : SmoothRiemannianMetric ThreeSpaceModel M} {a b : ℝ} {U : Set M}
     (h : SecLower g b U) (hab : a ≤ b) : SecLower g a U := by
   intro y hy v w
   exact (mul_le_mul_of_nonneg_right hab (sectional_area_nonneg g y v w)).trans (h y hy v w)
@@ -181,19 +181,19 @@ theorem CanonicalWitness.exists_strict_reserve_witness
     1 ≤ C ∧ ∃ W' : CanonicalWitness S eps C C x t,
       W'.domain = W.domain ∧ ∃ a b margin : ℝ,
         0 < a ∧ 0 < margin ∧ b < (2 - margin) * a ∧
-        riemannianClosedBallOf (I := I3) (S.base.metric t) x a ⊆ W'.domain.carrier ∧
-        W'.domain.carrier ⊆ riemannianBallOf (I := I3) (S.base.metric t) x b ∧
+        riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x a ⊆ W'.domain.carrier ∧
+        W'.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x b ∧
         (∀ y ∈ W'.domain.carrier,
           C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x) ∧
         (∀ y ∈ W'.domain.carrier,
           Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
         (W'.alternative.requiresVolume →
           ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-            riemannianVolumeMeasure I3 M (S.base.metric t) W'.domain.carrier) := by
+            riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t) W'.domain.carrier) := by
   obtain ⟨hC, h1, h2, hscalar, hrm, hvolume⟩ := W.strict_curvature_volume_reserves
   let W' := W.enlargeConstants h1.le h2.le
   obtain ⟨a, b, margin, ha, har, hm, hab, _, houter⟩ := W'.exists_radial_reserve
-  have hinner : riemannianClosedBallOf (I := I3) (S.base.metric t) x a ⊆ W'.domain.carrier := by
+  have hinner : riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x a ⊆ W'.domain.carrier := by
     intro y hy
     apply W'.ball_inside
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (ha.trans har)).mpr har)

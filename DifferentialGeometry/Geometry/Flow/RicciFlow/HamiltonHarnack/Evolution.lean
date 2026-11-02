@@ -3718,7 +3718,7 @@ private theorem hamiltonReactionField_eq_actual
           (I := I) basis gInv (metricRicci (I := I) (M := M) g x) a b := by
     rw [hamiltonRicciSquareAt_apply (I := I) g basis gInv hinv]
     unfold DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt
-      DifferentialGeometry.Geometry.Curvature.oneUp02CompAt
+      DifferentialGeometry.Geometry.Curvature.raisedSecondCompAt
     calc
       (∑ i, ∑ j,
           gInv i j *
@@ -6750,7 +6750,7 @@ theorem hamiltonRmReact_add_ricci_contractions
     calc
       (∑ e : Idx, R i e j e) = ∑ e : Idx, -R e i j e := by
         refine Finset.sum_congr rfl fun e _ => ?_
-        rw [hRm.swap12]
+        rw [hRm.antisymm12]
       _ = -(∑ e : Idx, R e i j e) := by rw [Finset.sum_neg_distrib]
       _ = -Ric i j := by rw [hTrace]
   have hslot (i : Idx) (F : Idx -> Real) :
@@ -8232,7 +8232,7 @@ private theorem hamiltonNablaRawRicciReactionComponent_of_solution
 private theorem metricRicci_nabla20SRealizesAt
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (x : M) :
-    Nabla20SRealizesAt (I := I) 2
+    SecondNablaRealizesAt (I := I) 2
       (metricCov (I := I) (M := M) g)
       (metricRicci (I := I) (M := M) g)
       (metricNablaRic (I := I) (M := M) g) x
@@ -8265,7 +8265,7 @@ private theorem metricRicci_nabla20SRealizesAt
 private theorem metricNablaRic_nabla20SRealizesAt
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (x : M) :
-    Nabla20SRealizesAt (I := I) 3
+    SecondNablaRealizesAt (I := I) 3
       (metricCov (I := I) (M := M) g)
       (metricNablaRic (I := I) (M := M) g)
       (metricNabla2Ric (I := I) (M := M) g) x
@@ -8298,7 +8298,7 @@ private theorem metricNablaRic_nabla20SRealizesAt
 private theorem hamiltonPField_nabla20SRealizesAt
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (x : M) :
-    Nabla20SRealizesAt (I := I) 3
+    SecondNablaRealizesAt (I := I) 3
       (metricCov (I := I) (M := M) g)
       (hamiltonPField (I := I) g)
       (hamiltonNablaPField (I := I) g) x
@@ -8329,7 +8329,7 @@ private theorem hamiltonPField_nabla20SRealizesAt
 private theorem hamiltonNablaPField_nabla20SRealizesAt
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (x : M) :
-    Nabla20SRealizesAt (I := I) 4
+    SecondNablaRealizesAt (I := I) 4
       (metricCov (I := I) (M := M) g)
       (hamiltonNablaPField (I := I) g)
       (hamiltonNabla2PField (I := I) g) x
@@ -10247,8 +10247,8 @@ private theorem hamiltonP_evolution_components_of_solution
       (I := I) S t x basis horth)
     (hamilton_contracted_curvature_derivative_components_of_solution
       (I := I) S (t : Real) x basis horth)
-    (hamilton_rm_components_symm_of_solution (I := I) S t x basis).swap12
-    (hamilton_rm_components_symm_of_solution (I := I) S t x basis).swap34
+    (hamilton_rm_components_symm_of_solution (I := I) S t x basis).antisymm12
+    (hamilton_rm_components_symm_of_solution (I := I) S t x basis).antisymm34
     (hamilton_rm_components_symm_of_solution (I := I) S t x basis).pair
     (hamilton_curvature_ricci_trace_components_of_solution
       (I := I) S t x basis horth)
@@ -13294,7 +13294,7 @@ theorem hamiltonPerturbedBlock_reaction_ge_of_curvature_derivative_bound
           (Lphi - phi / clock.elapsed))
         (fun e a b c d => nablaR e a b d c) nablaP
         (fun _ _ _ => 0)
-        (hamiltonTestJetDU clock Ric
+        (hamiltonTestJetDerivU clock Ric
           (fun a b => if a = b then 1 else 0) W)
         (fun _ => 0) (fun _ _ => 0)
         (fun a => (1 / clock.elapsed) * W a) U W >=
@@ -13340,7 +13340,7 @@ theorem hamiltonPerturbedBlock_reaction_ge_of_curvature_derivative_bound
           (fun a b => ∑ e, nablaP e e a b))
         (Lphi - phi / clock.elapsed))
       (fun e a b c d => nablaR e a b d c) nablaP (fun _ _ _ => 0)
-      (hamiltonTestJetDU clock Ric
+      (hamiltonTestJetDerivU clock Ric
         (fun a b => if a = b then 1 else 0) W)
       (fun _ => 0) (fun _ _ => 0)
       (fun a => (1 / clock.elapsed) * W a) U W >= _

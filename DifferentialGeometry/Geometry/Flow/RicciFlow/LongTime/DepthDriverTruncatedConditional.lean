@@ -278,7 +278,7 @@ theorem exists_subseq_forall_depthExtendable_truncated_conditional
     filter_upwards [hT₀ (max B 1) (lt_of_lt_of_le one_pos (le_max_right B 1))] with n hn
     have hBR : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left B 1) (hR n).le
     linarith
-  obtain ⟨ε₁, hε₁, hQC⟩ := hdistQC_anyPos_eventually.{u}
+  obtain ⟨ε₁, hε₁, hQC⟩ := distance_control_eventually_any_position.{u}
   have hdistQC := hQC (fun n => (F.tower.history (ind n)).rescale (c n) (hc n)) ts ys R r
     (fun n => L n / 4) Tn aSeed haT hsT has p seedTrace hhalf htime
     (Filter.Eventually.of_forall hR) (Filter.Tendsto.atTop_div_const (by norm_num) hL) hsmall
@@ -293,7 +293,7 @@ theorem exists_subseq_forall_depthExtendable_truncated_conditional
     hsT (fun _ => le_rfl) has p seedTrace L hL hwin ρV hρV hdistQC hC2 r hgood hroom hdistσ hκR
     hκRF hrX hsmallX hclockX (fun _ => 0) (fun _ => le_rfl)
     (fun n => hpin_rescaled_of_records F records ind c hc n) hRa T₀X hT₀X hOldX
-  obtain ⟨ε₀, hε₀, hmain⟩ := exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg _ _ ts ys R hR
+  obtain ⟨ε₀, hε₀, hmain⟩ := exists_subseq_forall_depthExtendable_of_anyTimeWithCurvatureLowerBound _ _ ts ys R hR
     hRlim hsurvive hanchor0 hextend hr₀ hw hseed hκ ρnc hradii hkappaC hPhi hpinch hε hεX hεN hb
     Tn aSeed haT hsT has p seedTrace L hL hgood hwin rfl r hhalf htime hsmall hclock hRr le_rfl
     (Filter.Eventually.of_forall fun n => hpin_rescaled_of_records F records ind c hc n) q T₀

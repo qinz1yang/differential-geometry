@@ -144,7 +144,7 @@ noncomputable def lieCorrectionZeroTraceStep
 def lieCorrectionZeroVectorBundleTracePermutation : Equiv.Perm (Fin 4) :=
   ⟨![1, 2, 3, 0], ![3, 0, 1, 2], by decide, by decide⟩
 
-noncomputable def lieCorrectionZeroVBFib
+noncomputable def lieCorrectionZeroVectorBundleTraceFib
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x :=
   (2 : ℝ) • ((lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x).comp
@@ -332,17 +332,17 @@ omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem lieCorrectionZeroVBFib_contMDiff
+theorem lieCorrectionZeroVectorBundleTraceFib_contMDiff
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 2 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel 2 2 ℝ E)
         (E := fun z : M => TensorRSSpace 2 2 I z) x
-        (TensorRSSpace.ofCLM (lieCorrectionZeroVBFib (I := I) g₀ g₁ x))) := by
+        (TensorRSSpace.ofCLM (lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x))) := by
   classical
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
     (F₁ := Tensor0SModel 2 ℝ E) (V₁ := fun x : M => Tensor0SSpace 2 I x)
     (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun x : M => Tensor0SSpace 2 I x)
-    (φ := fun x => lieCorrectionZeroVBFib (I := I) g₀ g₁ x)
+    (φ := fun x => lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x)
   intro Y
   have hip : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 1 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 1 ℝ E)
@@ -372,7 +372,7 @@ theorem lieCorrectionZeroVBFib_contMDiff
   refine hsmul.congr (fun x => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
     (E := fun z : M => Tensor0SSpace 2 I z) x t) ?_
-  rw [lieCorrectionZeroVBFib]
+  rw [lieCorrectionZeroVectorBundleTraceFib]
   rfl
 
 omit [CompactSpace M] in
@@ -538,7 +538,7 @@ theorem lieCorrectionZeroRiemFib_contMDiff
 noncomputable def lieCorrectionZeroTotalFib
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x :=
-  lieCorrectionZeroInsertionFib (I := I) g₀ g₁ g_bg x + lieCorrectionZeroVBFib (I := I) g₀ g₁ x +
+  lieCorrectionZeroInsertionFib (I := I) g₀ g₁ g_bg x + lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x +
     lieCorrectionZeroMixedConnectionFib (I := I) g₀ g₁ g_bg x + lieCorrectionZeroRiemFib (I := I) g₀ g₁ x
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -555,20 +555,20 @@ theorem lieCorrectionZeroTotalFib_contMDiff
     (s := fun x => (show TensorRSSpace 2 2 I x from
       TensorRSSpace.ofCLM (lieCorrectionZeroInsertionFib (I := I) g₀ g₁ g_bg x)))
     (t := fun x => (show TensorRSSpace 2 2 I x from
-      TensorRSSpace.ofCLM (lieCorrectionZeroVBFib (I := I) g₀ g₁ x)))
+      TensorRSSpace.ofCLM (lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x)))
     (lieCorrectionZeroInsertionFib_contMDiff (I := I) g₀ g₁ g_bg)
-    (lieCorrectionZeroVBFib_contMDiff (I := I) g₀ g₁)
+    (lieCorrectionZeroVectorBundleTraceFib_contMDiff (I := I) g₀ g₁)
   have h123 := ContMDiff.add_section
     (s := fun x => (show TensorRSSpace 2 2 I x from
       TensorRSSpace.ofCLM (lieCorrectionZeroInsertionFib (I := I) g₀ g₁ g_bg x)) +
-      (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (lieCorrectionZeroVBFib (I := I) g₀ g₁ x)))
+      (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x)))
     (t := fun x => (show TensorRSSpace 2 2 I x from
       TensorRSSpace.ofCLM (lieCorrectionZeroMixedConnectionFib (I := I) g₀ g₁ g_bg x)))
     h12 (lieCorrectionZeroMixedConnectionFib_contMDiff (I := I) g₀ g₁ g_bg)
   have h1234 := ContMDiff.add_section
     (s := fun x => ((show TensorRSSpace 2 2 I x from
       TensorRSSpace.ofCLM (lieCorrectionZeroInsertionFib (I := I) g₀ g₁ g_bg x)) +
-      (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (lieCorrectionZeroVBFib (I := I) g₀ g₁ x))) +
+      (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x))) +
       (show TensorRSSpace 2 2 I x from
         TensorRSSpace.ofCLM (lieCorrectionZeroMixedConnectionFib (I := I) g₀ g₁ g_bg x)))
     (t := fun x => (show TensorRSSpace 2 2 I x from

@@ -34,7 +34,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryZeroDomains
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
   (Z : BoundaryZeroDomains C Bs)
 include Z
 
@@ -53,7 +53,7 @@ theorem slimSource_inter_preimage :
   (Z.M₁_saturated 2 (by decide)).symm
 
 theorem slimPieceOf_subset_M₁
-    (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) :
+    (Kset : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) :
     Bs.slimPieceOf Kset ⊆ C.zeroDomainCuspCoreInteriorComplement := by
   rintro q ⟨hqX, -, hqD⟩
   have hq : q ∈ Bs.source 2 ∩ C.stageMap 2 ⁻¹' Bs.slimBaseDomain := ⟨hqX, hqD⟩
@@ -62,10 +62,10 @@ theorem slimPieceOf_subset_M₁
 
 end BoundaryZeroDomains
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S S.emptySlots}
-  (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
   (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
 
 theorem emptyDecomposition_corollaries
@@ -89,6 +89,6 @@ theorem emptyDecomposition_corollaries
     (C.emptyDecomposition hc hF hz0).zero.slimPieceOf_subset_M₁
       (C.emptyDecomposition hc hF hz0).slim.K₃⟩
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 end DifferentialGeometry.Geometry.Collapse

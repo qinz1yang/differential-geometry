@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862Base
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionParameterBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubMain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -239,7 +239,7 @@ theorem exists_uniform_traced_region_bounds {P : OrientedThreeStage.{u}} {g : P.
   have hKpos : 0 < K := hK'.trans_le hKK'
   exact ⟨ε, θ, C, K, τ₁, τ₂, κ, Λ, b, T, hε, hε2, hθ, hθ2, hC1, hKpos, hτ₁pos, hτ₂pos, hκpos,
     hτΛ, hbpos, hbL, hT'.trans_le hTT', hTn,
-    base_of_hsub86N Hp (b := b) hCC₁ hΛΛ' hTT' hK' hKK' hτ₁pos hτ₁' hτ₂pos hτ₂' hκpos hκκ'
+    exists_traced_region_of_parameter_bounds Hp (b := b) hCC₁ hΛΛ' hTT' hK' hKK' hτ₁pos hτ₁' hτ₂pos hτ₂' hκpos hκκ'
       hsub,
     hS T hTT₆⟩
 
@@ -340,6 +340,6 @@ theorem exists_traced_regions_of_step {P : OrientedThreeStage.{u}} {g : P.Metric
               (X.point (s.history.activeStage u) (s.history.activeStage_mono hau)
                 (s.history.activeStage_mono hut))
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) :=
-  hG2c_of_baseStep Hp (exists_uniform_traced_region_bounds Hp (hsub86N Hp hdec hP2 hscale) hSTEP)
+  exists_uniform_traced_regions_of_combined_bounds Hp (exists_uniform_traced_region_bounds Hp (exists_backwardPointTrace_isTracedRegion_of_lower_sectional_bound_and_noncollapsed_ball Hp hdec hP2 hscale) hSTEP)
 
 end DifferentialGeometry.RicciFlow.LongTime

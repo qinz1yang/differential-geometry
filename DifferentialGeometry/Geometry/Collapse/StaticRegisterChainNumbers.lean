@@ -231,7 +231,7 @@ theorem chain_ranges (j : Fin 3) :
     0 < st.Γ j ∧ st.Γ j < 1 ∧ 0 < st.Sig j ∧ st.Sig j < st.Γ j / 200 ∧
       st.Sig j < st.Γ j ^ 3 / (100 * gafGraphConst j) ∧ 0 < st.e j ∧ st.e j < 1 / 100 ∧
       st.e j < st.Γ j * st.Sig j / 100 ∧ st.e j < st.Sig j / 1000 ∧
-      Cfs15ModulusAt (gafStageDim j) K (5 / 3) ((earlyDataShared K).Ξ j) (st.Γ j) ∧
+      smoothingModulusAt (gafStageDim j) K (5 / 3) ((earlyDataShared K).Ξ j) (st.Γ j) ∧
       st.Γ j * ((80 * (5 / 3) + 31) * ((earlyDataShared K).Ξ j (st.Γ j))⁻¹ + 2) < 1 := by
   obtain ⟨-, -, -, hSp, -, -, hSΓ, hSC, hep, he1, heΓ, heS, hΓp, hΓc, -⟩ := st.stage_bounds j
   obtain ⟨-, -, -, hc0, -, -, -, hc1, hc2⟩ := st.target_bounds

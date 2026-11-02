@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarBallProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
@@ -19,7 +19,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem exists_eventually_curvature_bound_of_terminal_scalar_le {kappa : ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ delta K : ℝ, 0 < delta ∧ 0 < K ∧
@@ -27,7 +27,7 @@ theorem exists_eventually_curvature_bound_of_terminal_scalar_le {kappa : ℝ}
             ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ A →
               Set.Icc (-delta) 0 ⊆ (X.interval i).carrier ∧
               ∀ t ∈ Set.Icc (-delta) 0,
-                curvDerivNormSq (I := I3) 0 ((X.term i).S.base.metric t) y ≤ K := by
+                curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ K := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ := local_propagation_of_modelBound hmod
   refine ⟨epsStar, hepsStar, fun eps heps hle sigma hsigma Phi hPhi A => ?_⟩
   let B : ℝ := 1 + max A (6 * Phi 0)
@@ -75,7 +75,7 @@ theorem exists_eventually_curvature_bound_of_terminal_scalar_le {kappa : ℝ}
   refine ⟨hsub.trans hcarrier, fun t ht => ?_⟩
   have hmem : (y, t) ∈ frozenBackwardCylinder (X.term i).S y 0 c c L := by
     refine ⟨?_, hsub ht⟩
-    change riemannianEDistOf (I := I3) ((X.term i).S.base.metric 0) y y ≤ _
+    change riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y y ≤ _
     rw [riemannianEDistOf_self]
     exact bot_le
   have herror : (Phi (4 * X.scale i * L) + Phi 0) / X.scale i < 1 :=
@@ -112,12 +112,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_eventually_curvature_bound_of_terminal_metric_scalar_le
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ delta B : ℝ, 0 < delta ∧ 0 < B ∧
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
-            ∀ (L : PointedRiemannianManifold.{u, 0, 0} I3) (f : ℕ → ℕ), StrictMono f →
+            ∀ (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (f : ℕ → ℕ), StrictMono f →
               ∀ (F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
                 (C : MetricConvergenceData F),
                 (∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i) →
@@ -127,7 +127,7 @@ theorem exists_eventually_curvature_bound_of_terminal_metric_scalar_le
                       Icc (-delta) 0 ⊆ (X.interval (f i)).carrier ∧
                       Ioo (-delta) 0 ⊆ (X.interval (f i)).regular ∧
                       ∀ t ∈ Icc (-delta) 0, ∀ x ∈ K,
-                        curvDerivNormSq (I := I3) 0 ((X.term (f i)).S.base.metric t)
+                        curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term (f i)).S.base.metric t)
                           (F.partialDiffeomorph i x) ≤ B := by
   obtain ⟨epsStar, hepsStar, hprop⟩ :=
     exists_eventually_curvature_bound_of_terminal_scalar_le hmod
@@ -162,7 +162,7 @@ theorem exists_eventually_curvature_bound_of_terminal_metric_scalar_le
     exact (hci (F.partialDiffeomorph i x) hscalarSource).2 t ht
 
 theorem exists_terminal_slab_curvature_bound
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X),
@@ -197,11 +197,11 @@ theorem exists_terminal_slab_curvature_bound
     (L.maps.partialDiffeomorph i x)).le.trans (hi.2.2.2 t (hsub ht) x hx)
 
 theorem exists_eventually_curvature_bound_on_compact_of_terminal_metric_convergence
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
-          ∀ (L : PointedRiemannianManifold.{u, 0, 0} I3) (f : ℕ → ℕ), StrictMono f →
+          ∀ (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (f : ℕ → ℕ), StrictMono f →
             ∀ (F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
               (C : MetricConvergenceData F),
               (∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i) →
@@ -211,7 +211,7 @@ theorem exists_eventually_curvature_bound_on_compact_of_terminal_metric_converge
                     Icc (-delta) 0 ⊆ (X.interval (f i)).carrier ∧
                     Ioo (-delta) 0 ⊆ (X.interval (f i)).regular ∧
                     ∀ t ∈ Icc (-delta) 0, ∀ x ∈ K,
-                      curvDerivNormSq (I := I3) 0 ((X.term (f i)).S.base.metric t)
+                      curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term (f i)).S.base.metric t)
                         (F.partialDiffeomorph i x) ≤ B := by
   obtain ⟨epsStar, hepsStar, hbound⟩ :=
     exists_eventually_curvature_bound_of_terminal_metric_scalar_le hmod
@@ -245,7 +245,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_bound
-    {X : FlowSequence.{u}} {L : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
+    {X : FlowSequence.{u}} {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (X.atTime 0) L f)
     (C : MetricConvergenceData F)
     (hreference : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -257,14 +257,14 @@ theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_b
         PointedFlowData.rmNormSq (X.term (f i)) t (F.partialDiffeomorph i x) ≤ Bcurv) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ i in atTop,
       K ⊆ (F.partialDiffeomorph i).source ∧
-      ∀ t ∈ Icc (-width) 0, ∀ x ∈ K, ∀ v : TangentSpace I3 x,
+      ∀ t ∈ Icc (-width) 0, ∀ x ∈ K, ∀ v : TangentSpace ThreeSpaceModel x,
         B⁻¹ * L.metric.inner x v v ≤
           ((X.term (f i)).S.base.metric t).inner (F.partialDiffeomorph i x)
-            (mfderiv I3 I3 (F.partialDiffeomorph i) x v)
-            (mfderiv I3 I3 (F.partialDiffeomorph i) x v) ∧
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v) ∧
         ((X.term (f i)).S.base.metric t).inner (F.partialDiffeomorph i x)
-            (mfderiv I3 I3 (F.partialDiffeomorph i) x v)
-            (mfderiv I3 I3 (F.partialDiffeomorph i) x v) ≤
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v) ≤
           B * L.metric.inner x v v := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let A : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt Bcurv
@@ -280,7 +280,7 @@ theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_b
   obtain ⟨hsource, hinit⟩ := hN i hiN
   refine ⟨hsource, ?_⟩
   let U : Set (X.term (f i)).M := F.partialDiffeomorph i '' K
-  have hquad := twoTensorQuadBound_of_solutions (I := I3)
+  have hquad := twoTensorQuadBound_of_solutions (I := ThreeSpaceModel)
     (fun _ => (X.term (f i)).S) U (-width) 0 Bcurv
     (fun _ t ht y hy => by
       obtain ⟨x, hx, rfl⟩ := hy
@@ -299,11 +299,11 @@ theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_b
       (mul_nonneg (by norm_num) hA)
   have htime := (metricUniformEquivalentOn_of_le (hEq 0 t ht) hfactor).2
     (F.partialDiffeomorph i x) (Set.mem_image_of_mem _ hx)
-    (mfderiv I3 I3 (F.partialDiffeomorph i) x v)
+    (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v)
   have hstartAbs :
       |((X.term (f i)).S.base.metric 0).inner (F.partialDiffeomorph i x)
-          (mfderiv I3 I3 (F.partialDiffeomorph i) x v)
-          (mfderiv I3 I3 (F.partialDiffeomorph i) x v) - L.metric.inner x v v| ≤
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v)
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v) - L.metric.inner x v v| ≤
         (1 / 2 : ℝ) * L.metric.inner x v v := hinit x hx v
   have hstart := abs_le.mp hstartAbs
   have hnn : 0 ≤ L.metric.inner x v v :=
@@ -314,14 +314,14 @@ theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_b
         rw [mul_inv_rev]
         ring
       _ ≤ Bt⁻¹ * (((X.term (f i)).S.base.metric 0).inner (F.partialDiffeomorph i x)
-          (mfderiv I3 I3 (F.partialDiffeomorph i) x v)
-          (mfderiv I3 I3 (F.partialDiffeomorph i) x v)) :=
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v)
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v)) :=
         mul_le_mul_of_nonneg_left (by linarith only [hstart.1]) (inv_nonneg.mpr hBt0)
       _ ≤ _ := htime.1
   · calc
       _ ≤ Bt * (((X.term (f i)).S.base.metric 0).inner (F.partialDiffeomorph i x)
-          (mfderiv I3 I3 (F.partialDiffeomorph i) x v)
-          (mfderiv I3 I3 (F.partialDiffeomorph i) x v)) := htime.2
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v)
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v)) := htime.2
       _ ≤ Bt * ((1 + (1 / 2 : ℝ)) * L.metric.inner x v v) :=
         mul_le_mul_of_nonneg_left (by linarith only [hstart.2]) hBt0
       _ ≤ _ := by nlinarith only [mul_nonneg hBt0 hnn]
@@ -360,12 +360,12 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
       Icc (-depthBound) 0 ⊆ (X.interval (P.subseq i)).carrier ∧
       Ioo (-depthBound) 0 ⊆ (X.interval (P.subseq i)).regular ∧
       ∀ t ∈ Icc (-depthBound) 0,
-        ∀ x ∈ riemannianClosedBallOf (I := I3) P.limit.metric p (radius + 1),
+        ∀ x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric p (radius + 1),
           PointedFlowData.rmNormSq (X.term (P.subseq i)) t (P.maps.partialDiffeomorph i x) ≤ C₀) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ i in atTop,
       ∀ m : ℕ, ∀ t ∈ Icc (-width) 0,
-      ∀ x ∈ riemannianClosedBallOf (I := I3) P.limit.metric p radius,
-        Real.sqrt (nablaKRm04NormSqIntrinsic (I := I3) (X.term (P.subseq i)).S
+      ∀ x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric p radius,
+        Real.sqrt (nablaKRm04NormSqIntrinsic (I := ThreeSpaceModel) (X.term (P.subseq i)).S
           m t (P.maps.partialDiffeomorph i x)) ≤ C m := by
   let width' := (width + depthBound) / 2
   have hww' : width < width' := by dsimp only [width']; linarith only [hwd]
@@ -373,9 +373,9 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
   have hw' : 0 < width' := hw.trans hww'
   let tau := (width' - width) / 2
   have htau : 0 < tau := by dsimp only [tau]; linarith only [hww']
-  have hcomplete : RiemannianMetricComplete (I := I3) P.limit.metric :=
-    ⟨MetricComplete.complete (I := I3) P.limit P.limit_complete⟩
-  let K := riemannianClosedBallOf (I := I3) P.limit.metric p (radius + 1)
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) P.limit.metric :=
+    ⟨MetricComplete.complete (I := ThreeSpaceModel) P.limit P.limit_complete⟩
+  let K := riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric p (radius + 1)
   have hK : IsCompact K := hcomplete.closedEBall_isCompact p (radius + 1)
   have href : ∀ i, (P.convergence.metrics.domain i).referenceMetric =
       (P.convergence.metrics.domain i).limitMetric := by
@@ -420,26 +420,26 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
   obtain ⟨hcarrier, hregular, hcurv⟩ := hwindowi
   have hsource : K ⊆ (P.maps.partialDiffeomorph i).source := hi.1
   have hsub (x : P.limit.M)
-      (hx : x ∈ riemannianClosedBallOf (I := I3) P.limit.metric p radius) :
-      riemannianClosedBallOf (I := I3) P.limit.metric x 1 ⊆ K := by
+      (hx : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric p radius) :
+      riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric x 1 ⊆ K := by
     intro y hy
     calc
-      riemannianEDistOf (I := I3) P.limit.metric p y ≤
-          riemannianEDistOf (I := I3) P.limit.metric p x +
-            riemannianEDistOf (I := I3) P.limit.metric x y :=
+      riemannianEDistOf (I := ThreeSpaceModel) P.limit.metric p y ≤
+          riemannianEDistOf (I := ThreeSpaceModel) P.limit.metric p x +
+            riemannianEDistOf (I := ThreeSpaceModel) P.limit.metric x y :=
         riemannianEDistOf_triangle P.limit.metric p x y
       _ ≤ ENNReal.ofReal radius + ENNReal.ofReal 1 := add_le_add hx hy
       _ = ENNReal.ofReal (radius + 1) := (ENNReal.ofReal_add hradius zero_le_one).symm
   have hcpt (s : ℝ) (hs : s ∈ Set.Icc (-width') 0)
-      (x : P.limit.M) (hx : x ∈ riemannianClosedBallOf (I := I3) P.limit.metric p radius) :
-      IsCompact (riemannianClosedBallOf (I := I3)
+      (x : P.limit.M) (hx : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric p radius) :
+      IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel)
         ((X.term (P.subseq i)).S.base.metric s) (P.maps.map i x) r) ∧
-      riemannianClosedBallOf (I := I3) ((X.term (P.subseq i)).S.base.metric s)
+      riemannianClosedBallOf (I := ThreeSpaceModel) ((X.term (P.subseq i)).S.base.metric s)
         (P.maps.map i x) r ⊆ (P.maps.partialDiffeomorph i) '' K := by
     have hball := hcomplete.closedEBall_isCompact x 1
     have hsmall := hsub x hx
     have himage : IsCompact ((P.maps.partialDiffeomorph i) ''
-        riemannianClosedBallOf (I := I3) P.limit.metric x 1) :=
+        riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric x 1) :=
       hball.image_of_continuousOn
         ((P.maps.partialDiffeomorph i).contMDiffOn_toFun.continuousOn.mono (hsmall.trans hsource))
     have hcap := closedBall_subset_image_of_metric_lower P.limit.metric
@@ -449,11 +449,11 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
         have hmul := mul_le_mul_of_nonneg_left hh hBp.le
         rw [← mul_assoc, mul_inv_cancel₀ hBp.ne', one_mul] at hmul
         have hnn : 0 ≤ ((X.term (P.subseq i)).S.base.metric s).inner
-            (P.maps.map i y) (mfderiv I3 I3 (P.maps.map i) y v)
-            (mfderiv I3 I3 (P.maps.map i) y v) := by
+            (P.maps.map i y) (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.map i) y v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.map i) y v) := by
           let g := (X.term (P.subseq i)).S.base.metric s
           let z : (X.term (P.subseq i)).M := P.maps.map i y
-          let w : TangentSpace I3 z := mfderiv I3 I3 (P.maps.map i) y v
+          let w : TangentSpace ThreeSpaceModel z := mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.map i) y v
           change 0 ≤ g.inner z w w
           by_cases hw : w = 0
           · rw [hw]
@@ -465,8 +465,8 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
       (continuous_riemannianEDist ((X.term (P.subseq i)).S.base.metric s) (P.maps.map i x))
       continuous_const
   have hbound (m : ℕ) (t : ℝ) (ht : t ∈ Set.Ico (-width) 0)
-      (x : P.limit.M) (hx : x ∈ riemannianClosedBallOf (I := I3) P.limit.metric p radius) :
-      Real.sqrt (nablaKRm04NormSqIntrinsic (I := I3) (X.term (P.subseq i)).S
+      (x : P.limit.M) (hx : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric p radius) :
+      Real.sqrt (nablaKRm04NormSqIntrinsic (I := ThreeSpaceModel) (X.term (P.subseq i)).S
         m t (P.maps.map i x)) ≤ C m := by
     have hstart : t - tau ∈ Set.Icc (-width') 0 := by
       dsimp only [tau]
@@ -481,7 +481,7 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
       (by simpa only [hrad, riemannianClosedBallOf] using (hcpt _ hstart x hx).1)
       (by
         intro s hs y hy
-        have hy' : y ∈ riemannianClosedBallOf (I := I3)
+        have hy' : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
             ((X.term (P.subseq i)).S.base.metric (t - tau)) (P.maps.map i x) r := by
           simpa only [hrad, riemannianClosedBallOf, Set.mem_ofPred_eq] using hy
         obtain ⟨y, hyK, rfl⟩ := (hcpt _ hstart x hx).2 hy'
@@ -525,7 +525,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_eventually_curvature_jets_on_closed_ball_of_terminal_metric_convergence
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -538,16 +538,16 @@ theorem exists_eventually_curvature_jets_on_closed_ball_of_terminal_metric_conve
                     Icc (-delta) 0 ⊆ (X.interval (P.subseq i)).carrier ∧
                     Ioo (-delta) 0 ⊆ (X.interval (P.subseq i)).regular ∧
                     ∀ m : ℕ, ∀ t ∈ Icc (-delta) 0,
-                      ∀ x ∈ riemannianClosedBallOf (I := I3) P.limit.metric p radius,
-                        Real.sqrt (nablaKRm04NormSqIntrinsic (I := I3)
+                      ∀ x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric p radius,
+                        Real.sqrt (nablaKRm04NormSqIntrinsic (I := ThreeSpaceModel)
                           (X.term (P.subseq i)).S m t (P.maps.partialDiffeomorph i x)) ≤ C m := by
   obtain ⟨epsStar, hepsStar, hcompact⟩ :=
     exists_eventually_curvature_bound_on_compact_of_terminal_metric_convergence hmod
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X P hcanonical p radius hradius
-  have hcomplete : RiemannianMetricComplete (I := I3) P.limit.metric :=
-    ⟨MetricComplete.complete (I := I3) P.limit P.limit_complete⟩
-  let K := riemannianClosedBallOf (I := I3) P.limit.metric p (radius + 1)
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) P.limit.metric :=
+    ⟨MetricComplete.complete (I := ThreeSpaceModel) P.limit P.limit_complete⟩
+  let K := riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric p (radius + 1)
   have hK : IsCompact K := hcomplete.closedEBall_isCompact p (radius + 1)
   obtain ⟨depthBound, B, hdepth, _hB, hbound⟩ := hcompact eps heps hle sigma hsigma
     Phi hPhi X P.limit P.subseq P.strictMono P.maps P.convergence.metrics hcanonical K hK

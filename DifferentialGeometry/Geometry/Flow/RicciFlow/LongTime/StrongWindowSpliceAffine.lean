@@ -41,10 +41,10 @@ def s16hAffine (u lam : ℝ) (hlam : lam ≠ 0) :
   contMDiff_invFun :=
     contMDiff_fst.prodMk (contMDiff_const.mul (contMDiff_snd.sub contMDiff_const))
 
-@[simp] theorem s16hAffine_C12X_apply (u lam : ℝ) (hlam : lam ≠ 0) (x : SpatialNeckCylinder) :
+@[simp] theorem affineNeckMap_apply (u lam : ℝ) (hlam : lam ≠ 0) (x : SpatialNeckCylinder) :
     s16hAffine u lam hlam x = (x.1, u + lam * x.2) := rfl
 
-theorem s16hAffine_C12X_mfderiv (u lam : ℝ) (hlam : lam ≠ 0) (x : SpatialNeckCylinder)
+theorem affineNeckMap_mfderiv (u lam : ℝ) (hlam : lam ≠ 0) (x : SpatialNeckCylinder)
     (V : TangentSpace SpatialNeckCylinderModel x) :
     mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel (s16hAffine u lam hlam) x V =
       (V.1, lam * V.2) := by
@@ -71,11 +71,11 @@ variable {ε δ u lam : ℝ} {hlam : lam ≠ 0} {W : TopologicalSpace.Opens (nec
   {hW : ∀ z : spatialNeckBuffer ε, ∃ h : s16hAffine u lam hlam z.val ∈ neckBuffer δ,
     (⟨s16hAffine u lam hlam z.val, h⟩ : neckBuffer δ) ∈ W}
 
-theorem affineInto_C12X_val_val (z : spatialNeckBuffer ε) :
+theorem affineInto_val (z : spatialNeckBuffer ε) :
     ((affineInto ε δ u lam hlam W hW z : neckBuffer δ) : NeckCylinder) =
       s16hAffine u lam hlam z.val := rfl
 
-theorem affineInto_C12X_isLocalDiffeomorph :
+theorem affineInto_isLocalDiffeomorph :
     IsLocalDiffeomorph SpatialNeckCylinderModel NeckCylinderModel ∞
       (affineInto ε δ u lam hlam W hW) := by
   intro z
@@ -89,13 +89,13 @@ theorem affineInto_C12X_isLocalDiffeomorph :
     DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun x => (hW x).1) (h0 z)
   exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun x => (hW x).2) h1
 
-theorem affineInto_C12X_mfderiv (z : spatialNeckBuffer ε)
+theorem affineInto_mfderiv (z : spatialNeckBuffer ε)
     (a : TangentSpace SpatialNeckCylinderModel z) :
     mfderiv SpatialNeckCylinderModel NeckCylinderModel (affineInto ε δ u lam hlam W hW) z a =
       (a.1, lam * a.2) := by
   let F := affineInto ε δ u lam hlam W hW
   have hF : MDifferentiableAt SpatialNeckCylinderModel NeckCylinderModel F z :=
-    (affineInto_C12X_isLocalDiffeomorph z).mdifferentiableAt (by decide)
+    (affineInto_isLocalDiffeomorph z).mdifferentiableAt (by decide)
   have hv1 : MDifferentiableAt NeckCylinderModel NeckCylinderModel
       (Subtype.val : W → neckBuffer δ) (F z) :=
     (contMDiff_subtype_val (I := NeckCylinderModel) (U := W) (n := ∞)).mdifferentiableAt
@@ -135,19 +135,19 @@ theorem affineInto_C12X_mfderiv (z : spatialNeckBuffer ε)
     have h3 := mfderiv_comp_apply (I := SpatialNeckCylinderModel)
       (I' := SpatialNeckCylinderModel) (I'' := SpatialNeckCylinderModel) z hE hv0 a
     rw [mfderiv_subtype_val_apply] at h3
-    exact h3.trans (s16hAffine_C12X_mfderiv u lam hlam z.val a)
+    exact h3.trans (affineNeckMap_mfderiv u lam hlam z.val a)
   rw [← hL, hR]
 
 theorem localPull_affine_cylFam {κ v : ℝ} (hκ : 0 < κ) (hv : v < 1)
     (hσ : 1 - κ * (1 - v) < 1) (hc : 0 < κ * lam ^ 2) :
     localPullMetric (scaleMetric κ hκ
         (((cylFam v).restrictOpen (neckBuffer δ)).restrictOpen W))
-        (affineInto ε δ u lam hlam W hW) affineInto_C12X_isLocalDiffeomorph =
+        (affineInto ε δ u lam hlam W hW) affineInto_isLocalDiffeomorph =
       (cyl2 (1 - κ * (1 - v)) (κ * lam ^ 2)).restrictOpen (spatialNeckBuffer ε) := by
   apply SmoothRiemannianMetric.ext_inner
   intro z a b
-  have hda := affineInto_C12X_mfderiv (hW := hW) z a
-  have hdb := affineInto_C12X_mfderiv (hW := hW) z b
+  have hda := affineInto_mfderiv (hW := hW) z a
+  have hdb := affineInto_mfderiv (hW := hW) z b
   rw [localPullMetric_inner, scaleMetric_inner, hda, hdb]
   change κ * (cylFam v).inner (s16hAffine u lam hlam z.val) (a.1, lam * a.2)
       (b.1, lam * b.2) = (cyl2 (1 - κ * (1 - v)) (κ * lam ^ 2)).inner z.val a b
@@ -155,7 +155,7 @@ theorem localPull_affine_cylFam {κ v : ℝ} (hκ : 0 < κ) (hv : v < 1)
     ((a.1, lam * a.2) : TangentSpace SpatialNeckCylinderModel (s16hAffine u lam hlam z.val))
     (b.1, lam * b.2)
   have e2 := cyl2_inner hσ hc z.val a b
-  simp only [s16hAffine_C12X_apply] at e1 ⊢
+  simp only [affineNeckMap_apply] at e1 ⊢
   linear_combination κ * e1 - e2
 
 end AffineInto

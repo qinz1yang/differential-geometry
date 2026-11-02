@@ -23,7 +23,7 @@ theorem hasConformalMinimizingSmoothInteriorDisk_of_exists_isMorreyDisk
     (hasMinimizingConformalInteriorDisk_of_hasConformalMinimizingInteriorDisk g γ
       (hasConformalMinimizingInteriorDisk_of_exists_isMorreyDisk g γ h))
 
-theorem conformal_disk_producer_of_exists_isMorreyDisk
+theorem exists_conformal_harmonic_minimizing_disk_of_exists_isMorreyDisk
     [T2Space Q] [CompactSpace Q]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (hdim : Module.finrank ℝ E = 3)
     (γ : RegularLoop 𝓘(ℝ, E) Q)
@@ -36,7 +36,7 @@ theorem conformal_disk_producer_of_exists_isMorreyDisk
       ∀ v : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q),
         (∀ θ, v.map (diskBoundary θ) = γ θ) →
           diskArea g u.map ≤ diskArea g v.map :=
-  conformal_disk_producer_of_hasConformalMinimizingInteriorDisk g hdim γ hγ hemb himm
+  exists_conformal_harmonic_minimizing_disk_of_hasConformalMinimizingInteriorDisk g hdim γ hγ hemb himm
     (hasConformalMinimizingInteriorDisk_of_exists_isMorreyDisk g γ h)
 
 theorem conformal_disk_attains_exact_area_of_smoothDiskAreaDensity

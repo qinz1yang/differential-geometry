@@ -1,0 +1,208 @@
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.OperatorField.Composition
+import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.EffectiveSourceRegularity
+import DifferentialGeometry.Analysis.Estimates.GeometricTail
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.LinearChangeOfVariables
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.ConnectionDifference
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.PointwiseDerivative
+import DifferentialGeometry.Analysis.Sobolev.Solutions.SobolevToCinftyRep
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.L2JetBound
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.ConnectionLaplacianMaximalRegularity
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.CenteredDecomposition
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Composition.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Existence
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometry
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Cage
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Composition
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.EndpointInverse
+import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
+import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.ScalarBochner
+import DifferentialGeometry.Geometry.Coordinates.RadialPairing
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.TensorFormula
+import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
+import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
+import DifferentialGeometry.Geometry.Metric.ModelChange
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Inequality
+import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
+import DifferentialGeometry.Geometry.Operator.TimeLaplacian
+import DifferentialGeometry.Geometry.Thurston.TotalScalarCurvatureBound
+import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
+import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTracelessHessian
+import DifferentialGeometry.Topology.LocallyLipschitzOperations
+import DifferentialGeometry.Topology.Manifold.CountableAtlas
+import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Topology.Manifold.ProductOrientation
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Integral.Measure
+open Bundle Filter Topology Set
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+theorem laplacian_family_contMDiffOn [SigmaCompactSpace M] {D : RealTimeInterval}
+    {g : ℝ → SmoothRiemannianMetric I M} (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
+    (hJ : IsOpen J) (hJreg : J ⊆ D.regular) {u : ℝ → M → ℝ}
+    (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u p.1 p.2) (J ×ˢ univ)) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun p : ℝ × M => laplacian (LeviCivita (g p.1)) (g p.1) (u p.1) p.2) (J ×ˢ univ) := by
+  classical
+  intro z hz
+  set α := z.2 with hα
+  have hus : ∀ s ∈ J, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u s) := fun s hs q =>
+    (hu.contMDiffAt ((hJ.prod isOpen_univ).mem_nhds ⟨hs, mem_univ q⟩)).curry_right
+  have hy₀ : extChartAt I α α ∈ interior (extChartAt I α).target := by
+    rw [(isOpen_extChartAt_target (I := I) α).interior_eq]
+    exact mem_extChartAt_target α
+  have hopen : IsOpen (J ×ˢ interior (extChartAt I α).target) := hJ.prod isOpen_interior
+  have hint := fun i => chartVossWeylIntegrand_contDiffOn_of_metricFamilySmoothOn hg hJreg
+    hJ.uniqueDiffOn hu α i
+  have hdensOn := hg.chartDensityOnE_contDiffOn hJreg α
+  have hpd : ∀ (i : Fin (Module.finrank ℝ E)),
+      ContDiffAt ℝ ∞ (fun p : ℝ × E => partialDeriv (E := E) i
+        (fun w : E => chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i w) p.2)
+        (z.1, extChartAt I α α) := by
+    intro i
+    have hproj : ContDiffAt ℝ ∞ (fun q : (ℝ × E) × E => (q.1.1, q.2))
+        ((z.1, extChartAt I α α), extChartAt I α α) :=
+      contDiffAt_fst.fst.prodMk contDiffAt_snd
+    have hi0 : ContDiffAt ℝ ∞
+        (fun p : ℝ × E => chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i p.2)
+        (z.1, extChartAt I α α) := (hint i).contDiffAt (hopen.mem_nhds ⟨hz.1, hy₀⟩)
+    have hf'' : ContDiffAt ℝ ∞ (fun q : (ℝ × E) × E =>
+        chartVossWeylIntegrand (I := I) (g q.1.1) α (u q.1.1) i q.2)
+        ((z.1, extChartAt I α α), extChartAt I α α) :=
+      ContDiffAt.comp (g := fun p : ℝ × E =>
+        chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i p.2)
+        (f := fun q : (ℝ × E) × E => (q.1.1, q.2)) _ hi0 hproj
+    have hf' : ContDiffAt ℝ ∞ (Function.uncurry
+        (fun (p : ℝ × E) => fun (w : E) => chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i w))
+        ((z.1, extChartAt I α α), extChartAt I α α) := hf''
+    have hfd := ContDiffAt.fderiv (m := ∞)
+      (f := fun (p : ℝ × E) => fun (w : E) =>
+        chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i w)
+      (g := fun p : ℝ × E => p.2) hf' contDiffAt_snd (by simp)
+    have hcomp :=
+      (ContinuousLinearMap.apply ℝ ℝ (chartModelBasis E i)).contDiff.contDiffAt.comp _ hfd
+    unfold partialDeriv
+    exact hcomp.congr_of_eventuallyEq (Filter.Eventually.of_forall fun _ => rfl)
+  have hbase : (extChartAt I α).symm (extChartAt I α α) ∈
+      (trivializationAt E (TangentSpace I) α).baseSet := by
+    rw [trivializationAt_baseSet_eq_chartAt_source,
+      ← extChartAt_source_eq_chartAt_source (I := I)]
+    exact (extChartAt I α).map_target (interior_subset hy₀)
+  have hF : ContDiffAt ℝ ∞ (fun p : ℝ × E =>
+      (∑ i : Fin (Module.finrank ℝ E),
+        partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i) p.2) /
+        chartDensityOnE (I := I) (g p.1) α p.2) (z.1, extChartAt I α α) :=
+    (ContDiffAt.sum fun i _ => hpd i).div (hdensOn.contDiffAt (hopen.mem_nhds ⟨hz.1, hy₀⟩))
+      (ne_of_gt (chartDensity_pos (I := I) (g z.1) α hbase))
+  have hc : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ × E) ∞
+      (fun r : ℝ × M => (r.1, extChartAt I α r.2)) z :=
+    contMDiffAt_fst.prodMk_space (contMDiffAt_extChartAt.comp z contMDiffAt_snd)
+  apply (hF.contMDiffAt.comp z hc).contMDiffWithinAt.congr_of_eventuallyEq
+  · filter_upwards [self_mem_nhdsWithin,
+      (continuousAt_snd.eventually (extChartAt_source_mem_nhds (I := I) α)).filter_mono
+        inf_le_left] with r hr hsrc
+    have hsrc' : r.2 ∈ (chartAt H α).source := by
+      rwa [extChartAt_source (I := I) α] at hsrc
+    simp only [Function.comp_apply]
+    rw [laplacian_levi_eq (g r.1) (hus r.1 hr.1) r.2,
+      voss_weyl_laplacian_formula_of_closed (g r.1) α (hus r.1 hr.1) hsrc',
+      chartVossWeylLaplacian_def, chartDensityOnE, (extChartAt I α).left_inv hsrc]
+  · simp only [Function.comp_apply]
+    rw [laplacian_levi_eq (g z.1) (hus z.1 hz.1) z.2,
+      voss_weyl_laplacian_formula_of_closed (g z.1) α (hus z.1 hz.1) (mem_chart_source H α),
+      chartVossWeylLaplacian_def, chartDensityOnE,
+      (extChartAt I α).left_inv (mem_extChartAt_source α)]
+
+theorem normSq0S_tracelessHessAt_eq [NeZero (Module.finrank ℝ E)] (hdim : Module.finrank ℝ E = 2)
+    (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (x : M) :
+    normSq0S g x 2 (tracelessHessAt g f x) =
+      laplacian (LeviCivita g) g
+          (fun y => g.inner y (gradientFun g f y) (gradientFun g f y)) x / 2 -
+        metricScalarAt g x / 2 * g.inner x (gradientFun g f x) (gradientFun g f x) -
+        g.inner x (gradientFun g f x) (gradientFun g (ΔG g f) x) - (ΔG g f x) ^ 2 / 2 := by
+  classical
+  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
+  have hinv := metricInverseInBasis_of_orthonormal g b hb
+  set Hh := hessTensorAt g f x with hHh
+  set Gm := metricTensor0S g x with hGm
+  have hHs : Hh = hessianSec (metricCov g) (metricCov_smooth g) f f.contMDiff x := by
+    refine tensor0SSpace_ext 2 x fun v => ?_
+    have hv : v = vec2 (v 0) (v 1) := by funext i; fin_cases i <;> rfl
+    rw [hv, hHh, hessTensorAt_apply, hessianSec_metricCov_eq_hessFun]
+  have htr : inner0S g x 2 Gm Hh = ΔG g f x := by
+    change metricTracePair0SAt g (hessTensorAt g f x) = _
+    rw [← lap_eq_hess_on g isOpen_univ f.contMDiff.contMDiffOn (mem_univ x)]
+    exact laplacian_levi_eq g f.contMDiff x
+  have hGG : inner0S g x 2 Gm Gm = 2 := by
+    change metricTracePair0SAt g (metricTensor0S g x) = 2
+    rw [metricTracePair0SAt_eq_sum_basis g b _ hinv]
+    rw [Finset.sum_congr rfl fun i _ => Finset.sum_eq_single i (fun j _ hji => by
+      simp [identityInvMetric, diagonalInvMetric, Ne.symm hji]) (by simp)]
+    simp only [identityInvMetric, diagonalInvMetric, ite_true, one_mul, metricTensor0S_apply]
+    have e : ∀ i, g.inner x (vec2 (b i) (b i) 0) (vec2 (b i) (b i) 1) = 1 := by
+      intro i; change g.inner x (b i) (b i) = 1; rw [hb]; simp
+    simp only [e, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    have : Module.finrank ℝ (TangentSpace I x) = 2 := hdim
+    rw [this]
+    norm_num
+  have hM : tracelessHessAt g f x = Hh - (ΔG g f x / 2) • Gm := rfl
+  have hBoch := laplacian_gradient_norm_sq_eq g f.contMDiff x
+  have hlapfun : (fun y => laplacian (metricCov g) g f y) = ΔG g f := by
+    funext y; exact laplacian_levi_eq g f.contMDiff y
+  rw [hlapfun, metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two g hdim,
+    Tensor0SSpace.smul_apply, metricTensor0S_apply, ← hHs] at hBoch
+  change laplacian (metricCov g) g _ x = _ at hBoch
+  change _ = laplacian (metricCov g) g _ x / 2 - _ - _ - _
+  rw [hBoch, hM]
+  unfold normSq0S
+  rw [inner0S_sub_left, inner0S_sub_right, inner0S_sub_right, inner0S_smul_left,
+    inner0S_smul_right, inner0S_smul_left, inner0S_smul_right, inner0S_symm g x Hh Gm, htr, hGG]
+  simp only [smul_eq_mul, vec2, ite_self]
+  ring
+
+omit [I.Boundaryless] [T2Space M] in
+theorem gradientFun_add_of_mdifferentiableAt (g : SmoothRiemannianMetric I M) {u w : M → ℝ}
+    {x : M} (hu : MDifferentiableAt I 𝓘(ℝ, ℝ) u x) (hw : MDifferentiableAt I 𝓘(ℝ, ℝ) w x) :
+    gradientFun g (fun y => u y + w y) x = gradientFun g u x + gradientFun g w x := by
+  apply SmoothRiemannianMetric.eq_of_inner_eq g
+  intro v
+  change g.inner x (gradFun g _ x) v = g.inner x (gradFun g u x + gradFun g w x) v
+  rw [map_add, add_apply, inner_gradFun, inner_gradFun, inner_gradFun]
+  change mvfderiv (I := I) (fun y => u y + w y) x v = mvfderiv (I := I) u x v +
+    mvfderiv (I := I) w x v
+  rw [mvfderiv_fun_add hu hw, add_apply]
+
+omit [I.Boundaryless] [T2Space M] in
+theorem gradientFun_sub_const (g : SmoothRiemannianMetric I M) {u : M → ℝ} (c : ℝ) {x : M}
+    (hu : MDifferentiableAt I 𝓘(ℝ, ℝ) u x) :
+    gradientFun g (fun y => u y - c) x = gradientFun g u x := by
+  apply SmoothRiemannianMetric.eq_of_inner_eq g
+  intro v
+  change g.inner x (gradFun g _ x) v = g.inner x (gradFun g u x) v
+  rw [inner_gradFun, inner_gradFun]
+  change mvfderiv (I := I) (fun y => u y - c) x v = mvfderiv (I := I) u x v
+  rw [mvfderiv_fun_sub hu mdifferentiableAt_const, mvfderiv_const, sub_zero]
+
+end DifferentialGeometry.Geometry

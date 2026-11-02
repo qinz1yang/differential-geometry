@@ -1,0 +1,108 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
+import DifferentialGeometry.Topology.Embedding.CompactFrontier
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+universe u v
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+variable {X : Type v} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold (𝓡 3) ∞ X]
+  {A : Set X} {W : CompactCarrier.{u}}
+
+namespace SolidModel
+
+theorem mfderiv_comp_bijective (S : SolidModel.{u, v} A) {ι : X → W.Carrier}
+    (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
+    (q : S.Piece) : Bijective (mfderiv (𝓡∂ 3) W.model (ι ∘ S.param) q) := by
+  have h1 : MDifferentiableAt (𝓡∂ 3) (𝓡 3) S.param q :=
+    (S.embedding.contMDiff q).mdifferentiableAt (by simp)
+  have h2 : MDifferentiableAt (𝓡 3) W.model ι (S.param q) := (hι _).mdifferentiableAt (by simp)
+  rw [mfderiv_comp q h2 h1]
+  exact (hιb _).comp (S.mfderiv_bijective q)
+
+def toPieceVia (S : SolidModel.{u, v} A) (ι : X → W.Carrier)
+    (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
+    (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) : PieceEmbedding W :=
+  PieceEmbedding.ofComp S.Piece (ι ∘ S.param) (hι.comp S.embedding.contMDiff)
+    (S.mfderiv_comp_bijective hι hιb) (hιi.comp S.embedding.isEmbedding.injective) Ψ
+
+theorem toPieceVia_map (S : SolidModel.{u, v} A) (ι : X → W.Carrier)
+    (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
+    (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) (q : S.Piece) :
+    (S.toPieceVia ι hι hιb hιi Ψ).map q = Ψ (ι (S.param q)) :=
+  rfl
+
+theorem range_toPieceVia (S : SolidModel.{u, v} A) (ι : X → W.Carrier)
+    (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
+    (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
+    range (S.toPieceVia ι hι hιb hιi Ψ).map = Ψ '' (ι '' A) := by
+  change range (Ψ ∘ ι ∘ S.param) = _
+  rw [range_comp, range_comp, S.range_eq]
+
+theorem pieceBoundary_toPieceVia [T2Space X] (S : SolidModel.{u, v} A) (ι : X → W.Carrier)
+    (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
+    (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
+    Decomposition.pieceBoundary (S.toPieceVia ι hι hιb hιi Ψ) = Ψ '' (ι '' frontier A) := by
+  change (Ψ ∘ ι ∘ S.param) '' (𝓡∂ 3).boundary S.Piece = _
+  rw [image_comp, image_comp, S.boundary_eq]
+
+theorem isCompact (S : SolidModel.{u, v} A) : IsCompact A := by
+  rw [← S.range_eq]
+  exact isCompact_range S.embedding.contMDiff.continuous
+
+end SolidModel
+
+namespace SelectedSmoothCore
+
+def pieceVia (Q : SelectedSmoothCore.{u, v} A) (ι : X → W.Carrier)
+    (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
+    (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) : PieceEmbedding W :=
+  Q.solid.toPieceVia ι hι hιb hιi Ψ
+
+def modelVia (Q : SelectedSmoothCore.{u, v} A) (ι : X → W.Carrier)
+    (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
+    (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
+    ZeroModel (Q.pieceVia ι hι hιb hιi Ψ) ⊕
+      {C : ClosedZeroPiece W // C.piece = Q.pieceVia ι hι hιb hιi Ψ} :=
+  match Q with
+  | .ball _ eb => .inl (.ball eb)
+  | .solidTorus _ es => .inl (.solidTorus es)
+  | .twistedIBundle _ em => .inl (.twistedIBundle em)
+  | .puncturedRP3 _ c f hf hr => .inl (.puncturedRP3 c f hf hr)
+  | .closed S Qm metric nonneg ident be =>
+      .inr ⟨⟨S.toPieceVia ι hι hιb hιi Ψ, be, Qm, metric, nonneg, ident⟩, rfl⟩
+
+theorem modelVia_isRight_iff_isClosed {Q : SelectedSmoothCore.{u, v} A} (ι : X → W.Carrier)
+    (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
+    (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
+    (Q.modelVia ι hι hιb hιi Ψ).isRight = true ↔ Q.IsClosed := by
+  cases Q <;> simp [modelVia, SelectedSmoothCore.IsClosed]
+
+theorem range_pieceVia (Q : SelectedSmoothCore.{u, v} A) (ι : X → W.Carrier)
+    (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
+    (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
+    range (Q.pieceVia ι hι hιb hιi Ψ).map = Ψ '' (ι '' A) :=
+  Q.solid.range_toPieceVia ι hι hιb hιi Ψ
+
+theorem pieceBoundary_pieceVia [T2Space X] (Q : SelectedSmoothCore.{u, v} A)
+    (ι : X → W.Carrier) (hι : ContMDiff (𝓡 3) W.model ∞ ι)
+    (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x)) (hιi : Injective ι)
+    (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) (hιo : Topology.IsOpenEmbedding ι) :
+    Decomposition.pieceBoundary (Q.pieceVia ι hι hιb hιi Ψ) = frontier (Ψ '' (ι '' A)) := by
+  refine (Q.solid.pieceBoundary_toPieceVia ι hι hιb hιi Ψ).trans ?_
+  rw [Embedding.image_frontier_of_isOpenEmbedding_of_isCompact hιo Q.solid.isCompact]
+  exact Ψ.toHomeomorph.image_frontier _
+
+end SelectedSmoothCore
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

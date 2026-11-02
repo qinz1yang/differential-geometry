@@ -20,7 +20,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_R4center_seq
+theorem incomingSlab_scalar_ball_bound_of_eventual_cutoff_parameters
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -179,7 +179,7 @@ theorem sliceBCBD_kernel_R4center_seq
         nlinarith
     · have h8 := mul_le_mul_of_nonneg_right hCg (hRpos n).le
       linarith [hcmpL n]
-  exact sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq_ev
+  exact incoming_ball_scalar_comparison_of_fresh_kappa_seed_and_separation_eventually
     (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hθ₀ := hθ₀) (hjt := hjt) (htj := htj)
     (hcanK := hcanK) (hacc := hacc) (hrad := hrad) (hord := hord) (hpinchK0 := hpinchK0)
     (Kh := Kh) (hKh := hKh) (σ := σ) (hσ := hσ) (y := y) (hyG := hyG) (R := R)
@@ -192,7 +192,7 @@ theorem sliceBCBD_kernel_R4center_seq
     (hnrS := hnrS) (hwinF := hwinF') (hgate := hgate) (ρs := ρs) (hceil := hceil)
     (hsepρ := hsepρ) (hpre1 := hpre1) (hpre2 := hpre2)
 
-theorem sliceBCBD_kernel_R4center_fine_seq
+theorem incomingSlab_scalar_ball_bound_of_fine_cutoff_sequence
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -317,7 +317,7 @@ theorem sliceBCBD_kernel_R4center_fine_seq
       ((Real.sqrt (max ((φ l : ℝ) + 1) (ρs (φ l) s ^ 2)⁻¹))⁻¹ ^ 2)⁻¹ =
         max ((φ l : ℝ) + 1) (ρs (φ l) s ^ 2)⁻¹ := fun l s => by
     rw [inv_pow, Real.sq_sqrt (hXpos l s).le, inv_inv]
-  obtain ⟨Q₀, -, hev⟩ := sliceBCBD_kernel_R4center_seq
+  obtain ⟨Q₀, -, hev⟩ := incomingSlab_scalar_ball_bound_of_eventual_cutoff_parameters
     (K := fun l => K (φ l)) (j := fun l => j (φ l)) (t := fun l => t (φ l))
     (T₀ := fun l => T₀ (φ l)) (p := pf) (recordsK := recf) (yG := fun l => yG (φ l))
     (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hθ₀ := hθ₀)

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
-import DifferentialGeometry.Geometry.Fibration.StageSlimTestPP
+import DifferentialGeometry.Geometry.Fibration.SlimPlaneField
 
 set_option autoImplicit false
 
@@ -63,26 +63,26 @@ theorem slim_normal_of_rank
       ∀ p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
         |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
           7 * (10 ^ 5 * Δ) →
-        ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
-          cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) p →
+        ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
+          cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) p →
         let Tx := fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
           ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p)
         let Pq := Tx.range.orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-          (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
+          (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
         Function.Surjective Pq ∧
         (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-            (cgpQ3Tags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
           eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
         (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
           1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
         ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) :
     ∀ p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
       |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 7 * (10 ^ 5 * Δ) →
-      ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
-        cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) p →
+      ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
+        cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) p →
       sgpNormalSpec P eg (LinearMap.range (fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i
         sgn c zsgn zc) ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p) :
-          ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) i.1 q :=
+          ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) i.1 q :=
   hrk
 
 open Classical in
@@ -100,12 +100,12 @@ theorem slimStagePlanes_of_row
         |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤
           8 * 10 ^ 5 * Δ →
         ‖(ρ i.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero
-            (cgpQ3Tags P.toLocalChartFamily P.zero) x -
+            (cgpSlimProjectionTags P.toLocalChartFamily P.zero) x -
           sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc
             ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x,
           ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-              (cgpQ3Tags P.toLocalChartFamily P.zero)) x w -
+              (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) x w -
             fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
               ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
               (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1
@@ -114,15 +114,15 @@ theorem slimStagePlanes_of_row
       ∀ p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
         |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
           7 * (10 ^ 5 * Δ) →
-        ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
-          cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) p →
+        ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
+          cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) p →
         let Tx := fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
           ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p)
         let Pq := Tx.range.orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-          (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
+          (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
         Function.Surjective Pq ∧
         (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-            (cgpQ3Tags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
           eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
         (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
           1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
@@ -132,7 +132,7 @@ theorem slimStagePlanes_of_row
     fun a => (Set.Finite.mem_toFinset _).mp a.2
   choose sgnf cf zsgnf zcf hspec using hrow
   have hs01 := fun a : P.toLocalChartFamily.slim.finite_centres.toFinset =>
-    slim_comparison_list P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hσs.le hσ1.le (hm a)
+    slim_comparison_list P.toLocalChartAtlasWithResidual hΛ hΔ hLΛ he hT hσs.le hσ1.le (hm a)
   have hs0 : ∀ (a : P.toLocalChartFamily.slim.finite_centres.toFinset) k (hk : k ∈ P.zero.centres),
       sgpZeroMeets P.zero (Δ := Δ) (ρ := ρ) a.1 k hk → 1 ≤ (P.zero.zero k hk).radius / ρ a.1 :=
     fun a k hk hmt => (one_le_div_twenty hΔ hT).trans ((hs01 a).2.2.2.2.1 k hk hmt).1
@@ -144,7 +144,7 @@ theorem slimStagePlanes_of_row
           x.1 := by
     intro x
     obtain ⟨p, hp, hpx⟩ := x.2
-    have hp' : p ∈ fc27SlimSet P.toLocalChartFamily 7 := hp
+    have hp' : p ∈ slimCloudSet P.toLocalChartFamily 7 := hp
     obtain ⟨j, hpj, hηj⟩ := hp'
     refine ⟨p, j, hpj, ?_, hpx⟩
     rw [← mul_assoc]
@@ -156,7 +156,7 @@ theorem slimStagePlanes_of_row
           x.1 := fun x => x.2
   choose rpre hrpre using hrp
   let D : StagePlaneData X (BlockSpace
-      (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ℝ
+      (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ℝ
       P.toLocalChartFamily.slim.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) :=
     ⟨rpre, pre, ref,
@@ -169,7 +169,7 @@ theorem slimStagePlanes_of_row
         (zcf (ref ⟨x, hx⟩)))
         ((P.slim.centre (ref ⟨x, hx⟩).1 ((Set.Finite.mem_toFinset _).mp (ref ⟨x, hx⟩).2)).coord
           (pre ⟨x, hx⟩)) : ℝ →ₗ[ℝ]
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
     fun x hx => D.plane_of_mem hx
   have hpoint := fun x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2) =>
     point P.toLocalChartFamily P.zero hΔ hΛ hLΛ (ref ⟨x, hx⟩) (sgnf _) (cf _) (zsgnf _)
@@ -203,13 +203,13 @@ theorem slimStagePlanes_of_row
   · rw [hDpl x hx]
     exact ⟨(hpoint x hx).1, range_fderiv_sgpFullGraph_le P.toLocalChartFamily P.zero _ _ _ _
       _ _⟩
-  · have hpx : cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)
+  · have hpx : cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
         (pre ⟨x, hx⟩) = x := (hpre ⟨x, hx⟩).2.2
     have h := (hpoint x hx).2 sel hsel
     rw [hpx] at h
     rw [hDpl x hx]
     exact h
-  · have hpx : cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)
+  · have hpx : cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
         (pre ⟨x, hx⟩) = x := (hpre ⟨x, hx⟩).2.2
     change sgpNormalSpec P eg (D.plane x) (D.ref ⟨x, hx⟩).1 q
     rw [hDpl x hx]
@@ -254,7 +254,7 @@ theorem exists_slimStagePlanes {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
   exact slimStagePlanes_of_row P hΔ hΛ hLΛ he hT hσs (hσθ.trans hθ2) hΓ hΓ1 hsg hsgΓ hsgC heg
     hegΓ (hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-      P.toLocalChartPacketsRVZ hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr)
+      P.toLocalChartAtlasWithSlimValueAndZeroShell hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr)
 
 end C14
 

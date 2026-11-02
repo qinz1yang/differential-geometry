@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdSeedDriverResidualSupply
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapWitnessCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCanonicalRadiusProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCanonicalCutoffRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabConditionalPersistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSeparation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
@@ -29,7 +29,7 @@ namespace ObservedHistory
 
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-def lateThrJF {P : OrientedThreeStage.{u}} {g : P.Metric}
+def lateCanonicalCutoffThresholdWithConstants {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
@@ -84,7 +84,7 @@ theorem j6N_of_recent_aSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [max_eq_right hρc]
   exact birthN_aSeed records hrcs hanti hδq ind Nf hTr hT₀Λ hT0k hc hTno hTno0 h2c haS n i hi b
 
-def HgwResJFOpen {P : OrientedThreeStage.{u}} {g : P.Metric}
+def canonicalDepthCrossingResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (a₀ : ℝ)
     (T₀ Qt : ℕ → ℝ) (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) : Prop :=
@@ -179,7 +179,7 @@ def HgwResJFOpen {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)
 
-def HgwResJF8Open {P : OrientedThreeStage.{u}} {g : P.Metric}
+def canonicalDepthCrossingResidualWithSpatialCeilings {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (a₀ : ℝ)
     (T₀ Qt : ℕ → ℝ) (Nf ζ Rn δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) : Prop :=
@@ -277,7 +277,7 @@ def HgwResJF8Open {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)
 
-theorem hgapJF_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_curvature_radius_gap_of_canonical_depth_crossing_residual {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -307,7 +307,7 @@ theorem hgapJF_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hδ₀ : ∀ n, 0 < δ₀ n) (hδ₀le : ∀ n, δ₀ n ≤ 1 / ((n : ℝ) + 1))
     (hm₀ : ∀ n : ℕ, n + 2 ≤ m₀ n)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJF records hP5L hδq hanti ha₀ Rn ζ δ₀ m₀ hζ hδ₀ n ≤ T₀ n)
+    (hT₀ : ∀ n, lateCanonicalCutoffThresholdWithConstants records hP5L hδq hanti ha₀ Rn ζ δ₀ m₀ hζ hδ₀ n ≤ T₀ n)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hTrN : ∀ n, recentThrN hrcs Nf n ≤ T₀ n)
     (hT₀Λ : ∀ n, lateLambdaThr q hδq ≤ T₀ n)
@@ -535,8 +535,8 @@ theorem hgapJF_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
               riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)))))
-    (hOpenFJ : HgwResJFOpen F q records ε C1 C2 Ctime a₀ T₀ Qt Nf ζ Rn δ₀ m₀) :
-    hgapJF_locCR F q ε C1 C2 Ctime T₀ Qt := by
+    (hOpenFJ : canonicalDepthCrossingResidual F q records ε C1 C2 Ctime a₀ T₀ Qt Nf ζ Rn δ₀ m₀) :
+    localCurvatureRadiusGap F q ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Phi, hPhi, hphi⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
@@ -646,12 +646,12 @@ theorem hgapJF_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hdistC := hdistC_of_scaleK (K := K) σ y R hfin hRpos (fun n => (hlt n).le) Tn
     aSeed haT hsT has pT seedTrace L hL hroom htimeT hsm hclock hwin
     (fun n i => (records (ind n) i).rescale (c n) (hc n)) (fun n => div_pos ha₀ (hc n))
-    (fun n => (Ho n).hHI_rescale (hc n) (hHI (ind n)))
+    (fun n => (Ho n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI (ind n)))
     (fun n => (Ho n).recordsKRescale (hc n) (recordsK n))
     (fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcan n)) hacc hrad hord
     (fun n => (Ho n).hscaleK_rescale (hc n) (recordsK n) (hJ6 n)) hRQ
     (fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]))
-  have hclosGF := ObservedHistory.hclosGF_C_of_depthExt Kh Tn aSeed σ haT hsT has pT
+  have hclosGF := ObservedHistory.backward_distance_bound_in_terminal_slab_of_tracedRegion_and_depth_extendable Kh Tn aSeed σ haT hsT has pT
     seedTrace y R L hRpos hL hwin hdistC hRr h1 (fun _ => 0) (fun _ => le_rfl) hpin hDx
   have hQρF : ∀ n, ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
       c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹ := fun n => by
@@ -663,7 +663,7 @@ theorem hgapJF_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n => q.rescale (c n) (hc n), fun n => (Ho n).recordsKRescale (hc n) (recordsK n),
     fun n => a₀ / c n, hCt0, fun n => div_pos ha₀ (hc n), hQρF,
     ⟨fun n i => (records (ind n) i).rescale (c n) (hc n)⟩, hPhi,
-    fun n => (Ho n).hHI_rescale (hc n) (hHI (ind n)),
+    fun n => (Ho n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI (ind n)),
     fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcan n),
     fun n => (Ho n).hδF_rescale (hc n)
       (fun i hi => hδ n i ((hT₀l n).trans hi)), hacc, hrad, hord,
@@ -674,7 +674,7 @@ theorem hgapJF_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n hK => (Ho n).phiAlmostNonnegative_finalSlab_rescale hphi (hc n) (records (ind n))
       ha₀ (hHI (ind n)) (le_max_left _ _) hK,
     fun n => (Ho n).eventSlabsDerivT_rescale (hc n)
-      (DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+      (DifferentialGeometry.RicciFlow.LongTime.incoming_slab_derivative_bound_of_time_derivative_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
         ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
         (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n),
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale (hc n)
@@ -686,7 +686,7 @@ theorem hgapJF_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistC, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
-theorem hgapJF8_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_curvature_radius_gap_with_spatial_ceilings_of_canonical_depth_crossing_residual_with_spatial_ceilings {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -716,7 +716,7 @@ theorem hgapJF8_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hδ₀ : ∀ n, 0 < δ₀ n) (hδ₀le : ∀ n, δ₀ n ≤ 1 / ((n : ℝ) + 1))
     (hm₀ : ∀ n : ℕ, n + 2 ≤ m₀ n)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJF records hP5L hδq hanti ha₀ Rn ζ δ₀ m₀ hζ hδ₀ n ≤ T₀ n)
+    (hT₀ : ∀ n, lateCanonicalCutoffThresholdWithConstants records hP5L hδq hanti ha₀ Rn ζ δ₀ m₀ hζ hδ₀ n ≤ T₀ n)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
     (hTrN : ∀ n, recentThrN hrcs Nf n ≤ T₀ n)
     (hT₀Λ : ∀ n, lateLambdaThr q hδq ≤ T₀ n)
@@ -950,8 +950,8 @@ theorem hgapJF8_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
               riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)))))
-    (hOpenF8J : HgwResJF8Open F q records ε C1 C2 Ctime a₀ T₀ Qt Nf ζ Rn δ₀ m₀) :
-    hgapJF8_locCR_KFP_CH2 F q (LongTime.p6FineEta ε) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
+    (hOpenF8J : canonicalDepthCrossingResidualWithSpatialCeilings F q records ε C1 C2 Ctime a₀ T₀ Qt Nf ζ Rn δ₀ m₀) :
+    localCurvatureRadiusGapWithWitnessCeiling F q (LongTime.p6FineEta ε) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Phi, hPhi, hphi⟩ :=
@@ -1064,12 +1064,12 @@ theorem hgapJF8_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     σ y R hfin hRpos (fun n => (hlt n).le) Tn
     aSeed haT hsT has pT seedTrace L hL hroom htimeT hsm hclock hwin
     (fun n i => (records (ind n) i).rescale (c n) (hc n)) (fun n => div_pos ha₀ (hc n))
-    (fun n => (Ho n).hHI_rescale (hc n) (hHI (ind n)))
+    (fun n => (Ho n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI (ind n)))
     (fun n => (Ho n).recordsKRescale (hc n) (recordsK n))
     (fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcan n)) hacc hrad hord
     (fun n => (Ho n).hscaleK_rescale (hc n) (recordsK n) (hJ6 n)) hRQ
     (fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; exact le_of_eq (mul_comm _ _)))
-  have hclosGF := ObservedHistory.hclosGF_C_of_depthExt Kh Tn aSeed σ haT hsT has pT
+  have hclosGF := ObservedHistory.backward_distance_bound_in_terminal_slab_of_tracedRegion_and_depth_extendable Kh Tn aSeed σ haT hsT has pT
     seedTrace y R L hRpos hL hwin hdistC hRr h1 (fun _ => 0) (fun _ => le_rfl) hpin hDx
   have hQρF : ∀ n, ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
       c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹ := fun n => by
@@ -1081,7 +1081,7 @@ theorem hgapJF8_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n => q.rescale (c n) (hc n), fun n => (Ho n).recordsKRescale (hc n) (recordsK n),
     fun n => a₀ / c n, hCt0, fun n => div_pos ha₀ (hc n), hQρF,
     ⟨fun n i => (records (ind n) i).rescale (c n) (hc n)⟩, hPhi,
-    fun n => (Ho n).hHI_rescale (hc n) (hHI (ind n)),
+    fun n => (Ho n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI (ind n)),
     fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcan n),
     fun n => (Ho n).hδF_rescale (hc n)
       (fun i hi => hδ n i ((hT₀l n).trans hi)), hacc, hrad, hord,
@@ -1092,7 +1092,7 @@ theorem hgapJF8_locCR_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n hK => (Ho n).phiAlmostNonnegative_finalSlab_rescale hphi (hc n) (records (ind n))
       ha₀ (hHI (ind n)) (le_max_left _ _) hK,
     fun n => (Ho n).eventSlabsDerivT_rescale (hc n)
-      (DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+      (DifferentialGeometry.RicciFlow.LongTime.incoming_slab_derivative_bound_of_time_derivative_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
         ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
         (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n),
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale (hc n)

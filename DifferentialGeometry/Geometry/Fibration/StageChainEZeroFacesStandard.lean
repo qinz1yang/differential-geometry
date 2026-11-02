@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroFacesStandard
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelFaceSphereOrTorus
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
 
 set_option autoImplicit false
@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -30,10 +30,10 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem Gaf02ChainE.face_standard_param
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem StageChainWithPlanes.face_standard_param
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
+    (Ĉ : StageChainWithPlanes P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) :
     (zspFace P.toLocalChartFamily P.zero k Ĉ.E = ∅ ∧
         zspDomain P.toLocalChartFamily P.zero k Ĉ.E = univ) ∨
@@ -56,10 +56,10 @@ theorem Gaf02ChainE.face_standard_param
       DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp _ _ f hf Ψ, ?_⟩)
     rw [range_comp, hr, hΨ2]
 
-theorem Gaf02ChainE.row_strong
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem StageChainWithPlanes.row_strong
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
+    (Ĉ : StageChainWithPlanes P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) :
     (    (∀ k : P.zero.finite_centres.toFinset,
       IsCompact (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ∧
@@ -129,9 +129,9 @@ theorem Gaf02ChainE.row_strong
   ⟨Ĉ.zeroDomain_row hεr, fun k => Ĉ.face_standard_param hεr k⟩
 
 theorem faces_standard
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
+    (Ĉ : StageChainWithPlanes P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) :
     (∀ k : P.zero.finite_centres.toFinset,
       (zspFace P.toLocalChartFamily P.zero k Ĉ.E).Nonempty →

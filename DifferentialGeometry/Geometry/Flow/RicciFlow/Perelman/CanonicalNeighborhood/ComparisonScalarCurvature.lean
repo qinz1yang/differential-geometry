@@ -16,26 +16,26 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
-private local instance comparisonScalarC1 : IsManifold I3 1 N :=
+private local instance comparisonScalarC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem MetricComparisonOn.scalar_sub_le_of_ricci_bound
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {h : ℝ → SmoothRiemannianMetric I3 N} {g : ℝ → SmoothRiemannianMetric I3 M}
-    {F : PartialDiffeomorph I3 I3 N M ∞} {A : Set N} {times : Set ℝ}
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {A : Set N} {times : Set ℝ}
     {order : ℕ} {eps Kb : ℝ} (C : MetricComparisonOn h g F A times order eps)
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ F.source)
     (hUA : (U : Set N) ⊆ A) {s : ℝ} (hs : s ∈ times)
     (heps : 0 ≤ eps) (heps1 : eps < 1) (horder : 2 ≤ order)
     {y : N} (hy : y ∈ U)
-    (hRic : ∀ v w : TangentSpace I3 y, |ricciTensor (h s) y v w| ≤
+    (hRic : ∀ v w : TangentSpace ThreeSpaceModel y, |ricciTensor (h s) y v w| ≤
       Kb * Real.sqrt ((h s).inner y v v) * Real.sqrt ((h s).inner y w w)) :
     |metricScalarAt (g s) (F y) - metricScalarAt (h s) y| ≤ scalarComparisonC 3 eps Kb := by
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
   let G := (h s).restrictOpen U
   let gp := openPullbackMetric F U hU (g s)
   let yU : U := ⟨y, hy⟩
@@ -61,7 +61,7 @@ theorem MetricComparisonOn.scalar_sub_le_of_ricci_bound
     apply hh.trans
     rw [C.openPullback_metricDerivNorm U hU hUA]
     exact C.close (b + 1) 0 (by omega) s hs (z : N) (hUA z.property)
-  have hRicU (v w : TangentSpace I3 yU) : |ricciTensor G yU v w| ≤
+  have hRicU (v w : TangentSpace ThreeSpaceModel yU) : |ricciTensor G yU v w| ≤
       Kb * Real.sqrt (G.inner yU v v) * Real.sqrt (G.inner yU w w) := by
     dsimp only [G]
     rw [DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen, SmoothRiemannianMetric.restrictOpen_inner,
@@ -78,9 +78,9 @@ theorem MetricComparisonOn.scalar_sub_le_of_ricci_bound
 theorem tendsto_metricScalarAt_of_comparisons
     {ι : Type*} {l : Filter ι} {M : ι → Type u}
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-    [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-    (h : ℝ → SmoothRiemannianMetric I3 N) (g : ∀ i, ℝ → SmoothRiemannianMetric I3 (M i))
-    (F : ∀ i, PartialDiffeomorph I3 I3 N (M i) ∞)
+    [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+    (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N) (g : ∀ i, ℝ → SmoothRiemannianMetric ThreeSpaceModel (M i))
+    (F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N (M i) ∞)
     (U : TopologicalSpace.Opens N) {times : Set ℝ} {s : ℝ} (hs : s ∈ times)
     {order : ℕ} (horder : 2 ≤ order) {p : N} (hp : p ∈ U)
     (hsource : ∀ᶠ i in l, (U : Set N) ⊆ (F i).source)
@@ -89,7 +89,7 @@ theorem tendsto_metricScalarAt_of_comparisons
     Tendsto (fun i => metricScalarAt (g i s) (F i p)) l (𝓝 (metricScalarAt (h s) p)) := by
   let Kb := Real.sqrt (normSq0S (h s) p 2 (metricRicciAt (h s) p))
   have hKb : 0 ≤ Kb := Real.sqrt_nonneg _
-  have hRic (v w : TangentSpace I3 p) : |ricciTensor (h s) p v w| ≤
+  have hRic (v w : TangentSpace ThreeSpaceModel p) : |ricciTensor (h s) p v w| ≤
       Kb * Real.sqrt ((h s).inner p v v) * Real.sqrt ((h s).inner p w w) := by
     have hh := abs_apply_le_norm0S (h s) p 2 (metricRicciAt (h s) p)
       (vec2 v w)

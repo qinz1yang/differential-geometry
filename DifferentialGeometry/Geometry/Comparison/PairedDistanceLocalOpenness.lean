@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι : Type*} [MetricSpace X] [Fintype ι] [Nonempty ι]
 
-theorem exists_open_distanceCoordinates_of_pointwise_packet
+theorem exists_open_distanceCoordinates_of_pointwise_pairedAngleComparison
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))

@@ -291,7 +291,7 @@ theorem circTube_heightW
   rw [circTube_eq_handleW hx, edgeHeightR_chart (circTube_mem_boxW hx)]
   exact circHandleW_norm_sq b (circCoordL_pos false _) _
 
-theorem circTube_projEW
+theorem circTube_edgeProjE_of_mem_circPlaneTargetW
     (hx : sphereCircleEquiv (sphereCircleProj x).val ∈ circPlaneTargetW b σ') :
     edgeProjE x.val = edgeLineEquiv
       (handleRadiusParam b (circHandleS σ' (circCoordL true (sphereCircleProj x).val)) +
@@ -390,7 +390,7 @@ theorem circTube_descendedW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
   have hr := (circHandleS_memW (r := circCoordL true (sphereCircleProj x).val) (circEndLabel e)
     (circCoordL_pos true _) hx'.2.2.2).2.1
   change _ = circDescendedReal e (edgeLineEquiv.symm (edgeProjE x.val))
-  rw [circTube_projEW hx', ContinuousLinearEquiv.symm_apply_apply, circDescendedReal,
+  rw [circTube_edgeProjE_of_mem_circPlaneTargetW hx', ContinuousLinearEquiv.symm_apply_apply, circDescendedReal,
     add_sub_cancel_right, handleRadiusParam_involutive, hr]
 
 theorem circTube_edge_sideW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
@@ -406,7 +406,7 @@ theorem circTube_edge_sideW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
   · change edgeProj ⟨x.val, circTube_mem_edgeSourceW hx'⟩ ∈ range (edgeInterval (circEndSide e)) ↔ _
     rw [range_edgeInterval, mem_preimage]
     change edgeLineEquiv.symm (edgeProjE x.val) ∈ _ ↔ _
-    rw [circTube_projEW hx', ContinuousLinearEquiv.symm_apply_apply,
+    rw [circTube_edgeProjE_of_mem_circPlaneTargetW hx', ContinuousLinearEquiv.symm_apply_apply,
       ← circHandleS_mem_Icc_iffW (r := circCoordL true (sphereCircleProj x).val)
         (circCoordL_pos true _) hx'.2.2.2,
       ← handleRadiusParam_mem_Icc_iff (circEndSide e)]

@@ -14,16 +14,16 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_boundary_diffeomorph_of_core_ball_chart
     (cap : LocalCap S eps x t U)
-    (A : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+    (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (hA : Metric.closedBall (0 : ThreeSpace) 1 ⊆ A.source)
     (hcore : A '' Metric.closedBall (0 : ThreeSpace) 1 = cap.core.carrier) :
-    ∃ e : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+    ∃ e : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
       (∀ q, A (e q) = cap.tubeMap (q, 0)) ∧
       (∀ q, cap.tubeMap (e.symm q, 0) = A q) := by
   let _ : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩

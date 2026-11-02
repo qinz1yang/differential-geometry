@@ -23,10 +23,10 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling)
 
 namespace ObservedHistory
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem eventually_exists_canonical_cutoff_records_of_sameConstructionRetentionSupply_and_spatialWitnessCeiling (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
@@ -43,8 +43,8 @@ theorem eventually_exists_canonical_cutoff_records_of_sameConstructionRetentionS
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -245,8 +245,8 @@ theorem scalar_derivative_le_of_sameConstructionRetentionSupply_and_spatialWitne
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -343,8 +343,8 @@ theorem scalarDifferential_le_of_sameConstructionRetentionSupply_and_spatialWitn
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∃ Cgrad : ℝ≥0,

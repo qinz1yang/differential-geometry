@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Ims05HC2Ready
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NormStabilityRadiusBound
 
 set_option autoImplicit false
 noncomputable section

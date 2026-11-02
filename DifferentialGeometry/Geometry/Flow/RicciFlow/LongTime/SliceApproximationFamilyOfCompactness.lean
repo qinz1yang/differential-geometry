@@ -22,7 +22,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hRRlate_of_hRRF {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_image_ball_subset_ball_add_one_of_sliceApproximationFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hRRF : ∀ (H₀ : FiniteVolumeHyperbolicModel.{u}) (s₀ : ℝ) (_hs₀ : 0 < s₀) (K : ℕ) (α : ℝ → ℝ)
       (Ω : TopologicalSpace.Opens (ℝ × H₀.Carrier))

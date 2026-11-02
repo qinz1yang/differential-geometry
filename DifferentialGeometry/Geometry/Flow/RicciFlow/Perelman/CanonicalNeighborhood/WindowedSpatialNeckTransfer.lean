@@ -24,8 +24,8 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (hC1 : 0 ≤ C1) (hC2 : 1 ≤ C2) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (delta kappa eps : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta₀ →
@@ -105,8 +105,8 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
     (hrho : 0 ≤ rho) (hK : 1 ≤ K) :
     ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (delta kappa : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta0 → ∀ y : W.model.M,

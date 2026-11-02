@@ -76,7 +76,7 @@ theorem tensor0SFamilyContinuousOnSet_of_chartComp
     continuous_snd.continuousAt.preimage_mem_nhds (hN q₀.2)
   have key : ContinuousAt
       (fun q : {t : Real // t ∈ K} × M =>
-        DifferentialGeometry.Tensor.Coordinates.eval0SCLE (E := E) s
+        DifferentialGeometry.Tensor.Coordinates.eval0SContinuousLinearEquiv (E := E) s
           ((trivializationAt (Tensor0SModel s Real E)
             (fun x : M => Tensor0SSpace s I x) q₀.2
               ⟨q.2, A q.1.1 q.2⟩).2)) q₀ := by
@@ -84,7 +84,7 @@ theorem tensor0SFamilyContinuousOnSet_of_chartComp
     intro idx
     have hpt :
         (fun q : {t : Real // t ∈ K} × M =>
-          DifferentialGeometry.Tensor.Coordinates.eval0SCLE (E := E) s
+          DifferentialGeometry.Tensor.Coordinates.eval0SContinuousLinearEquiv (E := E) s
             ((trivializationAt (Tensor0SModel s Real E)
               (fun x : M => Tensor0SSpace s I x) q₀.2
                 ⟨q.2, A q.1.1 q.2⟩).2) idx)
@@ -94,7 +94,7 @@ theorem tensor0SFamilyContinuousOnSet_of_chartComp
                   (trivializationAt E (TangentSpace I) q₀.2).symmL Real q.2
                     (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx k))) := by
       funext q
-      rw [DifferentialGeometry.Tensor.Coordinates.eval0SCLE_apply]
+      rw [DifferentialGeometry.Tensor.Coordinates.eval0SContinuousLinearEquiv_apply]
       rw [show ((trivializationAt (Tensor0SModel s Real E)
               (fun x : M => Tensor0SSpace s I x) q₀.2 ⟨q.2, A q.1.1 q.2⟩).2)
             = (A q.1.1 q.2).compContinuousLinearMap
@@ -104,13 +104,13 @@ theorem tensor0SFamilyContinuousOnSet_of_chartComp
     rw [hpt]
     exact (hcomp q₀.2 idx).continuousAt hopen
   have hsymm :=
-    (DifferentialGeometry.Tensor.Coordinates.eval0SCLE (E := E) s).symm.continuous
+    (DifferentialGeometry.Tensor.Coordinates.eval0SContinuousLinearEquiv (E := E) s).symm.continuous
   have hcongr : (fun q : {t : Real // t ∈ K} × M =>
       (trivializationAt (Tensor0SModel s Real E)
         (fun x : M => Tensor0SSpace s I x) q₀.2 ⟨q.2, A q.1.1 q.2⟩).2)
       = fun q : {t : Real // t ∈ K} × M =>
-          (DifferentialGeometry.Tensor.Coordinates.eval0SCLE (E := E) s).symm
-            (DifferentialGeometry.Tensor.Coordinates.eval0SCLE (E := E) s
+          (DifferentialGeometry.Tensor.Coordinates.eval0SContinuousLinearEquiv (E := E) s).symm
+            (DifferentialGeometry.Tensor.Coordinates.eval0SContinuousLinearEquiv (E := E) s
               ((trivializationAt (Tensor0SModel s Real E)
                 (fun x : M => Tensor0SSpace s I x) q₀.2 ⟨q.2, A q.1.1 q.2⟩).2)) := by
     funext q

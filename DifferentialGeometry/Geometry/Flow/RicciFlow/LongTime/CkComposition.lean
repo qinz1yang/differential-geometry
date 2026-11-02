@@ -43,7 +43,7 @@ theorem metricPullbackError_comp_le_of_diffeomorph (H : FiniteVolumeHyperbolicMo
         (H.metric.restrictOpen U) (H.metric.restrictOpen U) y ≤ δ := by
     intro y r hr
     rw [← pullbackRestrict_self_eq_fixed H e U he hinje,
-      ← ckErr_S45_eq_metricDerivNorm H H.metric 1 one_pos e U he hinje r y]
+      ← metricPullbackError_eq_metricDerivNorm H H.metric 1 one_pos e U he hinje r y]
     exact hE r hr y y.2
   have h2 : ∀ y : U, ∀ r : ℕ, r ≤ p →
       metricDerivNorm (I := 𝓡 3) r
@@ -56,11 +56,11 @@ theorem metricPullbackError_comp_le_of_diffeomorph (H : FiniteVolumeHyperbolicMo
     intro y r hr
     rw [metricDerivNorm_fixedDomainPullback e U (diffImage H e U)
       (subset_diffImage H e U) _ _ _ r y,
-      ← ckErr_S45_eq_metricDerivNorm H g' c hc f (diffImage H e U) hf hinj r
+      ← metricPullbackError_eq_metricDerivNorm H g' c hc f (diffImage H e U) hf hinj r
         ⟨e y, y, y.2, rfl⟩]
     exact hF r hr (e y) ⟨y, y.2, rfl⟩
   have key := habs _ _ _ h1 h2 ⟨x, hx⟩ q hq
-  rw [ckErr_S45_eq_metricDerivNorm H g' c hc (f ∘ e) U hFe hinjFe q ⟨x, hx⟩,
+  rw [metricPullbackError_eq_metricDerivNorm H g' c hc (f ∘ e) U hFe hinjFe q ⟨x, hx⟩,
     pullbackRestrict_comp_eq_fixed H (scaleMetric (I := 𝓡 3) c hc g') f e U hf hinj]
   exact key
 

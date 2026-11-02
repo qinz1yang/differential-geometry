@@ -25,7 +25,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-namespace LocalPacketsOnBF
+namespace LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn
 
 theorem dist_lt_of_norm_coord_le {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
@@ -33,7 +33,7 @@ theorem dist_lt_of_norm_coord_le {X : Type} [mX : MetricSpace X] [ChartedSpace E
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ} {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (L : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (L : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.circle.centres) {x : X} (hx : dist x j < 200 * ρ j)
     (h8 : let c := L.circle.chart j hj
@@ -46,7 +46,7 @@ theorem dist_lt_of_norm_coord_le {X : Type} [mX : MetricSpace X] [ChartedSpace E
   have h := (inv_mul_lt_iff₀ (hρ j)).mp h10
   linarith
 
-end LocalPacketsOnBF
+end LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -95,9 +95,9 @@ theorem scaleBlend_deriv_le {ψy Lw La Dψ dℓ Aw M N bψ β₀ : ℝ}
 
 theorem scaleMarker_adjust_zero {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM}
-    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (a : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.scaleMarker ((actualSlots S).adjust 0 a z) =
       S.scaleMarker z + (actualSlots S).cutoff 0 z *
         (S.scaleMarker (a z) - S.scaleMarker z) := by
@@ -123,7 +123,7 @@ theorem rho_sub_le_circle (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 :
   have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
     (S.family.circle.centres_subset hj).1
   have htr := (S.transport_spec.2.1 j.1 hj1).2
-  have hK0 := consumerConstant_ge hΔ hV hβ1 hb
+  have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hrj := S.rho_pos j.1
   have hqK : q ∈ ball j.1 ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * S.rho j.1) :=
     _root_.Metric.ball_subset_ball (by nlinarith) (mem_ball.mpr hq)
@@ -145,10 +145,10 @@ theorem circle_dist_lt_ten (j : S.CircleIdx) (q : W.pieceInterior ⊤)
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   rw [S.circleCoordW_val] at h8
   simp only [CircleFamilyOn.coord, hj, ↓reduceDIte] at h8
-  exact S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.dist_lt_of_norm_coord_le hj hq h8
+  exact S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.dist_lt_of_norm_coord_le hj hq h8
 
 theorem norm_circleVector_le (j : S.CircleIdx)
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     ‖S.circleVector j z‖ ≤ ‖z‖ := by
   simp only [circleVector, blockVectorCLM_apply]
   exact (WithLp.norm_fst_le (x := z _)).trans (PiLp.norm_apply_le z _)
@@ -226,7 +226,7 @@ theorem circle_cutoff_one_of_window
     (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg) {Ξ₀ : ℝ} (hΞ : 0 < Ξ₀)
     (hsg : 0 ≤ Sg 0) (hsgΞ : Sg 0 ≤ Ξ₀ / 10000) (j : S.CircleIdx) (q : W.pieceInterior ⊤)
     (hq7 : q ∈ S.markerCore7 (.inl j))
-    {i : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {i : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hi : i ∈ (actualSlots S).stageCloud 0)
     (hwin : (closedBall i (80 * Ξ₀⁻¹ * DP.stageRadius 0 (Sg 0) i) ∩
       ball ((actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val))
@@ -307,7 +307,7 @@ theorem circle_contributor_scale
     (j : S.CircleIdx) (q : W.pieceInterior ⊤)
     (hqd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hqη : ‖S.circleEta j.1 q‖ ≤ 13 / 2)
-    {i : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {i : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hi : i ∈ (actualSlots S).stageCloud 0)
     (hwin : (closedBall i (80 * Ξ₀⁻¹ * DP.stageRadius 0 (Sg 0) i) ∩
       ball ((actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val))
@@ -414,7 +414,7 @@ theorem scale_smv_zero
           ((actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val))) := by
       rw [mem_ball]
       simpa only [e, dist_self] using hrpos
-    have hsmv := O.smv_of_cloud hx S.scaleMarker
+    have hsmv := O.scalar_mean_value_estimate_of_cloud hx S.scaleMarker
       (fun i hi _ => DP.circle_spec.scale_zero rfl i hi) (S.rho q.val) (80 / 3 * Λ * S.rho q.val)
       (fun i hi hw => circle_contributor_scale DP hΛ hΔ1 hΛΔ hV hβ1 hb hΞ hsg hsgΞ j q hqd
         hqη hi hw) _ hz
@@ -422,11 +422,11 @@ theorem scale_smv_zero
 
 end Contributor
 
-theorem scaleEdp01Const_ge {bder bcut X : ℝ} (hd : 0 ≤ bder) (hc : 0 ≤ bcut) (hX : 0 ≤ X) :
+theorem oneHundred_le_scaleBlendCoefficient {bder bcut X : ℝ} (hd : 0 ≤ bder) (hc : 0 ≤ bcut) (hX : 0 ≤ X) :
     100 ≤ 100 * (bder + 1) * (1 + bcut + X) := by
   nlinarith [mul_nonneg hd hc, mul_nonneg hd hX]
 
-theorem scaleEdp01_arith {Λ' G bder bcut X ρq : ℝ} (hΛ : 0 ≤ Λ') (hG : 0 ≤ G)
+theorem scaleBlend_derivative_coefficient_le {Λ' G bder bcut X ρq : ℝ} (hΛ : 0 ≤ Λ') (hG : 0 ≤ G)
     (hd : 0 ≤ bder) (hc : 0 ≤ bcut) (hX : 0 ≤ X) (hρ : 0 < ρq) :
     Λ' * G + 800 / 9 * X * Λ' * (bder * G) + bcut / ρq * (bder * G) * (80 / 3 * Λ' * ρq) ≤
       100 * (bder + 1) * (1 + bcut + X) * Λ' * G := by
@@ -440,13 +440,13 @@ theorem scaleEdp01_arith {Λ' G bder bcut X ρq : ℝ} (hΛ : 0 ≤ Λ') (hG : 0
   rw [e]
   nlinarith
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
 theorem scale_eq_blend :
     C.scale = (fun z => S.scaleMarker z + (actualSlots S).cutoff 0 z *
@@ -456,7 +456,7 @@ theorem scale_eq_blend :
     scaleMarker_adjust_zero]
 
 theorem scaleBlend_eq_of_notMem
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hy : y ∉ tsupport ((actualSlots S).cutoff 0)) :
     (fun z => S.scaleMarker z + (actualSlots S).cutoff 0 z *
       (S.scaleMarker ((C.slot 0).map z) - S.scaleMarker z)) =ᶠ[𝓝 y]
@@ -464,12 +464,12 @@ theorem scaleBlend_eq_of_notMem
   filter_upwards [(isClosed_tsupport _).isOpen_compl.mem_nhds hy] with z hz
   rw [image_eq_zero_of_notMem_tsupport hz, zero_mul, add_zero]
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 theorem abs_scaleMarker_mvfderiv_le {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} (hΛ : 0 ≤ Λ) (p : W.Carrier)
     (hF : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) S.boundaryOriginalMap p)
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) S.boundaryOriginalMap p)
     (v : TangentSpace W.model p) :
     |S.scaleMarker (mvfderiv W.model S.boundaryOriginalMap p v)| ≤
       Λ * Real.sqrt (g.inner p v v) := by
@@ -483,17 +483,17 @@ theorem abs_scaleMarker_mvfderiv_le {S : BoundarySupply K A β βd εN Λ w Δ �
     ((S.scale_spec.1 p).of_le (by exact_mod_cast le_top)) hΛ Filter.univ_mem
     (fun x _ y _ => S.scale_spec.2.1 x y) v
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem mdifferentiableAt_boundaryOriginalMap (p : W.Carrier) :
-    MDifferentiableAt W.model 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    MDifferentiableAt W.model 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       S.boundaryOriginalMap p :=
   ((C.stage_smooth 0) p).mdifferentiableAt (by simp)
 
@@ -557,7 +557,7 @@ theorem scale_error_lt_of_mem_tsupport {p : W.Carrier}
         (S.boundaryOriginalMap q.val)) - t|) hℓ).trans_le hval
     have hb := scaleBlend_deriv_le hψI (abs_scaleMarker_mvfderiv_le hΛ q.val hF v)
       hLa hDψ hval'
-    exact hb.trans (scaleEdp01_arith hΛ hG hbder hbcut (div_nonneg hcw hsg.le) hρ)
+    exact hb.trans (scaleBlend_derivative_coefficient_le hΛ hG hbder hbcut (div_nonneg hcw hsg.le) hρ)
 
 theorem scale_eq_rho_of_not_mem_tsupport {p : W.Carrier}
     (hy : S.boundaryOriginalMap p ∉ tsupport ((actualSlots S).cutoff 0)) :
@@ -578,7 +578,7 @@ theorem scale_eq_rho_of_not_mem_tsupport {p : W.Carrier}
       ContinuousLinearMap.fderiv]
     exact abs_scaleMarker_mvfderiv_le hΛ p hF v
 
-theorem scale_edp01 :
+theorem scaleBlend_bounds :
     100 ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) ∧
     ∀ p : W.Carrier, MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.scale p ∧
       |C.toChain.scale p - S.rho p| ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * S.rho p ∧
@@ -590,7 +590,7 @@ theorem scale_edp01 :
   have hcw : 0 ≤ cw 0 := (hN.1 0).2.2.2.2.2
   have hΛ : 0 ≤ Λ := C.std.1
   have p₀ : W.Carrier := Classical.arbitrary _
-  have h100 := scaleEdp01Const_ge (C.bder_nonneg p₀) (C.bcut_nonneg p₀)
+  have h100 := oneHundred_le_scaleBlendCoefficient (C.bder_nonneg p₀) (C.bcut_nonneg p₀)
     (div_nonneg hcw hsg.le)
   refine ⟨h100, fun p => ?_⟩
   have hF := C.mdifferentiableAt_boundaryOriginalMap p
@@ -623,7 +623,7 @@ theorem scale_edp01 :
         simpa only [one_mul, mul_assoc] using mul_le_mul_of_nonneg_right hC this
       exact (hder v).trans h2
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 section Consumer
 
@@ -632,11 +632,11 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-theorem BoundaryGaf02ChainE.abs_scale_div_rho_sub_one_le
-    (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj) (p : W.Carrier) :
+theorem BoundaryStageChainWithBounds.abs_scale_div_rho_sub_one_le
+    (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj) (p : W.Carrier) :
     |C.toChain.scale p / S.rho p - 1| ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ := by
   have hρ := S.rho_pos p
-  have h := (C.scale_edp01.2 p).2.1
+  have h := (C.scaleBlend_bounds.2 p).2.1
   have e : C.toChain.scale p / S.rho p - 1 = (C.toChain.scale p - S.rho p) / S.rho p := by
     field_simp
   rw [e, abs_div, abs_of_pos hρ, div_le_iff₀ hρ]

@@ -210,7 +210,7 @@ theorem hceilQ_of_firstExit_sep {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : �
     hT₀ records hOld hcan hDm hacc hm
     (hscale_ev_of_sep hr hQb0 Kh aSeed R hRlim q T₀ records hsepX) hfin
 
-theorem kRouteHICond_noJ10_firstExit
+theorem exists_subseq_forall_depthExtendable_of_firstExit
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -403,7 +403,7 @@ theorem kRouteHICond_noJ10_firstExit
           M * R (σ i)) →
       DepthExtendable Hs ts ys R σ (Tstar + 1 / (32 * ((Cext : ℝ) + 1) * (M + 1)))) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T :=
-  kRouteHICond_no hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
+  exists_strict_mono_forall_depth_extendable hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
     hslab hat hts hderG hnot hT₀ hRt hanchor0 Hs ts ys R hHs hts' hys hRn hr₀ hw hseed hκ ρnc hradii
     hkappa hε hεX hεN hqs hwitC hbcadC hR hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin
     hdistC
@@ -414,7 +414,7 @@ theorem kRouteHICond_noJ10_firstExit
 end ObservedHistory
 
 open ObservedHistory in
-theorem crossingDepthHI_extend_no
+theorem depthExtendable_add_of_crossing_hamiltonIvey
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -583,7 +583,7 @@ theorem crossingDepthHI_extend_no
     linarith
   have hCgQb : max Cg 1 ≤ Qb :=
     (max_le ((le_max_right _ _).trans (le_max_left _ _)) (le_max_right _ _)).trans hQaQb
-  obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.crossingTracedHI_no hphi recordsF hHI
+  obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.isTracedRegion_of_scalar_bound_and_no_capWindowPoint hphi recordsF hHI
     hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG
     (eventually_one_le_of_tendsto hRlim (fun _ => rfl)) hnot hT₀
     (A := A) (T := Tg) (Q := Qb) hA hTg0 hQb1
@@ -684,7 +684,7 @@ theorem crossingDepthHI_extend_no
     (has n) (ys n) (L n) haS hwt B hscalC (recordsX n) h6 hnc hscale'
   have hgV := hgoodV_scalC hC2 KH (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀X n)
     (hpinX n) (hsT n) (has n) (ys n) (L n) hR' (hgood n) hCgQb haS hwt
-    (hUSCtop_extendAt (H n) (hend n) (G n) (hGi n) (hat n) (hts n) _)
+    (riemannianEDist_lt_near_left_at_extendAt_horizon (H n) (hend n) (G n) (hGi n) (hat n) (hts n) _)
     haL hdepth hRa' B hscalC hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀w (recordsX n)
     (hOldX n) (hcanX n) ((haccX n).trans (hεn.trans (min_le_right _ _))) h6 hprotC hx
     h7 hmarg
@@ -692,7 +692,7 @@ theorem crossingDepthHI_extend_no
 
 namespace ObservedHistory
 
-theorem kRouteHICond_noJ10_full
+theorem exists_subseq_forall_depthExtendable_of_no_cap_window
     {Ctime : ℝ≥0}
     {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -892,7 +892,7 @@ theorem kRouteHICond_noJ10_full
         ((seedTrace n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (has n))
           ((Hs n).activeStage_mono (hsT n))) (ys n) ≠ ⊤) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T  :=
-  kRouteHICond_noJ10_firstExit (Cext := Ctime' * (max Cg 1).toNNReal) (hphi := hphi)
+  exists_subseq_forall_depthExtendable_of_firstExit (Cext := Ctime' * (max Cg 1).toNNReal) (hphi := hphi)
     (recordsF := recordsF) (hHI := hHI) (hend := hend) (hGi := hGi) (hcan := hcan) (hδF := hδF)
     (hqcan := hqcan) (hpar := hpar) (hscale := hscale) (hbirthA := hbirthA) (hθcap := hθcap)
     (hpinch := hpinch) (hslab := hslab) (hat := hat) (hts := hts) (hderG := hderG) (hnot := hnot)
@@ -906,7 +906,7 @@ theorem kRouteHICond_noJ10_full
     (hpinX := hpinX) (hRa := hRa) (qX := qX) (T₀X := T₀X) (hT₀X := hT₀X) (recordsX := recordsX)
     (hOldX := hOldX) (hcanX := hcanX) (hDmX := hDmX) (haccX := haccX) (hmX := hmX) (hsepX := hsepX)
     (hfinX := hfinX)
-    (hextend := crossingDepthHI_extend_no hphi recordsF hHI hend hGi hcan hδF hqcan hpar
+    (hextend := depthExtendable_add_of_crossing_hamiltonIvey hphi recordsF hHI hend hGi hcan hδF hqcan hpar
       hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
       hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX
       hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX)
@@ -1104,7 +1104,7 @@ theorem exists_controlled_ball_radius
   exact (K n).isParabolicallyRmControlledBall_of_eventPrefix (j n) (hjt n) (htj n) (ts n)
     (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
-theorem false_of_selection_eventSlab_lateHI_prefix_full_exp :
+theorem false_of_selection_event_slab_late_hamilton_ivey_prefix_full_uniform :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∀ C : ℝ, 1 ≤ C →
@@ -1453,7 +1453,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_full_exp :
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => (hys n).trans (hyG n).symm
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full
+  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_forall_depthExtendable_of_no_cap_window
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI

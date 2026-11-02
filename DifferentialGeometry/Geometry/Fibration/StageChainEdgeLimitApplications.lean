@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 theorem eventually_limit_witness_replacement {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
@@ -43,48 +43,48 @@ theorem eventually_limit_witness_replacement {Δ β₂ Λ₀ : ℝ} (hΔ : 100 �
         βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → βY 2 < 1 / 1000000 →
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax →
         μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 → μ * Δ < 1 / 10 ^ 4 →
-        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : LocalChartFamilyWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ)
-          (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw),
+          (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw),
         ∀ (qs : ℕ → Y i) (q : Y i), Tendsto qs atTop (𝓝 q) →
-        ∀ wt : ℕ → P.toLocalChartPackets.edge.finite_centres.toFinset,
-          (∀ n, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-              P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl (wt n)))) (C.E (qs n)) =
+        ∀ wt : ℕ → P.toLocalChartAtlas.edge.finite_centres.toFinset,
+          (∀ n, blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+              P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl (wt n)))) (C.E (qs n)) =
             ρY (wt n).1) →
-          (∀ n, ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-              P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl (wt n)))) (C.E (qs n))‖ <
+          (∀ n, ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+              P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl (wt n)))) (C.E (qs n))‖ <
             4 * Δ * ρY (wt n).1) →
           (∀ n, qs n ∈ {p | P.edge.smoothing p / ρY p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
             EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-              P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero (C.E p)) /
+              P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero (C.E p)) /
                 C.scale p ≤ 4 * Δ}) →
           (∀ z (hz : z ∈ P.zero.centres), 38 / 100 * (P.zero.zero z hz).radius ≤ dist q z) →
           (∀ k (hk : k ∈ P.slim.centres), dist q k < 9 * Δ * ρY k →
             10 * Δ ≤ |(P.slim.centre k hk).coord q|) →
-          ∃ j : P.toLocalChartPackets.edge.finite_centres.toFinset,
-            blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-              P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl j))) (C.E q) = ρY j.1 ∧
-            ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-              P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl j))) (C.E q)‖ ≤
+          ∃ j : P.toLocalChartAtlas.edge.finite_centres.toFinset,
+            blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+              P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl j))) (C.E q) = ρY j.1 ∧
+            ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+              P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl j))) (C.E q)‖ ≤
               4 * Δ * ρY j.1 ∧
             q ∈ {p | P.edge.smoothing p / ρY p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
               EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-                P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero (C.E p)) /
+                P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero (C.E p)) /
                   C.scale p ≤ 4 * Δ} ∧
-            ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
+            ∃ k : P.toLocalChartAtlas.edge.finite_centres.toFinset,
               k.1 ∈ egpEdgeList P.toLocalChartFamily j.1 ∧
               |P.edge.coord k.1 q| < 2 * Δ ∧ P.edge.cutoff k.1 q = 1 ∧
-              |blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                  P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q) - ρY k.1| <
+              |blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                  P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q) - ρY k.1| <
                 5 / 4 * c 2 * ρY k.1 ∧
-              ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                  P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q)‖ <
+              ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                  P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q)‖ <
                 3 * Δ * ρY k.1 ∧
-              ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                  P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q)‖ <
-                4 * Δ * blockMarkerCLM (V := fun _ : CGPTag
-                  P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
+              ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                  P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q)‖ <
+                4 * Δ * blockMarkerCLM (V := fun _ : GlobalBlockIndex
+                  P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
                   (.inr (.inr (.inl k))) (C.E q) := by
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_exists_edge_replacement hΔ hβ₂
     hβ₂1 hΛ₀

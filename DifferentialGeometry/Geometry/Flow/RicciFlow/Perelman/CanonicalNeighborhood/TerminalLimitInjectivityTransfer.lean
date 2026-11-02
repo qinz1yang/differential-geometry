@@ -29,33 +29,33 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 private theorem hasInjRadiusAt_of_injOn_expMap
-    (X : PointedRiemannianManifold.{u, 0, 0} (I := I3)) (p : X.M)
+    (X : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) (p : X.M)
     {rho : ℝ} (hpos : 0 < rho)
-    (hinj : Set.InjOn (fun v : TangentSpace I3 p =>
-      DifferentialGeometry.Geometry.Riemannian.Exponential.expMap (I := I3) X.metric p v)
+    (hinj : Set.InjOn (fun v : TangentSpace ThreeSpaceModel p =>
+      DifferentialGeometry.Geometry.Riemannian.Exponential.expMap (I := ThreeSpaceModel) X.metric p v)
       {v | Real.sqrt (X.metric.inner p v v) < rho}) :
     HasInjRadiusAt X p rho := by
   exact DifferentialGeometry.CheegerGromovCompactness.hasInjRadiusAt_of_expMap_injOn
-    (I := I3) X p hpos hinj
+    (I := ThreeSpaceModel) X p hpos hinj
 
 private theorem riemannianMetricComplete_of_metricComplete
-    (X : PointedRiemannianManifold.{u, 0, 0} (I := I3))
-    (h : MetricComplete (I := I3) X) :
-    DifferentialGeometry.RiemannianMetricComplete (I := I3) X.metric := by
+    (X : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
+    (h : MetricComplete (I := ThreeSpaceModel) X) :
+    DifferentialGeometry.RiemannianMetricComplete (I := ThreeSpaceModel) X.metric := by
   refine ⟨?_⟩
   let : TopologicalSpace X.M := X.topology
   let : ChartedSpace ThreeSpace X.M := X.charted
-  let : IsManifold I3 ∞ X.M := X.smooth
-  let : IsManifold I3 1 X.M :=
-    IsManifold.of_le (I := I3) (M := X.M) (n := ∞) (by decide)
-  let : TopologicalSpace.MetrizableSpace X.M := Manifold.metrizableSpace I3 X.M
+  let : IsManifold ThreeSpaceModel ∞ X.M := X.smooth
+  let : IsManifold ThreeSpaceModel 1 X.M :=
+    IsManifold.of_le (I := ThreeSpaceModel) (M := X.M) (n := ∞) (by decide)
+  let : TopologicalSpace.MetrizableSpace X.M := Manifold.metrizableSpace ThreeSpaceModel X.M
   let : T3Space X.M := inferInstance
-  let : RiemannianBundle (fun x : X.M => TangentSpace I3 x) :=
+  let : RiemannianBundle (fun x : X.M => TangentSpace ThreeSpaceModel x) :=
     ⟨X.metric.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : X.M => TangentSpace I3 x) :=
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : X.M => TangentSpace ThreeSpaceModel x) :=
     ⟨⟨X.metric.inner, X.metric.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : EMetricSpace X.M := EMetricSpace.ofRiemannianMetric I3 X.M
-  exact MetricComplete.complete (I := I3) X h
+  let : EMetricSpace X.M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel X.M
+  exact MetricComplete.complete (I := ThreeSpaceModel) X h
 
 theorem terminalLimitBallInjectivity_of_curvatureAndNoncollapse
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
@@ -63,9 +63,9 @@ theorem terminalLimitBallInjectivity_of_curvatureAndNoncollapse
     (hcurv : TerminalDerivativeBounds X) :
     ∀ r : ℝ, 0 < r → ∃ η : ℝ, 0 < η ∧ ∀ᶠ i in Filter.atTop,
       ∀ x : ((X.toFlowSequence.atTime 0).obj i).M,
-        riemannianEDistOf (I := I3) ((X.toFlowSequence.atTime 0).obj i).metric
+        riemannianEDistOf (I := ThreeSpaceModel) ((X.toFlowSequence.atTime 0).obj i).metric
           ((X.toFlowSequence.atTime 0).obj i).basepoint x ≤ ENNReal.ofReal r →
-        HasInjRadiusAt (I := I3) ((X.toFlowSequence.atTime 0).obj i) x η := by
+        HasInjRadiusAt (I := ThreeSpaceModel) ((X.toFlowSequence.atTime 0).obj i) x η := by
   classical
   intro r hr
   obtain ⟨C₀, hC₀⟩ := hcurv (r + 1) (by linarith) 0
@@ -82,37 +82,37 @@ theorem terminalLimitBallInjectivity_of_curvatureAndNoncollapse
       _ ≤ rho * 1 := mul_le_mul_of_nonneg_left hrhoC hrho_pos.le
       _ = rho := mul_one rho
       _ ≤ 1 := hrho_one
-  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := I3) hnc.1
+  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := ThreeSpaceModel) hnc.1
   refine ⟨iota * rho, mul_pos hiota hrho_pos, ?_⟩
   filter_upwards [hnc.2] with i hnc_i
   intro x hx
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
     exact ⟨by linarith [X.depth_pos i], le_rfl⟩
-  let F : PointedRiemannianManifold.{u, 0, 0} (I := I3) := (X.toFlowSequence.atTime 0).obj i
+  let F : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel) := (X.toFlowSequence.atTime 0).obj i
   let x₀ : (X.term i).M := x
   let B : FlowMetricBall (X.term i).S ⟨0, hzero⟩ := ⟨x₀, rho, hrho_pos⟩
-  have hcomp : MetricComplete (I := I3) F := X.complete i 0 hzero
+  have hcomp : MetricComplete (I := ThreeSpaceModel) F := X.complete i 0 hzero
   let _ : TopologicalSpace (X.term i).M := (X.term i).topology
   let _ : ChartedSpace ThreeSpace (X.term i).M := (X.term i).charted
-  let _ : IsManifold I3 ∞ (X.term i).M := (X.term i).smooth
-  let _ : IsManifold I3 1 (X.term i).M :=
-    IsManifold.of_le (I := I3) (M := (X.term i).M) (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel ∞ (X.term i).M := (X.term i).smooth
+  let _ : IsManifold ThreeSpaceModel 1 (X.term i).M :=
+    IsManifold.of_le (I := ThreeSpaceModel) (M := (X.term i).M) (n := ∞) (by decide)
   let _ : SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
   let _ : T2Space (X.term i).M := (X.term i).t2
-  let _ : RiemannianBundle (fun y : (X.term i).M => TangentSpace I3 y) := F.riemBundle (I := I3)
+  let _ : RiemannianBundle (fun y : (X.term i).M => TangentSpace ThreeSpaceModel y) := F.riemBundle (I := ThreeSpaceModel)
   let _ : IsContinuousRiemannianBundle ThreeSpace
-      (fun y : (X.term i).M => TangentSpace I3 y) := F.riemBundle_cont (I := I3)
-  let _ : EMetricSpace (X.term i).M := F.emetricSpace (I := I3)
-  let _ : IsRiemannianManifold I3 (X.term i).M := ⟨fun _ _ => rfl⟩
+      (fun y : (X.term i).M => TangentSpace ThreeSpaceModel y) := F.riemBundle_cont (I := ThreeSpaceModel)
+  let _ : EMetricSpace (X.term i).M := F.emetricSpace (I := ThreeSpaceModel)
+  let _ : IsRiemannianManifold ThreeSpaceModel (X.term i).M := ⟨fun _ _ => rfl⟩
   have hed : ∀ a b : (X.term i).M,
-      riemannianEDistOf (I := I3) ((X.term i).S.base.metric 0) a b = edist a b := by
+      riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) a b = edist a b := by
     intro a b
-    rw [riemannianEDistOf_eq_riemannianEDist (I := I3) ((X.term i).S.base.metric 0)
-      (DifferentialGeometry.Geometry.Riemannian.isMetricNorm_of_riemannianBundle (I := I3)
+    rw [riemannianEDistOf_eq_riemannianEDist (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
+      (DifferentialGeometry.Geometry.Riemannian.isMetricNorm_of_riemannianBundle (I := ThreeSpaceModel)
         ((X.term i).S.base.metric 0)) a b]
-    exact (IsRiemannianManifold.out (I := I3) a b).symm
-  have hx₀ : riemannianEDistOf (I := I3) ((X.term i).S.base.metric 0)
+    exact (IsRiemannianManifold.out (I := ThreeSpaceModel) a b).symm
+  have hx₀ : riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
       (X.term i).basepoint x₀ ≤ ENNReal.ofReal r := hx
   have hx₀e : edist (X.term i).basepoint x₀ ≤ ENNReal.ofReal r := by
     have h := hx₀
@@ -121,11 +121,11 @@ theorem terminalLimitBallInjectivity_of_curvatureAndNoncollapse
     intro y hy
     have hy' : edist x₀ y < ENNReal.ofReal rho := by
       have h := hy
-      change riemannianEDistOf (I := I3) ((X.term i).S.base.metric 0) x₀ y <
+      change riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) x₀ y <
         ENNReal.ofReal rho at h
       rwa [hed x₀ y] at h
     have hdist : metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ r + 1 := by
-      have hbase : riemannianEDistOf (I := I3) ((X.term i).S.base.metric 0)
+      have hbase : riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
           (X.term i).basepoint y ≤ ENNReal.ofReal (r + 1) := by
         rw [hed (X.term i).basepoint y]
         calc edist (X.term i).basepoint y
@@ -136,49 +136,49 @@ theorem terminalLimitBallInjectivity_of_curvatureAndNoncollapse
           _ ≤ ENNReal.ofReal (r + 1) := ENNReal.ofReal_le_ofReal (by linarith)
       simpa only [metricDistance] using
         ENNReal.toReal_le_of_le_ofReal (by linarith : (0 : ℝ) ≤ r + 1) hbase
-    have hCb : curvDerivNorm (I := I3) 0 ((X.term i).S.base.metric 0) y ≤ C :=
+    have hCb : curvDerivNorm (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric 0) y ≤ C :=
       (hC₀ i y hdist).trans hC₀le
-    have hnn : 0 ≤ Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-        (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y) :=
-      DifferentialGeometry.Tensor0SBundle.normSq0S_nonneg (I := I3)
+    have hnn : 0 ≤ Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+        (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y) :=
+      DifferentialGeometry.Tensor0SBundle.normSq0S_nonneg (I := ThreeSpaceModel)
         ((X.term i).S.base.metric 0) y 4 _
-    have hsqrt : Real.sqrt (Tensor0SBundle.normSq0S (I := I3)
+    have hsqrt : Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel)
         ((X.term i).S.base.metric 0) y 4
-        (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y)) ≤ C :=
-      (normSq0S_metricRm04At_le_curvDerivNorm (I := I3) ((X.term i).S.base.metric 0) y).trans
+        (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y)) ≤ C :=
+      (normSq0S_metricRm04At_le_curvDerivNorm (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y).trans
         hCb
-    have hnorm : Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-        (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y) ≤ C ^ 2 := by
-      calc Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-            (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y)
-          = (Real.sqrt (Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-              (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y))) ^ 2 :=
+    have hnorm : Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+        (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y) ≤ C ^ 2 := by
+      calc Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+            (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y)
+          = (Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+              (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y))) ^ 2 :=
             (Real.sq_sqrt hnn).symm
         _ ≤ C ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrt 2
-    have hmain : rho ^ 4 * Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-        (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y) ≤ 1 := by
-      have h1 : rho ^ 4 * Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-          (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y) ≤ rho ^ 4 * C ^ 2 :=
+    have hmain : rho ^ 4 * Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+        (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y) ≤ 1 := by
+      have h1 : rho ^ 4 * Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+          (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y) ≤ rho ^ 4 * C ^ 2 :=
         mul_le_mul_of_nonneg_left hnorm (by positivity)
       have h2 : rho ^ 4 * C ^ 2 = (rho ^ 2 * C) ^ 2 := by ring
       have h3 : (rho ^ 2 * C) ^ 2 ≤ 1 := by
         calc (rho ^ 2 * C) ^ 2 = (rho ^ 2 * C) * (rho ^ 2 * C) := by ring
           _ ≤ 1 * 1 := mul_le_mul hrho_sq hrho_sq (by positivity) zero_le_one
           _ = 1 := one_mul 1
-      calc rho ^ 4 * Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-            (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y)
+      calc rho ^ 4 * Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+            (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y)
           ≤ rho ^ 4 * C ^ 2 := h1
         _ = (rho ^ 2 * C) ^ 2 := h2
         _ ≤ 1 := h3
     exact hmain
   have hvol : ENNReal.ofReal (kappa' * rho ^ Module.finrank ℝ ThreeSpace) ≤
-      riemannianVolumeMeasure (I := I3) (M := (X.term i).M) ((X.term i).S.base.metric 0)
-        (riemannianBallOf (I := I3) ((X.term i).S.base.metric 0) x₀ rho) := by
+      riemannianVolumeMeasure (I := ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.base.metric 0)
+        (riemannianBallOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) x₀ rho) := by
     have hB := hnc_i ⟨0, hzero⟩ rfl B hrho_one hBctrl
     rw [ENNReal.ofReal_mul hnc.1.le, ENNReal.ofReal_pow hrho_pos.le]
     convert hB.2 using 1
     rfl
-  have hrmc : DifferentialGeometry.RiemannianMetricComplete (I := I3)
+  have hrmc : DifferentialGeometry.RiemannianMetricComplete (I := ThreeSpaceModel)
       ((X.term i).S.base.metric 0) :=
     riemannianMetricComplete_of_metricComplete F hcomp
   exact hasInjRadiusAt_of_injOn_expMap F x₀ (mul_pos hiota hrho_pos)

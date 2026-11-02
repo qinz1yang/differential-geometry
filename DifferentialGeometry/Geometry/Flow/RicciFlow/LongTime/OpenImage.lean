@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
 
 set_option autoImplicit false
 

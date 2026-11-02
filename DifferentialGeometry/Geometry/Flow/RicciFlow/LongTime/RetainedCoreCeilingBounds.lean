@@ -67,16 +67,16 @@ theorem hnotK_cww_at0 {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   exact Classical.choose_spec (Classical.choose_spec (hnotK_cww.{u} hε hε'))
 
 theorem no_spatial_canonical_time_control_at_witness_ceiling {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
-    0 < DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} ε ∧ 1 ≤ DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ∧
+    0 < DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} ε ∧ 1 ≤ DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ∧
     ∀ C : ℝ≥0,
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n, 0 < δ₀ n ∧ δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
-    ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C1 →
-      DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C2 →
-      DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} ε ≤ Ctime →
+    ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C1 →
+      DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C2 →
+      DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} ε ≤ Ctime →
     ∀ {K : ℕ → RetainedCoreHistory.{u}} {Tn : ℕ → ℝ}
       (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier),
@@ -113,13 +113,13 @@ theorem no_spatial_canonical_time_control_at_witness_ceiling {ε : ℝ} (hε : 0
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) := by
   obtain ⟨h1, h2, h3⟩ := hnotK_cww_at0.{u} hε hε'
-  refine ⟨lt_of_lt_of_le h1 (DifferentialGeometry.RicciFlow.LongTime.ctHN0_le_ctHN.{u} ε), h2.trans
-    (DifferentialGeometry.RicciFlow.LongTime.csHN0_le_csHN.{u} ε), fun C => ?_⟩
+  refine ⟨lt_of_lt_of_le h1 (DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessTimeCeiling_le_combinedTimeCeiling.{u} ε), h2.trans
+    (DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessSpatialCeiling_le_combinedSpatialCeiling.{u} ε), fun C => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, a, b, c, d, e, h⟩ := h3 C
   exact ⟨Cb, Rn, ζ, δ₀, m₀, a, b, c, d, e, fun hC1 hC2 hCt =>
-    h ((DifferentialGeometry.RicciFlow.LongTime.csHN0_le_csHN.{u} ε).trans hC1)
-      ((DifferentialGeometry.RicciFlow.LongTime.csHN0_le_csHN.{u} ε).trans hC2)
-      ((DifferentialGeometry.RicciFlow.LongTime.ctHN0_le_ctHN.{u} ε).trans hCt)⟩
+    h ((DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessSpatialCeiling_le_combinedSpatialCeiling.{u} ε).trans hC1)
+      ((DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessSpatialCeiling_le_combinedSpatialCeiling.{u} ε).trans hC2)
+      ((DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessTimeCeiling_le_combinedTimeCeiling.{u} ε).trans hCt)⟩
 
 end RetainedCoreHistory
 
@@ -135,57 +135,57 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal
 
 theorem hn_dominated (Γ : ClosedBirthConstants) :
-    csHN.{u} Γ.epsilon ≤ C1P6.{u} p6X1HN.{u} Γ ∧
-      csHN.{u} Γ.epsilon ≤ C2P6.{u} p6X2HN.{u} Γ ∧
-      ctHN.{u} Γ.epsilon ≤ p6CtimeHN.{u} Γ :=
-  ⟨csHN_le Γ, combinedSpatialCeiling_le_retainedSecondCeiling Γ, ctHN_le_p6CtimeHN Γ⟩
+    combinedSpatialCeiling.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ∧
+      combinedSpatialCeiling.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ ∧
+      combinedTimeCeiling.{u} Γ.epsilon ≤ retainedTimeCeiling.{u} Γ :=
+  ⟨combinedSpatialCeiling_le_firstCeiling Γ, combinedSpatialCeiling_le_retainedSecondCeiling Γ, combinedTimeCeiling_le_retainedTimeCeiling Γ⟩
 
 theorem hn_dominated_fine (Γ : ClosedBirthConstants) :
-    csHN.{u} (p6FineEta Γ.epsilon) ≤ p6Coarse.{u} (p6FineEta Γ.epsilon) ∧
-      ctHN.{u} (p6FineEta Γ.epsilon) ≤
+    combinedSpatialCeiling.{u} (p6FineEta Γ.epsilon) ≤ p6Coarse.{u} (p6FineEta Γ.epsilon) ∧
+      combinedTimeCeiling.{u} (p6FineEta Γ.epsilon) ≤
         (p6Coarse.{u} (p6FineEta Γ.epsilon)).toNNReal ∧
       p6Coarse.{u} (p6FineEta Γ.epsilon) ≤ p6Bad.{u} Γ ∧
-      p6Coarse.{u} (p6FineEta Γ.epsilon) ≤ C1P6.{u} p6X1HN.{u} Γ :=
-  ⟨csHN_le_p6Coarse _, ctHN_le_toNNReal_p6Coarse _,
-    coarseHNFine_le_p6Bad Γ,
-    (coarseHNFine_le_p6Bad Γ).trans (p6BadCH2_le Γ)⟩
+      p6Coarse.{u} (p6FineEta Γ.epsilon) ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ :=
+  ⟨combinedSpatialCeiling_le_coarseCeiling _, combinedTimeCeiling_le_toNNReal_coarseCeiling _,
+    coarseCeiling_fineEta_le_badConstant Γ,
+    (coarseCeiling_fineEta_le_badConstant Γ).trans (badConstant_le_firstCeiling Γ)⟩
 
 theorem hnR_dominated (Γ : ClosedBirthConstants) :
-    csHNR.{u} Γ.epsilon ≤ C1P6.{u} p6X1HN.{u} Γ ∧
-      csHNR.{u} Γ.epsilon ≤ C2P6.{u} p6X2HN.{u} Γ ∧
-      ctHNR.{u} Γ.epsilon ≤ p6CtimeHN.{u} Γ :=
-  ⟨(csHNR_le_csHN.{u} _).trans (csHN_le Γ),
-    (csHNR_le_csHN.{u} _).trans (combinedSpatialCeiling_le_retainedSecondCeiling Γ),
-    (ctHNR_le_ctHN.{u} _).trans (ctHN_le_p6CtimeHN Γ)⟩
+    jointDriverResidualUniformCoefficientBound.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ∧
+      jointDriverResidualUniformCoefficientBound.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ ∧
+      jointDriverResidualUniformTimeBound.{u} Γ.epsilon ≤ retainedTimeCeiling.{u} Γ :=
+  ⟨(retainedWitnessSpatialCeiling_le_combinedSpatialCeiling.{u} _).trans (combinedSpatialCeiling_le_firstCeiling Γ),
+    (retainedWitnessSpatialCeiling_le_combinedSpatialCeiling.{u} _).trans (combinedSpatialCeiling_le_retainedSecondCeiling Γ),
+    (retainedWitnessTimeCeiling_le_combinedTimeCeiling.{u} _).trans (combinedTimeCeiling_le_retainedTimeCeiling Γ)⟩
 
 theorem hnR_dominated_fine (Γ : ClosedBirthConstants) :
-    csHNR.{u} (p6FineEta Γ.epsilon) ≤ p6Coarse.{u} (p6FineEta Γ.epsilon) ∧
-      ctHNR.{u} (p6FineEta Γ.epsilon) ≤
+    jointDriverResidualUniformCoefficientBound.{u} (p6FineEta Γ.epsilon) ≤ p6Coarse.{u} (p6FineEta Γ.epsilon) ∧
+      jointDriverResidualUniformTimeBound.{u} (p6FineEta Γ.epsilon) ≤
         (p6Coarse.{u} (p6FineEta Γ.epsilon)).toNNReal :=
-  ⟨(csHNR_le_csHN.{u} _).trans (csHN_le_p6Coarse _),
-    (ctHNR_le_ctHN.{u} _).trans (ctHN_le_toNNReal_p6Coarse _)⟩
+  ⟨(retainedWitnessSpatialCeiling_le_combinedSpatialCeiling.{u} _).trans (combinedSpatialCeiling_le_coarseCeiling _),
+    (retainedWitnessTimeCeiling_le_combinedTimeCeiling.{u} _).trans (combinedTimeCeiling_le_toNNReal_coarseCeiling _)⟩
 
-theorem drvRX_HNO_at_ceiling (Γ : ClosedBirthConstants)
+theorem driverResidualEstimateWithRetainedEventWindowWithUniformRates_of_ceilingBounds (Γ : ClosedBirthConstants)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} {records : CutoffRecords F q}
     {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (h1 : C1P6.{u} p6X1HN.{u} Γ ≤ C1) (h2 : C2P6.{u} p6X2HN.{u} Γ ≤ C2)
-    (h3 : p6CtimeHN.{u} Γ ≤ Ctime)
+    (h1 : firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ≤ C1) (h2 : secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ ≤ C2)
+    (h3 : retainedTimeCeiling.{u} Γ ≤ Ctime)
     (h : DriverResidualEstimateWithRetainedEventWindowWithSequenceRates F q records Γ.epsilon C1 C2 Ctime T₀ Qt) :
     DriverResidualEstimateWithRetainedEventWindowWithUniformRates F q records Γ.epsilon C1 C2 Ctime T₀ Qt :=
-  drvResE_RX_of_joint_witness_bounds.{u} (epsilon_mem Γ).1 (epsilon_mem Γ).2
+  uniformDriverResidualEstimateWithRetainedEventWindow_of_sequenceRateEstimate_and_joint_bounds.{u} (epsilon_mem Γ).1 (epsilon_mem Γ).2
     ((hnR_dominated.{u} Γ).1.trans h1) ((hnR_dominated.{u} Γ).2.1.trans h2)
     ((hnR_dominated.{u} Γ).2.2.trans h3) h
 
-theorem drvDJ_HNO_at_ceiling (Γ : ClosedBirthConstants)
+theorem driverResidualEstimateWithUniformRates_of_ceilingBounds (Γ : ClosedBirthConstants)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} {records : CutoffRecords F q}
     {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (h1 : C1P6.{u} p6X1HN.{u} Γ ≤ C1) (h2 : C2P6.{u} p6X2HN.{u} Γ ≤ C2)
-    (h3 : p6CtimeHN.{u} Γ ≤ Ctime)
+    (h1 : firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ≤ C1) (h2 : secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ ≤ C2)
+    (h3 : retainedTimeCeiling.{u} Γ ≤ Ctime)
     (h : DriverResidualEstimateWithSequenceRates F q records Γ.epsilon C1 C2 Ctime T₀ Qt) :
     DriverResidualEstimateWithUniformRates F q records Γ.epsilon C1 C2 Ctime T₀ Qt :=
-  drvResE_DJ_of_joint_witness_bounds.{u} (epsilon_mem Γ).1 (epsilon_mem Γ).2
+  uniformDriverResidualEstimate_of_sequenceRateEstimate_and_joint_bounds.{u} (epsilon_mem Γ).1 (epsilon_mem Γ).2
     ((hnR_dominated.{u} Γ).1.trans h1) ((hnR_dominated.{u} Γ).2.1.trans h2)
     ((hnR_dominated.{u} Γ).2.2.trans h3) h
 

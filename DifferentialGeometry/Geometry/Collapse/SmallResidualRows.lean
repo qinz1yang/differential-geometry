@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
+import DifferentialGeometry.Geometry.Collapse.ScaleComparisonConstruction
 import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
 
 set_option autoImplicit false
@@ -32,7 +32,7 @@ variable (g : SmoothRiemannianMetric I3 M)
   (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
   (ρ : M → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
   (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ)
-  (P : LocalChartPacketsR S.Carrier (S.metric g) (S.metric_aligned g hmetric)
+  (P : LocalChartAtlasWithResidual S.Carrier (S.metric g) (S.metric_aligned g hmetric)
     (ρ ∘ S.diffeo) (fun p => hρ (S.diffeo p)) Λ β Δ σs K
     σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
 

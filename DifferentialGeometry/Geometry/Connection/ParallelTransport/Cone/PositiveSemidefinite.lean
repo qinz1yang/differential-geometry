@@ -62,13 +62,13 @@ theorem parallelTransportTensor02CLEOnIcc_eval [I.Boundaryless]
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {L : ℝ} (hL : 0 < L) (A : Tensor0SSpace 2 I (γ 0))
     (v w : TangentSpace I (γ 0)) :
-    eval02 (I := I) (M := M)
+    tensorBilinearEval (I := I) (M := M)
         (parallelTransportTensor02CLEOnIcc (I := I) g γ hγ hL A)
         (parallelTransportSectionOnIcc (I := I) g γ hγ hL v L)
         (parallelTransportSectionOnIcc (I := I) g γ hγ hL w L) =
-      eval02 (I := I) (M := M) A v w := by
+      tensorBilinearEval (I := I) (M := M) A v w := by
   let e := parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL
-  change eval02 (I := I) (M := M)
+  change tensorBilinearEval (I := I) (M := M)
     (tensor02PullbackCLE (I := I) (M := M) e.symm A) (e v) (e w) = _
   rw [tensor02PullbackCLE_apply, tensor02PullbackCLM_eval]
   simp only [LinearEquiv.symm_apply_apply]
@@ -80,10 +80,10 @@ theorem parallelTransportTensor02CLEOnIcc_quad [I.Boundaryless]
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {L : ℝ} (hL : 0 < L) (A : Tensor0SSpace 2 I (γ 0))
     (v : TangentSpace I (γ 0)) :
-    quad02 (I := I) (M := M)
+    tensorQuadraticForm (I := I) (M := M)
         (parallelTransportTensor02CLEOnIcc (I := I) g γ hγ hL A)
         (parallelTransportSectionOnIcc (I := I) g γ hγ hL v L) =
-      quad02 (I := I) (M := M) A v := by
+      tensorQuadraticForm (I := I) (M := M) A v := by
   rw [← self, parallelTransportTensor02CLEOnIcc_eval, self]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -171,13 +171,13 @@ theorem parallelTransportTensor02CLEOnIcc_mem_dualZeroFace_iff
     intro w
     let e := parallelTransportLinearEquivOnIcc (I := I) g γ hγ hL
     have h := hv (e.symm w)
-    change eval02 (I := I) (M := M)
+    change tensorBilinearEval (I := I) (M := M)
       (parallelTransportTensor02CLEOnIcc (I := I) g γ hγ hL A) (e v) w = 0
     calc
-      _ = eval02 (I := I) (M := M)
+      _ = tensorBilinearEval (I := I) (M := M)
           (parallelTransportTensor02CLEOnIcc (I := I) g γ hγ hL A)
           (e v) (e (e.symm w)) := by rw [e.apply_symm_apply]
-      _ = eval02 (I := I) (M := M) A v (e.symm w) :=
+      _ = tensorBilinearEval (I := I) (M := M) A v (e.symm w) :=
         parallelTransportTensor02CLEOnIcc_eval (I := I) g γ hγ hL A v (e.symm w)
       _ = 0 := h
 
@@ -196,13 +196,13 @@ theorem parallelTransportTensor02CLEBetween_eval [I.Boundaryless]
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b) (A : Tensor0SSpace 2 I (γ a))
     (v w : TangentSpace I (γ a)) :
-    eval02 (I := I) (M := M)
+    tensorBilinearEval (I := I) (M := M)
         (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A)
         (parallelTransportLinearEquivBetween (I := I) g γ hγ hab v)
         (parallelTransportLinearEquivBetween (I := I) g γ hγ hab w) =
-      eval02 (I := I) (M := M) A v w := by
+      tensorBilinearEval (I := I) (M := M) A v w := by
   let e := parallelTransportLinearEquivBetween (I := I) g γ hγ hab
-  change eval02 (I := I) (M := M)
+  change tensorBilinearEval (I := I) (M := M)
     (tensor02PullbackCLE (I := I) (M := M) e.symm A) (e v) (e w) = _
   rw [tensor02PullbackCLE_apply, tensor02PullbackCLM_eval]
   simp only [LinearEquiv.symm_apply_apply]
@@ -214,10 +214,10 @@ theorem parallelTransportTensor02CLEBetween_quad [I.Boundaryless]
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b) (A : Tensor0SSpace 2 I (γ a))
     (v : TangentSpace I (γ a)) :
-    quad02 (I := I) (M := M)
+    tensorQuadraticForm (I := I) (M := M)
         (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A)
         (parallelTransportLinearEquivBetween (I := I) g γ hγ hab v) =
-      quad02 (I := I) (M := M) A v := by
+      tensorQuadraticForm (I := I) (M := M) A v := by
   rw [← self, parallelTransportTensor02CLEBetween_eval, self]
 
 omit [NeZero (Module.finrank ℝ E)] in

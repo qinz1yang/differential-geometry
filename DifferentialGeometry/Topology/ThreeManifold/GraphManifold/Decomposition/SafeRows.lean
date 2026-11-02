@@ -2,7 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.C
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeTopology
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponentsEIM
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixInterior
 
 set_option autoImplicit false
@@ -46,13 +46,13 @@ namespace Rows
 
 variable (Rw : Rows W E)
 
-theorem region_subset_regionM2 : Rw.circle.region ⊆ regionM2 Rw.slim := by
+theorem region_subset_regionM2 : Rw.circle.region ⊆ slimExcisedRegion Rw.slim := by
   rw [← Rw.junctions.region_eq]
   exact sdiff_subset
 
 theorem isClosed_region : IsClosed Rw.circle.region := by
   rw [← Rw.junctions.region_eq]
-  exact isClosed_diff_relInt (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_regionM2 Rw.slim) _
+  exact isClosed_diff_relInt (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_slimExcisedRegion Rw.slim) _
 
 theorem finite_slimEnd : Finite Rw.slim.End := by
   unfold SlimPieces.End SlimEnd
@@ -163,7 +163,7 @@ theorem isCompact_sharedSet (σ : Rw.SharedFace) : IsCompact (Rw.sharedSet σ) :
   Rw.slim.isCompact_endSet σ.1
 
 theorem sharedSet_disjoint_regionM2 (σ : Rw.SharedFace) :
-    Disjoint (Rw.sharedSet σ) (regionM2 Rw.slim) :=
+    Disjoint (Rw.sharedSet σ) (slimExcisedRegion Rw.slim) :=
   Set.disjoint_left.2 fun _ hx hx2 => hx2.2 (Rw.junctions.shared_removed σ hx)
 
 theorem sharedSet_disjoint_region (σ : Rw.SharedFace) :
@@ -225,13 +225,13 @@ theorem sharedSet_disjoint_edgePiece (σ : Rw.SharedFace) :
   set c := Rw.edge.proj y
   have hxd : (y : W.Carrier) ∈ Rw.edge.disk c := ⟨y, ⟨rfl, hyl⟩, rfl⟩
   obtain ⟨r, hr⟩ := Rw.rim_nonempty hyc
-  have hr2 : r ∈ regionM2 Rw.slim :=
+  have hr2 : r ∈ slimExcisedRegion Rw.slim :=
     Rw.region_subset_regionM2 (Rw.rim_subset_region hyc hr)
-  have hx2 : (y : W.Carrier) ∉ regionM2 Rw.slim := fun h =>
+  have hx2 : (y : W.Carrier) ∉ slimExcisedRegion Rw.slim := fun h =>
     Set.disjoint_left.1 (Rw.sharedSet_disjoint_regionM2 σ) hxσ h
   obtain ⟨z, hzd, hzf⟩ := inter_frontier_nonempty_of_isPreconnected (Rw.edge.isPreconnected_disk c)
     ⟨r, Rw.edge.rim_subset_disk c hr, hr2⟩ ⟨_, hxd, hx2⟩
-  rw [Rw.junctions.frontier_M2] at hzf
+  rw [Rw.junctions.frontier_slimExcisedRegion_eq_residualBoundary] at hzf
   obtain ⟨F, hzF⟩ := mem_iUnion.1 hzf
   have hzP : z ∈ Rw.edge.edgePiece ∩ Rw.slim.residualSet F :=
     ⟨Rw.edge.disk_subset_edgePiece hyc hzd, hzF⟩
@@ -297,8 +297,8 @@ theorem rim_disjoint_closure_collar {c : Rw.edge.Base} (hc : c ∈ Rw.edge.cbase
   · have hint : W.model.IsInteriorPoint ((Rw.cusp.piece i).map q) :=
       Rw.edge.rim_subset_interior c hxr
     exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).1 hint) h
-  · have hM1 : (Rw.cusp.piece i).map q ∈ regionM1 Rw.zero Rw.cusp :=
-      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.regionM2_subset_regionM1 Rw.slim
+  · have hM1 : (Rw.cusp.piece i).map q ∈ zeroCuspComplement Rw.zero Rw.cusp :=
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.slimExcisedRegion_subset_zeroCuspComplement Rw.slim
         (Rw.region_subset_regionM2 (Rw.rim_subset_region hc hxr))
     exact hM1 (interior_mono (subset_union_right.trans' (subset_iUnion
       (fun b => range (Rw.cusp.piece b).map) i)) h)

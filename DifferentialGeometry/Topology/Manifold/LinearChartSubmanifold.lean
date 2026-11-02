@@ -63,11 +63,11 @@ variable (W : Set H) (κ : H →L[ℝ] E) (φ : E → H) (O : Set H) (r : ℝ) (
   (hφc : ContinuousOn φ (ball 0 r)) (hφ : ∀ b ∈ ball (0 : E) r, φ b ∈ W ∩ O ∧ κ (φ b) = b)
   (hκ : ∀ y ∈ W ∩ O, κ y ∈ ball (0 : E) r ∧ φ (κ y) = y) (y₀ : W)
 
-theorem linearChart_R74_apply (y : W) :
+theorem continuousLinearChart_apply (y : W) :
     continuousLinearChart W κ φ O r hO hφc hφ hκ y₀ y = κ y.1 :=
   rfl
 
-theorem linearChart_R74_symm_val {b : E} (hb : b ∈ ball (0 : E) r) :
+theorem continuousLinearChart_symm_val {b : E} (hb : b ∈ ball (0 : E) r) :
     ((continuousLinearChart W κ φ O r hO hφc hφ hκ y₀).symm b : H) = φ b := by
   classical
   change ((if hb : b ∈ ball (0 : E) r then (⟨φ b, (hφ b hb).1.1⟩ : W) else y₀) : W).1 = φ b
@@ -77,12 +77,12 @@ end Chart
 
 variable {ι : Type*}
 
-def linearChartIdx_R74 (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) : ι :=
+def continuousLinearChartIndex (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) : ι :=
   Classical.choose (mem_iUnion.mp (hcov y.2))
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-theorem mem_linearChartIdx_R74 (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) :
-    y.1 ∈ O (linearChartIdx_R74 W O hcov y) :=
+theorem mem_continuousLinearChartIndex (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) :
+    y.1 ∈ O (continuousLinearChartIndex W O hcov y) :=
   Classical.choose_spec (mem_iUnion.mp (hcov y.2))
 
 def continuousLinearChartAt (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
@@ -90,17 +90,17 @@ def continuousLinearChartAt (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι →
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (y : W) : OpenPartialHomeomorph W E :=
-  continuousLinearChart W (κ (linearChartIdx_R74 W O hcov y)) (φ (linearChartIdx_R74 W O hcov y))
-    (O (linearChartIdx_R74 W O hcov y)) r (hO _) (hφs _).continuousOn (hφ _) (hκ _) y
+  continuousLinearChart W (κ (continuousLinearChartIndex W O hcov y)) (φ (continuousLinearChartIndex W O hcov y))
+    (O (continuousLinearChartIndex W O hcov y)) r (hO _) (hφs _).continuousOn (hφ _) (hκ _) y
 
-theorem linearChartAt_R74_symm_val (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
+theorem continuousLinearChartAt_symm_val (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
     (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (y : W) {b : E} (hb : b ∈ ball (0 : E) r) :
     ((continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov y).symm b : H) =
-      φ (linearChartIdx_R74 W O hcov y) b :=
-  linearChart_R74_symm_val _ _ _ _ _ _ _ _ _ _ hb
+      φ (continuousLinearChartIndex W O hcov y) b :=
+  continuousLinearChart_symm_val _ _ _ _ _ _ _ _ _ _ hb
 
 @[reducible]
 def continuousLinearChartedSpace (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
@@ -110,7 +110,7 @@ def continuousLinearChartedSpace (W : Set H) (κ : ι → H →L[ℝ] E) (φ : �
     (hcov : W ⊆ ⋃ i, O i) : ChartedSpace E W where
   atlas := range (continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov)
   chartAt := continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov
-  mem_chart_source y := mem_linearChartIdx_R74 W O hcov y
+  mem_chart_source y := mem_continuousLinearChartIndex W O hcov y
   chart_mem_atlas y := ⟨y, rfl⟩
 
 theorem continuousLinearIsManifold (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
@@ -128,10 +128,10 @@ theorem continuousLinearIsManifold (W : Set H) (κ : ι → H →L[ℝ] E) (φ :
   change ContDiffOn ℝ ∞ (𝓘(ℝ, E) ∘ _ ∘ (𝓘(ℝ, E)).symm) _
   simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
     Function.comp_id, Function.id_comp, Set.preimage_id, Set.range_id, Set.inter_univ]
-  refine ((κ (linearChartIdx_R74 W O hcov y)).contDiff.comp_contDiffOn
-    ((hφs (linearChartIdx_R74 W O hcov x)).mono fun b hb => hb.1)).congr fun b hb => ?_
-  exact congrArg (κ (linearChartIdx_R74 W O hcov y))
-    (linearChartAt_R74_symm_val W κ φ O r hO hφs hφ hκ hcov x hb.1)
+  refine ((κ (continuousLinearChartIndex W O hcov y)).contDiff.comp_contDiffOn
+    ((hφs (continuousLinearChartIndex W O hcov x)).mono fun b hb => hb.1)).congr fun b hb => ?_
+  exact congrArg (κ (continuousLinearChartIndex W O hcov y))
+    (continuousLinearChartAt_symm_val W κ φ O r hO hφs hφ hκ hcov x hb.1)
 
 theorem contMDiff_subtypeVal_of_continuousLinearChart (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
     (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
@@ -149,8 +149,8 @@ theorem contMDiff_subtypeVal_of_continuousLinearChart (W : Set H) (κ : ι → H
     ((continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov x) x)
   have hc : ContDiffOn ℝ ∞
       (Subtype.val ∘ (continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov x).symm) (ball 0 r) :=
-    (hφs (linearChartIdx_R74 W O hcov x)).congr fun b hb =>
-      linearChartAt_R74_symm_val W κ φ O r hO hφs hφ hκ hcov x hb
+    (hφs (continuousLinearChartIndex W O hcov x)).congr fun b hb =>
+      continuousLinearChartAt_symm_val W κ φ O r hO hφs hφ hκ hcov x hb
   exact hc.contMDiffOn.contMDiffAt (isOpen_ball.mem_nhds
     ((continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov x).map_source (mem_chart_source E x)))
 
@@ -170,9 +170,9 @@ theorem mfderiv_subtypeVal_injective_of_continuousLinearChart (W : Set H) (κ : 
     ⟨(contMDiffOn_chart (n := ∞)).mdifferentiableOn (by simp),
       (contMDiffOn_chart_symm (n := ∞)).mdifferentiableOn (by simp)⟩
   have hci := hcd.mfderiv_injective (mem_chart_source E x)
-  let gk : H → E := κ (linearChartIdx_R74 W O hcov x)
+  let gk : H → E := κ (continuousLinearChartIndex W O hcov x)
   have hgd : MDifferentiableAt 𝓘(ℝ, H) 𝓘(ℝ, E) gk (x : H) :=
-    (κ (linearChartIdx_R74 W O hcov x)).differentiableAt.mdifferentiableAt
+    (κ (continuousLinearChartIndex W O hcov x)).differentiableAt.mdifferentiableAt
   have hid := ((contMDiff_subtypeVal_of_continuousLinearChart W κ φ O r hO hφs hφ hκ hcov) x).mdifferentiableAt
     (by simp)
   have hd : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) c x =

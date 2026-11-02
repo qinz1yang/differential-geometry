@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataTube
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFill
-import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFaceBIF
+import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
 
 set_option autoImplicit false
 

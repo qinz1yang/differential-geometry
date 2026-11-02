@@ -73,7 +73,7 @@ theorem singular_event_after_horizon {Q : OrientedThreeStage.{u}}
     (hs : E.incoming.SingularEndpoint) : H.horizon < s := by
   rcases H.time_le_horizon.lt_or_eq with ht | ht
   · exact singular_time_gt_closed_end (H.finalSlab ht) E.incoming
-      (hi.trans (H.final_initial ht).symm) hs
+      (hi.trans (H.horizon_slab_initial_metric ht).symm) hs
   · exact ht ▸ E.incoming.lt
 
 theorem singular_event_compatible {Q : OrientedThreeStage.{u}}
@@ -85,7 +85,7 @@ theorem singular_event_compatible {Q : OrientedThreeStage.{u}}
     (hs : E.incoming.SingularEndpoint) : H.appendEventCompatible E := by
   intro ht t htime
   exact incoming_agrees_with_closed_tail (H.finalSlab ht) E.incoming
-    (hi.trans (H.final_initial ht).symm)
+    (hi.trans (H.horizon_slab_initial_metric ht).symm)
     (singular_event_after_horizon H E hi hs) t htime
 
 theorem singular_event_preserves_prefix {Q : OrientedThreeStage.{u}}
@@ -110,7 +110,7 @@ theorem closed_extension_compatible
   · intro t htime
     rw [ObservedHistory.stageMetric_last_of_lt (H := H.toHistory) (h := ht)]
     exact closed_slabs_agree S (H.finalSlab ht)
-      (hi.trans (H.final_initial ht).symm) t
+      (hi.trans (H.horizon_slab_initial_metric ht).symm) t
       ⟨htime.1,le_min (htime.2.trans hT) htime.2⟩
   · exact H.extendHorizonCompatible_of_time_eq_horizon T S hi ht
 

@@ -223,7 +223,7 @@ theorem reverseJetTwo
   rw [metricCovDerivNorm_eq_iterCov (I := I) gBase g₀ 2 basis hinv]
   have hcomp := sqrt_normSq0S_comp (I := I) hEq (Set.mem_univ x) 4
     (iterCov (I := I) g₀ 2 (metricTensorField (I := I) gBase) 2 x)
-  have htwo := iterCovG1_two (I := I) g₀ gBase 2
+  have htwo := sqrt_normSq_iterCov_two_le_of_metricUniformEquivalent (I := I) g₀ gBase 2
     (metricTensorField (I := I) gBase) x
     (metricUniformEquivalentOn_symm (I := I) hEq)
     hrev1' hfwd1' hjet2 (Set.mem_univ x)

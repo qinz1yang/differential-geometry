@@ -16,7 +16,7 @@ theorem actualCloud_coordinate_lipschitz (j : Fin 2) :
       ≤ ‖EuclideanSpace.single j (1 : ℝ)‖ * ‖z - w‖ := abs_real_inner_le_norm _ _
     _ = ‖z - w‖ := by rw [PiLp.norm_single, norm_one, one_mul]
 
-theorem actualCloud_contributor_locality_consumer :
+theorem prunedProjection_coordinatePlane_kills_normal :
     let e : Fin 2 → EuclideanSpace ℝ (Fin 2) := fun j => EuclideanSpace.single j 1
     let V : Fin 2 → Submodule ℝ (EuclideanSpace ℝ (Fin 2)) := fun j => ℝ ∙ e j
     let R : Fin 2 → ℝ := ![1, 1 / 100]

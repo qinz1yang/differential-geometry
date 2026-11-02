@@ -50,8 +50,8 @@ structure ClosedCollapseThresholds (D : ClosedEarlyData) where
   cw_nonneg : ∀ st, 0 ≤ cw st
   circleUp : ClosedStage D → ℝ → ℝ → ℝ → ℝ
   circleUp_pos : ∀ st θs θe θ₂, 0 < circleUp st θs θe θ₂
-  lc18 : ℝ
-  threeSplittingExclusionBound_pos : 0 < lc18
+  threeSplittingExclusionBound : ℝ
+  threeSplittingExclusionBound_pos : 0 < threeSplittingExclusionBound
   β₂Up : ClosedStage D → ClosedCircleParameters → ℝ → ℝ
   β₂Up_pos : ∀ st ci β₃, 0 < β₂Up st ci β₃
   ΔLow : ClosedStage D → ClosedCircleParameters → ℝ → ℝ → ℝ
@@ -59,9 +59,9 @@ structure ClosedCollapseThresholds (D : ClosedEarlyData) where
   errorsUp_pos : ∀ st ci ex, 0 < errorsUp st ci ex
   sectionUp : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedCoordErrors → ℝ
   sectionUp_pos : ∀ st ci ex co, 0 < sectionUp st ci ex co
-  lfr29W : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedCoordErrors →
+  coarseBorderBound : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedCoordErrors →
     ClosedBorder → ℝ
-  lfr29W_pos : ∀ st ci ex co bd, 0 < lfr29W st ci ex co bd
+  coarseBorderBound_pos : ∀ st ci ex co bd, 0 < coarseBorderBound st ci ex co bd
   endpointUp : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedCoordErrors →
     ClosedBorder → ClosedWeak → ℝ
   endpointUp_pos : ∀ st ci ex co bd wk, 0 < endpointUp st ci ex co bd wk
@@ -82,9 +82,9 @@ structure ClosedCollapseThresholds (D : ClosedEarlyData) where
   β₁Up_pos : ∀ st ci ex er sc b, 0 < β₁Up st ci ex er sc b
   T₀Low : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
     ClosedScales → ℝ → ℝ → ℝ
-  lpa02V : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
+  volumeScale : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
     ClosedScales → ℝ → ℝ → ℝ → ℝ
-  T₀_le_lpa02V : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ lpa02V st ci ex er sc b β₁ T₀
+  T₀_le_lpa02V : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ volumeScale st ci ex er sc b β₁ T₀
   LmaxLow : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
     ClosedScales → ClosedSplittings → ℝ
   tailLow : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
@@ -127,7 +127,7 @@ structure ClosedRegisterChoices (D : ClosedEarlyData) (T : ClosedCollapseThresho
   βc_pos : 0 < circle.βc
   βc_lt : circle.βc < min (circle.γc / 1000) (T.circleUp st circle.θs circle.θe circle.θ₂)
   β₃_pos : 0 < excl.β₃
-  β₃_lt : excl.β₃ < T.lc18
+  β₃_lt : excl.β₃ < T.threeSplittingExclusionBound
   β₂_pos : 0 < excl.β₂
   β₂_lt : excl.β₂ < min (T.β₂Up st circle excl.β₃) (1 / 10 ^ 6)
   Δ_gt : max (10 ^ 6) (max (100 / excl.β₂) (T.ΔLow st circle excl.β₃ excl.β₂)) < excl.Δ
@@ -153,9 +153,9 @@ structure ClosedRegisterChoices (D : ClosedEarlyData) (T : ClosedCollapseThresho
   μ_pos : 0 < err.bd.μ
   μ_lt : err.bd.μ < min (1 / 10 ^ 8) (T.sectionUp st circle excl err.co)
   b'_pos : 0 < err.wk.b'
-  b'_lt : err.wk.b' < min (T.lfr29W st circle excl err.co err.bd) (1 / 10 ^ 8)
+  b'_lt : err.wk.b' < min (T.coarseBorderBound st circle excl err.co err.bd) (1 / 10 ^ 8)
   s'_pos : 0 < err.wk.s'
-  s'_lt : err.wk.s' < min (T.lfr29W st circle excl err.co err.bd) (1 / 10 ^ 8)
+  s'_lt : err.wk.s' < min (T.coarseBorderBound st circle excl err.co err.bd) (1 / 10 ^ 8)
   s_pos : 0 < err.s
   s_lt : err.s < min (1 / 10 ^ 5 * min err.wk.b' err.wk.s')
     (T.endpointUp st circle excl err.co err.bd err.wk)
@@ -177,7 +177,7 @@ structure ClosedRegisterChoices (D : ClosedEarlyData) (T : ClosedCollapseThresho
   β₁_lt : split.β₁ < min (T.β₁Up st circle excl err scale split.b) (min excl.β₂ err.co.ζ)
   T₀_ge : max (1600 * closedLongLength excl) (T.T₀Low st circle excl err scale split.b split.β₁)
     ≤ split.T₀
-  V_eq : split.V = T.lpa02V st circle excl err scale split.b split.β₁ split.T₀
+  V_eq : split.V = T.volumeScale st circle excl err scale split.b split.β₁ split.T₀
   Lmax_gt : max (400 * split.V) (T.LmaxLow st circle excl err scale split) < Lmax
   tail_ge : T.tailLow st circle excl err scale split Lmax ≤ tail
   H_gt : ∀ α, tail ≤ α → 400 * split.V < T.H α
@@ -237,7 +237,7 @@ theorem exists_closedRegisterChoices (D : ClosedEarlyData) (T : ClosedCollapseTh
   obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt
     (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
   let bd : ClosedBorder := ⟨τ, μ⟩
-  have hW := T.lfr29W_pos st ci ex co bd
+  have hW := T.coarseBorderBound_pos st ci ex co bd
   obtain ⟨b', hb', hb'l⟩ := exists_pos_lt
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   obtain ⟨s', hs', hs'l⟩ := exists_pos_lt
@@ -276,7 +276,7 @@ theorem exists_closedRegisterChoices (D : ClosedEarlyData) (T : ClosedCollapseTh
   obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_pos_lt
     (lt_min (T.β₁Up_pos st ci ex er sc b) (lt_min hβ₂ hζ))
   let T₀ := max (1600 * closedLongLength ex) (T.T₀Low st ci ex er sc b β₁)
-  let sp : ClosedSplittings := ⟨b, β₁, T₀, T.lpa02V st ci ex er sc b β₁ T₀⟩
+  let sp : ClosedSplittings := ⟨b, β₁, T₀, T.volumeScale st ci ex er sc b β₁ T₀⟩
   let Lm := max (400 * sp.V) (T.LmaxLow st ci ex er sc sp) + 1
   obtain ⟨α₀, hα₀⟩ := (tendsto_atTop.mp T.H_tendsto (400 * sp.V + 1)).exists_forall_of_atTop
   refine ⟨{

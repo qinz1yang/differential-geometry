@@ -17,8 +17,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
 
 theorem alt_posOrRound_of_not_fineMarginGood {η₁ η' C1₁ C2₁ C1' C2' m : ℝ}
     (hη : 13000 * η₁ ≤ η') (hη' : η' < 1 / 11) (hC1 : max C1₁ 9 + Real.sqrt C2₁ ≤ C1')

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Pinch
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTrace
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData

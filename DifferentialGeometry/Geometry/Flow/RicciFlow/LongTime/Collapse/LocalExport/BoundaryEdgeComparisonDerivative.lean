@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDeriv
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDerivativeApplications
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
 
@@ -42,7 +42,7 @@ private lemma X140_mul_div_sq_cancel (a b : ℝ) (hb : b ≠ 0) :
   field_simp [hb]
   ring
 
-theorem eventually_edgeB_derivative_BFRZ_closed (θ : ℝ) (hθ : 0 < θ) (hθ1 : θ < 1)
+theorem eventually_exists_localChartFamily_with_edge_derivative_comparison_on_closed (θ : ℝ) (hθ : 0 < θ) (hθ1 : θ < 1)
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 →
@@ -99,9 +99,9 @@ theorem eventually_edgeB_derivative_BFRZ_closed (θ : ℝ) (hθ : 0 < θ) (hθ1 
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
           ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        ∃ F : LocalPacketsOnBFRZ (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+        ∃ F : BoundaryLocalChartFamilyWithZeroSublevelTypes (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
           σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' univ univ univ univ (hor i),
-        let L := F.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB
+        let L := F.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn
         ∀ i₀, i₀ ∈ L.edgeB.centres → ∀ j, j ∈ edgeComparisonList L i₀ →
           ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i₀ (20 * Δ * ρ i₀), ∀ w : TangentSpace 𝓘(ℝ, E3) x,
@@ -174,11 +174,11 @@ theorem eventually_edgeB_derivative_BFRZ_closed (θ : ℝ) (hθ : 0 < θ) (hθ1 
   refine ⟨V, hTV, δ, hδ0, hδδ', fun Lmax hLmax hLcLmax => ?_⟩
   filter_upwards [h Lmax hLmax, eventually_ge_atTop i₀] with i hi hii
   obtain ⟨-, ρ, hρpos, hρb, P, -⟩ := hi
-  let F : LocalPacketsOnBFRZ (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+  let F : BoundaryLocalChartFamilyWithZeroSublevelTypes (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
       σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' univ univ univ univ (hor i) := {
-    toLocalPacketsOnBFR :=
-      { toLocalPacketsOnBF :=
-          LocalPacketsOnBF.ofClosed P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
+    toLocalChartFamilyWithRankBoundOn :=
+      { toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn :=
+          LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.ofClosed P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
         rank_le_two := fun x _ => (hi₀ i hii ρ hρpos (fun p => (hρb p).1.le)
           (fun p => (hρb p).2.le) β hβ3).1 x }
     zero_sublevel_types := P.zero_sublevel_types

@@ -23,9 +23,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem convergesOn_of_eventually_metricComparisonOn {X : FlowSequence.{u}}
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps (I := I3) (X.atTime 0) P f)
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := P.M) D)
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
+    (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) (X.atTime 0) P f)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D)
     (hwindow : ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
       ∀ᶠ i in Filter.atTop, Set.Icc a b ⊆ (X.interval (f i)).carrier)
     (hcomparison : ∀ K : Set P.M, IsCompact K → ∀ a b : ℝ, a ≤ b →
@@ -61,7 +61,7 @@ theorem isHalfLineExtension_of_eventually_metricComparisonOn
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J)
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M} {diagonal : ℕ → ℕ}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M} {diagonal : ℕ → ℕ}
     (hdiag : StrictMono diagonal)
     (hg0 : g 0 = L.space.metric)
     (hagree : ∀ s ∈ J.carrier, g s = B.solution.base.metric s)
@@ -80,7 +80,7 @@ theorem isHalfLineExtension_of_eventually_metricComparisonOn
   refine convergesOn_of_eventually_metricComparisonOn (X := X.toFlowSequence) (P := L.space)
     (F := subsequenceMaps L.maps (B.subseq ∘ diagonal) (B.strictMono.comp hdiag))
     (S := ({ base := { metric := g } } :
-      SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval))
+      SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval))
     (eventually_window_of_depth_tendsto hσ) ?_
   intro K hK a b hab hsub order eps heps
   filter_upwards [hcomparison K hK a b hab (by

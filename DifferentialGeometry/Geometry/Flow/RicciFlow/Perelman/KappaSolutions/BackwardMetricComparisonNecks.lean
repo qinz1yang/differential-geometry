@@ -25,11 +25,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 private local instance backwardComparisonNeckC1
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) : IsManifold I3 1 F.M :=
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private local instance backwardComparisonNeckLimitC1
-    (L : PointedRiemannianManifold.{u, 0, 0} (I := I3)) : IsManifold I3 1 L.M :=
+    (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) : IsManifold ThreeSpaceModel 1 L.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private local instance backwardComparisonNeckBufferSigma (epsilon : ℝ) :
@@ -38,12 +38,12 @@ private local instance backwardComparisonNeckBufferSigma (epsilon : ℝ) :
     (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
 
 theorem backwardMetricComparisons_eventually_strongNeckWitness
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (yStar : SpatialNeckSphere)
     (f : ℕ → C(spatialNeckBuffer epsilon, F.M))
     (hfactor : Tendsto (fun i => tau i * F.S.scalar (-tau i) (q i)) atTop (𝓝 (1 : ℝ)))
-    (hmaps : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel I3 ∞ (f i) ∧
+    (hmaps : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ (f i) ∧
       f i (spatialNeckCentralPoint epsilon hepsilon yStar) = q i)
     (hcomparison : ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
       Nonempty (MetricComparisonOn
@@ -90,14 +90,14 @@ theorem backwardMetricComparisons_eventually_strongNeckWitness
   · exact backwardMetricComparison_hasDerivWithinAt F (tau i) (htau i) epsilon C
 
 theorem canonicalBackwardMetricComparisons_eventually_strongNeckWitness
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := I3)} {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := I3) (backwardSliceSequence F tau htau q) L phi)
-    (C : MetricConvergenceData (I := I3) Phi)
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)} {phi : ℕ → ℕ}
+    (Phi : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) (backwardSliceSequence F tau htau q) L phi)
+    (C : MetricConvergenceData (I := ThreeSpaceModel) Phi)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
     (hscalar : metricScalarAt L.metric L.basepoint = 1)
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ L.M)
+    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (yStar : SpatialNeckSphere) (hmarked : e (yStar, 0) = L.basepoint)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
     (hcomparison : ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
@@ -124,7 +124,7 @@ theorem canonicalBackwardMetricComparisons_eventually_strongNeckWitness
     if hU : e '' (U : Set SpatialNeckCylinder) ⊆ Phi.source i then
       pointedDomainEmbedding Phi e U i hU
     else ContinuousMap.const U (q (phi i))
-  have hmaps : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel I3 ∞ (f i) ∧
+  have hmaps : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ (f i) ∧
       ∀ x : U, f i x = Phi.map i (e (x : SpatialNeckCylinder)) := by
     filter_upwards [hsource] with i hi
     dsimp only [f]
@@ -142,7 +142,7 @@ theorem canonicalBackwardMetricComparisons_eventually_strongNeckWitness
     rw [hfeq]
     exact hi
   have hfactor := backwardScalarFactor_tendsto_one F tau htau q Phi C hcanonical hscalar
-  have hgood : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel I3 ∞ (f i) ∧
+  have hgood : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ (f i) ∧
       f i (spatialNeckCentralPoint epsilon hepsilon yStar) = q (phi i) := by
     filter_upwards [hmaps] with i hi
     refine ⟨hi.1, ?_⟩

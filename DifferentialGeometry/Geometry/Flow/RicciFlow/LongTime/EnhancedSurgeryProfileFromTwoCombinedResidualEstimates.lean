@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1HN p6X2HN p6CtimeHN p6Bad htransMBadHN)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling retainedFirstParameter retainedSecondParameter retainedTimeCeiling p6Bad retainedTransitionMargin)
 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.Surgery (PreparedSpatialChain)
@@ -45,10 +45,10 @@ theorem exists_enhancedSurgeryProfile_of_twoConj2Estimates
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ →
-      Ctime = LongTime.p6CtimeHN.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-      HgwResJFE F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ →
+      Ctime = LongTime.retainedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
+      crossingKernelResidual F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
     (_hresJF8 :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -67,11 +67,11 @@ theorem exists_enhancedSurgeryProfile_of_twoConj2Estimates
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ →
-      Ctime = LongTime.p6CtimeHN.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ →
+      Ctime = LongTime.retainedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       crossingKernelResidualWithNeckCeiling F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀),
-    DifferentialGeometry.RicciFlow.LongTime.A12EnhancedFullConclusion P g := by
+    DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g := by
   intro hresJF hresJF8
   obtain ⟨ε₁, hε₁, hDL⟩ := edist_le_add_one_of_traced_region_supply_of_neck_ceiling.{u}
   have hε₀G := (Classical.choose_spec hTRs_of_res_gate.{u}).1
@@ -101,7 +101,7 @@ theorem exists_enhancedSurgeryProfile_of_twoConj2Estimates
   · intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
     exact hresJF8 hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
 
-theorem fin2_of_fin2FS (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem enhanced_admissibility_from_two_residuals_of_two_conjugate_estimates (P : OrientedThreeStage.{u}) (g : P.Metric) :
     type_of% (exists_enhancedSurgeryProfile_of_twoConj2Estimates P g) → type_of% (a12EnhancedFull_v11fin2 P g) := by
   intro h hJF hJF8
   refine h ?_ ?_
@@ -116,9 +116,9 @@ theorem fin2_of_fin2FS (P : OrientedThreeStage.{u}) (g : P.Metric) :
     intro ε C1 C2 Ctime Ctime₀ T₀ h1 h2 h3 h4 h5 h6
     exact crossing_kernel_residual_with_neck_ceiling_of_driver_crossing_residual_with_neck_ceiling_and_recent_cutoff_supply (hΘ h1 h2 h3 h4 h5 h6)
 
-theorem fin_of_fin2FS (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem enhanced_admissibility_from_one_residual_of_two_conjugate_estimates (P : OrientedThreeStage.{u}) (g : P.Metric) :
     type_of% (exists_enhancedSurgeryProfile_of_twoConj2Estimates P g) → type_of% (a12EnhancedFull_v11fin P g) :=
-  fun h => fin_of_fin2 P g (fin2_of_fin2FS P g h)
+  fun h => fin_of_fin2 P g (enhanced_admissibility_from_two_residuals_of_two_conjugate_estimates P g h)
 
 end ObservedHistory
 end DifferentialGeometry.RicciFlow.Surgery.Topology

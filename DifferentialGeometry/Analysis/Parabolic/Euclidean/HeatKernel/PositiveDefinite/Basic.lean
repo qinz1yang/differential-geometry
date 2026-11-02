@@ -123,7 +123,7 @@ theorem spdSqrt_det (A : Matrix n n ℝ) (hA : A.PosDef) :
     _ = (CFC.sqrt A).det := by rw [hlin, LinearMap.toMatrix_toLin]
     _ = Real.sqrt A.det := by simpa using hA.posSemidef.det_sqrt
 
-theorem gaussSPD_int (A : Matrix n n ℝ) (hA : A.PosDef) :
+theorem gaussianIntegral_posDef (A : Matrix n n ℝ) (hA : A.PosDef) :
     ∫ x : EuclideanSpace ℝ n,
         Real.exp (-inner ℝ x (matrixCLM A x)) =
       (Real.sqrt A.det)⁻¹ *

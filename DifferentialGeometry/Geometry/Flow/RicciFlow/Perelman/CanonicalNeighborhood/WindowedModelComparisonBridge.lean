@@ -20,45 +20,45 @@ theorem modelDepth_pos {eps : ℝ} (heps : 0 < eps) : 0 < modelDepth eps :=
   inv_pos.mpr heps
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ N] [IsManifold I3 1 N] [T2Space N] [SigmaCompactSpace N]
+  [IsManifold ThreeSpaceModel ∞ N] [IsManifold ThreeSpaceModel 1 N] [T2Space N] [SigmaCompactSpace N]
 
 structure MetricComparisonOn.SourcePastExtension {eps : ℝ}
-    {h : ℝ → SmoothRiemannianMetric I3 N} {ghat : ℝ → SmoothRiemannianMetric I3 M}
-    {F : PartialDiffeomorph I3 I3 N M ∞}
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {ghat : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞}
     {U : Set N} {times : Set ℝ} {order : ℕ}
     (C : MetricComparisonOn h ghat (F : N → M) U times order eps) : Prop where
-  pullback_eq_source : ∀ s, ∀ y ∈ F.source, ∀ v : Fin 2 → TangentSpace I3 y,
+  pullback_eq_source : ∀ s, ∀ y ∈ F.source, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
     C.pullback s y v = (ghat s).inner (F y)
-      (mfderiv I3 I3 (F : N → M) y (v 0)) (mfderiv I3 I3 (F : N → M) y (v 1))
-  jet_succ_past : ∀ b s, s ≤ 0 → ∀ y : N, ∀ v : Fin 2 → TangentSpace I3 y,
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (F : N → M) y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : N → M) y (v 1))
+  jet_succ_past : ∀ b s, s ≤ 0 → ∀ y : N, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
     C.jet (b + 1) s y v = derivWithin (fun a => C.jet b a y v) (Set.Iic 0) s
-  jet_succ_future : ∀ b s, 0 < s → ∀ y : N, ∀ v : Fin 2 → TangentSpace I3 y,
+  jet_succ_future : ∀ b s, 0 < s → ∀ y : N, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
     C.jet (b + 1) s y v = derivWithin (fun a => C.jet b a y v) (Set.Iic 0) s
 
 def ModelComparison.pastDifferentiableOnWindow {eps : ℝ}
-    {h : ℝ → SmoothRiemannianMetric I3 N} {ghat : ℝ → SmoothRiemannianMetric I3 M}
-    {p : N} {x : M} {F : PartialDiffeomorph I3 I3 N M ∞}
-    (C : ModelComparison (I := I3) eps h ghat p x F) : Prop :=
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {ghat : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {p : N} {x : M} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞}
+    (C : ModelComparison (I := ThreeSpaceModel) eps h ghat p x F) : Prop :=
   ∀ (b : ℕ) (y : N),
-    y ∈ riemannianClosedBallOf (I := I3) (h 0) p (modelRadius eps) →
-      ∀ v : Fin 2 → TangentSpace I3 y,
+    y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps) →
+      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
       DifferentiableWithinAt ℝ (fun a => C.jet b a y v) (Set.Iic 0) (-(modelDepth eps))
 
 def ModelComparison.toMetricComparisonOn {eps : ℝ}
-    {h : ℝ → SmoothRiemannianMetric I3 N} {ghat : ℝ → SmoothRiemannianMetric I3 M}
-    {p : N} {x : M} {F : PartialDiffeomorph I3 I3 N M ∞}
-    (C : ModelComparison (I := I3) eps h ghat p x F) (heps : 0 < eps)
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {ghat : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {p : N} {x : M} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞}
+    (C : ModelComparison (I := ThreeSpaceModel) eps h ghat p x F) (heps : 0 < eps)
     (hext : ModelComparison.pastDifferentiableOnWindow C) :
     MetricComparisonOn h ghat (F : N → M)
-      (riemannianClosedBallOf (I := I3) (h 0) p (modelRadius eps))
+      (riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps))
       (Set.Icc (-(modelDepth eps)) 0) (modelOrder eps) eps where
   pullback := C.pullback
   pullback_eq := fun s y hy v =>
     C.pullback_apply s y
       (C.buffered_ball_subset
-        (riemannianClosedBallOf_mono (I := I3) (h 0) p (by linarith) hy)) v
+        (riemannianClosedBallOf_mono (I := ThreeSpaceModel) (h 0) p (by linarith) hy)) v
   jet := C.jet
   jet_zero := C.jet_zero
   jet_succ := fun b s hs y hy v =>
@@ -69,16 +69,16 @@ def ModelComparison.toMetricComparisonOn {eps : ℝ}
   close := C.cm_close
 
 def MetricComparisonOn.toModelComparison {eps : ℝ}
-    {h : ℝ → SmoothRiemannianMetric I3 N} {ghat : ℝ → SmoothRiemannianMetric I3 M}
-    {p : N} {x : M} {F : PartialDiffeomorph I3 I3 N M ∞}
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {ghat : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {p : N} {x : M} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞}
     (C : MetricComparisonOn h ghat (F : N → M)
-      (riemannianClosedBallOf (I := I3) (h 0) p (modelRadius eps))
+      (riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps))
       (Set.Icc (-(modelDepth eps)) 0) (modelOrder eps) eps)
     (hext : C.SourcePastExtension)
-    (hball : riemannianClosedBallOf (I := I3) (h 0) p (modelRadius eps + 1) ⊆ F.source)
+    (hball : riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps + 1) ⊆ F.source)
     (hbase : F p = x)
-    (hcap : riemannianBallOf (I := I3) (ghat 0) x (modelRadius eps - 1) ⊆ F '' F.source) :
-    ModelComparison (I := I3) eps h ghat p x F :=
+    (hcap : riemannianBallOf (I := ThreeSpaceModel) (ghat 0) x (modelRadius eps - 1) ⊆ F '' F.source) :
+    ModelComparison (I := ThreeSpaceModel) eps h ghat p x F :=
   { buffered_ball_subset := hball
     base_map := hbase
     pullback := C.pullback
@@ -95,40 +95,40 @@ def MetricComparisonOn.toModelComparison {eps : ℝ}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem MetricComparisonOn.toModelComparison_pullback {eps : ℝ}
-    {h : ℝ → SmoothRiemannianMetric I3 N} {ghat : ℝ → SmoothRiemannianMetric I3 M}
-    {p : N} {x : M} {F : PartialDiffeomorph I3 I3 N M ∞}
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {ghat : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {p : N} {x : M} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞}
     (C : MetricComparisonOn h ghat (F : N → M)
-      (riemannianClosedBallOf (I := I3) (h 0) p (modelRadius eps))
+      (riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps))
       (Set.Icc (-(modelDepth eps)) 0) (modelOrder eps) eps)
     (hext : C.SourcePastExtension)
-    (hball : riemannianClosedBallOf (I := I3) (h 0) p (modelRadius eps + 1) ⊆ F.source)
+    (hball : riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps + 1) ⊆ F.source)
     (hbase : F p = x)
-    (hcap : riemannianBallOf (I := I3) (ghat 0) x (modelRadius eps - 1) ⊆ F '' F.source) :
+    (hcap : riemannianBallOf (I := ThreeSpaceModel) (ghat 0) x (modelRadius eps - 1) ⊆ F '' F.source) :
     (C.toModelComparison hext hball hbase hcap).pullback = C.pullback :=
   rfl
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem MetricComparisonOn.toModelComparison_jet {eps : ℝ}
-    {h : ℝ → SmoothRiemannianMetric I3 N} {ghat : ℝ → SmoothRiemannianMetric I3 M}
-    {p : N} {x : M} {F : PartialDiffeomorph I3 I3 N M ∞}
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {ghat : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {p : N} {x : M} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞}
     (C : MetricComparisonOn h ghat (F : N → M)
-      (riemannianClosedBallOf (I := I3) (h 0) p (modelRadius eps))
+      (riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps))
       (Set.Icc (-(modelDepth eps)) 0) (modelOrder eps) eps)
     (hext : C.SourcePastExtension)
-    (hball : riemannianClosedBallOf (I := I3) (h 0) p (modelRadius eps + 1) ⊆ F.source)
+    (hball : riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps + 1) ⊆ F.source)
     (hbase : F p = x)
-    (hcap : riemannianBallOf (I := I3) (ghat 0) x (modelRadius eps - 1) ⊆ F '' F.source) :
+    (hcap : riemannianBallOf (I := ThreeSpaceModel) (ghat 0) x (modelRadius eps - 1) ⊆ F '' F.source) :
     (C.toModelComparison hext hball hbase hcap).jet = C.jet :=
   rfl
 
-def modelComparisonRefl (g : ℝ → SmoothRiemannianMetric I3 M) (p : M) {eps : ℝ}
-    (heps : 0 < eps) [IsManifold I3 1 M] :
-    ModelComparison (I := I3) eps g g p p (PartialDiffeomorph.refl (I := I3) M) := by
-  have hfun : (↑(PartialDiffeomorph.refl (I := I3) M) : M → M) = id := by funext w; rfl
-  let C : MetricComparisonOn g g (↑(PartialDiffeomorph.refl (I := I3) M) : M → M)
-      (riemannianClosedBallOf (I := I3) (g 0) p (modelRadius eps))
+def modelComparisonRefl (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (p : M) {eps : ℝ}
+    (heps : 0 < eps) [IsManifold ThreeSpaceModel 1 M] :
+    ModelComparison (I := ThreeSpaceModel) eps g g p p (PartialDiffeomorph.refl (I := ThreeSpaceModel) M) := by
+  have hfun : (↑(PartialDiffeomorph.refl (I := ThreeSpaceModel) M) : M → M) = id := by funext w; rfl
+  let C : MetricComparisonOn g g (↑(PartialDiffeomorph.refl (I := ThreeSpaceModel) M) : M → M)
+      (riemannianClosedBallOf (I := ThreeSpaceModel) (g 0) p (modelRadius eps))
       (Set.Icc (-(modelDepth eps)) 0) (modelOrder eps) eps :=
-    { pullback := fun s => metricTensorField (I := I3) (g s)
+    { pullback := fun s => metricTensorField (I := ThreeSpaceModel) (g s)
       pullback_eq := by
         intro s y hy v
         rw [metricTensorField_apply, hfun, mfderiv_id]

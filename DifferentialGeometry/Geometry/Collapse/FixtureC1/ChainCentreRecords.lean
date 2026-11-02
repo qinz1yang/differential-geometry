@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageCloud
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageSlot
 import DifferentialGeometry.Geometry.Fibration.StageChainBases
-import DifferentialGeometry.Geometry.Fibration.StageChainEGaf0405
-import DifferentialGeometry.Geometry.Fibration.StageChainEGaf05Circle
+import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
+import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
 import DifferentialGeometry.Geometry.Fibration.StageChainEJA
-import DifferentialGeometry.Geometry.Fibration.StageChainFc30
+import DifferentialGeometry.Geometry.Fibration.SmoothCutoffTubes
 
 set_option autoImplicit false
 
@@ -30,32 +30,32 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem circle_centre_records (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hS : 0 < S 0)
+theorem circle_centre_records (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (hS : 0 < S 0)
     {j : X} (hj : j ∈ P.circle.centres) (h0 : cgpCircleCoord P.toLocalChartFamily j hj j = 0) :
     P.circle.cutoff j j = 1 ∧ j ∈ ball j (200 * ρ j) ∧
     ‖cgpCoord P.toLocalChartFamily P.zero (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩) j‖ < 5 ∧
     cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) j ∈
       gafCloud P.toLocalChartFamily P.zero 0 ∧
-    (∃ O, C.toChain.slot 0 = Gaf02StageSlot.active O) ∧
-    blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (∃ O, C.toChain.slot 0 = StageSlot.active O) ∧
+    blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))
         ((C.toChain.slot 0).map (cgpProjMap P.toLocalChartFamily P.zero
           (gafStageTags P.toLocalChartFamily P.zero 0) j)) = ρ j ∧
-    gafCircleMarker P.toLocalChartPackets ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩
+    gafCircleMarker P.toLocalChartAtlas ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩
         (C.toChain.g₁ j) = ρ j ∧
-    gafCircleMarker P.toLocalChartPackets ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩
+    gafCircleMarker P.toLocalChartAtlas ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩
         (C.toChain.E j) = ρ j ∧
-    markerLocalitySourceCutoff lc87EdgeTransition (fun i => ρ i.1)
-        (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)
+    markerLocalitySourceCutoff edgeTransition (fun i => ρ i.1)
+        (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
         (cgpGlobalMap P.toLocalChartFamily P.zero j) = 1 ∧
-    Nonempty (Gaf02Bases C.toChain C.rough) ∧
+    Nonempty (StageBases C.toChain C.rough) ∧
     ∀ w ∈ C.toChain.circlePatch ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩,
-      gafCircleMarker P.toLocalChartPackets ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ w = ρ j := by
+      gafCircleMarker P.toLocalChartAtlas ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ w = ρ j := by
   let i : P.toLocalChartFamily.circle.finite_centres.toFinset :=
     ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩
   have hρj := hρ j
@@ -75,8 +75,8 @@ theorem circle_centre_records (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hS 
     norm_num)
   have hy : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) j ∈
       gafCloud P.toLocalChartFamily P.zero 0 := ⟨j, hcore.1, rfl⟩
-  have h04 := (C.toGaf02ChainE.first i hball hη7).2
-  have h05 := C.toGaf02ChainE.circle_marker_and_chart i
+  have h04 := (C.toStageChainWithPlanes.first i hball hη7).2
+  have h05 := C.toStageChainWithPlanes.circle_marker_and_chart i
   have hmarkers := h05.2.2.2 j hball hη6
   have h30 := C.toChain.row_chain |>.1.2.2.1
   refine ⟨P.circle.plateau j hj j (mem_ball_self (by positivity)), hball, hη5,
@@ -85,8 +85,8 @@ theorem circle_centre_records (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hS 
         (gafStageTags P.toLocalChartFamily P.zero 0) j))
       positivity)), hmarkers.1, hmarkers.2,
     h30 j ⟨i, hball, hη6⟩,
-    ⟨C.toGaf02ChainE.bases⟩, h05.1⟩
+    ⟨C.toStageChainWithPlanes.bases⟩, h05.1⟩
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

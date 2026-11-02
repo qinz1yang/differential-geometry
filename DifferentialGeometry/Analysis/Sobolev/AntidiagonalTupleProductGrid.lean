@@ -93,30 +93,30 @@ lemma single_factor_mul_antidiagonalTupleGrid_le
   rw [Finset.mem_range]
   omega
 
-noncomputable def recGridCS (A : ℝ) (B : ℕ → ℝ) : ℕ → ℝ × ℝ
+noncomputable def antidiagonalTupleGridCoefficientSum (A : ℝ) (B : ℕ → ℝ) : ℕ → ℝ × ℝ
   | 0 => (A, A)
-  | (n + 1) => let p := recGridCS A B n; (B n * p.2, p.2 + B n * p.2)
+  | (n + 1) => let p := Combinatorics.antidiagonalTupleGridCoefficientSum A B n; (B n * p.2, p.2 + B n * p.2)
 
-lemma recGridCS_snd_eq (A : ℝ) (B : ℕ → ℝ) :
-    ∀ i, (recGridCS A B i).2 = ∑ k ∈ Finset.range (i + 1), (recGridCS A B k).1 := by
+lemma antidiagonalTupleGridCoefficientSum_snd_eq (A : ℝ) (B : ℕ → ℝ) :
+    ∀ i, (antidiagonalTupleGridCoefficientSum A B i).2 = ∑ k ∈ Finset.range (i + 1), (antidiagonalTupleGridCoefficientSum A B k).1 := by
   intro i
   induction i with
   | zero => rw [Finset.sum_range_one]; rfl
   | succ n ih =>
     rw [Finset.sum_range_succ, ← ih]
-    change (recGridCS A B n).2 + B n * (recGridCS A B n).2 =
-      (recGridCS A B n).2 + (recGridCS A B (n + 1)).1
-    rw [recGridCS]
+    change (antidiagonalTupleGridCoefficientSum A B n).2 + B n * (antidiagonalTupleGridCoefficientSum A B n).2 =
+      (antidiagonalTupleGridCoefficientSum A B n).2 + (antidiagonalTupleGridCoefficientSum A B (n + 1)).1
+    rw [antidiagonalTupleGridCoefficientSum]
 
-lemma recGridCS_nonneg (A : ℝ) (B : ℕ → ℝ) (hA : 0 ≤ A) (hB : ∀ m, 0 ≤ B m) :
-    ∀ i, 0 ≤ (recGridCS A B i).1 ∧ 0 ≤ (recGridCS A B i).2 := by
+lemma antidiagonalTupleGridCoefficientSum_nonneg (A : ℝ) (B : ℕ → ℝ) (hA : 0 ≤ A) (hB : ∀ m, 0 ≤ B m) :
+    ∀ i, 0 ≤ (antidiagonalTupleGridCoefficientSum A B i).1 ∧ 0 ≤ (antidiagonalTupleGridCoefficientSum A B i).2 := by
   intro i
   induction i with
   | zero => exact ⟨hA, hA⟩
   | succ n ih =>
     refine ⟨?_, ?_⟩ <;>
       · show 0 ≤ _
-        rw [recGridCS]
+        rw [antidiagonalTupleGridCoefficientSum]
         first
         | exact mul_nonneg (hB n) ih.2
         | exact add_nonneg ih.2 (mul_nonneg (hB n) ih.2)
@@ -127,45 +127,45 @@ theorem antidiagonalTupleGrid_convolution_bound
     (hbase : a 0 ≤ A)
     (hstep : ∀ m, a (m + 1) ≤
       B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k) :
-    ∀ i, a i ≤ (recGridCS A B i).1 * antidiagonalTupleGrid b i := by
+    ∀ i, a i ≤ (antidiagonalTupleGridCoefficientSum A B i).1 * antidiagonalTupleGrid b i := by
   intro i
   induction i using Nat.strong_induction_on with
   | _ i ih =>
     match i with
     | 0 =>
       rw [antidiagonalTupleGrid_zero, mul_one]
-      change a 0 ≤ (recGridCS A B 0).1
-      rw [recGridCS]; exact hbase
+      change a 0 ≤ (antidiagonalTupleGridCoefficientSum A B 0).1
+      rw [antidiagonalTupleGridCoefficientSum]; exact hbase
     | (m + 1) =>
       refine (hstep m).trans ?_
       have hkey : ∀ k ∈ Finset.range (m + 1),
           b ((m - k) + 1) * a k ≤
-            (recGridCS A B k).1 * antidiagonalTupleGrid b (m + 1) := by
+            (antidiagonalTupleGridCoefficientSum A B k).1 * antidiagonalTupleGrid b (m + 1) := by
         intro k hk
         rw [Finset.mem_range] at hk
-        have hIH : a k ≤ (recGridCS A B k).1 * antidiagonalTupleGrid b k := ih k (by omega)
-        have hCk_nn : 0 ≤ (recGridCS A B k).1 := (recGridCS_nonneg A B hA hB k).1
+        have hIH : a k ≤ (antidiagonalTupleGridCoefficientSum A B k).1 * antidiagonalTupleGrid b k := ih k (by omega)
+        have hCk_nn : 0 ≤ (antidiagonalTupleGridCoefficientSum A B k).1 := (antidiagonalTupleGridCoefficientSum_nonneg A B hA hB k).1
         calc b ((m - k) + 1) * a k
-            ≤ b ((m - k) + 1) * ((recGridCS A B k).1 * antidiagonalTupleGrid b k) :=
+            ≤ b ((m - k) + 1) * ((antidiagonalTupleGridCoefficientSum A B k).1 * antidiagonalTupleGrid b k) :=
               mul_le_mul_of_nonneg_left hIH (hb _)
-          _ = (recGridCS A B k).1 * (b ((m - k) + 1) * antidiagonalTupleGrid b k) := by ring
-          _ ≤ (recGridCS A B k).1 *
+          _ = (antidiagonalTupleGridCoefficientSum A B k).1 * (b ((m - k) + 1) * antidiagonalTupleGrid b k) := by ring
+          _ ≤ (antidiagonalTupleGridCoefficientSum A B k).1 *
                 antidiagonalTupleGrid b (k + ((m - k) + 1)) :=
               mul_le_mul_of_nonneg_left
                 (single_factor_mul_antidiagonalTupleGrid_le b hb k ((m - k) + 1)
                   (by omega)) hCk_nn
-          _ = (recGridCS A B k).1 * antidiagonalTupleGrid b (m + 1) := by
+          _ = (antidiagonalTupleGridCoefficientSum A B k).1 * antidiagonalTupleGrid b (m + 1) := by
               rw [show k + ((m - k) + 1) = m + 1 from by omega]
       calc B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k
           ≤ B m * ∑ k ∈ Finset.range (m + 1),
-              (recGridCS A B k).1 * antidiagonalTupleGrid b (m + 1) :=
+              (antidiagonalTupleGridCoefficientSum A B k).1 * antidiagonalTupleGrid b (m + 1) :=
             mul_le_mul_of_nonneg_left (Finset.sum_le_sum hkey) (hB m)
-        _ = B m * ((∑ k ∈ Finset.range (m + 1), (recGridCS A B k).1) *
+        _ = B m * ((∑ k ∈ Finset.range (m + 1), (antidiagonalTupleGridCoefficientSum A B k).1) *
               antidiagonalTupleGrid b (m + 1)) := by rw [← Finset.sum_mul]
-        _ = (recGridCS A B (m + 1)).1 * antidiagonalTupleGrid b (m + 1) := by
-            rw [← recGridCS_snd_eq A B m]
-            show B m * ((recGridCS A B m).2 * antidiagonalTupleGrid b (m + 1)) = _
-            rw [recGridCS]; ring
+        _ = (antidiagonalTupleGridCoefficientSum A B (m + 1)).1 * antidiagonalTupleGrid b (m + 1) := by
+            rw [← antidiagonalTupleGridCoefficientSum_snd_eq A B m]
+            show B m * ((antidiagonalTupleGridCoefficientSum A B m).2 * antidiagonalTupleGrid b (m + 1)) = _
+            rw [antidiagonalTupleGridCoefficientSum]; ring
 
 theorem antidiagonalTupleGrid_convolution_closure
     (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (a : ℕ → ℝ)
@@ -174,7 +174,7 @@ theorem antidiagonalTupleGrid_convolution_closure
     (hstep : ∀ m, a (m + 1) ≤
       B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧ ∀ i, a i ≤ C i * antidiagonalTupleGrid b i :=
-  ⟨fun i => (recGridCS A B i).1, fun i => (recGridCS_nonneg A B hA hB i).1,
+  ⟨fun i => (antidiagonalTupleGridCoefficientSum A B i).1, fun i => (antidiagonalTupleGridCoefficientSum_nonneg A B hA hB i).1,
     antidiagonalTupleGrid_convolution_bound b hb a A hA B hB hbase hstep⟩
 
 noncomputable def antidiagonalTupleGridCount (i : ℕ) : ℝ :=

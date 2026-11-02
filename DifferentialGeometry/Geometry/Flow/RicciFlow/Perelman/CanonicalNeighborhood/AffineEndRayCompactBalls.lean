@@ -87,7 +87,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem NormalizedSequence.basepoint_distance_and_compact_ball_on_affine_endRay
     {eps kappa sigma : ℝ} {pinching : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma pinching)
-    (Q : PointedRiemannianManifold.{u, 0, 0} I3) (hconnected : ConnectedSpace Q.M)
+    (Q : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (hconnected : ConnectedSpace Q.M)
     (chi : ℕ → ℕ) (F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) Q chi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -102,11 +102,11 @@ theorem NormalizedSequence.basepoint_distance_and_compact_ball_on_affine_endRay
     (hlen : Tendsto length atTop (𝓝 L))
     (htail : Tendsto (fun i => length i - start i) atTop (𝓝 ell)) :
     letI := hconnected
-    letI : RiemannianBundle (fun x : Q.M => TangentSpace I3 x) := Q.riemBundle
-    letI : IsContinuousRiemannianBundle ThreeSpace (fun x : Q.M => TangentSpace I3 x) := Q.riemBundle_cont
-    letI : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace I3 Q.M
+    letI : RiemannianBundle (fun x : Q.M => TangentSpace ThreeSpaceModel x) := Q.riemBundle
+    letI : IsContinuousRiemannianBundle ThreeSpace (fun x : Q.M => TangentSpace ThreeSpaceModel x) := Q.riemBundle_cont
+    letI : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace ThreeSpaceModel Q.M
     letI : T3Space Q.M := inferInstance
-    letI : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I3)
+    letI : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := ThreeSpaceModel)
     ∀ (E : UniformSpace.Completion Q.M) (ray : EndRay E), ray.length = ell →
       (∀ r : ℝ, r < ell → TendstoUniformlyOn
         (fun i (s : Ico 0 ell) => (F.partialDiffeomorph i).symm
@@ -117,11 +117,11 @@ theorem NormalizedSequence.basepoint_distance_and_compact_ball_on_affine_endRay
         ∀ r : ℝ, r < s → IsCompact (riemannianClosedBallOf Q.metric (ray.point s) r) := by
   intro E ray hray huniform s hs
   let : ConnectedSpace Q.M := hconnected
-  let : RiemannianBundle (fun x : Q.M => TangentSpace I3 x) := Q.riemBundle
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : Q.M => TangentSpace I3 x) := Q.riemBundle_cont
-  let : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace I3 Q.M
+  let : RiemannianBundle (fun x : Q.M => TangentSpace ThreeSpaceModel x) := Q.riemBundle
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : Q.M => TangentSpace ThreeSpaceModel x) := Q.riemBundle_cont
+  let : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace ThreeSpaceModel Q.M
   let : T3Space Q.M := inferInstance
-  let : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I3)
+  let : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := ThreeSpaceModel)
   let ray' : DifferentialGeometry.Geometry.Metric.RiemannianLimit.LimitRay Q :=
     { length := ell, length_pos := by rw [← hray]; exact ray.length_pos, point := ray.point }
   have hray' : DifferentialGeometry.Geometry.Metric.RiemannianLimit.IsLimitRay

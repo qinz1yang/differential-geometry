@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1WSideBallSign
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckDeterminant
 
 set_option autoImplicit false
 

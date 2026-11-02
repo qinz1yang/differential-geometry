@@ -188,8 +188,8 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
     (hS i x).trans (by nlinarith [hS_nn i, hG_one])
   rw [lieCorrectionZeroTr, riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
     (I := I) (M := M) g₀ (p + 2) p
-      (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ p) σ i x]
-  rw [show lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ p =
+      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ p) σ i x]
+  rw [show lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ p =
       pureTrace (I := I) (M := M) g₀ g₁ p from rfl]
   rw [pureTrace_split (I := I) (M := M) g₀ g₁ p,
     iteratedCovGrad_add, SmoothCcTensor.toSection_add]

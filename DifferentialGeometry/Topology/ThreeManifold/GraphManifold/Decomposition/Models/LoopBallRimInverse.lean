@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1WSideCapChart
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CapChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
 
 set_option autoImplicit false

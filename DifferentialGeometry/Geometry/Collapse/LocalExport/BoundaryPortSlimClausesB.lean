@@ -97,7 +97,7 @@ theorem slim_small_block (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ *
     ∀ (a : S.SlimIdx) (sgn c : W.pieceInterior ⊤ → ℝ)
       (Φ : ℝ → BlockSpace (fun _ : S.IntTag => ℝ²)),
       (∀ j w, Φ w (.inl j) = 0) → (∀ j w, Φ w (.inr (.inr (.inl j))) = 0) →
-      (∀ j w, Φ w (.inr (.inl j)) = slimModelBlock S.family.toLocalPacketsOnB a sgn c j w) →
+      (∀ j w, Φ w (.inr (.inl j)) = slimModelBlock S.family.toLocalChartFamilyWithEdgeFamilyOn a sgn c j w) →
       ∀ m : S.MarkerIdx, S.rho (S.markerCentre m) ≤ 99 / 100 * S.rho a.1 → ∀ u : ℝ,
         Φ u (S.markerTag m) = 0 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -107,7 +107,7 @@ theorem slim_small_block (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ *
   · exact hcirc j u
   · change Φ u (.inr (.inl j)) = 0
     rw [hslim j u]
-    exact sgpSlimModelBlock_eq_zero_of_small S.family.toLocalPacketsOnB hΔ hΛ hΛΔ a sgn c j hm u
+    exact sgpSlimModelBlock_eq_zero_of_small S.family.toLocalChartFamilyWithEdgeFamilyOn hΔ hΛ hΛΔ a sgn c j hm u
   · exact hedge j u
 
 theorem slim_pp_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
@@ -117,7 +117,7 @@ theorem slim_pp_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ *
     ∀ (a : S.SlimIdx) (sgn c : W.pieceInterior ⊤ → ℝ)
       (Φ : ℝ → BlockSpace (fun _ : S.IntTag => ℝ²)),
       (∀ j w, Φ w (.inl j) = 0) → (∀ j w, Φ w (.inr (.inr (.inl j))) = 0) →
-      (∀ j w, Φ w (.inr (.inl j)) = slimModelBlock S.family.toLocalPacketsOnB a sgn c j w) →
+      (∀ j w, Φ w (.inr (.inl j)) = slimModelBlock S.family.toLocalChartFamilyWithEdgeFamilyOn a sgn c j w) →
       ∀ {p₀ q : W.pieceInterior ⊤},
       dist p₀ a.1 < 1000000 * Δ * S.rho a.1 → |S.slimEta a.1 p₀| ≤ 8 * (100000 * Δ) →
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) =
@@ -172,8 +172,8 @@ theorem slim_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       |S.slimEta i.1 p| ≤ 7 * (100000 * Δ) →
       ∀ (a : S.SlimIdx) (sgn c : W.pieceInterior ⊤ → ℝ)
         (Φ : ℝ → BlockSpace (fun _ : S.IntTag => ℝ²)), Differentiable ℝ Φ →
-      (∀ w, Φ w (.inr (.inl i)) = slimModelBlock S.family.toLocalPacketsOnB a sgn c i w) →
-      ∀ {q ry rx : W.pieceInterior ⊤} {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)},
+      (∀ w, Φ w (.inr (.inl i)) = slimModelBlock S.family.toLocalChartFamilyWithEdgeFamilyOn a sgn c i w) →
+      ∀ {q ry rx : W.pieceInterior ⊤} {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)},
       dist q a.1 < 1000000 * Δ * S.rho a.1 → |S.slimEta a.1 q| ≤ 7 * (100000 * Δ) →
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = y →
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap ry.val) = y →
@@ -249,7 +249,7 @@ theorem slim_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       rw [ite_eq_left hia]
       rfl
     exact snd_fderiv_eq_zero_of_const Φ _ 1 hc _ v
-  · by_cases hS : i.1 ∈ slimList (S.family.toLocalPacketsOnB).slim a.1
+  · by_cases hS : i.1 ∈ slimList (S.family.toLocalChartFamilyWithEdgeFamilyOn).slim a.1
     · have hmt : ∀ w, Φ w (.inr (.inl i)) = sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ)
           (S.rho i.1 / S.rho a.1) (sgn i.1 * w + c i.1)) := fun w => by
         rw [hslim w]
@@ -288,7 +288,7 @@ theorem interiorMapOn_zero_eq_zero (hT : 0 < T) (he : e < 1 / 40) (k : S.ZeroIdx
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   have h := congrArg (fun F => F q (S.zeroTag k)) S.interiorMapOn_eq_cgpGlobalMap
-  exact h.trans (zero_block_eq_zero_of_twenty_radius_lt S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he
+  exact h.trans (zero_block_eq_zero_of_twenty_radius_lt S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hT he
     k hρq)
 
 theorem not_sgpZeroMeets (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T)
@@ -307,7 +307,7 @@ theorem not_sgpZeroMeets (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 10000
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   rintro ⟨z, hz, hza⟩
-  have h1 := rho_le_zero_radius_ratio_of_cutoff_tsupport S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he
+  have h1 := rho_le_zero_radius_ratio_of_cutoff_tsupport S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hT he
     ((Set.Finite.mem_toFinset _).mp k.2) hz
   have hk : Λ * (95 / 100 * (1000000 * Δ)) ≤ 1 / 4 := by linarith only [hΛΔ]
   have h2 := (scale_mem_of_dist_lt (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
@@ -333,8 +333,8 @@ theorem slim_zero_block_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       ∀ (a : S.SlimIdx) (zsgn zc : W.pieceInterior ⊤ → ℝ)
         (Φ : ℝ → BlockSpace (fun _ : S.IntTag => ℝ²)),
       (∀ w, Φ w (S.zeroTag k) =
-        slimZeroModelBlock S.family.toLocalPacketsOnB S.family.zero a zsgn zc k w) →
-      ∀ {q ry rx : W.pieceInterior ⊤} {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)},
+        slimZeroModelBlock S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a zsgn zc k w) →
+      ∀ {q ry rx : W.pieceInterior ⊤} {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)},
       dist q a.1 < 1000000 * Δ * S.rho a.1 → |S.slimEta a.1 q| ≤ 7 * (100000 * Δ) →
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = y →
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap ry.val) = y →

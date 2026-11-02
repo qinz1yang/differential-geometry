@@ -50,7 +50,7 @@ def WindowedModelWitness.ofComponentTimeShift
     (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
     WindowedModelWitness eps kappa G.flow x.val (t + a) := by
   let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-    (I := I3) (P.componentOpen c) ⟨x⟩
+    (I := ThreeSpaceModel) (P.componentOpen c) ⟨x⟩
   let F := W.embedding.trans j
   have hsc : (G.componentTimeShift c).scalar t x = G.flow.scalar (t + a) x.val :=
     G.componentTimeShift_scalar c t x
@@ -106,9 +106,9 @@ def WindowedModelWitness.ofComponentTimeShift
   · exact congrArg Subtype.val W.base_map
   · intro v y hy V
     rw [W.comparison.pullback_eq v y hy V, hmetric]
-    have hder : mfderiv I3 I3 (F : W.model.M → P.Carrier) y =
-        (mfderiv I3 I3 (Subtype.val : P.componentOpen c → P.Carrier) (W.embedding y)).comp
-          (mfderiv I3 I3 W.embedding y) :=
+    have hder : mfderiv ThreeSpaceModel ThreeSpaceModel (F : W.model.M → P.Carrier) y =
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : P.componentOpen c → P.Carrier) (W.embedding y)).comp
+          (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y) :=
       mfderiv_comp y (hasMFDerivAt_subtype_val (P.componentOpen c) (W.embedding y)).mdifferentiableAt
         (W.embedding.mdifferentiableAt (by decide) (hball hy))
     rw [hder]
@@ -139,7 +139,7 @@ theorem WindowedModelWitness.ofComponentTimeShift_embedding
     (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
     W.ofComponentTimeShift.embedding = W.embedding.trans
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-        (I := I3) (P.componentOpen c) ⟨x⟩) := rfl
+        (I := ThreeSpaceModel) (P.componentOpen c) ⟨x⟩) := rfl
 
 theorem WindowedModelWitness.ofComponentTimeShift_source
     (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.RestrictionDistance
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConfinedMorreyR7E
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLipschitzR7E
-import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConfinedMorreyDisk
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLipschitz
+import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
 
 set_option autoImplicit false
 noncomputable section

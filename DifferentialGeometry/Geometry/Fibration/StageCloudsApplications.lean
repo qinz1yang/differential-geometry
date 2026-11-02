@@ -59,22 +59,22 @@ theorem exists_smoothing_of_stage_cloud (Kj : ℕ) :
             εr e T V vs ζ Λz),
           0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
           1000000 * Δ * Λ < 1 / 100000 →
-          ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+          ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
           (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
             cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
               (sel x) = x) →
           ∀ sg : ℝ, 0 < sg → sg ≤ Ξ st Γ / 640 →
-          ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+          ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
             Module.finrank ℝ (plane x) = gafStageDim st) →
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
             hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
                 ball x (sg * ρ (sel x) / Γ))
               ((AffineSubspace.mk' x (plane x) :
-                  Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                 ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) →
-          ∃ W : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+          ∃ W : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
             W ⊆ ⋃ q ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
               ball q (Ξ st Γ * (sg * ρ (sel q))) ∧
             ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
@@ -101,8 +101,8 @@ theorem exists_smoothing_of_stage_cloud (Kj : ℕ) :
       norm_num
     linarith
   obtain ⟨hST, htb, ⟨rmin, R, hrmin, hlo, hhi⟩, hmcb⟩ :=
-    stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞ hsg hmo
-  have happ := hmain' (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    stage_inputs P.toLocalChartAtlas hΛ hΔ hμ hτ he hLΛ st sel hsel hΞ hsg hmo
+  have happ := hmain' (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
     hST htb (fun x => sg * ρ (sel x)) plane hdim rmin R Γ hrmin hlo hhi hΓ hΓδ hmcb hcloud
   obtain ⟨I, hI, -, -, -, -, hrest⟩ := happ

@@ -30,22 +30,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
 
 local instance instMetricNZ_SRF
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNZ_SRF
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCZ_SRF
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 theorem zero_radial_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) :
@@ -55,7 +55,7 @@ theorem zero_radial_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
-      (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+      (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
         T V ζ Λz),
       0 ≤ Λ → 1 ≤ Δ → 1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ → γ ≤ γ₀ → β 1 ≤ η₁ → 0 < ζ →
@@ -72,9 +72,9 @@ theorem zero_radial_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν
               ScaledGeodesicReaches g hmetric x w₀ y ∧
               397 * ρ i ≤ dist x y ∧ dist x y ≤ (400 + 3 * β 2) * ρ i ∧
               ‖circleRaw
-                  P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i y -
+                  P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i y -
                 circleRaw
-                  P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x -
+                  P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i x -
                 (400 : ℝ) • ξ‖ < 2 * β 2 ∧
               x ∈ ball i (200 * ρ i) ∧ y ∈ ball i (201 * 10000 * ρ i) ∧ 201 * ρ i < dist x y ∧
               y ∈ ball i (1000 * ρ i) ∧ ρ i < dist x y ∧ ζ * dist x y < ρ i) ∧
@@ -83,7 +83,7 @@ theorem zero_radial_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν
           (∀ x, dist x i < 1000 * ρ i →
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
               A₀ (circleRaw
-                P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x)‖ <
+                P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i x)‖ <
               θ ^ 2 / 2000) ∧
           ∀ x ∈ ball i (10 * ρ i),
             ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
@@ -113,7 +113,7 @@ theorem zero_edge_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3)
-        (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz oM),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
@@ -148,7 +148,7 @@ theorem zero_edge_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM P
     hb hs hβ1 hLmax hΛ hLΛ he hT hTz hσc hμΔ hζ0 hζθ hζL hεr i hi k hk hmeet
   obtain ⟨a₀, ha₀, hal⟩ := h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-    ζ Λz P.toLocalChartPacketsZ (hb.trans (min_le_left _ _)) hs (hβ1.trans (min_le_left _ _))
+    ζ Λz P.toLocalChartAtlasWithZeroShell (hb.trans (min_le_left _ _)) hs (hβ1.trans (min_le_left _ _))
     hLmax hΛ hLΛ he hT hTz hσc hμΔ hζ0 (hζθ) hζL hεr i hi k hk hmeet
   refine ⟨a₀, ha₀, fun x hx => ⟨hal x hx, ?_⟩⟩
   obtain ⟨hρx, hshell, htest⟩ := edgeFamily_zero_comparison P hΛ (hΔ) hLΛ he hT hTz
@@ -165,7 +165,7 @@ theorem zero_slim_comparison {Δ β₂ θ E δr : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ 
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3)
-        (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz oM),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
@@ -208,7 +208,7 @@ theorem zero_slim_comparison {Δ β₂ θ E δr : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ 
     hβ2 hβ1 hLmax hΛ hLΛ he hT hTz hσs hσθ hvs hζ hζθ hζL hεr i hi k hk hmeet
   have hθ2 : θ ^ 2 < 1 := by nlinarith
   obtain ⟨a₀, ha₀, hRA, hder, hval⟩ := h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ
-    γ δ εr e T V vs ζ Λz P.toLocalChartPacketsRVZ hβ2 (hβ1.trans (min_le_left _ _)) hLmax hΛ hLΛ
+    γ δ εr e T V vs ζ Λz P.toLocalChartAtlasWithSlimValueAndZeroShell hβ2 (hβ1.trans (min_le_left _ _)) hLmax hΛ hLΛ
     he hT hTz hσs hσθ hvs hζ hζθ hζL hεr i hi k hk hmeet
   refine ⟨a₀, ha₀, hRA, hder, hval, fun x hx => ?_⟩
   obtain ⟨hρx, hshell, htest⟩ := slimFamily_zero_comparison P hΛ hΔ hLΛ he hT hTz hδ1
@@ -223,7 +223,7 @@ theorem zero_radial_comparison_far {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) 
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
-      (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+      (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
         T V ζ Λz),
       0 ≤ Λ → 1 ≤ Δ → 1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ → γ ≤ γ₀ → β 1 ≤ η₁ → 0 < ζ →
@@ -237,7 +237,7 @@ theorem zero_radial_comparison_far {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) 
             A₀.comp (ContinuousLinearMap.adjoint A₀) = ContinuousLinearMap.id ℝ _ ∧
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
               A₀ (circleRaw
-                P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x)‖ <
+                P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i x)‖ <
               θ ^ 2 / 2000 := by
   obtain ⟨σ, hσ, hσ1, η₂, hη₂, γ₀, hγ₀, η₁, hη₁, hrow⟩ := zero_radial_comparison hθ hθ1 hν hν1
   refine ⟨σ, hσ, hσ1, η₂, hη₂, γ₀, hγ₀, η₁, hη₁, ?_⟩

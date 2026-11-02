@@ -20,37 +20,37 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace Gaf02Chain
+namespace StageChain
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-  {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
+  {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-def rowsAxis (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : X → ℝ :=
+def rowsAxis (C : StageChain P Kj Ξ Γ S eg c cw) : X → ℝ :=
   fun p => EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p))
 
-def rowsHeight (C : Gaf02Chain P Kj Ξ Γ S eg c cw) : X → ℝ :=
+def rowsHeight (C : StageChain P Kj Ξ Γ S eg c cw) : X → ℝ :=
   fun p => C.rowsAxis p / C.scale p
 
-def rowsStageMap (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (j : Fin 3) :
-    X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+def rowsStageMap (C : StageChain P Kj Ξ Γ S eg c cw) (j : Fin 3) :
+    X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
   fun p => (gafStageQ P.toLocalChartFamily P.zero j).starProjection (C.E p)
 
-end Gaf02Chain
+end StageChain
 
 structure ClosedChainRowsSource (K : ℕ) {T : ClosedStaticThresholds (earlyDataShared K)}
     (R : ClosedStaticRegister (earlyDataShared K) T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
   F : ClosedFamilyInstanceDensity K R M δ εr Λz
-  sel : Fin 3 → BlockSpace (fun _ : CGPTag F.family.toLocalChartFamily F.family.zero => ℝ²) → M.X
+  sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily F.family.zero => ℝ²) → M.X
   hsel : ∀ st, ∀ x ∈ gafCloudEnlarged F.family.toLocalChartFamily F.family.zero st,
     cgpProjMap F.family.toLocalChartFamily F.family.zero
       (gafStageTags F.family.toLocalChartFamily F.family.zero st) (sel st x) = x
-  chain : Gaf02Chain F.family.toLocalChartPackets K
+  chain : StageChain F.family.toLocalChartAtlas K
     (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig R.stage.e R.stage.c
     (stageCwAt R.stage)
   chain_sel : chain.sel = sel
@@ -62,7 +62,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
 def adj (S : ClosedChainRowsSource K R M δ εr Λz) :
-    M.X → BlockSpace (fun _ : CGPTag S.F.family.toLocalChartFamily S.F.family.zero => ℝ²) :=
+    M.X → BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamily S.F.family.zero => ℝ²) :=
   S.chain.E
 
 def scale (S : ClosedChainRowsSource K R M δ εr Λz) : M.X → ℝ :=
@@ -75,7 +75,7 @@ def height (S : ClosedChainRowsSource K R M δ εr Λz) : M.X → ℝ :=
   S.chain.rowsHeight
 
 def stageMap (S : ClosedChainRowsSource K R M δ εr Λz) (j : Fin 3) :
-    M.X → BlockSpace (fun _ : CGPTag S.F.family.toLocalChartFamily S.F.family.zero => ℝ²) :=
+    M.X → BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamily S.F.family.zero => ℝ²) :=
   S.chain.rowsStageMap j
 
 theorem height_eq (S : ClosedChainRowsSource K R M δ εr Λz) :
@@ -99,9 +99,9 @@ where
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ}
       {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-      {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
+      {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
       {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-      (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+      (C : StageChain P Kj Ξ Γ S eg c cw) :
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsAxis ∧
         ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.scale ∧
         ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsHeight := by

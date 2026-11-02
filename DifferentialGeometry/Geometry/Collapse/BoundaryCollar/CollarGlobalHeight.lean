@@ -67,9 +67,9 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
   have hband (p : CuspHalfSpace) (hp : p ∈ cuspDomain) (h2 : 2 ≤ p.2.val 0)
       (h98 : p.2.val 0 ≤ 98) := by
     obtain ⟨h0, h1, h2'⟩ := hZ p hp h2 h98
-    obtain ⟨hb1, hb2, hb3⟩ := e.bcp01b_differential_of_contract hδ hη hε.le hε1 hp h1
+    obtain ⟨hb1, hb2, hb3⟩ := e.smooth_height_differential_bounds_of_contract hδ hη hε.le hε1 hp h1
     have hz : 0 < p.2.val 0 := lt_of_lt_of_le (by norm_num) h2
-    have hH := e.bcp01b_hessian_le_of_contract hK hδ hη hε.le hε1
+    have hH := e.abs_hessian_smooth_height_le_three_halves_of_contract hK hδ hη hε.le hε1
       (by linarith only [hδ, hδ0, hε, hε1]) (by linarith only [hδ, hδ0, hε, hε1]) hp
       hz h2' (e.abs_hessian_height_le hK hδ0 (by linarith only [hδ]) hp)
     exact And.intro h0 (And.intro hb1 (And.intro hb2 (And.intro hb3 hH)))

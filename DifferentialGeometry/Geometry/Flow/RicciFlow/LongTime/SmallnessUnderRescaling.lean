@@ -17,7 +17,7 @@ theorem smallAtTn_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → �
     {hc : ∀ n, 0 < c n} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
       GeometricCutoffRecord (Ko n).toHistory i (p n))
-    (N : DifferentialGeometry.RicciFlow.LongTime.Pre841NativeData (fun n => (Ko n).toHistory))
+    (N : DifferentialGeometry.RicciFlow.LongTime.CanonicalCurvatureHypotheses (fun n => (Ko n).toHistory))
     (hnomO : ∀ n (i : Fin (Ko n).eventCount) (hi : T₀ n ≤ (Ko n).time i.succ) h,
       (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h)
     {Tn : ℕ → ℝ} (hcT : Tendsto (fun n => c n * Tn n) atTop atTop) :
@@ -49,7 +49,7 @@ theorem smallAtTn_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → �
 
 theorem deltaAtTn_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
     {hc : ∀ n, 0 < c n} {p : ℕ → CutoffParameters}
-    (N : DifferentialGeometry.RicciFlow.LongTime.Pre841NativeData (fun n => (Ko n).toHistory))
+    (N : DifferentialGeometry.RicciFlow.LongTime.CanonicalCurvatureHypotheses (fun n => (Ko n).toHistory))
     (hpδ : ∀ n, (p n).delta = N.params.delta)
     (hprc : ∀ n, (p n).recenterConstant = N.params.recenterConstant)
     {Tn : ℕ → ℝ} (hcT : Tendsto (fun n => c n * Tn n) atTop atTop) :
@@ -74,7 +74,7 @@ theorem hdistC_of_smallAtTn_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : 
     (hc : ∀ n, 0 < c n) {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
       GeometricCutoffRecord (Ko n).toHistory i (p n))
-    (N : DifferentialGeometry.RicciFlow.LongTime.Pre841NativeData (fun n => (Ko n).toHistory))
+    (N : DifferentialGeometry.RicciFlow.LongTime.CanonicalCurvatureHypotheses (fun n => (Ko n).toHistory))
     (hnomO : ∀ n (i : Fin (Ko n).eventCount) (hi : T₀ n ≤ (Ko n).time i.succ) h,
       (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h)
     (hpδ : ∀ n, (p n).delta = N.params.delta)
@@ -86,7 +86,7 @@ theorem hdistC_of_smallAtTn_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : 
       n).rescale (c n) (hc n)).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data (fun n => ((Ko n).rescale (c n) (hc n)).toHistory) σ
+    (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses (fun n => ((Ko n).rescale (c n) (hc n)).toHistory) σ
       y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) ((Ko n).rescale (c n) (hc n)).toHistory.horizon) (haT : ∀ n,
@@ -153,7 +153,7 @@ theorem hdistC_of_smallAtTn_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : 
     hroom htime hsmall hclock hRr
     (T₀ := fun n => max 1 (T₀ n / c n)) (p := fun n => (p n).rescale (c n) (hc n))
     (fun n => (Ko n).recordsKRescale (hc n) (recordsK n)) hcanK hacc hrad hord hT₀
-    (sepWK_of_smallAtTn (K := fun n => (Ko n).rescale (c n) (hc n))
+    (neck_scale_separation_of_small_at_terminal_time (K := fun n => (Ko n).rescale (c n) (hc n))
       (fun n => (Ko n).recordsKRescale (hc n) (recordsK n))
       (s := fun n => (σ n : ℝ)) (Tn := fun n => (Tn n : ℝ))
       (ρn := fun n => (N.params.rescale (c n) (hc n)).neckRadius (Tn n))

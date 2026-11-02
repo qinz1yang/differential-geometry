@@ -69,7 +69,7 @@ theorem parallelTensorNullDirection_of_terminal_null
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
     {x₁ : M}
-    (hzero : quad02 (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) v₀ = 0) :
+    (hzero : tensorQuadraticForm (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) v₀ = 0) :
     ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M,
       v₀ ∈ twoTensorLeftKernel (I := I) (M := M) (tr x x₀ (u t x)) ∧
         tr x x₀ (u t x) ∈
@@ -104,12 +104,12 @@ theorem parallelTensorNullDirection_of_terminal_null
   let A : Tensor0SSpace 2 I x₀ := tr x x₀ (u t x)
   have hA_mem : A ∈ C x₀ := by
     simpa [A, u₀] using hmem2
-  have hquad : quad02 (I := I) (M := M) A v₀ = 0 := by
+  have hquad : tensorQuadraticForm (I := I) (M := M) A v₀ = 0 := by
     simpa [A, u₀, phi] using hzero2
   have hA_symm : ∀ v w : TangentSpace I x₀,
-      eval02 (I := I) (M := M) A v w = eval02 (I := I) (M := M) A w v :=
+      tensorBilinearEval (I := I) (M := M) A v w = tensorBilinearEval (I := I) (M := M) A w v :=
     (mem_tensor02PositiveSemidefiniteCone.mp (by simpa [C] using hA_mem)).1
-  have hA_nonneg : ∀ v : TangentSpace I x₀, 0 ≤ quad02 (I := I) (M := M) A v :=
+  have hA_nonneg : ∀ v : TangentSpace I x₀, 0 ≤ tensorQuadraticForm (I := I) (M := M) A v :=
     (mem_tensor02PositiveSemidefiniteCone.mp (by simpa [C] using hA_mem)).2
   have hkernel : v₀ ∈ twoTensorLeftKernel (I := I) (M := M) A :=
     (eq_zero_iff_mem_twoTensorLeftKernel (I := I) (M := M) A hA_symm hA_nonneg).mp hquad
@@ -170,13 +170,13 @@ theorem parallelTensorNullSpace_of_terminal_null
     exact (ProperCone.mem_map_continuousLinearEquiv_iff
       (C x₁) (tr x₁ x₀) (tr x₁ x₀ (u tau x₁))).2 (by simpa using hmem_tau)
   have hA_symm : ∀ v w : TangentSpace I x₀,
-      eval02 (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) v w =
-        eval02 (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) w v :=
+      tensorBilinearEval (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) v w =
+        tensorBilinearEval (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) w v :=
     (mem_tensor02PositiveSemidefiniteCone.mp (by simpa [C] using htransported_mem)).1
   have hA_nonneg : ∀ v : TangentSpace I x₀,
-      0 ≤ quad02 (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) v :=
+      0 ≤ tensorQuadraticForm (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) v :=
     (mem_tensor02PositiveSemidefiniteCone.mp (by simpa [C] using htransported_mem)).2
-  have hzero : quad02 (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) v₀ = 0 :=
+  have hzero : tensorQuadraticForm (I := I) (M := M) (tr x₁ x₀ (u tau x₁)) v₀ = 0 :=
     (eq_zero_iff_mem_twoTensorLeftKernel (I := I) (M := M)
       (tr x₁ x₀ (u tau x₁)) hA_symm hA_nonneg).mpr hnull
   intro t ht x

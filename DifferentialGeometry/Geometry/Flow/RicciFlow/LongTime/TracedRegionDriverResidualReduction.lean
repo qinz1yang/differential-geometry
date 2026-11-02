@@ -24,7 +24,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-theorem drvResF_DT_of_ThS {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
@@ -45,7 +45,7 @@ theorem drvResF_DT_of_ThS {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
-    (hres : DrvResF_DT_ThS F q records ε C1 C2 Ctime T₀ Qt a₀) :
+    (hres : driverResidualWithTimeDerivativeAndThreshold F q records ε C1 C2 Ctime T₀ Qt a₀) :
     DrvResF F q records ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial.{u} (A := (1 : ℝ)) one_pos
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
@@ -128,7 +128,7 @@ theorem drvResF_DT_of_ThS {P : OrientedThreeStage.{u}} {g : P.Metric}
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
       -3 / (a₀ / c n) ≤ metricScalarAt ((K n).initialMetric 0) x :=
-    fun n => (F.tower.history (ind n)).hHI_rescale (hc n) (hHI0 (ind n))
+    fun n => (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (hHI0 (ind n))
   have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale (c n) (hc n)
   have hP1 := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
@@ -261,7 +261,7 @@ theorem drvResF_DT_of_ThS {P : OrientedThreeStage.{u}} {g : P.Metric}
     _, _, hr₀pos, hκ, hseed, Phi, hPhi, hpinch, κ, Phi, hκ, hPhi, fun n => a₀ / c n, hHIK, hδF',
     hscaleK', hbirthA', hpinchK0, hpinchF, hκR, hκRF, hpinchK0', hpinchF', θ₀, hθ₀, hsepρ⟩
 
-theorem drvResF_DT_Cg_of_ThS {Cg : ℝ} (hCg : 4 ≤ Cg)
+theorem driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivativeDriverResidualWithThreshold {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0}
@@ -284,8 +284,8 @@ theorem drvResF_DT_Cg_of_ThS {Cg : ℝ} (hCg : 4 ≤ Cg)
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
-    (hres : DrvResF_DT_Cg_ThS F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvResF_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    (hres : driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial.{u} (A := (1 : ℝ)) one_pos
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
@@ -367,7 +367,7 @@ theorem drvResF_DT_Cg_of_ThS {Cg : ℝ} (hCg : 4 ≤ Cg)
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
       -3 / (a₀ / c n) ≤ metricScalarAt ((K n).initialMetric 0) x :=
-    fun n => (F.tower.history (ind n)).hHI_rescale (hc n) (hHI0 (ind n))
+    fun n => (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (hHI0 (ind n))
   have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale (c n) (hc n)
   have hP1 := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K

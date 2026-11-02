@@ -160,7 +160,7 @@ theorem dfV_addPush_chart_nf (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {y : Fin n 
     dfV I f (addPush (D := D) p hp Y) ((D.chart p hp).χ y) =
       dfV I f D.V ((D.chart p hp).χ y) +
         fderiv ℝ (morseNormalForm (D.chart p hp).hk (f p)) y (Y y) := by
-  rw [dfV_addPush_chart p hp Y hf (mem_ball_of_morseNorm_lt (hy.trans (D.chart p hp).hRR')),
+  rw [dfV_addPush_chart p hp Y hf (mem_ball_of_morseNorm_lt (hy.trans (D.chart p hp).normalFormRadius_lt_chartBallRadius)),
     (D.chart p hp).fderiv_comp_eq_nf hy]
 
 theorem dfV_addPush_of_notMem {x : M}
@@ -235,7 +235,7 @@ theorem twistR_ball_subset
     (hsupp : 2 * η + 18 * ρ ^ 2 / η < (D.chart p hp).R ^ 2) :
     {y : Fin n → ℝ | morseNorm n y ≤ twistR η ρ} ⊆
       Metric.ball 0 (D.chart p hp).R' :=
-  (D.chart p hp).le_subset_ball ((twistR_lt_R hsupp).trans (D.chart p hp).hRR')
+  (D.chart p hp).le_subset_ball ((twistR_lt_R hsupp).trans (D.chart p hp).normalFormRadius_lt_chartBallRadius)
 
 theorem dfV_twistedV (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hη : 0 < η) (hρ : 0 < ρ)
     (hsupp : 2 * η + 18 * ρ ^ 2 / η < (D.chart p hp).R ^ 2) (x : M) :
@@ -1256,7 +1256,7 @@ theorem continuousOn_landing (hε : 0 ≤ ε) (hεR : 2 * ε ≤ (D.chart q hq).
 theorem isOpen_sardDom (hε : 0 ≤ ε) (hεR : 2 * ε ≤ (D.chart q hq).R ^ 2) :
     IsOpen (D.sardDom p hq ε c η hp) :=
   (continuousOn_landing hε hεR).isOpen_inter_preimage isOpen_ne
-    ((D.chart p hp).isOpen_image_of_lt (D.chart p hp).hRR'.le)
+    ((D.chart p hp).isOpen_image_of_lt (D.chart p hp).normalFormRadius_lt_chartBallRadius.le)
 
 theorem f_landing (hp : p ∈ crit) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hε : 0 < ε) (hη : 0 < η)
     (hεR : 2 * ε ≤ (D.chart q hq).R ^ 2) (hηc : f p + η ≤ c) (hcq : c ≤ f q - ε)
@@ -1292,7 +1292,7 @@ theorem differentiableOn_sardMap (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hε : 
   rintro w ⟨hw0, hland⟩
   have hw0' : w ≠ 0 := hw0
   have hland' : D.landing p hq ε c η w ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' :=
-    (D.chart p hp).image_lt_subset_image_ball (D.chart p hp).hRR'.le hland
+    (D.chart p hp).image_lt_subset_image_ball (D.chart p hp).normalFormRadius_lt_chartBallRadius.le hland
   have hv : posPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.landing p hq ε c η w)) ≠ 0 := by
     apply ModelField.posPart_ne_zero_of_lt_nf (D.chart p hp).hk (c := f p)
     have hland2 : D.landing p hq ε c η w ∈ (D.chart p hp).χ '' {y | morseNorm n y ≤ (D.chart p hp).R} :=
@@ -1720,7 +1720,7 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
         (by linarith only [ht])
       rw [hback] at hmem
       exact hdisj.notMem_of_mem_left hyb (image_mono (fun z hz =>
-        (D'.chart q hq).le_subset_ball (hy'R.trans_lt (D'.chart q hq).hRR') hz.1) hmem)
+        (D'.chart q hq).le_subset_ball (hy'R.trans_lt (D'.chart q hq).normalFormRadius_lt_chartBallRadius) hz.1) hmem)
     · obtain ⟨t₁, ht₁, hft₁, hstay, hprod⟩ := exists_exit_desc (D := D') hf hq hε (y := y')
         (by linarith only [hsqy', hu0', hy'sq, hr'ε, hrmq]) hu'
         (by rw [hnfy']; linarith only [hsqy', hv0', hy'sq, hr'ε, hε])
@@ -1751,7 +1751,7 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
       have hmem := flow_mem_of_posPart_eq_zero (D := D') hp hyrm hv (t := t) ht.le
       rw [hxt] at hmem
       exact hdisj.notMem_of_mem_right hy'b (image_mono (fun z hz =>
-        (D'.chart p hp).le_subset_ball (hyR.trans_lt (D'.chart p hp).hRR') hz.1) hmem)
+        (D'.chart p hp).le_subset_ball (hyR.trans_lt (D'.chart p hp).normalFormRadius_lt_chartBallRadius) hz.1) hmem)
     · obtain ⟨t₂, ht₂, hft₂, hstay, hprod⟩ := exists_exit_asc (D := D') hf hp hε (y := y)
         (by linarith only [hsqy, hv0, hysq, hr'ε, hrmp]) hv
         (by rw [hnfy]; linarith only [hsqy, hu0, hysq, hr'ε, hε])

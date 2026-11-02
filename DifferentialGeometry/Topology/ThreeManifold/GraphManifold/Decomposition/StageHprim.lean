@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
+import DifferentialGeometry.Topology.Manifold.LinearChartMaps
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
@@ -62,10 +62,10 @@ theorem exists_edge_tube (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen �
     exact hc'
   exact hVsub hyV
 
-variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
-  (R : StageCutRows74 A D)
+variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+  (R : CutRows A D)
 
-namespace StageCutRows74
+namespace CutRows
 
 open DifferentialGeometry.Topology.Handle in
 theorem disk_nonempty (c : R.edge.Base) : (R.edge.disk c).Nonempty := by
@@ -74,7 +74,7 @@ theorem disk_nonempty (c : R.edge.Base) : (R.edge.disk c).Nonempty := by
 
 theorem label_eq_of_disk [IsEmpty (Fin n)]
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet)
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ D.M₂) (c : R.edge.Base)
     {F₁ F₂ : R.slimPieces.ResidualFace} (h₁ : R.edge.disk c ⊆ R.slimPieces.residualSet F₁)
     (h₂ : R.edge.disk c ⊆ R.slimPieces.residualSet F₂) : F₁ = F₂ := by
@@ -113,9 +113,9 @@ theorem mfderiv_ne_zero_of_eq (e : R.edge.EdgeEnd) (Fl : R.slimPieces.ResidualFa
     R.edge.source x hpd hbd hF hFne hev
   rwa [hxc] at h
 
-theorem hprim_of_eq [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
+theorem hprim_of_eq [IsEmpty (Fin n)] (F : JunctionFaceFacts A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet)
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (hCM : ∀ c : R.edge.Base, c ∈ R.edge.cbase ↔ ∃ x ∈ R.edge.disk c, x ∈ D.M₂)
     (e : R.edge.EdgeEnd) (b : R.edge.Base → ℝ) (U₀ : TopologicalSpace.Opens R.edge.Base)
     (heU₀ : e.1 ∈ U₀) (hb : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U₀)
@@ -176,6 +176,6 @@ theorem hprim_of_eq [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     exact ⟨R.slimPieces.residualSet_subset_residualNear (F.horizontal e)
       (F.horizontal_disk e ⟨z, ⟨hz, hh.le⟩, rfl⟩), z.2⟩
 
-end StageCutRows74
+end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

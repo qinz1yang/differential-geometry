@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862DepthReachR
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862EnlargeTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862GoodR
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTracedRegionDepthReach
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionOfImprovedRm
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_traced_regions_of_seed_and_regional_kl82 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_tracedRegion_of_seed_and_regionalCurvatureBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hSeed : ∀ ε K κ τ₁ τ₂ : ℝ, 0 < ε → ε ≤ 1 / 2 → 0 < K → 0 < κ → 0 < τ₁ → 0 < τ₂ →
       ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧

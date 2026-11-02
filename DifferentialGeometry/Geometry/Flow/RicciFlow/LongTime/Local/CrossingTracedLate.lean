@@ -68,7 +68,7 @@ theorem persistence_inputs_eventually_late {D qcan T₀ : ℕ → ℝ} {p : ℕ 
       _ ≤ a₀ * (((n : ℝ) + 1) * qcan n) := mul_le_mul_of_nonneg_left hsq ha₀.le
       _ ≤ a₀ * ((records n i hi).static b).neck.scale := mul_le_mul_of_nonneg_left hs ha₀.le
 
-theorem lateCWP_of_extendHorizon (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
+theorem exists_lateCapWindowPoint_of_extendHorizon (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p) {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
@@ -248,7 +248,7 @@ theorem exists_eventually_isTracedRegion_extendAt_late
       (by rw [hDcap]; linarith) with htr | hcw
   · rw [mul_assoc]
     exact htr
-  · obtain ⟨j, hj, hl, B, b, x, hx, hxn, hage⟩ := lateCWP_of_extendHorizon (H n) (records n)
+  · obtain ⟨j, hj, hl, B, b, x, hx, hxn, hage⟩ := exists_lateCapWindowPoint_of_extendHorizon (H n) (records n)
       ((hend n) ▸ (hat n).le) ((G n).closedPrefix (t n) (hat n) (hts n)) (hGi n) hlast hŷ hcw
     exact absurd ⟨j, hj, hl, B, b, x, hx, by linarith, hage.trans (mul_le_mul_of_nonneg_right hθn
       (inv_nonneg.mpr ((records n j hj).static b).neck.scale_pos.le))⟩ (hnot n)

@@ -42,20 +42,20 @@ def BoundarySupplyCore.slimSlabs (S : BoundarySupplyCore K A β βd εN Λ w Δ 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
     Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+  {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
 
 def BoundaryInitialCoresSpec.M₁ (ZC : BoundaryInitialCoresSpec C) : Set W.Carrier :=
   (interior (ZC.union ∪ C.cuspCores))ᶜ
 
-def BoundaryGaf02Bases.slimBaseDomain (Bs : BoundaryGaf02Bases C)
+def BoundaryStageBases.slimBaseDomain (Bs : BoundaryStageBases C)
     (ZC : BoundaryInitialCoresSpec C) :
-    Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+    Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   C.stageMap 2 '' (ZC.M₁ ∩ Bs.source 2)
 
-structure BoundaryCompactSlimChoice (Bs : BoundaryGaf02Bases C) (ZC : BoundaryInitialCoresSpec C) :
+structure BoundaryCompactSlimChoice (Bs : BoundaryStageBases C) (ZC : BoundaryInitialCoresSpec C) :
     Type where
   arcCount : ℕ
-  arc : Fin arcCount → Icc (0 : ℝ) 1 → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)
+  arc : Fin arcCount → Icc (0 : ℝ) 1 → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)
   arc_isEmbedding : ∀ k, Topology.IsEmbedding (arc k)
   arc_disjoint : Pairwise (Disjoint on fun k => range (arc k))
   arc_subset_base : ∀ k, range (arc k) ⊆ Bs.base 2
@@ -66,10 +66,10 @@ structure BoundaryCompactSlimChoice (Bs : BoundaryGaf02Bases C) (ZC : BoundaryIn
 
 namespace BoundaryCompactSlimChoice
 
-variable {Bs : BoundaryGaf02Bases C} {ZC : BoundaryInitialCoresSpec C}
+variable {Bs : BoundaryStageBases C} {ZC : BoundaryInitialCoresSpec C}
   (Kc : BoundaryCompactSlimChoice Bs ZC)
 
-def K₃ : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+def K₃ : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   ⋃ k, range (Kc.arc k)
 
 def piece : Set W.Carrier :=
@@ -91,10 +91,10 @@ theorem isCompact_K₃ : IsCompact Kc.K₃ :=
 
 end BoundaryCompactSlimChoice
 
-structure BoundaryRelativeEdgeRestriction (Bs : BoundaryGaf02Bases C)
+structure BoundaryRelativeEdgeRestriction (Bs : BoundaryStageBases C)
     (ZC : BoundaryInitialCoresSpec C) (Kc : BoundaryCompactSlimChoice Bs ZC) : Type where
   faceCount : ℕ
-  faceFun : Fin faceCount → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ
+  faceFun : Fin faceCount → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ
   saturated : Kc.M₂ ∩ Bs.source 1 =
     Bs.source 1 ∩ C.stageMap 1 ⁻¹' (C.stageMap 1 '' (Kc.M₂ ∩ Bs.source 1))
   base_eq : C.stageMap 1 '' (Kc.M₂ ∩ Bs.source 1) = {y ∈ Bs.base 1 | ∀ k, 0 ≤ faceFun k y}
@@ -111,7 +111,7 @@ structure BoundaryRelativeEdgeRestriction (Bs : BoundaryGaf02Bases C)
 
 namespace BoundaryCompactSlimChoice
 
-variable {Bs : BoundaryGaf02Bases C} {ZC : BoundaryInitialCoresSpec C}
+variable {Bs : BoundaryStageBases C} {ZC : BoundaryInitialCoresSpec C}
   (Kc : BoundaryCompactSlimChoice Bs ZC)
 
 def edgePiece : Set W.Carrier :=
@@ -128,9 +128,9 @@ def horizontalFace : Set W.Carrier :=
 
 end BoundaryCompactSlimChoice
 
-structure BoundaryDecomposition (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) :
+structure BoundaryDecomposition (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ) :
     Type where
-  bases : BoundaryGaf02Bases C
+  bases : BoundaryStageBases C
   fibres : BoundaryWholeFiberSpec C bases
   zero : BoundaryInitialCoresSpec C
   slim : BoundaryCompactSlimChoice bases zero
@@ -141,7 +141,7 @@ inductive BoundaryGeometricOutput (S : BoundarySupply K A β βd εN Λ w Δ σs
     (Ξ Sg eg c cw : Fin 3 → ℝ) (bcut bder κ : ℝ) : Type
   | product (cert : S.LabelledWholeProduct) :
       BoundaryGeometricOutput S Φ Kj Ξ Sg eg c cw bcut bder κ
-  | separated (D : BoundaryAugmentedData S Φ) (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  | separated (D : BoundaryAugmentedData S Φ) (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
       (dec : BoundaryDecomposition C) :
       BoundaryGeometricOutput S Φ Kj Ξ Sg eg c cw bcut bder κ
 

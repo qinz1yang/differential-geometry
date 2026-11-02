@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Applications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeApplications
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 import DifferentialGeometry.Geometry.Fibration.InnerSections
 import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 section Marker
 
@@ -46,7 +46,7 @@ theorem lambda_budget_le_quarter {Δ Λ : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
 
 theorem exists_continuous_coordinate_section_circle_slim_edge
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : Δ * Λ * 2000000 ≤ 1 / 100) :
     (∀ j (hj : j ∈ P.circle.centres), ∃ sec : ball (0 : ℝ²) (23 / 4) → X, Continuous sec ∧
       ∀ a, (let c := P.circle.chart j hj;
@@ -126,7 +126,7 @@ theorem exists_continuous_coordinate_section_circle_slim_edge
     exact ⟨h1, (DifferentialGeometry.Geometry.Collapse.planeAxis_injective h2).trans hco'⟩
 
 theorem edge_height
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : Δ * Λ * 2000000 ≤ 1 / 100)
     {j : X} (hj : j ∈ P.edge.centres) :
     ∃ sec : ball (0 : ℝ) (23 / 4 * Δ) → X, Continuous sec ∧ ∀ a,

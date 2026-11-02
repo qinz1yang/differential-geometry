@@ -14,18 +14,18 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def SpatialCanonicalWitness.HasMargins {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ}
+def SpatialCanonicalWitness.HasMargins {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ}
     {x : M} (W : SpatialCanonicalWitness g eps C1 C2 x) (m : ℝ) : Prop :=
   ((∃ n, W.alternative = .neck n) ∨ ∃ c d, W.alternative = .cap c d) ∧
     (1 + m) / Real.sqrt (metricScalarAt g x) ≤ W.radius ∧
-    riemannianBallOf (I := I3) g x ((1 + m) * W.radius) ⊆ W.domain.carrier ∧
-    W.domain.carrier ⊆ riemannianBallOf (I := I3) g x ((2 - m) * W.radius) ∧
+    riemannianBallOf (I := ThreeSpaceModel) g x ((1 + m) * W.radius) ⊆ W.domain.carrier ∧
+    W.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) g x ((2 - m) * W.radius) ∧
     ∀ c d, W.alternative = .cap c d →
       ∀ y ∈ c.tube, (10000 + m) / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y
 
-variable {g : SmoothRiemannianMetric I3 M} {eps C1 C2 m : ℝ} {x : M}
+variable {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 m : ℝ} {x : M}
 
 theorem SpatialCanonicalWitness.HasMargins.enlarge_constants
     {W : SpatialCanonicalWitness g eps C1 C2 x} (h : W.HasMargins m)

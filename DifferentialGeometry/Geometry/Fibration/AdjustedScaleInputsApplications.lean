@@ -49,33 +49,33 @@ theorem exists_circle_centre_scale_approx_of_mem_markerLocalitySourceCutoff
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
     {εc σ : ℝ} (hε : 0 < εc) (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) :
-    ∀ p ∈ tsupport (fun p => markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
-        (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)
+    ∀ p ∈ tsupport (fun p => markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+        (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
         (cgpGlobalMap P.toLocalChartFamily P.zero p)),
       ∃ i : P.circle.finite_centres.toFinset,
-        (∀ q ∈ fc04Set P.toLocalChartFamily P.zero 8,
+        (∀ q ∈ circleCloudSet P.toLocalChartFamily P.zero 8,
           (closedBall (cgpGlobalMap P.toLocalChartFamily P.zero q) (80 * εc⁻¹ * (σ * ρ q)) ∩
             ball (cgpGlobalMap P.toLocalChartFamily P.zero p) (8 * εc⁻¹ * (σ * ρ p))).Nonempty →
           |ρ q - ρ i.1| ≤ 10 * Λ * ρ i.1) ∧
         |ρ p - ρ i.1| ≤ 10 * Λ * ρ i.1 ∧
         ∀ (ι : Type) (J : Finset ι) (q : ι → X),
-          (∀ y ∈ J, q y ∈ fc04Set P.toLocalChartFamily P.zero 8 ∧
+          (∀ y ∈ J, q y ∈ circleCloudSet P.toLocalChartFamily P.zero 8 ∧
             (closedBall (cgpGlobalMap P.toLocalChartFamily P.zero (q y))
                 (80 * εc⁻¹ * (σ * ρ (q y))) ∩
               ball (cgpGlobalMap P.toLocalChartFamily P.zero p) (8 * εc⁻¹ * (σ * ρ p))).Nonempty) →
           ∀ w : ι → ℝ, (∀ y ∈ J, 0 ≤ w y) → ∑ y ∈ J, w y = 1 →
             |∑ y ∈ J, w y * ρ (q y) - ρ p| ≤ 80 / 3 * Λ * ρ p := by
   intro p hp
-  obtain ⟨-, -, -, hsupp, -⟩ := source_cutoff_derivative_bound P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT
+  obtain ⟨-, -, -, hsupp, -⟩ := source_cutoff_derivative_bound P.toLocalChartAtlas hΛ hΔ hμ hτ hLΛ hLmax he hT
     hσs hσs1 hσc hγc hεr
   obtain ⟨i, hpi, hηi⟩ := hsupp p hp
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
   have hη7 : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 := by linarith
   refine ⟨i, fun q hq hmeet => ?_, ?_, fun ι J q hq w hw0 hw1 => ?_⟩
-  · exact (contributor_scale P.toLocalChartPacketsR hΔ hΛ hsmall hε hσ hσε i hpi hη7 hq
+  · exact (contributor_scale P.toLocalChartAtlasWithResidual hΔ hΛ hsmall hε hσ hσε i hpi hη7 hq
       hmeet).1
-  · exact abs_scale_sub_le_of_coord P.toLocalChartPacketsR hΛ i hpi (by linarith)
-  · exact mean_value P.toLocalChartPacketsR hΔ hΛ hsmall hε hσ hσε i hpi hη7 J q hq w
+  · exact abs_scale_sub_le_of_coord P.toLocalChartAtlasWithResidual hΛ i hpi (by linarith)
+  · exact mean_value P.toLocalChartAtlasWithResidual hΔ hΛ hsmall hε hσ hσε i hpi hη7 J q hq w
       hw0 hw1
 
 end DifferentialGeometry.Geometry.Collapse

@@ -27,9 +27,9 @@ private theorem metric_lower_of_quarter_comparison (a b : ℝ)
   linarith only [h, ha]
 
 theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
-    (P : ℕ → PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (P : ℕ → PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     {kappa : ℕ → ℝ} (hP : ∀ i, IsAncientKappaSolution (kappa i) (P i))
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (hcomplete : MetricComplete (L.atTime 0)) {phi : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (P i).atTime 0⟩ (L.atTime 0) phi)
     (hcmp : ∀ A : Set L.M, IsCompact A → ∀ᶠ i in atTop,
@@ -42,10 +42,10 @@ theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
       (P (phi i)).rmNormSq t y ≤ (18 * sourceCurvatureBound 3 C2) ^ 2 := by
   let _ : TopologicalSpace L.M := L.topology
   let _ : ChartedSpace ThreeSpace L.M := L.charted
-  let _ : IsManifold I3 ∞ L.M := L.smooth
+  let _ : IsManifold ThreeSpaceModel ∞ L.M := L.smooth
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
-  let _ : IsManifold I3 1 L.M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 L.M := IsManifold.of_le (n := ∞) (by decide)
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   have hc : RiemannianMetricComplete (L.S.base.metric 0) :=
@@ -61,22 +61,22 @@ theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
   let Q := P (phi i)
   let _ : TopologicalSpace Q.M := Q.topology
   let _ : ChartedSpace ThreeSpace Q.M := Q.charted
-  let _ : IsManifold I3 ∞ Q.M := Q.smooth
+  let _ : IsManifold ThreeSpaceModel ∞ Q.M := Q.smooth
   let _ : T2Space Q.M := Q.t2
   let _ : SigmaCompactSpace Q.M := Q.sigmaCompact
-  let _ : IsManifold I3 1 Q.M := IsManifold.of_le (n := ∞) (by decide)
-  have hlow : ∀ z ∈ B, ∀ v : TangentSpace I3 z,
+  let _ : IsManifold ThreeSpaceModel 1 Q.M := IsManifold.of_le (n := ∞) (by decide)
+  have hlow : ∀ z ∈ B, ∀ v : TangentSpace ThreeSpaceModel z,
       (L.S.base.metric 0).inner z v v ≤ (2 : ℝ) ^ 2 *
         (Q.S.base.metric 0).inner (F.map i z)
-          (mfderiv I3 I3 (F.map i) z v) (mfderiv I3 I3 (F.map i) z v) := by
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) := by
     intro z hz v
     have hh := (cmp.equivalence 0 (by simp) z hz v).1
     rw [cmp.pullback_eq 0 z hz (fun _ => v)] at hh
     change (1 - (1 / 4 : ℝ)) * (L.S.base.metric 0).inner z v v ≤
       (Q.S.base.metric 0).inner (F.map i z)
-        (mfderiv I3 I3 (F.map i) z v) (mfderiv I3 I3 (F.map i) z v) at hh
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) at hh
     exact metric_lower_of_quarter_comparison _ _
-      (HasCurvDerivBound.inner_self_nonneg (I := I3) (L.S.base.metric 0) z v) hh
+      (HasCurvDerivBound.inner_self_nonneg (I := ThreeSpaceModel) (L.S.base.metric 0) z v) hh
   have hcapture := closedBall_subset_image_of_metric_lower
     (L.S.base.metric 0) (Q.S.base.metric 0) (F.partialDiffeomorph i)
     L.basepoint (R := 9) (L := 2) (r := 2) (by norm_num) (by norm_num)

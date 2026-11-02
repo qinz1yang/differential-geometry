@@ -81,7 +81,7 @@ theorem intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve
   have hkin : IntervalIntegrable (lRegularizedSpeedSq S T alpha) volume 0 B := by
     simpa only [alpha] using
       intervalIntegrable_lRegularizedSpeedSq_lRegularizedCurve (I := I) S hS T x Z hB hdom
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have halpha : ContinuousOn alpha (Set.Icc (0 : Real) B) :=
     (lRegularizedCurve_c1On (I := I) S hS T x Z hdom).continuousOn
   have hpair : ContinuousOn (fun s : Real ↦ (T - s ^ 2, alpha s))

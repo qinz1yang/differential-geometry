@@ -19,10 +19,10 @@ universe u
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 
 def εSel.{v} : ClosedBirthConstants → ClosedBirthConstants → ℝ :=
-  fun _ _ => Classical.choose (hdistLA_slot.{v})
+  fun _ _ => Classical.choose (backwardDistance_le_add_one_of_cutoffSlot.{v})
 
 theorem εSel_pos.{v} : ∀ Γ Γf, 0 < εSel.{v} Γ Γf :=
-  fun _ _ => (Classical.choose_spec (hdistLA_slot.{v})).1
+  fun _ _ => (Classical.choose_spec (backwardDistance_le_add_one_of_cutoffSlot.{v})).1
 
 theorem exists_common_eps {m : ℕ} (e : Fin (m + 1) → ℝ) (he : ∀ i, 0 < e i) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ i, ε ≤ e i := by
@@ -32,7 +32,7 @@ theorem exists_common_eps {m : ℕ} (e : Fin (m + 1) → ℝ) (he : ∀ i, 0 < e
   rw [hi]
   exact he i
 
-theorem hTD_sel {pB : CutoffParameters} {Γf : ClosedBirthConstants}
+theorem timeDerivativeSupply_of_chainDiagonal {pB : CutoffParameters} {Γf : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : DifferentialGeometry.RicciFlow.LongTime.BlockTower pB Γf P g Cdist cMax Dstar εReserve)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (hF : F.tower = T.toChain.tower)
@@ -132,13 +132,13 @@ theorem exists_common_subseq {Tno : ℕ → ℝ} (h : Tendsto Tno atTop atTop)
   obtain ⟨ψ, hψ, hΘ⟩ := exists_refine h hφ Θ
   exact ⟨φ ∘ ψ, hφ.comp hψ, fun n => index_mono_transfer Pr hPr hPφ hψ n, hΘ⟩
 
-theorem succ_le_comp_W9S {T : ℕ → ℝ} (hT : ∀ k : ℕ, (k : ℝ) + 1 ≤ T k) {χ : ℕ → ℕ}
+theorem natCast_add_one_le_comp_of_strictMono {T : ℕ → ℝ} (hT : ∀ k : ℕ, (k : ℝ) + 1 ≤ T k) {χ : ℕ → ℕ}
     (hχ : StrictMono χ) : ∀ k : ℕ, (k : ℝ) + 1 ≤ T (χ k) := by
   intro k
   have : (k : ℝ) ≤ (χ k : ℝ) := by exact_mod_cast hχ.id_le k
   linarith [hT (χ k)]
 
-theorem eventually_comp_W9S {Q : ℕ → Prop} (hQ : ∀ᶠ k in atTop, Q k) {χ : ℕ → ℕ}
+theorem eventually_comp_of_strictMono {Q : ℕ → Prop} (hQ : ∀ᶠ k in atTop, Q k) {χ : ℕ → ℕ}
     (hχ : StrictMono χ) : ∀ᶠ n in atTop, Q (χ n) :=
   hχ.tendsto_atTop.eventually hQ
 

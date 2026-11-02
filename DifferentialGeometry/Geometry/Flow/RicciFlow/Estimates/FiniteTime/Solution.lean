@@ -134,7 +134,7 @@ theorem flow_end_le
       ContinuousOn (fun p : Real × M => S.scalar p.1 p.2)
         (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) U) := by
     intro U _hU hUT
-    convert! SolutionOn.scalar_continuousOn (I := I) (M := M) S hSmooth.scalarSTCont U
+    convert! SolutionOn.scalar_continuousOn (I := I) (M := M) S hSmooth.scalarContinuousOn U
       (fun t ht => ⟨ht.1, lt_of_le_of_lt ht.2 hUT⟩) using 1
   have hevol : ScalarEvolutionEquationOn
       (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT)

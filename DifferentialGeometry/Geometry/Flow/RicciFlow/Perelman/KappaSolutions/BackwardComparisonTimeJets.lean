@@ -24,7 +24,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private local instance backwardComparisonC1
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) : IsManifold I3 1 F.M :=
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private local instance backwardComparisonSphereDimension :
@@ -36,7 +36,7 @@ private local instance backwardComparisonBufferSigma (epsilon : ℝ) :
     (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
 
 private theorem ancientMetricTensor_contDiffOn
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     {a b : ℝ} (hab : a < b) (hb : b ≤ 0) (x : F.M) :
     ContDiffOn ℝ ∞ (fun t => metricTensorField (F.S.base.metric t) x) (Icc a b) := by
   classical
@@ -45,32 +45,32 @@ private theorem ancientMetricTensor_contDiffOn
   obtain ⟨V, _hV, hxV, _hVt, hgram⟩ :=
     solution_chartGram_contDiffOn_closed F.S F.isSolution (a := a - 1) (c := a) (b := b)
       (by linarith) hab hslab hreg x
-  have hx : x ∈ (trivializationAt ThreeSpace (TangentSpace I3) x).baseSet :=
-    mem_baseSet_trivializationAt ThreeSpace (TangentSpace I3) x
-  let basis := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I3) x hx
+  have hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeSpaceModel) x).baseSet :=
+    mem_baseSet_trivializationAt ThreeSpace (TangentSpace ThreeSpaceModel) x
+  let basis := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := ThreeSpaceModel) x hx
   have hc (slots : Fin 2 → Fin (Module.finrank ℝ ThreeSpace)) :
       ContDiffOn ℝ ∞
-        (fun t => component0S (I := I3) basis (metricTensorField (F.S.base.metric t) x) slots)
+        (fun t => component0S (I := ThreeSpaceModel) basis (metricTensorField (F.S.base.metric t) x) slots)
         (Icc a b) := by
     have hm := (hgram (slots 0) (slots 1)).comp
       (contDiffOn_id.prodMk contDiffOn_const) (fun _ ht => ⟨ht, hxV⟩)
     apply hm.congr
     intro t _ht
     change (F.S.base.metric t).inner x (basis (slots 0)) (basis (slots 1)) =
-      chartGramOnE (I := I3) (F.S.base.metric t) x (slots 0) (slots 1) (extChartAt I3 x x)
+      chartGramOnE (I := ThreeSpaceModel) (F.S.base.metric t) x (slots 0) (slots 1) (extChartAt ThreeSpaceModel x x)
     dsimp only [basis]
     rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply,
       DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
     simp only [chartGramOnE, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
-      (extChartAt I3 x).left_inv (mem_extChartAt_source x)]
+      (extChartAt ThreeSpaceModel x).left_inv (mem_extChartAt_source x)]
   have hsum : ContDiffOn ℝ ∞
-      (fun t => ∑ slots, component0S (I := I3) basis (metricTensorField (F.S.base.metric t) x) slots •
-        tensor0SBasis (I := I3) basis 2 slots) (Icc a b) :=
+      (fun t => ∑ slots, component0S (I := ThreeSpaceModel) basis (metricTensorField (F.S.base.metric t) x) slots •
+        tensor0SBasis (I := ThreeSpaceModel) basis 2 slots) (Icc a b) :=
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
   simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
 
 theorem backwardMetricComparison_hasDerivWithinAt
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     (tau : ℝ) (htau : 0 < tau) (epsilon : ℝ)
     {f : spatialNeckBuffer epsilon → F.M} {order : ℕ} {eta : ℝ}
     (C : MetricComparisonOn
@@ -80,14 +80,14 @@ theorem backwardMetricComparison_hasDerivWithinAt
     (x : spatialNeckBuffer epsilon) (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
     HasDerivWithinAt (fun r => C.jet q r x v) (C.jet (q + 1) theta x v)
       (Icc (1 : ℝ) 3) theta := by
-  let w : Fin 2 → TangentSpace I3 (f x) :=
-    fun j => mfderiv SpatialNeckCylinderModel I3 f x (v j)
+  let w : Fin 2 → TangentSpace ThreeSpaceModel (f x) :=
+    fun j => mfderiv SpatialNeckCylinderModel ThreeSpaceModel f x (v j)
   have hsource0 : ContDiffOn ℝ ∞
       (fun t => (F.S.base.metric t).inner (f x) (w 0) (w 1)) (Icc (-3 * tau) (-tau)) := by
     have hh : ContDiffOn ℝ ∞
         (fun t => metricTensorField (F.S.base.metric t) (f x) w)
         (Icc (-3 * tau) (-tau)) :=
-      (tensor0SEvalCLM (I := I3) (x := f x) w).contDiff.comp_contDiffOn
+      (tensor0SEvalCLM (I := ThreeSpaceModel) (x := f x) w).contDiff.comp_contDiffOn
         (ancientMetricTensor_contDiffOn F (by linarith : -3 * tau < -tau)
           (neg_nonpos.mpr htau.le) (f x))
     simpa only [metricTensorField_apply] using hh

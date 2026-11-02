@@ -307,7 +307,7 @@ theorem linearizedRicciCovariantJetJointSmoothness_ricciDecomposition0
     (ricciOrderZeroRiemannCoeff (I := I) (M := M) g g)
     (δ := delta) (δ' := delta)
   have hAA :=
-    ricciOrderZeroAACommCoeffField_metricPerturbationPath_covariantJetJointSmoothness
+    ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_metricPerturbationPath_covariantJetJointSmoothness
       (I := I) (M := M) g T hdelta hdeltaZ
   have hBackground :=
     ricciOrderZeroBackgroundRCommCoeffField_metricPerturbationPath_covariantJetJointSmoothness

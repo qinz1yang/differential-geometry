@@ -20,8 +20,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 omit [SigmaCompactSpace M] in
 theorem spatialNeck_scaledBall_subset_cylinderImage (nk : SpatialNeck g eps p)
@@ -61,7 +61,7 @@ theorem spatialNeck_scaledBallVolume_le_half_euclideanBallVolume (nk : SpatialNe
       (show 1 + eps ≤ 2 by linarith [nk.eps_small]) 3
     norm_num at hc ⊢
     linarith
-  have hmodel : riemannianVolumeMeasure IC Cylinder (nk.cylinder.metric 0) K =
+  have hmodel : riemannianVolumeMeasure CylinderModel Cylinder (nk.cylinder.metric 0) K =
       ENNReal.ofReal (960 * Real.pi) := by
     rw [cylinder_metric_zero_eq_round]
     rw [Geometry.Measure.riemannianVolumeMeasure_roundCylinder_interval]
@@ -71,10 +71,10 @@ theorem spatialNeck_scaledBallVolume_le_half_euclideanBallVolume (nk : SpatialNe
     ring
   calc
     ballVolume (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30
-      ≤ riemannianVolumeMeasure I3 M (scaleMetric (metricScalarAt g p) nk.Q_pos g)
+      ≤ riemannianVolumeMeasure ThreeSpaceModel M (scaleMetric (metricScalarAt g p) nk.Q_pos g)
           (nk.map '' K) := measure_mono (spatialNeck_scaledBall_subset_cylinderImage nk heps)
     _ ≤ ENNReal.ofReal (Real.sqrt ((1 + eps) ^ 3)) *
-          riemannianVolumeMeasure IC Cylinder (nk.cylinder.metric 0) K := hvol
+          riemannianVolumeMeasure CylinderModel Cylinder (nk.cylinder.metric 0) K := hvol
     _ ≤ ENNReal.ofReal 3 * ENNReal.ofReal (960 * Real.pi) :=
       mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor) hmodel.le
     _ ≤ ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume * 30 ^ 3) := by
@@ -92,7 +92,7 @@ theorem spatialNeck_ballVolume_le_half_euclideanBallVolume (nk : SpatialNeck g e
   have h := spatialNeck_scaledBallVolume_le_half_euclideanBallVolume nk heps
   have hrad : Real.sqrt (metricScalarAt g p) *
       (30 / Real.sqrt (metricScalarAt g p)) = 30 := by field_simp
-  change riemannianVolumeMeasure I3 M (scaleMetric (metricScalarAt g p) nk.Q_pos g)
+  change riemannianVolumeMeasure ThreeSpaceModel M (scaleMetric (metricScalarAt g p) nk.Q_pos g)
     (riemannianBallOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30) ≤ _ at h
   rw [← hrad, riemannianBallOf_scaleMetric, volume_scale_apply] at h
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp

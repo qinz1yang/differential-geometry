@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports74
+import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
 
 set_option autoImplicit false
 
@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -24,14 +24,14 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
 
 theorem frontier_zeroUnion_eq (hεr : εr < 1 / 2) :
-    frontier S.chain.zeroUnion = ⋃ k : S.ZeroIdx74, frontier (S.zeroDom74 k) := by
-  have hcl : ∀ k : S.ZeroIdx74, IsClosed (S.zeroDom74 k) := fun k =>
-    (S.chain.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).1.isClosed
-  exact (frontier_disjoint_iUnion (fun k : S.ZeroIdx74 => S.zeroDom74 k) hcl
-    (fun k k' hkk => S.chain.toGaf02ChainE.disjoint hεr hkk)).2
+    frontier S.chain.zeroUnion = ⋃ k : S.ZeroCentreIndex, frontier (S.zeroDomain k) := by
+  have hcl : ∀ k : S.ZeroCentreIndex, IsClosed (S.zeroDomain k) := fun k =>
+    (S.chain.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed
+  exact (frontier_disjoint_iUnion (fun k : S.ZeroCentreIndex => S.zeroDomain k) hcl
+    (fun k k' hkk => S.chain.toStageChainWithPlanes.disjoint hεr hkk)).2
 
 theorem exists_zeroFace_of_frontier (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
     {x : M.X}
@@ -41,7 +41,7 @@ theorem exists_zeroFace_of_frontier (hεr : εr < 1 / 2) (zero : ZeroDomainExit 
   obtain ⟨σ, hσ⟩ := zero.link
   rw [S.frontier_zeroUnion_eq hεr] at hx
   obtain ⟨k, hk⟩ := mem_iUnion.1 hx
-  have hbd : pieceBoundary (zero.rows.piece (σ.symm k)) = M.ψ '' frontier (S.zeroDom74 k) := by
+  have hbd : pieceBoundary (zero.rows.piece (σ.symm k)) = M.ψ '' frontier (S.zeroDomain k) := by
     have h := (hσ (σ.symm k)).2.1
     rw [σ.apply_symm_apply] at h
     exact h
@@ -68,6 +68,6 @@ theorem frontier_of_zeroFace (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

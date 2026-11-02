@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.CloudPackets
+import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
 import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
 import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
@@ -223,31 +223,31 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-def sgpQ3Cutoff : CGPTag L Z → X → ℝ
+def sgpSlimZeroCutoff : GlobalBlockIndex L Z → X → ℝ
   | .inr (.inl j) => cgpCutoff L Z (.inr (.inl j))
   | .inr (.inr (.inr (.inl k))) => cgpCutoff L Z (.inr (.inr (.inr (.inl k))))
   | _ => fun _ => 0
 
-def sgpQ3Domain : CGPTag L Z → Set X
+def sgpSlimZeroDomain : GlobalBlockIndex L Z → Set X
   | .inr (.inl j) => cgpDomain L Z (.inr (.inl j))
   | .inr (.inr (.inr (.inl k))) => cgpDomain L Z (.inr (.inr (.inr (.inl k))))
   | _ => ∅
 
-theorem cgpProjMap_apply_of_not_mem {t : Finset (CGPTag L Z)} {a : CGPTag L Z} (ha : a ∉ t)
+theorem cgpProjMap_apply_of_not_mem {t : Finset (GlobalBlockIndex L Z)} {a : GlobalBlockIndex L Z} (ha : a ∉ t)
     (p : X) : cgpProjMap L Z t p a = 0 := by
   simp only [cgpProjMap, blockRestrict_apply, ha, ite_false]
 
-theorem cgpProjMap_Q3_eq_blockMap :
-    cgpProjMap L Z (cgpQ3Tags L Z) = blockMap (cgpRadius L Z) (sgpQ3Cutoff L Z) (cgpCoord L Z) := by
+theorem cgpProjMap_slim_zero_eq_blockMap :
+    cgpProjMap L Z (cgpSlimProjectionTags L Z) = blockMap (cgpRadius L Z) (sgpSlimZeroCutoff L Z) (cgpCoord L Z) := by
   funext p
   refine PiLp.ext fun t => ?_
-  have hz : ∀ t, cgpInQ3 L Z t = false → cgpProjMap L Z (cgpQ3Tags L Z) p t =
-      blockMap (cgpRadius L Z) (sgpQ3Cutoff L Z) (cgpCoord L Z) p t := by
+  have hz : ∀ t, cgpInSlimProjectionTags L Z t = false → cgpProjMap L Z (cgpSlimProjectionTags L Z) p t =
+      blockMap (cgpRadius L Z) (sgpSlimZeroCutoff L Z) (cgpCoord L Z) p t := by
     intro t ht
-    have hmem : t ∉ cgpQ3Tags L Z := by simp [cgpQ3Tags, ht]
+    have hmem : t ∉ cgpSlimProjectionTags L Z := by simp [cgpSlimProjectionTags, ht]
     rw [cgpProjMap_apply_of_not_mem L Z hmem, blockMap_apply]
-    rcases t with j | j | j | k | bb <;> simp_all [cgpInQ3, sgpQ3Cutoff] <;> rfl
-  have hq : ∀ t, cgpInQ3 L Z t = true → cgpProjMap L Z (cgpQ3Tags L Z) p t =
+    rcases t with j | j | j | k | bb <;> simp_all [cgpInSlimProjectionTags, sgpSlimZeroCutoff] <;> rfl
+  have hq : ∀ t, cgpInSlimProjectionTags L Z t = true → cgpProjMap L Z (cgpSlimProjectionTags L Z) p t =
       cgpGlobalMap L Z p t := by
     intro t ht
     exact cgpProjMap_apply_of_mem L Z (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩) p
@@ -261,11 +261,11 @@ theorem cgpProjMap_Q3_eq_blockMap :
   · exact hz _ rfl
 
 theorem contMDiff_cgpProjMap (hΔ : 0 < Δ) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞
-      (cgpProjMap L Z (cgpQ3Tags L Z)) := by
-  rw [cgpProjMap_Q3_eq_blockMap]
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞
+      (cgpProjMap L Z (cgpSlimProjectionTags L Z)) := by
+  rw [cgpProjMap_slim_zero_eq_blockMap]
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
-  refine contMDiff_blockMap (U := sgpQ3Domain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
+  refine contMDiff_blockMap (U := sgpSlimZeroDomain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
     (fun i => ?_) (fun i => ?_)
   · rcases i with j | j | j | i | bb
     · exact isOpen_empty
@@ -304,11 +304,11 @@ theorem contMDiff_cgpProjMap (hΔ : 0 < Δ) (he : e ≤ 1 / 8) :
       · exact L.contMDiff_scale
       · exact L.contMDiff_scale
   · rcases i with j | j | j | i | bb
-    · simp [sgpQ3Cutoff, tsupport]
+    · simp [sgpSlimZeroCutoff, tsupport]
     · have hj := (Set.Finite.mem_toFinset _).mp j.2
       obtain ⟨h1, h2, h3, -⟩ := slim_row L hΔ hj
       exact h1.trans (h2.trans h3)
-    · simp [sgpQ3Cutoff, tsupport]
+    · simp [sgpSlimZeroCutoff, tsupport]
     · have hO := Classical.choose_spec
         (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radial_spec.2.1
       have hspec :=
@@ -317,15 +317,15 @@ theorem contMDiff_cgpProjMap (hΔ : 0 < Δ) (he : e ≤ 1 / 8) :
       refine hts.trans (fun x hx => hO.2.1 ⟨?_, ?_⟩)
       · linarith [hx.1]
       · linarith [hx.2]
-    · simp [sgpQ3Cutoff, tsupport]
+    · simp [sgpSlimZeroCutoff, tsupport]
 
-theorem mvfderiv_cgpProjMap_Q3_apply (hΔ : 0 < Δ) (he : e ≤ 1 / 8) (x : X)
-    (w : TangentSpace 𝓘(ℝ, E3) x) (t : CGPTag L Z) :
-    mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ3Tags L Z)) x w t =
+theorem mvfderiv_cgpProjMap_slim_zero_apply (hΔ : 0 < Δ) (he : e ≤ 1 / 8) (x : X)
+    (w : TangentSpace 𝓘(ℝ, E3) x) (t : GlobalBlockIndex L Z) :
+    mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpSlimProjectionTags L Z)) x w t =
       mvfderiv 𝓘(ℝ, E3)
-        (fun y => blockMap (cgpRadius L Z) (sgpQ3Cutoff L Z) (cgpCoord L Z) y t) x w := by
+        (fun y => blockMap (cgpRadius L Z) (sgpSlimZeroCutoff L Z) (cgpCoord L Z) y t) x w := by
   have hF := (contMDiff_cgpProjMap L Z hΔ he x).mdifferentiableAt (by simp)
-  rw [cgpProjMap_Q3_eq_blockMap] at hF ⊢
+  rw [cgpProjMap_slim_zero_eq_blockMap] at hF ⊢
   exact mvfderiv_blockMap_apply_apply hF w t
 
 end Q3Map
@@ -343,12 +343,12 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (Q : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem q3_tag_eq_zero (t : CGPTag Q.toLocalChartFamily Z) {x : X}
-    (hx : x ∉ tsupport (sgpQ3Cutoff Q.toLocalChartFamily Z t)) (w : TangentSpace 𝓘(ℝ, E3) x) :
-    blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpQ3Cutoff Q.toLocalChartFamily Z)
+theorem q3_tag_eq_zero (t : GlobalBlockIndex Q.toLocalChartFamily Z) {x : X}
+    (hx : x ∉ tsupport (sgpSlimZeroCutoff Q.toLocalChartFamily Z t)) (w : TangentSpace 𝓘(ℝ, E3) x) :
+    blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpSlimZeroCutoff Q.toLocalChartFamily Z)
         (cgpCoord Q.toLocalChartFamily Z) x t = 0 ∧
       mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (cgpRadius Q.toLocalChartFamily Z)
-        (sgpQ3Cutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y t) x w = 0 := by
+        (sgpSlimZeroCutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y t) x w = 0 := by
   refine ⟨?_, mvfderiv_block_eq_zero_of_notMem_tsupport hx w⟩
   rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
   rfl
@@ -361,12 +361,12 @@ theorem blockMap_sgpModelBlock_approximation (hΔ : 1 ≤ Δ) (i j : Q.slim.fini
     (hder : |ρ j.1 / ρ i.1 * mvfderiv 𝓘(ℝ, E3)
       (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x w - σ * dη| ≤ θ * ν)
     (hdv : |σ * dη| ≤ 2 * ν) :
-    ‖(ρ i.1)⁻¹ • blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpQ3Cutoff Q.toLocalChartFamily Z)
+    ‖(ρ i.1)⁻¹ • blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpSlimZeroCutoff Q.toLocalChartFamily Z)
         (cgpCoord Q.toLocalChartFamily Z) x (.inr (.inl j)) -
       sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1) (σ * a + c))‖ ≤
         4 * sgpBlockBound * θ ∧
     ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (cgpRadius Q.toLocalChartFamily Z)
-        (sgpQ3Cutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y (.inr (.inl j)))
+        (sgpSlimZeroCutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y (.inr (.inl j)))
         x w -
       sgpBlockEmbed (fderiv ℝ (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1)) (σ * a + c)
         (σ * dη))‖ ≤ 4 * sgpBlockBound * θ * ν := by
@@ -384,7 +384,7 @@ theorem blockMap_sgpModelBlock_approximation (hΔ : 1 ≤ Δ) (i j : Q.slim.fini
       (fun y => ρ j.1 / ρ i.1 * (Q.slim.centre j.1 hj).coord y) x :=
     hηd.const_smul (ρ j.1 / ρ i.1)
   have heq : (fun y => blockMap (cgpRadius Q.toLocalChartFamily Z)
-      (sgpQ3Cutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y (.inr (.inl j)))
+      (sgpSlimZeroCutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y (.inr (.inl j)))
         =ᶠ[𝓝 x]
       fun y => ρ i.1 • sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1)
         (ρ j.1 / ρ i.1 * (Q.slim.centre j.1 hj).coord y)) := by
@@ -412,12 +412,12 @@ theorem blockMap_zeroModelBlock_approximation (i : Q.slim.finite_centres.toFinse
       mvfderiv 𝓘(ℝ, E3) (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x w -
         σ * dη| ≤ θ * ν)
     (hdv : |σ * dη| ≤ 2 * ν) :
-    ‖(ρ i.1)⁻¹ • blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpQ3Cutoff Q.toLocalChartFamily Z)
+    ‖(ρ i.1)⁻¹ • blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpSlimZeroCutoff Q.toLocalChartFamily Z)
         (cgpCoord Q.toLocalChartFamily Z) x (.inr (.inr (.inr (.inl k)))) -
       sgpBlockEmbed (zeroModelBlock ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius /
         ρ i.1) (σ * a + c))‖ ≤ 4 * sgpBlockBound * θ ∧
     ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (cgpRadius Q.toLocalChartFamily Z)
-        (sgpQ3Cutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y
+        (sgpSlimZeroCutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y
         (.inr (.inr (.inr (.inl k))))) x w -
       sgpBlockEmbed (fderiv ℝ (zeroModelBlock ((Z.zero k.1
         ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i.1)) (σ * a + c) (σ * dη))‖ ≤
@@ -431,7 +431,7 @@ theorem blockMap_zeroModelBlock_approximation (i : Q.slim.finite_centres.toFinse
   have hU : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => Zk.radius / ρ i.1 * Zk.radial y) x :=
     hrad.const_smul (Zk.radius / ρ i.1)
   have heq : (fun y => blockMap (cgpRadius Q.toLocalChartFamily Z)
-      (sgpQ3Cutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y
+      (sgpSlimZeroCutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y
         (.inr (.inr (.inr (.inl k))))) =ᶠ[𝓝 x]
       fun y => ρ i.1 • sgpBlockEmbed (zeroModelBlock (Zk.radius / ρ i.1)
         (Zk.radius / ρ i.1 * Zk.radial y)) := by
@@ -464,7 +464,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 open Classical in
 def sgpTagWeight (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (i : L.slim.finite_centres.toFinset) : CGPTag L Z → ℝ
+    (i : L.slim.finite_centres.toFinset) : GlobalBlockIndex L Z → ℝ
   | .inr (.inl j) => if j = i ∨ j.1 ∈ sgpSlimList L.slim i.1 then 1 else 0
   | .inr (.inr (.inr (.inl k))) =>
       if sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k.1 ((Set.Finite.mem_toFinset _).mp k.2) then 1
@@ -474,13 +474,13 @@ def sgpTagWeight (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
 theorem sgpTagWeight_nonneg
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (i : L.slim.finite_centres.toFinset) (t : CGPTag L Z) : 0 ≤ sgpTagWeight L Z i t := by
+    (i : L.slim.finite_centres.toFinset) (t : GlobalBlockIndex L Z) : 0 ≤ sgpTagWeight L Z i t := by
   rcases t with j | j | j | k | bb <;> simp only [sgpTagWeight] <;> (try split_ifs) <;> norm_num
 
 theorem norm_le_of_tagWeight
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (i : L.slim.finite_centres.toFinset) (A : BlockSpace (fun _ : CGPTag L Z => ℝ²)) {κ Nc : ℝ}
+    (i : L.slim.finite_centres.toFinset) (A : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {κ Nc : ℝ}
     (hA : ∀ t, ‖A t‖ ≤ κ * sgpTagWeight L Z i t)
     (huniq : ∀ k₁ (hk₁ : k₁ ∈ Z.centres) k₂ (hk₂ : k₂ ∈ Z.centres),
       sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₁ hk₁ → sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₂ hk₂ →
@@ -514,7 +514,7 @@ theorem norm_le_of_tagWeight
     split_ifs at h ⊢ <;> simpa using h
   · simpa [sgpTagWeight] using hsq (.inr (.inr (.inr (.inr bb))))
 
-theorem sqrt_block_budget_le {Nc eg ν : ℝ} (hN0 : 0 ≤ Nc) (hN : Nc ≤ egp02SlimCount)
+theorem sqrt_block_budget_le {Nc eg ν : ℝ} (hN0 : 0 ≤ Nc) (hN : Nc ≤ slimChartCountBound)
     (heg : 0 < eg) (hν : 0 ≤ ν) :
     Real.sqrt ((Nc + 2) * (4 * sgpBlockBound * (eg / (10 * sgpGraphBound)) * ν) ^ 2) ≤
       2 / 5 * eg * ν := by
@@ -582,14 +582,14 @@ theorem tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ <
       |(Z.zero k hk).radius / ρ i.1 * mvfderiv 𝓘(ℝ, E3) (Z.zero k hk).radial x w -
         zsgn k * mvfderiv 𝓘(ℝ, E3)
           (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w| ≤ θ * ν)
-    (t : CGPTag Q.toLocalChartFamily Z) :
-    ‖(ρ i.1)⁻¹ • blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpQ3Cutoff Q.toLocalChartFamily Z)
+    (t : GlobalBlockIndex Q.toLocalChartFamily Z) :
+    ‖(ρ i.1)⁻¹ • blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpSlimZeroCutoff Q.toLocalChartFamily Z)
         (cgpCoord Q.toLocalChartFamily Z) x t -
       sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc t
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ ≤
         4 * sgpBlockBound * θ * sgpTagWeight Q.toLocalChartFamily Z i t ∧
     ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (cgpRadius Q.toLocalChartFamily Z)
-        (sgpQ3Cutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y t) x w -
+        (sgpSlimZeroCutoff Q.toLocalChartFamily Z) (cgpCoord Q.toLocalChartFamily Z) y t) x w -
       fderiv ℝ (sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc t)
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)‖ ≤
@@ -602,7 +602,7 @@ theorem tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ <
     mul_nonneg (mul_nonneg (by norm_num) (zero_le_one.trans hB)) hθ0
   have hκν : 0 ≤ 4 * sgpBlockBound * θ * ν := mul_nonneg hκ hν
   have hℓ : (0 : ℝ) < 10 ^ 5 * Δ := mul_pos (by norm_num) hΔ0
-  set Fq := blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpQ3Cutoff Q.toLocalChartFamily Z)
+  set Fq := blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpSlimZeroCutoff Q.toLocalChartFamily Z)
     (cgpCoord Q.toLocalChartFamily Z) with hFq
   have hdv : ∀ σ : ℝ, |σ| ≤ 1 → |σ * mvfderiv 𝓘(ℝ, E3)
       (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w| ≤ 2 * ν := by
@@ -611,7 +611,7 @@ theorem tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ <
     calc |σ| * |mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord
           x w| ≤ 1 * (2 * ν) := mul_le_mul hσ hdη (abs_nonneg _) zero_le_one
       _ = 2 * ν := one_mul _
-  have hnull : ∀ t, x ∉ tsupport (sgpQ3Cutoff Q.toLocalChartFamily Z t) →
+  have hnull : ∀ t, x ∉ tsupport (sgpSlimZeroCutoff Q.toLocalChartFamily Z t) →
       sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc t = (fun _ => 0) →
       ‖(ρ i.1)⁻¹ • Fq x t - sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc t
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ ≤
@@ -627,8 +627,8 @@ theorem tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ <
     exact tag_errors_zero h1 h2 rfl (fderiv_const_apply_eq_zero _ _ _)
       (mul_nonneg hκ (sgpTagWeight_nonneg _ _ _ _))
       (mul_nonneg hκν (sgpTagWeight_nonneg _ _ _ _))
-  have hempty : ∀ t, sgpQ3Cutoff Q.toLocalChartFamily Z t = (fun _ => 0) →
-      x ∉ tsupport (sgpQ3Cutoff Q.toLocalChartFamily Z t) := by
+  have hempty : ∀ t, sgpSlimZeroCutoff Q.toLocalChartFamily Z t = (fun _ => 0) →
+      x ∉ tsupport (sgpSlimZeroCutoff Q.toLocalChartFamily Z t) := by
     intro t hz
     rw [hz]
     simp [tsupport]
@@ -709,7 +709,7 @@ theorem tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ <
       by_cases hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1)
       · obtain ⟨hv, hder⟩ := hslim j.1 hjl hxj
         exact blockMap_sgpModelBlock_approximation Q Z hΔ i j hxj hs.le hθ1 w hν hv hder (hdv _ (hsgn j.1))
-      · have hx : x ∉ tsupport (sgpQ3Cutoff Q.toLocalChartFamily Z (.inr (.inl j))) := by
+      · have hx : x ∉ tsupport (sgpSlimZeroCutoff Q.toLocalChartFamily Z (.inr (.inl j))) := by
           intro hx
           obtain ⟨h1, h2, h3, -⟩ := slim_row Q.toLocalChartFamily hΔ0 hj
           exact hxj (h3 (h2 (h1 hx)))
@@ -723,7 +723,7 @@ theorem tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ <
         · beta_reduce
           rw [sgpModelBlock_eq_zero h0, map_zero]
         · rw [fderiv_sgpModelBlock_eq_zero h0, zero_apply, map_zero]
-    · have hx : x ∉ tsupport (sgpQ3Cutoff Q.toLocalChartFamily Z (.inr (.inl j))) := by
+    · have hx : x ∉ tsupport (sgpSlimZeroCutoff Q.toLocalChartFamily Z (.inr (.inl j))) := by
         intro hx
         exact hjl ⟨hj, x, hx, hxD⟩
       refine hnull _ hx ?_
@@ -755,7 +755,7 @@ theorem tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ <
       rw [hmodel, hd]
       exact blockMap_zeroModelBlock_approximation Q Z i k hs0 hrad hθ1 w hν hv hder (hdv _ (hzsgn k.1))
     · have hx :
-          x ∉ tsupport (sgpQ3Cutoff Q.toLocalChartFamily Z (.inr (.inr (.inr (.inl k))))) := by
+          x ∉ tsupport (sgpSlimZeroCutoff Q.toLocalChartFamily Z (.inr (.inr (.inr (.inl k))))) := by
         intro hx
         exact hm ⟨x, hx, hxD⟩
       refine hnull _ hx ?_
@@ -793,12 +793,12 @@ theorem approx (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 /
     (huniq : ∀ k₁ (hk₁ : k₁ ∈ Z.centres) k₂ (hk₂ : k₂ ∈ Z.centres),
       sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₁ hk₁ → sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₂ hk₂ →
       k₁ = k₂) :
-    ‖(ρ i.1)⁻¹ • cgpProjMap Q.toLocalChartFamily Z (cgpQ3Tags Q.toLocalChartFamily Z) x -
+    ‖(ρ i.1)⁻¹ • cgpProjMap Q.toLocalChartFamily Z (cgpSlimProjectionTags Q.toLocalChartFamily Z) x -
       sgpFullGraph Q.toLocalChartFamily Z i sgn c zsgn zc
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ ≤
       Real.sqrt ((((sgpSlimList Q.slim i.1).ncard : ℝ) + 2) * (4 * sgpBlockBound * θ) ^ 2) ∧
     ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-        (cgpProjMap Q.toLocalChartFamily Z (cgpQ3Tags Q.toLocalChartFamily Z)) x w -
+        (cgpProjMap Q.toLocalChartFamily Z (cgpSlimProjectionTags Q.toLocalChartFamily Z)) x w -
       fderiv ℝ (sgpFullGraph Q.toLocalChartFamily Z i sgn c zsgn zc)
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x
@@ -809,10 +809,10 @@ theorem approx (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 /
     w hν hdη hslim hsupp hzero
   constructor
   · refine norm_le_of_tagWeight Q.toLocalChartFamily Z i _ (fun t => ?_) huniq le_rfl
-    rw [PiLp.sub_apply, PiLp.smul_apply, cgpProjMap_Q3_eq_blockMap, sgpFullGraph_apply]
+    rw [PiLp.sub_apply, PiLp.smul_apply, cgpProjMap_slim_zero_eq_blockMap, sgpFullGraph_apply]
     exact (htag t).1
   · refine norm_le_of_tagWeight Q.toLocalChartFamily Z i _ (fun t => ?_) huniq le_rfl
-    have hcomp := mvfderiv_cgpProjMap_Q3_apply Q.toLocalChartFamily Z hΔ0 he x w t
+    have hcomp := mvfderiv_cgpProjMap_slim_zero_apply Q.toLocalChartFamily Z hΔ0 he x w t
     have hfd := fderiv_orthogonalBlocks_apply_component
       (sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc)
       (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
@@ -829,22 +829,22 @@ end AllTags
 
 section Row
 
-theorem egp02SlimCount_pos : 0 < egp02SlimCount := by
+theorem slimChartCountBound_pos : 0 < slimChartCountBound := by
   have hK : ¬ (0 < -((1 / 2000000 : ℝ) ^ 2)) := by
     have := sq_nonneg (1 / 2000000 : ℝ)
     linarith
-  unfold egp02SlimCount
+  unfold slimChartCountBound
   exact div_pos (VolumeComparison.modelVolume_pos (by norm_num) (by norm_num)
       ⟨by norm_num, fun h => absurd h hK⟩)
     (VolumeComparison.modelVolume_pos (by norm_num) (by norm_num)
       ⟨by norm_num, fun h => absurd h hK⟩)
 
 theorem four_le_sgpGraphBound : 4000 ≤ sgpGraphBound := by
-  have hN := egp02SlimCount_pos
+  have hN := slimChartCountBound_pos
   have hP := le_max_left sgpProfileBound zeroProfileBound
   have hP1 := sgpProfileBound_spec.1
   unfold sgpGraphBound
-  have h1 : (2 : ℝ) ≤ egp02SlimCount + 2 := by linarith
+  have h1 : (2 : ℝ) ≤ slimChartCountBound + 2 := by linarith
   have h2 : (2 : ℝ) ≤ max sgpProfileBound zeroProfileBound + 1 := by linarith
   nlinarith
 
@@ -858,7 +858,7 @@ local instance instMetricNRVZ_SGP4 {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -867,7 +867,7 @@ local instance instChartedNRVZ_SGP4 {X : Type} [MetricSpace X] [ChartedSpace E3 
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -876,7 +876,7 @@ local instance instMetricCRVZ_SGP4 {X : Type} [MetricSpace X] [ChartedSpace E3 X
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
-    (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    (P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -888,7 +888,7 @@ theorem slim_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V vs ζ Λz),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
@@ -901,12 +901,12 @@ theorem slim_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
             |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤
               8 * 10 ^ 5 * Δ →
             ‖(ρ i.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero
-                (cgpQ3Tags P.toLocalChartFamily P.zero) x -
+                (cgpSlimProjectionTags P.toLocalChartFamily P.zero) x -
               sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc
                 ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                  (cgpQ3Tags P.toLocalChartFamily P.zero)) x w -
+                  (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) x w -
                 fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
                   ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
                   (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1
@@ -940,12 +940,12 @@ theorem slim_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
   have he8 : e ≤ 1 / 8 := he.le.trans (by norm_num)
   have hT20 : 1 ≤ T / 20 := one_le_div_twenty hΔ hT
   have hS := hrow₁ X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-    P.toLocalChartPacketsRV hβ2 (hβ1.trans (min_le_left _ _)) ((le_max_left _ _).trans hLmax)
+    P.toLocalChartAtlasWithSlimValue hβ2 (hβ1.trans (min_le_left _ _)) ((le_max_left _ _).trans hLmax)
     hΛ hLΛ hσs hσθ hvθ i.1 hi
   have hZ := hrow₂ X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hβ2 (hβ1.trans (min_le_right _ _)) ((le_max_right _ _).trans hLmax) hΛ hLΛ he hT hΛzT hσs
     hσθ hvθ hζ hζθ hζL hεr i.1 hi
-  obtain ⟨-, hN, -, huniq, hzero01, hcore⟩ := slim_comparison_list P.toLocalChartPacketsR hΛ hΔ hLΛ he hT
+  obtain ⟨-, hN, -, huniq, hzero01, hcore⟩ := slim_comparison_list P.toLocalChartAtlasWithResidual hΛ hΔ hLΛ he hT
     hσs.le hσ1 hi
   obtain ⟨hT0, hℓ0, hsmall⟩ := zero_smallness hΔ hLΛ hT
   obtain ⟨sgn, hsgndef⟩ : ∃ sgn : X → ℝ, ∀ j, sgn j =
@@ -1044,7 +1044,7 @@ theorem slim_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
     obtain ⟨-, -, hD, hV⟩ := Classical.choose_spec (hZ k hk hm)
     obtain ⟨hs0, -⟩ := hzero01 k hk hm
     obtain ⟨-, O, hOo, hOsub, hOc⟩ :=
-      (zero_meeting_clauses P.toLocalChartPacketsR hΛ he hT0 i.1 hℓ0 hsmall).2 k hk hm
+      (zero_meeting_clauses P.toLocalChartAtlasWithResidual hΛ he hT0 i.1 hℓ0 hsmall).2 k hk hm
     have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.zero.zero k hk).radial x :=
       (hOc.contMDiffAt (hOo.mem_nhds (hOsub hxD))).mdifferentiableAt (by simp)
     rw [hzk, hzck]

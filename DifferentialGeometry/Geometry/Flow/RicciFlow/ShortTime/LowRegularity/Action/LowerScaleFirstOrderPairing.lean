@@ -33,7 +33,7 @@ theorem lowerScaleFirstOrderAction_core_pairing_bound
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
             gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g S) δ),
-        LowA1CorePair (I := I) (M := M) g hρ.le hδ0 hδ_le hreal := by
+        lowerScaleFirstOrderActionSecondToFirstOrderLocallyLipschitz (I := I) (M := M) g hρ.le hδ0 hδ_le hreal := by
   obtain ⟨ρ₀, hρ₀, hpair⟩ :=
     radialFirstOrderActionSecondToFirstOrder_pairing_bound (I := I) (M := M) hDim g
   refine ⟨ρ₀, hρ₀, ?_⟩
@@ -47,7 +47,7 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrder_ball_bound
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
-    (hpair : LowA1CorePair (I := I) (M := M)
+    (hpair : lowerScaleFirstOrderActionSecondToFirstOrderLocallyLipschitz (I := I) (M := M)
       g hρ hδ0 hδ_le hreal)
     {R : ℝ} (hR : 0 ≤ R) :
     ∃ C : ℝ, 0 ≤ C ∧

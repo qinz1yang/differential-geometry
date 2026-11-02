@@ -76,8 +76,8 @@ theorem nonempty_mobiusCore_of_decomposition
     (P.piece m.1).mobiusData m.2 (P.inclusion m.1) (P.isSmoothEmbedding m.1)
   choose cB hcBs hcB using hcut
   let Q : CorePieces D :=
-    { PI := PI
-      MI := MI
+    { PlanarPieceIndex := PI
+      MobiusPieceIndex := MI
       kind := kP
       kind_mem := hkP
       base := QP

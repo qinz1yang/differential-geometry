@@ -16,7 +16,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def cylinderAxialReflectionShift (c : ℝ) : PartialDiffeomorph IC IC Cylinder Cylinder ∞ :=
+def cylinderAxialReflectionShift (c : ℝ) : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ :=
   cylinderAxialReflection.trans (cylinderAxialShift c)
 
 theorem cylinderAxialReflectionShift_source (c : ℝ) :

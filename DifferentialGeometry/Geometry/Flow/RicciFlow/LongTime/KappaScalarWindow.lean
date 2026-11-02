@@ -17,7 +17,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-def ShortSLT (θ : ℝ) : Prop :=
+def ShortTimeScalarBound (θ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
     Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A → ∀ Cq : ℝ,
     ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
@@ -88,7 +88,7 @@ def ShortSLT (θ : ℝ) : Prop :=
         G.flow.scalar t z ≤ Q * G.flow.scalar t y
 
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short
-    {θ : ℝ} (hS : ShortSLT.{u} θ)
+    {θ : ℝ} (hS : ShortTimeScalarBound.{u} θ)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -170,7 +170,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short
         Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
         h2, h3⟩)
 
-def KSW (θ₀ : ℝ) : Prop :=
+def KappaScalarWindow (θ₀ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
     0 < η₃ → 0 < Lc →
@@ -259,8 +259,8 @@ def KSW (θ₀ : ℝ) : Prop :=
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
-theorem ksw_of_shortSLT {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
-    (hS : ShortSLT.{u} θ₀) : KSW.{u} θ₀ := by
+theorem kappa_scalar_window_of_short_time_scalar_bound {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
+    (hS : ShortTimeScalarBound.{u} θ₀) : KappaScalarWindow.{u} θ₀ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
   obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
@@ -315,7 +315,7 @@ theorem ksw_of_shortSLT {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 
         (mul_le_mul_of_nonneg_right hθ₀2
           (inv_nonneg.mpr ((records i hT).static b).neck.scale_pos.le))⟩
 
-theorem KSW.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : KSW.{u} θ₀) : KSW.{u} θ₁ := by
+theorem KappaScalarWindow.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : KappaScalarWindow.{u} θ₀) : KappaScalarWindow.{u} θ₁ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
   obtain ⟨Cbirth, hCbirth, hP⟩ := h hεle κ C1 C2 hκ Ctime Cgrad Cg hCg hphi hη₃ hLc
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩

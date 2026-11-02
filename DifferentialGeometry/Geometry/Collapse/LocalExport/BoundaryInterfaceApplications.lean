@@ -33,7 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-theorem emptyInterface (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+theorem emptyInterface (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
     (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
     (hz0 : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -46,7 +46,7 @@ theorem emptyInterface (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
   ⟨C.emptyBases hc hF, C.emptyWholeFiberSpec hc hF,
     ⟨C.emptyZeroDomains hc hF hz0⟩⟩
 
-theorem exists_wholeFiberSpec_initialCoresSpec_of_empty (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+theorem exists_wholeFiberSpec_initialCoresSpec_of_empty (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
     (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
     (hz0 : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -54,10 +54,10 @@ theorem exists_wholeFiberSpec_initialCoresSpec_of_empty (C : BoundaryGaf02Chain 
       letI := S.family.instChartedN
       letI := S.family.instMetricC
       S.family.zero.centres = ∅) :
-    ∃ Bs₁ : BoundaryGaf02Bases C, BoundaryWholeFiberSpec C Bs₁ ∧
+    ∃ Bs₁ : BoundaryStageBases C, BoundaryWholeFiberSpec C Bs₁ ∧
       Nonempty (BoundaryInitialCoresSpecSat C Bs₁) := by
   let Bs := C.emptyBases hc hF
-  let Bs₁ : BoundaryGaf02Bases C :=
+  let Bs₁ : BoundaryStageBases C :=
     Bs.toBoundaryBases (Bs.base_subset_zeroSet_of_later_id fun _ => rfl)
   refine ⟨Bs₁, (C.emptyWholeFiberSpec hc hF).toBoundaryWholeFiberSpec Bs₁ rfl rfl
     fun y hy => (notMem_empty y hy).elim, ⟨?_⟩⟩

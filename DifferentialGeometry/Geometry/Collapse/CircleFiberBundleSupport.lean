@@ -10,7 +10,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem tsupport_subset_of_circle_packet {M F : Type*} [MetricSpace M] [NormedAddCommGroup F]
+theorem tsupport_subset_of_ball_enclosure {M F : Type*} [MetricSpace M] [NormedAddCommGroup F]
     {q : M} {η : M → F} {ζ : M → ℝ} (hη : ContinuousOn η (ball q 200))
     (h102 : ∀ x ∈ ball q 200, ‖η x‖ < 100 → x ∈ ball q 102)
     (hζ : ∀ x, ζ x ≠ 0 → x ∈ ball q 200 ∧ ‖η x‖ < 9) :

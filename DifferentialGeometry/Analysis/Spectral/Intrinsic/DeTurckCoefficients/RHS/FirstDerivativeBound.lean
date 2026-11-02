@@ -393,7 +393,7 @@ theorem partial2_deTurckVF
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem deTurckVFD2_le
+theorem chartDeTurckVFComp_partialDeriv2_abs_le
     (g g_bg : SmoothRiemannianMetric I M) (α : M) {y : E}
     (hy : y ∈ interior (extChartAt I α).target)
     (d m k : Fin (Module.finrank ℝ E))
@@ -688,7 +688,7 @@ theorem partial_chartRHS
       (chartRicciTensor (I := I) g α i j) hRic]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem chartRHSD_abs_le
+theorem chartDeTurckRHSComp_partialDeriv_abs_le
     (g_bg g : SmoothRiemannianMetric I M) (α : M)
     (d i j : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target)

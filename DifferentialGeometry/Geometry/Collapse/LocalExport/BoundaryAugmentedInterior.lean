@@ -119,25 +119,25 @@ theorem interiorMapW_val (x : W.pieceInterior ⊤) :
     exact Subtype.val_injective.extend_apply _ _ x
 
 def boundaryOriginalMap (y : W.Carrier) :
-    BlockSpace (fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) :=
-  Collapse.boundaryOriginalMap S.packet.toBoundaryCollar S.interiorMapW y
+    BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) :=
+  Collapse.boundaryOriginalMap S.boundaryCollar.toBoundaryCollar S.interiorMapW y
 
 theorem boundaryOriginalMap_interior_projection (y : W.Carrier) :
     augmentedInteriorProj (S.boundaryOriginalMap y) = S.interiorMapW y :=
   rfl
 
-theorem boundaryOriginalMap_boundary_block (y : W.Carrier) (bb : Fin S.packet.cusp.count) :
-    S.boundaryOriginalMap y (Sum.inr bb) = planeBlockEmbed (S.packet.block bb y) :=
+theorem boundaryOriginalMap_boundary_block (y : W.Carrier) (bb : Fin S.boundaryCollar.cusp.count) :
+    S.boundaryOriginalMap y (Sum.inr bb) = planeBlockEmbed (S.boundaryCollar.block bb y) :=
   rfl
 
-theorem boundaryOriginalMap_safe {y : W.Carrier} {bb : Fin S.packet.cusp.count}
-    (hy : y ∈ S.packet.safeBand bb) :
+theorem boundaryOriginalMap_safe {y : W.Carrier} {bb : Fin S.boundaryCollar.cusp.count}
+    (hy : y ∈ S.boundaryCollar.safeBand bb) :
     S.boundaryOriginalMap y (Sum.inr bb) =
-      WithLp.toLp 2 (planeAxis (S.packet.height bb y), (1 : ℝ)) :=
-  Collapse.boundaryOriginalMap_safe S.packet.toBoundaryCollar S.interiorMapW hy
+      WithLp.toLp 2 (planeAxis (S.boundaryCollar.height bb y), (1 : ℝ)) :=
+  Collapse.boundaryOriginalMap_safe S.boundaryCollar.toBoundaryCollar S.interiorMapW hy
 
 theorem boundaryOriginalMap_eq_interior_extension_off_collar_support {y : W.Carrier}
-    (hy : y ∉ ⋃ bb, tsupport (S.packet.block bb)) :
+    (hy : y ∉ ⋃ bb, tsupport (S.boundaryCollar.block bb)) :
     S.boundaryOriginalMap y = augmentedInteriorIncl (S.interiorMapW y) :=
   Collapse.boundaryOriginalMap_eq_interior_extension_off_collar_support _ _ hy
 
@@ -154,7 +154,7 @@ theorem boundaryOriginalMap_edgePrime_formula (x : W.pieceInterior ⊤) :
   rw [S.interiorMapW_val x]
   rfl
 
-theorem consumerConstant_ge (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
+theorem baseConstant_le_augmentedConstant (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
     2010000 + 2000000 * Δ ≤ 2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹ := by
   have h1 := inv_pos.mpr hβ1
   have h2 := inv_pos.mpr hb
@@ -170,7 +170,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hK0 := consumerConstant_ge hΔ hV hβ1 hb
+  have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
   refine ((PiLp.continuousLinearEquiv 2 ℝ fun _ : S.IntTag => WithLp 2 (ℝ² × ℝ)).symm :
     (∀ _ : S.IntTag, WithLp 2 (ℝ² × ℝ)) →L[ℝ]
@@ -292,13 +292,13 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
 theorem boundaryOriginalMap_smooth (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) :
-    ContMDiff W.model 𝓘(ℝ, BlockSpace (fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)) ∞
+    ContMDiff W.model 𝓘(ℝ, BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)) ∞
       S.boundaryOriginalMap :=
-  Collapse.boundaryOriginalMap_smooth S.packet.toBoundaryCollar S.interiorMapW
+  Collapse.boundaryOriginalMap_smooth S.boundaryCollar.toBoundaryCollar S.interiorMapW
     (S.contMDiff_interiorMapW hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he)
 
 theorem boundaryOriginalMap_eq_activeFormula {x : W.pieceInterior ⊤}
-    (hx : x.val ∉ ⋃ bb, tsupport (S.packet.block bb)) :
+    (hx : x.val ∉ ⋃ bb, tsupport (S.boundaryCollar.block bb)) :
     S.boundaryOriginalMap x.val = augmentedInteriorIncl (S.interiorMapOn x) := by
   rw [S.boundaryOriginalMap_eq_interior_extension_off_collar_support hx, S.interiorMapW_val]
 

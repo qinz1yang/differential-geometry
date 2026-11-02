@@ -25,8 +25,8 @@ theorem NativeEstimates.time_derivative_gradient_on_stage
     (K.time j < s →
       |derivWithin (fun v => metricScalarAt (K.toHistory.stageMetric j v) y) (Iic s) s| ≤
         Ctime * metricScalarAt (K.toHistory.stageMetric j s) y ^ 2) ∧
-    ∀ v : TangentSpace I3 y,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ)
+    ∀ v : TangentSpace ThreeSpaceModel y,
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ)
         (metricScalarAt (K.toHistory.stageMetric j s)) y v)| ≤
       Cgrad * metricScalarAt (K.toHistory.stageMetric j s) y *
         Real.sqrt (metricScalarAt (K.toHistory.stageMetric j s) y) *
@@ -36,7 +36,7 @@ theorem NativeEstimates.time_derivative_gradient_on_stage
       ∀ (t : ℝ), t ∈ Ico a b → ∀ (x : Q.Carrier), qcan < G.flow.scalar t x →
       (a < t → |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤
         Ctime * G.flow.scalar t x ^ 2) ∧
-      ∀ v : TangentSpace I3 x,
+      ∀ v : TangentSpace ThreeSpaceModel x,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t x v| ≤
           Cgrad * G.flow.scalar t x * Real.sqrt (G.flow.scalar t x) *
             Real.sqrt ((G.flow.base.metric t).inner x v v) := by

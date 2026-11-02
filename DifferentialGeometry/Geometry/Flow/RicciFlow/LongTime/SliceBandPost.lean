@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
 import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSliceBandNK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSliceBandEstimates
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 theorem Rows.exists_cornerScale_safe (Rw : Rows W E)
-    (safe : ProducerSafeNeighbourhoods Rw) (e : Rw.edge.EdgeEnd) :
+    (safe : SafeNeighbourhoods Rw) (e : Rw.edge.EdgeEnd) :
     ∃ l₀ : ℝ, 0 < l₀ ∧ ∀ l, 0 < l → l ≤ l₀ → ∀ v : ℝ × ℝ, |v.1| ≤ 3 → |v.2| ≤ 3 →
       l • v ∈ (Rw.labelledTubes.chart e).target ∧
         (Rw.labelledTubes.chart e).toPartialEquiv.symm (l • v) ∈ safe.cornerBase e := by
@@ -30,7 +30,7 @@ theorem Rows.exists_cornerScale_safe (Rw : Rows W E)
     (safe.rimBase_mem e) zero_lt_three
 
 theorem Rows.exists_scaledCornerChart (Rw : Rows W E)
-    (safe : ProducerSafeNeighbourhoods Rw) (e : Rw.edge.EdgeEnd) :
+    (safe : SafeNeighbourhoods Rw) (e : Rw.edge.EdgeEnd) :
     ∃ (l : ℝ) (hl : 0 < l) (hbox : ∀ v ∈ rimBox 3, l • v ∈ (Rw.labelledTubes.chart e).target),
       (scaledChart (Rw.labelledTubes.chart e) l 3 hl hbox).source = rimBox 3 ∧
       ∀ v ∈ rimBox 3,

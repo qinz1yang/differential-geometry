@@ -50,14 +50,14 @@ structure MixedWiringData [Fact (0 < D.level 0)] where
   injΦ : ∀ j, Injective (Φ j)
   projΦ : ∀ j q, F.projection (Φ j q) = P.pieces.ιP j q.1
   rangeΦ : ∀ j, range (Φ j) = F.projection ⁻¹' range (P.pieces.ιP j)
-  χ : P.pieces.MI → mobiusBundleCarrier.{u}.Carrier → T.components.piece i
+  χ : P.pieces.MobiusPieceIndex → mobiusBundleCarrier.{u}.Carrier → T.components.piece i
   smoothχ : ∀ m, ContMDiff mobiusBundleCarrier.{u}.model T.cutCarrier.model ∞ (χ m)
   bijχ : ∀ m q, Bijective (mfderiv mobiusBundleCarrier.{u}.model T.cutCarrier.model (χ m) q)
   injχ : ∀ m, Injective (χ m)
   rangeχ : ∀ m, range (χ m) = F.projection ⁻¹' range (P.pieces.ιM m)
   zeroχ : ∀ m, range (fun t => χ m (mobiusExternalCollar (t, halfZero))) =
     F.projection ⁻¹' P.zeroSec (.inr m)
-  nonempty : Nonempty (P.pieces.PI ⊕ P.pieces.MI)
+  nonempty : Nonempty (P.pieces.PlanarPieceIndex ⊕ P.pieces.MobiusPieceIndex)
   δ₀ : ℝ
   δ₀_pos : 0 < δ₀
   δ₀_le_width : δ₀ ≤ 1 / 16
@@ -100,7 +100,7 @@ structure MixedWiringData [Fact (0 < D.level 0)] where
     ∃ s : T.OwnedSide i,
       z.val ∈ connectedComponentIn (lowSet F D) (T.sideCollar s.val (1, halfZero))
 
-theorem range_sideTorus_planar {j : P.pieces.PI} (l : Fin (P.pieces.kind j))
+theorem range_sideTorus_planar {j : P.pieces.PlanarPieceIndex} (l : Fin (P.pieces.kind j))
     {Φ : (P.pieces.base j).surface.Carrier × Circle → T.components.piece i}
     (hπ : ∀ q, F.projection (Φ q) = P.pieces.ιP j q.1)
     (hrange : range Φ = F.projection ⁻¹' range (P.pieces.ιP j)) :
@@ -318,7 +318,7 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
     rw [hτ s] at hτm
     obtain ⟨t', ht'⟩ := hτm
     exact P.bottom_unique (βh s) h (ht'.trans hz₀)
-  have hne : Nonempty (P.pieces.PI ⊕ P.pieces.MI) := by
+  have hne : Nonempty (P.pieces.PlanarPieceIndex ⊕ P.pieces.MobiusPieceIndex) := by
     obtain ⟨b, hb⟩ := D.exists_level_zero_lt
     obtain ⟨y, -⟩ := P.exists_pt_of_level hb.le
     exact ⟨P.pieces.piece y⟩

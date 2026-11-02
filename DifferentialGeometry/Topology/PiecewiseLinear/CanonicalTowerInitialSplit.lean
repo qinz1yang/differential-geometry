@@ -51,7 +51,7 @@ theorem exists_polyhedral_initialSurface_split (ht : IsTube K N C D Dbd h N')
         initialSurface S'' T'' P')
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h u})
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h v}))
-    (h303 : Moise303) (i : ℤ)
+    (h303 : SeparationPreservingAnnularSplit) (i : ℤ)
     (hnull : ∃ G ∈ evenTorusSeams T'' i, boundsDiskIn G (T'' (2 * i))) :
     ∃ (j : ℤ) (G M L' U : Set E3), (j = i - 1 ∨ j = i) ∧
       G ∈ traceCircles (canonicalOddPiece S'' T'' j) (T'' (2 * i)) ∧
@@ -162,7 +162,7 @@ theorem exists_initialSurface_split (ht : IsTube K N C D Dbd h N')
         initialSurface S'' T'' P')
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h u})
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h v}))
-    (h303 : Moise303) (i : ℤ)
+    (h303 : SeparationPreservingAnnularSplit) (i : ℤ)
     (hnull : ∃ G ∈ evenTorusSeams T'' i, boundsDiskIn G (T'' (2 * i))) :
     ∃ (j : ℤ) (G M L' U : Set E3), (j = i - 1 ∨ j = i) ∧
       G ∈ traceCircles (canonicalOddPiece S'' T'' j) (T'' (2 * i)) ∧

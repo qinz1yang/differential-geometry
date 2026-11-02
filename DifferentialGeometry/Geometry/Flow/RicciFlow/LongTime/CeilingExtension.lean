@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem hUSCtop_extendAt (Hb : RetainedCoreHistory.{u})
+theorem riemannianEDist_lt_near_left_at_extendAt_horizon (Hb : RetainedCoreHistory.{u})
     (hend : Hb.time (Fin.last Hb.eventCount) = Hb.horizon) {sb : ℝ}
     (Gb : (Hb.stage (Fin.last Hb.eventCount)).IncomingSlab (Hb.time (Fin.last Hb.eventCount)) sb)
     (hG : Gb.flow.base.metric (Hb.time (Fin.last Hb.eventCount)) =
@@ -158,7 +158,7 @@ theorem exists_extendAt_ceiling :
     r hsmall hclock seedTrace a₀ ha₀ hpin hσT has y R L hR hgood hQb hstep haS haσ haL hdepth hRa z
     hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL q T₀ hT₀ records hOld hcan hDm hacc hm hscale hzy hdσ hnum
   exact h hC2 (Hb.extendAt hend Gb hG hat hts) haT hsmall hclock seedTrace ha₀ hpin hσT has y L hR
-    hgood hQb hstep haS haσ (hUSCtop_extendAt Hb hend Gb hG hat hts _) haL hdepth hRa hz A hℓ
+    hgood hQb hstep haS haσ (riemannianEDist_lt_near_left_at_extendAt_horizon Hb hend Gb hG hat hts _) haL hdepth hRa hz A hℓ
     hKℓ hℓr hKr hKC hℓρ hρL hT₀ records hOld hcan hDm hacc hm hscale hzy hdσ hnum
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

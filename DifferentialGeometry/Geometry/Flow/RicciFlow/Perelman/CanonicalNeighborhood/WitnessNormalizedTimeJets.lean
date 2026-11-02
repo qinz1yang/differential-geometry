@@ -96,7 +96,7 @@ end Fields
 section Comparison
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -130,7 +130,7 @@ theorem quadratic_comparison_of_error_norm
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem MetricComparisonOn.jet_eq_of_genuine_towers
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U J order eps) (hJ : UniqueDiffOn ℝ J)
     (A B : ℕ → ℝ → Tensor0SField (I := I) (M := N) (n := ∞) 2)

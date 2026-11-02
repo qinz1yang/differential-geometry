@@ -201,39 +201,39 @@ private theorem shiShiftQuartic_mono {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A
 
 private theorem shiHigherLYCoeff_mono (d m : ℕ) {T T' A A' : Real}
     (hTT : T ≤ T') (hA : 0 ≤ A) (hAA : A ≤ A') :
-    shiHigherLYCoeff d m T A ≤ shiHigherLYCoeff d m T' A' := by
+    shiHigherTopOrderReactionCoeff d m T A ≤ shiHigherTopOrderReactionCoeff d m T' A' := by
   have hc := rmTowerCost_nonneg d (m + 1)
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
   have hsq := sq_le_sq_of_nonneg hA hAA
   have h : rmTowerCost d (m + 1) * ((m : Real) + 2) * (T + A ^ 2 / 2) ≤
       rmTowerCost d (m + 1) * ((m : Real) + 2) * (T' + A' ^ 2 / 2) :=
     mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg hc (by linarith))
-  unfold shiHigherLYCoeff
+  unfold shiHigherTopOrderReactionCoeff
   linarith
 
 private theorem shiHigherLXConst_mono (d m : ℕ) {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A') :
-    shiHigherLXConst d m A ≤ shiHigherLXConst d m A' := by
+    shiHigherLowerOrderReactionConst d m A ≤ shiHigherLowerOrderReactionConst d m A' := by
   have hc := rmTowerCost_nonneg d m
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
   have hA' : (0 : Real) ≤ A' := le_trans hA hAA
   have hcube : A ^ 3 ≤ A' ^ 3 := pow_le_pow_left₀ hA hAA 3
-  unfold shiHigherLXConst
+  unfold shiHigherLowerOrderReactionConst
   exact mul_le_mul_of_nonneg_left hcube (mul_nonneg hc (by linarith))
 
 private theorem shiHigherFConst_mono (d m : ℕ) {T T' A A' : Real}
     (hT : 0 ≤ T) (hTT : T ≤ T') (hA : 0 ≤ A) (hAA : A ≤ A') :
     shiHigherFConst d m T A ≤ shiHigherFConst d m T' A' := by
   have hLY := shiHigherLYCoeff_mono d m hTT hA hAA
-  have hLY0 := shiHigherLYCoeff_nonneg hT d m A
+  have hLY0 := shiHigherTopOrderReactionCoeff_nonneg hT d m A
   have hLX := shiHigherLXConst_mono d m hA hAA
-  have hLX0 := shiHigherLXConst_nonneg hA d m
+  have hLX0 := shiHigherLowerOrderReactionConst_nonneg hA d m
   have hsq := sq_le_sq_of_nonneg hA hAA
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
-  have h1 : (1 + 5 * A ^ 2) * shiHigherLYCoeff d m T A ≤
-      (1 + 5 * A' ^ 2) * shiHigherLYCoeff d m T' A' :=
+  have h1 : (1 + 5 * A ^ 2) * shiHigherTopOrderReactionCoeff d m T A ≤
+      (1 + 5 * A' ^ 2) * shiHigherTopOrderReactionCoeff d m T' A' :=
     mul_le_mul (by linarith) hLY hLY0 (by nlinarith [sq_nonneg A'])
   have h2 : (m : Real) * A ^ 2 ≤ (m : Real) * A' ^ 2 := mul_le_mul_of_nonneg_left hsq hm
-  have h3 : shiHigherLXConst d m A * T ≤ shiHigherLXConst d m A' * T' :=
+  have h3 : shiHigherLowerOrderReactionConst d m A * T ≤ shiHigherLowerOrderReactionConst d m A' * T' :=
     mul_le_mul hLX hTT hT (le_trans hLX0 hLX)
   unfold shiHigherFConst
   linarith

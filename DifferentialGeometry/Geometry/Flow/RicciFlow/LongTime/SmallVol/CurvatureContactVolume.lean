@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.BGAdapter
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.BishopGromovVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.HistoryDegreeBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolumePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
@@ -231,7 +231,7 @@ theorem terminal_volume_of_curvature_contact_of_degree (ε C1 C2 : ℝ) (N : ℕ
             (H.stageMetric (H.activeStage t) t)
             (riemannianBallOf (H.stageMetric (H.activeStage t) t) p r) := by
   obtain ⟨κN, hκN, hconsumer⟩ :=
-    DifferentialGeometry.RicciFlow.Surgery.canonicalBallConsumer_of_stage_degree.{u} ε C1 C2 N hN
+    DifferentialGeometry.RicciFlow.Surgery.exists_uniform_ball_volume_lower_of_canonicalWitness_stageDegreeBound.{u} ε C1 C2 N hN
   obtain ⟨κ, hκ, hcore⟩ := terminal_volume_of_curvature_contact_seed.{u} C2 κN hκN
   refine ⟨κ, hκ, ?_⟩
   intro H t p σ hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv hcan hdeg
@@ -274,7 +274,7 @@ theorem terminal_volume_of_curvature_contact_of_nonround (ε C1 C2 : ℝ) :
     (curvature_scale_hundredth hσ hcurv)
   exact hcore H t p hσ hsmall a hat ha htrace x hx A v hav hvt hv hcurv V hseed
 
-theorem terminal_volume_of_curvature_contact_of_BGAdapter (ε C1 C2 K : ℝ)
+theorem terminal_volume_of_curvature_contact_of_ricci_lower_bound (ε C1 C2 K : ℝ)
     (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hK : 0 ≤ K) :
     ∃ κ : ℝ, 0 < κ ∧
     ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)

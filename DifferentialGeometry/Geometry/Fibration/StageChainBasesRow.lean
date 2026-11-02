@@ -21,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem bases_row (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ 0 < Ξ j (Γ j) ∧
-        Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧ 0 < S j ∧
+        smoothingModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧ 0 < S j ∧
         S j < Ξ j (Γ j) / 10000 ∧ 0 < eg j ∧ eg j < Γ j * S j / 100 ∧ 0 < c j ∧ 0 ≤ cw j) ∧
       c 0 ≤ c 1 ∧ c 1 ≤ c 2 ∧ c 2 < cadj ∧
       ∃ σ η₂ γ₀ ηc θt : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ 0 < η₂ ∧ 0 < γ₀ ∧ γ₀ ≤ 1 ∧ 0 < ηc ∧
@@ -50,8 +50,8 @@ theorem bases_row (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hca
         εr < eg 1 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) → β 2 = β₂ → β 1 ≤ η₀₂ →
         Lc₂ ≤ Lmax → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 → ζ < θs ^ 2 / 10 ^ 6 →
         ζ < 1 / (100 * (1000000 * Δ)) → εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
-        ∀ x₀ : X, ∃ C : Gaf02ChainE P Kj (fun j => Ξ j (Γ j)) Γ S eg c cw, C.x₀ = x₀ ∧
-          Nonempty (Gaf02Bases C.toChain C.rough) := by
+        ∀ x₀ : X, ∃ C : StageChainWithPlanes P Kj (fun j => Ξ j (Γ j)) Γ S eg c cw, C.x₀ = x₀ ∧
+          Nonempty (StageBases C.toChain C.rough) := by
   obtain ⟨θ, Ξ, c, Γ, S, eg, cw, hj, hc01, hc12, hc2, σ, η₂, γ₀, ηc, θt, h1, h2, h3, h4, h5, h6,
     h7, h8, hrow⟩ := chainE_row Kj hν hν1 hcadj
   refine ⟨θ, Ξ, c, Γ, S, eg, cw, hj, hc01, hc12, hc2, σ, η₂, γ₀, ηc, θt, h1, h2, h3, h4, h5, h6,

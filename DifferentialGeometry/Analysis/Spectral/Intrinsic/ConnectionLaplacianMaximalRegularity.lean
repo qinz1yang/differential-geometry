@@ -42,7 +42,7 @@ private theorem apply_eq_apply_add_of_eq
     F x = F y + w := by
   rw [hxyz, hadd, hz]
 
-noncomputable def timeH1blockTransport
+noncomputable def timeH1BlockTransport
     {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] {Tt : ℝ}
     (Li : X →L[ℝ] Y) (Ld : timeL2 X Tt →L[ℝ] timeL2 Y Tt)
     (hInitial : ∀ x, ‖Li x‖ ≤ ‖x‖) (hDeriv : ∀ v, ‖Ld v‖ ≤ ‖v‖) :
@@ -68,21 +68,21 @@ noncomputable def timeH1blockTransport
       have h := Real.sqrt_le_sqrt hsq
       rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (by positivity)] at h)
 
-@[simp] theorem timeH1blockTransport_initial
+@[simp] theorem timeH1BlockTransport_initial
     {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [hComplete : CompleteSpace Y] {Tt : ℝ}
     (Li : X →L[ℝ] Y) (Ld : timeL2 X Tt →L[ℝ] timeL2 Y Tt)
     (hInitial : ∀ x, ‖Li x‖ ≤ ‖x‖) (hDeriv : ∀ v, ‖Ld v‖ ≤ ‖v‖) (u : timeH1 X Tt) :
-    (timeH1blockTransport Li Ld hInitial hDeriv u).initial = Li u.initial := by
+    (timeH1BlockTransport Li Ld hInitial hDeriv u).initial = Li u.initial := by
   let _ := hComplete
   rfl
 
-@[simp] theorem timeH1blockTransport_deriv
+@[simp] theorem timeH1BlockTransport_deriv
     {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [hComplete : CompleteSpace Y] {Tt : ℝ}
     (Li : X →L[ℝ] Y) (Ld : timeL2 X Tt →L[ℝ] timeL2 Y Tt)
     (hInitial : ∀ x, ‖Li x‖ ≤ ‖x‖) (hDeriv : ∀ v, ‖Ld v‖ ≤ ‖v‖) (u : timeH1 X Tt) :
-    (timeH1blockTransport Li Ld hInitial hDeriv u).deriv = Ld u.deriv := by
+    (timeH1BlockTransport Li Ld hInitial hDeriv u).deriv = Ld u.deriv := by
   let _ := hComplete
   rfl
 
@@ -122,8 +122,8 @@ private theorem timeH1blockTransport_norm_le
     (Li : X →L[ℝ] Y) (Ld : timeL2 X Tt →L[ℝ] timeL2 Y Tt)
     (hInitial : ∀ x, ‖Li x‖ ≤ ‖x‖) (hDeriv : ∀ v, ‖Ld v‖ ≤ ‖v‖)
     (u : timeH1 X Tt) :
-    ‖timeH1blockTransport Li Ld hInitial hDeriv u‖ ≤ ‖u‖ := by
-  have hsq : ‖timeH1blockTransport Li Ld hInitial hDeriv u‖ ^ 2 ≤ ‖u‖ ^ 2 := by
+    ‖timeH1BlockTransport Li Ld hInitial hDeriv u‖ ≤ ‖u‖ := by
+  have hsq : ‖timeH1BlockTransport Li Ld hInitial hDeriv u‖ ^ 2 ≤ ‖u‖ ^ 2 := by
     rw [timeH1.norm_sq_eq, timeH1.norm_sq_eq]
     change ‖Li u.initial‖ ^ 2 + ‖Ld u.deriv‖ ^ 2 ≤
       ‖u.initial‖ ^ 2 + ‖u.deriv‖ ^ 2
@@ -258,7 +258,7 @@ theorem connection_laplacian_l2_maximal_regularity
         (h_compact := h_compact) (a := 0) _hT w)
   have hAop_apply : ∀ w, Aop w = maximalRegularityOp (I := I) (M := M) 0 _hT w :=
     fun w => rfl
-  let H1t := timeH1blockTransport (Tt := T)
+  let H1t := timeH1BlockTransport (Tt := T)
     (ψ.toLinearIsometry.toContinuousLinearMap) Φ
     (fun x => (ψ.norm_map x).le) hΦ_apply
   have hH1t_initial : ∀ u, (H1t u).initial = ψ u.initial := fun u => rfl

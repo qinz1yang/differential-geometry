@@ -533,7 +533,7 @@ theorem driver_residual_of_rescaled_high_scalar_residual {P : OrientedThreeStage
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
     K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_sepT
+  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (t := fun n => (σ n : ℝ)) (y := yG)

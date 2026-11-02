@@ -15,7 +15,7 @@ theorem boundaryChain_choice (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj : 0 < c
     (hb : 0 ≤ bcut) (hκ : 0 < κ) (hL : 0 ≤ L₀) :
     ∃ (Ξf : Fin 3 → ℝ → ℝ) (Ξ c Γ Sg eg : Fin 3 → ℝ),
       (∀ j, Ξ j = Ξf j (Γ j) ∧ 0 < Γ j ∧ Γ j < 1 ∧ 0 < Ξ j ∧ Ξ j < 1 / 10 ∧
-        Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξf j) (Γ j) ∧
+        smoothingModulusAt (gafStageDim j) Kj (5 / 3) (Ξf j) (Γ j) ∧
         Γ j * ((80 * (5 / 3) + 31) * (Ξf j (Γ j))⁻¹ + 2) < 1 ∧ 0 < Sg j ∧
         Sg j < Ξ j / 10000 ∧ Sg j < Γ j / 200 ∧ 128 * (Ξ j)⁻¹ * Sg j ≤ 1 / 5 ∧ 0 < eg j ∧
         eg j < 1 / 100 ∧ eg j < Γ j * Sg j / 100 ∧ eg j < Sg j / 1000 ∧ 0 < c j ∧

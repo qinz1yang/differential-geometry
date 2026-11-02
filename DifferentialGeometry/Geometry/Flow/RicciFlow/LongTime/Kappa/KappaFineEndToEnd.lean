@@ -96,7 +96,7 @@ theorem kappaFineScale_of_envelope (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.
 
 theorem surgeryActionBarrier_of_native_fineCap {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hact : ∀ n i b, CanonicalInsertion ((N.records n i).static b))
     (hδ : ∀ s, 0 ≤ s → N.params.delta s ≤ δ s) (hΛ : ∀ A, 0 < A → 0 < Λ A)
     (hfine : KappaFineScale P g N.params α Λ N.Ctime) :
@@ -141,7 +141,7 @@ theorem surgeryActionBarrier_of_native_fineCap {P : OrientedThreeStage.{u}} {g :
 
 theorem localKappaWideSupply_of_native_fineCap {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hW : WeightedMinBound F δ α N.params.neckRadius C)
     (hB : SeedRegularBlock F δ α N.params.neckRadius (weightedMinLengthConst C) D κ)
     (hκ : ∀ A, 0 < A → 0 < κ A)
@@ -154,9 +154,9 @@ theorem localKappaWideSupply_of_native_fineCap {P : OrientedThreeStage.{u}} {g :
       (fun A _ => weightedMinLevel_pos C A) hfine)
     (fun _ _ => le_rfl) hB hκ
 
-theorem nonempty_pre841Data_of_native_fineCap {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_kappaNoncollapsing_of_native_fineCap {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hW : WeightedMinBound F δ α N.params.neckRadius C)
     (hB : SeedRegularBlock F δ α N.params.neckRadius (weightedMinLengthConst C) D κ)
     (hκ : ∀ A, 0 < A → 0 < κ A)
@@ -224,13 +224,13 @@ theorem nonempty_pre841Data_of_native_fineCap {P : OrientedThreeStage.{u}} {g : 
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+    Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
   have hloc : LocalKappaSupply F δ α N.params.neckRadius :=
     (localKappaWideSupply_of_native_fineCap N hW hB hκ hδ hact hfine).toLocalKappaSupply
   obtain ⟨κ₁, hκ₁, hW₁⟩ :=
     localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA
   have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
-  exact ⟨pre841Data_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+  exact ⟨noncollapsedCanonicalHypotheses_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -26,18 +26,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem backwardCylinderLimit_eventually_strongNeck_with_map
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {L : PointedRiemannianManifold.{u, 0, 0} I3} {phi : ℕ → ℕ}
+    {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {phi : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) L phi)
     (C : MetricConvergenceData Phi)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
-    (h : ℝ → SmoothRiemannianMetric I3 L.M) (hzero : h 0 = L.metric)
+    (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.M) (hzero : h 0 = L.metric)
     (hconvergence : ∀ K : Set L.M, IsCompact K → ∀ order : ℕ, ∀ eta : ℝ, 0 < eta →
       ∀ᶠ i in atTop, Nonempty (MetricComparisonOn (fun theta => h (1 - theta))
         (backwardScaledMetric F.S (tau (phi i)) (htau (phi i))) (Phi.map i) K
         (Icc (1 : ℝ) 3) order eta))
-    (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ L.M)
+    (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0, DifferentialGeometry.Diffeomorph.pullbackMetricCross (h t) d =
       scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) :
     let z := d.symm L.basepoint

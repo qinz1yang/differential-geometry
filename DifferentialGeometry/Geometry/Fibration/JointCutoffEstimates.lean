@@ -13,7 +13,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Fibration
 
-theorem finite_joint_packet_strict_error {E V ι : Type*}
+theorem finite_joint_cutoff_strict_error {E V ι : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [Fintype ι]
     {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs : ∀ j, s j ∈ Icc (1 / 2) 2)
@@ -30,14 +30,14 @@ theorem finite_joint_packet_strict_error {E V ι : Type*}
     let W := DifferentialGeometry.Analysis.fixedJointCutoffNetwork Δ s u v
     ∀ x ∈ D, ‖W (U x) - W (V₀ x)‖ < τ ∧
       ‖fderiv ℝ (W ∘ U) x - fderiv ℝ (W ∘ V₀) x‖ < τ := by
-  have h := (finite_joint_packet_c1_on hΔ s hs u v hu hv U V₀ D hε hL hU hV
+  have h := (finite_joint_cutoff_c1_on hΔ s hs u v hu hv U V₀ D hε hL hU hV
     hclose hDclose hDV).2
   dsimp only
   intro x hx
   have hb := (h x hx).trans_lt hbudget
   exact ⟨(le_max_left _ _).trans_lt hb, (le_max_right _ _).trans_lt hb⟩
 
-theorem exists_dependent_small_packet_parameters {ι κ : Type*} [Finite ι]
+theorem exists_dependent_parameters_of_acyclic {ι κ : Type*} [Finite ι]
     {r : ι → ι → Prop} (hacyclic : ∀ i, ¬ Relation.TransGen r i i)
     (upper : ι → Finset κ) (bound : ∀ i, (∀ j, r j i → ℝ) → κ → ℝ)
     (hbound : ∀ i v j, j ∈ upper i → 0 < bound i v j) :
@@ -59,7 +59,7 @@ noncomputable section
 open Set Metric
 open scoped ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Fibration
-theorem finite_packet_cloud_and_rank {V E H : Type*}
+theorem graph_coverage_and_rank {V E H : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -87,9 +87,9 @@ theorem finite_packet_cloud_and_rank {V E H : Type*}
     have hh := hreg (Q (F p)) (mem_closedBall_self (div_pos hr hΓ).le)
     rw [hcoord p hp] at hh
     exact hh.differentiableAt (by norm_num)
-  have hrank := finite_packet_graph_rank Φ Q hQ hgraph η F p hΦ ha hea hl hT hL herror
+  have hrank := graph_projection_surjective_and_rank_bounds Φ Q hQ hgraph η F p hΦ ha hea hl hT hL herror
   refine ⟨hrank.1, hrank.2.1, ?_⟩
-  exact finite_packet_original_image_coverage F η D Φ Q
+  exact hausdorffDist_image_graph_le F η D Φ Q
     (fun z => (Q.le_opNorm z).trans (mul_le_of_le_one_left (norm_nonneg _) hQ))
     hgraph p hp hσ hΓ hB he hrlow hrhigh hebudget hcurv hreg hsecond hcoord happrox hcover
 

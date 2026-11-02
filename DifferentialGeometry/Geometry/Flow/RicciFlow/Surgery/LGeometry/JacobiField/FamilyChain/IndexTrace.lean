@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CInduction
+import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityInduction
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 

@@ -30,7 +30,7 @@ def restrict (H : RetainedCoreHistory.{u})
     event_initial := ?_
     event_output := ?_
     finalSlab := K.finalSlab
-    final_initial := K.final_initial }
+    horizon_slab_initial_metric := K.final_initial }
   · let j : Fin H.eventCount := Fin.castLE (Nat.le_of_lt_succ k.isLt) i
     exact RetainedCoreEvent.transport
       (ObservedHistory.restrict_stage_apply H.toHistory t i.castSucc).symm

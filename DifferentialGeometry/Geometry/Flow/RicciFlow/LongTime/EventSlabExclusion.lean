@@ -26,7 +26,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_lateHI_closed_rings_no :
+theorem false_of_event_slab_selection_late_hamilton_ivey :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -170,7 +170,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_no :
             ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_lateHI_prefix_full.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_event_slab_selection_late_hamilton_ivey_prefix_distance.{u}
   refine ⟨epsW, hepsW, fun ε hε h11 hεW hεX hεN => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε h11 hεW hεX hεN
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -257,7 +257,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_no :
       (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) :=
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => hslab' n i (Fin.castSucc_lt_last i))
-  have hHI' := fun n => (K n).hHI_prefixAt (j n).castSucc (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (j n).castSucc (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (j n).castSucc (recordsK n) (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (j n).castSucc).eventCount),
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
@@ -288,7 +288,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_no :
   have hrX : (0 : ℝ) < 1 / 100 := by norm_num
   have hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
       InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ n + τ) x :=
-    fun n τ x => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n)
+    fun n τ x => (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n)
       (ObservedHistory.hiActive_of_records (K n).toHistory (recordsF n) (ha₀ n) (hHI n)) τ x
   let recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (p n) := fun n =>

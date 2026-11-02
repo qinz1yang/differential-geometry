@@ -268,7 +268,7 @@ theorem sphereSharedSafe : SharedSafe (sphereRowsW J) sphereSharedSafeFamily whe
   off_region σ := sphereSharedSafe_off_region σ
   off_external _ i := i.elim0
 
-def sphereSafe : ProducerSafeNeighbourhoods (sphereRowsW J) where
+def sphereSafe : SafeNeighbourhoods (sphereRowsW J) where
   shared := sphereSharedSafeFamily
   shared_safe := sphereSharedSafe J
   cornerBase := circSafeBase

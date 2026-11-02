@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVKappaClosure
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeed
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
@@ -83,7 +83,7 @@ theorem pickedBallKappa_of_regional (K : RetainedCoreHistory.{u})
   regionalKappa_of_closure K.toHistory haT hsT has seedTrace y hR hL hκR hdσ j _ _ v ha ht h1
     h2 (fun τ haτ hτv hτ1 _ x hx => hall x hx τ haτ hτv hτ1)
 
-theorem ObservedHistory.shallowSliceRC_of_pickedBall_kappa
+theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_kappa
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -218,8 +218,8 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_kappa
               ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ) τ)
               (riemannianBallOf ((K n).toHistory.stageMetric
                   ((K n).toHistory.activeStage τ) τ) zz b)) :
-    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R := by
-  refine Topology.ObservedHistory.shallowSliceRC_of_pickedBall_seed hθ₀ hθ₀2 hεle hκ hphi hCg hη₃ hLc
+    Topology.ObservedHistory.shallowSliceCurvatureDichotomy η₃ Lc (fun n => (K n).toHistory) σ y R := by
+  refine Topology.ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_seed hθ₀ hθ₀2 hεle hκ hphi hCg hη₃ hLc
     htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK σ y R hσ hRpos hqR hT₀
     Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hgood hC2 ?_ ?_
   · intro Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr

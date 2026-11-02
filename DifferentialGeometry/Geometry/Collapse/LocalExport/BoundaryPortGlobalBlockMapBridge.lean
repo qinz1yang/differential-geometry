@@ -30,7 +30,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
-  (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+  (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
     U₁ U₂ Ue₁ Ue₂)
 
 theorem cgpHeight_eq_edgeBHeight : edgeHeight L = L.edgeBHeight :=
@@ -64,10 +64,10 @@ theorem row_family
         (globalBlockMap L Z p (edgeMarkerBlockTag L Z)).snd = ρ p * edgeMarker L p) ∧
       (∀ p, 0 ≤ edgeHeight L p) ∧
       (∀ p, edgeMarker L p = cgpEdgeH (edgeHeight L p / Δ) *
-        cfsRamp lc87EdgeTransition (1 / 2) 1
+        cfsRamp edgeTransition (1 / 2) 1
           (∑ j : L.edgeB.finite_centres.toFinset, L.edgeB.cutoff j p)) ∧
       (∀ u, cgpEdgeH u ∈ Icc (0 : ℝ) 1) ∧
-      (∀ u, 3 / 10 ≤ u → cgpEdgeH u = 1 - cfsRamp lc87EdgeTransition 8 9 u) ∧
+      (∀ u, 3 / 10 ≤ u → cgpEdgeH u = 1 - cfsRamp edgeTransition 8 9 u) ∧
       (∀ (j : L.edgeB.finite_centres.toFinset) p,
         (globalBlockMap L Z p (edgeBlockTag L Z j)).fst =
             (ρ j * L.edgeB.cutoff j p) • planeAxis (L.edgeB.coord j p) ∧
@@ -76,7 +76,7 @@ theorem row_family
       (∀ j p, L.edgeB.cutoff j p ∈ Icc (0 : ℝ) 1) ∧
       (∀ j p, p ∉ ball j (100 * Δ * ρ j) → L.edgeB.cutoff j p = 0) ∧
       (∀ j ∈ L.edgeB.centres, ∀ p ∈ ball j (100 * Δ * ρ j), |L.edgeB.coord j p| < 8 * Δ →
-        L.edgeB.cutoff j p = 1 - cfsRamp lc87EdgeTransition 8 9 (edgeHeight L p / Δ)) :=
+        L.edgeB.cutoff j p = 1 - cfsRamp edgeTransition 8 9 (edgeHeight L p / Δ)) :=
   globalBlockMap_contMDiff_and_edge_rows L Z hΔ he fun _ hj =>
     (L.tsupport_edgeB_cutoff_subset hΛ hΔ hμ hτ hΔΛ hj).2.2
 
@@ -102,7 +102,7 @@ theorem intTag_eq_cgpTag :
        letI := S.family.instMetricN
        letI := S.family.instChartedN
        letI := S.family.instMetricC
-       BlockTag S.family.toLocalPacketsOnB S.family.zero) :=
+       BlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) :=
   rfl
 
 theorem scaleTag_eq_cgpScaleTag :
@@ -111,7 +111,7 @@ theorem scaleTag_eq_cgpScaleTag :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    S.scaleTag = scaleBlockTag S.family.toLocalPacketsOnB S.family.zero :=
+    S.scaleTag = scaleBlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero :=
   rfl
 
 theorem edgeTag_eq_cgpEdgeTag :
@@ -120,7 +120,7 @@ theorem edgeTag_eq_cgpEdgeTag :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    S.edgeTag = edgeMarkerBlockTag S.family.toLocalPacketsOnB S.family.zero :=
+    S.edgeTag = edgeMarkerBlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero :=
   rfl
 
 theorem interiorMapOn_eq_cgpGlobalMap :
@@ -129,14 +129,14 @@ theorem interiorMapOn_eq_cgpGlobalMap :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    S.interiorMapOn = globalBlockMap S.family.toLocalPacketsOnB S.family.zero := by
+    S.interiorMapOn = globalBlockMap S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   have hcoord : S.intCoord =
-      blockCoord S.family.toLocalPacketsOnB S.family.zero := by
+      blockCoord S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero := by
     funext t
     rcases t with j | j | j | i | bb
     · have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -148,7 +148,7 @@ theorem interiorMapOn_eq_cgpGlobalMap :
     · rfl
     · rfl
     · cases bb <;> rfl
-  have hrad : S.intRadius = blockRadius S.family.toLocalPacketsOnB S.family.zero := by
+  have hrad : S.intRadius = blockRadius S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero := by
     funext t
     rcases t with j | j | j | i | bb
     · rfl
@@ -156,7 +156,7 @@ theorem interiorMapOn_eq_cgpGlobalMap :
     · rfl
     · rfl
     · cases bb <;> rfl
-  have hcut : S.intCutoff = blockCutoff S.family.toLocalPacketsOnB S.family.zero := by
+  have hcut : S.intCutoff = blockCutoff S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero := by
     funext t
     rcases t with j | j | j | i | bb
     · rfl
@@ -166,9 +166,9 @@ theorem interiorMapOn_eq_cgpGlobalMap :
     · cases bb <;> rfl
   funext x
   change blockMap S.intRadius S.intCutoff S.intCoord x =
-    blockMap (blockRadius S.family.toLocalPacketsOnB S.family.zero)
-      (blockCutoff S.family.toLocalPacketsOnB S.family.zero)
-      (blockCoord S.family.toLocalPacketsOnB S.family.zero) x
+    blockMap (blockRadius S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)
+      (blockCutoff S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)
+      (blockCoord S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x
   rw [hrad, hcut, hcoord]
 
 theorem contMDiff_interiorMapOn (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
@@ -181,7 +181,7 @@ theorem contMDiff_interiorMapOn (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   rw [S.interiorMapOn_eq_cgpGlobalMap]
-  exact contMDiff_cgpGlobalMap_family S.family.toLocalPacketsOnB S.family.zero hΛ hΔ hμ hτ
+  exact contMDiff_cgpGlobalMap_family S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero hΛ hΔ hμ hτ
     hΔΛ he
 
 theorem interiorMapOn_scale (x : W.pieceInterior ⊤) :
@@ -192,7 +192,7 @@ theorem interiorMapOn_scale (x : W.pieceInterior ⊤) :
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   rw [S.interiorMapOn_eq_cgpGlobalMap]
-  exact globalBlockMap_scaleBlockTag_snd S.family.toLocalPacketsOnB S.family.zero x
+  exact globalBlockMap_scaleBlockTag_snd S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero x
 
 end BoundarySupplyCore
 

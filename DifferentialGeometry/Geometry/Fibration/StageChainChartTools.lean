@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinatePPCoframe
+import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateLowerBound
 import DifferentialGeometry.Geometry.Fibration.StageChainRoughData
 
 set_option autoImplicit false
@@ -69,13 +69,13 @@ theorem exists_ball_extension {E Y : Type*} [NormedAddCommGroup E] [TopologicalS
 
 theorem hgraph {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ}
-    {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) (u : H →L[ℝ] E) (x : S)
+    {P : H → Submodule ℝ H} (O : CloudManifold k K ε cw S T r P) (u : H →L[ℝ] E) (x : S)
     {m : ℝ} (hm : ∀ v ∈ P x, m * ‖v‖ ≤ ‖u v‖) (hεm : ε / 3 < m)
     (hdim : Module.finrank ℝ (P x) = Module.finrank ℝ E) :
     ∃ (R₀ m' sl : ℝ) (L : Submodule ℝ H) (g : L → Lᗮ), (∀ v' ∈ L, m' * ‖v'‖ ≤ ‖u v'‖) ∧
       sl < m' ∧ Module.finrank ℝ L = Module.finrank ℝ E ∧ ContDiffOn ℝ ∞ g (ball 0 R₀) ∧
       (∀ t ∈ ball (0 : L) R₀, ‖fderiv ℝ g t‖ ≤ sl) ∧
-      O.Z ∩ ball (x : H) (3 * ε⁻¹ * r x) =
+      O.zeroSet ∩ ball (x : H) (3 * ε⁻¹ * r x) =
         {z | ∃ t ∈ ball (0 : L) R₀, z = (x : H) + orthogonalCoordinateSum L (t, g t)} ∩
           ball (x : H) (3 * ε⁻¹ * r x) := by
   have hr : 0 < r x := O.radius_pos x x.2
@@ -89,19 +89,19 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-namespace Gaf02Chain
+namespace StageChain
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem os_small {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw}
-    (R : Gaf02RoughData C) (st : Fin 3) : 8 * eg st * (1 + gafGraphOmega) ≤ 1 := by
+theorem os_small {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw}
+    (R : RoughStratumCharts C) (st : Fin 3) : 8 * eg st * (1 + gafGraphOmega) ≤ 1 := by
   have hΩ := one_le_gafGraphOmega
   have he : 0 ≤ eg st := (C.numbers.1 st).2.2.2
   have h := (R.os st).2.2
   rw [lt_div_iff₀ (by positivity)] at h
   nlinarith [mul_nonneg he (sub_nonneg.mpr hΩ)]
 
-end Gaf02Chain
+end StageChain
 
 end DifferentialGeometry.Geometry.Collapse

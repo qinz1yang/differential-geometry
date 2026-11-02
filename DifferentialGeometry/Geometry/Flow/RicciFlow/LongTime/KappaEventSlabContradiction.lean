@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_lateHI_closed_no
+theorem false_of_selection_event_slab_late_hamilton_ivey_closed_kappa_free
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -266,7 +266,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_no
             ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_lateHI_closed_rings_no.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_event_slab_selection_late_hamilton_ivey.{u}
   refine ⟨epsW, hepsW, fun ε hε h11 hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε h11 hεW hεX hεN
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -322,7 +322,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_no
     hsT has pT seedTrace L hL Cg hgood hwin hdistC hanchor0 hbcadC hclock hsmall hhalf ha₀
     hDmX hT₀X hRa hsepX hfinX hsel
 
-theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_no
+theorem false_of_selected_event_interior_late_hamilton_ivey_conditional_kappa_only_no_cap_window_kappa_free
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -693,7 +693,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_no
             ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_lateHI_closed_no.{u} hWBloc
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_event_slab_late_hamilton_ivey_closed_kappa_free.{u} hWBloc
   refine ⟨epsW, hepsW, fun ε hε h11 hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε h11 hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩

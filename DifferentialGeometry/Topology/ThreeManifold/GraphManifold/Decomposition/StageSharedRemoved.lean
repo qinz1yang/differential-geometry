@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageJunctions74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
 
 set_option autoImplicit false
 
@@ -14,14 +14,14 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+  {D : CutChoice A}
 
-theorem shared_removed [IsEmpty (Fin n)] (R : StageCutRows74 A D)
+theorem shared_removed [IsEmpty (Fin n)] (R : CutRows A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet) :
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet) :
     ∀ σ : SharedFace R.slimPieces,
-      R.slimPieces.endSet σ.1 ⊆ relInt (regionM1 A.zero A.cusp) D.slimSet := by
+      R.slimPieces.endSet σ.1 ⊆ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet := by
   intro σ x hx0
   obtain ⟨F', hF'⟩ := Option.isSome_iff_exists.1 σ.2
   have hset := R.slim.shared_eq σ.1 F' hF'

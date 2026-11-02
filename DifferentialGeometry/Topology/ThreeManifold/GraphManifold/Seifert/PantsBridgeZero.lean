@@ -90,19 +90,19 @@ private theorem contDiffAt_heightOne_comp {f g : E → ℝ} {z : E} (hf : ContDi
 
 private theorem contDiffAt_bridgeQ0_comp {f g : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z)
     (hg : ContDiffAt ℝ ∞ g z) (hz : 0 < g z) :
-    ContDiffAt ℝ ∞ (fun w => bridgeQ0 (f w) (g w)) z := by
-  have h1 : ContDiffAt ℝ ∞ (fun w => bridgeP0 (f w) (g w)) z := by
-    unfold bridgeP0
+    ContDiffAt ℝ ∞ (fun w => bridgeZeroImagSq (f w) (g w)) z := by
+  have h1 : ContDiffAt ℝ ∞ (fun w => bridgeZeroRadialFactor (f w) (g w)) z := by
+    unfold bridgeZeroRadialFactor
     fun_prop (disch := positivity)
   have h2 := contDiffAt_bridgeRho_comp hg
   have h3 := contDiffAt_bridgeSigma_comp (contDiffAt_heightOne_comp hf hg hz)
-  unfold bridgeQ0
+  unfold bridgeZeroImagSq
   fun_prop
 
 private theorem contDiffAt_sqrtQ0_comp {f g : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z)
     (hg : ContDiffAt ℝ ∞ g z) (hz : 0 < g z) :
-    ContDiffAt ℝ ∞ (fun w => Real.sqrt (bridgeQ0 (f w) (g w))) z :=
-  (contDiffAt_bridgeQ0_comp hf hg hz).sqrt (bridgeQ0_pos hz).ne'
+    ContDiffAt ℝ ∞ (fun w => Real.sqrt (bridgeZeroImagSq (f w) (g w))) z :=
+  (contDiffAt_bridgeQ0_comp hf hg hz).sqrt (bridgeZeroImagSq_pos hz).ne'
 
 private theorem contDiffAt_bridgeRe0_comp {f g : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z)
     (hg : ContDiffAt ℝ ∞ g z) (hz : 0 < g z) :
@@ -141,8 +141,8 @@ private theorem heightOne_neg (x y : ℝ) : heightOne (-x) y = heightOne x y := 
 private theorem bridgeRe0_neg (x y : ℝ) : bridgeRe0 (-x) y = bridgeRe0 x y := by
   simp only [bridgeRe0, heightOne_neg]
 
-private theorem bridgeQ0_neg (x y : ℝ) : bridgeQ0 (-x) y = bridgeQ0 x y := by
-  simp only [bridgeQ0, bridgeP0, heightOne_neg, neg_sq]
+private theorem bridgeQ0_neg (x y : ℝ) : bridgeZeroImagSq (-x) y = bridgeZeroImagSq x y := by
+  simp only [bridgeZeroImagSq, bridgeZeroRadialFactor, heightOne_neg, neg_sq]
 
 private theorem bridgeIm0_neg (x y : ℝ) : bridgeIm0 (-x) y = -bridgeIm0 x y := by
   rw [bridgeIm0, bridgeIm0, bridgeQ0_neg, neg_mul]
@@ -186,15 +186,15 @@ theorem exists_hasDerivAt_angleZero {x y : ℝ} (hy : 0 < y) :
     · simp only [Function.comp_apply]
       norm_num
       ring
-  have hgd : DifferentiableAt ℝ (fun t => Real.sqrt (bridgeQ0 t y)) x :=
+  have hgd : DifferentiableAt ℝ (fun t => Real.sqrt (bridgeZeroImagSq t y)) x :=
     (contDiffAt_sqrtQ0_comp (f := fun t => t) (g := Function.const ℝ y) contDiffAt_id
       contDiffAt_const hy).differentiableAt (by simp)
   have hI : HasDerivAt (fun t => bridgeIm0 t y)
-      (1 * Real.sqrt (bridgeQ0 x y) + x * deriv (fun t => Real.sqrt (bridgeQ0 t y)) x) x :=
+      (1 * Real.sqrt (bridgeZeroImagSq x y) + x * deriv (fun t => Real.sqrt (bridgeZeroImagSq t y)) x) x :=
     (hasDerivAt_id' x).mul hgd.hasDerivAt
   have hR0 : bridgeRe0 x y ≠ 0 := (bridgeRe0_pos hy).ne'
   refine ⟨_, ?_, hasDerivAt_arctan_div hR hI hR0⟩
-  have hsq : 0 < Real.sqrt (bridgeQ0 x y) := Real.sqrt_pos.2 (bridgeQ0_pos hy)
+  have hsq : 0 < Real.sqrt (bridgeZeroImagSq x y) := Real.sqrt_pos.2 (bridgeZeroImagSq_pos hy)
   rcases eq_or_ne x 0 with hx | hx
   · subst hx
     have hI0 : bridgeIm0 0 y = 0 := by simp [bridgeIm0]
@@ -255,8 +255,8 @@ theorem exists_hasDerivAt_angleZeroHole {X Y : ℝ} (hY : 0 < Y)
       norm_num
       ring
   obtain ⟨P, hP, hR⟩ := hR
-  have hsq : 0 < Real.sqrt (bridgeQ0 (holeInvRe X Y) (holeInvIm X Y)) :=
-    Real.sqrt_pos.2 (bridgeQ0_pos ha)
+  have hsq : 0 < Real.sqrt (bridgeZeroImagSq (holeInvRe X Y) (holeInvIm X Y)) :=
+    Real.sqrt_pos.2 (bridgeZeroImagSq_pos ha)
   have hf : ContDiffAt ℝ ∞ (fun t => holeInvRe t Y) X := by
     unfold holeInvRe
     fun_prop (disch := positivity)
@@ -264,12 +264,12 @@ theorem exists_hasDerivAt_angleZeroHole {X Y : ℝ} (hY : 0 < Y)
     unfold holeInvIm
     fun_prop (disch := positivity)
   have hgd : DifferentiableAt ℝ
-      (fun t => Real.sqrt (bridgeQ0 (holeInvRe t Y) (holeInvIm t Y))) X :=
+      (fun t => Real.sqrt (bridgeZeroImagSq (holeInvRe t Y) (holeInvIm t Y))) X :=
     (contDiffAt_sqrtQ0_comp hf hg ha).differentiableAt (by simp)
   have hI : HasDerivAt (fun t => bridgeIm0 (holeInvRe t Y) (holeInvIm t Y))
       ((X ^ 2 - Y ^ 2) / (4 * (X ^ 2 + Y ^ 2) ^ 2) *
-          Real.sqrt (bridgeQ0 (holeInvRe X Y) (holeInvIm X Y)) +
-        holeInvRe X Y * deriv (fun t => Real.sqrt (bridgeQ0 (holeInvRe t Y) (holeInvIm t Y))) X)
+          Real.sqrt (bridgeZeroImagSq (holeInvRe X Y) (holeInvIm X Y)) +
+        holeInvRe X Y * deriv (fun t => Real.sqrt (bridgeZeroImagSq (holeInvRe t Y) (holeInvIm t Y))) X)
       X :=
     (hasDerivAt_holeInvRe hY).mul hgd.hasDerivAt
   have hR0 : bridgeRe0 (holeInvRe X Y) (holeInvIm X Y) - 3 / 2 ≠ 0 := (sub_pos.2 h).ne'

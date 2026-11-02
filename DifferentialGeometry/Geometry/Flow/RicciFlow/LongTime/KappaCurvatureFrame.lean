@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hkappaC_R4frame_of_fresh :
+theorem exists_kappa_volume_lower_bound_of_freshness :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters} {ε C1 : ℝ}

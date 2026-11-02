@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordModelRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.ReserveByPoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HICompare
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HamiltonIveyComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

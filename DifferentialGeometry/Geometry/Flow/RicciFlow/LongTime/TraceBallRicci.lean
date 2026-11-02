@@ -114,7 +114,7 @@ theorem ricci_on_ball_of_good_suffix
   have hC : (0 : ℝ) ≤ 8 * M / Q := by positivity
   have hscal : metricScalarAt (H.stageMetric (H.activeStage w) w) z ≤ (8 * M / Q) * Q := by
     simpa only [div_mul_cancel₀ _ hQ.ne'] using hball
-  have hRm := ObservedHistory.sqrt_rmNormSq_le_of_HI_scalar
+  have hRm := ObservedHistory.sqrt_rmNormSq_le_of_hamiltonIvey_scalar
     (H.stageMetric (H.activeStage w) w) z ha₀ hwpos hQ hlate hC hpin hscal
   have hRmK : Real.sqrt (normSq0S (H.stageMetric (H.activeStage w) w) z 4
       (metricRm04At (H.stageMetric (H.activeStage w) w) z)) ≤ K := by

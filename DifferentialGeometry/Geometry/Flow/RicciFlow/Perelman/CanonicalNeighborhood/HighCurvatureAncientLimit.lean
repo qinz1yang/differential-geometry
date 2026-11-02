@@ -21,10 +21,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
 theorem exists_highCurvatureFlowSequence_ancient_metric_limit
     {T theta : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -39,21 +39,21 @@ theorem exists_highCurvatureFlowSequence_ancient_metric_limit
     (hcompact : ∀ n, IsCompact (closure (P.maps.source n))) :
     let U := metricSourceOpenSubset P.maps
     ∃ N : ℕ → ℕ,
-      ∃ F : ∀ n, ℕ → SolutionOn (I := I3) (M := U n)
+      ∃ F : ∀ n, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n)
           (RealTimeInterval.closed (-(((n + 1 : ℕ) : ℝ) + 1)) 0 (by
             have := Nat.cast_nonneg (α := ℝ) (n + 1); linarith)),
         (∀ n i, IsSolutionOn (F n i)) ∧
         (∀ n i, (U n : Set P.limit.M) ⊆ (P.maps.partialDiffeomorph (i + N n)).source) ∧
-        (∀ n i s (y : U n) (v w : TangentSpace I3 y),
+        (∀ n i s (y : U n) (v w : TangentSpace ThreeSpaceModel y),
           ((F n i).base.metric s).inner y v w =
             (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
               (P.subseq (i + N n))).S.base.metric s).inner
               (P.maps.partialDiffeomorph (i + N n) y)
-              (mfderiv I3 I3 (P.maps.partialDiffeomorph (i + N n)) y v)
-              (mfderiv I3 I3 (P.maps.partialDiffeomorph (i + N n)) y w)) ∧
-        ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric I3 P.limit.M,
+              (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
+              (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w)) ∧
+        ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M,
           G 0 = P.limit.metric ∧
-          IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.limit.M)
+          IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
             (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
           ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
             ∃ j : ℕ, ∀ i ≥ j, ∀ s ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
@@ -78,7 +78,7 @@ theorem exists_highCurvatureFlowSequence_ancient_metric_limit
     intro y v w
     obtain ⟨n, hyn⟩ := hcover y
     have heq := (hG n 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩).trans (hg0 n)
-    exact congrArg (fun k : SmoothRiemannianMetric I3 (U n) => k.inner ⟨y, hyn⟩ v w) heq
+    exact congrArg (fun k : SmoothRiemannianMetric ThreeSpaceModel (U n) => k.inner ⟨y, hyn⟩ v w) heq
   · intro n K hK p epsilon hepsilon
     obtain ⟨j, hj⟩ := hconv n K hK p epsilon hepsilon
     refine ⟨j, fun i hi s hs => ?_⟩

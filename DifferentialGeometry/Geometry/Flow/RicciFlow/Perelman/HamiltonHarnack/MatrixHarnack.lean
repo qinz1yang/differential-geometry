@@ -674,7 +674,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
               (vec2 (I := I) (basis i) (basis j))) ^ 2) -
           2 * psi clock.time *
             (∑ e : Fin n, ∑ i : Fin n, ∑ j : Fin n,
-              (hamiltonTestJetDU clock
+              (hamiltonTestJetDerivU clock
                 (fun p q => metricRicci (I := I) (M := M)
                   (S.base.metric clock.time) x
                     (vec2 (I := I) (basis p) (basis q)))
@@ -969,7 +969,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
   have hDUcomp (e i j : Fin n) :
       hamiltonTestUNablaField (I := I) S clock.time U_tensor x
           (vec3 (I := I) (basis e) (basis i) (basis j)) =
-        hamiltonTestJetDU clock Ric
+        hamiltonTestJetDerivU clock Ric
           (fun p q => if p = q then (1 : Real) else 0) Wc e i j := by
     change totalNabla0SFun (I := I) (M := M) 2
         (metricCov (I := I) (M := M) (S.base.metric clock.time))
@@ -980,7 +980,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
       funext p
       fin_cases p <;> rfl
     rw [hslots, hDU]
-    simp only [hamiltonTestJetDU, Ric, Wc, horth]
+    simp only [hamiltonTestJetDerivU, Ric, Wc, horth]
     have hslotsEI : vec2 (I := I) (basis e) (basis i) =
         ![basis e, basis i] := by
       funext p
@@ -1011,12 +1011,12 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution_of_test_jet
             (hamiltonTestUNablaField (I := I) S clock.time U_tensor x)
             (basis e))) =
         ∑ e : Fin n, ∑ i : Fin n, ∑ j : Fin n,
-          (hamiltonTestJetDU clock Ric
+          (hamiltonTestJetDerivU clock Ric
             (fun p q => if p = q then (1 : Real) else 0) Wc e i j) ^ 2 := by
     exact sum_inner0S_curry_three_eq_sum_sq_orthonormal
       (I := I) (S.base.metric clock.time) basis horth
       (hamiltonTestUNablaField (I := I) S clock.time U_tensor x)
-      (hamiltonTestJetDU clock Ric
+      (hamiltonTestJetDerivU clock Ric
         (fun p q => if p = q then (1 : Real) else 0) Wc) hDUcomp
   refine ⟨?_, ?_⟩
   · exact hTime
@@ -1200,7 +1200,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
               (vec2 (I := I) (basis i) (basis j))) ^ 2) -
           2 * psi clock.time *
             (∑ e : Fin n, ∑ i : Fin n, ∑ j : Fin n,
-              (hamiltonTestJetDU clock
+              (hamiltonTestJetDerivU clock
                 (fun p q => metricRicci (I := I) (M := M)
                   (S.base.metric clock.time) x
                     (vec2 (I := I) (basis p) (basis q)))
@@ -1549,7 +1549,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
   have hDUcomp (e i j : Fin n) :
       hamiltonTestUNablaField (I := I) S clock.time U_tensor x
           (vec3 (I := I) (basis e) (basis i) (basis j)) =
-        hamiltonTestJetDU clock Ric
+        hamiltonTestJetDerivU clock Ric
           (fun p q => if p = q then (1 : Real) else 0) Wc e i j := by
     change totalNabla0SFun (I := I) (M := M) 2
         (metricCov (I := I) (M := M) (S.base.metric clock.time))
@@ -1560,7 +1560,7 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
       funext p
       fin_cases p <;> rfl
     rw [hslots, hDU]
-    simp only [hamiltonTestJetDU, Ric, Wc, horth]
+    simp only [hamiltonTestJetDerivU, Ric, Wc, horth]
     have hslotsEI : vec2 (I := I) (basis e) (basis i) =
         ![basis e, basis i] := by
       funext p
@@ -1591,12 +1591,12 @@ theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
             (hamiltonTestUNablaField (I := I) S clock.time U_tensor x)
             (basis e))) =
         ∑ e : Fin n, ∑ i : Fin n, ∑ j : Fin n,
-          (hamiltonTestJetDU clock Ric
+          (hamiltonTestJetDerivU clock Ric
             (fun p q => if p = q then (1 : Real) else 0) Wc e i j) ^ 2 := by
     exact sum_inner0S_curry_three_eq_sum_sq_orthonormal
       (I := I) (S.base.metric clock.time) basis horth
       (hamiltonTestUNablaField (I := I) S clock.time U_tensor x)
-      (hamiltonTestJetDU clock Ric
+      (hamiltonTestJetDerivU clock Ric
         (fun p q => if p = q then (1 : Real) else 0) Wc) hDUcomp
   have hQConvTime : (fun r : Real =>
       inner0S (I := I) (S.base.metric r) x 4
@@ -1730,7 +1730,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution
               (U₀ ![basis i, basis j]) ^ 2) -
             2 * psi clock.time *
               (∑ e : Fin n, ∑ i : Fin n, ∑ j : Fin n,
-                (hamiltonTestJetDU clock
+                (hamiltonTestJetDerivU clock
                   (fun p q => metricRicci (I := I) (M := M)
                     (S.base.metric clock.time) x
                       (vec2 (I := I) (basis p) (basis q)))
@@ -2830,7 +2830,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
             (∑ i, ∑ j, (z.1 ![basis i, basis j]) ^ 2) -
           2 * psi0 *
             (∑ e, ∑ i, ∑ j,
-              (hamiltonTestJetDU clock
+              (hamiltonTestJetDerivU clock
                 (fun p q ↦ metricRicci (I := I) (M := M)
                   (S.base.metric t) x
                     (vec2 (I := I) (basis p) (basis q)))

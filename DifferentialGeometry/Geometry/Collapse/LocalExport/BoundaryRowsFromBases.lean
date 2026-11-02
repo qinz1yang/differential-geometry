@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsApplicationsBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFromEdgeAndSlimCharts
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFibrationRows
 
 set_option autoImplicit false
 
@@ -26,8 +26,8 @@ attribute [local instance] interiorCharted interiorManifold
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

@@ -2709,7 +2709,7 @@ private lemma connContr11_insert_toModel
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))),
           v 0] := by
-  rw [connectionDifferenceContrInsertionInnerField_toSection, connContr11_insert]
+  rw [connectionDifferenceContrInsertionInnerField_toSection, connectionContraction_one_one_insert]
   congr 1
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -2805,11 +2805,11 @@ private theorem operatorFieldApplication_reindexCoefficientInputSlots_symmetrize
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (R : SmoothCcTensor g 2 s) (W : SmoothCcTensor g 0 2) :
     operatorFieldApply (I := I) (M := M) g 2 s
-        (reindexCoefficientInputSlots (I := I) (M := M) g 2 s R innerCoreInPerm10)
+        (reindexCoefficientInputSlots (I := I) (M := M) g 2 s R innerContractionInputSwap)
         (ccTensor02Symm (I := I) (M := M) g W) =
       operatorFieldApply (I := I) (M := M) g 2 s R
         (ccTensor02Symm (I := I) (M := M) g W) := by
-  have hperm : innerCoreInPerm10 = Equiv.swap (0 : Fin 2) 1 := by
+  have hperm : innerContractionInputSwap = Equiv.swap (0 : Fin 2) 1 := by
     ext j
     fin_cases j <;> rfl
   rw [hperm]
@@ -2983,7 +2983,7 @@ private noncomputable def reindexedNestedConnectionDifferenceKernelTerm_swapZero
         (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
           (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
           (connectionDifferenceContrInsertionInnerField (I := I) g gm))))
-    innerCoreInPerm10
+    innerContractionInputSwap
 
 private noncomputable def nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 4 :=
@@ -3003,7 +3003,7 @@ private noncomputable def reindexedDirectConnectionDifferenceKernelTerm_cycleZer
       (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
         (connectionDifferenceContravariantInsertionField (I := I) g gm)
         (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
-    innerCoreInPerm10
+    innerContractionInputSwap
 
 private noncomputable def directConnectionDifferenceKernelTerm_cycleZeroOneTwo
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 4 :=
@@ -3023,7 +3023,7 @@ private noncomputable def reindexedNestedConnectionDifferenceKernelTerm_rotateIn
         (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
           (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
           (connectionDifferenceContrInsertionInnerField (I := I) g gm))))
-    innerCoreInPerm10
+    innerContractionInputSwap
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private noncomputable def ricciConnectionDifferenceQuadraticKernelSum
@@ -3197,7 +3197,7 @@ noncomputable def ricciConnectionDifferenceQuadraticDerivativeCoefficient
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 3 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 4 2
-    (ricciCometricFourTraceCastG0 (I := I) g gm)
+    (ricciCometricFourTraceCoefficient (I := I) g gm)
     (ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gm W)
 
 omit [SigmaCompactSpace M] in

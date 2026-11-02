@@ -19,8 +19,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -29,14 +29,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem closed_slim_component [ConnectedSpace X]
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (D : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs)
     (hDC : D.carrier ⊆ C.slimC3) (j : Fin D.l) :
     C.slimMap ⁻¹' range (D.loop j) = univ := by
@@ -63,8 +63,8 @@ theorem closed_slim_component [ConnectedSpace X]
   · exact absurd h hne.ne_empty
   · exact h
 
-theorem zsp0405_row
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+theorem exists_slim_piece_decomposition
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     ∃ K₃ D₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
       D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
@@ -105,13 +105,13 @@ theorem zsp0405_row
     hM₂, hcov⟩
   rw [h3, hD]
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
-theorem zsp0405_row [ConnectedSpace X] {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+theorem exists_slim_piece_cover_of_connected [ConnectedSpace X] {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {cadj : ℝ}
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     ∃ K₃ D₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
       D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
@@ -120,7 +120,7 @@ theorem zsp0405_row [ConnectedSpace X] {oM : ManifoldOrientation 𝓘(ℝ, E3) X
           (Subtype.val ⁻¹' C.slimPiece K₃.carrier : Set ↥(interior C.zeroUnion)ᶜ)) =
         univ ∧
       (0 < D₃.l → C.slimPiece K₃.carrier = univ) := by
-  obtain ⟨K₃, D₃, hD, -, -, hSD, -, -, -, -, -, -, -, -, hcov⟩ := C.zsp0405_row hεr
+  obtain ⟨K₃, D₃, hD, -, -, hSD, -, -, -, -, -, -, -, -, hcov⟩ := C.exists_slim_piece_decomposition hεr
   refine ⟨K₃, D₃, hD, hcov, fun hl => ?_⟩
   have hDC : D₃.carrier ⊆ C.slimC3 := by
     rw [hD]

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -24,14 +24,14 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
 
 theorem frontier_M₂ :
     frontier (S.stagesAtZ B hT hεr A).cut.M₂ =
-      (S.slimPieces3 B hT hεr A hK).boundaryM2 := by
-  rw [S.cut_M₂_eq_image B hT hεr A (S.zsp02SmoothExit74 hεr), ← image_frontier M.ψ,
+      (S.slimPieces3 B hT hεr A hK).residualBoundary := by
+  rw [S.cut_M₂_eq_image B hT hεr A (S.zeroDomainExit hεr), ← image_frontier M.ψ,
     (S.M₂_frontier_facts B hT hεr).1, image_union]
   ext z
   constructor
@@ -53,8 +53,8 @@ theorem slim_M₂ :
     (S.stagesAtZ B hT hεr A).cut.slimSet ∩ (S.stagesAtZ B hT hεr A).cut.M₂ =
       ⋃ e : (S.slimPieces3 B hT hεr A hK).NewEnd,
         (S.slimPieces3 B hT hεr A hK).endSet e.1 := by
-  rw [S.cut_slimSet_eq_image B hT hεr A (S.zsp02SmoothExit74 hεr),
-    S.cut_M₂_eq_image B hT hεr A (S.zsp02SmoothExit74 hεr),
+  rw [S.cut_slimSet_eq_image B hT hεr A (S.zeroDomainExit hεr),
+    S.cut_M₂_eq_image B hT hεr A (S.zeroDomainExit hεr),
     ← image_inter (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective,
     (S.goodCut B hT hεr).slimSet_eq, (S.M₂_frontier_facts B hT hεr).2]
   ext z
@@ -79,6 +79,6 @@ theorem slimEnd_subset_M₂ (e : (S.slimPieces3 B hT hεr A hK).NewEnd) :
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

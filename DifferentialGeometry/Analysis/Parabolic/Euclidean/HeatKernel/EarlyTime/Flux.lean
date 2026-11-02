@@ -302,15 +302,15 @@ theorem halfScale_cancel_succ {t : ℝ} (ht : 0 < t) :
   field_simp [hs.ne']
   ring
 
-def earlyFluxD1C (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+def earlyFluxDerivativeConstant (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     : ℝ :=
   (Real.sqrt 2) ^ (Module.finrank ℝ V + 1) *
     (((2 : ℝ)⁻¹ * Real.sqrt 2) * (baseHeatMass V)⁻¹)
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in
-theorem earlyFluxD1C_nonneg : 0 ≤ earlyFluxD1C V := by
-  unfold earlyFluxD1C
+theorem earlyFluxDerivativeConstant_nonneg : 0 ≤ earlyFluxDerivativeConstant V := by
+  unfold earlyFluxDerivativeConstant
   exact mul_nonneg (pow_nonneg (Real.sqrt_nonneg _) _)
     (mul_nonneg
       (mul_nonneg (by positivity) (Real.sqrt_nonneg _))
@@ -318,7 +318,7 @@ theorem earlyFluxD1C_nonneg : 0 ≤ earlyFluxD1C V := by
 
 def earlyFluxC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     : ℝ≥0∞ :=
-  ENNReal.ofReal (earlyFluxD1C V) *
+  ENNReal.ofReal (earlyFluxDerivativeConstant V) *
     (heatBallVol V) ^ ((1 : ℝ) / 2)
 
 variable [NormedSpace ℝ F] [CompleteSpace F]
@@ -456,8 +456,8 @@ theorem fluxShellMass_le {T t : ℝ} {C : ℝ≥0∞}
           (mul_nonneg
             (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) hG0)))
   have hscale : K * (heatScale t) ^ (Module.finrank ℝ V + 1) =
-      ‖w‖ * earlyFluxD1C V * (q * G) := by
-    dsimp [K, earlyFluxD1C]
+      ‖w‖ * earlyFluxDerivativeConstant V * (q * G) := by
+    dsimp [K, earlyFluxDerivativeConstant]
     calc
       ‖w‖ *
             (((heatScale (t / 2)) ^ Module.finrank ℝ V)⁻¹ *
@@ -522,16 +522,16 @@ theorem fluxShellMass_le {T t : ℝ} {C : ℝ≥0∞}
             (s.card : ℝ≥0∞) * (heatBallVol V) ^ ((1 : ℝ) / 2) *
               C ^ ((1 : ℝ) / 2) := by
       rw [← hpow, ← ENNReal.ofReal_mul hK0]
-    _ = ENNReal.ofReal (‖w‖ * earlyFluxD1C V * (q * G)) *
+    _ = ENNReal.ofReal (‖w‖ * earlyFluxDerivativeConstant V * (q * G)) *
           (s.card : ℝ≥0∞) * (heatBallVol V) ^ ((1 : ℝ) / 2) *
             C ^ ((1 : ℝ) / 2) := by rw [hscale]
-    _ = (ENNReal.ofReal ‖w‖ * ENNReal.ofReal (earlyFluxD1C V) *
+    _ = (ENNReal.ofReal ‖w‖ * ENNReal.ofReal (earlyFluxDerivativeConstant V) *
           ENNReal.ofReal (q * G)) * (s.card : ℝ≥0∞) *
             (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2) := by
       rw [ENNReal.ofReal_mul
-          (mul_nonneg (norm_nonneg w) earlyFluxD1C_nonneg),
+          (mul_nonneg (norm_nonneg w) earlyFluxDerivativeConstant_nonneg),
         ENNReal.ofReal_mul (norm_nonneg w)]
-    _ ≤ (ENNReal.ofReal ‖w‖ * ENNReal.ofReal (earlyFluxD1C V) *
+    _ ≤ (ENNReal.ofReal ‖w‖ * ENNReal.ofReal (earlyFluxDerivativeConstant V) *
           ENNReal.ofReal (q * G)) * ENNReal.ofReal P *
             (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2) := by
       gcongr
@@ -651,8 +651,8 @@ theorem heatEarly1Near_norm {T t : ℝ} {C : ℝ≥0∞}
             (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2)) :=
         mul_le_mul_right (earlyFlux_l1_scale ht htT f x hsrc) _
   have hKscale : K * (heatScale t) ^ (Module.finrank ℝ V + 1) =
-      ‖w‖ * earlyFluxD1C V := by
-    dsimp [K, earlyFluxD1C]
+      ‖w‖ * earlyFluxDerivativeConstant V := by
+    dsimp [K, earlyFluxDerivativeConstant]
     calc
       ‖w‖ *
           (((heatScale (t / 2)) ^ Module.finrank ℝ V)⁻¹ *
@@ -687,7 +687,7 @@ theorem heatEarly1Near_norm {T t : ℝ} {C : ℝ≥0∞}
           (K * (heatScale t) ^ (Module.finrank ℝ V + 1)) *
             (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2) := by
       rw [← hpow, ← ENNReal.ofReal_mul hK0]
-    _ = ENNReal.ofReal (‖w‖ * earlyFluxD1C V) *
+    _ = ENNReal.ofReal (‖w‖ * earlyFluxDerivativeConstant V) *
           (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2) := by
       rw [hKscale]
     _ = ENNReal.ofReal ‖w‖ * earlyFluxC V * C ^ ((1 : ℝ) / 2) := by

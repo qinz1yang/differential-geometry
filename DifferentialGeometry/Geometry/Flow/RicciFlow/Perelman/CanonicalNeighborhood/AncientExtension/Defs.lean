@@ -23,12 +23,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
 def BackwardExtension.pointed {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {J : RealTimeInterval} (B : BackwardExtension L J) : PointedFlowData.{u, 0, 0} I3 J where
+    {J : RealTimeInterval} (B : BackwardExtension L J) : PointedFlowData.{u, 0, 0} ThreeSpaceModel J where
   M := L.space.M
   topology := L.space.topology
   charted := L.space.charted
@@ -55,49 +55,49 @@ structure AncientExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 def IsHalfLineExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J)
-    (g : ℝ → SmoothRiemannianMetric I3 L.space.M) : Prop :=
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M) : Prop :=
   g 0 = L.space.metric ∧
     (∀ s ∈ J.carrier, g s = B.solution.base.metric s) ∧
     ∃ diagonal : ℕ → ℕ, ∃ hdiag : StrictMono diagonal,
       ConvergesOn (subsequenceMaps L.maps (B.subseq ∘ diagonal)
         (B.strictMono.comp hdiag))
         ({ base := { metric := g } } :
-          SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval)
+          SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)
 
 def HalfLineExtensionExists {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
-  ∃ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsHalfLineExtension B g
+  ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, IsHalfLineExtension B g
 
 def HalfLineExtensionIsFlow {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsHalfLineExtension B g →
+  ∀ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, IsHalfLineExtension B g →
     IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval)
+      SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)
 
 def HalfLineExtensionSliceGeometry {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsHalfLineExtension B g →
+  ∀ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, IsHalfLineExtension B g →
     (∀ t ∈ ancientTimeInterval.carrier,
-      MetricComplete ({ L.space with metric := g t } : PointedRiemannianManifold.{u, 0, 0} I3)) ∧
+      MetricComplete ({ L.space with metric := g t } : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)) ∧
     ∀ t ∈ ancientTimeInterval.carrier, SecLower (g t) 0 Set.univ
 
 def HalfLineExtensionCurvatureBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsHalfLineExtension B g →
+  ∀ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, IsHalfLineExtension B g →
     ∃ C : ℝ, ∀ t ∈ ancientTimeInterval.carrier, ∀ x : L.space.M,
       FlowMetricBall.rmNormSq ({ base := { metric := g } } :
-        SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval) t x ≤ C
+        SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval) t x ≤ C
 
 def HalfLineExtensionAncient {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsHalfLineExtension B g →
+  ∀ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, IsHalfLineExtension B g →
     ∃ hsol : IsSolutionOn ({ base := { metric := g } } :
-        SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval),
+        SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval),
       IsAncientKappaSolution kappa (flowOfMetric ancientTimeInterval L.space g hsol)
 
 theorem halfLineExtensionIsFlow_of_ancient {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -108,9 +108,9 @@ theorem halfLineExtensionIsFlow_of_ancient {eps kappa sigma : ℝ} {Phi : ℝ �
 
 theorem pointedFlowScalarAtBase_flowOfMetric {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M} (hg : g 0 = L.space.metric)
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M} (hg : g 0 = L.space.metric)
     (hsol : IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval)) :
+      SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)) :
     PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval L.space g hsol) 1 := by
   change (flowOfMetric ancientTimeInterval L.space g hsol).S.scalar 0
     (flowOfMetric ancientTimeInterval L.space g hsol).basepoint = 1
@@ -142,7 +142,7 @@ theorem ancientExtension_of_halfLine {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   obtain ⟨hg0, hagree, diagonal, hdiag, hconv⟩ := hlim
   let extension : BackwardExtension L ancientTimeInterval :=
     { solution := ({ base := { metric := g } } :
-        SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval)
+        SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)
       isSolution := hsol
       terminal := hg0
       subseq := B.subseq ∘ diagonal

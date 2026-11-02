@@ -29,9 +29,9 @@ def sphereJunctions : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroD
   edge_region := sphere_edge_region
   local_faces := sphere_local_faces
   region_eq := sphere_region_eq
-  frontier_M2 := sphere_frontier
+  frontier_slimExcisedRegion_eq_residualBoundary := sphere_frontier
   region_boundary := sphere_region_boundary
-  slim_M2 := sphere_slim
+  slim_union_inter_slimExcisedRegion_eq_iUnion_endSet := sphere_slim
   shared_removed := sphere_shared_removed
 
 theorem sphereJunctions_horizontal :

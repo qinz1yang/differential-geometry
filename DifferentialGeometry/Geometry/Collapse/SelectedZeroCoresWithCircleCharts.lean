@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsProducer
+import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
 
 set_option autoImplicit false
 

@@ -14,16 +14,16 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
 theorem CanonicalWitness.exists_radial_reserve
-    {S : SolutionOn (I := I3) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : CanonicalWitness S eps C1 C2 x t) :
     ∃ a b margin : ℝ, 0 < a ∧ a < W.radius ∧ 0 < margin ∧
       b < (2 - margin) * a ∧
-      riemannianBallOf (I := I3) (S.base.metric t) x a ⊆ W.domain.carrier ∧
-      W.domain.carrier ⊆ riemannianBallOf (I := I3) (S.base.metric t) x b := by
+      riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x a ⊆ W.domain.carrier ∧
+      W.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x b := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hr : 0 < W.radius :=
     (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
@@ -39,7 +39,7 @@ theorem CanonicalWitness.exists_radial_reserve
     simpa only [ENNReal.toReal_ofReal (by linarith : 0 ≤ 2 * W.radius)] using hh
   obtain ⟨b, hzb, hbr⟩ := exists_between hzlt
   have hb : 0 < b := (ENNReal.toReal_nonneg).trans_lt hzb
-  have houter : W.domain.carrier ⊆ riemannianBallOf (I := I3) (S.base.metric t) x b := by
+  have houter : W.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x b := by
     intro y hy
     have hzb' : riemannianEDistOf (S.base.metric t) x z < ENNReal.ofReal b := by
       rw [← ENNReal.ofReal_toReal hzfinite]
@@ -74,8 +74,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 theorem CanonicalWitness.domain_subset_closedBall_of_one_le_scalar
     {eps C1 C2 : ℝ} {x : M} {t : ℝ}

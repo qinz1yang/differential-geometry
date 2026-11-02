@@ -31,7 +31,7 @@ theorem rayNeck_of_segment_slices
     (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t)
-    (hC1 : C1ceil.{u} Γf ≤ C1) (hC2 : C2ceil.{u} Γf ≤ C2)
+    (hC1 : surgeryFirstCeiling.{u} Γf ≤ C1) (hC2 : surgerySecondCeiling.{u} Γf ≤ C2)
     (idx : ℕ → ℕ) (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).toHistory.horizon)
     (anchor : ∀ i, ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier)
     (htlim : Tendsto (fun i => (t i : ℝ)) atTop atTop)
@@ -173,7 +173,7 @@ theorem hneckRaySeg (P : OrientedThreeStage.{u}) (g : P.Metric) :
       le_mul_of_one_le_left (by positivity) (by linarith)
     exact h1.trans h2
   exact rayNeck_of_segment_slices S F hTower q (fun t ht => (hdiag t ht).2)
-    (le_refl (C1ceil.{u} Γf)) (le_refl (C2ceil.{u} Γf)) idx t anchor htlim Q hQ hQnr
+    (le_refl (surgeryFirstCeiling.{u} Γf)) (le_refl (surgerySecondCeiling.{u} Γf)) idx t anchor htlim Q hQ hQnr
     s hs f hf Pl Phi M hcan hrho ray hblow ell γ hell hmin hstay hconv hhigh
 
 theorem hPlN'_of_PlSegSlices
@@ -189,7 +189,7 @@ theorem hPlN'_of_PlSegSlices
           pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -281,7 +281,7 @@ theorem hPlN'_of_PlSegSlices
           pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -390,7 +390,7 @@ theorem native_hnzero_of_PlSegSlices
           pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -482,7 +482,7 @@ theorem native_hnzero_of_PlSegSlices
         pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+        surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory

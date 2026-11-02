@@ -163,29 +163,29 @@ def sgpZeroModelBlock (i : L.slim.finite_centres.toFinset) (zsgn zc : X → ℝ)
   else 0
 
 def sgpModelTag (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) :
-    CGPTag L Z → ℝ → WithLp 2 (ℝ² × ℝ)
+    GlobalBlockIndex L Z → ℝ → WithLp 2 (ℝ² × ℝ)
   | .inr (.inl j) => sgpSlimModelBlock L i sgn c j
   | _ => fun _ => 0
 
 def sgpModelGraph (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) :
-    ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
+    ℝ → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
   orthogonalBlocks (sgpModelTag L Z i sgn c)
 
 def sgpFullTag (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
-    CGPTag L Z → ℝ → WithLp 2 (ℝ² × ℝ)
+    GlobalBlockIndex L Z → ℝ → WithLp 2 (ℝ² × ℝ)
   | .inr (.inl j) => sgpSlimModelBlock L i sgn c j
   | .inr (.inr (.inr (.inl k))) => sgpZeroModelBlock L Z i zsgn zc k
   | _ => fun _ => 0
 
 def sgpFullGraph (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
-    ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
+    ℝ → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
   orthogonalBlocks (sgpFullTag L Z i sgn c zsgn zc)
 
 theorem sgpModelGraph_apply (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) (a : ℝ)
-    (t : CGPTag L Z) : sgpModelGraph L Z i sgn c a t = sgpModelTag L Z i sgn c t a := rfl
+    (t : GlobalBlockIndex L Z) : sgpModelGraph L Z i sgn c a t = sgpModelTag L Z i sgn c t a := rfl
 
 theorem sgpFullGraph_apply (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ)
-    (a : ℝ) (t : CGPTag L Z) :
+    (a : ℝ) (t : GlobalBlockIndex L Z) :
     sgpFullGraph L Z i sgn c zsgn zc a t = sgpFullTag L Z i sgn c zsgn zc t a := rfl
 
 theorem sgpModelGraph_own (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) (a : ℝ) :
@@ -226,7 +226,7 @@ theorem contDiff_sgpZeroModelBlock (i : L.slim.finite_centres.toFinset) (zsgn zc
   · exact contDiff_const
 
 theorem contDiff_sgpModelTag (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ)
-    (t : CGPTag L Z) : ContDiff ℝ ∞ (sgpModelTag L Z i sgn c t) := by
+    (t : GlobalBlockIndex L Z) : ContDiff ℝ ∞ (sgpModelTag L Z i sgn c t) := by
   rcases t with j | j | j | k | bb
   · exact contDiff_const
   · exact contDiff_sgpSlimModelBlock L i sgn c j
@@ -235,7 +235,7 @@ theorem contDiff_sgpModelTag (i : L.slim.finite_centres.toFinset) (sgn c : X →
   · exact contDiff_const
 
 theorem contDiff_sgpFullTag (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ)
-    (t : CGPTag L Z) : ContDiff ℝ ∞ (sgpFullTag L Z i sgn c zsgn zc t) := by
+    (t : GlobalBlockIndex L Z) : ContDiff ℝ ∞ (sgpFullTag L Z i sgn c zsgn zc t) := by
   rcases t with j | j | j | k | bb
   · exact contDiff_const
   · exact contDiff_sgpSlimModelBlock L i sgn c j
@@ -377,7 +377,7 @@ theorem card_slim_listed_le (i : L.slim.finite_centres.toFinset) :
   exact h2.trans h3
 
 open Classical in
-theorem sum_cgpTag_le (i : L.slim.finite_centres.toFinset) (f : CGPTag L Z → ℝ)
+theorem sum_cgpTag_le (i : L.slim.finite_centres.toFinset) (f : GlobalBlockIndex L Z → ℝ)
     {c Nc : ℝ} (hc : 0 ≤ c) (hcirc : ∀ j, f (.inl j) ≤ 0)
     (hslim : ∀ j : L.slim.finite_centres.toFinset,
       f (.inr (.inl j)) ≤ if j = i ∨ j.1 ∈ sgpSlimList L.slim i.1 then c else 0)
@@ -443,7 +443,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-def sgpGraphBound : ℝ := 1000 * (egp02SlimCount + 2) * (max sgpProfileBound zeroProfileBound + 1)
+def sgpGraphBound : ℝ := 1000 * (slimChartCountBound + 2) * (max sgpProfileBound zeroProfileBound + 1)
 
 def sgpBlockBound : ℝ := 50 * (max sgpProfileBound zeroProfileBound + 1)
 
@@ -512,24 +512,24 @@ theorem sgpZeroModelBlock_iteratedFDeriv_le (i : L.slim.finite_centres.toFinset)
       funext fun a => by simp [sgpZeroModelBlock, hm]
     rw [hf, zero_block_iteratedFDeriv a hn1, ite_eq_right hm]
 
-theorem sqrt_count_le_sgpGraphBound {Nc : ℝ} (hN0 : 0 ≤ Nc) (hN : Nc ≤ egp02SlimCount) :
+theorem sqrt_count_le_sgpGraphBound {Nc : ℝ} (hN0 : 0 ≤ Nc) (hN : Nc ≤ slimChartCountBound) :
     Real.sqrt ((Nc + 2) * sgpBlockBound ^ 2) ≤ sgpGraphBound := by
   have hB := one_le_sgpBlockBound
   rw [Real.sqrt_mul (by linarith), Real.sqrt_sq (by linarith)]
   have h1 : Real.sqrt (Nc + 2) ≤ Nc + 2 := by
     rw [Real.sqrt_le_left (by linarith)]
     nlinarith
-  have h2 : Real.sqrt (Nc + 2) * sgpBlockBound ≤ (egp02SlimCount + 2) * sgpBlockBound :=
+  have h2 : Real.sqrt (Nc + 2) * sgpBlockBound ≤ (slimChartCountBound + 2) * sgpBlockBound :=
     mul_le_mul_of_nonneg_right (h1.trans (by linarith)) (by linarith)
   have hM : 0 ≤ max sgpProfileBound zeroProfileBound + 1 := by
     linarith [le_max_left sgpProfileBound zeroProfileBound, sgpProfileBound_spec.1]
-  have hQ : 0 ≤ (egp02SlimCount + 2) * (max sgpProfileBound zeroProfileBound + 1) :=
+  have hQ : 0 ≤ (slimChartCountBound + 2) * (max sgpProfileBound zeroProfileBound + 1) :=
     mul_nonneg (by linarith) hM
-  have e1 : (egp02SlimCount + 2) * sgpBlockBound =
-      50 * ((egp02SlimCount + 2) * (max sgpProfileBound zeroProfileBound + 1)) := by
+  have e1 : (slimChartCountBound + 2) * sgpBlockBound =
+      50 * ((slimChartCountBound + 2) * (max sgpProfileBound zeroProfileBound + 1)) := by
     unfold sgpBlockBound; ring
   have e2 : sgpGraphBound =
-      1000 * ((egp02SlimCount + 2) * (max sgpProfileBound zeroProfileBound + 1)) := by
+      1000 * ((slimChartCountBound + 2) * (max sgpProfileBound zeroProfileBound + 1)) := by
     unfold sgpGraphBound; ring
   rw [e2]
   linarith
@@ -546,7 +546,7 @@ theorem sgpFullGraph_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   classical
   have hΔ0 : 0 < Δ := by linarith
   have hB := one_le_sgpBlockBound
-  let bd : CGPTag L Z → ℝ
+  let bd : GlobalBlockIndex L Z → ℝ
     | .inr (.inl j) => if j = i ∨ j.1 ∈ sgpSlimList L.slim i.1 then sgpBlockBound else 0
     | .inr (.inr (.inr (.inl k))) => if sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k.1
         ((Set.Finite.mem_toFinset _).mp k.2) then sgpBlockBound else 0
@@ -605,7 +605,7 @@ theorem model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ
   have hB := one_le_sgpBlockBound
   have hN := sgpSlimList_ncard_le L hΔ0 hΛ hLΛ i.1
   have hN0 : (0 : ℝ) ≤ ((sgpSlimList L.slim i.1).ncard : ℝ) := Nat.cast_nonneg _
-  let bd : CGPTag L Z → ℝ
+  let bd : GlobalBlockIndex L Z → ℝ
     | .inr (.inl j) => if j = i ∨ j.1 ∈ sgpSlimList L.slim i.1 then sgpBlockBound else 0
     | _ => 0
   have hgen : ∀ {n : ℕ}, 1 ≤ n → n ≤ 2 →

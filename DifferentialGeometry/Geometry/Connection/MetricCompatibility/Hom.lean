@@ -166,8 +166,8 @@ theorem homBundleCovariantDerivativeGen_isMetricCompatible
   intro x X A C _ hA hC
   have hinner (y : M) (a c : U y →L[ℝ] V y) :
       inner ℝ a c = ContinuousLinearMap.hilbertSchmidtInner a c := by
-    change ContinuousLinearMap.hilbertSchmidtInnerSL a c = _
-    exact ContinuousLinearMap.hilbertSchmidtInnerSL_apply a c
+    change ContinuousLinearMap.hilbertSchmidtInnerBilinear a c = _
+    exact ContinuousLinearMap.hilbertSchmidtInnerBilinear_apply a c
   simp only [hinner]
   exact mvfderiv_hilbertSchmidtInner covU hcovU covV hcovV hA hC (X x)
 

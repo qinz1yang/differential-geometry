@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrantProducer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexPortLayers
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
 
@@ -134,7 +134,7 @@ theorem coverLayer_of_links (Rw : Rows W E) (V : VertexLayer W)
       (by simp)).mono_right (interior_mono (L.range_edgeCircle_subset_edgePiece e))
 
 theorem coverLayer_of_adapted (Pr : Prepared W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V) : CoverLayer W V A.edges A.circ :=
   coverLayer_of_links Pr.rows V vlink A.edges A.components A.circ A.circle
 
@@ -173,7 +173,7 @@ theorem verticalLayer_of_links (Rw : Rows W E) (H : EdgeLayer W)
     exact Rw.vertical_subset_region (Rw.edge.rim_subset_vertical hz hr)
 
 theorem verticalLayer_of_adapted (Pr : Prepared W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe) :
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe) :
     VerticalLayer W A.edges A.circ :=
   verticalLayer_of_links Pr.rows A.edges A.components A.circ A.circle
 
@@ -210,7 +210,7 @@ theorem disjoint_collar_region (Rw : Rows W E) (i : Fin n) :
     Disjoint (E.collar i).target Rw.circle.region := by
   rw [← Rw.junctions.region_eq]
   refine Set.disjoint_left.2 fun x hx hx3 => ?_
-  have h1 : x ∈ regionM1 Rw.zero Rw.cusp := hx3.1.1
+  have h1 : x ∈ zeroCuspComplement Rw.zero Rw.cusp := hx3.1.1
   exact h1 (interior_mono (fun y hy => Or.inr (mem_iUnion.2 ⟨i, hy⟩))
     (Rw.cusp.collar_subset_interior i hx))
 
@@ -231,14 +231,14 @@ theorem SeamFacesLink.sphere_target_subset {Rw : Rows W E} {V : VertexLayer W}
   subset_closure.trans ((sf.sphere_closure c).trans subset_closure)
 
 theorem AdaptedEdgeRimData.rim_target_subset {Pr : Prepared W E}
-    {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
+    {safe : SafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (A.rims.rimChart h b).target ⊆
       closure (safe.corner (A.labelled.edgeLink.endOfHandle h b)) :=
   subset_closure.trans ((A.rim_closure_in_safe h b).trans subset_closure)
 
 theorem protectionLayer_of_adapted (Pr : Prepared W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     {V : VertexLayer W} {vlink : VertexModelLink Pr.rows V} {O : PortLayer W E V}
     (S : SeamLayer W V A.circ) {F : FaceLayer W E V S O}
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared) :
@@ -268,7 +268,7 @@ theorem protectionLayer_of_adapted (Pr : Prepared W E)
       (A.components.range_handle_subset_edgePiece h)
 
 theorem cover_vertical_protection (Pr : Prepared W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared) :

@@ -23,7 +23,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-def DrvResE3_DT_Cg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+def truncatedDriverResidualWithScalarLowerBoundWithoutTerminalSlab {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -140,12 +140,12 @@ def DrvResE3_DT_Cg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differential
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-theorem drvRes3_of_drvRes2_DT_Cg {P : OrientedThreeStage.{u}} {g : P.Metric} (F :
+theorem truncated_driver_residual_without_terminal_slab_of_truncated_driver_residual {P : OrientedThreeStage.{u}} {g : P.Metric} (F :
     DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ)
-    (h : DrvResE2_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvResE3_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
+    (h : truncatedDriverResidualWithScalarLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    truncatedDriverResidualWithScalarLowerBoundWithoutTerminalSlab F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -157,7 +157,7 @@ theorem drvRes3_of_drvRes2_DT_Cg {P : OrientedThreeStage.{u}} {g : P.Metric} (F 
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hscaleK,
     hbirthA, θ₀, hθ₀, hsepρ⟩
 
-theorem hDrvJ_of_drvRes3_DT_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
+theorem exists_cutoff_records_and_depth_extendable_of_truncated_driver_residual_without_terminal_slab {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
@@ -180,7 +180,7 @@ theorem hDrvJ_of_drvRes3_DT_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
-    (hres : DrvResE3_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    (hres : truncatedDriverResidualWithScalarLowerBoundWithoutTerminalSlab F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
     ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -338,7 +338,7 @@ theorem hDrvJ_of_drvRes3_DT_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
       -3 / (a₀ / c n) ≤ metricScalarAt ((K n).initialMetric 0) x :=
-    fun n => (F.tower.history (ind n)).hHI_rescale (hc n) (hHI0 (ind n))
+    fun n => (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (hHI0 (ind n))
   have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale (c n) (hc n)
   have hPK := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n)
@@ -389,7 +389,7 @@ theorem hDrvJ_of_drvRes3_DT_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
     intro Aseed hAs
     obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (add_pos (lt_trans zero_lt_one hAs) (by norm_num))
     exact ⟨κ, hκ, Tf, DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup⟩
-  have hanc := hanchor0_hPN_frame_RU_Cg (le_trans (by norm_num : (2 : ℝ) ≤ 4) hCg) hεle hC2 hanti hder T₀ hsupA hPhi
+  have hanc := eventually_metricScalarAt_le_mul_on_ball_of_fineCanonicalWindows (le_trans (by norm_num : (2 : ℝ) ≤ 4) hCg) hεle hC2 hanti hder T₀ hsupA hPhi
     hθ₀ records hfine hA ind
     Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hgood hwin hwin' hRρ hball hdistσ hpinchK0' j hjt htj (hsepρ j hjt htj)
@@ -483,7 +483,7 @@ theorem hDrvJ_of_drvRes3_DT_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
     hκRF one_pos hsm hclock hRa (fun _ => 0) (ObservedHistory.hT₀X_zero aSeed)
     (ObservedHistory.hOldX_kernel K _)
 
-theorem hDext_of_drvRes3_DT_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
+theorem depth_extendable_of_truncated_driver_residual_without_terminal_slab {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
@@ -506,7 +506,7 @@ theorem hDext_of_drvRes3_DT_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
-    (hres : DrvResE3_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    (hres : truncatedDriverResidualWithScalarLowerBoundWithoutTerminalSlab F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
     ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -570,7 +570,7 @@ theorem hDext_of_drvRes3_DT_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨-, -, -, -, -, -, -, -, -, h⟩ := hDrvJ_of_drvRes3_DT_Cg hCg hε hεX hεN hεle hC2
+  obtain ⟨-, -, -, -, -, -, -, -, -, h⟩ := exists_cutoff_records_and_depth_extendable_of_truncated_driver_residual_without_terminal_slab hCg hε hεX hεN hεle hC2
     hanti hder
     hfresh records hfine ha₀ hHI0 hT₀δ hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT
     hclock h1 hsm hlate

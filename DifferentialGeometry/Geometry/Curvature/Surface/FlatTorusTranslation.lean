@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
 import DifferentialGeometry.Geometry.Curvature.Surface.FlatQuotientShift
 import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusDistance
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircleR7A
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
 import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 
 set_option autoImplicit false

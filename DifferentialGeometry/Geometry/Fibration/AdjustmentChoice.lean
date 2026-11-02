@@ -18,21 +18,21 @@ section Constants
 
 def gafStageDim : Fin 3 → ℕ := ![2, 1, 1]
 
-def gafMultiplicity : ℕ := ⌊fc07ActiveBound⌋₊
+def gafMultiplicity : ℕ := ⌊activeSupportBound⌋₊
 
 def gafCutoffConstant : ℝ := 10 ^ 4 * ((gafMultiplicity : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4
 
 def gafKappa : ℝ := 1 / (1000 * ((gafMultiplicity : ℝ) + 1) * cgpProfileBound ^ 2)
 
-def gafDerivativeBound : ℝ := 1000 * (fc07ActiveBound + 2) * cgpProfileBound ^ 2
+def gafDerivativeBound : ℝ := 1000 * (activeSupportBound + 2) * cgpProfileBound ^ 2
 
-theorem one_le_fc07ActiveBound : 1 ≤ fc07ActiveBound := by
+theorem one_le_activeSupportBound : 1 ≤ activeSupportBound := by
   have hv : ∀ r : ℝ, 0 < r → 0 < modelVolume (-(1 ^ 2)) 3 r := fun r hr =>
     modelVolume_pos (by norm_num) hr ⟨hr.le, fun h => absurd h (by norm_num)⟩
   have h1 := div_pos (hv (4 * (10 + 2 * 200 + 1 / 3)) (by norm_num)) (hv (1 / 3) (by norm_num))
   have h2 := div_pos (hv (4 * (10 + 2 * 2000000 + 1 / 3)) (by norm_num)) (hv (1 / 3) (by norm_num))
   have h3 := div_pos (hv (4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)) (hv (1 / 3) (by norm_num))
-  rw [fc07ActiveBound]
+  rw [activeSupportBound]
   linarith
 
 theorem gafCutoffConstant_nonneg : 0 ≤ gafCutoffConstant := by
@@ -46,7 +46,7 @@ theorem gafKappa_pos : 0 < gafKappa := by
 
 theorem one_le_gafDerivativeBound : 1 ≤ gafDerivativeBound := by
   have hP : 1 ≤ cgpProfileBound := cgpProfileBound_spec.1
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   have hP2 : 1 ≤ cgpProfileBound ^ 2 := one_le_pow₀ hP
   rw [gafDerivativeBound]
   nlinarith

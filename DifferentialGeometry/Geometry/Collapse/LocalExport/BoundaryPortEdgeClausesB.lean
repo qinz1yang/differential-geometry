@@ -146,7 +146,7 @@ theorem edge_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       |S.edgeEta i.1 p| ≤ 7 * Δ → S.edgeHeightRaw p ≤ 7 * Δ →
       ∀ (a : S.EdgeIdx) (sgn c : S.IntTag → ℝ),
       ∀ {q ry rx : W.pieceInterior ⊤}
-        {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)},
+        {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)},
       dist q a.1 < 100 * Δ * S.rho a.1 → |S.edgeEta a.1 q| ≤ 7 * Δ →
       S.edgeHeightRaw q ≤ 7 * Δ →
       (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) = y →
@@ -230,7 +230,7 @@ theorem edge_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       rfl
     exact snd_fderiv_eq_zero_of_const (S.edgeModelOf i sgn c) _ 1 hc _ v
   · have hne : i.1 ≠ a.1 := fun h => hia (Subtype.ext h)
-    by_cases hS : i.1 ∈ edgeComparisonList S.family.toLocalPacketsOnB a.1
+    by_cases hS : i.1 ∈ edgeComparisonList S.family.toLocalChartFamilyWithEdgeFamilyOn a.1
     · exact marker_fderiv_of_close_edge
         ((S.contDiff_edgeModelOf a sgn c).differentiable (by simp)) (.inr (.inr (.inl i)))
         hra hri heg0 heg hs (by linarith only [hv]) hΔ1 hTG
@@ -270,7 +270,7 @@ theorem not_zeroMeets_edge (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   rintro ⟨hk, z, hz, hza⟩
-  have h1 := rho_le_zero_radius_ratio_of_cutoff_tsupport S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he hk hz
+  have h1 := rho_le_zero_radius_ratio_of_cutoff_tsupport S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hT he hk hz
   have hk4 : Λ * (20 * Δ) ≤ 1 / 4 := (edgeClause_lambda_bounds hΛΔ).2
   have h2 := (scale_mem_of_dist_lt (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
     S.family.lipschitz_scale hΛ (S.rho_pos a.1) (mem_ball.mp hza) hk4).1
@@ -299,7 +299,7 @@ theorem edge_zero_block_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       200 * S.zeroRadius k / T < S.rho p →
       ∀ (a : S.EdgeIdx) (sgn c : S.IntTag → ℝ),
       ∀ {q ry rx : W.pieceInterior ⊤}
-        {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)},
+        {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)},
       dist q a.1 < 100 * Δ * S.rho a.1 → |S.edgeEta a.1 q| ≤ 7 * Δ →
       S.edgeHeightRaw q ≤ 7 * Δ →
       (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) = y →

@@ -110,7 +110,7 @@ theorem no_scalar_curvature_blowup_sequence_of_neck_ray (P : OrientedThreeStage.
         pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+        surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -289,8 +289,8 @@ theorem enhanced_full_conclusion_of_neck_ray (P : OrientedThreeStage.{u}) (g : P
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q))
-    (hp : HP6bTwoLevelTime.{u} P g) :
-    A12EnhancedFullConclusion P g :=
+    (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
+    enhancedSurgeryFullExistence P g :=
   a12EnhancedFull_of_hnreg P g
     (native_hnreg_of_hnzero P g (no_scalar_curvature_blowup_sequence_of_neck_ray P g hSL1)) hp
 

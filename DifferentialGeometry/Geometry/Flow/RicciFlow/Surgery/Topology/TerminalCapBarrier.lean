@@ -77,7 +77,7 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
       Subtype.val '' K.carrier = cap.core.carrier ∪
         cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ Subtype.val ⁻¹' U ∧
-      frontier K.carrier = range e ∧ IsSmoothEmbedding I2 I3 ∞ e ∧
+      frontier K.carrier = range e ∧ IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e ∧
       (∀ q, (e q).val = cap.tubeMap (q, 1 / 2)) ∧
       (∀ q (hq : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ), e q = N.chart ⟨(q, 1 / 2), hq⟩) ∧
       (∀ z : neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
@@ -85,7 +85,7 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
       N.cylindricalChart.metricCloseOn L.metric δ
         {z : N.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ N.cylindricalChart.domain) ∧
-      ∃ c : SmoothTwoSidedCollar I2 I3 e,
+      ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel e,
         c.radius < 1 / 4 ∧
         ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
           (∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ neckBuffer δ,
@@ -124,21 +124,21 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
   obtain ⟨c, hc, _, hcoord⟩ := exists_smoothTwoSidedCollar_of_product_chart_graph
     N.cylindricalChart.domain N.cylindricalChart.target N.cylindricalChart.chart
     (fun _ => (1 / 2 : ℝ)) contMDiff_const hgraph (by norm_num : (0 : ℝ) < 1 / 4)
-  let c' : SmoothTwoSidedCollar I2 I3 e := c
+  let c' : SmoothTwoSidedCollar SphereModel ThreeSpaceModel e := c
   have hcoord' (q : Sphere 2 × symmetricOpenInterval c'.radius) :
       ∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ neckBuffer δ,
         c'.toFun q = N.chart ⟨(q.1, 1 / 2 + (q.2 : ℝ)), hz⟩ := by
     obtain ⟨hz, heq⟩ := hcoord q
     exact ⟨hz, heq.trans (N.cylindricalChart_chart_apply _)⟩
-  have hEsmooth : IsSmoothEmbedding I2 I3 ∞ e := by
+  have hEsmooth : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e := by
     let f : Sphere 2 → neckBuffer δ := fun q => ⟨(q, 1 / 2), hmid q⟩
-    have hf : IsSmoothEmbedding I2 NeckCylinderModel ∞ f := by
-      have hfcont : ContMDiff I2 NeckCylinderModel ∞ f :=
+    have hf : IsSmoothEmbedding SphereModel NeckCylinderModel ∞ f := by
+      have hfcont : ContMDiff SphereModel NeckCylinderModel ∞ f :=
         (ContMDiff.subtypeVal_comp_iff (neckBuffer δ) _).mp
           (contMDiff_id.prodMk contMDiff_const)
-      have hfst : ContMDiff NeckCylinderModel I2 ∞
+      have hfst : ContMDiff NeckCylinderModel SphereModel ∞
           (fun z : neckBuffer δ => z.val.1) := contMDiff_fst.comp contMDiff_subtype_val
-      exact (IsSmoothEmbedding.id : IsSmoothEmbedding I2 I2 ∞
+      exact (IsSmoothEmbedding.id : IsSmoothEmbedding SphereModel SphereModel ∞
         ((fun z : neckBuffer δ => z.val.1) ∘ f)).of_comp
           (J := NeckCylinderModel) (by simp) hfcont hfst
     have hE : e = N.chart ∘ f := funext fun q => N.cylindricalChart_chart_apply _
@@ -199,7 +199,7 @@ theorem TerminalLimitMetric.eventually_cap_midpoint_region
       (∀ z : neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
         metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric (N.chart z) ∧
           metricScalarAt L.metric (N.chart z) < 2 * C2 * metricScalarAt L.metric x) ∧
-      frontier K.carrier = range e ∧ IsSmoothEmbedding I2 I3 ∞ e ∧
+      frontier K.carrier = range e ∧ IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e ∧
       (∀ q, (e q).val = (cap n).tubeMap (q, 1 / 2)) ∧
       (∀ q (hq : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ), e q = N.chart ⟨(q, 1 / 2), hq⟩) ∧
       (∀ z : neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
@@ -207,7 +207,7 @@ theorem TerminalLimitMetric.eventually_cap_midpoint_region
       N.cylindricalChart.metricCloseOn L.metric δ
         {z : N.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ N.cylindricalChart.domain) ∧
-      ∃ c : SmoothTwoSidedCollar I2 I3 e,
+      ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel e,
         c.radius < 1 / 4 ∧
         ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
           (∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ neckBuffer δ,

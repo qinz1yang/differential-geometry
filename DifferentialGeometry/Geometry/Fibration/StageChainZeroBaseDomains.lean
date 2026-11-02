@@ -19,8 +19,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 section Generic
 
@@ -53,26 +53,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-theorem zspDomain_subset_zeroUnion (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem zspDomain_subset_zeroUnion (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (k : P.zero.finite_centres.toFinset) :
     zspDomain P.toLocalChartFamily P.zero k C.E ⊆ C.zeroUnion :=
   subset_iUnion (fun l : P.zero.finite_centres.toFinset =>
     zspDomain P.toLocalChartFamily P.zero l C.E) k
 
-theorem local_domain (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
-    {f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)} (hf : Continuous f)
-    {B : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
+theorem local_domain (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+    {f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)} (hf : Continuous f)
+    {B : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
     (honto : ∀ w ∈ B, ∃ p, f p = w) (k : P.zero.finite_centres.toFinset) {q : X}
     (hfib : ∀ y, f y = f q → y ∈ frontier (zspDomain P.toLocalChartFamily P.zero k C.E))
     (hbase : ∀ y, zspBaseFun P k (f y) =
       ((C.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (C.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) :
-    ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       f q ∈ N ∧ ∀ w ∈ N ∩ B,
         (w ∈ f '' ((interior C.zeroUnion)ᶜ ∩ f ⁻¹' B) ↔ 0 ≤ zspBaseFun P k w) := by
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
@@ -146,23 +146,23 @@ theorem local_domain (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
       exact hr0
     exact hfrk k (hfr ▸ hyF) hyi
 
-def circleParam (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+def circleParam (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+    ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
   Classical.choose (C.toChain.finalBase_circle_chart C.rough i)
 
-theorem circle_param_coord (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem circle_param_coord (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {y : X}
-    (hy : y ∈ gaf07CircleY P.toLocalChartPackets i) :
-    C.toChain.gaf07CircleCoord i y ∈ ball (0 : ℝ²) (11 / 2 * 1) ∧
-      C.circleParam i (C.toChain.gaf07CircleCoord i y) =
+    (hy : y ∈ circleChartDomain P.toLocalChartAtlas i) :
+    C.toChain.circleChartCoord i y ∈ ball (0 : ℝ²) (11 / 2 * 1) ∧
+      C.circleParam i (C.toChain.circleChartCoord i y) =
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E y) := by
   obtain ⟨-, -, hout⟩ := Classical.choose_spec (C.toChain.finalBase_circle_chart C.rough i)
   have hV := C.toChain.circle_mem_patch_of_domain5 i hy.1 hy.2
   have hff := C.toChain.factor 0 y
   have hW : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E y) ∈
-      C.toChain.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartPackets i)
-        (gafCircleMarker P.toLocalChartPackets i) (ρ i.1) 1 := by
+      C.toChain.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartAtlas i)
+        (gafCircleMarker P.toLocalChartAtlas i) (ρ i.1) 1 := by
     rw [hff]
     refine ⟨⟨_, mem_iUnion.mpr ⟨i, hV⟩, rfl⟩, ?_, ?_⟩
     · rw [(C.toChain.theta_retains_circle i _).2]
@@ -171,62 +171,62 @@ theorem circle_param_coord (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       exact hV.2.2
   exact hout _ hW
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {cadj : ℝ}
 
-theorem slim_local_domain (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem slim_local_domain (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k C.E)) :
-    ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       C.slimMap q ∈ N ∧
       ∀ w ∈ N ∩ C.slimBs, (w ∈ C.slimC3 ↔ 0 ≤ zspBaseFun P k w) :=
-  C.toGaf02ChainE.local_domain hεr C.continuous_slimMap
-    (fun w hw => C.toGaf02ChainE.slim_onto w hw.1) k
-    (fun _ hy => C.toGaf02ChainE.whole_fibre hεr 2 k hq hy)
+  C.toStageChainWithPlanes.local_domain hεr C.continuous_slimMap
+    (fun w hw => C.toStageChainWithPlanes.slim_onto w hw.1) k
+    (fun _ hy => C.toStageChainWithPlanes.whole_fibre hεr 2 k hq hy)
     (C.baseFun_slimMap k)
 
-theorem circle_local_domain (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circle_local_domain (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k C.E)) :
-    ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E q) ∈ N ∧
-      ∀ w ∈ N ∩ (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets),
+      ∀ w ∈ N ∩ (C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas),
         (w ∈ (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
             (C.toChain.E p)) '' ((interior C.zeroUnion)ᶜ ∩
               (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
                 (C.toChain.E p)) ⁻¹'
-                  (C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets)) ↔
+                  (C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas)) ↔
           0 ≤ zspBaseFun P k w) :=
-  C.toGaf02ChainE.local_domain hεr
+  C.toStageChainWithPlanes.local_domain hεr
     ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection.continuous.comp
       C.toChain.stage_smooth.2.2.continuous)
-    (fun w hw => C.toGaf02ChainE.circle_onto w hw.1) k
-    (fun _ hy => C.toGaf02ChainE.whole_fibre hεr 0 k hq hy)
+    (fun w hw => C.toStageChainWithPlanes.circle_onto w hw.1) k
+    (fun _ hy => C.toStageChainWithPlanes.whole_fibre hεr 0 k hq hy)
     (C.toChain.zero_base_function 0 k).1
 
-theorem circle_face_chart (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circle_face_chart (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) {q : X}
     (hqF : q ∈ zspFace P.toLocalChartFamily P.zero k C.E)
     (hqR : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E q) ∈
-      gaf07CircleRatio P.toLocalChartPackets) :
+      circleRatio P.toLocalChartAtlas) :
     ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
-      q ∈ gaf07CircleY P.toLocalChartPackets i ∧
-      (∀ y ∈ gaf07CircleY P.toLocalChartPackets i,
-        C.toChain.gaf07CircleCoord i y ∈ ball (0 : ℝ²) (11 / 2 * 1) ∧
-        C.circleParam i (C.toChain.gaf07CircleCoord i y) =
+      q ∈ circleChartDomain P.toLocalChartAtlas i ∧
+      (∀ y ∈ circleChartDomain P.toLocalChartAtlas i,
+        C.toChain.circleChartCoord i y ∈ ball (0 : ℝ²) (11 / 2 * 1) ∧
+        C.circleParam i (C.toChain.circleChartCoord i y) =
           (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E y)) ∧
       DifferentiableAt ℝ (fun t => zspBaseFun P k (C.circleParam i t))
-        (C.toChain.gaf07CircleCoord i q) ∧
+        (C.toChain.circleChartCoord i q) ∧
       fderiv ℝ (fun t => zspBaseFun P k (C.circleParam i t))
-        (C.toChain.gaf07CircleCoord i q) ≠ 0 ∧
-      zspBaseFun P k (C.circleParam i (C.toChain.gaf07CircleCoord i q)) = 0 := by
+        (C.toChain.circleChartCoord i q) ≠ 0 ∧
+      zspBaseFun P k (C.circleParam i (C.toChain.circleChartCoord i q)) = 0 := by
   obtain ⟨i, hi⟩ := mem_iUnion.mp hqR
   have hπ : ∀ y, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = y :=
-    gafStageQ_zero_starProjection P.toLocalChartPackets
+    gafStageQ_zero_starProjection P.toLocalChartAtlas
   have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero q +
       (1 : ℝ) • C.toChain.E q = C.toChain.E q := by
     rw [sub_self, zero_smul, zero_add, one_smul]
@@ -235,10 +235,10 @@ theorem circle_face_chart (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
   rw [hπ] at hm hr
   obtain ⟨hqb, hqη, -⟩ := C.toChain.circle C.c_two_lt i q 1 ⟨zero_le_one, le_rfl⟩
     (by rw [h1]; exact hm) (by rw [h1]; exact hr.le)
-  have hY : q ∈ gaf07CircleY P.toLocalChartPackets i := ⟨hqb, by linarith⟩
-  have hloc := fun y (hy : y ∈ gaf07CircleY P.toLocalChartPackets i) =>
-    C.toGaf02ChainE.circle_param_coord i hy
-  obtain ⟨-, -, -, -, -, -, O, hO, hFO, hOprop, hdne⟩ := C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k
+  have hY : q ∈ circleChartDomain P.toLocalChartAtlas i := ⟨hqb, by linarith⟩
+  have hloc := fun y (hy : y ∈ circleChartDomain P.toLocalChartAtlas i) =>
+    C.toStageChainWithPlanes.circle_param_coord i hy
+  obtain ⟨-, -, -, -, -, -, O, hO, hFO, hOprop, hdne⟩ := C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   have hvq : 0 < (C.E q (.inr (.inr (.inr (.inl k))))).snd := by
     have := (hOprop q (hFO hqF)).1
@@ -257,50 +257,50 @@ theorem circle_face_chart (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     refine zero_base_function_smooth _ _ ?_
     rw [gafStageQ_starProjection_zeroTag P 0 k]
     exact hvq.ne'
-  have hψ : DifferentiableAt ℝ (C.circleParam i) (C.toChain.gaf07CircleCoord i q) :=
+  have hψ : DifferentiableAt ℝ (C.circleParam i) (C.toChain.circleChartCoord i q) :=
     (((Classical.choose_spec (C.toChain.finalBase_circle_chart C.rough i)).1).contDiffAt
       (isOpen_ball.mem_nhds (hloc q hY).1)).differentiableAt (by simp)
   have hh : DifferentiableAt ℝ (fun t => zspBaseFun P k (C.circleParam i t))
-      (C.toChain.gaf07CircleCoord i q) := by
+      (C.toChain.circleChartCoord i q) := by
     have hb' : DifferentiableAt ℝ (zspBaseFun P k)
-        (C.circleParam i (C.toChain.gaf07CircleCoord i q)) := by
+        (C.circleParam i (C.toChain.circleChartCoord i q)) := by
       rw [hfq]
       exact hbk.differentiableAt (by simp)
     exact hb'.comp _ hψ
   have heq : (fun y => ((C.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
       (C.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) =ᶠ[𝓝 q]
       (fun t => zspBaseFun P k (C.circleParam i t)) ∘
-        C.toChain.gaf07CircleCoord i := by
-    filter_upwards [(isOpen_gaf07CircleY P.toLocalChartPackets i).mem_nhds hY] with y hy
+        C.toChain.circleChartCoord i := by
+    filter_upwards [(isOpen_circleChartDomain P.toLocalChartAtlas i).mem_nhds hY] with y hy
     exact ((congrArg (zspBaseFun P k) (hloc y hy).2).trans (hbase y)).symm
-  have hg : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (C.toChain.gaf07CircleCoord i) q :=
-    (((((ρ i.1)⁻¹ • blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+  have hg : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (C.toChain.circleChartCoord i) q :=
+    (((((ρ i.1)⁻¹ • blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inl i)).comp (gafStageQ P.toLocalChartFamily P.zero 0).starProjection).contDiff
         |>.comp_contMDiff C.toChain.stage_smooth.2.2) q).mdifferentiableAt (by simp)
   refine ⟨i, hY, hloc, hh, fderiv_ne_zero_of_eventuallyEq_comp heq hg hh (hdne q hqF), ?_⟩
   rw [hfq]
   exact hzero
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 theorem base_domains {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k C.E)) :
-    (∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    (∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       C.slimMap q ∈ N ∧ ∀ w ∈ N ∩ C.slimBs,
         (w ∈ C.slimC3 ↔
           0 ≤ zspBaseFun P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k w)) ∧
     ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E q) ∈
-        gaf07CircleRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets →
+        circleRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas →
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
-        q ∈ gaf07CircleY
-          P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets i ∧
+        q ∈ circleChartDomain
+          P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas i ∧
         fderiv ℝ (fun t => zspBaseFun P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k
-          (C.circleParam i t)) (C.toChain.gaf07CircleCoord i q) ≠ 0) := by
-  have hfr := (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).2.2.1
+          (C.circleParam i t)) (C.toChain.circleChartCoord i q) ≠ 0) := by
+  have hfr := (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).2.2.1
   refine ⟨C.slim_local_domain hεr k hq, fun hR => ?_⟩
   obtain ⟨i, hY, -, -, hne, -⟩ := C.circle_face_chart hεr k (hfr ▸ hq) hR
   exact ⟨i, hY, hne⟩

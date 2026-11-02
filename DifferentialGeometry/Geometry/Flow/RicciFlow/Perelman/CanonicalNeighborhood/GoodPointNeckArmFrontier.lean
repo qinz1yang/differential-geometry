@@ -17,8 +17,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 def ArmNeckHeights {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] {D : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S (2 * alpha) x t) (a b : MinimizingArm (S.base.metric t) x)
     (s v : ℝ) : Prop :=
   ∃ (p q : Sphere 2) (k l : ℝ),
@@ -28,8 +28,8 @@ def ArmNeckHeights {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       twoArmNoReturnDepth (M := M) ≤ |l| ∧ |l| < (2 * alpha)⁻¹
 
 theorem exists_transversePath_of_armNeckHeights {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {alpha : ℝ}
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ}
     {x : M} {t : ℝ} (neck : StrongNeck S (2 * alpha) x t)
     (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Set.Ioc 0 a.length) (hv : v ∈ Set.Ioc 0 b.length)
@@ -46,8 +46,8 @@ theorem exists_transversePath_of_armNeckHeights {M : Type u} [TopologicalSpace M
 
 def GoodPointNeckArmFrontier (kappa alpha theta C epsStar : ℝ) (Lmin Lmax : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (o : TangentOrientationSection M) (x : M) (t : ℝ),
     OrientedWitness S o epsStar kappa x t →
     ∀ a b : MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
@@ -66,8 +66,8 @@ theorem good_point_neck_separation_of_frontier {kappa alpha theta C epsStar : �
     {Lmin Lmax : ℝ}
     (h : GoodPointNeckArmFrontier.{u} kappa alpha theta C epsStar Lmin Lmax) :
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
       (o : TangentOrientationSection M) (x : M) (t : ℝ),
       OrientedWitness S o epsStar kappa x t →
       ∀ a b : MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
@@ -96,8 +96,8 @@ theorem good_point_neck_separation_of_frontier {kappa alpha theta C epsStar : �
 def NeckCoreDiameterBound : Prop :=
   ∃ C : ℝ, 0 < C ∧
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
+      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t),
       ∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10 : ℝ) 10),
         ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10 : ℝ) 10),
@@ -107,8 +107,8 @@ def NeckCoreDiameterBound : Prop :=
 def NeckAxialBound : Prop :=
   ∃ Ax : ℝ, 0 < Ax ∧
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
+      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t)
       (p : Sphere 2) (k : ℝ), |k| ≤ 10 →
         riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
@@ -118,8 +118,8 @@ theorem metricDistance_core_le_of_neckCoreDiameterBound
     (h : NeckCoreDiameterBound.{u}) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
         (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t),
         ∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10 : ℝ) 10),
           ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10 : ℝ) 10),

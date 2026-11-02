@@ -123,7 +123,7 @@ theorem exists_spatial_cap_frontier_of_metric_close
         K.carrier = Metric.closedBall (0 : ThreeSpace) (r+s) ∧ Nonempty (CapCore K.carrier) ∧
         (0 : ThreeSpace) ∈ interior K.carrier ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q,s)) ∧
-        IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
+        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
         (∀ q : Sphere 2, ∀ t : ℝ, s+t ∈ Ioo (-eps⁻¹) eps⁻¹ →
           (nk.map (q,s+t) ∈ K.carrier ↔ t ≤ 0)) ∧
         |metricScalarAt g (r • (spherePoint : ThreeSpace)) - 1| ≤ 4323 * η := by

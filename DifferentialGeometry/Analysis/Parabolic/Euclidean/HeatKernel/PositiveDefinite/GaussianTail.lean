@@ -78,7 +78,7 @@ private theorem standardGauss_tail :
   exact ht'
 
 omit [Nonempty n] in
-theorem gaussSPDTail_eq
+theorem gaussianTail_posDef_eq_standard_gaussian
     (A : Matrix n n Real) (hA : A.PosDef) (R : Real) :
     (∫⁻ x : Eucl (n := n) in
         {x | R < Real.sqrt
@@ -210,7 +210,7 @@ theorem gaussianPosDef_uniform_tail (eps : ENNReal) (heps : 0 < eps) :
   let R := max 0 R₀
   refine ⟨R, le_max_left _ _, ?_⟩
   intro A hA
-  rw [gaussSPDTail_eq A hA R]
+  rw [gaussianTail_posDef_eq_standard_gaussian A hA R]
   exact (hR₀ R (le_max_right 0 R₀)).le
 
 end DifferentialGeometry.Analysis.Parabolic.Euclidean

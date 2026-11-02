@@ -56,7 +56,7 @@ theorem hsepK_of_scale {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} 
                   rw [mul_max_of_nonneg _ _ (hc n).le, mul_div_cancel₀ _ (hc n).ne']
     _ ≤ (((Ho n).recordsKRescale (hc n) (recP n) i hi).static b).neck.scale := h
 
-theorem hJ11F_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem kappa_noncollapsing_at_four_radius_of_depth_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {a₀ : ℝ} {T₀ Qt : ℕ → ℝ}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -244,7 +244,7 @@ theorem hJ11F_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => (Ho n).recordsKRescale (hc n) (recP n))
     (hsepK_of_scale hc recP σ hRpos hRQ hscP) hT₀K
     (fun n => (Ho n).hcanK_rescale (hc n) (recP n) (hcanP n)) haccP hradP hordP
-  have hfpL := ObservedHistory.hfpL_hPN_of_depthExt (haT := haT) seedTrace σ y R hsT has L
+  have hfpL := ObservedHistory.far_past_distance_bound_of_depth_extendable (haT := haT) seedTrace σ y R hsT has L
     hRpos hL hstayK hDext hdistσ
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
   have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
@@ -261,12 +261,12 @@ theorem hJ11F_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
     exact (ObservedHistory.freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
-  exact hJ11_of_fresh_fpL (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
+  exact exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
     hsupK hTf (fun k => (hprep0 k).2.1) hsm (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2) hclock hwin hwin' hradii hfpL
 
-theorem hJ11F8_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem kappa_noncollapsing_at_eight_radius_of_depth_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {a₀ : ℝ} {T₀ Qt : ℕ → ℝ}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -460,7 +460,7 @@ theorem hJ11F8_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => (Ho n).recordsKRescale (hc n) (recP n))
     (hsepK_of_scale hc recP σ hRpos hRQ hscP) hT₀K
     (fun n => (Ho n).hcanK_rescale (hc n) (recP n) (hcanP n)) haccP hradP hordP
-  have hfpL := ObservedHistory.hfpL_hPN_of_depthExt (haT := haT) seedTrace σ y R hsT has L
+  have hfpL := ObservedHistory.far_past_distance_bound_of_depth_extendable (haT := haT) seedTrace σ y R hsT has L
     hRpos hL hstayK hDext hdistσ
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
   have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
@@ -477,7 +477,7 @@ theorem hJ11F8_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
     exact (ObservedHistory.freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
-  exact hJ11_of_fresh_fpL (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
+  exact exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
     hsupK hTf (fun k => (hprep0 k).2.1) hsm (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2) hclock hwin hwin' hradii hfpL

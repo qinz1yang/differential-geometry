@@ -22,7 +22,7 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
-open DifferentialGeometry.RicciFlow.LongTime (epsW BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1std p6X2std p6Ctime)
+open DifferentialGeometry.RicciFlow.LongTime (epsW BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime)
 
 namespace ObservedHistory
 
@@ -44,8 +44,8 @@ theorem hderivLStar_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -121,8 +121,8 @@ theorem hderivLStar_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -213,8 +213,8 @@ theorem hgradLStar_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -290,8 +290,8 @@ theorem hgradLStar_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∃ Cgrad : ℝ≥0,

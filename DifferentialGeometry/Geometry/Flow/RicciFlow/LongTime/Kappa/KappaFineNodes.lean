@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineK3C11Q6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedScaleC11Q4b
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockBarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolume
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
 
@@ -56,7 +56,7 @@ theorem ureBlockD_pos (A : ℝ) : 0 < ureBlockD A := by
 
 theorem eventNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -160,7 +160,7 @@ theorem lt_time_succ_of_activeStage_le (H : ObservedHistory.{u})
 
 theorem ureNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -257,7 +257,7 @@ theorem ureNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem nodes_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -331,9 +331,9 @@ theorem nodes_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
     eventNodeData_of_blocks N rad Df εf cap mf hrad hnr1 hev hdomE,
     ureNodeData_of_blocks N rad Df εf cap mf hrad hnr1 hev hdomU⟩
 
-theorem nonempty_pre841Data_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_kappaNoncollapsing_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -437,7 +437,7 @@ theorem nonempty_pre841Data_of_retention {P : OrientedThreeStage.{u}} {g : P.Met
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+    Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
   obtain ⟨hK3, hnode, hure⟩ :=
     nodes_of_retention N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
   have hK4 := boundedReducedLengthScaled_of_end
@@ -447,12 +447,12 @@ theorem nonempty_pre841Data_of_retention {P : OrientedThreeStage.{u}} {g : P.Met
     (seedRegularBlock_of_uniform_regular_block N.params N.records N.Ctime hure)
   have hloc : LocalKappaSupply F N.params.delta (diagonalAccuracy N.params.delta)
       N.params.neckRadius :=
-    localKappaP6B_of_reducedVolumeScaled hK5
+    localKappaSupply_of_reduced_volume_scaled hK5
   obtain ⟨κ₁, hκ₁, hW₁⟩ :=
     localKappaWindow_of_late (localKappaLateSupply_of_envelope
       (largerBallAccuracySupply_diagonal N.params N.delta_antitone) hloc) A hA
   have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
-  exact ⟨pre841Data_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+  exact ⟨noncollapsedCanonicalHypotheses_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

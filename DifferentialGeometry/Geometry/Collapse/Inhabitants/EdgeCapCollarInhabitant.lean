@@ -18,10 +18,10 @@ import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciLower
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationApplications
 import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
 import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackHom
@@ -58,7 +58,7 @@ import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCoverFixedDerivativeBounds
 import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
 import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderSourceChart
@@ -825,7 +825,7 @@ theorem capExampleEdgeChart_boundary_on_slab :
     (fun y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab =>
       4 * capExampleDelta -
         edgeRowHeight capExampleDelta capExampleF (fun _ => 1) (y : E3)) =
-      DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary := by
+      DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary := by
   funext y
   rfl
 
@@ -923,7 +923,7 @@ theorem capChart_cutoff_tsupport_subset :
   have hζ : capChartCutoff x ≠ 0 := by simpa using hx
   exact mem_closedBall.mpr (capChart_cutoff_nonzero_bound hζ).le
 
-theorem capSlabChart_eq_packetChart :
+theorem capSlabChart_eq_sourceProductChart :
     DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeChart =
       DifferentialGeometry.Manifold.chartedSpaceTransHomeomorph
         (M := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab)
@@ -1140,8 +1140,8 @@ noncomputable def capExampleEdgeDiskChart :
   · let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeChart
     let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeManifold
     change ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ)
-      ∞ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary
-    exact DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary_smooth
+      ∞ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary
+    exact DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary_smooth
   · intro y hcoord0 hheight
     let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeChart
     let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeManifold
@@ -1152,53 +1152,53 @@ noncomputable def capExampleEdgeDiskChart :
     let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeChart
     let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeManifold
     have hpacket :
-        DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary y = 0 := by
-      simpa [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary] using hboundary
+        DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary y = 0 := by
+      simpa [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary] using hboundary
     change Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
       (fun q => (DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceCoord q,
-        DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary q)) y)
-    exact DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary_regular y hpacket
+        DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary q)) y)
+    exact DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary_regular y hpacket
   · classical
     exact Classical.choice
       DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.actualFibre_disk
   · have hBound (y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab) :
-        0 ≤ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary y ↔
+        0 ≤ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary y ↔
           edgeRowHeight capExampleDelta capExampleF (fun _ => 1) y ≤
             4 * capExampleDelta := by
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary]
+      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary]
       constructor <;> intro h <;> linarith
     have hLevel (y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab) :
-        DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary y = 0 ↔
+        DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary y = 0 ↔
           edgeRowHeight capExampleDelta capExampleF (fun _ => 1) y =
             4 * capExampleDelta := by
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary]
+      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary]
       constructor <;> intro h <;> linarith
     constructor
     · intro y hy
       have hp :
-          DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary
+          DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary
               (y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab) = 0 :=
         (DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.actualFibre_boundary
           (x := y)).mp hy
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary] at hp
+      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary] at hp
       linarith
     · intro y hy
       apply DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.actualFibre_boundary.mpr
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary]
+      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary]
       linarith
   · intro a b ha h0 hb
     have hBound (y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab) :
-        0 ≤ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary y ↔
+        0 ≤ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary y ↔
           edgeRowHeight capExampleDelta capExampleF (fun _ => 1) y ≤
             4 * capExampleDelta := by
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary]
+      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary]
       constructor <;> intro h <;> linarith
     have hLower (y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab)
         (r' : ℝ) :
-        -r' ≤ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary y ↔
+        -r' ≤ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary y ↔
           edgeRowHeight capExampleDelta capExampleF (fun _ => 1) y ≤
             4 * capExampleDelta + r' := by
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.packetBoundary]
+      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary]
       constructor <;> intro h <;> linarith
     exact DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.exists_flow_trivialization a b ha h0 hb
   · have hcut :

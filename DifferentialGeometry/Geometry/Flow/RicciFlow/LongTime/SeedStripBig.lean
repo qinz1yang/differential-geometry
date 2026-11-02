@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862PrefixSectional
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySectionalPrefix
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

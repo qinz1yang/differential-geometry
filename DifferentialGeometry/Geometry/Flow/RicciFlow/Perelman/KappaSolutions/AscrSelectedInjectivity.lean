@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrThreeLocalCurvature
-import DifferentialGeometry.Geometry.Comparison.Volume.CGTInjectivityRadius
+import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
 
 set_option autoImplicit false
 

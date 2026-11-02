@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
 import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import DifferentialGeometry.Topology.Ehresmann.OpenIntervalTransportEFE
+import DifferentialGeometry.Topology.Ehresmann.OpenIntervalTransport
 
 noncomputable section
 open Set Topology Manifold

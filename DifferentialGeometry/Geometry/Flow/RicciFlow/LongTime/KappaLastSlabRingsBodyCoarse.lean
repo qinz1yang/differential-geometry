@@ -412,7 +412,7 @@ def RingsDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-theorem hcloseF_rings_noJ10_dec {η₁ : ℝ}
+theorem rings_body_with_decoupled_witness {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -512,7 +512,7 @@ theorem hcloseF_rings_noJ10_dec {η₁ : ℝ}
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => ((K n).toHistory.event i).incoming.derivativeBoundBefore_mono
         (le_min le_rfl (hpreF n i)) (hslabT' n i))
-  have hHI' := fun n => (K n).hHI_prefixAt (Fin.last (K n).eventCount) (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (Fin.last (K n).eventCount) (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n)
     (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount),
@@ -540,11 +540,11 @@ theorem hcloseF_rings_noJ10_dec {η₁ : ℝ}
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
     ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun n => (hσ n).symm
   have hidx : ∀ n, @Eq (Fin ((K n).toHistory.eventCount + 1)) ((Hs n).activeStage (ts n))
       ((K n).toHistory.activeStage (σ n)) := fun n =>
@@ -561,7 +561,7 @@ theorem hcloseF_rings_noJ10_dec {η₁ : ℝ}
   have hpinX := hpinX_of_initial (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (fun n => (K n).prefixAt_time_last _)
     (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
-      ((htl n).trans (htK n)) le_rfl) (fun n => (K n).final_initial ((htl n).trans (htK n)))
+      ((htl n).trans (htK n)) le_rfl) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
     htl htK (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) ha₀ hHI' Hs rfl
   let recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (p n) := fun n e he =>
@@ -569,7 +569,7 @@ theorem hcloseF_rings_noJ10_dec {η₁ : ℝ}
       (t n) (((K n).prefixAt_time_last (Fin.last (K n).eventCount)).symm.le.trans (htl n).le)
       ((((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl).closedPrefix (t n) (htl n) (htK n))
-      ((K n).final_initial ((htl n).trans (htK n)))
+      ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
   have hcanX : ∀ n (e : Fin (Hs n).eventCount) (he : T₀ n ≤ (Hs n).time e.succ) b,
       ((recordsX n e he).static b).hasCanonicalWindow := fun n e he b =>
     (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n) (hcanK n) e he b
@@ -610,7 +610,7 @@ theorem hcloseF_rings_noJ10_dec {η₁ : ℝ}
       ((seedE n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (haTE n))
         ((Hs n).activeStage_mono (le_refl (ts n)))) (ys n)) hmet).trans
       (edist_congr_idx (K n).toHistory (hidx n) _ hpt (hysK n))) hK
-  have hctrlData := exists_hctrl_lateHI_no
+  have hctrlData := exists_parabolically_rm_controlled_ball_radius_kappa_free
     (records := fun n => (K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n))
     hphi htl htK (fun _ => rfl) (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
     (recordsF n)) hHI' hcan hδF' hqcan hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀'
@@ -619,7 +619,7 @@ theorem hcloseF_rings_noJ10_dec {η₁ : ℝ}
     seedE haa hseedC hC2' hrX hsmallE hclockE a₀ (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E
     recordsX (fun _ _ _ => rfl) hcanX hDmE hacc hmX hsepE hfinE
   obtain ⟨r₀, hr₀, hctrl⟩ := hctrlData
-  exact false_of_selection_finalSlab_lateHI_prefix_full_dec hη hε hεW hεX hεN hC1 hC2 hCt
+  exact false_of_selection_last_slab_late_hamilton_ivey_prefix_full_decoupled hη hε hεW hεX hεN hC1 hC2 hCt
     hphi htl htK (fun _ => rfl)
     (records := fun n => (K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan

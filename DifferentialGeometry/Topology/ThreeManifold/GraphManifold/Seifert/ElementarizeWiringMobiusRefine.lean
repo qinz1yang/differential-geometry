@@ -20,21 +20,21 @@ variable {W : CompactCarrier.{u}} (T : TorusPresentation W) (i : Fin T.component
   {B : CompactSurface.{u}} {D : BaseMorseData B} (P : MobiusCore D)
   (S : EmbeddedPieceSystem mobiusBundleCarrier.{u})
 
-abbrev MIdx : Type := P.pieces.PI ⊕ (P.pieces.MI × Fin S.count) ⊕ T.OwnedSide i
+abbrev MIdx : Type := P.pieces.PlanarPieceIndex ⊕ (P.pieces.MobiusPieceIndex × Fin S.count) ⊕ T.OwnedSide i
 
 abbrev mkind : MIdx T i P S → ℕ :=
   Sum.elim P.pieces.kind (Sum.elim (fun a => S.kind a.2) fun _ => 2)
 
 abbrev MSide : Type := Σ x : MIdx T i P S, Fin (mkind T i P S x)
 
-def mobSide (m : P.pieces.MI) (w : Σ a, Fin (S.kind a)) : MSide T i P S :=
+def mobSide (m : P.pieces.MobiusPieceIndex) (w : Σ a, Fin (S.kind a)) : MSide T i P S :=
   ⟨.inr (.inl (m, w.1)), w.2⟩
 
 def toSide (e₀ : Fin S.externalCount) : P.pieces.Side → MSide T i P S
   | .inl w => ⟨.inl w.1, w.2⟩
   | .inr m => mobSide T i P S m (S.externalSide e₀)
 
-theorem mobSide_inj {m m' : P.pieces.MI} {w w' : Σ a, Fin (S.kind a)}
+theorem mobSide_inj {m m' : P.pieces.MobiusPieceIndex} {w w' : Σ a, Fin (S.kind a)}
     (h : mobSide T i P S m w = mobSide T i P S m' w') : m = m' ∧ w = w' := by
   obtain ⟨a, l⟩ := w
   obtain ⟨a', l'⟩ := w'
@@ -53,12 +53,12 @@ theorem toSide_ne_col (e₀ : Fin S.externalCount) (w : P.pieces.Side) (s : T.Ow
   · exact Sum.inl_ne_inr h1
   · exact Sum.inl_ne_inr (Sum.inr_injective h1)
 
-theorem mobSide_ne_col (m : P.pieces.MI) (w : Σ a, Fin (S.kind a)) (s : T.OwnedSide i)
+theorem mobSide_ne_col (m : P.pieces.MobiusPieceIndex) (w : Σ a, Fin (S.kind a)) (s : T.OwnedSide i)
     (l : Fin 2) : mobSide T i P S m w ≠ (⟨.inr (.inr s), l⟩ : MSide T i P S) := by
   intro h
   exact Sum.inl_ne_inr (Sum.inr_injective (congrArg Sigma.fst h))
 
-theorem toSide_ne_gside (e₀ : Fin S.externalCount) (w : P.pieces.Side) (m : P.pieces.MI)
+theorem toSide_ne_gside (e₀ : Fin S.externalCount) (w : P.pieces.Side) (m : P.pieces.MobiusPieceIndex)
     (c : Fin S.seamCount) (b : Bool) : toSide T i P S e₀ w ≠ mobSide T i P S m (S.side c b) := by
   intro h
   rcases w with w | m'
@@ -161,7 +161,7 @@ theorem flow_add (c : Fin P.cutCount ⊕ T.OwnedSide i) (a b : ℝ) (x : T.compo
   · exact (MobiusCore.bottomLift F P _ _).flow_add a b x
 
 include hSc in
-theorem mob_collar (m : P.pieces.MI) (t v : Circle) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
+theorem mob_collar (m : P.pieces.MobiusPieceIndex) (t v : Circle) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
     Wd.map S hδ hδ1 hδ0 (.inr (.inl (m, (S.externalSide e₀).1)))
       (((S.base (S.externalSide e₀).1).shrink hδ hδ1).collar (S.externalSide e₀).2
         (t, halfSpacePoint r hr), v) =
@@ -173,7 +173,7 @@ theorem mob_collar (m : P.pieces.MI) (t v : Circle) {r : ℝ} (hr : 0 ≤ r) (hr
     (show δ * r < 1 by nlinarith))
 
 include hSc in
-theorem mob_collar_zero (m : P.pieces.MI) (t v : Circle) :
+theorem mob_collar_zero (m : P.pieces.MobiusPieceIndex) (t v : Circle) :
     Wd.map S hδ hδ1 hδ0 (.inr (.inl (m, (S.externalSide e₀).1)))
       (((S.base (S.externalSide e₀).1).shrink hδ hδ1).collar (S.externalSide e₀).2
         (t, halfZero), v) = Wd.χ m (mobiusExternalCollar ((t, v), halfZero)) := by
@@ -256,7 +256,7 @@ theorem injOn_toSide (w : P.pieces.Side) :
     exact mul_left_cancel₀ hδ.ne' e
 
 include hδ hδ1 in
-theorem exists_gseam (a : P.pieces.MI × Fin S.seamCount) :
+theorem exists_gseam (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) :
     ∃ G : PartialDiffeomorph signedCollarModel T.cutCarrier.model (Torus × ℝ)
       (T.components.piece i) ∞,
       G.source = signedCollarSource ∧ (∀ y, G y = Wd.χ a.1 (S.seam a.2 (y.1, δ * y.2))) ∧
@@ -287,23 +287,23 @@ theorem exists_gseam (a : P.pieces.MI × Fin S.seamCount) :
   have hz' : z ∈ g.source := hgs ▸ hz
   exact ((hχloc z hz').isInteriorPoint_iff (by simp)).mp (hgint z hz')
 
-def gseam (a : P.pieces.MI × Fin S.seamCount) :
+def gseam (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) :
     PartialDiffeomorph signedCollarModel T.cutCarrier.model (Torus × ℝ) (T.components.piece i) ∞ :=
   (Wd.exists_gseam S hδ hδ1 a).choose
 
-theorem gseam_source (a : P.pieces.MI × Fin S.seamCount) :
+theorem gseam_source (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) :
     (Wd.gseam S hδ hδ1 a).source = signedCollarSource :=
   (Wd.exists_gseam S hδ hδ1 a).choose_spec.1
 
-theorem gseam_apply (a : P.pieces.MI × Fin S.seamCount) (y : Torus × ℝ) :
+theorem gseam_apply (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) (y : Torus × ℝ) :
     Wd.gseam S hδ hδ1 a y = Wd.χ a.1 (S.seam a.2 (y.1, δ * y.2)) :=
   (Wd.exists_gseam S hδ hδ1 a).choose_spec.2.1 y
 
-theorem gseam_interior (a : P.pieces.MI × Fin S.seamCount) :
+theorem gseam_interior (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) :
     ∀ y ∈ (Wd.gseam S hδ hδ1 a).target, T.cutCarrier.model.IsInteriorPoint y :=
   (Wd.exists_gseam S hδ hδ1 a).choose_spec.2.2
 
-theorem gseam_neg (a : P.pieces.MI × Fin S.seamCount) (t : Torus) (s : ℝ) (hs : s ≤ 0)
+theorem gseam_neg (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) (t : Torus) (s : ℝ) (hs : s ≤ 0)
     (h1 : -1 < s) :
     Wd.gseam S hδ hδ1 a (t, s) = Wd.map S hδ hδ1 hδ0 (.inr (.inl (a.1, (S.side a.2 true).1)))
       (((S.base (S.side a.2 true).1).shrink hδ hδ1).collar (S.side a.2 true).2
@@ -317,7 +317,7 @@ theorem gseam_neg (a : P.pieces.MI × Fin S.seamCount) (t : Torus) (s : ℝ) (hs
     Manifold.OneManifold.coord_injective (by change -(δ * s) = δ * -s; ring)
   rw [e]
 
-theorem gseam_pos (a : P.pieces.MI × Fin S.seamCount) (t : Torus) (s : ℝ) (hs : 0 ≤ s)
+theorem gseam_pos (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) (t : Torus) (s : ℝ) (hs : 0 ≤ s)
     (h1 : s < 1) :
     Wd.gseam S hδ hδ1 a (t, s) = Wd.map S hδ hδ1 hδ0 (.inr (.inl (a.1, (S.side a.2 false).1)))
       (((S.base (S.side a.2 false).1).shrink hδ hδ1).collar (S.side a.2 false).2
@@ -330,7 +330,7 @@ theorem gseam_pos (a : P.pieces.MI × Fin S.seamCount) (t : Torus) (s : ℝ) (hs
 include hS1 in
 theorem sides_bijective :
     Bijective (Sum.elim (uncurry (Wd.side S e₀)) (Sum.elim
-      (uncurry fun (a : P.pieces.MI × Fin S.seamCount) b => mobSide T i P S a.1 (S.side a.2 b))
+      (uncurry fun (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) b => mobSide T i P S a.1 (S.side a.2 b))
       fun s : T.OwnedSide i => (⟨.inr (.inr s), (0 : Fin 2)⟩ : MSide T i P S))) := by
   constructor
   · rintro (⟨c | s, b⟩ | ⟨a, b⟩ | s) (⟨c' | s', b'⟩ | ⟨a', b'⟩ | s') h
@@ -377,7 +377,7 @@ theorem sides_bijective :
     · exact absurd h.symm (mobSide_ne_col T i P S _ _ s 0)
     · rw [(col_inj T i P S h).1]
   · have hP : ∀ w : P.pieces.Side, ∃ z, Sum.elim (uncurry (Wd.side S e₀)) (Sum.elim
-        (uncurry fun (a : P.pieces.MI × Fin S.seamCount) b => mobSide T i P S a.1 (S.side a.2 b))
+        (uncurry fun (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) b => mobSide T i P S a.1 (S.side a.2 b))
         fun s : T.OwnedSide i => (⟨.inr (.inr s), (0 : Fin 2)⟩ : MSide T i P S)) z =
           toSide T i P S e₀ w := by
       intro w
@@ -448,18 +448,18 @@ theorem mem_collarTop {s : T.OwnedSide i} {z : T.components.piece i}
   simp only [inv_inv]
   rfl
 
-theorem level_le_Φ (j : P.pieces.PI) (q) : D.level 0 ≤ portHeight F D (Wd.Φ j q) := by
+theorem level_le_Φ (j : P.pieces.PlanarPieceIndex) (q) : D.level 0 ≤ portHeight F D (Wd.Φ j q) := by
   change D.level 0 ≤ D.f (F.projection (Wd.Φ j q))
   rw [Wd.projΦ]
   exact P.pieces.level_le_ιP j q.1
 
-theorem exists_core_χ (m : P.pieces.MI) (y : mobiusBundleCarrier.{u}.Carrier) :
+theorem exists_core_χ (m : P.pieces.MobiusPieceIndex) (y : mobiusBundleCarrier.{u}.Carrier) :
     ∃ x, P.pieces.ιM m x = F.projection (Wd.χ m y) := by
   have h : Wd.χ m y ∈ range (Wd.χ m) := mem_range_self y
   rw [Wd.rangeχ m] at h
   exact h
 
-theorem level_le_χ (m : P.pieces.MI) (y) : D.level 0 ≤ portHeight F D (Wd.χ m y) := by
+theorem level_le_χ (m : P.pieces.MobiusPieceIndex) (y) : D.level 0 ≤ portHeight F D (Wd.χ m y) := by
   obtain ⟨x, hx⟩ := Wd.exists_core_χ m y
   change D.level 0 ≤ D.f (F.projection (Wd.χ m y))
   rw [← hx]
@@ -755,7 +755,7 @@ def blockData :
     · exact ⟨.inl j⟩
     · exact ⟨.inr (.inl (m, ⟨0, S.count_pos⟩))⟩
   γ := Fin P.cutCount ⊕ T.OwnedSide i
-  η := P.pieces.MI × Fin S.seamCount
+  η := P.pieces.MobiusPieceIndex × Fin S.seamCount
   ε := T.OwnedSide i
   kind := mkind T i P S
   kind_mem := kind_mem S

@@ -142,27 +142,27 @@ theorem exists_source_metric_segment
         metricDistance g (gamma s) (gamma t) = |s - t| := by
   let g := (X.term i).S.base.metric 0
   let Y := (X.term i).atTime 0
-  let rb : Bundle.RiemannianBundle (fun x : (X.term i).M => TangentSpace I3 x) := Y.riemBundle
-  let rc : IsContinuousRiemannianBundle ThreeSpace (fun x : (X.term i).M => TangentSpace I3 x) := Y.riemBundle_cont
-  let : TopologicalSpace.MetrizableSpace (X.term i).M := Manifold.metrizableSpace I3 (X.term i).M
+  let rb : Bundle.RiemannianBundle (fun x : (X.term i).M => TangentSpace ThreeSpaceModel x) := Y.riemBundle
+  let rc : IsContinuousRiemannianBundle ThreeSpace (fun x : (X.term i).M => TangentSpace ThreeSpaceModel x) := Y.riemBundle_cont
+  let : TopologicalSpace.MetrizableSpace (X.term i).M := Manifold.metrizableSpace ThreeSpaceModel (X.term i).M
   let : T3Space (X.term i).M := inferInstance
   let : ConnectedSpace (X.term i).M := X.connected i
-  let : RiemannianBundle (fun x : (X.term i).M => TangentSpace I3 x) := rb
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : (X.term i).M => TangentSpace I3 x) := rc
+  let : RiemannianBundle (fun x : (X.term i).M => TangentSpace ThreeSpaceModel x) := rb
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : (X.term i).M => TangentSpace ThreeSpaceModel x) := rc
   let : EMetricSpace (X.term i).M := Y.emetricSpace
   let : CompleteSpace (X.term i).M := by
     have htime : (0 : ℝ) ∈ (X.interval i).carrier := by
       rw [X.carrier_eq]
       exact ⟨by linarith [X.depth_pos i], le_rfl⟩
     exact X.complete i 0 htime
-  let : MetricSpace (X.term i).M := riemMetricSpace (I := I3)
-  have hEnorm : Geometry.Riemannian.IsMetricNorm (I := I3) g :=
+  let : MetricSpace (X.term i).M := riemMetricSpace (I := ThreeSpaceModel)
+  have hEnorm : Geometry.Riemannian.IsMetricNorm (I := ThreeSpaceModel) g :=
     Geometry.Riemannian.isMetricNorm_of_riemannianBundle g
   have hdist (x y : (X.term i).M) : dist x y = metricDistance g x y := by
-    change dist x y = (riemannianEDistOf (I := I3) g x y).toReal
+    change dist x y = (riemannianEDistOf (I := ThreeSpaceModel) g x y).toReal
     rw [DifferentialGeometry.riemannianEDistOf_eq_riemannianEDist g hEnorm]
-    exact riemMetric_dist_eq (I := I3) x y
-  have : IsRiemannianManifold I3 (X.term i).M := by
+    exact riemMetric_dist_eq (I := ThreeSpaceModel) x y
+  have : IsRiemannianManifold ThreeSpaceModel (X.term i).M := by
     refine ⟨fun x y => ?_⟩
     rfl
   obtain ⟨gamma, hisom, hzero, hend, _, _⟩ :=
@@ -233,7 +233,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_source_tail_endpoint_distance_lower
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar D : ℝ, 0 < epsStar ∧ 0 < D ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
@@ -247,18 +247,18 @@ theorem exists_source_tail_endpoint_distance_lower
   refine ⟨epsStar, D, hepsStar, hD, ?_⟩
   intro eps heps hsmall sigma hsigma Phi hPhi X i p q hp hq
   let Y := (X.term i).atTime 0
-  let rb : Bundle.RiemannianBundle (fun x : (X.term i).M => TangentSpace I3 x) := Y.riemBundle
-  let rc : IsContinuousRiemannianBundle ThreeSpace (fun x : (X.term i).M => TangentSpace I3 x) := Y.riemBundle_cont
-  let : RiemannianBundle (fun x : (X.term i).M => TangentSpace I3 x) := rb
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : (X.term i).M => TangentSpace I3 x) := rc
+  let rb : Bundle.RiemannianBundle (fun x : (X.term i).M => TangentSpace ThreeSpaceModel x) := Y.riemBundle
+  let rc : IsContinuousRiemannianBundle ThreeSpace (fun x : (X.term i).M => TangentSpace ThreeSpaceModel x) := Y.riemBundle_cont
+  let : RiemannianBundle (fun x : (X.term i).M => TangentSpace ThreeSpaceModel x) := rb
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : (X.term i).M => TangentSpace ThreeSpaceModel x) := rc
   have htime : (0 : ℝ) ∈ Set.Icc (-X.depth i) 0 :=
     ⟨neg_nonpos.mpr (X.depth_pos i).le, le_rfl⟩
   let _ : ConnectedSpace (X.term i).M := X.connected i
   by_contra hnot
-  have hdist : riemannianEDistOf (I := I3) ((X.term i).S.base.metric 0) p q ≤
+  have hdist : riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) p q ≤
       ENNReal.ofReal (1 / Real.sqrt ((X.term i).S.scalar 0 p)) := by
     apply (ENNReal.le_ofReal_iff_toReal_le
-      (riemannianEDistOf_ne_top (I := I3) ((X.term i).S.base.metric 0) p q)
+      (riemannianEDistOf_ne_top (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) p q)
       (by positivity)).mpr
     simpa only [metricDistance, hp] using le_of_not_gt hnot
   have hp2 : 2 ≤ (X.term i).S.scalar 0 p := by
@@ -292,7 +292,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_eventually_nontrivial_high_scalar_tail
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (heps : 0 < eps) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
     (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (hX : FiniteControlledRadius X) :

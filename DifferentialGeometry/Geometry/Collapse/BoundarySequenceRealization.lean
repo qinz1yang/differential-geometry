@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeqIdx
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionIndex
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryPacketsOutBFRSeqIdx
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseRankTwoIndex
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 import DifferentialGeometry.Geometry.Collapse.StaticRegister
@@ -36,12 +36,12 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
           curvatureDerivativesControlled (g n) K A
             (boundaryCounterexampleRatio D.δStar (n + 1))) →
-        ∃ P : BoundaryProducerOutputs D, ∀ U : BoundaryThresholdsWithDetailedErrors D,
+        ∃ P : BoundaryOutputParameters D, ∀ U : BoundaryThresholdsWithDetailedErrors D,
           ∃ T : BoundaryThresholdsWithDetailedErrors D,
             BoundaryStrategyRefinesWithVolume T (U.withV P.VF P.initial_time_le_volume_scale) ∧
-            PartialBoundaryFamilyAtSeqWithProducerOutputs K A W g B T P := by
+            PartialBoundaryFamilyWithOutputParameters K A W g B T P := by
   classical
-  obtain ⟨δS, hδS, a₂, ha₂, hP⟩ := eventually_boundaryPacketsOutBFR K hK A hA
+  obtain ⟨δS, hδS, a₂, ha₂, hP⟩ := eventually_boundary_decomposition_rank_le_two K hK A hA
   refine ⟨δS, hδS, fun D hD W _ g B hs => ?_⟩
   let C1 : ℝ → Prop := fun γ =>
     0 < γ ∧ γ < 1 / 10
@@ -255,20 +255,20 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
   have hthr : (0 : ℝ) < threeSplittingExclusionThreshold.{0, 0} :=
       threeSplittingExclusionThreshold_pos
   refine ⟨⟨fun _ ci ex er sc b β₁ => ER ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ
-      er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ
+      er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ
       er.co.ε₀, fun _ ci ex er sc b β₁ => DP ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ
-      er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ
+      er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ
       er.co.ε₀,
     fun _ ci ex er sc b β₁ => LZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s
-        er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀,
+        er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀,
         fun _ ci ex er sc b β₁ T₀ => VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ
-        er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ
+        er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ
         er.co.ε₀ T₀ er.co.e₀,
     fun _ ci ex er sc b β₁ T₀ => DD ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ
-        er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ
+        er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ
         er.co.ε₀ T₀ er.co.e₀, fun _ ci ex er sc b β₁ T₀ => VV_ge ci.γ ci.βc ci.γc ex.β₂ ex.Δ
         er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs
-        er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀ T₀ er.co.e₀⟩,
+        er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀ er.co.e₀⟩,
     fun U => ?_⟩
   refine ⟨{
     ϑUp := U.ϑUp, ϑUp_pos := U.ϑUp_pos, shortUp := U.shortUp, shortUp_pos := U.shortUp_pos
@@ -279,7 +279,7 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
       circleUp := fun st θs θe θ₂ => min ((U.interior ϑ sh bc).circleUp st θs θe θ₂) (1 / 100)
       circleUp_pos := fun st θs θe θ₂ => lt_min ((U.interior ϑ sh bc).circleUp_pos st θs θe θ₂) (by
           norm_num)
-      lc18 := min (U.interior ϑ sh bc).lc18 threeSplittingExclusionThreshold.{0, 0}
+      threeSplittingExclusionBound := min (U.interior ϑ sh bc).threeSplittingExclusionBound threeSplittingExclusionThreshold.{0, 0}
       threeSplittingExclusionBound_pos := lt_min (U.interior ϑ sh bc).threeSplittingExclusionBound_pos hthr
       β₂Up := fun st ci β₃ => min ((U.interior ϑ sh bc).β₂Up st ci β₃) (B0 ci.γ)
       β₂Up_pos := fun st ci β₃ => lt_min ((U.interior ϑ sh bc).β₂Up_pos st ci β₃) (B0_pos ci.γ)
@@ -294,9 +294,9 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
           4000) ^ 2 / 3780))))
       sectionUp_pos := fun st ci ex co => lt_min ((U.interior ϑ sh bc).sectionUp_pos st ci ex co)
           (lt_min (T0_pos _ _ _ _ _) (lt_min (posOr_pos _) (posOr_pos _)))
-      lfr29W := fun st ci ex co bd => min ((U.interior ϑ sh bc).lfr29W st ci ex co bd) (min
+      coarseBorderBound := fun st ci ex co bd => min ((U.interior ϑ sh bc).coarseBorderBound st ci ex co bd) (min
           (posOr (1 / (1000000 * ex.Δ))) (posOr (bd.τ * ex.Δ / 1000000000)))
-      lfr29W_pos := fun st ci ex co bd => lt_min ((U.interior ϑ sh bc).lfr29W_pos st ci ex co bd)
+      coarseBorderBound_pos := fun st ci ex co bd => lt_min ((U.interior ϑ sh bc).coarseBorderBound_pos st ci ex co bd)
           (lt_min (posOr_pos _) (posOr_pos _))
       endpointUp := (U.interior ϑ sh bc).endpointUp, endpointUp_pos := (U.interior ϑ sh
           bc).endpointUp_pos
@@ -329,13 +329,13 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
           (BZ_pos _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _)
       T₀Low := fun st ci ex er sc b β₁ => max ((U.interior ϑ sh bc).T₀Low st ci ex er sc b β₁) (20 *
           LZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
-          er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀)
-      lpa02V := fun _ ci ex er sc b β₁ T₀ => VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ
-          er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex)
+          er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀)
+      volumeScale := fun _ ci ex er sc b β₁ T₀ => VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ
+          er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex)
           er.co.ζ er.co.ε₀ T₀ er.co.e₀
       T₀_le_lpa02V := fun _ ci ex er sc b β₁ T₀ => VV_ge ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe
           er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve
-          (closedβV3 β₁ ex) er.co.ζ er.co.ε₀ T₀ er.co.e₀
+          (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀ er.co.e₀
       LmaxLow := (U.interior ϑ sh bc).LmaxLow, tailLow := (U.interior ϑ sh bc).tailLow, H :=
           (U.interior ϑ sh bc).H, H_tendsto := (U.interior ϑ sh bc).H_tendsto }
     cuspUp := U.cuspUp, cuspUp_pos := U.cuspUp_pos, cuspRadii := U.cuspRadii
@@ -343,7 +343,7 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
     tailLow := fun st ϑ sh bc v q H r => max (U.tailLow st ϑ sh bc v q H r) (TL v.circle.γ
         v.circle.βc v.circle.γc v.excl.β₂ v.excl.Δ v.err.co.qe v.err.co.ε v.err.bd.μ v.err.bd.τ
         v.err.s v.err.wk.b' v.err.wk.s' v.err.σcol v.scale.Λ v.scale.w v.split.b v.err.co.qs
-        v.err.co.ve (closedβV3 v.split.β₁ v.excl) v.err.co.ζ v.err.co.ε₀ v.split.T₀ v.err.co.e₀
+        v.err.co.ve (closedBetaByDimension v.split.β₁ v.excl) v.err.co.ζ v.err.co.ε₀ v.split.T₀ v.err.co.e₀
         v.Lmax q)
     fixedConstants := U.fixedConstants }, ?_, ?_⟩
   · exact {
@@ -360,7 +360,7 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
       productUp_le := fun _ _ _ _ _ _ _ => le_rfl,
       tailLow_ge := fun _ _ _ _ _ _ _ _ => le_max_left _ _,
       fixed_subset := Finset.Subset.refl _,
-      lpa02V_eq := fun _ _ _ => rfl }
+      volumeScale_eq := fun _ _ _ => rfl }
   intro R
   have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos
   have hγc0 : 0 < R.later.circle.γc := R.later.γc_pos
@@ -386,9 +386,9 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
       (min_le_right _ _))))).trans_eq (posOr_eq (by positivity))
   have hΛγc : R.later.scale.Λ < R.later.circle.γc / (1200000 * R.later.excl.Δ) :=
     (R.later.Λ_lt.trans_le (min_le_right _ _)).trans_eq (posOr_eq (by positivity))
-  have hβ1 : closedβV3 R.later.split.β₁ R.later.excl 1 = R.later.split.β₁ := by simp [closedβV3]
-  have hβ2 : closedβV3 R.later.split.β₁ R.later.excl 2 = R.later.excl.β₂ := by simp [closedβV3]
-  have hβ3 : closedβV3 R.later.split.β₁ R.later.excl 3 = R.later.excl.β₃ := by simp [closedβV3]
+  have hβ1 : closedBetaByDimension R.later.split.β₁ R.later.excl 1 = R.later.split.β₁ := by simp [closedBetaByDimension]
+  have hβ2 : closedBetaByDimension R.later.split.β₁ R.later.excl 2 = R.later.excl.β₂ := by simp [closedBetaByDimension]
+  have hβ3 : closedBetaByDimension R.later.split.β₁ R.later.excl 3 = R.later.excl.β₃ := by simp [closedBetaByDimension]
   have hb100 : R.later.split.b < 1 / (100 * R.later.excl.Δ) :=
     (R.later.b_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
@@ -475,7 +475,7 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
   have h8 : C8 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ := ⟨h7, ⟨hβ2, hβ1 ▸ R.later.β₁_pos,
     hβ1 ▸ R.later.β₁_lt.trans_le ((min_le_left _ _).trans (min_le_right _ _)),
     hβ1 ▸ R.later.β₁_lt_β₂.trans (R.later.β₂_lt_one_millionth.trans (by norm_num)),
@@ -484,7 +484,7 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
   have h9 : C9 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ := ⟨h8,
       ⟨R.later.T₀_pos,
     (le_max_right _ _).trans ((le_max_right _ _).trans R.later.T₀_ge)⟩,
@@ -492,61 +492,61 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
   have hCT : CT R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax
       R.cuspQuality := ⟨h9, R.later.Lmax_pos, R.cuspQuality_pos⟩
   have eER : ER R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ = εr R.later.circle.γ R.later.circle.βc R.later.circle.γc
       R.later.excl.β₂ R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ
       R.later.err.bd.τ R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol
-      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3
+      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension
       R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ h8 := dite_eq_left h8
   have eDP : DP R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ = δ' R.later.circle.γ R.later.circle.βc R.later.circle.γc
       R.later.excl.β₂ R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ
       R.later.err.bd.τ R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol
-      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3
+      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension
       R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ h8 := dite_eq_left h8
   have eLZ : LZ R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ = Λ' R.later.circle.γ R.later.circle.βc R.later.circle.γc
       R.later.excl.β₂ R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ
       R.later.err.bd.τ R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol
-      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3
+      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension
       R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ h8 := dite_eq_left h8
   have eDD : DD R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ = δ R.later.circle.γ
       R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ R.later.err.co.qe
       R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s R.later.err.wk.b'
       R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w R.later.split.b
-      R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl) R.later.err.co.ζ
+      R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl) R.later.err.co.ζ
       R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ h9 := dite_eq_left h9
   have eV : R.later.split.V = V R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂
       R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ
       R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ
-      R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3
+      R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension
       R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀
       R.later.err.co.e₀ h9 := R.later.V_eq.trans (dite_eq_left h9)
   have eTL : TL R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax
       R.cuspQuality = TLd R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂
       R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ
       R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ
-      R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3
+      R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension
       R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀
       R.later.err.co.e₀ R.later.Lmax R.cuspQuality hCT :=
     dite_eq_left hCT
@@ -560,7 +560,7 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
   have hmT : TLd R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax
       R.cuspQuality hCT ≤ n :=
     (le_of_eq eTL.symm).trans ((le_max_right _ _).trans (R.tail_ge.trans hn))
@@ -578,12 +578,12 @@ theorem exists_boundary_sequence_supply (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
           curvatureDerivativesControlled (g n) K A
             (boundaryCounterexampleRatio D.δStar (n + 1))) →
-        ∃ P : BoundaryProducerOutputs D, ∀ U : BoundaryThresholdsWithDetailedErrors D,
+        ∃ P : BoundaryOutputParameters D, ∀ U : BoundaryThresholdsWithDetailedErrors D,
           PartialBoundaryThresholdValidityWithCollarBounds K D U →
           ∃ T : BoundaryThresholdsWithDetailedErrors D,
             BoundaryStrategyRefinesWithVolume T (U.withV P.VF P.initial_time_le_volume_scale) ∧
             PartialBoundaryThresholdValidityWithCollarBounds K D T ∧
-            PartialBoundaryFamilyAtSeqWithProducerOutputs K A W g B T P := by
+            PartialBoundaryFamilyWithOutputParameters K A W g B T P := by
   obtain ⟨δS, hδS, h⟩ := exists_boundary_sequence_realization_core K hK A hA
   refine ⟨δS, hδS, fun D hD W _ g B hs => ?_⟩
   obtain ⟨P, hP⟩ := h D hD W g B hs
@@ -599,10 +599,10 @@ theorem exists_sourced_boundary_sequence_supply (K : ℕ) (hK : 10 ≤ K) (A : �
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ (n + 1))),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ (n + 1)) ∧
           curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ (n + 1))) →
-        ∃ P : BoundaryProducerOutputs (boundaryEarlyDataSrc K δ hδ),
+        ∃ P : BoundaryOutputParameters (boundaryEarlyDataSrc K δ hδ),
         ∃ T : BoundaryThresholdsWithDetailedErrors (boundaryEarlyDataSrc K δ hδ),
           PartialBoundaryThresholdValidityWithCollarBounds K (boundaryEarlyDataSrc K δ hδ) T ∧
-          PartialBoundaryFamilyAtSeqWithProducerOutputs K A W g B T P := by
+          PartialBoundaryFamilyWithOutputParameters K A W g B T P := by
   obtain ⟨δS, hδS, h⟩ := exists_boundary_sequence_supply K hK A hA
   obtain ⟨δB, hδB, hsrc⟩ := exists_sourced_boundaryEarlyData K
   refine ⟨min δS δB, lt_min hδS hδB, fun W _ g B hs => ?_⟩
@@ -623,7 +623,7 @@ theorem exists_realized_boundaryRegister (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
           ∃ R : BoundaryRegisterWithRefinedErrors (boundaryEarlyDataSrc K δ hδ) T, ∃ N : ℕ, R.tail ≤ N ∧
             ∀ n : ℕ, N ≤ n →
               ∃ Pk : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ (n + 1))
-                (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
+                (cuspTolerance (closedBetaByDimension R.later.split.β₁ R.later.excl 1) R.cuspQuality
                   R.cuspQuality), Pk.cusp = B n := by
   obtain ⟨δ, hδ, h⟩ := exists_sourced_boundary_sequence_supply K hK A hA
   refine ⟨δ, hδ, fun W _ g B hs => ?_⟩

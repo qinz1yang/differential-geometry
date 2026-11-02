@@ -16,41 +16,41 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem exists_cfs15ModulusOut (k K : ℕ) : ∃ Ξ : ℝ → ℝ, Cfs15ModulusOut k K (5 / 3) Ξ := by
+theorem exists_smoothing_modulus_five_thirds (k K : ℕ) : ∃ Ξ : ℝ → ℝ, isSmoothingModulus k K (5 / 3) Ξ := by
   obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := modulus_row k K (5 / 3) (by norm_num)
   exact ⟨Ξ, θ₁, hθ₁, hΞ, h⟩
 
-def cfs15Modulus (k K : ℕ) : ℝ → ℝ := Classical.choose (exists_cfs15ModulusOut k K)
+def smoothingModulus (k K : ℕ) : ℝ → ℝ := Classical.choose (exists_smoothing_modulus_five_thirds k K)
 
-theorem cfs15Modulus_spec (k K : ℕ) : Cfs15ModulusOut k K (5 / 3) (cfs15Modulus k K) :=
-  Classical.choose_spec (exists_cfs15ModulusOut k K)
+theorem smoothingModulus_spec (k K : ℕ) : isSmoothingModulus k K (5 / 3) (smoothingModulus k K) :=
+  Classical.choose_spec (exists_smoothing_modulus_five_thirds k K)
 
-def cfs15Range (k K : ℕ) : ℝ := Classical.choose (cfs15Modulus_spec k K)
+def smoothingModulusRange (k K : ℕ) : ℝ := Classical.choose (smoothingModulus_spec k K)
 
-theorem cfs15Range_spec (k K : ℕ) : 0 < cfs15Range k K ∧
-    Tendsto (cfs15Modulus k K) (𝓝[>] 0) (𝓝 0) ∧
-    ∀ Γ, 0 < Γ → Γ < cfs15Range k K →
-      Cfs15ModulusAt k K (5 / 3) (cfs15Modulus k K) Γ :=
-  Classical.choose_spec (cfs15Modulus_spec k K)
+theorem smoothingModulusRange_spec (k K : ℕ) : 0 < smoothingModulusRange k K ∧
+    Tendsto (smoothingModulus k K) (𝓝[>] 0) (𝓝 0) ∧
+    ∀ Γ, 0 < Γ → Γ < smoothingModulusRange k K →
+      smoothingModulusAt k K (5 / 3) (smoothingModulus k K) Γ :=
+  Classical.choose_spec (smoothingModulus_spec k K)
 
 def closedModulus (K : ℕ) (j : Fin 3) (Γ : ℝ) : ℝ :=
-  if Γ < cfs15Range (gafStageDim j) K then cfs15Modulus (gafStageDim j) K Γ else 1
+  if Γ < smoothingModulusRange (gafStageDim j) K then smoothingModulus (gafStageDim j) K Γ else 1
 
-theorem cfs15ModulusAt_congr {k K : ℕ} {B Γ : ℝ} {Ξ Ξ' : ℝ → ℝ} (h : Ξ Γ = Ξ' Γ)
-    (hΞ : Cfs15ModulusAt k K B Ξ Γ) : Cfs15ModulusAt k K B Ξ' Γ := by
-  have e : Cfs15ModulusAt k K B (fun _ => Ξ Γ) Γ := hΞ
+theorem smoothing_modulus_at_congr {k K : ℕ} {B Γ : ℝ} {Ξ Ξ' : ℝ → ℝ} (h : Ξ Γ = Ξ' Γ)
+    (hΞ : smoothingModulusAt k K B Ξ Γ) : smoothingModulusAt k K B Ξ' Γ := by
+  have e : smoothingModulusAt k K B (fun _ => Ξ Γ) Γ := hΞ
   rw [h] at e
   exact e
 
 theorem closedModulus_spec (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ)
-    (hΓ1 : Γ < cfs15Range (gafStageDim j) K) :
-    Cfs15ModulusAt (gafStageDim j) K (5 / 3) (closedModulus K j) Γ :=
-  cfs15ModulusAt_congr (by simp only [closedModulus, hΓ1, ↓reduceIte])
-    ((cfs15Range_spec _ K).2.2 Γ hΓ hΓ1)
+    (hΓ1 : Γ < smoothingModulusRange (gafStageDim j) K) :
+    smoothingModulusAt (gafStageDim j) K (5 / 3) (closedModulus K j) Γ :=
+  smoothing_modulus_at_congr (by simp only [closedModulus, hΓ1, ↓reduceIte])
+    ((smoothingModulusRange_spec _ K).2.2 Γ hΓ hΓ1)
 
 theorem closedModulus_pos (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ) :
     0 < closedModulus K j Γ := by
-  by_cases h : Γ < cfs15Range (gafStageDim j) K
+  by_cases h : Γ < smoothingModulusRange (gafStageDim j) K
   · obtain ⟨m, hm⟩ := (closedModulus_spec K j hΓ h).1
     rw [hm]
     positivity
@@ -59,10 +59,10 @@ theorem closedModulus_pos (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ) :
 
 theorem closedModulus_tendsto (K : ℕ) (j : Fin 3) :
     Tendsto (closedModulus K j) (𝓝[>] 0) (𝓝 0) := by
-  obtain ⟨hθ, hT, -⟩ := cfs15Range_spec (gafStageDim j) K
+  obtain ⟨hθ, hT, -⟩ := smoothingModulusRange_spec (gafStageDim j) K
   refine hT.congr' ?_
   filter_upwards [nhdsWithin_le_nhds (Iio_mem_nhds hθ)] with Γ hΓ
-  have hΓ' : Γ < cfs15Range (gafStageDim j) K := hΓ
+  have hΓ' : Γ < smoothingModulusRange (gafStageDim j) K := hΓ
   simp only [closedModulus, hΓ', ↓reduceIte]
 
 theorem gafGraphConst_pos (j : Fin 3) : 0 < gafGraphConst j := by
@@ -84,7 +84,7 @@ def closedEarlyData (K : ℕ) : ClosedEarlyData where
   Ξ_tendsto := closedModulus_tendsto K
 
 theorem ClosedStage.Γ_lt_cfs15Range {K : ℕ} (st : ClosedStage (closedEarlyData K))
-    (j : Fin 3) : st.Γ j < cfs15Range (gafStageDim j) K := by
+    (j : Fin 3) : st.Γ j < smoothingModulusRange (gafStageDim j) K := by
   by_contra h
   have hlt := st.Ξ_lt j
   have hb : closedAccuracyBound (closedEarlyData K) (st.c j) ≤ 1 / 10 := min_le_left _ _
@@ -98,16 +98,16 @@ theorem closedEarlyData_fields (K : ℕ) :
     gafMultiplicity ≤ (closedEarlyData K).N ∧ cgpProfileBound ≤ (closedEarlyData K).P ∧
       sgpProfileBound ≤ (closedEarlyData K).P ∧ zeroProfileBound ≤ (closedEarlyData K).P ∧
       gafDerivativeBound ≤ (closedEarlyData K).L₀ ∧
-      (∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) ((closedEarlyData K).Ξ j)) ∧
+      (∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) ((closedEarlyData K).Ξ j)) ∧
       (∀ (st : ClosedStage (closedEarlyData K)) j,
-        Cfs15ModulusAt (gafStageDim j) K (5 / 3) ((closedEarlyData K).Ξ j) (st.Γ j)) ∧
+        smoothingModulusAt (gafStageDim j) K (5 / 3) ((closedEarlyData K).Ξ j) (st.Γ j)) ∧
       ∀ j, gafGraphConst j ≤ (closedEarlyData K).C j := by
   refine ⟨le_rfl, (le_max_left _ _).trans (le_max_right _ _),
     ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _),
     ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _), le_max_right _ _,
     fun j => ?_, fun st j => closedModulus_spec K j (st.Γ_pos j)
       (st.Γ_lt_cfs15Range j), fun j => le_rfl⟩
-  obtain ⟨hθ, -, -⟩ := cfs15Range_spec (gafStageDim j) K
+  obtain ⟨hθ, -, -⟩ := smoothingModulusRange_spec (gafStageDim j) K
   exact ⟨_, hθ, closedModulus_tendsto K j,
     fun Γ hΓ hΓ1 => closedModulus_spec K j hΓ hΓ1⟩
 

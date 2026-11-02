@@ -100,7 +100,7 @@ theorem hflowNRay_of_NJseg_SupFn (P : OrientedThreeStage.{u}) (g : P.Metric)
         2 ≤ pBase.modelOrder → (Rn Γf ≤ pBase.modelRadius ∧ mn Γf ≤ pBase.modelOrder) →
         CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+        surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -175,7 +175,7 @@ theorem hflowNRay_of_NJseg_SupFn (P : OrientedThreeStage.{u}) (g : P.Metric)
                           (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W))
                           (C n a) (C n b)).toReal -
                         (riemannianEDistOf (g 0) a b).toReal| < eta := by
-  obtain ⟨ε₀, hε₀, hguardEscape⟩ := native_scalarEscape_anchor_of_NJ_SupFn P g Rn mn hNJ
+  obtain ⟨ε₀, hε₀, hguardEscape⟩ := scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds P g Rn mn hNJ
   clear hNJ
   obtain ⟨ε₂, hε₂, hG4⟩ := hneckRaySeg P g
   refine ⟨fun Γf => min (ε₀ Γf) ε₂, fun Γf => lt_min (hε₀ Γf) hε₂, ?_⟩

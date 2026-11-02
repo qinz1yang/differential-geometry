@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformScalarLowerB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointCanonicalLateCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledNeckRadiusBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescalingTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyProducerDecoupled
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyDecoupledExclusion
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -335,9 +335,9 @@ theorem false_of_jointPrefixN_eventRerun8_loc
     (fun n => (Ho n).toHistory.hpin_rescale (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
   have hcTn : ∀ n, c n * ((Tn n : Icc (0 : ℝ) (Kh n).horizon) : ℝ) = (Tno n : ℝ) :=
     fun n => (Ho n).mul_rescaleTime (hc n) (Tno n)
-  have hRQ := hRQ_of_hQsrho q c hc (fun n => (Tn n : ℝ)) (fun n => (Tno n : ℝ)) R Qs
+  have hRQ := le_mul_of_rescaled_neckRadius_bounds q c hc (fun n => (Tn n : ℝ)) (fun n => (Tno n : ℝ)) R Qs
     hcTn hQρ hQsρ
-  refine notKBodyT_producer_noJ10_dec.{u} hη hε hεW hεX
+  refine false_of_no_spatial_canonical_time_control_decoupled.{u} hη hε hεW hεX
     hεN hεcone hC1 hC2 hCt hC2' hPhi (K := K) (Q := fun n => c n * Qs n)
     (tK := fun n => (Tno n : ℝ) / c n)
     (T₀ := fun n => max 1 (T₀g n / c n)) (p := fun n => (p n).rescale (c n) (hc n))
@@ -620,7 +620,7 @@ theorem false_of_jointPrefixV_eventRerun8_loc :
             (σ k : ℝ) < (Kh k).time j.succ) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws_T_P6KT2c.{u}
+  obtain ⟨c₀, hc₀, hall⟩ := noCapWindowPoint_of_scalarLowerBound.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
   intro η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hC1 hC2 hCt C1 C2 Ctime hC2' P g F q Ctime₀ T₀

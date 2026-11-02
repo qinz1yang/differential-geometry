@@ -59,8 +59,8 @@ theorem exists_spatial_neck_level_slab_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u₀ u₁ : Sphere 2) (a b s₀ s₁ : ℝ),
           |a| ≤ 3 → |b| ≤ 3 → |s₀| ≤ 1 / 8 → |s₁| ≤ 1 / 8 →
@@ -230,8 +230,8 @@ theorem exists_spatial_neck_thin_level_slab_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u₀ u₁ : Sphere 2) (a b s₀ : ℝ),
           |a| ≤ 3 → |b| ≤ 3 → |s₀| ≤ 1 / 100 →

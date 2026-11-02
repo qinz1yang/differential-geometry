@@ -18,7 +18,7 @@ universe u
 
 namespace ObservedHistory
 
-def HgwResE5
+def driverResidualAtHorizonWithCanonicalWindowSupply
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
     (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
@@ -53,7 +53,7 @@ theorem driver_and_depth_residual_of_driver_residual_without_derivative_bound {P
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
-    (h : HgwResE5 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
+    (h : driverResidualAtHorizonWithCanonicalWindowSupply F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
     HgwResE4 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   ⟨h.1, exists_cutoffRecords_and_forall_subseq_depthExtendable_of_driverResidualAtHorizon hε hεX hεN hεle hC2 hanti hder hfresh records hfine (h.2 records hfine),
     forall_subseq_depthExtendable_of_driverResidualAtHorizon hε hεX hεN hεle hC2 hanti hder hfresh records hfine (h.2 records hfine)⟩

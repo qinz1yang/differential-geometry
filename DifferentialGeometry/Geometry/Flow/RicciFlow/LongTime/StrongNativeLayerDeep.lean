@@ -99,7 +99,7 @@ theorem native_strongFull_uniform_of_classFull (θ : ℝ) (ε : ℝ) (hε : 0 < 
         (K.noncollapsedBefore_mono (ht₀.2.le.trans hsK) hnc)
   · obtain ⟨hderF, hgradF, hcanF, hspatF⟩ := hest.2 hfinal
     have hfin := K.terminalNoncollapsedBefore_finalSlab hfinal hnc
-    exact key (Fin.last _) K.horizon _ (K.final_initial hfinal) hfinal le_rfl
+    exact key (Fin.last _) K.horizon _ (K.horizon_slab_initial_metric hfinal) hfinal le_rfl
       (OrientedThreeStage.IncomingSlab.canonicalBefore_of_threshold_le _ hqs hcanF)
       (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ hqs hderF)
       (OrientedThreeStage.IncomingSlab.gradientBoundBefore_of_threshold_le _ hqs hgradF) hspatF

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryTransition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -49,7 +49,7 @@ theorem htrans_bad (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g :
           (max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ))
           (1200 * p6BadC.{u} Γ) (htransMBad.{u} Γ) kk,
         (¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric Γ.epsilon
-            (C1P6.{u} p6X1std.{u} Γ) (C2P6.{u} p6X2std.{u} Γ) q,
+            (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
           W.capTubeHasNeckChart Γ.epsilon) →
         ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
           ((H.event i).incoming.flow.base.metric (D.v n)) (p6FineEta Γ.epsilon)
@@ -57,7 +57,7 @@ theorem htrans_bad (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g :
           W.capTubeHasNeckChart (p6FineEta Γ.epsilon) :=
   htrans_of_transfers (F := F) (kk := kk) Γ.epsilon_pos
     (p6FineEta_pos Γ.epsilon_pos) (thirteenK_mul_fineEta_le Γ.epsilon)
-    (fineEta_le_bJS Γ.epsilon) (one_le_p6BadC.{u} Γ) (one_le_p6BadC.{u} Γ)
+    (smallEta_le_backgroundJetSmallness Γ.epsilon) (one_le_p6BadC.{u} Γ) (one_le_p6BadC.{u} Γ)
     le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) (hdomL_bad.{u} Γ).1
     (by linarith [(hdomL_bad.{u} Γ).2]) htube
 
@@ -73,8 +73,8 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 theorem hlocH_bad {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) {Ctime : ℝ≥0} :
     let ε : ℝ := Γ.epsilon
-    let C1 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ
-    let C2 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ
+    let C1 : ℝ := DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ
+    let C2 : ℝ := DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ
     let ηf : ℝ := LongTime.p6FineEta ε
     let cb : ℝ := DifferentialGeometry.RicciFlow.LongTime.p6BadC.{u} Γ
     ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
@@ -104,7 +104,7 @@ theorem hlocH_bad {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro ε C1 C2 ηf cb
   exact hlocH_of_transfers (Ctime := Ctime) F (DifferentialGeometry.RicciFlow.LongTime.epsilon_mem Γ).1
     (DifferentialGeometry.RicciFlow.LongTime.epsilon_mem Γ).2 (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-    (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) (DifferentialGeometry.RicciFlow.LongTime.hdomL_bad.{u} Γ).1
+    (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) (DifferentialGeometry.RicciFlow.LongTime.hdomL_bad.{u} Γ).1
     (DifferentialGeometry.RicciFlow.LongTime.hdomL_bad.{u} Γ).2
 
 namespace ObservedHistory

@@ -1683,7 +1683,7 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
   have hrmp : 8 * c.ε < c.D.rm p hp_mem ^ 2 := c.hrmp
   have hrmRq : c.D.rm q hq_mem ≤ c.dq.R := (c.D.hrm q hq_mem).2
   have hrmRp : c.D.rm p hp_mem ≤ c.dp.R := (c.D.hrm p hp_mem).2
-  have hRR' : c.dq.R < c.dq.R' := c.dq.hRR'
+  have hRR' : c.dq.R < c.dq.R' := c.dq.normalFormRadius_lt_chartBallRadius
   have hrm0 : 0 < c.D.rm q hq_mem := c.D.rm_pos q hq_mem
   have hrmp0 : 0 < c.D.rm p hp_mem := c.D.rm_pos p hp_mem
   have hr_rm : r < c.D.rm q hq_mem :=

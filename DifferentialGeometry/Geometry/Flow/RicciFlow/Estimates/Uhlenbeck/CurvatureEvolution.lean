@@ -529,7 +529,7 @@ theorem ricDot_of_solution
     unfold DifferentialGeometry.Geometry.Curvature.rm04RicciContractionAt
       DifferentialGeometry.Geometry.Curvature.raised02CompAt
       DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt
-      DifferentialGeometry.Geometry.Curvature.oneUp02CompAt Cc Rsq
+      DifferentialGeometry.Geometry.Curvature.raisedSecondCompAt Cc Rsq
     simp only [identityInvMetric, diagonalInvMetric, hRm, hRicSec,
       Fin.sum_univ_three, Fin.isValue, Fin.reduceEq, reduceIte,
       ite_mul, mul_ite, one_mul, zero_mul, mul_zero, mul_one, add_zero, zero_add]
@@ -592,8 +592,8 @@ theorem rm04BaseEvolution_at
       (e a) (e b) (e c) (e d) hXZ hYZ hXW hYW hScDot
   refine hbig.congr_deriv ?_
   have hmatch := DifferentialGeometry.Dim3Reaction.reaction_match hsym a b c d
-  simp only [DifferentialGeometry.Dim3Reaction.KNQ, DifferentialGeometry.Dim3Reaction.QRic,
-    DifferentialGeometry.Dim3Reaction.QS, DifferentialGeometry.Dim3Reaction.Gg,
+  simp only [DifferentialGeometry.Dim3Reaction.kulkarniNomizuQuadratic, DifferentialGeometry.Dim3Reaction.QRic,
+    DifferentialGeometry.Dim3Reaction.quadraticRicciScalar, DifferentialGeometry.Dim3Reaction.Gg,
     DifferentialGeometry.Dim3Reaction.Bsharp] at hmatch
   simp only [horthk, htr]
   simp only [show forall (s : Real) (i j : Fin 3),
@@ -1679,7 +1679,7 @@ theorem riemann_component_evolution_in_orthonormal_frame_of_solution
 open DifferentialGeometry.Dim3Reaction in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem rm04HrmProducer
+theorem solutionCurvatureComponents_hasDerivWithinAt_of_lichnerowiczEquation
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (x₀ : M)

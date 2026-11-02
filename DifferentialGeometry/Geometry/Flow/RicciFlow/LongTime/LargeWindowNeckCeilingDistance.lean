@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1HN p6X2HN p6CtimeHN p6Bad htransMBadHN)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling retainedFirstParameter retainedSecondParameter retainedTimeCeiling p6Bad retainedTransitionMargin)
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
@@ -43,9 +43,9 @@ theorem edist_le_add_one_of_traced_region_supply_of_neck_ceiling :
       2 ≤ pB.modelOrder →
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ →
-      Ctime = LongTime.p6CtimeHN.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ →
+      Ctime = LongTime.retainedTimeCeiling.{u} Γ →
       ∀ (pF : CutoffParameters) (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
       pF.modelRadius = pB.modelRadius → pF.modelOrder = pB.modelOrder →
@@ -173,9 +173,9 @@ theorem edist_le_add_one_of_traced_region_supply_of_neck_ceiling :
       2 ≤ pB.modelOrder →
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ →
-      Ctime = LongTime.p6CtimeHN.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ →
+      Ctime = LongTime.retainedTimeCeiling.{u} Γ →
       ∀ Aseed : ℝ, 1 < Aseed →
         ∀ (T r : ℝ), 0 < T → 0 < r →
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -251,7 +251,7 @@ theorem edist_le_add_one_of_traced_region_supply_of_neck_ceiling :
     pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
   have hC2' : 1 ≤ C2 := by
     rw [hC2]
-    exact DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling.{u} LongTime.p6X2HN.{u} Γ
+    exact DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ
   have hte : StandardCap.transitionEnd + 10 < LongTime.capWindowRadius + 1 := by
     have := StandardCap.transitionEnd_pos
     unfold LongTime.capWindowRadius

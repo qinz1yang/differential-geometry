@@ -31,7 +31,7 @@ theorem hpersist_same : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) 
   let : MeasurableSpace Q.Carrier := borel _
   have : BorelSpace Q.Carrier := ⟨rfl⟩
   set g0 := scaleMetric a⁻¹ (inv_pos.mpr ha) (G a) with hg0
-  have hg0' : normFamily Q G a = g0 := normFamily_S50_of_pos Q G ha
+  have hg0' : normFamily Q G a = g0 := normFamily_of_pos Q G ha
   have hwr : 0 < w * r ^ 3 := mul_pos hw (pow_pos hr 3)
   have hm : ENNReal.ofReal (9 / 10 * (w * r ^ 3)) <
       DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure ThreeModel Q.Carrier g0
@@ -82,7 +82,7 @@ theorem hpersist_same : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) 
   have hs : ∀ (x : Q.Carrier) (k : ℕ), k ≤ 2 → metricDerivNorm k gt g0 g0 x ≤ e := by
     intro x k hk
     have := hsm t ht hta x k hk
-    rwa [normFamily_S50_of_pos Q G (ha.trans ht), hg0'] at this
+    rwa [normFamily_of_pos Q G (ha.trans ht), hg0'] at this
   have h1e : 0 < 1 - e := by linarith only [he1]
   have hup : ∀ (x : Q.Carrier) (v : TangentSpace ThreeModel x),
       gt.inner x v v ≤ (1 + e) * g0.inner x v v := fun x v =>

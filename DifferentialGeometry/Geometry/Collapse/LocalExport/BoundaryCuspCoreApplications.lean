@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryPackets
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryCollars
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
 
 set_option autoImplicit false

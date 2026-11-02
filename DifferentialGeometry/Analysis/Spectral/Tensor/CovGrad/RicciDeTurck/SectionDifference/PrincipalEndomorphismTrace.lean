@@ -641,7 +641,7 @@ private theorem zSlotPerm_apply :
   unfold koszulZSlotPerm1 koszulZSlotPerm2 koszulZSlotPerm3
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> decide
 
-noncomputable def combinedTrace42ModelZSlot
+noncomputable def ricciPrincipalCoefficientPerturbationDoubleTraceModel
     (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E) :
     Tensor0SBundle.Tensor0SModel 4 ℝ E →L[ℝ] Tensor0SBundle.Tensor0SModel 2 ℝ E :=
   (1 / 2 : ℝ) •
@@ -656,10 +656,10 @@ noncomputable def combinedTrace42ModelZSlot
             koszulZSlotPerm3).toContinuousLinearEquiv.toContinuousLinearMap))
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem combinedTrace42ModelZ_apply
+theorem ricciPrincipalCoefficientPerturbationDoubleTraceModel_apply
     (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)
     (D : Tensor0SBundle.Tensor0SModel 4 ℝ E) (m : Fin 2 → E) :
-    combinedTrace42ModelZSlot (E := E) L D m =
+    ricciPrincipalCoefficientPerturbationDoubleTraceModel (E := E) L D m =
       (1 / 2 : ℝ) *
         ∑ k : Fin (Module.finrank ℝ E),
           (D ![m 0, L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -696,7 +696,7 @@ theorem combinedTrace42ModelZ_apply
               ((Module.finBasis ℝ E).cDualBasis k)), (Module.finBasis ℝ E) k, m 0, m 1] from by
       funext j; fin_cases j <;> rfl]
     rw [← htup k]
-  rw [combinedTrace42ModelZSlot]
+  rw [ricciPrincipalCoefficientPerturbationDoubleTraceModel]
   rw [smul_apply, smul_apply, smul_eq_mul]
   congr 1
   rw [sub_apply, sub_apply,
@@ -731,7 +731,7 @@ theorem combinedTrace42ModelZ_apply
 noncomputable def ricciDeTurckPrincipalCoefficientZSlotFib (g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x :=
   (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) 2 x).symm.toContinuousLinearMap.comp
-    ((combinedTrace42ModelZSlot (E := E) (cometricLmodel (I := I) g₁ x)).comp
+    ((ricciPrincipalCoefficientPerturbationDoubleTraceModel (E := E) (cometricLmodel (I := I) g₁ x)).comp
       (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) 4 x).toContinuousLinearMap)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -739,7 +739,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 @[simp] theorem ricciDeTurckPrincipalCoefficientZFib_toModel (g₁ : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SBundle.Tensor0SSpace 4 I x) :
     Tensor0SBundle.Tensor0SSpace.toModel (ricciDeTurckPrincipalCoefficientZSlotFib (I := I) g₁ x D) =
-      combinedTrace42ModelZSlot (E := E) (cometricLmodel (I := I) g₁ x)
+      ricciPrincipalCoefficientPerturbationDoubleTraceModel (E := E) (cometricLmodel (I := I) g₁ x)
         (Tensor0SBundle.Tensor0SSpace.toModel D) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -828,7 +828,7 @@ theorem ricciDeTurckPrincipalCoefficientZFib_contMDiff (g₁ : SmoothRiemannianM
     simp only [Tensor0SBundle.Tensor0SSpace.toModel_smul, Tensor0SBundle.Tensor0SSpace.toModel_sub,
       Tensor0SBundle.Tensor0SSpace.toModel_add, cometricDoubleTraceFib_toModel,
       Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
-    rw [combinedTrace42ModelZSlot]
+    rw [ricciPrincipalCoefficientPerturbationDoubleTraceModel]
     rw [smul_apply, sub_apply,
       add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.comp_apply,
@@ -886,7 +886,7 @@ theorem ricciDeTurckPrincipalCoefficientZ_operatorFieldApplication_eq_combinedTr
                     (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                       ((Module.finBasis ℝ E).cDualBasis k)),
                   tangentSpaceModelContinuousLinearEquiv (I := I) x (v 1)]) := by
-  exact combinedTrace42ModelZ_apply (E := E) (cometricLmodel (I := I) g₁ x)
+  exact ricciPrincipalCoefficientPerturbationDoubleTraceModel_apply (E := E) (cometricLmodel (I := I) g₁ x)
     (unitModel (I := I) (M := M) g₀ 4 W x)
     (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i))
 
@@ -1173,7 +1173,7 @@ private lemma alignedPrincipalEndoCZ_inner (g₀ g₁ : SmoothRiemannianMetric I
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma alignedPrincipalEndoCZ_trace_eq (g₀ g₁ : SmoothRiemannianMetric I M)
+lemma alignedPrincipalEndo_metricPerturbation_trace_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2)
     (V W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     LinearMap.trace ℝ E (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x) =
@@ -1200,7 +1200,7 @@ lemma alignedPrincipalEndoCZ_trace_eq (g₀ g₁ : SmoothRiemannianMetric I M)
   all_goals with_unfolding_all rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-theorem alignedPrincipalEndoC_sub_endoCZ_inner (g₀ g₁ : SmoothRiemannianMetric I M)
+theorem alignedPrincipalEndo_sub_metricPerturbation_inner (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),
       smoothCcTensorBilinForm (I := I) g₀ S b u w = g₁.inner b u w - g₀.inner b u w)
@@ -1299,7 +1299,7 @@ theorem palatini_tracedPrincipal_Zslot_eq_combinedTrace
               (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![V x, W x] i))
         + palatiniTracedPrincipalZRemainder (I := I) (M := M) g₀ g₁ S V W x := by
   classical
-  rw [← alignedPrincipalEndoCZ_trace_eq (I := I) (M := M) g₀ g₁ S V W x]
+  rw [← alignedPrincipalEndo_metricPerturbation_trace_eq (I := I) (M := M) g₀ g₁ S V W x]
   rw [← trace_eq_basis_repr_sum (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ g₁ S V W x)]
   rw [palatiniTracedPrincipalZRemainder]
   have hsumeq : ∀ i : Fin (Module.finrank ℝ E),

@@ -117,7 +117,7 @@ def DrvResE4 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-def DrvResE4_DT_Cg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+def truncatedDriverResidualWithScalarLowerBoundAndRescaledHighScalarCapWindow {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -314,7 +314,7 @@ theorem driver_residual_of_core {P : OrientedThreeStage.{u}} {g : P.Metric}
           tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
         have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
           K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-        obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_sepT
+        obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
           (H := fun n => (K n).prefixAt (j n).castSucc)
           (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
           (t := fun n => (σ n : ℝ)) (y := yG)
@@ -344,8 +344,8 @@ theorem refinedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_ex
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (h : DrvResE4_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvResE3_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
+    (h : truncatedDriverResidualWithScalarLowerBoundAndRescaledHighScalarCapWindow F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    truncatedDriverResidualWithScalarLowerBoundWithoutTerminalSlab F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -393,7 +393,7 @@ theorem refinedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_ex
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
     K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_sepT
+  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (t := fun n => (σ n : ℝ)) (y := yG)

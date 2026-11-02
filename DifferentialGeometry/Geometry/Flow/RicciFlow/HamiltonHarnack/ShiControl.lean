@@ -428,7 +428,7 @@ theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
           (Lphi / clock.elapsed + phi / clock.elapsed ^ 2) * (∑ a, (W a) ^ 2) +
           psi' * (∑ a, ∑ b, (U a b) ^ 2) -
           2 * psi * (∑ e, ∑ a, ∑ b,
-            (hamiltonTestJetDU clock Ric
+            (hamiltonTestJetDerivU clock Ric
               (fun i j ↦ if i = j then (1 : Real) else 0) W e a b) ^ 2) := by
   classical
   let B : Real :=

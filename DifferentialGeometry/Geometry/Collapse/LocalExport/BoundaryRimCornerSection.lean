@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersVerticalConfigG6C
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
+import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSection
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimInterior
 
@@ -36,12 +36,12 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
-variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem exists_corner_section {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {Kc : CompactSlimChoice Bs}
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) {Kc : CompactSlimChoice Bs}
     (er : RelativeEdgeRestriction Kc) {p : W.Carrier} (hpH : p ∈ Kc.horizontalFace)
     (hT : C.toChain.heightRatio p = 4 * Δ) {N : Set W.Carrier} (hN : N ∈ 𝓝 p) :
     ∃ V : Set (ℝ × ℝ), IsOpen V ∧ ((0 : ℝ), 4 * Δ) ∈ V ∧ ∃ s : ℝ × ℝ → W.Carrier,
@@ -98,6 +98,6 @@ theorem exists_corner_section {Bs : Bases C.toChain}
     rw [(hspec y hy).2.1] at h1
     exact absurd h1 (not_le.mpr hy1)
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

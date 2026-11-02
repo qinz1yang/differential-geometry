@@ -101,7 +101,7 @@ theorem hNRprime_of_recent_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
     (fun ν t ht m => by
       filter_upwards [hseq ν t ht m, ht.eventually_ge_atTop 0] with k hk htk
       simpa only [(h4 (t k) htk).2] using hk) Cbirth hCbirth
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   have hρ : 0 < q.neckRadius 0 := q.neckRadius_pos 0 le_rfl
   have hc4 := params.recenterConstant_ge_four
   obtain ⟨δK, hδK, hscaleLB⟩ := exists_uniform_static_cap_scale_lower_bound

@@ -15,8 +15,8 @@ universe u v
 theorem exists_spatial_neck_compact_bridging_component_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
-        (g : SmoothRiemannianMetric I3 M) (W : Set M),
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+        (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Set M),
         IsCompact W → closure (interior W) = W →
         ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
         (level : ι → ℝ), (∀ i, |level i| ≤ 4) →

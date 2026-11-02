@@ -15,9 +15,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
-theorem MinimizingArm.edistOf_eq {g : SmoothRiemannianMetric I3 M} {x : M}
+theorem MinimizingArm.edistOf_eq {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
     (a : MinimizingArm g x) {y z : ℝ} (hy : y ∈ Icc (0 : ℝ) a.length)
     (hz : z ∈ Icc (0 : ℝ) a.length) :
     riemannianEDistOf g (a.point y) (a.point z) = ENNReal.ofReal |y - z| := by
@@ -35,17 +35,17 @@ theorem MinimizingArm.edistOf_eq {g : SmoothRiemannianMetric I3 M} {x : M}
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem MinimizingArm.continuousOn_point [T2Space M] {g : SmoothRiemannianMetric I3 M} {x : M}
+theorem MinimizingArm.continuousOn_point [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
     (a : MinimizingArm g x) : ContinuousOn a.point (Icc 0 a.length) := by
-  let : RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace I3 : M → Type _) :=
+  let : RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : M → Type _) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) I3
+  let : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) ThreeSpaceModel
   let : RegularSpace M := inferInstance
-  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I3 M
+  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric ThreeSpaceModel M
   have hlip : LipschitzOnWith 1 a.point (Icc 0 a.length) := by
     intro y hy z hz
-    rw [IsRiemannianManifold.out (I := I3) (a.point y) (a.point z), ENNReal.coe_one,
+    rw [IsRiemannianManifold.out (I := ThreeSpaceModel) (a.point y) (a.point z), ENNReal.coe_one,
       one_mul, edist_dist, Real.dist_eq]
     exact le_of_eq (a.edistOf_eq hy hz)
   exact hlip.continuousOn
@@ -67,7 +67,7 @@ theorem exists_spherePath (p q : Sphere 2) :
   exact ⟨fun τ => P.extend (3 * τ - 1), P.continuous_extend.comp (by fun_prop), hzero, hone⟩
 
 theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S eps x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}

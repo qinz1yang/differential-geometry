@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsEZ
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeFibreDiskEFE
+import DifferentialGeometry.Geometry.Fibration.EdgeFibreDisk
 import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
 
 set_option autoImplicit false
@@ -39,15 +39,15 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz}
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
-theorem edgeBase_fibre_disk (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
+theorem edgeBase_fibre_disk (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
-    {w : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)}
+    {w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)}
     (hw : w ∈ Ĉ.edgeMarkedBase) :
     ∃ φ : ClosedCell 2 → X, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
       range φ = {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
@@ -61,7 +61,7 @@ theorem edgeBase_fibre_disk (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 �
   obtain ⟨hmem, -, hu'⟩ := Ĉ.edgeBase_mem_patch hΔ2 k hW hv hu
   exact Ĉ.edgeFibre_disk hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 k hmem hu'
 
-theorem edgeBase_subset_image (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
+theorem edgeBase_subset_image (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -81,7 +81,7 @@ theorem edgeBase_subset_image (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 
     exact hw
   exact ⟨φ (closedCellCenter 2), ⟨hmem, Or.inr ⟨(Ĉ.toChain.scale_pos _).2, hT⟩⟩, hπ⟩
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
 end Kernel
 
@@ -95,22 +95,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
 theorem edgeBase_exact_row
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
+    (Ĉ : StageChainWithPlanes P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hΔ : 2 ≤ Δ) : type_of% (Ĉ.edgeBase_exact_row hΔ) :=
   Ĉ.edgeBase_exact_row hΔ
 
 theorem edgeBase_fibre_disk
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
+    (Ĉ : StageChainWithPlanes P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
-    {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ Ĉ.edgeMarkedBase) :
     ∃ φ : ClosedCell 2 → X, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
       range φ = {x | (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
@@ -139,17 +139,17 @@ attribute [local instance] dihedralTinyMetricSpace
 
 theorem exists_edgeBase_exact_row_dihedralTiny (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainEJA
+      (C : StageChainWithAdjustmentBound
         (dihedralRowZ β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
         Kj Ξ Γ S eg c cw (1 / 100000)),
       (dihedralRowZ β₂ γc Lmax σs ζ h).circle.centres = ∅ ∧
         (dihedralRowZ β₂ γc Lmax σs ζ h).edge.centres = ∅ ∧
         (dihedralRowZ β₂ γc Lmax σs ζ h).slim.centres = ∅ ∧
-        type_of% (C.toGaf02ChainE.edgeBase_exact_row (by norm_num : (2 : ℝ) ≤ 1200)) := by
+        type_of% (C.toStageChainWithPlanes.edgeBase_exact_row (by norm_num : (2 : ℝ) ≤ 1200)) := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, _⟩ :=
-    exists_gaf02ChainEJA_rowsZ_dihedralTiny Kj
+    exists_dihedralTiny_chain Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, rfl, rfl, rfl,
-    C.toGaf02ChainE.edgeBase_exact_row (by norm_num : (2 : ℝ) ≤ 1200)⟩
+    C.toStageChainWithPlanes.edgeBase_exact_row (by norm_num : (2 : ℝ) ≤ 1200)⟩
 
 end Dihedral
 

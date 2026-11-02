@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalStability
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalCompetitorWS
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalCompetitorVariation
 import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
 
 set_option autoImplicit false

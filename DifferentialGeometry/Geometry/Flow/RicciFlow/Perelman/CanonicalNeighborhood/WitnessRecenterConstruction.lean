@@ -21,10 +21,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-private local instance recenterConstructionC1 : IsManifold I3 1 M :=
+private local instance recenterConstructionC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
@@ -40,10 +40,10 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     (hcompare : riemannianClosedBallOf
       (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z
       (modelRadius eps) ⊆ U)
-    (A B : ℕ → ℝ → Tensor0SField (I := I3) (M := W.model.M) (n := ∞) 2)
-    (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace I3 y,
+    (A B : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := W.model.M) (n := ∞) 2)
+    (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
       A 0 s y v = (S.base.metric s).inner (W.embedding y)
-        (mfderiv I3 I3 W.embedding y (v 0)) (mfderiv I3 I3 W.embedding y (v 1)))
+        (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 1)))
     (hB₀ : ∀ s, B 0 s = metricTensorField (W.model.S.base.metric s))
     (J L : Set ℝ)
     (hA : ∀ q s, s ∈ J → ∀ y,
@@ -55,7 +55,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf
         (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (modelRadius eps),
-        tensor02CovDerivNormWith (I := I3) a
+        tensor02CovDerivNormWith (I := ThreeSpaceModel) a
           (rescaledTensorTimeTower A t' (S.scalar t' (W.embedding z)) b s -
             rescaledTensorTimeTower B 0 (W.model.S.scalar 0 z) b s)
           (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hc s)
@@ -63,7 +63,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     ∃ W' : WindowedModelWitness eps kappa S (W.embedding z) t',
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint (modelRadius eps),
-          tensor02CovDerivNormWith (I := I3) a (W'.comparison.jet b s)
+          tensor02CovDerivNormWith (I := ThreeSpaceModel) a (W'.comparison.jet b s)
             (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let P := curvatureNormalizedFlow W.model W.model_ancient.carrier_eq
@@ -84,13 +84,13 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     simpa only [V, h, rescaledMetric, parabolicTime_zero] using hcompare
   have hbuff : riemannianClosedBallOf (h 0) z (modelRadius eps + 1) ⊆ W.embedding.source := by
     simpa only [h, rescaledMetric, parabolicTime_zero] using hbuffer
-  have hA'₀ (s : ℝ) (y : W.model.M) (hy : y ∈ V) (v : Fin 2 → TangentSpace I3 y) :
+  have hA'₀ (s : ℝ) (y : W.model.M) (hy : y ∈ V) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
       A' 0 s y v = (g s).inner (W.embedding y)
-        (mfderiv I3 I3 W.embedding y (v 0)) (mfderiv I3 I3 W.embedding y (v 1)) := by
+        (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 1)) := by
     simp only [A', rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
       Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul, hA₀ _ y (hVU hy) v,
       g, rescaledMetric, scaleMetric_inner]
-  have hB'₀ (s : ℝ) (y : W.model.M) (v : Fin 2 → TangentSpace I3 y) :
+  have hB'₀ (s : ℝ) (y : W.model.M) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
       B' 0 s y v = (h s).inner y (v 0) (v 1) := by
     simp only [B', rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
       Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul, hB₀, metricTensorField_apply,
@@ -112,7 +112,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     (uniqueDiffOn_Icc (neg_lt_zero.mpr (inv_pos.mpr W.eps_pos))) (modelOrder eps) eps
     A' B' hA'₀ hB'₀ (fun q s hs y _hy => hA' q s hs y)
     (fun q s hs y _hy => hB' q s hs y) hbound
-  have hcomplete : RiemannianMetricComplete (I := I3) (h 0) := by
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (h 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (P.atTime 0) (hP.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   have htime : (0 : ℝ) ∈ Icc (-modelDepth eps) 0 :=

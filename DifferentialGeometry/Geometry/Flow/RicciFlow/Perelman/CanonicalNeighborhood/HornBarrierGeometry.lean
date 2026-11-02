@@ -15,7 +15,7 @@ open scoped _root_.Manifold ContDiff ENNReal
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem isConnected_roundSphereTwo :
     IsConnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
@@ -24,7 +24,7 @@ theorem isConnected_roundSphereTwo :
   norm_num
 
 omit [SigmaCompactSpace W] in
-theorem isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g}
+theorem isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g}
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (b : HornBarriers H ray d) (i : ℕ) :
     IsCompact (Set.range (b.sphere i)) := by
   have h : IsCompact (Set.image (b.sphere i) Set.univ) :=
@@ -32,7 +32,7 @@ theorem isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric I3 W} {H :
   rwa [Set.image_univ] at h
 
 omit [SigmaCompactSpace W] in
-theorem isConnected_range_hornBarrierSphere {g : SmoothRiemannianMetric I3 W}
+theorem isConnected_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W}
     {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ}
     (b : HornBarriers H ray d) (i : ℕ) : IsConnected (Set.range (b.sphere i)) := by
   let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace isConnected_roundSphereTwo
@@ -63,16 +63,16 @@ theorem hornBarrier_div_sqrt_lt_scale_of_diverges {d s : ℕ → ℝ} (hd : ∀ 
     _ = delta * d i * Real.sqrt (s i) := by ring
 
 omit [SigmaCompactSpace W] in
-def endDistance (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (x : W) : ℝ :=
+def endDistance (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (x : W) : ℝ :=
   dist (x : UniformSpace.Completion W) H.endpoint
 
 omit [SigmaCompactSpace W] in
-def hornScaleAnnulus (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (delta d : ℝ) :
+def hornScaleAnnulus (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (delta d : ℝ) :
     Set W :=
   {x : W | (1 - delta) * d < endDistance g H x ∧ endDistance g H x < (1 + delta) * d}
 
 omit [SigmaCompactSpace W] in
-theorem eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianMetric I3 W}
+theorem eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianMetric ThreeSpaceModel W}
     {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ} (b : HornBarriers H ray d)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -108,7 +108,7 @@ theorem eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianM
     linarith
 
 omit [SigmaCompactSpace W] in
-theorem eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric I3 W}
+theorem eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric ThreeSpaceModel W}
     {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ} (b : HornBarriers H ray d)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     {delta : ℝ} (hdelta : 0 < delta) (hdelta10 : delta < 1 / 10) :
@@ -126,7 +126,7 @@ theorem eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric
 
 omit [SigmaCompactSpace W] in
 theorem eventually_exists_compact_connected_hornBarrier_in_annulus
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {ray : EndRay H.endpoint}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {ray : EndRay H.endpoint}
     {d : ℕ → ℝ} (b : HornBarriers H ray d) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)

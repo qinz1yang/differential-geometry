@@ -29,7 +29,7 @@ theorem exists_pieceInterior_partialDiffeomorph (O : TopologicalSpace.Opens W.Ca
   exact ⟨ι, hι, hval⟩
 
 theorem PreparedGraphManifoldRows.exists_cornerChartScale (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (e : Pr.rows.edge.EdgeEnd) :
+    (safe : SafeNeighbourhoods Pr.rows) (e : Pr.rows.edge.EdgeEnd) :
     ∃ l₀ : ℝ, 0 < l₀ ∧ ∀ lam, 0 < lam → lam ≤ l₀ →
       ∃ κ : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.rows.circle.Base ∞,
         κ.source = rimBox 3 ∧

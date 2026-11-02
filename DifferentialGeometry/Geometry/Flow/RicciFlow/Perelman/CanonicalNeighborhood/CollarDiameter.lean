@@ -13,29 +13,29 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collarEDist_triangle (g : SmoothRiemannianMetric I3 M) (x y z : M) :
-    riemannianEDistOf (I := I3) g x z ≤
-      riemannianEDistOf (I := I3) g x y + riemannianEDistOf (I := I3) g y z := by
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
+private theorem collarEDist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
+    riemannianEDistOf (I := ThreeSpaceModel) g x z ≤
+      riemannianEDistOf (I := ThreeSpaceModel) g x y + riemannianEDistOf (I := ThreeSpaceModel) g y z := by
+  let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_triangle
 
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collarEDist_comm (g : SmoothRiemannianMetric I3 M) (x y : M) :
-    riemannianEDistOf (I := I3) g x y = riemannianEDistOf (I := I3) g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
+private theorem collarEDist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
+    riemannianEDistOf (I := ThreeSpaceModel) g x y = riemannianEDistOf (I := ThreeSpaceModel) g y x := by
+  let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_comm
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem exists_uniform_collar_section_diameter :
-    ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric IC Cylinder)
-      (g : ℝ → SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps → eps ≤ 1 →
       0 ∈ times → U ⊆ F.source → (∀ y : Sphere 2, (y, z) ∈ U) → ∀ p q : Sphere 2,
@@ -51,8 +51,8 @@ theorem exists_uniform_collar_section_diameter :
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem exists_uniform_collar_band_diameter_of_axis :
-    ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric IC Cylinder)
-      (g : ℝ → SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps V : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps → eps ≤ 1 →
       0 ∈ times → U ⊆ F.source → univ ×ˢ Icc (-10 : ℝ) 10 ⊆ U → 0 ≤ V →
@@ -68,16 +68,16 @@ theorem exists_uniform_collar_band_diameter_of_axis :
     fun y => hslab ⟨mem_univ _, ⟨by norm_num, by norm_num⟩⟩
   obtain ⟨vx, hvx, rfl⟩ := hv
   obtain ⟨wx, hwx, rfl⟩ := hw
-  have hvV : riemannianEDistOf (I := I3) (g 0) (F vx) (F (vx.1, 0)) ≤ ENNReal.ofReal V :=
+  have hvV : riemannianEDistOf (I := ThreeSpaceModel) (g 0) (F vx) (F (vx.1, 0)) ≤ ENNReal.ofReal V :=
     haxis vx.1 vx.2 hvx.2
-  have hwV : riemannianEDistOf (I := I3) (g 0) (F (wx.1, 0)) (F wx) ≤ ENNReal.ofReal V :=
+  have hwV : riemannianEDistOf (I := ThreeSpaceModel) (g 0) (F (wx.1, 0)) (F wx) ≤ ENNReal.ofReal V :=
     (collarEDist_comm (g 0) (F (wx.1, 0)) (F wx)).trans_le (haxis wx.1 wx.2 hwx.2)
   have hsec := hsection C h g F U times order eps 0 cmp hmetric heps heps1 hzero hsource hlevel
     vx.1 wx.1
   have htri := collarEDist_triangle (g 0) (F vx) (F (vx.1, 0)) (F wx)
   have htri' := collarEDist_triangle (g 0) (F (vx.1, 0)) (F (wx.1, 0)) (F wx)
-  have hstep : riemannianEDistOf (I := I3) (g 0) (F vx) (F (vx.1, 0)) +
-      riemannianEDistOf (I := I3) (g 0) (F (vx.1, 0)) (F wx) ≤
+  have hstep : riemannianEDistOf (I := ThreeSpaceModel) (g 0) (F vx) (F (vx.1, 0)) +
+      riemannianEDistOf (I := ThreeSpaceModel) (g 0) (F (vx.1, 0)) (F wx) ≤
       ENNReal.ofReal V + (ENNReal.ofReal D + ENNReal.ofReal V) :=
     add_le_add hvV (htri'.trans (add_le_add hsec hwV))
   have hsum : ENNReal.ofReal V + (ENNReal.ofReal D + ENNReal.ofReal V) =

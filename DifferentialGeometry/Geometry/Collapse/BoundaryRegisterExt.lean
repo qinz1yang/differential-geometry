@@ -43,7 +43,7 @@ structure BoundaryChainThresholds where
   θs_pos : ∀ β₂ Δ, 0 < θs β₂ Δ
   η₀₂_pos : ∀ β₂ Δ, 0 < η₀₂ β₂ Δ
 
-structure BoundaryEarlyOverX (Θ : BoundaryProducerThresholds)
+structure BoundaryEarlyOverX (Θ : BoundaryParameterThresholds)
     (χ : BoundaryChainThresholds) extends BoundaryEarlyOver Θ where
   γ_le_γ₀ : γ ≤ χ.γ₀
   γc_le_γ₀ : γc ≤ χ.γ₀
@@ -60,8 +60,8 @@ structure BoundaryEarlyOverX (Θ : BoundaryProducerThresholds)
   Λ_lt_eg₀ : 1000 * tcpGraphConst * Δ * Λ < χ.eg 0
   Λ_lt_eg₁ : 1000 * egpGraphConst * Δ * Λ < χ.eg 1
   Λ_lt_eg₂ : 1000 * sgpGraphBound * Δ * Λ < χ.eg 2
-  b_le_η : b ≤ bcf02Eta Δ
-  three_b_le_σ : 3 * b ≤ bcf02Sigma Δ
+  b_le_η : b ≤ edgeReplacementCutoff Δ
+  three_b_le_σ : 3 * b ≤ edgeReplacementScale Δ
   b_le_η₁ : b ≤ χ.η₁ β₂ Δ
   b_le_η₀₁ : b ≤ χ.η₀₁ β₂ Δ
   σs_le_θt : σs ≤ χ.θt ^ 2 / 1000
@@ -87,7 +87,7 @@ structure BoundaryEarlyOverX (Θ : BoundaryProducerThresholds)
 
 namespace BoundaryEarlyOverX
 
-variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
+variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
   (E : BoundaryEarlyOverX Θ χ)
 
 theorem one_hundred_million_lt_delta : 100000000 < E.Δ := by
@@ -106,17 +106,17 @@ theorem stage_graph :
 
 end BoundaryEarlyOverX
 
-structure BoundaryRegisterOverX {Θ : BoundaryProducerThresholds}
+structure BoundaryRegisterOverX {Θ : BoundaryParameterThresholds}
     {χ : BoundaryChainThresholds} (E : BoundaryEarlyOverX Θ χ) (V : ℝ) extends
     BoundaryRegisterOver E.toBoundaryEarlyOver V where
   T_le_V : E.T ≤ V
-  Lmax_ge_bcf : (bcf02Sigma E.Δ)⁻¹ ≤ Lmax
+  Lmax_ge_bcf : (edgeReplacementScale E.Δ)⁻¹ ≤ Lmax
   Lmax_ge_σ : χ.σ⁻¹ ≤ Lmax
   Lmax_ge_Lc₁ : χ.Lc₁ E.β₂ E.Δ ≤ Lmax
   Lmax_ge_Lc₂ : χ.Lc₂ E.β₂ E.Δ ≤ Lmax
   Lmax_ge_buf : 4 * (10 + 2 * (2000000 * E.Δ) + E.Δ / 3) ≤ Lmax
 
-def BoundaryMemberOutputX {Θ : BoundaryProducerThresholds}
+def BoundaryMemberOutputX {Θ : BoundaryParameterThresholds}
     {χ : BoundaryChainThresholds} {K : ℕ} {A : ℝ → ℝ} {E : BoundaryEarlyOverX Θ χ}
     {V : ℝ} (S : BoundaryStandingSequence K A Θ.δStar) (n : ℕ)
     (R : BoundaryRegisterOverX E V) : Prop :=
@@ -125,11 +125,11 @@ def BoundaryMemberOutputX {Θ : BoundaryProducerThresholds}
 
 section Values
 
-variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
+variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
   (E : BoundaryEarlyOverX Θ χ)
 
 def bdryLmaxX : ℝ :=
-  max (max (bcf02Sigma E.Δ)⁻¹ χ.σ⁻¹)
+  max (max (edgeReplacementScale E.Δ)⁻¹ χ.σ⁻¹)
     (max (max (χ.Lc₁ E.β₂ E.Δ) (χ.Lc₂ E.β₂ E.Δ)) (4 * (10 + 2 * (2000000 * E.Δ) + E.Δ / 3)))
 
 def BoundaryLateRequests.withX (Rq : BoundaryLateRequests) :
@@ -151,15 +151,15 @@ end Values
 
 namespace BoundaryRegisterOverX
 
-variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
+variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
   {E : BoundaryEarlyOverX Θ χ} {V : ℝ} (R : BoundaryRegisterOverX E V)
 
 theorem premises {m : ℕ} (hm : 1140 * E.Δ ≤ 35 * (m : ℝ)) :
     2 ≤ E.Δ ∧ 0 ≤ E.Λ ∧ E.μ ≤ 1 / 10 ^ 8 ∧ E.τ ≤ 1 / 10 ^ 8 ∧ E.σc ≤ 1 / 1000 ∧
       1140 * E.Δ ≤ 35 * (m : ℝ) ∧ 1000 * E.Δ ≤ E.T ∧ 0 ≤ E.σs ∧ E.σs ≤ 1 / 100 ∧
       E.b < 1 / 1000000 ∧ E.s < 1 / 1000000 ∧ E.β 2 < 1 / 1000000 ∧
-      (bcf02Sigma E.Δ)⁻¹ ≤ R.Lmax ∧ E.b ≤ bcf02Eta E.Δ ∧
-      3 * E.b ≤ bcf02Sigma E.Δ ∧ E.b * (2 * (20 * E.Δ + 1)) ≤ 1 ∧
+      (edgeReplacementScale E.Δ)⁻¹ ≤ R.Lmax ∧ E.b ≤ edgeReplacementCutoff E.Δ ∧
+      3 * E.b ≤ edgeReplacementScale E.Δ ∧ E.b * (2 * (20 * E.Δ + 1)) ≤ 1 ∧
       1000000 * E.Δ * E.Λ < 1 / 100000 ∧ E.μ * E.Δ < 1 / 10000 := by
   obtain ⟨hΔ, hΛ, hμ, hτ, hσs, hσs1, hb, hbH, hs, hLΛ⟩ :=
     register_given E.toBoundaryEarlyOver
@@ -232,14 +232,14 @@ theorem chi_block :
 
 end BoundaryRegisterOverX
 
-def BoundaryRegisterPremisesX {Θ : BoundaryProducerThresholds}
+def BoundaryRegisterPremisesX {Θ : BoundaryParameterThresholds}
     {χ : BoundaryChainThresholds} (E : BoundaryEarlyOverX Θ χ) {V : ℝ}
     (R : BoundaryRegisterOverX E V) (m : ℕ) : Prop :=
   (2 ≤ E.Δ ∧ 0 ≤ E.Λ ∧ E.μ ≤ 1 / 10 ^ 8 ∧ E.τ ≤ 1 / 10 ^ 8 ∧ E.σc ≤ 1 / 1000 ∧
     1140 * E.Δ ≤ 35 * (m : ℝ) ∧ 1000 * E.Δ ≤ E.T ∧ 0 ≤ E.σs ∧ E.σs ≤ 1 / 100 ∧
     E.b < 1 / 1000000 ∧ E.s < 1 / 1000000 ∧ E.β 2 < 1 / 1000000 ∧
-    (bcf02Sigma E.Δ)⁻¹ ≤ R.Lmax ∧ E.b ≤ bcf02Eta E.Δ ∧
-    3 * E.b ≤ bcf02Sigma E.Δ ∧ E.b * (2 * (20 * E.Δ + 1)) ≤ 1 ∧
+    (edgeReplacementScale E.Δ)⁻¹ ≤ R.Lmax ∧ E.b ≤ edgeReplacementCutoff E.Δ ∧
+    3 * E.b ≤ edgeReplacementScale E.Δ ∧ E.b * (2 * (20 * E.Δ + 1)) ≤ 1 ∧
     1000000 * E.Δ * E.Λ < 1 / 100000 ∧ E.μ * E.Δ < 1 / 10000) ∧
   (0 ≤ E.Λ ∧ 0 < E.Δ ∧ E.μ ≤ 1 / 100 ∧ E.τ ≤ 1 / 100 ∧ 100 * E.Δ * E.Λ ≤ 1 / 100 ∧ 0 ≤ V ∧
     0 < E.β 1 ∧ 0 < E.b ∧ E.e ≤ 1 / 10 ∧ 1 ≤ E.Δ ∧ 1000000 * E.Δ * E.Λ < 1 / 100000) ∧
@@ -271,21 +271,21 @@ def BoundaryRegisterPremisesX {Θ : BoundaryProducerThresholds}
     0 ≤ E.εr) ∧
   (E.ϑmin < 1 / 100 ∧ E.ϑmin ≤ χ.ϑ₀)
 
-theorem BoundaryRegisterOverX.premises_with_register_bounds {Θ : BoundaryProducerThresholds}
+theorem BoundaryRegisterOverX.premises_with_register_bounds {Θ : BoundaryParameterThresholds}
     {χ : BoundaryChainThresholds} {E : BoundaryEarlyOverX Θ χ} {V : ℝ}
     (R : BoundaryRegisterOverX E V) {m : ℕ} (hm : 1140 * E.Δ ≤ 35 * (m : ℝ)) :
     BoundaryRegisterPremisesX E R m :=
   ⟨R.premises hm, R.register_block, E.stage_graph, R.chi_block,
     E.theta⟩
 
-theorem BoundaryMemberOutputX.premises {Θ : BoundaryProducerThresholds}
+theorem BoundaryMemberOutputX.premises {Θ : BoundaryParameterThresholds}
     {χ : BoundaryChainThresholds} {K : ℕ} {A : ℝ → ℝ} {E : BoundaryEarlyOverX Θ χ}
     {V : ℝ} {S : BoundaryStandingSequence K A Θ.δStar} {n : ℕ}
     {R : BoundaryRegisterOverX E V} (h : BoundaryMemberOutputX S n R) :
     BoundaryRegisterPremisesX E R (n + 1) :=
   R.premises_with_register_bounds h.2
 
-def chiRequests (χ : BoundaryChainThresholds) : C14StagedRequestsSTG where
+def chiRequests (χ : BoundaryChainThresholds) : LocalChartFamilyCollarScaleToleranceBounds where
   γ _ := χ.γ₀
   γc _ := χ.γ₀
   βc _ := χ.ηc
@@ -302,8 +302,8 @@ def chiRequests (χ : BoundaryChainThresholds) : C14StagedRequestsSTG where
   Λ p := min (χ.eg 0 / (2000 * tcpGraphConst * p.Δ))
     (min (χ.eg 1 / (2000 * egpGraphConst * p.Δ)) (χ.eg 2 / (2000 * sgpGraphBound * p.Δ)))
   w _ := 1
-  b p := min (bcf02Eta p.Δ)
-    (min (bcf02Sigma p.Δ / 3) (min (χ.η₁ p.β₂ p.Δ) (χ.η₀₁ p.β₂ p.Δ)))
+  b p := min (edgeReplacementCutoff p.Δ)
+    (min (edgeReplacementScale p.Δ / 3) (min (χ.η₁ p.β₂ p.Δ) (χ.η₀₁ p.β₂ p.Δ)))
   σs p := min (χ.θt ^ 2 / 1000)
     (min ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) (χ.θs p.β₂ p.Δ ^ 2 / (2 * 10 ^ 6)))
   vs p := min (χ.θt / 100) (min (χ.eg 1 / (20 * egpGraphConst) / 200) (χ.θs p.β₂ p.Δ / 200))

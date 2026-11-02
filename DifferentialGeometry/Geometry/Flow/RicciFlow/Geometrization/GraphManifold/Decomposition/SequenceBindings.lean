@@ -20,7 +20,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings (K : ℕ) (A : ℝ → ℝ)
+theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_of_rawGraph_or_nonnegativeSectional (K : ℕ) (A : ℝ → ℝ)
     (closedSeq : ∀ (W : ℕ → CompactCarrier.{u}) [∀ m, ConnectedSpace (W m).Carrier]
       (g : ∀ m, SmoothRiemannianMetric (W m).model (W m).Carrier),
       (∀ m, (∀ p, curvatureRadius (g m) p ≠ ⊤) ∧
@@ -79,7 +79,7 @@ theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_fc42 (K : �
             (W.model.boundary W.Carrier = ∅ ∧
               ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
-  exists_graph_threshold_disj_of_rimProduct_sequence_bindings K A closedSeq boundarySeq
+  exists_graph_threshold_disj_of_rimProduct_sequence_bindings_of_rawGraph_or_nonnegativeSectional K A closedSeq boundarySeq
     fun W _ _ _ D hp =>
       exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct W D hp
 

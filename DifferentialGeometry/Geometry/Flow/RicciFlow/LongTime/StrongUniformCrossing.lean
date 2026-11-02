@@ -99,7 +99,7 @@ theorem exists_uniform_crossingFull :
     ∃ Cx : ℝ, 1 ≤ Cx ∧ ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
       StrongSpatialCrossingFullAt P₀ g₀ ε Cx := by
   intro ε hε hεbar
-  have hε11 : ε < 1 / 11 := (hεbar.trans_lt εStrong_C12X_lt).trans (by norm_num)
+  have hε11 : ε < 1 / 11 := (hεbar.trans_lt fullNeckAccuracy_lt_one_hundredth).trans (by norm_num)
   have hX5 :=
     ObservedHistory.exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion.{u}
   have hεcone : ε ≤ coneAccuracy := hεbar.trans (min_le_left _ _)

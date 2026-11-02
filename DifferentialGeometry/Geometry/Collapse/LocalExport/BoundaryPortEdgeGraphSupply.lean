@@ -50,19 +50,19 @@ theorem edge_model_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
         letI := S.family.instChartedN
         letI := S.family.instMetricC
         ∀ i ∈ S.family.edgeB.centres,
-          ∃ sgn c : BlockTag S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB
+          ∃ sgn c : BlockTag S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn
               S.family.zero → ℝ, (∀ t, |sgn t| ≤ 1) ∧
             (∀ a, ‖fderiv ℝ (edgeModelGraph
-                S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB S.family.zero i
+                S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i
                 sgn c) a‖ ≤ egpGraphConst) ∧
             ∀ x : W.pieceInterior ⊤, dist x i < 100 * Δ * S.rho i → |S.edgeEta i x| ≤ 8 * Δ →
               S.edgeHeightRaw x ≤ 8 * Δ →
               ‖(S.rho i)⁻¹ • blockProjection
-                  S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB S.family.zero
-                  (edgeModelBlockTags S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB
+                  S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
+                  (edgeModelBlockTags S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn
                     S.family.zero) x -
                 edgeModelGraph
-                  S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB
+                  S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn
                   S.family.zero i sgn c (S.edgeEta i x)‖ < eg := by
   obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := edge_graph_model hΔ hβ₂ hβ₂1 heg heg1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
@@ -73,11 +73,11 @@ theorem edge_model_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
     (fun x => S.rho x) (fun x => S.rho_pos x) Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
     vs ζ Λz _ _ _ _ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
-      S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF) hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0
+      S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn) hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0
     hσs hvs he hT hTz hζ0 hζθ hζL hεr i hi
   refine h.elim fun sgn h1 => h1.elim fun c h2 =>
     ⟨sgn, c, h2.1, fun a => (h2.2.2.1 a).1, fun x hx hη ht => ?_⟩
-  rw [S.edgeEta_BIF_eq_coord hi] at hη ⊢
+  rw [S.edgeEta_eq_coord_of_mem hi] at hη ⊢
   exact (h2.2.2.2.2.2 x (show x ∈ (letI := inducedMetricSpace S.completion.metric
     ball i (100 * Δ * S.rho i)) from hx) hη ht).1
 

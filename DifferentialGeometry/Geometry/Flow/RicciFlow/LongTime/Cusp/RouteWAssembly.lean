@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.HbarWFinal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillWindowBoundaryFlux
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LocalCollarMapOfScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfConformalBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData

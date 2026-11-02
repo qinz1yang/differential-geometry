@@ -29,7 +29,7 @@ structure FrozenLedger {Q Q' : ConnectedClosedOrientedManifold.{u} 3}
     (componentCarrier σ'.toTorus.cutCarrier σ'.toTorus.components i').orientation
   map : ∀ x, κ (σ.toTorus.cutMap x.val) (σ'.toTorus.cutMap (diffeo x).val)
 
-def MX : Prop :=
+def MixedMergeAbsorbExpansion : Prop :=
   ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (σ : MixedStage Q)
     (j : Fin σ.toTorus.pairing.count) (b : Bool), σ.IsMergeSeam j b ∨ σ.IsAbsorbSeam j b →
       ∃ (σ' : MixedStage Q) (e : σ.ProtSeam ≃ σ'.ProtSeam) (f : σ.Frozen ≃ σ'.Frozen),

@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -28,30 +28,30 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
 
 theorem edgeBlockProj_of_proj
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (x : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (x : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).source) :
-    S.chain.toGaf02ChainE.edgeValB
+    S.chain.toStageChainWithPlanes.edgeValB
       (TopologicalSpace.Opens.inclusion (S.edgeBaseOpen_le B hT hεr)
-        ((edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+        ((edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
           (S.closedStagesAt B hT hεr A zero).cut F).proj x)) =
-      S.chain.toGaf02ChainE.edgeBlockProj (M.ψ.symm x.1) :=
+      S.chain.toStageChainWithPlanes.edgeBlockProj (M.ψ.symm x.1) :=
   (S.closedStagesAt B hT hεr A zero).edge_ident.proj_eq
     ⟨x.1, (S.closedStagesAt B hT hεr A zero).A.edge.restrictParent_le _ x.2⟩
 
 theorem edgeSource_of_fibre
     (c : (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) {y : M.X}
-    (hq : S.chain.toGaf02ChainE.cutQ 1 y = (S.closedStagesAt B hT hεr A zero).ιedge c.1)
+    (hq : S.chain.toStageChainWithPlanes.cutQ 1 y = (S.closedStagesAt B hT hεr A zero).ιedge c.1)
     (hH : S.toE.toRowsSource.height y ≤
       (S.closedStagesAt B hT hεr A zero).A.edge.level) :
     y ∈ S.chain.edgeSource ∧ S.chain.edgeHeightGlobal y ≤ 4 * R.later.excl.Δ ∧
-      y ∈ S.chain.toGaf02ChainE.edgeRegion := by
+      y ∈ S.chain.toStageChainWithPlanes.edgeRegion := by
   have hyT : S.chain.edgeHeightGlobal y ≤ 4 * R.later.excl.Δ := by
     have h1 : S.toE.toRowsSource.height y ≤ R.edgeLevel := by
       rw [← (S.closedStagesAt B hT hεr A zero).edge_level]
@@ -59,28 +59,28 @@ theorem edgeSource_of_fibre
     rw [S.height_eq, ClosedStaticRegister.edgeLevel] at h1
     exact h1
   have hcB : (c.1 : S.chain.toChain.finalBase 1) ∈
-      S.chain.toGaf02ChainE.edgeBaseOpens := S.edgeBaseOpen_le B hT hεr c.2
-  have hR : S.chain.toGaf02ChainE.cutQ 1 y ∈
+      S.chain.toStageChainWithPlanes.edgeBaseOpens := S.edgeBaseOpen_le B hT hεr c.2
+  have hR : S.chain.toStageChainWithPlanes.cutQ 1 y ∈
       edgeRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections := by
     rw [hq]
     exact hcB
   have hysrc : y ∈ S.chain.edgeSource :=
-    S.chain.toGaf02ChainE.mem_edgeSource R.two_le_Δ hR hyT
+    S.chain.toStageChainWithPlanes.mem_edgeSource R.two_le_Δ hR hyT
   exact ⟨hysrc, hyT, S.chain.mem_edgeRegion_of_source hysrc hyT⟩
 
 theorem disk_eq_image
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (c : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (c : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).Base) :
-    (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).disk c =
-      M.ψ.toEquiv '' {y | S.chain.toGaf02ChainE.cutQ 1 y =
+      M.ψ.toEquiv '' {y | S.chain.toStageChainWithPlanes.cutQ 1 y =
           (S.closedStagesAt B hT hεr A zero).ιedge c.1 ∧
         S.toE.toRowsSource.height y ≤
           (S.closedStagesAt B hT hεr A zero).A.edge.level} :=
-  edgeBundle74_disk_eq (S.closedStagesAt B hT hεr A zero).cut M.ψ.toEquiv
-    (S.chain.toGaf02ChainE.cutQ 1) (S.closedStagesAt B hT hεr A zero).ιedge
+  edgeBundle_disk_eq (S.closedStagesAt B hT hεr A zero).cut M.ψ.toEquiv
+    (S.chain.toStageChainWithPlanes.cutQ 1) (S.closedStagesAt B hT hεr A zero).ιedge
     S.toE.toRowsSource.height F
     (S.closedStagesAt B hT hεr A zero).edge_ident.proj_eq
     (S.closedStagesAt B hT hεr A zero).edge_ident.emb.injective
@@ -89,7 +89,7 @@ theorem disk_eq_image
 
 variable {S B hT hεr A zero} in
 theorem mem_cbase_iff_disk (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    {Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
+    {Rw : CutRows (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut} {c : Rw.edge.Base} :
     c ∈ Rw.edge.cbase ↔
       ∃ x ∈ Rw.edge.disk c, x ∈ (S.closedStagesAt B hT hεr A zero).cut.M₂ := by
@@ -124,35 +124,35 @@ theorem mem_cbase_iff_disk (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     exact hzc
 
 def edgeVal
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut) :
-    (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).Base → S.blockSpace :=
-  fun c => S.chain.toGaf02ChainE.edgeValB
+  fun c => S.chain.toStageChainWithPlanes.edgeValB
     (TopologicalSpace.Opens.inclusion (S.edgeBaseOpen_le B hT hεr) c)
 
 theorem contMDiff_edgeVal
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut) :
     let _ := A.edgeChartedSpace1
     ContMDiff (𝓡 1) 𝓘(ℝ, S.blockSpace) ∞ (S.edgeVal B hT hεr A zero F) := by
   intro _
   have := A.edge_isManifold1.1
-  exact (S.chain.toGaf02ChainE.contMDiff_edgeValB A).comp
+  exact (S.chain.toStageChainWithPlanes.contMDiff_edgeValB A).comp
     (contMDiff_inclusion (n := ∞) (S.edgeBaseOpen_le B hT hεr))
 
 theorem edgeVal_proj
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (x : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (x : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).source) :
-    S.edgeVal B hT hεr A zero F ((edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    S.edgeVal B hT hεr A zero F ((edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).proj x) =
-      S.chain.toGaf02ChainE.edgeBlockProj (M.ψ.symm x.1) :=
+      S.chain.toStageChainWithPlanes.edgeBlockProj (M.ψ.symm x.1) :=
   S.edgeBlockProj_of_proj B hT hεr A zero F x
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

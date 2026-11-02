@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1HN p6X2HN p6CtimeHN p6Bad htransMBadHN)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling retainedFirstParameter retainedSecondParameter retainedTimeCeiling p6Bad retainedTransitionMargin)
 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.Surgery (PreparedSpatialChain)
@@ -27,7 +27,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC
 
 theorem a12EnhancedFull_v11fin0
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    DifferentialGeometry.RicciFlow.LongTime.A12EnhancedFullConclusion P g := by
+    DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g := by
   obtain ⟨ε₁, hε₁, hDL⟩ := edist_le_add_one_of_traced_region_supply_of_neck_ceiling.{u}
   have hε₀G := (Classical.choose_spec hTRs_of_res_gate.{u}).1
   have hGate := (Classical.choose_spec hTRs_of_res_gate.{u}).2
@@ -42,7 +42,7 @@ theorem a12EnhancedFull_v11fin0
       (lt_min DifferentialGeometry.RicciFlow.LongTime.εProf_pos.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0_pos.{u} _ _ _ _))
   obtain ⟨Rn, mn, hslot⟩ := DifferentialGeometry.RicciFlow.LongTime.largerBallScalarAt_of_recentData.{u} P g
   refine DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_collar_hcap P g Rn mn hslot
-    (hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol P g e' hpos
+    (canonicalLateTimeCore_of_late_linked_records P g e' hpos
       (fun _ _ => 4) (fun _ _ => le_rfl)
       (hinit_slot P g e') (hrecT_slot P g e')
       (hDL P g e' (fun _ _ => (min_le_left _ _).trans (min_le_right _ _))

@@ -75,7 +75,7 @@ theorem FiniteControlledRadius.exists_eventually_hasInjRadiusAt_on_closedBall
         (mul_nonneg hrho.le hK.le) (by norm_num)
       _ = 1 := by norm_num
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := I3) hnc.1
+  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := ThreeSpaceModel) hnc.1
   refine ⟨iota * rho, mul_pos hiota hrho, ?_⟩
   filter_upwards [hnc.2] with i hnc_i
   intro y hy
@@ -100,7 +100,7 @@ theorem FiniteControlledRadius.exists_eventually_hasInjRadiusAt_on_closedBall
   have hcontrol : B.IsSpatiallyRmControlled := hcurv
   have hvol := (hnc_i ⟨0, hzero i⟩ rfl B hrho1 hcontrol).2
   have hvol' : ENNReal.ofReal (kappa' * rho ^ Module.finrank ℝ ThreeSpace) ≤
-      riemannianVolumeMeasure I3 (X.term i).M ((X.term i).S.base.metric 0)
+      riemannianVolumeMeasure ThreeSpaceModel (X.term i).M ((X.term i).S.base.metric 0)
         (riemannianBallOf ((X.term i).S.base.metric 0) y rho) := by
     rw [ENNReal.ofReal_mul hnc.1.le, ENNReal.ofReal_pow hrho.le]
     exact hvol

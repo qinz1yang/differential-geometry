@@ -96,7 +96,7 @@ theorem exists_mergeLedger (j : Fin σ.toTorus.pairing.count) (b : Bool)
 
 end MixedStage
 
-theorem mx_moves : MX.{u} := by
+theorem mx_moves : MixedMergeAbsorbExpansion.{u} := by
   intro Q σ j b h
   rcases h with hm | ha
   · exact σ.exists_mergeLedger j b hm

@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdOBDg
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdInterior
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThreshold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowReadyRNUM
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGraphThresholdOBDg
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowPrerequisites
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGraphThresholdOfRim
 
 set_option autoImplicit false
 
@@ -36,9 +36,9 @@ theorem rim3_of_member_records {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice K hK A hA egOf)
     (Sq : BoundaryStandingSequence K A
-      (bdryThresholdsBA K hK A hA EW.θ EW.νBA).δStar)
-    {V : ℝ} (R : BoundaryRegisterOverXBA EW.early V) {m : ℕ}
-    (hm : BoundaryMemberOutputXBA Sq m R)
+      (bdryThresholdsAugmented K hK A hA EW.θ EW.splittingMargin).δStar)
+    {V : ℝ} (R : BoundaryRegisterOverChainScale EW.early V) {m : ℕ}
+    (hm : BoundaryMemberOutputWithChainScale Sq m R)
     {oM : ManifoldOrientation 𝓘(ℝ, E3) ((Sq.W m).pieceInterior ⊤) 3}
     {Sup : BoundarySupply K A EW.early.β R.βd R.εN EW.early.Λ EW.early.w EW.early.Δ EW.early.σs
       EW.early.σc EW.early.μ EW.early.b EW.early.s EW.early.b' EW.early.s' EW.early.ε
@@ -50,8 +50,8 @@ theorem rim3_of_member_records {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
       (100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0)))
     (rr : RegisterRowReady R.toBoundaryRegisterOver (c 2))
     {DP : BoundaryAugmentedPlaneModel Sup (actualSlots Sup) Γ Sg eg}
-    (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj) :
-    ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj) :
+    ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆

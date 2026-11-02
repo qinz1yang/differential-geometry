@@ -42,7 +42,7 @@ theorem lapHs_norm_on
   exact DifferentialGeometry.Analysis.Elliptic.exists_bound_norm_lapDiffHs_on_Icc
     (I := I) (M := M) g_fam hG T hreg
 
-theorem lapHs_A20_on
+theorem lapDiffHs_apply_eq_lapDiff
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (T : D.RegularTime) {tau : ℝ}

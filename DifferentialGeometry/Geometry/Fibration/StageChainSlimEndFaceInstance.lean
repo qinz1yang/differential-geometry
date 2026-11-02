@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainGaf07RowDihedral
+import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
 
 set_option autoImplicit false

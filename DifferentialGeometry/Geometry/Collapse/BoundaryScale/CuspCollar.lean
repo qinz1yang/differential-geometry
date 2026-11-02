@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem NearlyCuspidalBoundary.consumer_clauses_of_pinching_of_volume_transfer
+theorem NearlyCuspidalBoundary.boundary_curvature_and_volume_bounds_of_pinching_of_volume_transfer
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ) (hδ : δ ≤ 1 / 100)
     (hpinch : ∀ (i : Fin B.count), ∀ q ∈ cuspDomain, q.2.val 0 ≤ 98 →
@@ -43,7 +43,7 @@ theorem NearlyCuspidalBoundary.consumer_clauses_of_pinching_of_volume_transfer
     B.curvatureRadius_le_distanceToBoundary_add_three_of_pinching hδ
       (fun i q hq hz u w => (hpinch i q hq hz u w).2) p⟩⟩
 
-theorem G_consumer_clauses_of_pinching_of_volume_transfer
+theorem boundary_curvature_and_volume_bounds_of_pinching_of_volume_transfer
     (hpinch : ∃ δ₁ > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ) (X : Set W.Carrier) (e : CuspEmbedding W g K δ X), 2 ≤ K → 0 ≤ δ →
       δ ≤ δ₁ → ∀ q ∈ cuspDomain, q.2.val 0 ≤ 98 → ∀ u w : TangentSpace W.model (e.toFun q),
@@ -71,7 +71,7 @@ theorem G_consumer_clauses_of_pinching_of_volume_transfer
   obtain ⟨δ₁, hδ₁, hpin⟩ := hpinch
   refine ⟨min (1 / 100) δ₁, lt_min (by norm_num) hδ₁, fun W g K δ hK hδ0 hδ B => ?_⟩
   have hδa : δ ≤ 1 / 100 := hδ.trans (min_le_left _ _)
-  exact B.consumer_clauses_of_pinching_of_volume_transfer hδa
+  exact B.boundary_curvature_and_volume_bounds_of_pinching_of_volume_transfer hδa
     (fun i => hpin W g K δ _ (B.collar i) hK hδ0 (hδ.trans (min_le_right _ _)))
     (fun i => hV W g K δ _ (B.collar i) hδ0 (by linarith))
 

@@ -55,14 +55,14 @@ import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
 import DifferentialGeometry.Geometry.Geodesic.Ray
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScaleComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeScalarEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Wire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
 import DifferentialGeometry.Geometry.Hyperbolic.ThickPointDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
 import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchPieces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU
@@ -75,8 +75,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.RegularMinimizerBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialAtClosedTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylNK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11XPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylinderComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlOfPositiveMaximum
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
@@ -112,7 +112,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem native_NJslot_of_SL1_radial (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_local_curvature_derivative_bounds_of_scalar_lower_bound_and_radial_records (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rmod : ℝ) (mmod : ℕ)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
@@ -237,7 +237,7 @@ theorem native_NJslot_of_SL1_radial (P : OrientedThreeStage.{u}) (g : P.Metric)
             metricScalarAt (metric i) z / Qbase i ≤ B) →
         ∀ k : ℕ, ∃ J : ℝ, 0 ≤ J ∧
           ∀ᶠ i in atTop, HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J := by
-  obtain ⟨ε₁, hε₁, hG1⟩ := native_boundedBall_of_SL1_radial P g Rmod mmod hSL1
+  obtain ⟨ε₁, hε₁, hG1⟩ := radialBall_boundedRm_or_capWindow_of_uniformBirthConstants P g Rmod mmod hSL1
   obtain ⟨ε₂, hε₂, hB2⟩ := exists_uniform_curvatureDerivativeBound_of_bornPatch P g
   refine ⟨min ε₁ ε₂, lt_min hε₁ hε₂, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hPB hb Afac hA

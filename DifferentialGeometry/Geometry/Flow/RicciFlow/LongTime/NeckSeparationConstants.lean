@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem sepSB_of_sepSN_real {θ₀ η R s Qb cs age : ℝ} (hθ₀ : 0 < θ₀) (hθ1 : θ₀ ≤ 1)
+theorem neck_scale_separated_of_small_coefficient {θ₀ η R s Qb cs age : ℝ} (hθ₀ : 0 < θ₀) (hθ1 : θ₀ ≤ 1)
     (hs : 0 < s) (hQb : 0 < Qb) (hη4 : 4 * Qb * η ≤ 1) (hηT : θ₀ * η ≤ cs / Qb)
     (hage : age ≤ θ₀ * s⁻¹) (hSN : age ≤ s⁻¹ → R < η * s) :
     θ₀ * R ≤ cs / Qb * s ∧ 2 * (2 * (Qb * R)) < s := by
@@ -28,7 +28,7 @@ theorem sepSB_of_sepSN_real {θ₀ η R s Qb cs age : ℝ} (hθ₀ : 0 < θ₀) 
   have h4 : 2 * (2 * (Qb * R)) = 4 * Qb * R := by ring
   exact ⟨h.1, by simpa only [h4] using h.2⟩
 
-theorem sepSB_ev_of_sepSN {K : ℕ → RetainedCoreHistory.{u}}
+theorem eventually_neck_scale_separated_of_small_coefficient {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n)}
@@ -63,10 +63,10 @@ theorem sepSB_ev_of_sepSN {K : ℕ → RetainedCoreHistory.{u}}
     linarith
   filter_upwards [hSN η hη] with n hn
   intro i hi b hl hage
-  exact sepSB_of_sepSN_real hθ₀ hθ1 ((recordsK n i hi).static b).neck.scale_pos hQb hη4
+  exact neck_scale_separated_of_small_coefficient hθ₀ hθ1 ((recordsK n i hi).static b).neck.scale_pos hQb hη4
     hηT hage (hn i hi b hl)
 
-theorem sepSB_ev_of_smallAtTn {K : ℕ → RetainedCoreHistory.{u}}
+theorem eventually_neck_scale_separated_of_smallness {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ Q : ℕ → ℝ} {p : ℕ → CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n)}
@@ -90,7 +90,7 @@ theorem sepSB_ev_of_smallAtTn {K : ℕ → RetainedCoreHistory.{u}}
       θ₀ * R n ≤ 1 / (2 * max (Ctime' : ℝ) 1) / max (max 1 Cg) 1 *
           ((recordsK n i hi).static b).neck.scale ∧
         2 * (2 * (max (max 1 Cg) 1 * R n)) < ((recordsK n i hi).static b).neck.scale :=
-  sepSB_ev_of_sepSN hθ₀ hθ1 fun _ hη =>
+  eventually_neck_scale_separated_of_small_coefficient hθ₀ hθ1 fun _ hη =>
     sepK_eventually_of_smallAtTn hjt htT hhalf htime hRpos hsel4 hTn0 hscaleK hδ hsm hη
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

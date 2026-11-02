@@ -52,7 +52,7 @@ theorem IsMorreyDisk.not_branched_height_zero_germ_of_finite_restriction
 
 end DifferentialGeometry.Geometry
 
-namespace DiskRegularity.ConsumerAudit
+namespace DiskRegularity
 
 theorem profile_branched_height_not_zero_germ
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -106,4 +106,4 @@ theorem profile_branched_height_not_zero_germ
   exact hq.not_eventually_eq_zero_of_branched_height_difference
     (q '' B) hprofile.1 hprofile.2.2 m b e hae hea heinterior hechart
 
-end DiskRegularity.ConsumerAudit
+end DiskRegularity

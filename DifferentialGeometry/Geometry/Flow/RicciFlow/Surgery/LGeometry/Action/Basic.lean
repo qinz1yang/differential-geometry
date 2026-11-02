@@ -1349,7 +1349,7 @@ variable (H : ObservedHistory.{u})
 theorem exists_lRegularizedAction_lt_sum_stage_on_carrier
     (S : SolutionOn (I := ThreeModel) (M := X) D)
     (hMet : MetricFamilySmoothOn (I := ThreeModel) (M := X) D S.family.metric)
-    (hSc : ScalarSTContOn (I := ThreeModel) (M := X) S)
+    (hSc : ScalarContinuousOn (I := ThreeModel) (M := X) S)
     (T : ℝ) (v : ℝ) (last : Fin (H.eventCount + 1)) :
     ∀ (first : Fin (H.eventCount + 1)) (hle : first ≤ last) (u : ℝ), 0 ≤ u → u ≤ v →
       T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) → T - v ^ 2 ∈ H.stageDomain first →

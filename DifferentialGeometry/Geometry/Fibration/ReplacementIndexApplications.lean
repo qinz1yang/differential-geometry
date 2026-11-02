@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityApplications
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensityApplications
 import DifferentialGeometry.Geometry.Fibration.BorderWitness
 import DifferentialGeometry.Geometry.Fibration.ReplacementIndex
 

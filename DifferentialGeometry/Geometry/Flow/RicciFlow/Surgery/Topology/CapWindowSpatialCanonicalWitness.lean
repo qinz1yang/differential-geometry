@@ -46,7 +46,7 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore Ctime qcan t →
     ∀ y : (H.stage k).Carrier, H.CapWindowPoint records k y t Dw θcap →
       qcan < Gk.flow.scalar t y →
-      (∀ v : TangentSpace I3 y,
+      (∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.base.metric t).inner y v v)) →
@@ -69,7 +69,7 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
   obtain ⟨D, N, e, hrD, he, hwin⟩ := hM4 Θ (Dw + 1 + Λ * (L + 1)) hΘ1
   have hD : 0 < D := by linarith only [hDw, hrD, hΛL]
   letI : T2Space (standardCapWindow D) := instT2SpaceSubtype
-  letI : IsManifold I3 ∞ (standardCapWindow D) := inferInstance
+  letI : IsManifold ThreeSpaceModel ∞ (standardCapWindow D) := inferInstance
   letI : ChartedSpace ThreeSpace (standardCapWindow D) := (standardCapWindow D).instChartedSpace
   obtain ⟨Pb, Creset, Cb, -, -, hCb, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} Θ Ctime hΘ0 hΘ1
@@ -163,8 +163,8 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
     obtain ⟨W, hW⟩ := hwin Q T hT0 (hTθ.trans hθΘ) S hS3
       (fun τ hτ i hi v => (hclose τ hτ).1 i hi v) z (by rw [hzx]; linarith only [hxD, hΛL]) C2
       (le_max_left _ _) (by
-        change ∀ v : TangentSpace I3 z,
-          |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
+        change ∀ v : TangentSpace ThreeSpaceModel z,
+          |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
             C2 * metricScalarAt (S.base.metric T) z *
               Real.sqrt (metricScalarAt (S.base.metric T) z) *
               Real.sqrt ((S.base.metric T).inner z v v)

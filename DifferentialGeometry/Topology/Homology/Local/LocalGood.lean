@@ -86,15 +86,15 @@ theorem iff_of_iso {Y : TopCat.{u}} {B : Set Y} (i : ∀ k, relativeHomology R X
       obtain ⟨x, hx, j, hj⟩ := hpt y hy
       exact ⟨x, hx, j.hom, hj⟩) hB
 
-theorem of_convex {n : ℕ} (hn : 1 ≤ n) {C : Set (EU.{u} n)} (hC : Convex ℝ C)
-    (hCc : IsCompact C) : localGood R (TopCat.of (EU n)) n C := by
+theorem of_convex {n : ℕ} (hn : 1 ≤ n) {C : Set (EuclideanSpaceULift.{u} n)} (hC : Convex ℝ C)
+    (hCc : IsCompact C) : localGood R (TopCat.of (EuclideanSpaceULift n)) n C := by
   rcases C.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
   · exact empty _ _
   · exact of_mono_ptRes (fun i hi => isZero_relativeHomology_compl_convex R hC hCc ⟨x, hx⟩ hi) hx
       (have := isIso_ptRes_of_convex R hn hC hCc hx n; inferInstance)
 
-theorem singleton {n : ℕ} (hn : 1 ≤ n) (x : EU.{u} n) :
-    localGood R (TopCat.of (EU n)) n {x} :=
+theorem singleton {n : ℕ} (hn : 1 ≤ n) (x : EuclideanSpaceULift.{u} n) :
+    localGood R (TopCat.of (EuclideanSpaceULift n)) n {x} :=
   of_convex hn (convex_singleton x) isCompact_singleton
 
 end localGood

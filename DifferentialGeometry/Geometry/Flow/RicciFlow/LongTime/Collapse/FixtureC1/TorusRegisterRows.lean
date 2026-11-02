@@ -1,12 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.ChainCentreRecords
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainJA
-import DifferentialGeometry.Geometry.Fibration.StageChainEJARealization
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
+import DifferentialGeometry.Geometry.Fibration.StageChainRealization
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
-import DifferentialGeometry.Geometry.Fibration.StageChainGaf06Row
-import DifferentialGeometry.Geometry.Fibration.StageChainGaf07RowStrong
+import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
+import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterRows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainGaf07RowStrong
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimLocalTriviality
 
 set_option autoImplicit false
 
@@ -24,20 +24,20 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 section Rows
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   (R : ClosedStaticRegister (earlyDataShared K) T)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}) {Kf : ℕ} {δ εr Λz : ℝ}
-  (C : Gaf02ChainEJA (torRegPackets R hT hlc Kf δ εr Λz) K
+  (hlc : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0}) {Kf : ℕ} {δ εr Λz : ℝ}
+  (C : StageChainWithAdjustmentBound (torusRegularChartFamily R hT hlc Kf δ εr Λz) K
     (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig R.stage.e R.stage.c
     (stageCwAt R.stage) (registerCadj K))
 

@@ -46,14 +46,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedUniformTrac
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScaleComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeScalarEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Wire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
 import DifferentialGeometry.Geometry.Hyperbolic.ThickPointDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
 import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchPieces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU
@@ -66,8 +66,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.RegularMinimizerBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialAtClosedTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylNK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11XPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylinderComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlOfPositiveMaximum
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
@@ -109,7 +109,7 @@ private theorem guard_scaleMetric_congr_NJ_C11SP
   subst d
   rfl
 
-theorem native_scalarEscape_anchor_of_NJ_SupFn
+theorem scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hNJ :
@@ -249,7 +249,7 @@ theorem native_scalarEscape_anchor_of_NJ_SupFn
                   (X.obj (f n)).basepoint (z (f n))).toReal) atTop (𝓝 rho) ∧
                 Tendsto (fun n => metricScalarAt (metric (ind (f n))) (z (f n)) /
                   Q (ind (f n))) atTop atTop := by
-  obtain ⟨ε₀, hε₀, hescape⟩ := native_scalarEscape_of_NJ_SupFn P g Rn mn hNJ
+  obtain ⟨ε₀, hε₀, hescape⟩ := exists_scalar_escape_of_local_curvature_derivative_bounds P g Rn mn hNJ
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hSUP hacc hrad hord hPB hb A hA
   let Awork : ℝ := 4 * A + 4

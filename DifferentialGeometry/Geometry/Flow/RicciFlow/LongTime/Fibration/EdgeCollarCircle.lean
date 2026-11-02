@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyRowTolerances
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
 import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
 import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleTolerances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyCollarRatioParameters
 
 set_option autoImplicit false
 
@@ -34,9 +34,9 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 theorem exists_edge_collar_circle_chart_bounds (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
-    (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
-    (Rq : C14StagedRequestsSTG) :
-    ∃ P : C14Pre, P.toC14Tol = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
+    (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : LocalChartFamilyTolerances)
+    (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
+    ∃ P : LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
       ∀ (X : ℕ → Type) [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
         [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (X i)] [∀ i, CompactSpace (X i)]
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
@@ -80,17 +80,17 @@ theorem exists_edge_collar_circle_chart_bounds (K : ℕ) (hK : 10 ≤ K) (A : �
              ‖c.coord x‖ < 2 * (1 + P.γ)) := by
   obtain ⟨P, hPt, hM, h3, h⟩ :=
     exists_staged_localChartFamily_of_requests K hK A hA t (Rq.inf collarCircleTolerances)
-  rw [C14StagedRequestsSTG.toC14_inf] at hM
+  rw [LocalChartFamilyCollarScaleToleranceBounds.toToleranceBounds_inf] at hM
   refine ⟨P, hPt, hM.inf_left, h3, ?_⟩
   intro X mX _ _ _ g hmetric α hα hstand hder hor
   obtain ⟨V, hTV, δ, hδ, hδδ', h400, hL, hev⟩ := h X g hmetric α hα hstand hder hor
-  have hw2 : P.w ≤ collarCircleWidthThreshold P.toC14PreLip / 2 := hM.inf_right.w_le
-  have hw : P.w < collarCircleWidthThreshold P.toC14PreLip :=
-    lt_of_le_of_lt hw2 (half_lt_self (collarCircleWidthThreshold_pos P.toC14PreLip))
+  have hw2 : P.w ≤ collarCircleWidthThreshold P.toLocalChartFamilyLipschitzParameters / 2 := hM.inf_right.w_le
+  have hw : P.w < collarCircleWidthThreshold P.toLocalChartFamilyLipschitzParameters :=
+    lt_of_le_of_lt hw2 (half_lt_self (collarCircleWidthThreshold_pos P.toLocalChartFamilyLipschitzParameters))
   have htail := (eventually_collar_point_mem_two_stratum_and_near_circle_centre P.Λ_pos).choose_spec.2 P.w P.w_pos hw
     P.w_lt_pi X g hmetric α hα hstand
   refine ⟨V, hTV, δ, hδ, hδδ', h400,
-    (C14StagedRequests.inf_Lmax_left Rq.toStagedRequests collarCircleTolerances.toStagedRequests P V).trans hL, ?_⟩
+    (LocalChartFamilyToleranceBounds.inf_Lmax_left Rq.toStagedRequests collarCircleTolerances.toStagedRequests P V).trans hL, ?_⟩
   filter_upwards [hev, htail] with i hi hti
   obtain ⟨ρ, hρ, hwin, ⟨L⟩⟩ := hi
   refine ⟨ρ, hρ, hwin, L, ?_⟩

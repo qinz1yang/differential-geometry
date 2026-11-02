@@ -16,7 +16,7 @@ universe u v w
 theorem exists_closedRegister_three_splitting_exclusion (D : ClosedEarlyData)
     (T : ClosedThresholds D) :
     ∃ (η : ℝ) (hη : 0 < η), η < 1 / 10 ∧
-      ∃ R : ClosedRegister D { T with lc18 := η, beta3UpperBound_pos := hη },
+      ∃ R : ClosedRegister D { T with beta3UpperBound := η, beta3UpperBound_pos := hη },
         R.later.excl.β₃ < η ∧
         ∀ (Z : Type u) [MetricSpace Z] (z : Z) (C : Type v) [MetricSpace C] [CompleteSpace C]
           (c : C),
@@ -29,7 +29,7 @@ theorem exists_closedRegister_three_splitting_exclusion (D : ClosedEarlyData)
           ∀ σ : ℝ, σ ≤ R.later.excl.β₃ → DifferentialGeometry.MetricGeometry.KleinerLottApprox z c σ →
             ¬ DifferentialGeometry.MetricGeometry.HasEuclideanSplitting.{u, w} z 3 R.later.excl.β₃ := by
   obtain ⟨η, hη, hηsmall, hex⟩ := DifferentialGeometry.MetricGeometry.exists_uniform_three_splitting_exclusion.{u, v, w}
-  obtain ⟨R⟩ := exists_closedRegister D { T with lc18 := η, beta3UpperBound_pos := hη }
+  obtain ⟨R⟩ := exists_closedRegister D { T with beta3UpperBound := η, beta3UpperBound_pos := hη }
   have hβ₃ : R.later.excl.β₃ < η := R.later.β₃_lt
   refine ⟨η, hη, hηsmall, R, hβ₃, ?_⟩
   intro Z _ z C _ _ c hseg hdim hcomp σ hσ
@@ -95,7 +95,7 @@ def unitClosedThresholds : ClosedThresholds unitClosedEarlyData where
   cw_nonneg := fun _ => le_rfl
   circleUp := fun _ _ _ _ => 1
   circleUp_pos := fun _ _ _ _ => one_pos
-  lc18 := 1
+  beta3UpperBound := 1
   beta3UpperBound_pos := one_pos
   β₂Up := fun _ _ _ => 1
   β₂Up_pos := fun _ _ _ => one_pos
@@ -104,8 +104,8 @@ def unitClosedThresholds : ClosedThresholds unitClosedEarlyData where
   errorsUp_pos := fun _ _ _ => one_pos
   sectionUp := fun _ _ _ => 1
   sectionUp_pos := fun _ _ _ => one_pos
-  lfr29W := fun _ _ _ => 1
-  lfr29W_pos := fun _ _ _ => one_pos
+  borderParameterBound := fun _ _ _ => 1
+  borderParameterBound_pos := fun _ _ _ => one_pos
   endpointUp := fun _ _ _ => 1
   endpointUp_pos := fun _ _ _ => one_pos
   σcol := 1 / 2
@@ -122,7 +122,7 @@ def unitClosedThresholds : ClosedThresholds unitClosedEarlyData where
   β₁Up := fun _ _ _ _ _ _ => 1
   β₁Up_pos := fun _ _ _ _ _ _ => one_pos
   T₀Low := fun _ _ _ _ _ _ _ => 0
-  lpa02V := fun _ _ _ _ _ _ _ T₀ => T₀
+  splittingUpperScale := fun _ _ _ _ _ _ _ T₀ => T₀
   T₀_le_lpa02V := fun _ _ _ _ _ _ _ _ => le_rfl
   tailLow := fun _ _ _ _ _ _ => 0
   H := fun α => (α : ℝ)

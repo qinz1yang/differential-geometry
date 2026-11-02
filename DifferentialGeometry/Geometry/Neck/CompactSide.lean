@@ -23,11 +23,11 @@ open DifferentialGeometry.Topology.SphereSeparation
 universe u
 
 private theorem SpatialNeck.exists_diffeomorph_center_eq_graph
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
-    (nk : SpatialNeck g eps p) (h : Sphere 2 → ℝ) (hh : ContMDiff I2 𝓘(ℝ) ∞ h)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+    (nk : SpatialNeck g eps p) (h : Sphere 2 → ℝ) (hh : ContMDiff SphereModel 𝓘(ℝ) ∞ h)
     (hb : ∀ q, (1 / 2 : ℝ) < h q ∧ h q < 3 / 2) :
-    ∃ F : M ≃ₘ⟮I3, I3⟯ M, ∀ q : Sphere 2, F (nk.map (q, 0)) = nk.map (q, h q) := by
+    ∃ F : M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M, ∀ q : Sphere 2, F (nk.map (q, 0)) = nk.map (q, h q) := by
   classical
   obtain ⟨D, hD, K, hK, hKU, hfix, _⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_supported_diffeomorph_eq_graph_collar
@@ -56,8 +56,8 @@ private theorem SpatialNeck.exists_diffeomorph_center_eq_graph
   simpa only [zero_add, add_zero] using congrArg nk.map he
 
 private theorem SpatialNeck.isConnected_slab
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     {a b : ℝ} (ha : -eps⁻¹ < a) (hb : b < eps⁻¹) (hab : a ≤ b) :
     IsConnected (nk.map '' (univ ×ˢ Icc a b)) := by
   let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
@@ -69,12 +69,12 @@ private theorem SpatialNeck.isConnected_slab
   exact nk.domain ⟨hz.1, ha.trans_le hz.2.1, hz.2.2.trans_lt hb⟩
 
 private theorem SpatialNeck.compact_side_shrink_of_positive_graph
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p)
     (d : SphereSides (range (fun q : Sphere 2 => nk.map (q, 0))))
     (hin : ∀ q t, 0 < t → t < 2 → nk.map (q, t) ∈ d.compactSide)
-    (h : Sphere 2 → ℝ) (hh : ContMDiff I2 𝓘(ℝ) ∞ h)
+    (h : Sphere 2 → ℝ) (hh : ContMDiff SphereModel 𝓘(ℝ) ∞ h)
     (hb : ∀ q, (1 / 2 : ℝ) < h q ∧ h q < 3 / 2) :
     ∃ d' : SphereSides (range (fun q : Sphere 2 => nk.map (q, h q))),
       closure d'.compactSide ⊆ d.compactSide ∧
@@ -133,8 +133,8 @@ private theorem SpatialNeck.compact_side_shrink_of_positive_graph
   exact disjoint_compl_left.mono_right hBE
 
 private theorem SpatialNeck.local_sides_of_two
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
     let S := range (fun q : Sphere 2 => nk.map (q, 0))
     let O := nk.map '' (univ ×ˢ Ioo (-2 : ℝ) 2)
     let N := nk.map '' (univ ×ˢ Ioo (-2 : ℝ) 0)
@@ -181,8 +181,8 @@ private theorem SpatialNeck.local_sides_of_two
         linarith [hz.2.1]
 
 private theorem SpatialNeck.exists_orientation_into_compact_side
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (d : SphereSides (range (fun q : Sphere 2 => nk.map (q, 0)))) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
       ∀ q t, 0 < t → t < 2 → nk.map (q, σ * t) ∈ d.compactSide := by
@@ -228,15 +228,15 @@ theorem _root_.DifferentialGeometry.Topology.SphereSeparation.SphereSides.compac
   rfl
 
 private theorem reflection_center_range
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
     range (fun q : Sphere 2 => nk.axialReflection.map (q, 0)) =
       range (fun q : Sphere 2 => nk.map (q, 0)) := by
   simp only [SpatialNeck.axialReflection_apply, neg_zero]
 
 private theorem reflection_half_slab
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
     nk.axialReflection.map '' (univ ×ˢ Icc (-1 / 2 : ℝ) (1 / 2)) =
       nk.map '' (univ ×ˢ Icc (-1 / 2 : ℝ) (1 / 2)) := by
   ext x
@@ -251,8 +251,8 @@ private theorem exists_spatial_neck_compact_side_step_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p : M) (nk : SpatialNeck g eps p)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
           (d : SphereSides (range (fun q : Sphere 2 => nk.map (q, 0)))),
           (∀ x ∈ d.compactSide, Nonempty (SpatialNeck g eps x)) →
           ∃ p' : M, p' ∈ d.compactSide ∧ ∃ nk' : SpatialNeck g eps p',
@@ -315,8 +315,8 @@ private theorem not_infinite_uniformly_separated_in_totallyBounded
   DifferentialGeometry.Topology.not_infinite_uniformly_separated_of_totally_bounded hK hp hr hsep
 
 private theorem exists_half_slab_avoiding_sequence
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) {eps : ℝ}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ}
     (hstep : ∀ p : M, ∀ nk : SpatialNeck g eps p,
       ∀ d : SphereSides (range (fun q : Sphere 2 => nk.map (q,0))),
       (∀ x ∈ d.compactSide, Nonempty (SpatialNeck g eps x)) →
@@ -371,8 +371,8 @@ private theorem exists_half_slab_avoiding_sequence
     (hanti (Nat.succ_le_of_lt hij) (hcenter (seq j))) hj
 
 private theorem mem_slab_of_edist_lt
-    {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M)
+    {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     {eps : ℝ} {p x : M} (nk : SpatialNeck g eps p) {r b : ℝ}
     (hr : 0 < r) (hreps : r < eps⁻¹) (hb : 0 < b)
@@ -399,18 +399,18 @@ open scoped _root_.Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem not_slab_avoiding_sequence_in_compact
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    [T2Space M] (g : SmoothRiemannianMetric I3 M) {eps : ℝ} {K : Set M} (hK : IsCompact K)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} {K : Set M} (hK : IsCompact K)
     (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n)) (hp : ∀ n, p n ∈ K)
     (r : ℝ) (hr : 0 < r) (hreps : r < eps⁻¹)
     (havoid : ∀ i j : ℕ, i < j → p j ∉ (neck i).map '' (univ ×ˢ Icc (-r) r)) : False := by
-  let : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace ThreeSpace M
   let : T3Space M := inferInstance
-  let : Bundle.RiemannianBundle (fun x : M => TangentSpace I3 x) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace I3 x) :=
+  let : Bundle.RiemannianBundle (fun x : M => TangentSpace ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I3 M
+  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel M
   obtain ⟨B, hB⟩ := hK.bddAbove_image
     (Real.continuous_sqrt.comp (metricScalar_smooth g).continuous).continuousOn
   let b : ℝ := max B 1
@@ -432,8 +432,8 @@ private theorem not_slab_avoiding_sequence_in_compact
   exact not_infinite_uniformly_separated_in_totallyBounded hK.totallyBounded p hp hdelta hsep
 
 private theorem not_half_slab_avoiding_sequence_in_compact
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    [T2Space M] (g : SmoothRiemannianMetric I3 M) {eps : ℝ} {K : Set M} (hK : IsCompact K)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} {K : Set M} (hK : IsCompact K)
     (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n)) (hp : ∀ n, p n ∈ K)
     (havoid : ∀ i j : ℕ, i < j →
       p j ∉ (neck i).map '' (univ ×ˢ Icc (-1 / 2 : ℝ) (1 / 2))) : False := by
@@ -446,8 +446,8 @@ theorem exists_spatial_neck_compact_side_exclusion_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p : M) (nk : SpatialNeck g eps p)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
           (d : SphereSides (range (fun q : Sphere 2 => nk.map (q, 0)))),
           ¬ ∀ x ∈ d.compactSide, Nonempty (SpatialNeck g eps x) := by
   obtain ⟨eta, heta, hstep⟩ := exists_spatial_neck_compact_side_step_tolerance
@@ -458,8 +458,8 @@ theorem exists_spatial_neck_compact_side_exclusion_tolerance :
   exact not_half_slab_avoiding_sequence_in_compact g
     d.isCompact_closure_compactSide p neck hp havoid
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-  [T2Space M] (g : SmoothRiemannianMetric I3 M) {eps : ℝ} {K : Set M}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} {K : Set M}
   (hK : IsCompact K) (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n))
   (hp : ∀ n, p n ∈ K)
 

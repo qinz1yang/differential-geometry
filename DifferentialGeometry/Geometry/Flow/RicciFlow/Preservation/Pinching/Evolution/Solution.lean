@@ -67,7 +67,7 @@ noncomputable def ricciNormDifferentialSection
       (n := (∞ : WithTop ℕ∞)) 1 :=
   DifferentialGeometry.Geometry.Operator.duSec (I := I)
     (fun y : M =>
-      DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (S.base.metric t) y (S.ricci t y))
+      DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.base.metric t) y (S.ricci t y))
     (by
       exact DifferentialGeometry.Geometry.Curvature.smooth (I := I) (M := M)
         (S.base.metric t) (S.ricci t))
@@ -166,7 +166,7 @@ theorem pinch_quotient_evolution_of_solution_sections
     simpa [ricciNormDifferentialSection, flowG] using
       DifferentialGeometry.Geometry.Operator.duSec_realizes (I := I)
         (fun y : M =>
-          DifferentialGeometry.Geometry.Curvature.normSq02 (I := I)
+          DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I)
             ((flowG (I := I) S).metric (t : Real)) y
             (S.ricci (t : Real) y))
         (by
@@ -174,13 +174,13 @@ theorem pinch_quotient_evolution_of_solution_sections
             DifferentialGeometry.Geometry.Curvature.smooth (I := I) (M := M)
               (S.base.metric (t : Real)) (S.ricci (t : Real)))
   · intro t y
-    simp [ricciNorm, DifferentialGeometry.Geometry.Curvature.normSq02,
+    simp [ricciNorm, DifferentialGeometry.Geometry.Curvature.tensorNormSqAt,
       DifferentialGeometry.Geometry.Curvature.inner02, flowG]
   · intro t x
     have hf :
         ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
           (fun y : M =>
-            DifferentialGeometry.Geometry.Curvature.normSq02 (I := I)
+            DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I)
               ((flowG (I := I) S).metric (t : Real)) y
               (S.ricci (t : Real) y)) := by
       simpa [flowG] using

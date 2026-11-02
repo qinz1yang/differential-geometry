@@ -29,7 +29,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem exists_selected_zero_packets_with_sublevel_types
+theorem exists_selected_zeroModelFamily_with_sublevel_types
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1)
     {cap : ℝ} (hcap : 0 < cap) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ ε < cap ∧ 0 < δ' ∧ 0 < Λ' ∧
@@ -50,7 +50,7 @@ theorem exists_selected_zero_packets_with_sublevel_types
             A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
     ∀ (Λ w : ℝ), 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
     ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ i in atTop,
-      Lpa02Witness (g i) K Λ w ε e T V δ ∧
+      radialConeWitness (g i) K Λ w ε e T V δ ∧
       ∀ (ρ : X i → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
         (∀ p, ρ p ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
       ∃ (N C : X i → Type) (mN : ∀ b, MetricSpace (N b)) (_ : ∀ b, ChartedSpace E3 (N b))
@@ -72,7 +72,7 @@ theorem exists_selected_zero_packets_with_sublevel_types
         ∃ Z : ZeroModelFamily I3 (X i) (g i) ρ hρ β N C o δ ε e T V,
           (∀ c (hc : c ∈ Z.centres), ∃ t ∈ Icc T V, ∃ ht : 0 < t,
             (Z.zero c hc).radius = t * ρ c ∧
-              Lpa02WitnessAt (g i) K ε e δ c (ρ c) t (hρ c) ht) ∧
+              radialConeWitnessAt (g i) K ε e δ c (ρ c) t (hρ c) ht) ∧
           (∀ oX : ManifoldOrientation (𝓡 3) (X i) 3, ∀ c (hc : c ∈ Z.centres),
             ∀ a ∈ Icc (1 / 5 : ℝ) 2,
             CompactModelSublevel oX (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
@@ -152,7 +152,7 @@ theorem exists_selected_zero_packets_with_sublevel_types
   have instNZ_LPA02 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   obtain ⟨εa, δa, Λa, hεa, hεa4, hδa, hΛa, hAl⟩ :=
-    exists_selected_zero_packets_of_aligned_metric.{0, 0} (E := E3) (H := E3) (I := I3)
+    exists_zero_splitting_cover_of_aligned_metric.{0, 0} (E := E3) (H := E3) (I := I3)
       (finrank_euclideanSpace_fin) hβ hβone hβζ hζone
   obtain ⟨ε₄, δ₄, Λ₄, hε₄, -, hδ₄, -, h73⟩ :=
     selected_center_adapted_coordinate_of_original_buffer.{0, 0} (E := E3) (H := E3) (I := I3)
@@ -177,11 +177,11 @@ theorem exists_selected_zero_packets_with_sublevel_types
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   filter_upwards [hW] with i hi
   refine ⟨?_, ?_⟩
-  · delta Lpa02Witness
+  · delta radialConeWitness
     intro p r hr hrw
     obtain ⟨s, hsI, hs, hWs⟩ := hi p r hr hrw
     refine ⟨s, hsI, hs, ?_⟩
-    delta Lpa02WitnessAt
+    delta radialConeWitnessAt
     obtain ⟨N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o, hRCD, hCp,
       hcone, Ns, tNs, cNs, hNs, hhom, uc, hbuf, hKL, ⟨F, -, hF⟩, hball, -⟩ := hWs
     exact ⟨N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o, hRCD, hCp,
@@ -207,10 +207,10 @@ theorem exists_selected_zero_packets_with_sublevel_types
   have instConn_LPA02 : ConnectedSpace (X i) :=
     connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
   choose s hsI hs hWs using fun p => hi p (ρ p) (hρ p) (hρw p)
-  have hWAt : ∀ p, Lpa02WitnessAt (g i) K (min (min εa ε₄) (min (cap / 2) (1 / 64))) e δ p
+  have hWAt : ∀ p, radialConeWitnessAt (g i) K (min (min εa ε₄) (min (cap / 2) (1 / 64))) e δ p
       (ρ p) (s p) (hρ p) (hs p) := by
     intro p
-    delta Lpa02WitnessAt
+    delta radialConeWitnessAt
     obtain ⟨N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o, hRCD, hCp,
       hcone, Ns, tNs, cNs, hNs, hhom, uc, hbuf, hKL, ⟨F, -, hF⟩, hball, -⟩ := hWs p
     exact ⟨N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o, hRCD, hCp,
@@ -331,7 +331,7 @@ theorem exists_selected_zeroModelFamily_with_cap
             A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
     ∀ (Λ w : ℝ), 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →
     ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ i in atTop,
-      Lpa02Witness (g i) K Λ w ε e T V δ ∧
+      radialConeWitness (g i) K Λ w ε e T V δ ∧
       ∀ (ρ : X i → ℝ) (hρ : ∀ p, 0 < ρ p), Continuous ρ →
         (∀ p, ρ p ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) →
       ∃ (N C : X i → Type) (mN : ∀ b, MetricSpace (N b)) (_ : ∀ b, ChartedSpace E3 (N b))
@@ -353,7 +353,7 @@ theorem exists_selected_zeroModelFamily_with_cap
         ∃ Z : ZeroModelFamily I3 (X i) (g i) ρ hρ β N C o δ ε e T V,
           (∀ c (hc : c ∈ Z.centres), ∃ t ∈ Icc T V, ∃ ht : 0 < t,
             (Z.zero c hc).radius = t * ρ c ∧
-              Lpa02WitnessAt (g i) K ε e δ c (ρ c) t (hρ c) ht) ∧
+              radialConeWitnessAt (g i) K ε e δ c (ρ c) t (hρ c) ht) ∧
           (∀ c (hc : c ∈ Z.centres), ∀ q, dist c q ≤ 10 * (Z.zero c hc).radius →
             T / 20 ≤ (Z.zero c hc).radius / ρ q) ∧
           (∀ c (hc : c ∈ Z.centres), ∀ y ∈ ball c (400 * (Z.zero c hc).radius),
@@ -424,7 +424,7 @@ theorem exists_selected_zeroModelFamily_with_cap
               Disjoint (tsupport fun x => annularCutoff cutoffProfile ((Z.zero c hc).radial x))
                 (tsupport fun x => annularCutoff cutoffProfile ((Z.zero c' hc').radial x)) := by
   obtain ⟨ε, δ', Λ', hε, hε4, hεcap, hδ', hΛ', h⟩ :=
-    exists_selected_zero_packets_with_sublevel_types hβ hβone hβζ hζone hcap
+    exists_selected_zeroModelFamily_with_sublevel_types hβ hβone hβζ hζone hcap
   refine ⟨ε, δ', Λ', hε, hε4, hεcap, hδ', hΛ', ?_⟩
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder Λ w hΛ hw hwc
   obtain ⟨V, hTV, δ, hδ0, hδδ', h⟩ := h T hT hTΛ e he he1 X g hmetric α hα hstand K hK A hA hder Λ w

@@ -446,7 +446,7 @@ private theorem sym_grid_of_conn
     hCL g₀ g_bg hfix g₁ T htie hδ_le hδ_nonneg hbound i hi x
   have hLG1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 0 4 i
-        (deTurckLieConnectionDifferenceDerivativeLoweredG1 (I := I) (M := M) g₀ T g₁ g_bg)).toSection x) ≤
+        (deTurckLieConnectionDifferenceDerivativeLoweredLinearized (I := I) (M := M) g₀ T g₁ g_bg)).toSection x) ≤
       2 * (CL i * W) + 2 * (CLT i * W) := by
     refine
       (DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative
@@ -457,19 +457,19 @@ private theorem sym_grid_of_conn
   have hperm : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 0 4 i
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-          (deTurckLieConnectionDifferenceDerivativeLoweredG1 (I := I) (M := M) g₀ T g₁ g_bg))).toSection x) =
+          (deTurckLieConnectionDifferenceDerivativeLoweredLinearized (I := I) (M := M) g₀ T g₁ g_bg))).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
         ((iteratedCovGrad (I := I) g₀ 0 4 i
-          (deTurckLieConnectionDifferenceDerivativeLoweredG1 (I := I) (M := M) g₀ T g₁ g_bg)).toSection x) :=
+          (deTurckLieConnectionDifferenceDerivativeLoweredLinearized (I := I) (M := M) g₀ T g₁ g_bg)).toSection x) :=
     riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
       (I := I) (M := M) g₀ (Equiv.swap (0 : Fin 4) 1)
-      (deTurckLieConnectionDifferenceDerivativeLoweredG1 (I := I) (M := M) g₀ T g₁ g_bg) i x
+      (deTurckLieConnectionDifferenceDerivativeLoweredLinearized (I := I) (M := M) g₀ T g₁ g_bg) i x
   refine
     (DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative
       (I := I) (M := M) g₀ 0 4 i
     (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-      (deTurckLieConnectionDifferenceDerivativeLoweredG1 (I := I) (M := M) g₀ T g₁ g_bg))
-    (deTurckLieConnectionDifferenceDerivativeLoweredG1 (I := I) (M := M) g₀ T g₁ g_bg) x).trans ?_
+      (deTurckLieConnectionDifferenceDerivativeLoweredLinearized (I := I) (M := M) g₀ T g₁ g_bg))
+    (deTurckLieConnectionDifferenceDerivativeLoweredLinearized (I := I) (M := M) g₀ T g₁ g_bg) x).trans ?_
   rw [hperm]
   linarith only [hLG1]
 

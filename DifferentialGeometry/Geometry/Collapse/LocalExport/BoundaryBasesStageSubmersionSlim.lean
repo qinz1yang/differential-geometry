@@ -32,13 +32,13 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem slim_plateau_cutoff (j : S.SlimIdx) {q' : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
@@ -81,7 +81,7 @@ theorem slim_stage_tube (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   exact C.stage_tube 2 hcore C.chain_c_one_nonneg hN.2.2.2.2.2.2.2.2.2.2.1 hyv
 
 theorem slimKappa_stageProj (j : S.SlimIdx)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.slimKappa j ((actualSlots S).stageProj 2 y) = S.slimKappa j y := by
   unfold BoundarySupplyCore.slimKappa
   simp only [smul_apply, ContinuousLinearMap.comp_apply]
@@ -218,6 +218,6 @@ theorem stageMap_slimKappa_surjective_mfderiv (j : S.SlimIdx) {q : W.pieceInteri
       (fun p => S.slimKappa j (C.toChain.stageMap 2 p)) q.val) :=
   C.stage_submersion_slim j hq hη
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

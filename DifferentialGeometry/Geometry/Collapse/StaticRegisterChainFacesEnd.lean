@@ -19,7 +19,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -27,27 +27,27 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
 
 theorem edgeEnd_frontier
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (c : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (c : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).Base)
-    (hc : c ∈ frontier (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (hc : c ∈ frontier (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase) :
     (TopologicalSpace.Opens.inclusion (S.edgeBaseOpen_le B hT hεr) c :
-      S.chain.toGaf02ChainE.edgeBaseOpens) ∈
+      S.chain.toStageChainWithPlanes.edgeBaseOpens) ∈
         frontier (S.chain.edgeC2 (S.goodCut B hT hεr).K₃) := by
-  let j : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  let j : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).Base →
-      S.chain.toGaf02ChainE.edgeBaseOpens :=
+      S.chain.toStageChainWithPlanes.edgeBaseOpens :=
     TopologicalSpace.Opens.inclusion (S.edgeBaseOpen_le B hT hεr)
   have hjo : Topology.IsOpenEmbedding j :=
     TopologicalSpace.Opens.isOpenEmbedding_of_le (S.edgeBaseOpen_le B hT hεr)
-  have hcb : j '' (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  have hcb : j '' (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase =
       S.chain.edgeC2 (S.goodCut B hT hεr).K₃ := by
     ext cc
@@ -62,17 +62,17 @@ theorem edgeEnd_frontier
       obtain ⟨b, hb, hbq⟩ := h
       exact ⟨⟨b, (S.closedStagesAt B hT hεr A zero).cut.C₂_sub hb⟩, hb,
         Subtype.ext (Subtype.ext hbq)⟩
-  have hcl : IsClosed (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  have hcl : IsClosed (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase := F.cbase_compact.isClosed
-  have hjcl : IsClosed (j '' (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+  have hjcl : IsClosed (j '' (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase) :=
     (F.cbase_compact.image hjo.continuous).isClosed
   rw [← hcb]
   exact (frontier_image_openEmbedding hjo hcl hjcl (a := c)).2 hc
 
 variable {S B hT hεr} in
-theorem edge_hcpt (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
-    IsCompact (S.chain.edgeM2 (S.goodCut B hT hεr).K₃ ∩
+theorem edge_hcpt (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr)) :
+    IsCompact (S.chain.edgeCarrier (S.goodCut B hT hεr).K₃ ∩
       Subtype.val '' {x : S.chain.edgeSource | S.chain.edgeHeight x ≤
         4 * R.later.excl.Δ}) := by
   have h := Htail.edge_compact
@@ -86,24 +86,24 @@ theorem edge_hcpt (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
       (S.goodCut B hT hεr).K₃ hyE
     exact ⟨hyE.1, ⟨y, hysrc⟩, hyT, rfl⟩
 
-theorem edgeEnd_cases (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
+theorem edgeEnd_cases (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (F : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (c : (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (c : (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).Base)
-    (hc : c ∈ frontier (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
+    (hc : c ∈ frontier (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut F).cbase) :
-    (∃ k : S.ZeroIdx74, ∀ y : M.X, S.chain.toGaf02ChainE.cutQ 1 y =
+    (∃ k : S.ZeroCentreIndex, ∀ y : M.X, S.chain.toStageChainWithPlanes.cutQ 1 y =
         (S.closedStagesAt B hT hεr A zero).ιedge c.1 →
       S.toE.toRowsSource.height y ≤
         (S.closedStagesAt B hT hεr A zero).A.edge.level →
-      y ∈ frontier (S.zeroDom74 k) ∧
+      y ∈ frontier (S.zeroDomain k) ∧
         S.chain.slimMap y ∉ (S.goodCut B hT hεr).K₃.carrier) ∨
     (∃ (k : Fin (S.chain.slimD₃ hεr).m) (b : Bool),
       (S.chain.slimD₃ hεr).arc k (iccEnd b) ∈ Subtype.val '' interior
         (Subtype.val ⁻¹' S.chain.slimC3 : Set S.chain.slimBs) ∧
-      ∀ y : M.X, S.chain.toGaf02ChainE.cutQ 1 y =
+      ∀ y : M.X, S.chain.toStageChainWithPlanes.cutQ 1 y =
           (S.closedStagesAt B hT hεr A zero).ιedge c.1 →
         S.toE.toRowsSource.height y ≤
           (S.closedStagesAt B hT hεr A zero).A.edge.level →
@@ -123,7 +123,7 @@ theorem edgeEnd_cases (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
     hE.2.2.2.2.2.2.2.2 (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃ hD hKs hKF hDreg
     hdD hcpt hc₀
-  have hconv : ∀ y : M.X, S.chain.toGaf02ChainE.cutQ 1 y =
+  have hconv : ∀ y : M.X, S.chain.toStageChainWithPlanes.cutQ 1 y =
         (S.closedStagesAt B hT hεr A zero).ιedge c.1 →
       S.toE.toRowsSource.height y ≤
         (S.closedStagesAt B hT hεr A zero).A.edge.level →
@@ -139,13 +139,13 @@ theorem edgeEnd_cases (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
       rw [S.height_eq, ClosedStaticRegister.edgeLevel] at h1
       exact h1
     have hcB : (c.1 : S.chain.toChain.finalBase 1) ∈
-        S.chain.toGaf02ChainE.edgeBaseOpens := S.edgeBaseOpen_le B hT hεr c.2
-    have hR : S.chain.toGaf02ChainE.cutQ 1 y ∈
+        S.chain.toStageChainWithPlanes.edgeBaseOpens := S.edgeBaseOpen_le B hT hεr c.2
+    have hR : S.chain.toStageChainWithPlanes.cutQ 1 y ∈
         edgeRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections := by
       rw [hq]
       exact hcB
     have hysrc : y ∈ S.chain.edgeSource :=
-      S.chain.toGaf02ChainE.mem_edgeSource R.two_le_Δ hR hyT
+      S.chain.toStageChainWithPlanes.mem_edgeSource R.two_le_Δ hR hyT
     refine ⟨hysrc, ?_, hyT⟩
     apply Subtype.ext
     apply Subtype.ext
@@ -168,6 +168,6 @@ theorem edgeEnd_cases (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

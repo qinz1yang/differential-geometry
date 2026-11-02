@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersionHC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaHCAT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaComparison
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

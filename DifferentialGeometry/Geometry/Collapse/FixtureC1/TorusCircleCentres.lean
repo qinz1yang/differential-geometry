@@ -15,7 +15,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
 def torNode (R : ℝ) (a b : ℤ) : E3 :=
   WithLp.toLp 2 fun i : Fin 3 => if i = 0 then R * a else if i = 1 then R * b else 0
@@ -73,7 +73,7 @@ def toFlatTorusPeriods (Λ : TorusPeriods) :
   L := Λ.L
   pos := Λ.pos
   X := Tor Λ
-  metric := torMS Λ
+  metric := torusMetricSpace Λ
   π := torPi Λ
   surj := torPi_surjective Λ
   period := by
@@ -98,8 +98,8 @@ def toFlatTorusPeriods (Λ : TorusPeriods) :
     intro n
     exact h n.toInts
 
-theorem torMS_dist_eq (Λ : TorusPeriods) (x y : Tor Λ) :
-    @Dist.dist (Tor Λ) (torMS Λ).toDist x y = dist x y := rfl
+theorem torusMetricSpace_dist_eq (Λ : TorusPeriods) (x y : Tor Λ) :
+    @Dist.dist (Tor Λ) (torusMetricSpace Λ).toDist x y = dist x y := rfl
 
 include hL0 hL1 in
 theorem torPi_node_shift (a b k₀ k₁ : ℤ) :
@@ -128,7 +128,7 @@ theorem torCentres_cover (hR : 0 < R) (hN : 0 < N) (hL2 : Λ.L 2 ≤ R / 2)
       DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
     rw [torCentres_eq_image Λ R N] at h
     obtain ⟨j, hj, hd⟩ := h p
-    exact ⟨j, hj, by rwa [torMS_dist_eq] at hd⟩
+    exact ⟨j, hj, by rwa [torusMetricSpace_dist_eq] at hd⟩
   exact (fun _ : 0 < N => hres) hN
 
 include hL0 hL1 in
@@ -139,7 +139,7 @@ theorem torCentres_sep (hR : 0 < R) {a b a' b' : ℤ} (ha : a ∈ Ico (0 : ℤ) 
   have h := DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep (toFlatTorusPeriods Λ)
     hR N hL0 hL1 ha hb ha' hb' hne
   dsimp only [toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
-  rw [torMS_dist_eq, torMS_dist_eq] at h
+  rw [torusMetricSpace_dist_eq, torusMetricSpace_dist_eq] at h
   rw [← flatTorus_torNode_eq R a b, ← flatTorus_torNode_eq R a' b']
   exact h
 

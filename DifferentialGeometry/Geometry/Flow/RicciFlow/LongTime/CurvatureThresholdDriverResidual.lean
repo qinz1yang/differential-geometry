@@ -133,7 +133,7 @@ def ThresholdDriverResidualEstimateWithCurvatureLowerBound {P : OrientedThreeSta
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE3 K σ y qK T₀K recordsK ∧
+          pointwiseCapWindowAvoidanceResidual K σ y qK T₀K recordsK ∧
           (∀ n, T₀K n ≤ max 1 (T₀ n / c n)) ∧
           (∀ n, (K n).EventSlabsDerivative Ctime (Q n) (Fin.last (K n).eventCount)) ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -318,7 +318,7 @@ def TimeDerivativeThresholdDriverResidualEstimateWithCurvatureLowerBound {P : Or
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE3 K σ y qK T₀K recordsK ∧
+          pointwiseCapWindowAvoidanceResidual K σ y qK T₀K recordsK ∧
           (∀ n, T₀K n ≤ max 1 (T₀ n / c n)) ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
             (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -467,7 +467,7 @@ theorem driverResidualEstimateWithCurvatureLowerBound_of_thresholdDriverResidual
       (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
   have hhalf := ObservedHistory.hhalf_of_room_one σ Tn R L hRpos hroom
   have hT₀X' : ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2 :=
-    Filter.Eventually.of_forall (hT0X_of_contract (fun n => hc n) hRpos hlate hclock h1
+    Filter.Eventually.of_forall (threshold_le_slabTime_sub_oneHundredthSq (fun n => hc n) hRpos hlate hclock h1
       hroom hT₀X)
   obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail (K := K) (σ := σ) (yK := y) (R := R)
     (Ctime := Ctime) (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) (qK := qK) (T₀K := T₀K)
@@ -486,7 +486,7 @@ theorem timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_threshold
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (ha₀ : 0 < a₀) (hC2 : 0 ≤ C2)
     (h : TimeDerivativeThresholdDriverResidualEstimateWithCurvatureLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvResE_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    timeDerivativeDriverResidualEstimateWithCurvatureLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -566,7 +566,7 @@ theorem timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_threshold
       (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
   have hhalf := ObservedHistory.hhalf_of_room_one σ Tn R L hRpos hroom
   have hT₀X' : ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2 :=
-    Filter.Eventually.of_forall (hT0X_of_contract (fun n => hc n) hRpos hlate hclock h1
+    Filter.Eventually.of_forall (threshold_le_slabTime_sub_oneHundredthSq (fun n => hc n) hRpos hlate hclock h1
       hroom hT₀X)
   obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail (K := K) (σ := σ) (yK := y) (R := R)
     (Ctime := Ctime) (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) (qK := qK) (T₀K := T₀K)
@@ -852,7 +852,7 @@ theorem driverResidualData_of_timeDerivativeThresholdDriverResidualEstimateWithC
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  @hDrvJ_of_drvRes_DT_Cg.{u} Cg hCg P g F q ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt
+  @exists_cutoffRecords_and_forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound.{u} Cg hCg P g F q ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt
     hε hεX hεN hεle hC2 hanti hder hfresh records hfine
     (@timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_thresholdDriverResidualEstimate.{u} P g F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀
       hder hanti ha₀ hC2 hres)
@@ -938,7 +938,7 @@ theorem depthExtendable_of_timeDerivativeThresholdDriverResidualEstimateWithCurv
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  hDext_of_drvRes_DT_Cg hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+  forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
     (timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_thresholdDriverResidualEstimate hder hanti ha₀ hC2 hres)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

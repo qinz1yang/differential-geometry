@@ -37,7 +37,7 @@ theorem exists_uniform_disjoint_spherical_region_with_exterior_alternatives_of_c
             frontier W = ⋃ i ∈ b, range (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
             (∀ x ∈ frontier W, 2 * B < metricScalarAt L.metric x) ∧
             (∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * B < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * B) ∧
@@ -122,7 +122,7 @@ theorem exists_uniform_disjoint_spherical_region_with_exterior_alternatives :
             frontier W = ⋃ i ∈ b, range (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
             (∀ x ∈ frontier W, 2 * B < metricScalarAt L.metric x) ∧
             (∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * B < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * B) ∧
@@ -173,7 +173,7 @@ theorem exists_uniform_disjoint_spherical_region_on_component_with_exterior_alte
         ∀ (A B : ℝ) (y : G.terminalRegularOpen),
           q < B → (2 * C2) * A ≤ B → metricScalarAt L.metric y ≤ B →
           ¬ IsCompact (connectedComponent y) →
-          let U := connectedComponentOpen (I := I3) y
+          let U := connectedComponentOpen (I := ThreeSpaceModel) y
           ∃ (ι : Type u) (_ : Finite ι) (_ : Nonempty ι)
             (v : ι → U) (neck : ∀ i, SpatialNeck (L.metric.restrictOpen U) δ (v i))
             (level : ι → ℝ) (W : Set U),
@@ -320,7 +320,7 @@ theorem exists_uniform_disjoint_spherical_region_on_component_with_exterior_alte
         ∀ (L : G.TerminalLimitMetric) (A B : ℝ) (y : G.terminalRegularOpen),
           q < B → C * A ≤ B → metricScalarAt L.metric y ≤ B →
           ¬ IsCompact (connectedComponent y) →
-          let U := connectedComponentOpen (I := I3) y
+          let U := connectedComponentOpen (I := ThreeSpaceModel) y
           ∃ (ι : Type u) (_ : Finite ι) (_ : Nonempty ι)
             (v : ι → U) (neck : ∀ i, SpatialNeck (L.metric.restrictOpen U) δ (v i))
             (level : ι → ℝ) (W : Set U),

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgerySepEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticSG
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandNK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticIdentification
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandEstimates
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

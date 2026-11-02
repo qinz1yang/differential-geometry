@@ -22,19 +22,19 @@ open DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 def p6Ctime (Γ : ClosedBirthConstants) : ℝ≥0 :=
-  max Γ.Ctime (C1P6.{u} p6X1std.{u} Γ).toNNReal
+  max Γ.Ctime (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ).toNNReal
 
 theorem Ctime_le_p6Ctime (Γ : ClosedBirthConstants) :
     Γ.Ctime ≤ p6Ctime.{u} Γ :=
   le_max_left _ _
 
-theorem C1P6time_le_p6Ctime (Γ : ClosedBirthConstants) :
-    (C1P6.{u} p6X1std.{u} Γ).toNNReal ≤ p6Ctime.{u} Γ :=
+theorem firstClosedTermTime_le_twoLevelTimeBound (Γ : ClosedBirthConstants) :
+    (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ).toNNReal ≤ p6Ctime.{u} Γ :=
   le_max_right _ _
 
 theorem toNNReal_le_p6Ctime (Γ : ClosedBirthConstants) {x : ℝ}
-    (hx : x ≤ C1P6.{u} p6X1std.{u} Γ) : x.toNNReal ≤ p6Ctime.{u} Γ :=
-  (Real.toNNReal_le_toNNReal hx).trans (C1P6time_le_p6Ctime Γ)
+    (hx : x ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) : x.toNNReal ≤ p6Ctime.{u} Γ :=
+  (Real.toNNReal_le_toNNReal hx).trans (firstClosedTermTime_le_twoLevelTimeBound Γ)
 
 theorem coarseTime_le_p6Ctime (Γ : ClosedBirthConstants) :
     (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ p6Ctime.{u} Γ :=
@@ -46,19 +46,19 @@ theorem p6Ctime_bounds (Γ : ClosedBirthConstants) :
   ⟨Ctime_le_p6Ctime Γ, coarseTime_le_p6Ctime Γ⟩
 
 theorem p6BadC_le (Γ : ClosedBirthConstants) :
-    p6BadC.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ := by
-  have h := (two_mul_bad_le_p6X1std.{u} Γ).trans (X_le p6X1std.{u} Γ)
+    p6BadC.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ := by
+  have h := (two_mul_max_jointCeiling_add_sqrt_le_firstStandardAdditionalCeiling.{u} Γ).trans (X_le firstStandardAdditionalCeiling.{u} Γ)
   have hs := Real.sqrt_nonneg (p6BadC.{u} Γ)
   have hm : p6BadC.{u} Γ ≤ max (p6BadC.{u} Γ) 9 := le_max_left _ _
   have h9 : (9 : ℝ) ≤ max (p6BadC.{u} Γ) 9 := le_max_right _ _
   linarith
 
 theorem one_le_p6BadC (Γ : ClosedBirthConstants) : 1 ≤ p6BadC.{u} Γ :=
-  (one_le_first_ceiling.{u} Γ).trans (C1ceil_le_p6BadC Γ)
+  (one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ)
 
 theorem badPointConstant_le_two_level_C2_standard (Γ : ClosedBirthConstants) :
-    p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ := by
-  have h := (mul1200k_bad_le_p6X2std.{u} Γ).trans (additional_term_le_second_closed_term_ceiling p6X2std.{u} Γ)
+    p6BadC.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
+  have h := (jointCeiling_mul_le_secondStandardAdditionalCeiling.{u} Γ).trans (additional_term_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ)
   have h1 := one_le_p6BadC.{u} Γ
   linarith
 
@@ -71,24 +71,24 @@ theorem coarseFineTime_le_p6Ctime (Γ : ClosedBirthConstants) :
   toNNReal_le_p6Ctime Γ ((coarseFine_le_p6BadC Γ).trans (p6BadC_le Γ))
 
 theorem hdomF_twoLevel (Γ : ClosedBirthConstants) :
-    p6BadC.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ ∧
+    p6BadC.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      p6BadC.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ∧
       (p6CoarseC.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ p6Ctime.{u} Γ :=
   ⟨p6BadC_le Γ, badPointConstant_le_two_level_C2_standard Γ, coarseFineTime_le_p6Ctime Γ⟩
 
 theorem hdomF_twoLevel_of_le (Γ : ClosedBirthConstants) {Ctime Ctime₁ : ℝ≥0}
     (hCt : p6Ctime.{u} Γ ≤ Ctime) (hCt₁ : Ctime₁ ≤ (p6BadC.{u} Γ).toNNReal) :
-    p6BadC.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ ∧ Ctime₁ ≤ Ctime :=
+    p6BadC.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      p6BadC.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ∧ Ctime₁ ≤ Ctime :=
   ⟨p6BadC_le Γ, badPointConstant_le_two_level_C2_standard Γ,
     hCt₁.trans ((badTime_le_p6Ctime Γ).trans hCt)⟩
 
 theorem hdomL_bad (Γ : ClosedBirthConstants) :
     2 * (max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ)) ≤
-        C1P6.{u} p6X1std.{u} Γ ∧
-      1200000 * p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ :=
-  ⟨(two_mul_bad_le_p6X1std.{u} Γ).trans (X_le p6X1std.{u} Γ),
-    (mul1200k_bad_le_p6X2std.{u} Γ).trans (additional_term_le_second_closed_term_ceiling p6X2std.{u} Γ)⟩
+        firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      1200000 * p6BadC.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
+  ⟨(two_mul_max_jointCeiling_add_sqrt_le_firstStandardAdditionalCeiling.{u} Γ).trans (X_le firstStandardAdditionalCeiling.{u} Γ),
+    (jointCeiling_mul_le_secondStandardAdditionalCeiling.{u} Γ).trans (additional_term_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime
 
@@ -118,8 +118,8 @@ theorem outerTwoLevel :
       (∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).delta t ∧
         q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).neckRadius t) →
       ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
-      C1 = DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ →
-      C2 = DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ →
+      C1 = DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Γ.Ctime ≤ Ctime → (DifferentialGeometry.RicciFlow.LongTime.p6CoarseC.{u} ε).toNNReal ≤ Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -374,8 +374,8 @@ theorem outerTwoLevel :
   obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth.{u} hs hW
   obtain ⟨-, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
   obtain ⟨hanti, hcan, -, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
-    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ) hCt
+    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ) hCt
   exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
     hgap hrest

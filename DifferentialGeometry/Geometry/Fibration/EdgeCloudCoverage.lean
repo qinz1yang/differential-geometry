@@ -155,7 +155,7 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
 theorem localization (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset) {p q : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hηp : |L.edge.coord j.1 p| ≤ 7 * Δ)
     (htp : cgpHeight L p ≤ 8 * Δ) {R : ℝ} (hR0 : 0 ≤ R) (hR : R < 1 / 100)
-    (hpq : dist (cgpProjMap L Z (cgpQ2Tags L Z) q) (cgpProjMap L Z (cgpQ2Tags L Z) p) ≤
+    (hpq : dist (cgpProjMap L Z (cgpEdgeProjectionTags L Z) q) (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) ≤
       R * ρ j.1) :
     q ∈ ball j.1 (100 * Δ * ρ j.1) ∧
       |L.edge.coord j.1 q - L.edge.coord j.1 p| < Δ / 10 ∧ |L.edge.coord j.1 q| < 8 * Δ := by
@@ -168,7 +168,7 @@ theorem localization (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset) {p q 
   have he'0 : 0 < e' := by rw [he'def]; linarith
   have he'R : R < e' := by rw [he'def]; linarith
   have he'1 : e' < 1 / 100 := by rw [he'def]; linarith
-  have hblk := dist_block_le_projMap L Z (edge_mem_cgpQ2Tags L Z j) q p
+  have hblk := dist_block_le_projMap L Z (edge_marker_mem_cgpEdgeProjectionTags L Z j) q p
   have hblk' : dist (WithLp.toLp 2 ((ρ j.1 * L.edge.cutoff j.1 q) •
       planeAxis (L.edge.coord j.1 q), ρ j.1 * L.edge.cutoff j.1 q))
       (WithLp.toLp 2 ((ρ j.1 * 1) • planeAxis (L.edge.coord j.1 p), ρ j.1 * 1)) <
@@ -199,33 +199,33 @@ theorem localization (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset) {p q 
 
 theorem blockAxisCoord_projMap (j : L.edge.finite_centres.toFinset) {q : X}
     (hq : L.edge.cutoff j.1 q = 1) :
-    blockAxisCoord (cgpEdgeBlockTag L Z j) (cgpProjMap L Z (cgpQ2Tags L Z) q) =
+    blockAxisCoord (cgpEdgeBlockTag L Z j) (cgpProjMap L Z (cgpEdgeProjectionTags L Z) q) =
       ρ j.1 * L.edge.coord j.1 q := by
   apply blockAxisCoord_axis _ _ (m := ρ j.1 * 1)
-  rw [cgpProjMap_apply_of_mem L Z (a := cgpEdgeBlockTag L Z j) (edge_mem_cgpQ2Tags L Z j) q]
+  rw [cgpProjMap_apply_of_mem L Z (a := cgpEdgeBlockTag L Z j) (edge_marker_mem_cgpEdgeProjectionTags L Z j) q]
   change WithLp.toLp 2 ((ρ j.1 * L.edge.cutoff j.1 q) • planeAxis (L.edge.coord j.1 q),
     ρ j.1 * L.edge.cutoff j.1 q) = _
   rw [hq, mul_one, ← map_smul, smul_eq_mul]
 
 theorem closed_test (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
-    (Φ : ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²)) (hsm : ContDiff ℝ 2 Φ)
+    (Φ : ℝ → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) (hsm : ContDiff ℝ 2 Φ)
     (hown : ∀ a, Φ a (cgpEdgeBlockTag L Z j) = WithLp.toLp 2 (planeAxis a, 1)) {Cd eg : ℝ}
     (hCd : 0 ≤ Cd) (heg : 0 ≤ eg) (hD2 : ∀ a, ‖iteratedFDeriv ℝ 2 Φ a‖ ≤ Cd)
     (hEG : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |L.edge.coord j.1 x| ≤ 8 * Δ →
       cgpHeight L x ≤ 8 * Δ →
-      ‖(ρ j.1)⁻¹ • cgpProjMap L Z (cgpQ2Tags L Z) x - Φ (L.edge.coord j.1 x)‖ < eg)
+      ‖(ρ j.1)⁻¹ • cgpProjMap L Z (cgpEdgeProjectionTags L Z) x - Φ (L.edge.coord j.1 x)‖ < eg)
     (hsec : ∀ u : ℝ, |u| < 17 / 2 * Δ → ∃ q : X, L.edge.coord j.1 q = u ∧
       cgpHeight L q < Δ / 100 ∧ dist q j.1 < 10 * Δ * ρ j.1)
     {p : X} (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hηp : |L.edge.coord j.1 p| ≤ 7 * Δ)
     (htp : cgpHeight L p ≤ 7 * Δ) {R r : ℝ} (hR : R < 1 / 100) (hr : 0 < r)
     (hrR : r ≤ R * ρ j.1) :
-    hausdorffEDist (cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8 ∩
-        closedBall (cgpProjMap L Z (cgpQ2Tags L Z) p) r)
-      ((AffineSubspace.mk' (cgpProjMap L Z (cgpQ2Tags L Z) p)
+    hausdorffEDist (cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 8 ∩
+        closedBall (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) r)
+      ((AffineSubspace.mk' (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p)
           (LinearMap.range (fderiv ℝ Φ (L.edge.coord j.1 p) :
-            ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag L Z => ℝ²))) :
-          Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) ∩
-        closedBall (cgpProjMap L Z (cgpQ2Tags L Z) p) r) ≤
+            ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) :
+          Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
+        closedBall (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) r) ≤
       ENNReal.ofReal (3 * (2 * (ρ j.1 * eg) + Cd / ρ j.1 * r ^ 2 / 2)) := by
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hrj := hρ j.1
@@ -236,20 +236,20 @@ theorem closed_test (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
     linarith
   have hcutp : L.edge.cutoff j.1 p = 1 :=
     L.edge.cutoff_eq_one_of_le hΔ0 hj hp (by linarith) (show cgpHeight L p ≤ 8 * Δ by linarith)
-  have hp8 : p ∈ fc27EdgeSet L 8 := ⟨j, hp, by linarith, by linarith⟩
+  have hp8 : p ∈ edgeCloudSet L 8 := ⟨j, hp, by linarith, by linarith⟩
   have hPx := blockAxisCoord_projMap L Z j hcutp
   have hPΦ : ∀ u : ℝ, blockAxisCoord (cgpEdgeBlockTag L Z j)
       ((fun u : ℝ => ρ j.1 • Φ ((ρ j.1)⁻¹ • u)) u) = u := fun u => by
     change blockAxisCoord (cgpEdgeBlockTag L Z j) (ρ j.1 • Φ ((ρ j.1)⁻¹ • u)) = u
     rw [map_smul, blockAxisCoord_axis _ _ (hown _), smul_eq_mul, smul_eq_mul, ← mul_assoc,
       mul_inv_cancel₀ hrj.ne', one_mul]
-  have hHD := hausdorffDist_coordinate_graph_coverage_le (cgpProjMap L Z (cgpQ2Tags L Z))
+  have hHD := hausdorffDist_coordinate_graph_coverage_le (cgpProjMap L Z (cgpEdgeProjectionTags L Z))
     (fun q => ρ j.1 * L.edge.coord j.1 q)
     {q : X | q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |L.edge.coord j.1 q| ≤ 8 * Δ ∧
       cgpHeight L q ≤ 8 * Δ}
     (fun u : ℝ => ρ j.1 • Φ ((ρ j.1)⁻¹ • u)) (blockAxisCoord (cgpEdgeBlockTag L Z j))
-    (norm_blockAxisCoord_le _) hPΦ (cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8)
-    (cgpProjMap L Z (cgpQ2Tags L Z) p) ⟨p, hp8, rfl⟩ hr (div_nonneg hCd hrj.le)
+    (norm_blockAxisCoord_le _) hPΦ (cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 8)
+    (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) ⟨p, hp8, rfl⟩ hr (div_nonneg hCd hrj.le)
     (mul_nonneg hrj.le heg)
     (fun u _ => (contDiff_physGraph hsm (ρ j.1)).contDiffAt)
     (fun u _ => by
@@ -267,11 +267,11 @@ theorem closed_test (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
     (fun q hq => by
       obtain ⟨hq100, hqη, htq⟩ := hq
       have h := hEG q hq100 hqη htq
-      change dist (cgpProjMap L Z (cgpQ2Tags L Z) q)
+      change dist (cgpProjMap L Z (cgpEdgeProjectionTags L Z) q)
         (ρ j.1 • Φ ((ρ j.1)⁻¹ • (ρ j.1 * L.edge.coord j.1 q))) ≤ ρ j.1 * eg
       rw [smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hrj.ne', one_mul, dist_eq_norm]
-      have he : cgpProjMap L Z (cgpQ2Tags L Z) q - ρ j.1 • Φ (L.edge.coord j.1 q) =
-          ρ j.1 • ((ρ j.1)⁻¹ • cgpProjMap L Z (cgpQ2Tags L Z) q - Φ (L.edge.coord j.1 q)) := by
+      have he : cgpProjMap L Z (cgpEdgeProjectionTags L Z) q - ρ j.1 • Φ (L.edge.coord j.1 q) =
+          ρ j.1 • ((ρ j.1)⁻¹ • cgpProjMap L Z (cgpEdgeProjectionTags L Z) q - Φ (L.edge.coord j.1 q)) := by
         rw [smul_sub, smul_smul, mul_inv_cancel₀ hrj.ne', one_smul]
       rw [he, norm_smul, Real.norm_eq_abs, abs_of_pos hrj]
       exact mul_le_mul_of_nonneg_left h.le hrj.le)
@@ -308,33 +308,33 @@ theorem coverage_point (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {Γ Sg eg Cd : ℝ} (hΓ : 0 < Γ) (hS : 0 < Sg)
     (hSΓ : Sg < Γ / 200) (hCd : 0 < Cd) (hSC : Cd * Sg < Γ ^ 3 / 100) (heg : 0 ≤ eg)
     (hegΓ : eg < Γ * Sg / 100) (j : L.edge.finite_centres.toFinset)
-    (Φ : ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²)) (hsm : ContDiff ℝ 2 Φ)
+    (Φ : ℝ → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) (hsm : ContDiff ℝ 2 Φ)
     (hown : ∀ a, Φ a (cgpEdgeBlockTag L Z j) = WithLp.toLp 2 (planeAxis a, 1))
     (hD2 : ∀ a, ‖iteratedFDeriv ℝ 2 Φ a‖ ≤ Cd)
     (hEG : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |L.edge.coord j.1 x| ≤ 8 * Δ →
       cgpHeight L x ≤ 8 * Δ →
-      ‖(ρ j.1)⁻¹ • cgpProjMap L Z (cgpQ2Tags L Z) x - Φ (L.edge.coord j.1 x)‖ < eg)
+      ‖(ρ j.1)⁻¹ • cgpProjMap L Z (cgpEdgeProjectionTags L Z) x - Φ (L.edge.coord j.1 x)‖ < eg)
     (hsec : ∀ u : ℝ, |u| < 17 / 2 * Δ → ∃ q : X, L.edge.coord j.1 q = u ∧
       cgpHeight L q < Δ / 100 ∧ dist q j.1 < 10 * Δ * ρ j.1)
     {p : X} (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hηp : |L.edge.coord j.1 p| ≤ 7 * Δ)
     (htp : cgpHeight L p ≤ 7 * Δ) {p' : X}
-    (hp' : cgpProjMap L Z (cgpQ2Tags L Z) p' = cgpProjMap L Z (cgpQ2Tags L Z) p) :
-    hausdorffEDist (cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8 ∩
-        ball (cgpProjMap L Z (cgpQ2Tags L Z) p) (Sg * ρ p' / Γ))
-      ((AffineSubspace.mk' (cgpProjMap L Z (cgpQ2Tags L Z) p)
+    (hp' : cgpProjMap L Z (cgpEdgeProjectionTags L Z) p' = cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) :
+    hausdorffEDist (cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 8 ∩
+        ball (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) (Sg * ρ p' / Γ))
+      ((AffineSubspace.mk' (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p)
           (LinearMap.range (fderiv ℝ Φ (L.edge.coord j.1 p) :
-            ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag L Z => ℝ²))) :
-          Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) ∩
-        ball (cgpProjMap L Z (cgpQ2Tags L Z) p) (Sg * ρ p' / Γ)) ≤
+            ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) :
+          Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
+        ball (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) (Sg * ρ p' / Γ)) ≤
       ENNReal.ofReal (Γ * (Sg * ρ p')) := by
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hrj := hρ j.1
   have hΔ0 : 0 < Δ := by linarith
   have hcutp : L.edge.cutoff j.1 p = 1 :=
     L.edge.cutoff_eq_one_of_le hΔ0 hj hp (by linarith) (show cgpHeight L p ≤ 8 * Δ by linarith)
-  have hp8 : p ∈ fc27EdgeSet L 8 := ⟨j, hp, by linarith, by linarith⟩
-  have hmk : 0 < cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpQ2Tags L Z) p') := by
-    rw [hp', cgpMarker_projMap L Z (edge_mem_cgpQ2Tags L Z j)]
+  have hp8 : p ∈ edgeCloudSet L 8 := ⟨j, hp, by linarith, by linarith⟩
+  have hmk : 0 < cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p') := by
+    rw [hp', cgpMarker_projMap L Z (edge_marker_mem_cgpEdgeProjectionTags L Z j)]
     have hblk : cgpMarker L Z (.inr (.inr j)) (cgpGlobalMap L Z p) =
         ρ j.1 * L.edge.cutoff j.1 p := (cgpGlobalMap_edgeBlock L Z j p).2
     rw [hblk, hcutp, mul_one]
@@ -360,7 +360,7 @@ theorem coverage_point (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     have : 0 < rh := by linarith
     positivity
   rw [hRmax]
-  refine le_trans (hausdorffEDist_ball_le_of_closedBall (x := cgpProjMap L Z (cgpQ2Tags L Z) p)
+  refine le_trans (hausdorffEDist_ball_le_of_closedBall (x := cgpProjMap L Z (cgpEdgeProjectionTags L Z) p)
     (E := ENNReal.ofReal (3 * (2 * (ρ j.1 * eg) + Cd / ρ j.1 * (rh / Γ * ρ j.1) ^ 2 / 2)))
     ?_ (AffineSubspace.self_mem_mk' _ _) fun r hr hrR => ?_) ?_
   · exact ⟨p, hp8, rfl⟩

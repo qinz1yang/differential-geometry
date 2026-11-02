@@ -142,7 +142,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 private local instance roundMixedJetsFlowC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 F.M :=
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private instance roundMixedJetsSphere4 :
@@ -171,7 +171,7 @@ theorem exists_roundSphereQuotient_metricScalarAt_const
           (if j = i then (1 : ℝ) else 0) * (if j = i then (1 : ℝ) else 0)) := by
     intro i j
     rw [hsec, hbas, hbas, hbas]
-  rw [metricScalarAt_eq_sum_sum_rm04_of_orthonormal Dq.gQuot bas hbas]
+  rw [metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal Dq.gQuot bas hbas]
   change (∑ i : Fin 3, ∑ j : Fin 3,
     metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j)) = 6 * c
   simp only [hentry, Fin.sum_univ_three]
@@ -180,10 +180,10 @@ theorem exists_roundSphereQuotient_metricScalarAt_const
     (by decide : ¬((2 : Fin 3) = 0)), (by decide : ¬((2 : Fin 3) = 1))]
   ring
 
-variable (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
+variable (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
 
 theorem sphericalSpaceFormFlow_scalar_eq
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) F)
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F)
     {t : ℝ} (ht : t ≤ 0) (y z : F.M) :
     F.S.scalar t y = F.S.scalar t z := by
   obtain ⟨T, hT, Dq, e, hmetric⟩ := hround
@@ -195,13 +195,13 @@ theorem sphericalSpaceFormFlow_scalar_eq
       (Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric t ht
   have key : ∀ w : F.M, F.S.scalar t w = (4 * (T - t))⁻¹ * R := by
     intro w
-    have h0 : F.S.scalar t w = metricScalarAt (I := I3) (F.S.base.metric t) w := rfl
+    have h0 : F.S.scalar t w = metricScalarAt (I := ThreeSpaceModel) (F.S.base.metric t) w := rfl
     rw [h0, hm, metricScalarAt_scaleMetric, metricScalar_cross, hR (e w)]
   rw [key y, key z]
 
 theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
-    (hF : IsAncientKappaSolution (I := I3) kappa F)
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) F)
+    (hF : IsAncientKappaSolution (I := ThreeSpaceModel) kappa F)
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F)
     {t : ℝ} (ht : t ≤ 0) (x : F.M) (z : F.M) :
     (universalNormalizedFlow F hF ht x).S.scalar 0 z = 1 := by
   have hQ : 0 < F.S.scalar t x :=
@@ -217,7 +217,7 @@ theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
 
 theorem exists_round_mixed_jet_bound (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ RoundMixedJetBound.{u} a b C := by
-  obtain ⟨C, hC, hbound⟩ := exists_mixed_jet_bound_of_rmNormSq_bound (I := I3)
+  obtain ⟨C, hC, hbound⟩ := exists_mixed_jet_bound_of_rmNormSq_bound (I := ThreeSpaceModel)
     finrank_threeSpace_eq_three (K := 2) (by norm_num) a b
   refine ⟨C, hC, ?_⟩
   intro kappa F hF hround t ht x
@@ -227,7 +227,7 @@ theorem exists_round_mixed_jet_bound (a b : ℕ) :
     ancientKappaThree_toKLim (universalNormalizedFlow F hF ht x)
       (universalNormalizedFlow_isAncientKappaSolution F hF ht x) finrank_threeSpace_eq_three
   have hcurv : ∀ s : ℝ, s ≤ 0 → ∀ z : (universalNormalizedFlow F hF ht x).M,
-      (universalNormalizedFlow F hF ht x).rmNormSq (I := I3) s z ≤ (2 : ℝ) ^ 2 := by
+      (universalNormalizedFlow F hF ht x).rmNormSq (I := ThreeSpaceModel) s z ≤ (2 : ℝ) ^ 2 := by
     intro s hs z
     have hterm : (universalNormalizedFlow F hF ht x).S.scalar 0 z ≤ 1 :=
       le_of_eq (sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one F hF hround ht x z)
@@ -237,7 +237,7 @@ theorem exists_round_mixed_jet_bound (a b : ℕ) :
     hG hcurv 0 le_rfl x).2
   have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ ht) a b 0 x ≤ C :=
     hnorm
-  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := I3) F.S F.isSolution
+  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := ThreeSpaceModel) F.S F.isSolution
     hF.carrier_eq hF.regular_eq t Q hQ ht a b (le_refl (0 : ℝ)) x
   have hpt : parabolicTime t Q 0 = t := by simp [parabolicTime]
   rw [hpt] at hscale

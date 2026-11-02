@@ -95,7 +95,7 @@ private theorem annulus_ends {A G J : Set E3} (hA : IsPLAnnulusWithEnds A G J) :
   have : (1 : ℝ) = 0 := hb.2.symm.trans ((congrArg Prod.snd hab).trans ha.2)
   exact one_ne_zero this
 
-theorem exists_disk_split_reducing_seams_with_annulus (h303 : Moise303)
+theorem exists_disk_split_reducing_seams_with_annulus (h303 : SeparationPreservingAnnularSplit)
     (I H K R T L Δ D₁ D₂ Ω F : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3)
     (hI : IsOpen I) (hIc : IsConnected I) (hHI : H ⊆ I) (hKI : K ⊆ I)
     (hHK : Disjoint H K) (hH : IsClosed (((↑) : I → E3) ⁻¹' H))
@@ -198,7 +198,7 @@ theorem exists_disk_split_reducing_seams_with_annulus (h303 : Moise303)
   rw [hC']
   exact subset_union_left.trans subset_union_right
 
-theorem exists_disk_split_reducing_seams (h303 : Moise303)
+theorem exists_disk_split_reducing_seams (h303 : SeparationPreservingAnnularSplit)
     (I H K R T L Δ D₁ D₂ Ω F : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3)
     (hI : IsOpen I) (hIc : IsConnected I) (hHI : H ⊆ I) (hKI : K ⊆ I)
     (hHK : Disjoint H K) (hH : IsClosed (((↑) : I → E3) ⁻¹' H))

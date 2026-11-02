@@ -41,7 +41,7 @@ theorem eventually_circle_cutoff_family_two_stratum (hdim : Module.finrank ℝ E
           ∀ x : X i, ((J ∩ {j | x ∈ tsupport (ζ j)}).ncard : ℝ) ≤
             modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
               modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_circle_packets_two_stratum.{uE, uH, u} (E := E) (H := H)
+  obtain ⟨a₂, ha₂, h⟩ := eventually_circleFiberBundle_twoStratum.{uE, uH, u} (E := E) (H := H)
     (I := I) hdim
   refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγone

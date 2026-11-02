@@ -20,7 +20,7 @@ universe u
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_short
-    {θ₀ : ℝ} (hK : KSW.{u} θ₀)
+    {θ₀ : ℝ} (hK : KappaScalarWindow.{u} θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -291,8 +291,8 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_short
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith) hsq.le
 
-theorem ObservedHistory.shallowSliceRC_of_ksw_short
-    {θ₀ : ℝ} (hK : KSW.{u} θ₀)
+theorem ObservedHistory.shallow_slice_rc_of_kappa_scalar_window
+    {θ₀ : ℝ} (hK : KappaScalarWindow.{u} θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -397,7 +397,7 @@ theorem ObservedHistory.shallowSliceRC_of_ksw_short
                 riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b))) :
-    Topology.ObservedHistory.ShallowSliceRC η₃ Lc Kh σ y R := by
+    Topology.ObservedHistory.shallowSliceCurvatureDichotomy η₃ Lc Kh σ y R := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
     Topology.ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_short hK

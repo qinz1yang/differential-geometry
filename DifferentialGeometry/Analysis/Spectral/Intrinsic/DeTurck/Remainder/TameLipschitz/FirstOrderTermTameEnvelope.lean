@@ -53,11 +53,11 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField
   deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
   deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection
-  deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib
-  domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA
-  deTurckLieSecondOrderDivSlotPermAT traceHessianCoeff_toSection)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA deTurckLieSecondOrderDivSlotPermATranspose traceHessianCoeff_toSection)
+
+
+
+
 
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
@@ -90,9 +90,9 @@ private theorem lieFirstOrderPiece_connectionDifference_metricPerturbationPath_a
     Analysis.Parabolic.TensorSpectral.exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormSq_ballUniform
       (I := I) (M := M) g₀ a (R := R) hδ₀
   obtain ⟨Qth, hQth_nn, hQth⟩ :=
-    pAO_traceHessian_jetSum_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
+    traceHessianCoeff_jetL2_sum_le_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Fcd, hFcd_nn, hFcd⟩ :=
-    pAO_connectionDifferenceSection_jetL2_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
+    connectionDifferenceSection_jetL2_le_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Λcd, Fcd0, hΛcd_nn, hFcd0_nn, hcd⟩ :=
     lieFirstOrder_connectionDifference_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
   have h2A : ∀ k : ℕ, ∃ c : ℝ, 0 ≤ c ∧
@@ -205,7 +205,7 @@ private theorem lieFirstOrderPiece_connectionDifference_metricPerturbationPath_a
             ∑ q ∈ Finset.range (i + 2),
               2 * (‖iteratedCovGrad (I := I) g₀ 0 2 q T‖ ^ 2 +
                 ‖iteratedCovGrad (I := I) g₀ 0 2 q T'‖ ^ 2) :=
-          Finset.sum_le_sum_of_subset_of_nonneg (pAO_range_subset hw)
+          Finset.sum_le_sum_of_subset_of_nonneg (finset_range_subset_range_of_le hw)
             (fun _ _ _ => by positivity)
         have hexp : ∑ q ∈ Finset.range (i + 2),
             2 * (‖iteratedCovGrad (I := I) g₀ 0 2 q T‖ ^ 2 +
@@ -224,7 +224,7 @@ private theorem lieFirstOrderPiece_connectionDifference_metricPerturbationPath_a
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ').toSection x) ≤
           (Real.sqrt Λcom) ^ 2 := by
         intro x
-        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq]
+        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq]
         exact (hLich T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x).2
       have hT0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2
@@ -249,7 +249,7 @@ private theorem lieFirstOrderPiece_connectionDifference_metricPerturbationPath_a
               ‖iteratedCovGrad (I := I) g₀ 4 2 n
                 (traceHessianCoeff (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2 :=
-          Finset.sum_congr rfl fun n _ => lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq (I := I) (M := M)
+          Finset.sum_congr rfl fun n _ => lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq (I := I) (M := M)
             g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ' n
         rw [heq]
         refine le_trans (hQth (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -371,9 +371,9 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
     Analysis.Parabolic.TensorSpectral.exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormSq_ballUniform
       (I := I) (M := M) g₀ a (R := R) hδ₀
   obtain ⟨Qth, hQth_nn, hQth⟩ :=
-    pAO_traceHessian_jetSum_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
+    traceHessianCoeff_jetL2_sum_le_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Fcd, hFcd_nn, hFcd⟩ :=
-    pAO_connectionDifferenceSection_jetL2_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
+    connectionDifferenceSection_jetL2_le_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Λcd, Fcd0, hΛcd_nn, hFcd0_nn, hcd⟩ :=
     lieFirstOrder_connectionDifference_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Λfx, hΛfx_nn, hΛfx⟩ :=
@@ -496,7 +496,7 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
             ∑ q ∈ Finset.range (i + 2),
               2 * (‖iteratedCovGrad (I := I) g₀ 0 2 q T‖ ^ 2 +
                 ‖iteratedCovGrad (I := I) g₀ 0 2 q T'‖ ^ 2) :=
-          Finset.sum_le_sum_of_subset_of_nonneg (pAO_range_subset hw)
+          Finset.sum_le_sum_of_subset_of_nonneg (finset_range_subset_range_of_le hw)
             (fun _ _ _ => by positivity)
         have hexp : ∑ q ∈ Finset.range (i + 2),
             2 * (‖iteratedCovGrad (I := I) g₀ 0 2 q T‖ ^ 2 +
@@ -528,7 +528,7 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
             gP σ').toSection x) ≤
           (Real.sqrt Λcom) ^ 2 := by
         intro x
-        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq]
+        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq]
         exact (hLich T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x).2
       have hT0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2
@@ -553,7 +553,7 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
               ‖iteratedCovGrad (I := I) g₀ 4 2 n
                 (traceHessianCoeff (I := I) (M := M) g₀
                   gP)‖ ^ 2 :=
-          Finset.sum_congr rfl fun n _ => lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq (I := I) (M := M)
+          Finset.sum_congr rfl fun n _ => lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq (I := I) (M := M)
             g₀ gP σ' n
         rw [heq]
         refine le_trans (hQth gP
@@ -684,9 +684,9 @@ private theorem lieFirstOrderPiece_psiB_metricPerturbationPath_allOrder_tameEnve
     Analysis.Parabolic.TensorSpectral.exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormSq_ballUniform
       (I := I) (M := M) g₀ a (R := R) hδ₀
   obtain ⟨Qth, hQth_nn, hQth⟩ :=
-    pAO_traceHessian_jetSum_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
+    traceHessianCoeff_jetL2_sum_le_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Fpb, hFpb_nn, hFpbJ⟩ :=
-    pAO_deTurckLieFirstOrderBackgroundCoefficient_jetL2_tame (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
+    deTurckLieFirstOrderBackgroundCoefficient_jetL2_le_of_uniform_jet_bound (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
   obtain ⟨Λpb, Fpb0, hΛpb_nn, hFpb0_nn, hpb⟩ :=
     lieFirstOrder_backgroundCoefficient_bounds (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
   have h2A : ∀ k : ℕ, ∃ c : ℝ, 0 ≤ c ∧
@@ -799,7 +799,7 @@ private theorem lieFirstOrderPiece_psiB_metricPerturbationPath_allOrder_tameEnve
             ∑ q ∈ Finset.range (i + 2),
               2 * (‖iteratedCovGrad (I := I) g₀ 0 2 q T‖ ^ 2 +
                 ‖iteratedCovGrad (I := I) g₀ 0 2 q T'‖ ^ 2) :=
-          Finset.sum_le_sum_of_subset_of_nonneg (pAO_range_subset hw)
+          Finset.sum_le_sum_of_subset_of_nonneg (finset_range_subset_range_of_le hw)
             (fun _ _ _ => by positivity)
         have hexp : ∑ q ∈ Finset.range (i + 2),
             2 * (‖iteratedCovGrad (I := I) g₀ 0 2 q T‖ ^ 2 +
@@ -818,7 +818,7 @@ private theorem lieFirstOrderPiece_psiB_metricPerturbationPath_allOrder_tameEnve
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ').toSection x) ≤
           (Real.sqrt Λcom) ^ 2 := by
         intro x
-        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq]
+        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq]
         exact (hLich T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x).2
       have hT0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2
@@ -843,7 +843,7 @@ private theorem lieFirstOrderPiece_psiB_metricPerturbationPath_allOrder_tameEnve
               ‖iteratedCovGrad (I := I) g₀ 4 2 n
                 (traceHessianCoeff (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2 :=
-          Finset.sum_congr rfl fun n _ => lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq (I := I) (M := M)
+          Finset.sum_congr rfl fun n _ => lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq (I := I) (M := M)
             g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ' n
         rw [heq]
         refine le_trans (hQth (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)

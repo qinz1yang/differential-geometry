@@ -292,8 +292,8 @@ theorem loopFamilyVelocityExtension_of_smoothOn {a b : ℝ} {γ : ℝ → Contin
 variable [hBoundary : I.Boundaryless] [hCompact : CompactSpace M] [hNonempty : Nonempty M]
 
 omit hBoundary hCompact hNonempty in
-theorem loopFamilyVelocityExtensionProducer_holds (a b : ℝ) :
-    LoopFamilyVelocityExtensionProducer (I := I) (M := M) a b :=
+theorem loopFamilyVelocityExtension_exists (a b : ℝ) :
+    LoopFamilyVelocityExtensionProperty (I := I) (M := M) a b :=
   fun _ hγ hi hemb => loopFamilyVelocityExtension_of_smoothOn (I := I) hγ hi hemb
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

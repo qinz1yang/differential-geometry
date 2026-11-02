@@ -73,10 +73,10 @@ variable [FiniteDimensional ℝ E]
 local instance continuousDualEquivPTe : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-local instance bilinNormedGroupPT : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearFormNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-local instance bilinNormedSpacePT : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearFormNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 theorem raisedKoszulOp_add_raisedKoszulOp_flip {B : E →L[ℝ] E →L[ℝ] ℝ} (hB : IsCoercive B)

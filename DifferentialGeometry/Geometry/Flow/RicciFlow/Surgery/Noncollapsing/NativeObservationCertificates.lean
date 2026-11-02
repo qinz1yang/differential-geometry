@@ -35,7 +35,7 @@ theorem NativeEstimates.exists_outgoingSlab_of_lt_horizon
     simp only [ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc] at hdom
     have hfinal : K.time (Fin.last K.eventCount) < K.horizon := hdom.1.trans_lt htop
     let G := (K.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl
-    refine ⟨K.horizon, G, htop, le_rfl, K.final_initial hfinal, ?_, hEst.2 hfinal⟩
+    refine ⟨K.horizon, G, htop, le_rfl, K.horizon_slab_initial_metric hfinal, ?_, hEst.2 hfinal⟩
     intro v
     exact (ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfinal) v).symm
   | cast i =>

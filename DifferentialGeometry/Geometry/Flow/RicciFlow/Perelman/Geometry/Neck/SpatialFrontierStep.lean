@@ -18,10 +18,10 @@ theorem exists_spatial_neck_advance_or_return_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
-          (g : SmoothRiemannianMetric I3 M) (p p' : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p p' : M)
           (nk : SpatialNeck g eps p) (nk' : SpatialNeck g eps p')
-          (f : Sphere 2 → ℝ), ContMDiff I2 𝓘(ℝ) ∞ f →
+          (f : Sphere 2 → ℝ), ContMDiff SphereModel 𝓘(ℝ) ∞ f →
           (∀ q, |f q| < 1 / 10) → f nk.center = 0 →
           ∀ (W : Set M) (a : ℝ), |a| ≤ 4 → closure (interior W) = W →
           frontier W = range (fun q => nk.map (q, f q)) ∪
@@ -29,7 +29,7 @@ theorem exists_spatial_neck_advance_or_return_tolerance :
           Disjoint (range (fun q => nk.map (q, f q)))
             (range (fun q => nk'.map (q, a))) →
           (∃ δ : ℝ, 0 < δ ∧ ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
-          (∃ A : PartialDiffeomorph IC I3 Cylinder M ∞,
+          (∃ A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q t, A (q, t) = nk.map (q, f q + (3 - f q) * t)) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
@@ -42,8 +42,8 @@ theorem exists_spatial_neck_advance_or_return_tolerance :
               range (fun q => nk'.map (q, a)) ∪ range (fun q => nk.map (q, 3)) ∧
             nk.map '' (univ ×ˢ Icc (1 : ℝ) 2) ⊆
               (A '' (univ ×ˢ Icc (0 : ℝ) 1)) \ W) ∨
-          (∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
-            (A : PartialDiffeomorph IC I3 Cylinder M ∞),
+          (∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
+            (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
             (∀ q, A (q, 1) = nk'.map (η q, a)) ∧

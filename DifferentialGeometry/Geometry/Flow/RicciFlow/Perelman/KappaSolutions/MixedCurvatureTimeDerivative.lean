@@ -27,19 +27,19 @@ private def mixedTimeCurvEquiv : (m : ℕ) → Fin (4 + m) ≃ Fin (m + 4)
 section Bridge
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance mixedTimeThreeSpaceNeZero : NeZero (Module.finrank ℝ ThreeSpace) :=
   ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
 omit [SigmaCompactSpace M] in
-private theorem mixedTime_curv_apply_iterCov (g : SmoothRiemannianMetric I3 M) :
-    ∀ (m : ℕ) (x : M) (v : Fin (m + 4) → TangentSpace I3 x),
-      curvCovDeriv (I := I3) (M := M) g m x v =
+private theorem mixedTime_curv_apply_iterCov (g : SmoothRiemannianMetric ThreeSpaceModel M) :
+    ∀ (m : ℕ) (x : M) (v : Fin (m + 4) → TangentSpace ThreeSpaceModel x),
+      curvCovDeriv (I := ThreeSpaceModel) (M := M) g m x v =
         (ContinuousMultilinearMap.domDomCongr (mixedTimeCurvEquiv m)
-          ((iterCov (I := I3) g 4
+          ((iterCov (I := ThreeSpaceModel) g 4
             (DifferentialGeometry.Geometry.Curvature.metricRm04
-              (I := I3) (M := M) g) m) x)) v := by
+              (I := ThreeSpaceModel) (M := M) g) m) x)) v := by
   intro m
   induction m with
   | zero =>
@@ -48,47 +48,47 @@ private theorem mixedTime_curv_apply_iterCov (g : SmoothRiemannianMetric I3 M) :
   | succ m ih =>
       intro x v
       have hfield :
-          curvCovDeriv (I := I3) (M := M) g m =
+          curvCovDeriv (I := ThreeSpaceModel) (M := M) g m =
             MultilinearSection.domDomCongr
-              (𝕜 := ℝ) (F := ThreeSpace) (IB := I3) (E := TangentSpace I3)
+              (𝕜 := ℝ) (F := ThreeSpace) (IB := ThreeSpaceModel) (E := TangentSpace ThreeSpaceModel)
               (∞ : WithTop ℕ∞) (mixedTimeCurvEquiv m)
-              (iterCov (I := I3) g 4
+              (iterCov (I := ThreeSpaceModel) g 4
                 (DifferentialGeometry.Geometry.Curvature.metricRm04
-                  (I := I3) (M := M) g) m) := by
+                  (I := ThreeSpaceModel) (M := M) g) m) := by
         refine DFunLike.ext _ _ (fun y => ?_)
         refine ContinuousMultilinearMap.ext (fun w => ?_)
         exact ih y w
       calc
-        curvCovDeriv (I := I3) (M := M) g (m + 1) x v =
-            curvCovDerivStep (I := I3) g m
-              (curvCovDeriv (I := I3) (M := M) g m) x v :=
+        curvCovDeriv (I := ThreeSpaceModel) (M := M) g (m + 1) x v =
+            curvCovDerivStep (I := ThreeSpaceModel) g m
+              (curvCovDeriv (I := ThreeSpaceModel) (M := M) g m) x v :=
           congrArg (fun A => A x v)
-            (curvCovDeriv_succ (I := I3) (M := M) g m)
-        _ = covStep (I := I3) g (m + 4)
-              (curvCovDeriv (I := I3) (M := M) g m) x v :=
+            (curvCovDeriv_succ (I := ThreeSpaceModel) (M := M) g m)
+        _ = covStep (I := ThreeSpaceModel) g (m + 4)
+              (curvCovDeriv (I := ThreeSpaceModel) (M := M) g m) x v :=
           congrArg (fun A => A x v)
-            (curvStep_eq_covStep (I := I3) (M := M) g m _)
-        _ = covStep (I := I3) g (m + 4)
+            (curvStep_eq_covStep (I := ThreeSpaceModel) (M := M) g m _)
+        _ = covStep (I := ThreeSpaceModel) g (m + 4)
               (MultilinearSection.domDomCongr
-                (𝕜 := ℝ) (F := ThreeSpace) (IB := I3) (E := TangentSpace I3)
+                (𝕜 := ℝ) (F := ThreeSpace) (IB := ThreeSpaceModel) (E := TangentSpace ThreeSpaceModel)
                 (∞ : WithTop ℕ∞) (mixedTimeCurvEquiv m)
-                (iterCov (I := I3) g 4
+                (iterCov (I := ThreeSpaceModel) g 4
                   (DifferentialGeometry.Geometry.Curvature.metricRm04
-                    (I := I3) (M := M) g) m)) x v :=
-          congrArg (fun A => covStep (I := I3) g (m + 4) A x v) hfield
+                    (I := ThreeSpaceModel) (M := M) g) m)) x v :=
+          congrArg (fun A => covStep (I := ThreeSpaceModel) g (m + 4) A x v) hfield
         _ = (MultilinearSection.domDomCongr
-              (𝕜 := ℝ) (F := ThreeSpace) (IB := I3) (E := TangentSpace I3)
+              (𝕜 := ℝ) (F := ThreeSpace) (IB := ThreeSpaceModel) (E := TangentSpace ThreeSpaceModel)
               (∞ : WithTop ℕ∞) (frontExtendEquiv (mixedTimeCurvEquiv m))
-              (covStep (I := I3) g (4 + m)
-                (iterCov (I := I3) g 4
+              (covStep (I := ThreeSpaceModel) g (4 + m)
+                (iterCov (I := ThreeSpaceModel) g 4
                   (DifferentialGeometry.Geometry.Curvature.metricRm04
-                    (I := I3) (M := M) g) m))) x v :=
+                    (I := ThreeSpaceModel) (M := M) g) m))) x v :=
           congrArg (fun A => A x v)
-            (covStep_domDomCongr (I := I3) g (mixedTimeCurvEquiv m) _)
+            (covStep_domDomCongr (I := ThreeSpaceModel) g (mixedTimeCurvEquiv m) _)
         _ = (ContinuousMultilinearMap.domDomCongr (mixedTimeCurvEquiv (m + 1))
-              ((iterCov (I := I3) g 4
+              ((iterCov (I := ThreeSpaceModel) g 4
                 (DifferentialGeometry.Geometry.Curvature.metricRm04
-                  (I := I3) (M := M) g) (m + 1)) x)) v := by
+                  (I := ThreeSpaceModel) (M := M) g) (m + 1)) x)) v := by
           rfl
 
 private theorem mixedTime_sum_update_equiv {V : Type u} {n m : ℕ}
@@ -111,7 +111,7 @@ private theorem mixedTime_sum_update_equiv {V : Type u} {n m : ℕ}
 
 omit [SigmaCompactSpace M] in
 theorem exists_slotEquiv_mixedCurvatureJet_value_of_uniqueDiffWithinAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (J : MixedCurvatureJet S) (a : ℕ) (x : M) {t' t : ℝ}
     (hdiff : ∀ q : ℕ, ∀ s ∈ D.carrier ∩ Set.Ioc t' t, DifferentiableWithinAt ℝ
       (fun u : ℝ => mixedCurvatureTensor S a q u x) D.carrier s)
@@ -120,7 +120,7 @@ theorem exists_slotEquiv_mixedCurvatureJet_value_of_uniqueDiffWithinAt
       UniqueDiffWithinAt ℝ (D.carrier ∩ Set.Iic s) s) :
     ∃ e : Fin (4 + a) ≃ Fin (a + 4),
       ∀ (b : ℕ) (s : ℝ), s ∈ D.carrier ∩ Set.Ioc t' t →
-        ∀ v : Fin (a + 4) → TangentSpace I3 x,
+        ∀ v : Fin (a + 4) → TangentSpace ThreeSpaceModel x,
           J.value a b s x v = mixedCurvatureTensor S a b s x (v ∘ e) := by
   classical
   refine ⟨mixedTimeCurvEquiv a, ?_⟩
@@ -129,30 +129,30 @@ theorem exists_slotEquiv_mixedCurvatureJet_value_of_uniqueDiffWithinAt
   | zero =>
       intro s _ v
       have hspat : J.value a 0 s x v =
-          curvCovDeriv (I := I3) (M := M) (S.base.metric s) a x v :=
+          curvCovDeriv (I := ThreeSpaceModel) (M := M) (S.base.metric s) a x v :=
         congrArg (fun A => A x v) (J.spatial a s)
       have hiter := mixedTime_curv_apply_iterCov (M := M) (S.base.metric s) a x v
-      have hnabla : nablaKRm04Field (I := I3) S s a =
-          iterCov (I := I3) (S.base.metric s) 4 (S.base.rm04 s) a :=
-        nablaKRm_eq_iterCov (I := I3) S s a
+      have hnabla : nablaKRm04Field (I := ThreeSpaceModel) S s a =
+          iterCov (I := ThreeSpaceModel) (S.base.metric s) 4 (S.base.rm04 s) a :=
+        nablaKRm_eq_iterCov (I := ThreeSpaceModel) S s a
       exact hspat.trans (hiter.trans
         (congrArg (fun A => A x (v ∘ mixedTimeCurvEquiv a)) hnabla.symm))
   | succ b ih =>
       intro s hs v
       set e := mixedTimeCurvEquiv a with hedef
-      set A : ℝ → Tensor0SSpace (4 + a) I3 x :=
+      set A : ℝ → Tensor0SSpace (4 + a) ThreeSpaceModel x :=
         fun s => mixedCurvatureTensor S a b s x with hAdef
       have hsc : s ∈ D.carrier := Set.mem_of_mem_inter_left hs
       have hst : t' < s := (Set.mem_of_mem_inter_right hs).1
       have hAdiff : DifferentiableWithinAt ℝ A D.carrier s := hdiff b s hs
       have hJtime := J.time a b s hsc x v
       have hmixed : mixedCurvatureTensor S a (b + 1) s x =
-          metricTimeDerivWithin (I := I3) S.base.metric D.carrier A s := rfl
-      have hstep := metricTimeDerivWithin_apply (I := I3) (M := M) S.base.metric
+          metricTimeDerivWithin (I := ThreeSpaceModel) S.base.metric D.carrier A s := rfl
+      have hstep := metricTimeDerivWithin_apply (I := ThreeSpaceModel) (M := M) S.base.metric
         (J := D.carrier) (A := A) (t := s) hAdiff (hcar s hs) (v ∘ e)
       have hev : HasDerivWithinAt (fun s : ℝ => A s (v ∘ e))
           (derivWithin A D.carrier s (v ∘ e)) D.carrier s :=
-        (tensor0SEvalCLM (I := I3) (v ∘ e)).hasFDerivAt.comp_hasDerivWithinAt s
+        (tensor0SEvalCLM (I := ThreeSpaceModel) (v ∘ e)).hasFDerivAt.comp_hasDerivWithinAt s
           hAdiff.hasDerivWithinAt
       have hevt : HasDerivWithinAt (fun s : ℝ => A s (v ∘ e))
           (derivWithin A D.carrier s (v ∘ e)) (D.carrier ∩ Set.Iic s) s :=
@@ -173,22 +173,22 @@ theorem exists_slotEquiv_mixedCurvatureJet_value_of_uniqueDiffWithinAt
         exact ((hevt.congr_of_eventuallyEq hIH (ih s hs v)).derivWithin
           (hint s hs)).trans hAe.symm
       have hsum : (∑ j : Fin (a + 4), J.value a b s x (Function.update v j
-            (ricciEndAt (I := I3) (S.base.metric s)
-              (metricRicciAt (I := I3) (S.base.metric s) x) (v j)))) =
+            (ricciEndAt (I := ThreeSpaceModel) (S.base.metric s)
+              (metricRicciAt (I := ThreeSpaceModel) (S.base.metric s) x) (v j)))) =
           ∑ i : Fin (4 + a), A s (Function.update (v ∘ e) i
-            (ricciSharp (I := I3) (S.base.metric s) x ((v ∘ e) i))) := by
+            (ricciSharp (I := ThreeSpaceModel) (S.base.metric s) x ((v ∘ e) i))) := by
         exact mixedTime_sum_update_equiv e (fun w => A s w)
           (fun w => J.value a b s x w)
-          (ricciEndAt (I := I3) (S.base.metric s)
-            (metricRicciAt (I := I3) (S.base.metric s) x))
-          (ricciSharp (I := I3) (S.base.metric s) x) (ih s hs)
-          (ricciEndAt_metricRicciAt_eq_ricciSharp (I := I3) (S.base.metric s) x) v
+          (ricciEndAt (I := ThreeSpaceModel) (S.base.metric s)
+            (metricRicciAt (I := ThreeSpaceModel) (S.base.metric s) x))
+          (ricciSharp (I := ThreeSpaceModel) (S.base.metric s) x) (ih s hs)
+          (ricciEndAt_metricRicciAt_eq_ricciSharp (I := ThreeSpaceModel) (S.base.metric s) x) v
       exact hJtime.trans
         ((congrArg₂ (fun d z : ℝ => d + z) hderiv hsum).trans hstep.symm)
 
 omit [SigmaCompactSpace M] in
 theorem mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_uniqueDiffWithinAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (J : MixedCurvatureJet S) (a : ℕ) (x : M) {t' t : ℝ}
     (hdiff : ∀ q : ℕ, ∀ s ∈ D.carrier ∩ Set.Ioc t' t, DifferentiableWithinAt ℝ
       (fun u : ℝ => mixedCurvatureTensor S a q u x) D.carrier s)
@@ -204,23 +204,23 @@ theorem mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_uniqueDiffWithinAt
     refine ContinuousMultilinearMap.ext (fun v => ?_)
     exact hrep b t ht v
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I3) (S.base.metric t) x
-  have hinv : MetricInverseInBasis (I := I3) (S.base.metric t) x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I3 x)))) := by
-    have h' := metricInverseInBasis_of_orthonormal (I := I3) (S.base.metric t) basis hON
+    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := ThreeSpaceModel) (S.base.metric t) x
+  have hinv : MetricInverseInBasis (I := ThreeSpaceModel) (S.base.metric t) x basis
+      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace ThreeSpaceModel x)))) := by
+    have h' := metricInverseInBasis_of_orthonormal (I := ThreeSpaceModel) (S.base.metric t) basis hON
     intro i j
     simpa [identityInvMetric, diagonalInvMetric] using h' i j
-  have hnorm : normSq0S (I := I3) (S.base.metric t) x (a + 4) (J.value a b t x) =
-      normSq0S (I := I3) (S.base.metric t) x (4 + a) (mixedCurvatureTensor S a b t x) := by
+  have hnorm : normSq0S (I := ThreeSpaceModel) (S.base.metric t) x (a + 4) (J.value a b t x) =
+      normSq0S (I := ThreeSpaceModel) (S.base.metric t) x (4 + a) (mixedCurvatureTensor S a b t x) := by
     rw [hfiber]
-    exact normSq0S_domDomCongr (I := I3) (S.base.metric t) x basis hinv e
+    exact normSq0S_domDomCongr (I := ThreeSpaceModel) (S.base.metric t) x basis hinv e
       (mixedCurvatureTensor S a b t x)
-  change Real.sqrt (normSq0S (I := I3) (S.base.metric t) x (a + 4) (J.value a b t x)) = _
+  change Real.sqrt (normSq0S (I := ThreeSpaceModel) (S.base.metric t) x (a + 4) (J.value a b t x)) = _
   rw [hnorm]
   rfl
 
 theorem mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)
     (J : MixedCurvatureJet S) (a b : ℕ) (x : M) {t : ℝ} (ht : t ∈ D.regular) :
     J.norm a b t x = mixedCurvatureNorm S a b t x := by
   obtain ⟨c₁, c₂, _htIcc, hIccnhds, hsub⟩ :=
@@ -234,8 +234,8 @@ theorem mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_regular
     (t' := c₁) ?_ ?_ ?_ b ⟨D.regular_subset ht, htIoo.1, le_rfl⟩
   · intro q s hs
     obtain ⟨P, hP⟩ :=
-      exists_mixed_curvature_jet_polynomials (Module.finrank ℝ (TangentSpace I3 x)) a q
-    have hd := (hP S hS s (hrange s hs) x (Module.finBasis ℝ (TangentSpace I3 x))).1
+      exists_mixed_curvature_jet_polynomials (Module.finrank ℝ (TangentSpace ThreeSpaceModel x)) a q
+    have hd := (hP S hS s (hrange s hs) x (Module.finBasis ℝ (TangentSpace ThreeSpaceModel x))).1
     have hd' : DifferentiableAt ℝ (fun u : ℝ => mixedCurvatureTensor S a q u x) s := by
       simpa only [mixedCurvatureTensor] using hd
     exact hd'.differentiableWithinAt
@@ -358,12 +358,12 @@ open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNRea
 theorem high_curvature_derivatives_of_mixedCurvatureNorm_bound (a b : ℕ)
     (h : ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-        [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+        [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+        (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
         (_hS : IsSolutionOn S) (_o : TangentOrientationSection M),
         ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-          ∀ y ∈ riemannianBallOf (I := I3) (S.base.metric t) x
+          ∀ y ∈ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
               (eta / Real.sqrt (S.scalar t x)),
             0 < S.scalar t y ∧
               DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.mixedCurvatureNorm
@@ -371,13 +371,13 @@ theorem high_curvature_derivatives_of_mixedCurvatureNorm_bound (a b : ℕ)
                 C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b)) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-        [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+        [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+        (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
         (_hS : IsSolutionOn S) (_o : TangentOrientationSection M),
         ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S, ∀ x t,
           t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-          ∀ y ∈ riemannianBallOf (I := I3) (S.base.metric t) x
+          ∀ y ∈ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
               (eta / Real.sqrt (S.scalar t x)),
             0 < S.scalar t y ∧ J.norm a b t y ≤
               C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) := by

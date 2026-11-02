@@ -64,7 +64,7 @@ theorem continuous_quad02_tangentBundle
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) 2) :
     Continuous (fun p : TangentBundle I M =>
-      quad02 (I := I) (M := M) (A p.proj) p.2) := by
+      tensorQuadraticForm (I := I) (M := M) (A p.proj) p.2) := by
   let b : TangentBundle I M → M := fun p => p.proj
   let v : Fin 2 → (p : TangentBundle I M) → TangentSpace I (b p) :=
     fun _ p => p.2

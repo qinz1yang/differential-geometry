@@ -132,7 +132,7 @@ private theorem continuousOn_lRegularizedLagrangian_variation
         (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
         (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) at hkin0
     exact hkin0
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hlag : Continuous (fun q : P ↦
       (1 / 2 : Real) *

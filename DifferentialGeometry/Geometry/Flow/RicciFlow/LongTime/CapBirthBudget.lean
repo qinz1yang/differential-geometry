@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedTwoLevelLocalCanonicalCutoffSupplyFromDiagonalProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedTwoLevelLocalCanonicalCutoffSupplyFromDiagonal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -389,7 +389,7 @@ theorem hOpen8_of_capBirthBudget {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hb := h.2.1 p recordsK hcan hδ hacc hrad hord hJ7b hJ8
   exact ⟨hb.1, hbirth_of_records hb.2 hJ7b⟩
 
-theorem hgapJ8_of_capBirthBudget {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalCutoffEightfoldGapWithParameters_of_capBirthBudget {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -425,7 +425,7 @@ theorem hgapJ8_of_capBirthBudget {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJ8 (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
+    (hT₀ : ∀ n, fineLateThreshold (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
       (fun n => ζ Ctime₀ n) (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) a₀ records hP5L hδq
       hanti n ≤ T₀ n)
     (hJ11 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -954,7 +954,7 @@ theorem hgapJ8_of_capBirthBudget {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w) :=
-  hgapJ8_of_producers Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs S εcut Dcut mcut W
+  fine_canonical_cutoff_supply_of_late_linked_records Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs S εcut Dcut mcut W
     hshift hoffset hTower hC₀ ha₀ hHI hT₀ hJ11 hJ15
     (hOpen8_of_capBirthBudget Cb Rn ζ δ₀ m₀ S hOpen8B)
 

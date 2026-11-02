@@ -177,7 +177,7 @@ private def hgwResFCV11_regionRecords
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)
 
-def HgwResJFC
+def canonicalDepthCrossingResidualAtHorizonWithFourfoldCurvatureLowerBound
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   hgwResFCV11_pre F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ) hgwResFCV11_regionSpatial ∧

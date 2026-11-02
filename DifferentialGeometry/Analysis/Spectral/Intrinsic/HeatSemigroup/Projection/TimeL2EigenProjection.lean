@@ -54,7 +54,7 @@ lemma norm_finiteEigenComboHs_self_le (σ : ℝ)
     _ ≤ Real.sqrt (‖W‖ ^ 2) := Real.sqrt_le_sqrt hle_sq
     _ = ‖W‖ := Real.sqrt_sq (norm_nonneg _)
 
-def spatialEigenProjLM (σ : ℝ) (N : ℕ) :
+def spatialEigenProjectionLinearMap (σ : ℝ) (N : ℕ) :
     TensorHs (I := I) (M := M) g 0 2 σ →ₗ[ℝ] TensorHs (I := I) (M := M) g 0 2 σ where
   toFun W :=
     finiteEigenComboHs (I := I) (M := M) g (eigenIdxFinset (I := I) (M := M) g N) W.coeff σ
@@ -69,7 +69,7 @@ def spatialEigenProjLM (σ : ℝ) (N : ℕ) :
 
 def spatialEigenProj (σ : ℝ) (N : ℕ) :
     TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ] TensorHs (I := I) (M := M) g 0 2 σ :=
-  LinearMap.mkContinuous (spatialEigenProjLM (I := I) (M := M) g σ N) 1 (fun W => by
+  LinearMap.mkContinuous (spatialEigenProjectionLinearMap (I := I) (M := M) g σ N) 1 (fun W => by
     rw [one_mul]
     exact norm_finiteEigenComboHs_self_le (I := I) (M := M) g σ
       (eigenIdxFinset (I := I) (M := M) g N) W)

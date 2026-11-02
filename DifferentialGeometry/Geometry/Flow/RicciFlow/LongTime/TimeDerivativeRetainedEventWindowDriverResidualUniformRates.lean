@@ -242,7 +242,7 @@ theorem hslabK_of_tds {P : OrientedThreeStage.{u}} {g : P.Metric}
   beta_reduce at h
   rwa [hQe, hTc] at h
 
-theorem drvDTRX_HNO_at_seq
+theorem timeDerivativeDriverResidualEstimateWithRetainedEventWindow_uniform_of_sequenceRates
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Ctd : ℝ≥0}
@@ -356,7 +356,7 @@ theorem uniformTimeDerivativeDriverResidualEstimateWithRetainedEventWindow_of_se
   refine ⟨DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} ε, DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} ε, ?_,
     DifferentialGeometry.RicciFlow.LongTime.one_le_csSeq.{u} ε, fun hanti hder h1 h2 h3 h => ?_⟩
   · exact e2.symm ▸ (Classical.choose_spec (Classical.choose_spec hX)).1
-  · exact drvDTRX_HNO_at_seq hε hε' hanti hder h1 h2 h3 h
+  · exact timeDerivativeDriverResidualEstimateWithRetainedEventWindow_uniform_of_sequenceRates hε hε' hanti hder h1 h2 h3 h
 
 theorem j10ResE2_of_hnot {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -385,7 +385,7 @@ theorem j10ResE2_of_hnot {K : ℕ → RetainedCoreHistory.{u}}
                   (1 - 1 / ((n : ℝ) + 2)) *
                     ((((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static
                       b).neck.scale)⁻¹)) :
-    J10ResE2 K σ yK qK T₀K recordsK a₀K :=
+    capWindowAvoidanceResidual K σ yK qK T₀K recordsK a₀K :=
   ⟨ha, hrad, hT, hnot⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

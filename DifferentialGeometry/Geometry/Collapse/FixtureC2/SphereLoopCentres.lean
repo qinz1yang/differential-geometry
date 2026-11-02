@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopKL
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopKleinerLott
 import DifferentialGeometry.Geometry.Metric.Product.Circle
 
 set_option autoImplicit false

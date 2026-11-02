@@ -45,12 +45,12 @@ private theorem image_translate_interval {Y : Type*} (f : Cylinder → Y) (L R :
         rw [sub_add_cancel]⟩
 
 theorem exists_diagonal_tube_chain_of_backward_comparisons
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ P.M)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =

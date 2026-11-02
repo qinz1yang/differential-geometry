@@ -605,12 +605,12 @@ theorem exists_η₀ : ∃ η₀ : ℝ, 0 < η₀ ∧ ∀ p' hp',
   have hfc := c.hfs.continuous
   set Kp := c.e.χ '' {y | morseNorm n y ≤ c.e.R} with hKp
   set Kq := c.d.χ '' {y | morseNorm n y ≤ c.d.R} with hKq
-  have hKpc : IsCompact Kp := c.e.isCompact_image_le c.e.hRR'
-  have hKqc : IsCompact Kq := c.d.isCompact_image_le c.d.hRR'
+  have hKpc : IsCompact Kp := c.e.isCompact_image_le c.e.normalFormRadius_lt_chartBallRadius
+  have hKqc : IsCompact Kq := c.d.isCompact_image_le c.d.normalFormRadius_lt_chartBallRadius
   have hKp' : Kp ⊆ f ⁻¹' Ioo a' b' :=
-    (image_mono (c.e.le_subset_ball c.e.hRR')).trans (c.D.inStrip p c.hp)
+    (image_mono (c.e.le_subset_ball c.e.normalFormRadius_lt_chartBallRadius)).trans (c.D.inStrip p c.hp)
   have hKq' : Kq ⊆ f ⁻¹' Ioo a' b' :=
-    (image_mono (c.d.le_subset_ball c.d.hRR')).trans (c.D.inStrip q c.hq)
+    (image_mono (c.d.le_subset_ball c.d.normalFormRadius_lt_chartBallRadius)).trans (c.D.inStrip q c.hq)
   set S := f '' Kp ∪ f '' Kq with hS
   have hSc : IsCompact S := (hKpc.image hfc).union (hKqc.image hfc)
   have hSsub : S ⊆ Ioo a' b' := by

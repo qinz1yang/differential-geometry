@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def sphereHandleEndLayer_GHR :
+def sphereAdaptedHandleEndLayer :
     HandleEndLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimData.edges sphereFaceLayer :=
   sphereJointAdaptedEdgeRimData.handleEndLayer sphereVertexModelLinkW sphereSeamFacesLinkW
 
@@ -25,35 +25,35 @@ theorem sphere_handleEndLayer_of_labelled :
     sphereJointAdaptedEdgeRimData sphereVertexLayer sphereVertexModelLinkW spherePortLayer
     sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW
 
-theorem sphereHandleEndLayer_GHR_index (h : Fin 2) (b : Bool) :
-    sphereVertexModelLinkW.index (sphereHandleEndLayer_GHR.handleEnd h b) =
+theorem sphereAdaptedHandleEndLayer_index (h : Fin 2) (b : Bool) :
+    sphereVertexModelLinkW.index (sphereAdaptedHandleEndLayer.handleEnd h b) =
       sphereJointAdaptedEdgeRimData.labelled.handleEndOwner h b :=
-  sphereJointAdaptedEdgeRimData.handleEndLayer_GHR_index sphereVertexModelLinkW
+  sphereJointAdaptedEdgeRimData.handleEndLayer_index_eq_handleEndOwner sphereVertexModelLinkW
     sphereSeamFacesLinkW h b
 
-theorem sphereHandleEndLayer_GHR_handleEnd (h : Fin 2) (b : Bool) :
-    sphereHandleEndLayer_GHR.handleEnd h b = sphereHandleEnd h b :=
+theorem sphereAdaptedHandleEndLayer_handleEnd (h : Fin 2) (b : Bool) :
+    sphereAdaptedHandleEndLayer.handleEnd h b = sphereHandleEnd h b :=
   sphereVertexModelLinkW.index.injective
-    ((sphereHandleEndLayer_GHR_index h b).trans (sphereHandleEnd_index h b).symm)
+    ((sphereAdaptedHandleEndLayer_index h b).trans (sphereHandleEnd_index h b).symm)
 
-theorem sphereHandleEndLayer_GHR_face (h : Fin 2) (b : Bool) :
-    sphereFaceLayer.face (sphereHandleEndLayer_GHR.handleFace h b) =
+theorem sphereAdaptedHandleEndLayer_face (h : Fin 2) (b : Bool) :
+    sphereFaceLayer.face (sphereAdaptedHandleEndLayer.handleFace h b) =
       (spherePreparedW sphereJunctions).rows.slim.residualSet
         ((spherePreparedW sphereJunctions).rows.junctions.horizontal
           (sphereJointAdaptedEdgeRimData.labelled.edgeLink.endOfHandle h b)) :=
-  sphereJointAdaptedEdgeRimData.handleEndLayer_GHR_face sphereVertexModelLinkW
+  sphereJointAdaptedEdgeRimData.handleEndLayer_face_eq_residualSet sphereVertexModelLinkW
     sphereSeamFacesLinkW h b
 
-theorem sphereHandleEndLayer_GHR_kind (h : Fin 2) (b : Bool) :
-    sphereFaceLayer.faceKind (sphereHandleEndLayer_GHR.handleFace h b) = .partitioned :=
-  sphereHandleEndLayer_GHR.handleFace_kind h b
+theorem sphereAdaptedHandleEndLayer_kind (h : Fin 2) (b : Bool) :
+    sphereFaceLayer.faceKind (sphereAdaptedHandleEndLayer.handleFace h b) = .partitioned :=
+  sphereAdaptedHandleEndLayer.handleFace_kind h b
 
-theorem sphereHandleEndLayer_GHR_handleFace (h : Fin 2) (b : Bool) :
-    sphereHandleEndLayer_GHR.handleFace h b = sphereLabelFace (edgeEndLabel (h, b)) := by
+theorem sphereAdaptedHandleEndLayer_handleFace (h : Fin 2) (b : Bool) :
+    sphereAdaptedHandleEndLayer.handleFace h b = sphereLabelFace (edgeEndLabel (h, b)) := by
   refine (sphereLabelFace_existsUnique_residualSet h b).unique ?_ ?_
   · exact ⟨(congrArg sphereVertexModelLinkW.index
-      (sphereHandleEndLayer_GHR.handleFace_owner h b)).trans (sphereHandleEndLayer_GHR_index h b),
-      sphereHandleEndLayer_GHR_face h b⟩
+      (sphereAdaptedHandleEndLayer.handleFace_owner h b)).trans (sphereAdaptedHandleEndLayer_index h b),
+      sphereAdaptedHandleEndLayer_face h b⟩
   · refine ⟨?_, sphereLabelFace_face_eq_residualSet h b⟩
     rw [← sphereHandleEnd_eq]
     exact sphereHandleEnd_index h b
@@ -69,22 +69,22 @@ theorem sphere_handleEndLayer_rimRegionLayer :
     (sphereSafe sphereJunctions) sphereJointAdaptedEdgeRimData sphereVertexLayer
     sphereVertexModelLinkW spherePortLayer sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW
 
-theorem sphereRimRegionLayer_of_GHR :
+theorem sphereRimRegionLayer_of_adapted :
     RimRegionLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimData.edges
-      sphereJointAdaptedEdgeRimData.circ sphereHandleEndLayer_GHR
+      sphereJointAdaptedEdgeRimData.circ sphereAdaptedHandleEndLayer
       sphereJointAdaptedEdgeRimData.rims :=
   rimRegionLayer_of_labelled (spherePreparedW sphereJunctions) (sphereSafe sphereJunctions)
-    sphereJointAdaptedEdgeRimData sphereVertexLayer sphereVertexModelLinkW sphereHandleEndLayer_GHR
-    sphereHandleEndLayer_GHR_index
+    sphereJointAdaptedEdgeRimData sphereVertexLayer sphereVertexModelLinkW sphereAdaptedHandleEndLayer
+    sphereAdaptedHandleEndLayer_index
 
-theorem sphereRimRegionLayer_GHR :
+theorem sphereAdaptedRimRegionLayer :
     RimRegionLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimData.edges
       sphereJointAdaptedEdgeRimData.circ sphereHandleEndLayer sphereJointAdaptedEdgeRimData.rims :=
   rimRegionLayer_of_labelled (spherePreparedW sphereJunctions) (sphereSafe sphereJunctions)
     sphereJointAdaptedEdgeRimData sphereVertexLayer sphereVertexModelLinkW sphereHandleEndLayer
     sphereHandleEnd_index
 
-theorem sphereHandleEndLayer_GHR_handleCount :
+theorem sphereAdaptedHandleEndLayer_handleCount :
     sphereJointAdaptedEdgeRimData.edges.handleCount = 2 :=
   rfl
 

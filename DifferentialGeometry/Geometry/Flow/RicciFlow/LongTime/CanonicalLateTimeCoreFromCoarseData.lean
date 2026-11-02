@@ -27,7 +27,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_CXOU2_pos p6CoarseC p6CoarseC_eq)
+open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos p6CoarseC p6CoarseC_eq)
 
 theorem canonicalLateTimeCore_of_jointD_coarse :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
@@ -291,7 +291,7 @@ theorem canonicalLateTimeCore_of_jointD_coarse :
       DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore F ε C1 C2 Ctime := by
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hmap⟩ :=
     canonicalLateCore_of_jointD_gap.{u}
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW_CXOU2_pos.{u},
+  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, LongTime.epsW_pos.{u},
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨hC, hdec⟩ := Classical.choose_spec
     ((Classical.choose_spec ancientWitness_decoupled.{u}).2 ε hε hsmall)
@@ -301,14 +301,14 @@ theorem canonicalLateTimeCore_of_jointD_coarse :
   refine ⟨hgoal, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   rw [LongTime.p6CoarseC_eq.{u} ⟨hε, hsmall⟩] at hC1 hC2 hCt
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
-  exact canonicalLateTimeCore_of_jointWN_exp.{u} (C1 := C1) (C2 := C2) (Ctime := Ctime)
+  exact canonicalLateTimeCore_of_joint_weak_noncollapsing_uniform.{u} (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q)
     LongTime.epsW.{u} ε hε hsmall hεW hεX hεN hεcone _ hC
-    (false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_exp.{u} LongTime.epsW.{u} ε
+    (false_of_event_interior_selection_late_hamilton_ivey_kappa_only.{u} LongTime.epsW.{u} ε
       hε hsmall hεW hεX hεN hεcone _ hC
-      (false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_exp.{u} LongTime.epsW.{u} ε
+      (false_of_selection_event_slab_late_hamilton_ivey_closed_conditional_kappa_only_uniform.{u} LongTime.epsW.{u} ε
         hε hsmall hεW hεX hεN hεcone _ hC
-        (false_of_selection_eventSlab_lateHI_prefix_cond_exp.{u} LongTime.epsW.{u} ε hε hsmall
+        (false_of_selection_eventSlab_lateHamiltonIvey_prefix_with_explicit_constants.{u} LongTime.epsW.{u} ε hε hsmall
           hεW hεX hεN _ hC (hdec ε hε hεW))))
     hC1 hC2 hCt hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
     (hmap (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)

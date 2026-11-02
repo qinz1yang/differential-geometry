@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarBoundProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarUpperBound
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
@@ -28,7 +28,7 @@ abbrev TerminalWindowScalarUpperBoundShell.{v} (kappa sigma : ℝ) (Phi : ℝ �
 abbrev TerminalWindowRicciNonnegativeShell.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi, ∀ i : ℕ,
-      ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I3 x,
+      ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace ThreeSpaceModel x,
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v)
 
 abbrev TerminalWindowCurvatureOperatorConeShell.{v} (kappa sigma : ℝ)
@@ -36,14 +36,14 @@ abbrev TerminalWindowCurvatureOperatorConeShell.{v} (kappa sigma : ℝ)
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi, ∀ i : ℕ,
       ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
-        metricAlgebraicCurvatureTensorAt (I := I3) (M := (X.term i).M)
+        metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := (X.term i).M)
           ((X.term i).S.base.metric s) x ∈
-            algebraicCurvatureOperatorNonnegativeCone (I := I3) (M := (X.term i).M)
+            algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) (M := (X.term i).M)
 
 def TerminalRicciTensorBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∃ K : ℝ, 0 ≤ K ∧ ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0,
-    ∀ x : (X.term i).M, ∀ v : TangentSpace I3 x,
+    ∀ x : (X.term i).M, ∀ v : TangentSpace ThreeSpaceModel x,
       0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
         (X.term i).S.ricciAt s x (vec2 v v) ≤
           ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -63,24 +63,24 @@ theorem terminalWindowScalarUpperBoundShell_of_uniformScalarUpperBoundShell
   exact ⟨C, hC, fun i s hs x =>
     hbd i s ((normalizedSequence_modelDepth_window X heps i).1 hs) x⟩
 
-theorem terminalWindowScalarUpperBoundShell_of_uniformScalarBoundProducer
+theorem terminalWindowScalarUpperBoundShell_of_uniformScalarBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : UniformScalarBoundProducer.{u} kappa sigma Phi) :
+    (h : UniformScalarBoundShell.{u} kappa sigma Phi) :
     TerminalWindowScalarUpperBoundShell.{u} kappa sigma Phi := by
   obtain ⟨epsStar, hepsStar, C, hC, hscal⟩ := h
   refine ⟨epsStar, hepsStar, fun eps heps hle X => ⟨C, hC, fun i s hs x => ?_⟩⟩
   exact (hscal eps heps hle X i s ((normalizedSequence_modelDepth_window X heps i).1 hs) x).2
 
-theorem terminalWindowScalarUpperBoundShell_of_uniformScalarRicciNonnegativeProducer
+theorem terminalWindowScalarUpperBoundShell_of_uniformScalarBoundAndRicciNonnegativeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : UniformScalarRicciNonnegativeProducer.{u} kappa sigma Phi) :
+    (h : UniformScalarBoundAndRicciNonnegativeShell.{u} kappa sigma Phi) :
     TerminalWindowScalarUpperBoundShell.{u} kappa sigma Phi :=
-  terminalWindowScalarUpperBoundShell_of_uniformScalarBoundProducer
-    (uniformScalarBoundProducer_of_uniformScalarRicciNonnegativeProducer h)
+  terminalWindowScalarUpperBoundShell_of_uniformScalarBoundShell
+    (uniformScalarBoundShell_of_uniformScalarBoundAndRicciNonnegativeShell h)
 
-theorem terminalWindowRicciNonnegativeShell_of_uniformScalarRicciNonnegativeProducer
+theorem terminalWindowRicciNonnegativeShell_of_uniformScalarBoundAndRicciNonnegativeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : UniformScalarRicciNonnegativeProducer.{u} kappa sigma Phi) :
+    (h : UniformScalarBoundAndRicciNonnegativeShell.{u} kappa sigma Phi) :
     TerminalWindowRicciNonnegativeShell.{u} kappa sigma Phi := by
   obtain ⟨epsStar, hepsStar, C, hC, hscal, hric⟩ := h
   refine ⟨epsStar, hepsStar, fun eps heps hle X i s hs x v => ?_⟩
@@ -92,16 +92,16 @@ theorem terminalWindowRicciNonnegativeShell_of_curvatureOperatorConeShell
     TerminalWindowRicciNonnegativeShell.{u} kappa sigma Phi := by
   obtain ⟨epsStar, hepsStar, hcone⟩ := h
   refine ⟨epsStar, hepsStar, fun eps heps hle X i s hs x v => ?_⟩
-  exact metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := I3)
+  exact metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := ThreeSpaceModel)
     ((X.term i).S.base.metric s) x (hcone eps heps hle X i s hs x) v
 
-theorem terminalWindowShells_of_uniformScalarRicciNonnegativeProducer
+theorem terminalWindowShells_of_uniformScalarBoundAndRicciNonnegativeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : UniformScalarRicciNonnegativeProducer.{u} kappa sigma Phi) :
+    (h : UniformScalarBoundAndRicciNonnegativeShell.{u} kappa sigma Phi) :
     TerminalWindowScalarUpperBoundShell.{u} kappa sigma Phi ∧
       TerminalWindowRicciNonnegativeShell.{u} kappa sigma Phi :=
-  ⟨terminalWindowScalarUpperBoundShell_of_uniformScalarRicciNonnegativeProducer h,
-    terminalWindowRicciNonnegativeShell_of_uniformScalarRicciNonnegativeProducer h⟩
+  ⟨terminalWindowScalarUpperBoundShell_of_uniformScalarBoundAndRicciNonnegativeShell h,
+    terminalWindowRicciNonnegativeShell_of_uniformScalarBoundAndRicciNonnegativeShell h⟩
 
 theorem terminalRicciTensorBound_of_scalarUpperBound_and_ricciNonnegative
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
@@ -109,7 +109,7 @@ theorem terminalRicciTensorBound_of_scalarUpperBound_and_ricciNonnegative
     (hscal : ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
       (X.term i).S.scalar s x ≤ C)
     (hric : ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
-      ∀ v : TangentSpace I3 x, 0 ≤ (X.term i).S.ricciAt s x (vec2 v v)) :
+      ∀ v : TangentSpace ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt s x (vec2 v v)) :
     TerminalRicciTensorBound X := by
   have hdim : ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * (C / 2) = C := by
     have h3 : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -120,11 +120,11 @@ theorem terminalRicciTensorBound_of_scalarUpperBound_and_ricciNonnegative
     by_cases hv0 : v = 0
     · simp [hv0]
     · exact (((X.term i).S.base.metric s).pos x v hv0).le
-  have hup := metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative (I := I3)
+  have hup := metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative (I := ThreeSpaceModel)
     ((X.term i).S.base.metric s) x (by simp [ThreeSpace])
     (fun w => hric i s hs x w) v
   calc (X.term i).S.ricciAt s x (vec2 v v)
-      ≤ metricScalarAt (I := I3) ((X.term i).S.base.metric s) x *
+      ≤ metricScalarAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x *
           ((X.term i).S.base.metric s).inner x v v := hup
     _ ≤ C * ((X.term i).S.base.metric s).inner x v v :=
         mul_le_mul_of_nonneg_right (hscal i s hs x) hv
@@ -144,11 +144,11 @@ theorem terminalRicciTensorBoundShell_of_scalarUpperBoundShell_and_ricciNonnegat
     (fun i s hs' x => hb i s hs' x)
     (fun i s hs' x v => hr eps hp (le_trans hle (min_le_right e₁ e₂)) X i s hs' x v)
 
-theorem terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricciTensorBoundShell
+theorem terminalDerivativeBoundShell_of_uniformRmNormSqBoundShell_and_terminalRicciTensorBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hrm : UniformRmNormSqBoundProducer.{u} kappa sigma Phi)
+    (hrm : UniformRmNormSqBoundShell.{u} kappa sigma Phi)
     (hric : TerminalRicciTensorBoundShell.{u} kappa sigma Phi) :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi := by
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi := by
   obtain ⟨e₁, he₁, hrm₁⟩ := hrm
   obtain ⟨e₂, he₂, hric₂⟩ := hric
   refine ⟨min e₁ e₂, lt_min he₁ he₂, fun eps hp hle X => ?_⟩
@@ -157,33 +157,33 @@ theorem terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricc
     (hrm₁ eps hp (le_trans hle (min_le_left e₁ e₂)) X)
     (terminalParabolicBallNesting_modelDepth_of_ricciTensorBound X hp hK hb)
 
-theorem terminalDerivativeBoundProducer_of_uniformScalarUpperBoundShell_and_ricciNonnegativeShell
+theorem terminalDerivativeBoundShell_of_uniformScalarUpperBoundShell_and_ricciNonnegativeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
     (hscl : UniformScalarUpperBoundShell.{u} kappa sigma Phi)
     (hric : TerminalWindowRicciNonnegativeShell.{u} kappa sigma Phi) :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi :=
-  terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricciTensorBoundShell
-    (uniformRmNormSqBoundProducer_of_uniformScalarUpperBoundShell hPhi hscl)
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi :=
+  terminalDerivativeBoundShell_of_uniformRmNormSqBoundShell_and_terminalRicciTensorBoundShell
+    (uniformRmNormSqBoundShell_of_uniformScalarUpperBoundShell hPhi hscl)
     (terminalRicciTensorBoundShell_of_scalarUpperBoundShell_and_ricciNonnegativeShell
       (terminalWindowScalarUpperBoundShell_of_uniformScalarUpperBoundShell hscl) hric)
 
-theorem terminalDerivativeBoundProducer_of_uniformScalarUpperBoundShell_and_coneShell
+theorem terminalDerivativeBoundShell_of_uniformScalarUpperBoundShell_and_coneShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
     (hscl : UniformScalarUpperBoundShell.{u} kappa sigma Phi)
     (hcone : TerminalWindowCurvatureOperatorConeShell.{u} kappa sigma Phi) :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi :=
-  terminalDerivativeBoundProducer_of_uniformScalarUpperBoundShell_and_ricciNonnegativeShell
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi :=
+  terminalDerivativeBoundShell_of_uniformScalarUpperBoundShell_and_ricciNonnegativeShell
     hPhi hscl (terminalWindowRicciNonnegativeShell_of_curvatureOperatorConeShell hcone)
 
-theorem terminalDerivativeBoundProducer_of_uniformScalarBoundProducer_and_ricciNonnegativeShell
+theorem terminalDerivativeBoundShell_of_uniformScalarBoundShell_and_ricciNonnegativeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
-    (hscl : UniformScalarBoundProducer.{u} kappa sigma Phi)
+    (hscl : UniformScalarBoundShell.{u} kappa sigma Phi)
     (hric : TerminalWindowRicciNonnegativeShell.{u} kappa sigma Phi) :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi :=
-  terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricciTensorBoundShell
-    (uniformRmNormSqBoundProducer_of_uniformScalarBoundProducer hPhi hscl)
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi :=
+  terminalDerivativeBoundShell_of_uniformRmNormSqBoundShell_and_terminalRicciTensorBoundShell
+    (uniformRmNormSqBoundShell_of_uniformScalarBoundShell hPhi hscl)
     (terminalRicciTensorBoundShell_of_scalarUpperBoundShell_and_ricciNonnegativeShell
-      (terminalWindowScalarUpperBoundShell_of_uniformScalarBoundProducer hscl) hric)
+      (terminalWindowScalarUpperBoundShell_of_uniformScalarBoundShell hscl) hric)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

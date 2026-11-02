@@ -21,19 +21,19 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-def cylinderReferenceMetric (s : ℝ) : SmoothRiemannianMetric IC Cylinder :=
-  cylinderMetric (I := I2)
-    (scaleMetric (I := I2) (max (2 * (1 - s)) 1)
+def cylinderReferenceMetric (s : ℝ) : SmoothRiemannianMetric CylinderModel Cylinder :=
+  cylinderMetric (I := SphereModel)
+    (scaleMetric (I := SphereModel) (max (2 * (1 - s)) 1)
       (lt_of_lt_of_le zero_lt_one (le_max_right _ _))
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)))
 
 theorem cylinderReferenceMetric_inner (s : ℝ) (hs : s ≤ 0) (y : Cylinder)
-    (v w : TangentSpace IC y) :
+    (v w : TangentSpace CylinderModel y) :
     (cylinderReferenceMetric s).inner y v w =
       2 * (1 - s) *
         inner ℝ
-          (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
-          (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1)
+          (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
+          (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1)
       + v.2 * w.2 := by
   have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := by
     apply max_eq_left
@@ -41,11 +41,11 @@ theorem cylinderReferenceMetric_inner (s : ℝ) (hs : s ≤ 0) (y : Cylinder)
   simp only [cylinderReferenceMetric, cylinderMetric_inner, hmax]
   congr 1
 
-theorem cylinderReferenceMetric_zero_inner (y : Cylinder) (v w : TangentSpace IC y) :
+theorem cylinderReferenceMetric_zero_inner (y : Cylinder) (v w : TangentSpace CylinderModel y) :
     (cylinderReferenceMetric 0).inner y v w =
       2 * inner ℝ
-          (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
-          (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1)
+          (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
+          (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1)
       + v.2 * w.2 := by
   simpa using cylinderReferenceMetric_inner 0 le_rfl y v w
 
@@ -63,7 +63,7 @@ theorem cylinderReferenceMetric_scalar (s : ℝ) (hs : s ≤ 0) (y : Cylinder) :
   have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := by
     apply max_eq_left
     linarith
-  have hround : metricScalarAt (I := I2)
+  have hround : metricScalarAt (I := SphereModel)
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) y.1 = 2 := by
     have h := metricScalarAt_of_constant_sectional
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) y.1 1

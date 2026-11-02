@@ -24,7 +24,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_ball_volume_from_kappa_model (κ Cm1 Cm2 Cs1 Cs2 : ℝ)
     (hκ : 0 < κ) (hCm2 : 0 < Cm2) :
     ∃ k : ℝ, 0 < k ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-      {S : SolutionOn (I := I3) (M := P.Carrier) D}
+      {S : SolutionOn (I := ThreeSpaceModel) (M := P.Carrier) D}
       {δ εm εs : ℝ} {x : P.Carrier} {t : ℝ}
       (W : WindowedModelWitness δ κ S x t)
       (K : CanonicalWitness W.model.S εm Cm1 Cm2 W.model.basepoint 0)
@@ -35,7 +35,7 @@ theorem exists_ball_volume_from_kappa_model (κ Cm1 Cm2 Cs1 Cs2 : ℝ)
       ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x) ≤ 1 →
       ENNReal.ofReal (k * r ^ 3) ≤
-        riemannianVolumeMeasure I3 P.Carrier (S.base.metric t)
+        riemannianVolumeMeasure ThreeSpaceModel P.Carrier (S.base.metric t)
           (riemannianBallOf (S.base.metric t) x r) := by
   have hν : 0 < κ * (Cm2⁻¹)^3 / 4 := by positivity
   obtain ⟨k,hk,hball⟩ :=

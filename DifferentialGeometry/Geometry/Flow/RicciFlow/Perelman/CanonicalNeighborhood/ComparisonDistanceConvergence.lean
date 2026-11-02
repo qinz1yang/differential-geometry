@@ -58,17 +58,17 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
 
-private local instance comparisonDistanceC1 : IsManifold I3 1 N :=
+private local instance comparisonDistanceC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem eventually_metricDistance_bounds_on_compact_of_comparisons
     {ι : Type*} {l : Filter ι} {M : ι → Type v}
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-    [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)]
-    (h : ℝ → SmoothRiemannianMetric I3 N) (g : ∀ i, ℝ → SmoothRiemannianMetric I3 (M i))
-    (F : ∀ i, PartialDiffeomorph I3 I3 N (M i) ∞)
+    [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)]
+    (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N) (g : ∀ i, ℝ → SmoothRiemannianMetric ThreeSpaceModel (M i))
+    (F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N (M i) ∞)
     {times : Set ℝ} {s eps : ℝ} (hs : s ∈ times) (heps : 0 ≤ eps) (heps1 : eps < 1)
     (hcomplete : RiemannianMetricComplete (h s))
     (hcompare : ∀ K : Set N, IsCompact K → ∀ᶠ i in l, K ⊆ (F i).source ∧
@@ -104,10 +104,10 @@ theorem eventually_metricDistance_bounds_on_compact_of_comparisons
   have hball := hcomplete.closedEBall_isCompact p R
   filter_upwards [hcompare _ hball] with i hi
   obtain ⟨hsource, ⟨C⟩⟩ := hi
-  have hequiv : ∀ y ∈ riemannianClosedBallOf (h s) p R, ∀ v : TangentSpace I3 y,
+  have hequiv : ∀ y ∈ riemannianClosedBallOf (h s) p R, ∀ v : TangentSpace ThreeSpaceModel y,
       (1 - eps) * (h s).inner y v v ≤ (g i s).inner (F i y)
-        (mfderiv I3 I3 (F i) y v) (mfderiv I3 I3 (F i) y v) ∧
-      (g i s).inner (F i y) (mfderiv I3 I3 (F i) y v) (mfderiv I3 I3 (F i) y v) ≤
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) ∧
+      (g i s).inner (F i y) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) ≤
         (1 + eps) * (h s).inner y v v := by
     intro y hy v
     have hh := C.equivalence s hs y hy v
@@ -136,17 +136,17 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
 
-private local instance inverseComparisonC1 : IsManifold I3 1 N :=
+private local instance inverseComparisonC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem tendsto_metricDistance_sub_of_comparisons
     {ι : Type*} {l : Filter ι} {M : ι → Type v}
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-    [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)]
-    (h : ℝ → SmoothRiemannianMetric I3 N) (g : ∀ i, ℝ → SmoothRiemannianMetric I3 (M i))
-    (F : ∀ i, PartialDiffeomorph I3 I3 N (M i) ∞)
+    [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)]
+    (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N) (g : ∀ i, ℝ → SmoothRiemannianMetric ThreeSpaceModel (M i))
+    (F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N (M i) ∞)
     {times : Set ℝ} {s : ℝ} (hs : s ∈ times)
     (hcomplete : RiemannianMetricComplete (h s))
     (hcompare : ∀ eps : ℝ, 0 < eps → ∀ K : Set N, IsCompact K →

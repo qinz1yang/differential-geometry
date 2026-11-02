@@ -101,7 +101,7 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
     rw [min_eq_right hε']
     linarith only [h1]
   obtain ⟨F, OF, hOF, hCOF, hFs, hFr, -, -, hFlip, -, -, hgrad⟩ :=
-    exists_localized_distance_smoothing_lfr02 k hr2 hnorm hε isClosed_singleton
+    exists_localized_distance_smoothing_with_gradient_bound k hr2 hnorm hε isClosed_singleton
       (singleton_nonempty z₀) hUo hUY (fun x hx v hv v' hv' => by
         have hx₁ : 1 / 2 ≤ dist z₀ x := by rw [dist_comm]; exact hx.1.le
         have hx₂ : dist z₀ x ≤ 37 / 4 := by rw [dist_comm]; exact hx.2.le

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
-import DifferentialGeometry.Analysis.Analytic.GaussianTensorApproxF3B1
+import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
 
 set_option autoImplicit false
 

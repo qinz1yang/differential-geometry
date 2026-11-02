@@ -65,33 +65,33 @@ theorem exists_rank_one_plane_field_of_edge_sections {Δ β₂ Γ sg eg : ℝ} (
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
-        ∃ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-          (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-              fc27SlimSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1) ∧
-          (∀ select : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
-            (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-                fc27SlimSet P.toLocalChartFamily 8,
-              cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)
+        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+          (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+              slimCloudSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1) ∧
+          (∀ select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+            (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 8,
+              cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
                 (select x) = x) →
-            ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-                fc27SlimSet P.toLocalChartFamily 7,
+            ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 7,
               hausdorffEDist (cgpProjMap P.toLocalChartFamily P.zero
-                  (cgpQ3Tags P.toLocalChartFamily P.zero) '' fc27SlimSet P.toLocalChartFamily 8 ∩
+                  (cgpSlimProjectionTags P.toLocalChartFamily P.zero) '' slimCloudSet P.toLocalChartFamily 8 ∩
                   ball x (sg * ρ (select x) / Γ))
                 ((AffineSubspace.mk' x (plane x) :
-                    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball x (sg * ρ (select x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (select x)))) ∧
-          ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-              fc27SlimSet P.toLocalChartFamily 7,
+          ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+              slimCloudSet P.toLocalChartFamily 7,
             ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
-            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
+            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
               x →
             let Pq := (plane x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
             Function.Surjective Pq ∧
             (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                (cgpQ3Tags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+                (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
               eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
             (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
               1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
@@ -101,7 +101,7 @@ theorem exists_rank_one_plane_field_of_edge_sections {Δ β₂ Γ sg eg : ℝ} (
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
   exact h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P.toLocalChartPacketsRVZ
+    P.toLocalChartAtlasWithSlimValueAndZeroShell
 
 theorem lambda_le_quarter {Δ Λ : ℝ} (h : 1000000 * Δ * Λ < 1 / 100000) :
     Λ * (1000000 * Δ) ≤ 1 / 4 := by
@@ -125,20 +125,20 @@ theorem slim_coherence {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
-        ∃ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-          ∀ select : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
-            (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-                fc27SlimSet P.toLocalChartFamily 8,
-              cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)
+        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+          ∀ select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+            (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 8,
+              cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
                 (select x) = x) →
             ∀ L' : ℝ, 1 ≤ L' → L' * sg ≤ 1 / 5 →
             Γ < min (1 / (4 * (5 / 3)))
               (min (1 / (2 * (L' * (5 / 3) + 3))) (1 / (4 * (5 / 3 + 1)))) →
-            ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-                fc27SlimSet P.toLocalChartFamily 7,
-            ∀ y ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-                fc27SlimSet P.toLocalChartFamily 7,
+            ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 7,
+            ∀ y ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+                slimCloudSet P.toLocalChartFamily 7,
               dist y x ≤ L' * max (sg * ρ (select x)) (sg * ρ (select y)) →
               ‖(plane x)ᗮ.starProjection (y - x)‖ ≤ Γ * (sg * ρ (select x)) ∧
                 ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * Γ := by

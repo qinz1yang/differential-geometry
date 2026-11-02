@@ -53,20 +53,20 @@ theorem isOpen_circleY (j : S.CircleIdx) : IsOpen (S.circleY j) := by
   have hj : j.1 ∈ S.family.circle.centres := (Set.Finite.mem_toFinset _).mp j.2
   have hη : ContinuousOn (S.circleEta j.1) (ball j.1 (200 * S.rho j.1)) := by
     rw [S.circleEta_eq_cgpCircleCoord j]
-    exact (circleCoord_contMDiffOn S.family.toLocalPacketsOnB hj).continuousOn
+    exact (circleCoord_contMDiffOn S.family.toLocalChartFamilyWithEdgeFamilyOn hj).continuousOn
   have h := hη.isOpen_inter_preimage isOpen_ball
     (isOpen_lt continuous_norm (continuous_const (y := (5 : ℝ))))
   exact h
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem circle_adjusted_contMDiff (j : S.CircleIdx) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ²) ∞
@@ -84,11 +84,11 @@ theorem circle_level_connected (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 1000000
   have hr := S.rho_pos j.1
   obtain ⟨H, hH0, hH1, hcoord⟩ := C.circle_coordinates hc
   have e := S.circleEta_eq_cgpCircleCoord j
-  set η' := circleCoord S.family.toLocalPacketsOnB j.1 hj with hη'
+  set η' := circleCoord S.family.toLocalChartFamilyWithEdgeFamilyOn j.1 hj with hη'
   have eq : ∀ q, S.circleEta j.1 q = η' q := fun q => congrFun e q
   have hU := S.isOpen_circleY j
   have hη : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℝ²) ∞ η' (S.circleY j) :=
-    (circleCoord_contMDiffOn S.family.toLocalPacketsOnB hj).mono fun q hq => hq.1
+    (circleCoord_contMDiffOn S.family.toLocalChartFamilyWithEdgeFamilyOn hj).mono fun q hq => hq.1
   have hgη : ∀ y ∈ S.circleY j,
       ‖S.circleKappa j (C.toChain.stageMap 0 y.val) - η' y‖ < 1 / 800 := by
     intro y hy
@@ -98,7 +98,7 @@ theorem circle_level_connected (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 1000000
       (show E3 →L[ℝ] ℝ² from mfderiv (𝓡 3) 𝓘(ℝ, ℝ²) η' y).comp R = ContinuousLinearMap.id ℝ ℝ² ∧
         ∀ w, (fun (q : W.pieceInterior ⊤) (v : E3) =>
           (S.rho j.1)⁻¹ * Real.sqrt (S.completion.metric.inner q v v)) y (R w) ≤ 2 * ‖w‖ :=
-    fun y hy => circle_gram_right_inverse S.family.toLocalPacketsOnB hβ hd hj hy.1
+    fun y hy => circle_gram_right_inverse S.family.toLocalChartFamilyWithEdgeFamilyOn hβ hd hj hy.1
   have hDg : ∀ y ∈ S.circleY j, ∀ v : E3,
       ‖(show E3 →L[ℝ] ℝ² from mfderiv (𝓡 3) 𝓘(ℝ, ℝ²)
           (fun q : W.pieceInterior ⊤ => S.circleKappa j (C.toChain.stageMap 0 q.val)) y) v -
@@ -112,7 +112,7 @@ theorem circle_level_connected (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 1000000
     exact (congrArg (fun t => ‖mvfderiv (𝓡 3) (fun x : W.pieceInterior ⊤ =>
       S.circleKappa j (C.toChain.stageMap 0 x.val)) y v - t‖) e4).symm.trans_le hD'
   have hQ : IsCompact {y | y ∈ S.circleY j ∧ ‖η' y‖ ≤ 401 / 100 * 1} := by
-    convert isCompact_circleSlab_of_localPackets S.family.toLocalPacketsOnB hj (a := 401 / 100)
+    convert isCompact_circleSlab_of_localCover S.family.toLocalChartFamilyWithEdgeFamilyOn hj (a := 401 / 100)
       (by norm_num) using 1
     ext x
     constructor
@@ -121,7 +121,7 @@ theorem circle_level_connected (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 1000000
     · rintro ⟨hx, hxa⟩
       exact ⟨⟨hx, lt_of_eq_of_lt (congrArg norm (eq x)) (by linarith)⟩, by linarith⟩
   have hconn : IsConnected {y | y ∈ S.circleY j ∧ η' y = a} := by
-    convert isConnected_circleLevel_of_localPackets S.family.toLocalPacketsOnB hj (a := a) (by linarith)
+    convert isConnected_circleLevel_of_localCover S.family.toLocalChartFamilyWithEdgeFamilyOn hj (a := a) (by linarith)
       using 1
     ext x
     constructor
@@ -135,6 +135,6 @@ theorem circle_level_connected (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 1000000
     (C.circle_adjusted_contMDiff j).contMDiffOn le_rfl (by linarith) hgη _ hH0
     (by linarith) hright hDg hQ hconn
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

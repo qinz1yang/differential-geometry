@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-theorem DiskRegularity.ConsumerAudit.morrey_normalized_height_hessian_bound_of_root_coordinate
+theorem DiskRegularity.morrey_normalized_height_hessian_bound_of_root_coordinate
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -55,7 +55,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_normalized_height_hessian_bound_of_r
       ∃ C > 0, ∀ᶠ w in 𝓝 (0 : ℂ),
         ‖fderiv ℝ (fderiv ℝ H) w‖ ≤ C * ‖w‖ ^ m := by
   obtain ⟨r, C, hr, hC, _, hbound⟩ :=
-    DiskRegularity.ConsumerAudit.morrey_root_coordinate_second_derivative_bound
+    _root_.DiskRegularity.morrey_root_coordinate_second_derivative_bound
       hu ha hB hBne hfactor e hae heliteral
   have hforward : ∃ C > 0, ∀ᶠ z in 𝓝[≠] a,
       ‖fderiv ℝ (fderiv ℝ (e : ℂ → ℂ)) z‖ ≤ C := by
@@ -65,5 +65,5 @@ theorem DiskRegularity.ConsumerAudit.morrey_normalized_height_hessian_bound_of_r
     exact (hbound z hz hza).2
   have hinverse := DifferentialGeometry.Analysis.exists_eventually_norm_second_fderiv_symm_le
     e hae hea he1 hei1 he2 hei2 hforward
-  exact DiskRegularity.ConsumerAudit.morrey_normalized_height_hessian_bound
+  exact _root_.DiskRegularity.morrey_normalized_height_hessian_bound
     hu ha hm hB hBne hfactor hN e hae hea hei1 hei2 hinverse hepower

@@ -26,25 +26,25 @@ private theorem secLower_zero_of_local_normalized_metric_convergence
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : AdmissiblePinchingFunction Phi)
     (f : ℕ → ℕ) (hf : StrictMono f)
-    (L : PointedRiemannianManifold.{0, 0, 0} I3)
+    (L : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel)
     (V : TopologicalSpace.Opens L.M) (hp : L.basepoint ∈ V)
-    (F : ∀ i, PartialDiffeomorph I3 I3 L.M (X.term (f i)).M ∞)
+    (F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (X.term (f i)).M ∞)
     (hsource : ∀ i, (V : Set L.M) ⊆ (F i).source)
     (hbase : ∀ i, F i L.basepoint = (X.term (f i)).basepoint)
     (t : ℝ) (ht : t ≤ 0)
-    (G : ℕ → SmoothRiemannianMetric I3 V) (g r : SmoothRiemannianMetric I3 V)
-    (hmetric : ∀ i (x : V) (v w : TangentSpace I3 x),
+    (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel V) (g r : SmoothRiemannianMetric ThreeSpaceModel V)
+    (hmetric : ∀ i (x : V) (v w : TangentSpace ThreeSpaceModel x),
       (G i).inner x v w = ((X.term (f i)).S.base.metric t).inner (F i x)
-        (mfderiv I3 I3 (F i) x v) (mfderiv I3 I3 (F i) x w))
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) x w))
     (hconv : MetricCInfConvergenceOnCompacts G g r) :
     SecLower g 0 univ ∧ (t = 0 → metricScalarAt g ⟨L.basepoint, hp⟩ = 1) := by
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 V.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel V.isOpen)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let P : PointedRiemannianManifold I3 := {L.restrictOpen V hp with metric := g}
-  let Y : PointedRiemannianSeq I3 := {obj := fun i => {P with metric := G i}}
+  let P : PointedRiemannianManifold ThreeSpaceModel := {L.restrictOpen V hp with metric := g}
+  let Y : PointedRiemannianSeq ThreeSpaceModel := {obj := fun i => {P with metric := G i}}
   let maps : PointedRiemannianConvergenceMaps Y P id := {
-    partialDiffeomorph := fun _ => PartialDiffeomorph.refl (I := I3) V
+    partialDiffeomorph := fun _ => PartialDiffeomorph.refl (I := ThreeSpaceModel) V
     source_exhausts := ⟨fun _ => isOpen_univ, fun _ => subset_univ _,
       fun _ _ => ⟨0, fun _ _ => subset_univ _⟩⟩
     base_mem := fun _ => mem_univ _
@@ -55,22 +55,22 @@ private theorem secLower_zero_of_local_normalized_metric_convergence
       exact Eventually.of_forall fun i => ⟨univ, isOpen_univ, subset_univ _, subset_univ _,
         fun x _ v w => by
           change (G i).inner x v w = (G i).inner x
-            (mfderiv I3 I3 id x v) (mfderiv I3 I3 id x w)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel id x v) (mfderiv ThreeSpaceModel ThreeSpaceModel id x w)
           rw [mfderiv_id]
           rfl⟩)
-  have hlocal (i : ℕ) : IsLocalDiffeomorph I3 I3 ∞ (fun x : V => F i x) :=
+  have hlocal (i : ℕ) : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (fun x : V => F i x) :=
     isLocalDiffeomorph_restrict_open V (fun x => ⟨F i, hsource i x.property, fun _ _ => rfl⟩)
   have hg (i : ℕ) : G i = localPullMetric ((X.term (f i)).S.base.metric t)
       (fun x : V => F i x) (hlocal i) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    have hd (z : TangentSpace I3 x) : mfderiv I3 I3 (fun x : V => F i x) x z =
-        mfderiv I3 I3 (F i) (x : L.M) z := by
-      change mfderiv I3 I3 ((F i : L.M → (X.term (f i)).M) ∘ Subtype.val) x z = _
+    have hd (z : TangentSpace ThreeSpaceModel x) : mfderiv ThreeSpaceModel ThreeSpaceModel (fun x : V => F i x) x z =
+        mfderiv ThreeSpaceModel ThreeSpaceModel (F i) (x : L.M) z := by
+      change mfderiv ThreeSpaceModel ThreeSpaceModel ((F i : L.M → (X.term (f i)).M) ∘ Subtype.val) x z = _
       rw [mfderiv_comp x
         (((F i).contMDiffOn_toFun.contMDiffAt
           ((F i).open_source.mem_nhds (hsource i x.property))).mdifferentiableAt (by simp))
-          ((contMDiff_subtype_val (I := I3) (U := V) (n := ∞)).mdifferentiableAt (by simp)),
+          ((contMDiff_subtype_val (I := ThreeSpaceModel) (U := V) (n := ∞)).mdifferentiableAt (by simp)),
         ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
     rw [localPullMetric_inner, hd, hd]
     exact hmetric i x v w
@@ -96,7 +96,7 @@ private theorem secLower_zero_of_local_normalized_metric_convergence
     (X.scale_tendsto.comp hf.tendsto_atTop) hpin
   refine ⟨?_, ?_⟩
   · intro x _ v w
-    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> rfl
     have hh : 0 ≤ metricRm04StandardAt g x v w w v := hsec x v w
@@ -114,11 +114,11 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∃ f : ℕ → ℕ, StrictMono f ∧
-            ∃ L : PointedRiemannianManifold.{0, 0, 0} I3,
+            ∃ L : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel,
             ∃ V : TopologicalSpace.Opens L.M, ∃ hp : L.basepoint ∈ V,
-            ∃ F : ∀ i, PartialDiffeomorph I3 I3 L.M (X.term (f i)).M ∞,
+            ∃ F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (X.term (f i)).M ∞,
             ∃ htau : -tau ≤ 0,
-            ∃ S : ℕ → SolutionOn (I := I3) (M := V) (RealTimeInterval.closed (-tau) 0 htau),
+            ∃ S : ℕ → SolutionOn (I := ThreeSpaceModel) (M := V) (RealTimeInterval.closed (-tau) 0 htau),
             IsCompact (closure (V : Set L.M)) ∧
             (∀ i, closure (V : Set L.M) ⊆ (F i).source) ∧
             (∀ i, F i L.basepoint = (X.term (f i)).basepoint) ∧
@@ -127,17 +127,17 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
             (∀ i, (F i) '' closure (V : Set L.M) ⊆
               riemannianBallOf ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint r) ∧
             (∀ i, IsSolutionOn (S i)) ∧
-            (∀ i t (x : V) (v w : TangentSpace I3 x),
+            (∀ i t (x : V) (v w : TangentSpace ThreeSpaceModel x),
               ((S i).base.metric t).inner x v w =
                 ((X.term (f i)).S.base.metric t).inner (F i x)
-                  (mfderiv I3 I3 (F i) x v) (mfderiv I3 I3 (F i) x w)) ∧
+                  (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) x w)) ∧
             MetricCInfConvergenceOnCompacts (fun i => (S i).base.metric 0)
               (L.metric.restrictOpen V) (L.metric.restrictOpen V) ∧
             (∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧ ∀ i m t, t ∈ Icc (-tau) 0 →
               ∀ x : V, curvDerivNorm m ((S i).base.metric t) x ≤ B m) ∧
-            ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric I3 V,
+            ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel V,
               g 0 = L.metric.restrictOpen V ∧
-              IsSolutionOn ({base.metric := g} : SolutionOn (I := I3) (M := V)
+              IsSolutionOn ({base.metric := g} : SolutionOn (I := ThreeSpaceModel) (M := V)
                 (RealTimeInterval.closed (-tau / 2) 0 (by linarith))) ∧
               (∀ t ∈ Icc (-tau / 2) 0, SecLower (g t) 0 univ) ∧
               metricScalarAt (g 0) ⟨L.basepoint, hp⟩ = 1 ∧
@@ -187,10 +187,10 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
   let _ : LocallyCompactSpace Q := ChartedSpace.locallyCompactSpace ThreeSpace Q
   let _ : SigmaCompactSpace Q := sigmaCompactSpace_of_locallyCompact_secondCountable
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 V.isOpen)
-  let L : PointedRiemannianManifold.{0, 0, 0} I3 := {
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel V.isOpen)
+  let L : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel := {
     M := Q
     topology := top
     charted := chart
@@ -208,10 +208,10 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
   have hsrc (i : ℕ) : (V : Set Q) ⊆ (Psi i).source :=
     fun x hx => hsource i (subset_closure (hVU' hx))
   let D := RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)
-  have hpull (i : ℕ) : ∃ S : SolutionOn (I := I3) (M := V) D, IsSolutionOn S ∧
-      ∀ t (x : V) (v w : TangentSpace I3 x), (S.base.metric t).inner x v w =
+  have hpull (i : ℕ) : ∃ S : SolutionOn (I := ThreeSpaceModel) (M := V) D, IsSolutionOn S ∧
+      ∀ t (x : V) (v w : TangentSpace ThreeSpaceModel x), (S.base.metric t).inner x v w =
         ((X.term (f i)).S.base.metric t).inner (Psi i x)
-          (mfderiv I3 I3 (Psi i) x v) (mfderiv I3 I3 (Psi i) x w) := by
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (Psi i) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Psi i) x w) := by
     obtain ⟨S, hS, hmetric⟩ := KappaSolutions.exists_local_solution_of_partialDiffeomorph
       (X.term (f i)).S (X.term (f i)).isSolution (Psi i) V (hsrc i)
     refine ⟨S.timeRestrict D, isSolutionOn_timeRestrict hS ?_ ?_, hmetric⟩
@@ -233,7 +233,7 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
     intro x v w
     have hnear : (Psi i : Q → (X.term (f i)).M) =ᶠ[𝓝 (x : Q)] F (i + N) :=
       Filter.eventuallyEq_of_mem ((Psi i).open_source.mem_nhds (hsrc i x.property)) (hEq i)
-    have hv := hnear.mfderiv_eq (I := I3) (I' := I3)
+    have hv := hnear.mfderiv_eq (I := ThreeSpaceModel) (I' := ThreeSpaceModel)
     change (G (i + N)).inner ⟨x, hVU' x.property⟩ v w = _
     erw [(hN (i + N) (Nat.le_add_left N i)).1.2, hmetric, hnear.self_of_nhds, hv]
     rfl

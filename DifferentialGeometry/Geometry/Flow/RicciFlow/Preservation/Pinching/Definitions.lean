@@ -107,8 +107,8 @@ theorem cubicQ_eigen (l1 l2 l3 : Real) :
         (DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3)
         (DifferentialGeometry.Geometry.Curvature.ricciEigenNormSq3 l1 l2 l3)
         (DifferentialGeometry.Geometry.Curvature.ricciEigenTraceCube3 l1 l2 l3) =
-      DifferentialGeometry.Geometry.Curvature.hamiltonCubicQ3 l1 l2 l3 := by
-  unfold cubicQAt DifferentialGeometry.Geometry.Curvature.hamiltonCubicQ3
+      DifferentialGeometry.Geometry.Curvature.hamiltonCubicQ l1 l2 l3 := by
+  unfold cubicQAt DifferentialGeometry.Geometry.Curvature.hamiltonCubicQ
   ring
 
 theorem trace_free_ricci_norm_sq_eigenvalues (l1 l2 l3 : Real) :

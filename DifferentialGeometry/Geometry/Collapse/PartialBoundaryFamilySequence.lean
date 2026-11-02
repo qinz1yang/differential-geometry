@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeq
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletion
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
 
@@ -21,9 +21,9 @@ def PartialBoundaryFamilyOnSeq (K : ℕ) (A : ℝ → ℝ) {δStar : ℝ}
     20 * Λz ≤ (T.toClosed R.ϑ R.shortErr R.bcgErr).T₀Low R.stage R.later.circle R.later.excl
       R.later.err R.later.scale R.later.split.b R.later.split.β₁ ∧
     ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ n : ℕ, R.tail ≤ n →
-      BoundaryPacketsOutBFR (W n) (g n) K A (boundaryCounterexampleRatio δStar (n + 1)) (B n)
+      BoundaryCollarCompletion (W n) (g n) K A (boundaryCounterexampleRatio δStar (n + 1)) (B n)
         ((n + 1 : ℕ) : ℝ) R.later.scale.Λ R.later.scale.w
-        (closedβV3 R.later.split.β₁ R.later.excl) R.later.excl.Δ R.later.err.co.qs
+        (closedBetaByDimension R.later.split.β₁ R.later.excl) R.later.excl.Δ R.later.err.co.qs
         R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s R.later.err.wk.b'
         R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc R.later.Lmax
         R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
@@ -56,7 +56,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {δStar : ℝ} {W : ℕ → CompactCarrier.
 theorem exists_tail (h : PartialBoundaryFamilyOnSeq K A W g B R βd εN εr δ' Λz) :
     ∃ N : ℕ, R.tail ≤ N ∧ ∀ n : ℕ, N ≤ n →
       ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δStar (n + 1))
-        (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) βd εN), P.cusp = B n := by
+        (cuspTolerance (closedBetaByDimension R.later.split.β₁ R.later.excl 1) βd εN), P.cusp = B n := by
   obtain ⟨δ, hδ⟩ := h.2.2.2.2.2.2
   refine ⟨R.tail, le_rfl, fun n hN => ?_⟩
   exact (hδ.2.2 n hN).imp fun P hP => hP.1

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducerIdx
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyInputs
 
 set_option autoImplicit false
 

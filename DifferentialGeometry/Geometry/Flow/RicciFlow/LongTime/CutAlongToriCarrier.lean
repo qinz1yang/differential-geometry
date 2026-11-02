@@ -164,9 +164,9 @@ theorem collar_pm_mem_cutSet (i : Fin F.count) (t : Torus) {s : ℝ}
 
 end Sets
 
-abbrev E1 := EuclideanSpace ℝ (Fin 1)
+abbrev EuclideanLine := EuclideanSpace ℝ (Fin 1)
 
-def coordLinear : ((E1 × E1) × ℝ) ≃ₗ[ℝ] E3 where
+def coordLinear : ((EuclideanLine × EuclideanLine) × ℝ) ≃ₗ[ℝ] E3 where
   toFun x := WithLp.toLp 2 ![x.2, x.1.1 0, x.1.2 0]
   invFun v := ((WithLp.toLp 2 ![v 1], WithLp.toLp 2 ![v 2]), v 0)
   map_add' x y := by ext i; fin_cases i <;> simp
@@ -178,12 +178,12 @@ def coordLinear : ((E1 × E1) × ℝ) ≃ₗ[ℝ] E3 where
     · ext i; fin_cases i; simp
   right_inv v := by ext i; fin_cases i <;> simp
 
-def coordEquiv : ((E1 × E1) × ℝ) ≃L[ℝ] E3 := coordLinear.toContinuousLinearEquiv
+def coordEquiv : ((EuclideanLine × EuclideanLine) × ℝ) ≃L[ℝ] E3 := coordLinear.toContinuousLinearEquiv
 
-theorem coordEquiv_zero (x : (E1 × E1) × ℝ) : coordEquiv x 0 = x.2 := rfl
+theorem coordEquiv_zero (x : (EuclideanLine × EuclideanLine) × ℝ) : coordEquiv x 0 = x.2 := rfl
 
-def coordDiffeo : Diffeomorph ((modelWithCornersSelf ℝ (E1 × E1)).prod 𝓘(ℝ, ℝ)) (𝓡 3)
-    ((E1 × E1) × ℝ) E3 ∞ where
+def coordDiffeo : Diffeomorph ((modelWithCornersSelf ℝ (EuclideanLine × EuclideanLine)).prod 𝓘(ℝ, ℝ)) (𝓡 3)
+    ((EuclideanLine × EuclideanLine) × ℝ) E3 ∞ where
   toEquiv := coordEquiv.toEquiv
   contMDiff_toFun := by
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]

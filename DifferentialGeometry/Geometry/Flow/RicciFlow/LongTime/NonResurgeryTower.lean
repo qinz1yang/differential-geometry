@@ -145,7 +145,7 @@ theorem hNRprime_of_X (P : OrientedThreeStage.{u}) (g : P.Metric) :
   intro pBase Γf S F hT q hdiag hacc hrad hord hRm hmm params records h1 h2 h3 h4 h5 h6 h7 h8 B hB
   obtain ⟨TX, hTX, hXB⟩ :=
     hX S F hT q hdiag hacc hrad hord hRm hmm params records h1 h2 h3 h4 h5 h6 h7 h8 B hB
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   have hanti := neckRadius_antitone_of_chainDiagonal S q hdiag
   have hρ : 0 < q.neckRadius 0 := q.neckRadius_pos 0 le_rfl
   have hc4 := params.recenterConstant_ge_four

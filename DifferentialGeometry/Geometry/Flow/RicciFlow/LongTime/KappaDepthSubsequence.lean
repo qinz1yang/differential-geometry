@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem kRouteHICond_noJ10_kappaC
+theorem exists_strict_mono_depth_extendable_of_kappa_noncollapsing
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -202,7 +202,7 @@ theorem kRouteHICond_noJ10_kappaC
     (fun A T Q hA hT hQ hstep => ?_)
     (hanchor0_of_extendAt hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
     (hextend_lower Hs ts ys R hR
-      (depthExtendable_add_of_crossingTracedHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar
+      (depthExtendable_add_of_crossingTracedRegionWithHamiltonIveyPinching hphi recordsF hHI hend hGi hcan hδF hqcan hpar
         hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
         hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX
         hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX))

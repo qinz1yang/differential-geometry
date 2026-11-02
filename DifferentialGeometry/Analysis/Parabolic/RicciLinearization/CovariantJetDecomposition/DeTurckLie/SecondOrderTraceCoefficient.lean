@@ -44,7 +44,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 def deTurckLieSecondOrderDivSlotPermA : Equiv.Perm (Fin 4) :=
   Equiv.swap (0 : Fin 4) 2 * Equiv.swap (2 : Fin 4) 3 * Equiv.swap (3 : Fin 4) 1
 
-def deTurckLieSecondOrderDivSlotPermAT : Equiv.Perm (Fin 4) :=
+def deTurckLieSecondOrderDivSlotPermATranspose : Equiv.Perm (Fin 4) :=
   Equiv.swap (0 : Fin 4) 3 * Equiv.swap (3 : Fin 4) 1
 
 theorem deTurckLieSecondOrderDivSlotPermA_apply :
@@ -52,9 +52,9 @@ theorem deTurckLieSecondOrderDivSlotPermA_apply :
       deTurckLieSecondOrderDivSlotPermA 2 = 3 ∧ deTurckLieSecondOrderDivSlotPermA 3 = 1 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
 
-theorem deTurckLieSecondOrderDivSlotPermAT_apply :
-    deTurckLieSecondOrderDivSlotPermAT 0 = 3 ∧ deTurckLieSecondOrderDivSlotPermAT 1 = 0 ∧
-      deTurckLieSecondOrderDivSlotPermAT 2 = 2 ∧ deTurckLieSecondOrderDivSlotPermAT 3 = 1 := by
+theorem deTurckLieSecondOrderDivSlotPermATranspose_apply :
+    deTurckLieSecondOrderDivSlotPermATranspose 0 = 3 ∧ deTurckLieSecondOrderDivSlotPermATranspose 1 = 0 ∧
+      deTurckLieSecondOrderDivSlotPermATranspose 2 = 2 ∧ deTurckLieSecondOrderDivSlotPermATranspose 3 = 1 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
 
 noncomputable def domDomCongrFibPerm (σ : Equiv.Perm (Fin 4)) (x : M) :
@@ -202,7 +202,7 @@ theorem deTurckLieTraceCoeff_metricPerturbationPath_jointContMDiff (g₀ : Smoot
 def deTurckLieSecondOrderPrincipalCoeff (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 4 2 :=
   deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ deTurckLieSecondOrderDivSlotPermA
-    + deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ deTurckLieSecondOrderDivSlotPermAT
+    + deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ deTurckLieSecondOrderDivSlotPermATranspose
     - traceHessianCoeff (I := I) (M := M) g₀ g₁
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -221,21 +221,21 @@ theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointContMDif
   have hA := deTurckLieTraceCoeff_metricPerturbationPath_jointContMDiff (I := I) g₀ T T' hδ hδ'
     deTurckLieSecondOrderDivSlotPermA
   have hAT := deTurckLieTraceCoeff_metricPerturbationPath_jointContMDiff (I := I) g₀ T T' hδ hδ'
-    deTurckLieSecondOrderDivSlotPermAT
+    deTurckLieSecondOrderDivSlotPermATranspose
   have hH := traceHessianCoeff_metricPerturbationPath_jointContMDiff (I := I) g₀ T T' hδ hδ'
   have hadd := jointTotalSpaceRS_add_local (I := I) (r := 4) (s := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ => (deTurckLieTraceCoeff (I := I) g₀
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) deTurckLieSecondOrderDivSlotPermA).toSection p.1)
     (fun p : M × ℝ => (deTurckLieTraceCoeff (I := I) g₀
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) deTurckLieSecondOrderDivSlotPermAT).toSection p.1)
+        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) deTurckLieSecondOrderDivSlotPermATranspose).toSection p.1)
     hA hAT
   have hsub := jointTotalSpaceRS_sub_local (I := I) (r := 4) (s := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ => (deTurckLieTraceCoeff (I := I) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) deTurckLieSecondOrderDivSlotPermA).toSection p.1
         + (deTurckLieTraceCoeff (I := I) g₀
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) deTurckLieSecondOrderDivSlotPermAT).toSection p.1)
+          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) deTurckLieSecondOrderDivSlotPermATranspose).toSection p.1)
     (fun p : M × ℝ => (traceHessianCoeff (I := I) g₀
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)).toSection p.1)
     hadd hH

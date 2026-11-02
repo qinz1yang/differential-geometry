@@ -18,7 +18,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.charted RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
 
 theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, ∃ hc : 0 < c, 0 < epsStar ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
@@ -27,7 +27,7 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds
             ∀ H : RealizedFiniteHorn X.toFlowSequence, ∀ x : ℕ → H.space,
               ∀ hQ : ∀ n, 1 ≤ metricScalarAt H.metric (x n),
                 ∃ threshold : ℕ → ℕ, ∀ n j, threshold n ≤ j →
-                  ∃ S : SolutionOn (I := I3) (M := (X.term (H.subseq j)).M)
+                  ∃ S : SolutionOn (I := ThreeSpaceModel) (M := (X.term (H.subseq j)).M)
                     (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
                     IsSolutionOn S ∧
                     (∀ t, S.base.metric t =
@@ -45,7 +45,7 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds
                     ∀ m : ℕ, ∀ t ∈ Icc (-(c / 24)) 0,
                       ∀ y ∈ riemannianClosedBallOf (S.base.metric 0) (H.maps j (x n))
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := I3) m (S.base.metric t) y ≤ B m := by
+                      curvDerivNorm (I := ThreeSpaceModel) m (S.base.metric t) y ≤ B m := by
   obtain ⟨epsStar, c, C, hc, hepsStar, hC, hsolutions⟩ :=
     RealizedFiniteHorn.exists_original_source_local_solutions hmod
   refine ⟨epsStar, c, C, hc, hepsStar, hC, ?_⟩
@@ -70,7 +70,7 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds
   have hcurvSq : ∀ s ∈ Icc (-(c / 6)) 0,
       ∀ z ∈ riemannianClosedBallOf (S.base.metric 0) (H.maps j (x n))
         (c / Real.sqrt 3),
-      curvDerivNormSq (I := I3) 0 (S.base.metric s) z ≤ K ^ 2 := by
+      curvDerivNormSq (I := ThreeSpaceModel) 0 (S.base.metric s) z ≤ K ^ 2 := by
     intro s hs z hz
     have hb := (hcurv z s hs hz).2
     have hnonneg : 0 ≤ FlowMetricBall.rmNormSq S s z :=

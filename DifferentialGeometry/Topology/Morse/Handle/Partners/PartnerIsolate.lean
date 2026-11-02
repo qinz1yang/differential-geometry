@@ -604,7 +604,7 @@ theorem exists_small_partner [SigmaCompactSpace M] {p q : M}
     (fun r hr => hr) (fun r hr hr' => absurd hr hr') (fun _ _ => s)
     (fun r hr => (D₂.chart r hr).R') (fun _ _ => s)
     (fun r hr => ⟨by linarith only [hr₀2 r hr, hs0], hsR2 r hr⟩)
-    (fun r hr => ⟨(hsR2 r hr).trans_lt (D₂.chart r hr).hRR', le_refl _⟩)
+    (fun r hr => ⟨(hsR2 r hr).trans_lt (D₂.chart r hr).normalFormRadius_lt_chartBallRadius, le_refl _⟩)
     (fun r hr => ⟨by linarith only [hr₀2 r hr, hs0], hsrm2 r hr, le_refl _⟩)
     (fun r hr => D₂.inStrip r hr) (fun x _ hx => hx)
   have hflow3 : ∀ t z, D₃.flow t z = D₂.flow t z :=
@@ -1306,7 +1306,7 @@ theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
     hmeet'
   have hR'q : 2 * ε < (D'.chart q hq).R' ^ 2 := by
     rw [(hchart q hq).2.2.2.2.1]
-    have := pow_lt_pow_left₀ (D.chart q hq).hRR' (D.chart q hq).R_pos.le two_ne_zero
+    have := pow_lt_pow_left₀ (D.chart q hq).normalFormRadius_lt_chartBallRadius (D.chart q hq).R_pos.le two_ne_zero
     exact hRq.trans_lt this
   have hS2 := leftLoop_eq_of_le D' hq hkq' (ε := ε) (ε' := ε'') (c := c) hε''pos hε''ε
     hr₀q'' hR'q

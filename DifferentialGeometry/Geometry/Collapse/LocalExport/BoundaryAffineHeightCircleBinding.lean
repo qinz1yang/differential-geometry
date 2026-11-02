@@ -51,7 +51,7 @@ theorem circle_differential {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 
       letI := inducedMetricSpace ĝ
       ∀ (_ : CompleteSpace (W.pieceInterior ⊤)) (U₁ U₂ : Set (W.pieceInterior ⊤)),
       (∀ x ∈ U₁, ENNReal.ofReal 5 < distanceToBoundary W g x) →
-      ∀ (F : LocalPacketsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      ∀ (F : LocalChartFamilyWithZeroModelsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁ U₂)
         (j : W.pieceInterior ⊤) (hj : j ∈ F.circle.centres) (bb : Fin P.cusp.count),
         (∃ x ∈ tsupport (P.block bb), riemannianEDistOf g j.val x < ENNReal.ofReal (10 * ρ j)) →
@@ -126,8 +126,8 @@ theorem circle_differential {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 
   obtain ⟨t₀, f, hf⟩ := hKL
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (F.circle.centres_subset hj).1
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
-  obtain ⟨-, hdistC⟩ := consumer_domain_completion W g ĝ heq ρ hρ hη0 hbcp hn j hj5
-  obtain ⟨himgC, -⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := η⁻¹ / 4)
+  obtain ⟨-, hdistC⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ hη0 hbcp hn j hj5
+  obtain ⟨himgC, -⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ (C := η⁻¹ / 4)
     (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
@@ -194,7 +194,7 @@ theorem circle_differential {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 
       mul_le_mul_of_nonneg_left (by linarith only [hLb]) (by positivity)
     linarith only [h, h1, sq_nonneg θ]
   have h4C : 4 * 130 * ρ j ≤ 1 := by linarith only [hρθ, hθ2]
-  obtain ⟨-, hdist130⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := 130)
+  obtain ⟨-, hdist130⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ (C := 130)
     (by norm_num) hbcp hn130 j hj5
   have hpos : ∀ x : W.pieceInterior ⊤, dist x j < 10 * ρ j → ∃ p ∈ cuspDomain,
       (P.cusp.collar bb).toFun p = x.val ∧ 19 < p.2.val 0 ∧ p.2.val 0 < 91 := by
@@ -217,7 +217,7 @@ theorem circle_differential {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 
     (fun x hx u => by
       obtain ⟨p, hp, hpx, hz19, hz91⟩ := hpos x hx
       have hD : ENNReal.ofReal 4 ≤ distanceToBoundary W g x :=
-        le_of_lt (lt_distanceToBoundary_of_consumer W g ĝ heq ρ hρ (C := 130) (by norm_num)
+        le_of_lt (distanceToBoundary_gt_of_metric_eq_on_ge_four W g ĝ heq ρ hρ (C := 130) (by norm_num)
           hbcp hn130 j hj5 h4C x (by linarith only [hx, hρj]))
       exact abs_mvfderiv_affineHeight_completion_le W g ĝ P hK hε1000 heq bb hp
         (by linarith only [hz19]) (by linarith only [hz91]) x hpx.symm hD (P.height bb j) hρj u)

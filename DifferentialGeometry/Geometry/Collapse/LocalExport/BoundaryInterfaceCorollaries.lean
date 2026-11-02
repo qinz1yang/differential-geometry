@@ -43,43 +43,43 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     W g δn n B oM} {Φ : BoundaryInteriorSlots S}
 
 theorem BoundaryInteriorSlots.boundaryCoord_stageProj (Φ : BoundaryInteriorSlots S)
-    (st : Fin 3) (i : Fin S.packet.cusp.count)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (st : Fin 3) (i : Fin S.boundaryCollar.cusp.count)
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     augmentedBoundaryCoord i (Φ.stageProj st x) = augmentedBoundaryCoord i x := by
-  have hmem : (Sum.inr i : S.IntTag ⊕ Fin S.packet.cusp.count) ∈ Φ.stageTagsAug st := by
+  have hmem : (Sum.inr i : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∈ Φ.stageTagsAug st := by
     simp [BoundaryInteriorSlots.stageTagsAug]
   have h : Φ.stageProj st x (Sum.inr i) = x (Sum.inr i) := by
     simp [BoundaryInteriorSlots.stageProj, blockRestrict_apply, hmem]
   simp only [augmentedBoundaryCoord, h]
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
 
 theorem Ψ_sub_mem_stageQ (st : Fin 3)
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     C.Ψ st z - z ∈ Φ.stageQ st := by
-  simp only [BoundaryGaf02Chain.Ψ, BoundaryInteriorSlots.adjust, adjustmentMap_apply,
+  simp only [BoundaryStageChain.Ψ, BoundaryInteriorSlots.adjust, adjustmentMap_apply,
     add_sub_cancel_left]
   exact (Φ.stageQ st).smul_mem _ ((Φ.stageQ st).sub_mem
     ((Φ.stageQ st).starProjection_apply_mem _) ((Φ.stageQ st).starProjection_apply_mem _))
 
-theorem cuspFront_saturated (st : Fin 3) (i : Fin S.packet.cusp.count) {p q : W.Carrier}
+theorem cuspFront_saturated (st : Fin 3) (i : Fin S.boundaryCollar.cusp.count) {p q : W.Carrier}
     (hp : p ∈ C.cuspFront i) (hpq : C.stageMap st q = C.stageMap st p) :
     q ∈ C.cuspFront i := by
   have hJ : C.markerPair i q = C.markerPair i p := by
     have h := congrArg (augmentedBoundaryCoord i) hpq
-    simp only [BoundaryGaf02Chain.stageMap, Φ.boundaryCoord_stageProj] at h
+    simp only [BoundaryStageChain.stageMap, Φ.boundaryCoord_stageProj] at h
     exact h
   change (9 / 10 : ℝ) ≤ (C.markerPair i q).2 ∧ (C.markerPair i q).1 = 40 * (C.markerPair i q).2
   rw [hJ]
   exact hp
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+  {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
 
 theorem BoundaryInitialCoresSpec.isCompact_M₁ (ZC : BoundaryInitialCoresSpec C) :
     IsCompact ZC.M₁ :=
@@ -87,7 +87,7 @@ theorem BoundaryInitialCoresSpec.isCompact_M₁ (ZC : BoundaryInitialCoresSpec C
 
 namespace BoundaryCompactSlimChoice
 
-variable {Bs : BoundaryGaf02Bases C} {ZC : BoundaryInitialCoresSpec C}
+variable {Bs : BoundaryStageBases C} {ZC : BoundaryInitialCoresSpec C}
   (Kc : BoundaryCompactSlimChoice Bs ZC)
 
 theorem cover : ZC.union ∪ C.cuspCores ∪ Kc.piece ∪ Kc.M₂ = univ := by
@@ -108,7 +108,7 @@ theorem M₂_eq_edgePiece_union_remainder : Kc.M₂ = Kc.edgePiece ∪ Kc.remain
 end BoundaryCompactSlimChoice
 
 theorem emptyDecomposition_corollaries {D : BoundaryAugmentedData S S.emptySlots}
-    (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+    (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
     (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
     (hz0 : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete

@@ -129,7 +129,7 @@ theorem driftSlotsSq_le (g : SmoothRiemannianMetric I M)
 
 end Slots
 
-def ricciDrift04 (g : SmoothRiemannianMetric I M) (x : M) :
+def ricciDrift (g : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
   driftSlots (I := I)
     (lowerTri (I := I) (metricRicciAt (I := I) g x)
@@ -262,7 +262,7 @@ theorem ricciDrift_comp
     (gInv : Idx → Idx → Real)
     (hinv : MetricInverseInBasis (I := I) g x basis gInv)
     (i j k l : Idx) :
-    Tensor0SSpace.eval (ricciDrift04 (I := I) g x)
+    Tensor0SSpace.eval (ricciDrift (I := I) g x)
         (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)) =
       (∑ p : Idx,
         (∑ a : Idx, gInv p a *
@@ -285,7 +285,7 @@ theorem ricciDrift_comp
         metricRm04At (I := I) g x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis p))) := by
   classical
-  rw [ricciDrift04, driftSlots_apply,
+  rw [ricciDrift, driftSlots_apply,
     ricciLow_comp (I := I) g basis gInv hinv (basis i) (basis j) (basis k) l,
     ricciLow_comp (I := I) g basis gInv hinv (basis k) (basis l) (basis j) i,
     ricciLow_comp (I := I) g basis gInv hinv (basis k) (basis l) (basis i) j,
@@ -337,9 +337,9 @@ theorem ricciDrift_comp
 end Components
 
 omit [SigmaCompactSpace M] in
-theorem ricciDrift04_apply
+theorem ricciDrift_apply
     (g : SmoothRiemannianMetric I M) (x : M) (a b c d : TangentSpace I x) :
-    ricciDrift04 g x (vec4 a b c d) =
+    ricciDrift g x (vec4 a b c d) =
       metricRm04At g x (vec4 (ricciSharp g x a) b c d) +
         metricRm04At g x (vec4 a (ricciSharp g x b) c d) +
         metricRm04At g x (vec4 a b (ricciSharp g x c) d) +
@@ -361,8 +361,8 @@ theorem ricciDrift04_apply
     change metricRicciAt g x (vec2 (riemannOp (metricCov g) x A B C) D) = _
     rw [metricRicciAt_apply_eq_ricciTensor, metricRm04At_inner, inner_ricciSharp_right,
       ricciTensor_symm]
-  change Tensor0SSpace.eval (ricciDrift04 g x) (vec4 a b c d) = _
-  rw [ricciDrift04, driftSlots_apply, hLow, hLow, hLow, hLow]
+  change Tensor0SSpace.eval (ricciDrift g x) (vec4 a b c d) = _
+  rw [ricciDrift, driftSlots_apply, hLow, hLow, hLow, hLow]
   have h1 : metricRm04At g x (vec4 c d b (ricciSharp g x a)) =
       -metricRm04At g x (vec4 (ricciSharp g x a) b c d) := by
     rw [metricRm04At_inner, metricRm04At_inner]

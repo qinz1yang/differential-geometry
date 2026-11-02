@@ -23,7 +23,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 structure EndRay (E : UniformSpace.Completion W) where
   length : ℝ
   length_pos : 0 < length
@@ -38,7 +38,7 @@ def EndRay.EventuallyEqual {E : UniformSpace.Completion W} (a b : EndRay E) : Pr
     ∀ s ∈ Set.Ioc 0 d, a.point s = b.point s
 
 structure GlobalNeckTube (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W] where
-  map : PartialDiffeomorph IC I3 Cylinder W ∞
+  map : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞
   source_eq : map.source = Set.univ ×ˢ Set.Ioo (0 : ℝ) 1
   target_eq : map.target = Set.univ
 
@@ -46,7 +46,7 @@ namespace GlobalNeckTube
 
 def height (T : GlobalNeckTube W) (x : W) : ℝ := (T.map.symm x).2
 
-omit [IsManifold I3 ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem continuous_height (T : GlobalNeckTube W) : Continuous T.height := by
   have h : Continuous (T.map.symm : W → Cylinder) := by
     rw [← continuousOn_univ]
@@ -54,7 +54,7 @@ theorem continuous_height (T : GlobalNeckTube W) : Continuous T.height := by
     simpa only [T.target_eq] using T.map.contMDiffOn_invFun.continuousOn
   exact continuous_snd.comp h
 
-omit [IsManifold I3 ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem height_mem (T : GlobalNeckTube W) (x : W) : T.height x ∈ Set.Ioo (0 : ℝ) 1 := by
   have hx : x ∈ T.map.target := by rw [T.target_eq]; trivial
   have h := T.map.toPartialEquiv.map_target hx
@@ -64,7 +64,7 @@ theorem height_mem (T : GlobalNeckTube W) (x : W) : T.height x ∈ Set.Ioo (0 : 
 def sectionSet (T : GlobalNeckTube W) (q : ℝ) : Set W :=
   T.map '' (Set.univ ×ˢ ({q} : Set ℝ))
 
-omit [IsManifold I3 ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem mem_sectionSet_iff (T : GlobalNeckTube W) {q : ℝ} (hq : q ∈ Set.Ioo (0 : ℝ) 1)
     (x : W) : x ∈ T.sectionSet q ↔ T.height x = q := by
   constructor
@@ -80,7 +80,7 @@ theorem mem_sectionSet_iff (T : GlobalNeckTube W) {q : ℝ} (hq : q ∈ Set.Ioo 
     refine ⟨T.map.symm x, ⟨Set.mem_univ _, hx⟩, ?_⟩
     exact T.map.right_inv' (by rw [T.target_eq]; trivial)
 
-omit [IsManifold I3 ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem isCompact_slab (T : GlobalNeckTube W) {a b : ℝ} (ha : 0 < a) (hb : b < 1) :
     IsCompact (T.map '' (Set.univ ×ˢ Set.Icc a b)) := by
   apply ((isCompact_univ : IsCompact (Set.univ : Set (Sphere 2))).prod isCompact_Icc).image_of_continuousOn
@@ -89,7 +89,7 @@ theorem isCompact_slab (T : GlobalNeckTube W) {a b : ℝ} (ha : 0 < a) (hb : b <
   rw [T.source_eq]
   exact ⟨Set.mem_univ _, ha.trans_le hx.2.1, hx.2.2.trans_lt hb⟩
 
-omit [IsManifold I3 ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem path_meets_section (T : GlobalNeckTube W) {q : ℝ}
     (hq : q ∈ Set.Ioo (0 : ℝ) 1) (c : ℝ → W)
     (hc : ContinuousOn c (Set.Icc (0 : ℝ) 1))
@@ -101,7 +101,7 @@ theorem path_meets_section (T : GlobalNeckTube W) {q : ℝ}
     ⟨hstart.le, hend.le⟩
   exact ⟨s, hs, (T.mem_sectionSet_iff hq (c s)).2 hsq⟩
 
-omit [IsManifold I3 ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem range_sectionMap (T : GlobalNeckTube W) (q : ℝ) :
     Set.range (fun p : Sphere 2 => T.map (p, q)) = T.sectionSet q := by
   ext x
@@ -115,7 +115,7 @@ theorem range_sectionMap (T : GlobalNeckTube W) (q : ℝ) :
 end GlobalNeckTube
 
 structure GlobalNeckCrossSection
-    (F : PartialDiffeomorph IC I3 Cylinder W ∞) (subend : ℕ → Set W)
+    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞) (subend : ℕ → Set W)
     (axis : ℝ → W) (axisLength : ℝ) where
   tube : GlobalNeckTube W
   center_eq : ∀ p : Sphere 2, tube.map (p, 1 / 2) = F (p, 0)
@@ -124,9 +124,9 @@ structure GlobalNeckCrossSection
   crossing_mem : crossingParameter ∈ Set.Ioc 0 axisLength
   axis_crosses : ∃ p : Sphere 2, F (p, 0) = axis crossingParameter
 
-omit [IsManifold I3 ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem GlobalNeckCrossSection.path_meets_center
-    {F : PartialDiffeomorph IC I3 Cylinder W ∞} {subend : ℕ → Set W}
+    {F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞} {subend : ℕ → Set W}
     {axis : ℝ → W} {axisLength : ℝ}
     (G : GlobalNeckCrossSection F subend axis axisLength) (c : ℝ → W)
     (hc : ContinuousOn c (Set.Icc (0 : ℝ) 1))
@@ -139,7 +139,7 @@ theorem GlobalNeckCrossSection.path_meets_center
     ((congrArg G.tube.map hpair).trans heq)⟩
 
 structure _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-    (g : SmoothRiemannianMetric I3 W) where
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) where
   intrinsic : ∀ x y : W, dist x y = metricDistance g x y
   endpoint : UniformSpace.Completion W
   endpoint_missing : ∀ x : W, (x : UniformSpace.Completion W) ≠ endpoint
@@ -182,7 +182,7 @@ structure _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.F
   collar_depth_pos : 0 < collarDepth
   cylindrical_tail : ∃ i,
     ∀ x ∈ subend i, ∃ (cyl : CylinderReference)
-      (F : PartialDiffeomorph IC I3 Cylinder W ∞) (p : Sphere 2),
+      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
       F (p, 0) = x ∧
       Nonempty (GlobalNeckCrossSection F subend axial.point axial.length) ∧
       Set.univ ×ˢ Set.Icc (-collarDepth) collarDepth ⊆ F.source ∧
@@ -198,7 +198,7 @@ structure _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.F
 
 attribute [local instance] FiniteHorn.ambientMetric
 
-structure EndGeometry {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) where
+structure EndGeometry {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) where
   unique_endpoint : (⋂ i, closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i)) =
     {H.endpoint}
   intrinsic_ambient : ∃ i, (∀ x ∈ H.subend i, ∀ y ∈ H.subend i,
@@ -211,7 +211,7 @@ structure EndGeometry {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) where
     ∀ R : ℝ, 0 < R → ∀ᶠ i in Filter.atTop, ∀ z ∈ H.outerFrontier,
       R * dist (w i : UniformSpace.Completion W) H.endpoint < dist (H.inclusion (w i)) z
 
-structure RayApproximation {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+structure RayApproximation {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (a b : EndRay H.endpoint) (lo hi : Fin 2 → ℝ) where
   targetIndex : ℕ
   armIndex : ℕ
@@ -224,7 +224,7 @@ structure RayApproximation {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
   arm : Fin 2 → ℕ → ℝ → W
   length : Fin 2 → ℕ → ℝ
   length_pos : ∀ k i, 0 < length k i
-  arm_smooth : ∀ k i, ContMDiffOn 𝓘(ℝ, ℝ) I3 ∞ (arm k i) (Set.Icc 0 (length k i))
+  arm_smooth : ∀ k i, ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k i) (Set.Icc 0 (length k i))
   arm_mem : ∀ k i s, s ∈ Set.Icc 0 (length k i) → arm k i s ∈ H.subend armIndex
   parameter : Fin 2 → ℕ → ℝ → ℝ
   starts : ∀ k i, arm k i 0 = base i
@@ -235,7 +235,7 @@ structure RayApproximation {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
   connectors : ∀ i, ∀ s ∈ Set.Icc 0 (length 0 i), ∀ t ∈ Set.Icc 0 (length 1 i),
     ∃ c : ℝ → W, c 0 = arm 0 i s ∧
       c 1 = arm 1 i t ∧
-      ContMDiffOn 𝓘(ℝ, ℝ) I3 ∞ c (Set.Icc (0 : ℝ) 1) ∧
+      ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ c (Set.Icc (0 : ℝ) 1) ∧
       (∀ u ∈ Set.Icc (0 : ℝ) 1, c u ∈ H.subend connectorIndex) ∧
       ∀ u ∈ Set.Icc (0 : ℝ) 1, ∀ v ∈ Set.Icc (0 : ℝ) 1,
         dist (c u) (c v) = |u - v| *
@@ -252,7 +252,7 @@ structure RayApproximation {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
 def endComparisonAngle {E : UniformSpace.Completion W} (a b : EndRay E) (s t : ℝ) : ℝ :=
   Real.arccos ((s ^ 2 + t ^ 2 - dist (a.point s) (b.point t) ^ 2) / (2 * s * t))
 
-structure EndAngles {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) where
+structure EndAngles {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) where
   angle : EndRay H.endpoint → EndRay H.endpoint → ℝ
   range : ∀ a b, angle a b ∈ Set.Icc 0 Real.pi
   limit : ∀ a b, ∀ eta : ℝ, 0 < eta → ∃ d : ℝ, 0 < d ∧ d ≤ min a.length b.length ∧
@@ -272,7 +272,7 @@ structure EndAngles {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) where
 
 attribute [local instance] EndAngles.metric
 
-structure AnnularConvergence {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+structure AnnularConvergence {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ) where
   relation : ℝ → ℝ → ℕ → Set ((ℝ × UniformSpace.Completion angles.quotient) × W)
   error : ℝ → ℝ → ℕ → ℝ
@@ -295,11 +295,11 @@ structure AnnularConvergence {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g
       (((1, (angles.classOf ray : UniformSpace.Completion angles.quotient)), ray.point (d i))) ∈
         relation a b i)
 
-structure HornBarriers {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+structure HornBarriers {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) where
   sphere : ℕ → Sphere 2 → W
   embedding : ∀ i, _root_.Topology.IsEmbedding (sphere i)
-  smooth : ∀ i, ContMDiff I2 I3 ∞ (sphere i)
+  smooth : ∀ i, ContMDiff SphereModel ThreeSpaceModel ∞ (sphere i)
   diameter_bound : ∃ L : ℝ, 0 < L ∧ ∀ᶠ i in Filter.atTop, ∀ x ∈ Set.range (sphere i),
     dist (ray.point (d i)) x ≤ L / Real.sqrt (metricScalarAt g (ray.point (d i)))
   radial_barrier : ∀ eta : ℝ, 0 < eta → eta < 1 / 10 → ∀ᶠ i in Filter.atTop,
@@ -308,7 +308,7 @@ structure HornBarriers {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
       1 + eta < dist (c ⟨1, by simp⟩ : UniformSpace.Completion W) H.endpoint / d i →
       ∃ t, c t ∈ Set.range (sphere i)
 
-structure NeckSectionBarrier {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+structure NeckSectionBarrier {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) where
   tube : ℕ → GlobalNeckTube W
   section_diameter : ∃ L : ℝ, 0 < L ∧ ∀ᶠ i in Filter.atTop,

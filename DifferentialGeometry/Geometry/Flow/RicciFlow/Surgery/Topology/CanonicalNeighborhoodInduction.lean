@@ -36,7 +36,7 @@ def DerivativeBoundBefore (Ctime : ℝ≥0) (qcan t₀ : ℝ) : Prop :=
 
 def GradientBoundBefore (Cgrad : ℝ≥0) (qcan t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → qcan < G.flow.scalar t y →
-    ∀ v : TangentSpace I3 y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+    ∀ v : TangentSpace ThreeSpaceModel y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
       Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
         Real.sqrt ((G.flow.base.metric t).inner y v v)
 
@@ -55,7 +55,7 @@ def DerivativeBoundOn (Ctime : ℝ≥0) (qcan t₀ η : ℝ) : Prop :=
 
 def GradientBoundOn (Cgrad : ℝ≥0) (qcan t₀ η : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
-    ∀ v : TangentSpace I3 y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+    ∀ v : TangentSpace ThreeSpaceModel y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
       Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
         Real.sqrt ((G.flow.base.metric t).inner y v v)
 

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hpbaseTwoLevel_C12P_of_eps (P : OrientedThreeStage.{u}) (g : P.Metric) (εW : ℝ)
+theorem hasTwoLevelBaseParameters_of_positiveAccuracy (P : OrientedThreeStage.{u}) (g : P.Metric) (εW : ℝ)
     (hεW : 0 < εW) : hasTwoLevelBaseParameters.{u} εW (capWindowRadius + 1) P g := by
   obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ :=
     hpbaseTwoLevel_eps.{u} P g εW hεW

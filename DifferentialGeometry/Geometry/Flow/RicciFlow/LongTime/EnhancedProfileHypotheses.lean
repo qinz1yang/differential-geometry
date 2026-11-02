@@ -21,7 +21,7 @@ private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp�
 def coneTolerance : ℝ :=
   min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) / (13000 * 13000)
 
-theorem εKL70_pos_O2 : 0 < coneTolerance := by
+theorem cone_tolerance_pos : 0 < coneTolerance := by
   have hmin : 0 < min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
     lt_min (neckModelTolerance_pos (by norm_num)) (by norm_num)
   unfold coneTolerance

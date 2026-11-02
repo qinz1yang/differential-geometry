@@ -424,7 +424,7 @@ def NotKKernelDecT : Prop :=
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-theorem notKKernelDecNoJ10_of_T (h : NotKKernelDecT.{u}) :
+theorem notKKernelDecNo_of_notKKernelDecT (h : NotKKernelDecT.{u}) :
     NotKKernelDecNo.{u} := by
   intro η₁ _g1 ε _g3 _g4 _g5 _g6 _g7 C1₁ C2₁ Ctime₁ _g11 _g12 _g13 C1' C2' Ctime' _g17 Ctime phi
     hphi K Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0
@@ -935,7 +935,7 @@ def KernelDecT : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-theorem finalKernelDecNoJ10_of_T (h : KernelDecT.{u}) :
+theorem kernelDecNo_of_kernelDecT (h : KernelDecT.{u}) :
     KernelDecNo.{u} := by
   intro η₁ _g1 ε _g3 _g4 _g5 _g6 _g7 C1₁ C2₁ Ctime₁ _g11 _g12 _g13 C1' C2' Ctime' _g17 Ctime phi _h0
     K t htl htK G _h1 Q T₀ p pF recordsK _h2 yG a₀ _h3 _h4 _h5 _h6 _h7 _h8 _h9 _h10 _h11 _h12 _h13

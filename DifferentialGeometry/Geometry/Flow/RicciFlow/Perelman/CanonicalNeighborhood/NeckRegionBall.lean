@@ -20,7 +20,7 @@ private instance neckOuterSphereDimension : Fact (Module.finrank ℝ ThreeSpace 
 
 private theorem sphere_two_path_length_lt_four (x y : Sphere 2) :
     ∃ gamma : ℝ → Sphere 2, gamma 0 = x ∧ gamma 1 = y ∧
-      ContMDiffOn 𝓘(ℝ, ℝ) I2 1 gamma (Icc (0 : ℝ) 1) ∧
+      ContMDiffOn 𝓘(ℝ, ℝ) SphereModel 1 gamma (Icc (0 : ℝ) 1) ∧
       metricPathELength (roundMetric (E := ThreeSpace) (n := 2)) gamma 0 1 <
         ENNReal.ofReal (4 : ℝ) := by
   let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
@@ -30,8 +30,8 @@ private theorem sphere_two_path_length_lt_four (x y : Sphere 2) :
   let g := roundMetric (E := ThreeSpace) (n := 2)
   have hRic := ricciBound_of_sec g 1 (fun z v w => by
     simpa only [one_mul] using roundMetric_sec_value (E := ThreeSpace) (n := 2) z v w)
-  have hd : riemannianEDistOf (I := I2) g x y ≤ ENNReal.ofReal (Real.pi / Real.sqrt 1) :=
-    BonnetMyers.bonnet_myers_pairwise_edist_le_of_complete_metric (I := I2) g
+  have hd : riemannianEDistOf (I := SphereModel) g x y ≤ ENNReal.ofReal (Real.pi / Real.sqrt 1) :=
+    BonnetMyers.bonnet_myers_pairwise_edist_le_of_complete_metric (I := SphereModel) g
     (RiemannianMetricComplete.of_compact g) (by simp) zero_lt_one hRic x y
   have hdist : riemannianEDistOf g x y ≤ ENNReal.ofReal Real.pi := by
     simpa only [Real.sqrt_one, div_one] using hd
@@ -39,35 +39,35 @@ private theorem sphere_two_path_length_lt_four (x y : Sphere 2) :
     (hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr Real.pi_lt_four))
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem neck_outer_edist_comm (g : SmoothRiemannianMetric I3 M) (x y : M) :
+private theorem neck_outer_edist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
     riemannianEDistOf g x y = riemannianEDistOf g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm (I := I3) (x := x) (y := y)
+  let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.riemannianEDist_comm (I := ThreeSpaceModel) (x := x) (y := y)
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem neck_outer_edist_triangle (g : SmoothRiemannianMetric I3 M) (x y z : M) :
+private theorem neck_outer_edist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
     riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z := by
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle (I := I3) (x := x) (y := y) (z := z)
+  let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.riemannianEDist_triangle (I := ThreeSpaceModel) (x := x) (y := y) (z := z)
 
 private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
     (nk : StrongNeck S eps x t) (p q : Sphere 2) :
     riemannianEDistOf (rescaledMetric S t (S.scalar t x) nk.Q_pos 0)
       (nk.map (p, 0)) (nk.map (q, 0)) ≤ ENNReal.ofReal (6 * Real.sqrt (1 + eps)) := by
   obtain ⟨gamma, hstart, hend, hgamma, hlength⟩ := sphere_two_path_length_lt_four p q
-  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 (fun s => (gamma s, (0 : ℝ))) (Icc (0 : ℝ) 1) :=
+  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s => (gamma s, (0 : ℝ))) (Icc (0 : ℝ) 1) :=
     hgamma.prodMk contMDiffOn_const
   have hinside : ∀ s ∈ Icc (0 : ℝ) 1,
       (gamma s, (0 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro s _
     exact ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
-  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) I3 1
+  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1
       ((nk.map : Cylinder → M) ∘ (fun s => (gamma s, (0 : ℝ)))) (Icc (0 : ℝ) 1) :=
     (nk.map.contMDiffOn_toFun.of_le (by simp)).comp hcyl (fun s hs => nk.domain (hinside s hs))
   have hdist := edistOf_le_metricPathELength
@@ -90,18 +90,18 @@ private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm])))
 
 private theorem spatial_neck_transverse_edist_le
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (p q : Sphere 2) :
     riemannianEDistOf (scaleMetric (metricScalarAt g x) nk.Q_pos g)
       (nk.map (p, 0)) (nk.map (q, 0)) ≤ ENNReal.ofReal (6 * Real.sqrt (1 + eps)) := by
   obtain ⟨gamma, hstart, hend, hgamma, hlength⟩ := sphere_two_path_length_lt_four p q
-  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 (fun s => (gamma s, (0 : ℝ))) (Icc (0 : ℝ) 1) :=
+  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s => (gamma s, (0 : ℝ))) (Icc (0 : ℝ) 1) :=
     hgamma.prodMk contMDiffOn_const
   have hinside : ∀ s ∈ Icc (0 : ℝ) 1,
       (gamma s, (0 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro s _
     exact ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
-  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) I3 1
+  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1
       ((nk.map : Cylinder → M) ∘ (fun s => (gamma s, (0 : ℝ)))) (Icc (0 : ℝ) 1) :=
     (nk.map.contMDiffOn_toFun.of_le (by simp)).comp hcyl (fun s hs => nk.domain (hinside s hs))
   have hdist := edistOf_le_metricPathELength
@@ -124,7 +124,7 @@ private theorem spatial_neck_transverse_edist_le
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm])))
 
 theorem SpatialNeck.edist_same_fiber_le
-    {g : SmoothRiemannianMetric I3 M} {eps a b : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (p : Sphere 2)
     (ha : a ∈ Ioo (-eps⁻¹) eps⁻¹) (hb : b ∈ Ioo (-eps⁻¹) eps⁻¹) :
     riemannianEDistOf g (nk.map (p, a)) (nk.map (p, b)) ≤
@@ -146,7 +146,7 @@ theorem SpatialNeck.edist_same_fiber_le
   rwa [heq]
 
 theorem SpatialNeck.image_slab_subset_closedBall
-    {g : SmoothRiemannianMetric I3 M} {eps r : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps r : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (hr : 0 ≤ r) (hsmall : r < eps⁻¹) :
     nk.map '' (univ ×ˢ Icc (-r) r) ⊆ riemannianClosedBallOf g x
       ((r + 6) * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt g x)) := by
@@ -186,7 +186,7 @@ theorem SpatialNeck.image_slab_subset_closedBall
   rwa [heq]
 
 theorem SpatialNeck.image_window_subset_ball
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) :
     nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ riemannianBallOf g x
       ((eps⁻¹ + 6) * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt g x)) := by
@@ -204,7 +204,7 @@ theorem SpatialNeck.image_window_subset_ball
     (Real.sqrt_pos.mpr nk.Q_pos)
 
 theorem SpatialNeck.central_sphere_subset_closedBall
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) :
     nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆
       riemannianClosedBallOf g x (7 / Real.sqrt (metricScalarAt g x)) := by
@@ -218,7 +218,7 @@ theorem SpatialNeck.central_sphere_subset_closedBall
     (div_le_div_of_nonneg_right hnum (Real.sqrt_nonneg _)))
 
 theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
     (nk : StrongNeck S eps x t) :
     nk.region ⊆ riemannianBallOf (S.base.metric t) x (17 / Real.sqrt (S.scalar t x)) := by
   have hslab : (univ : Set (Sphere 2)) ×ˢ Icc (-10 : ℝ) 10 ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
@@ -257,10 +257,10 @@ theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
   rw [← heq]
   simpa only [g, rescaledMetric, parabolicTime_zero, riemannianBallOf, mem_ofPred_eq] using hfinal
 
-variable [T2Space M] {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+variable [T2Space M] {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 theorem SpatialNeck.ball_subset_image_slab
-    {g : SmoothRiemannianMetric I3 M} {eps r : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps r : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (hr : 0 < r) (hsmall : r < eps⁻¹) :
     riemannianBallOf g x
       (r * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g x)) ⊆ nk.map '' (univ ×ˢ Icc (-r) r) := by

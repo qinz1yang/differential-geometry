@@ -265,7 +265,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
   set δ₁ : ℝ := max δ₀ 0 with hδ₁_def
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
   obtain ⟨CP, hCP_nn, hCP⟩ := palatiniPairTraceOp_tgrid (I := I) (M := M) g₀ hδ₁_lt
-  obtain ⟨C4, hC4_nn, hC4⟩ := palatiniPureDT_tgrid (I := I) (M := M) g₀ 4 hδ₁_lt
+  obtain ⟨C4, hC4_nn, hC4⟩ := cometricDoubleTrace_iteratedCovGrad_gridWindow (I := I) (M := M) g₀ 4 hδ₁_lt
   obtain ⟨Csob1, hCsob1_nn, hcap1⟩ :=
     exists_sobolev_pointwise_bound_first_order (I := I) (M := M) (E := E) g₀ a ha_super
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def

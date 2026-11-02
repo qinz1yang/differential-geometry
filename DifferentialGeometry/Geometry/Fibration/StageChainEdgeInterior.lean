@@ -46,22 +46,22 @@ theorem mem_relInterior_iff_of_mem_interior {M : Type*} [TopologicalSpace M] {M�
     exact ⟨interior_subset hx, interior X', isOpen_interior, hxX,
       fun y hy => ⟨hy.2, interior_subset hy.1⟩⟩
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
 theorem height_lt_of_mem_interior
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
+      T V vs ζ Λz} (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000) {Y : Set X}
     (hY : ∀ y ∈ Y, EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
         (Ĉ.toChain.E y)) / Ĉ.toChain.scale y ≤ 4 * Δ ∧
       ∃ k : L.edge.finite_centres.toFinset,
-        9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+        9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl k))) (Ĉ.toChain.E y) ∧
-        ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+        ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl k))) (Ĉ.toChain.E y)‖ <
-          4 * Δ * blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          4 * Δ * blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k))) (Ĉ.toChain.E y))
     {x : X} (hx : x ∈ interior Y) :
     EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
@@ -76,7 +76,7 @@ theorem height_lt_of_mem_interior
         (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ} :=
     Or.inr ⟨(Ĉ.toChain.scale_pos x).2, hT⟩
   obtain ⟨hball, hη, ht, -⟩ := Ĉ.toChain.ratio_localization hΔ k hv hu hV
-  have hmk : blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+  have hmk : blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
       (.inr (.inr (.inl k))) (Ĉ.toChain.E x) = ρ k.1 :=
     Ĉ.edge_plateau k hball (by linarith)
       (by change L.edge.smoothing x / ρ x < 6 * Δ; linarith)
@@ -85,7 +85,7 @@ theorem height_lt_of_mem_interior
   have hg : |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero
       ⟨k.1, (Set.Finite.mem_toFinset _).mpr hk⟩ (Ĉ.toChain.E x)) / ρ k.1| < 4 * Δ := by
     rw [abs_div, abs_of_pos hrk, div_lt_iff₀ hrk]
-    have h1 := abs_proj_zero_le_norm (blockVectorCLM (V := fun _ : CGPTag
+    have h1 := abs_proj_zero_le_norm (blockVectorCLM (V := fun _ : GlobalBlockIndex
       L.toLocalChartFamily L.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x))
     rw [hmk] at hu
     exact lt_of_le_of_lt h1 hu
@@ -106,17 +106,17 @@ theorem height_lt_of_mem_interior
 
 theorem edgeBase_ratio
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) {y : X}
+      T V vs ζ Λz} (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) {y : X}
     (hy : y ∈ {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
         Ĉ.toChain.finalBase 1 ∧
         ∃ k : L.edge.finite_centres.toFinset,
-          9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x)) ∧
-          ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))‖ <
-          4 * Δ * blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          4 * Δ * blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))} ∩
       ({p | L.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < Ĉ.toChain.scale p ∧
@@ -125,11 +125,11 @@ theorem edgeBase_ratio
     EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
         (Ĉ.toChain.E y)) / Ĉ.toChain.scale y ≤ 4 * Δ ∧
       ∃ k : L.edge.finite_centres.toFinset,
-        9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+        9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl k))) (Ĉ.toChain.E y) ∧
-        ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+        ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl k))) (Ĉ.toChain.E y)‖ <
-          4 * Δ * blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          4 * Δ * blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k))) (Ĉ.toChain.E y) := by
   have hV := hy.2
   rw [Ĉ.toChain.vertical_eq] at hV
@@ -140,20 +140,20 @@ theorem edgeBase_ratio
 
 theorem interior_edgeBase_eq
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
+      T V vs ζ Λz} (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000) :
     interior ({x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
         Ĉ.toChain.finalBase 1 ∧
         ∃ k : L.edge.finite_centres.toFinset,
-          9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x)) ∧
-          ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))‖ <
-          4 * Δ * blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          4 * Δ * blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))} ∩
       ({p | L.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < Ĉ.toChain.scale p ∧
@@ -162,9 +162,9 @@ theorem interior_edgeBase_eq
     {x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
         (Ĉ.toChain.E x)) / Ĉ.toChain.scale x < 4 * Δ} ∩
       {x | ∃ k : L.toLocalChartFamily.edge.finite_centres.toFinset,
-        blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+        blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl k))) (Ĉ.toChain.E x) = ρ k.1 ∧
-        ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+        ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ < 4 * Δ * ρ k.1} := by
   apply Subset.antisymm
   · intro x hx
@@ -179,7 +179,7 @@ theorem interior_edgeBase_eq
     have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num) hΔ
     have h46 : (401 / 100 : ℝ) * Δ < 6 * Δ :=
       mul_lt_mul_of_pos_right (by norm_num) hΔpos
-    have hmk : blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+    have hmk : blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl k))) (Ĉ.toChain.E x) = ρ k.1 :=
       Ĉ.edge_plateau k hball (lt_trans hη h46) (lt_trans ht h46)
     exact ⟨hxT, k, hmk,
@@ -197,24 +197,24 @@ theorem interior_edgeBase_eq
 
 theorem edgeCandidate_subset_interior
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
+      T V vs ζ Λz} (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) :
     {x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
         (Ĉ.toChain.E x)) / Ĉ.toChain.scale x < 4 * Δ} ∩
       {x | ∃ k : L.toLocalChartFamily.edge.finite_centres.toFinset,
-        blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+        blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl k))) (Ĉ.toChain.E x) = ρ k.1 ∧
-        ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+        ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ < 4 * Δ * ρ k.1} ⊆
     interior ({x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
         Ĉ.toChain.finalBase 1 ∧
         ∃ k : L.edge.finite_centres.toFinset,
-          9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x)) ∧
-          ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))‖ <
-          4 * Δ * blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          4 * Δ * blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))} ∩
       ({p | L.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < Ĉ.toChain.scale p ∧
@@ -233,20 +233,20 @@ theorem edgeCandidate_subset_interior
 
 theorem smallerSet_subset_interior_edgeBase
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
+      T V vs ζ Λz} (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (k : L.toLocalChartFamily.edge.finite_centres.toFinset) {x : X}
     (hball : x ∈ ball k.1 (100 * Δ * ρ k.1)) (hη : |L.edge.coord k.1 x| ≤ 35 / 10 * Δ)
     (ht : L.edge.smoothing x / ρ x ≤ 35 / 10 * Δ) :
     x ∈ interior ({x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
           (Ĉ.toChain.E x) ∈ Ĉ.toChain.finalBase 1 ∧
         ∃ k : L.edge.finite_centres.toFinset,
-          9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x)) ∧
-          ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))‖ <
-          4 * Δ * blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          4 * Δ * blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))} ∩
       ({p | L.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < Ĉ.toChain.scale p ∧
@@ -255,6 +255,6 @@ theorem smallerSet_subset_interior_edgeBase
   exact Ĉ.edgeCandidate_subset_interior
     (interior_subset (Ĉ.smaller_set_interior k hball hη ht))
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
 end DifferentialGeometry.Geometry.Collapse

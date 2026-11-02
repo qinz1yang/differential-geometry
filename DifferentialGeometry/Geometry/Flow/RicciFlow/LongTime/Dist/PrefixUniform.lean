@@ -129,7 +129,7 @@ theorem exists_hgeom_eventPrefix_uniform :
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_of_K0_pinching_radius_uniform.{u}
+  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_of_pinching_radius_uniform.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro ℓ₀ hℓ₀1 hℓ₀2 K j t hjt htj Hs Te pe Tk pk aSeed haT seedTrace s hst has y R r hR hTe hpe
     hsmallK hclock
@@ -138,7 +138,7 @@ theorem exists_hgeom_eventPrefix_uniform :
     (fun n => (K n).hasSmallParabolicCurvature_eventPrefix (j n) (hjt n) (htj n) (Te n) (Tk n)
       (hTe n) (pe n) (pk n) (hpe n) (hsmallK n))
     hclock hX hwin hlate ha₀
-    (fun n => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) hscal q T₀
+    (fun n => (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) hscal q T₀
     (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n))
     (fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     hacc0 hm hDm
@@ -348,7 +348,7 @@ theorem hdist_Kdata_pointwise_eventPrefix_uniform :
     (fun n => (K n).hasSmallParabolicCurvature_eventPrefix (j n) (hjt n) (htj n) (Te n)
       (Tn n) (hTe n) (pe n) (pT n) (hpE n) (hsmallK n))
     (fun n => by rw [haE n, hTe n]; exact hclockK n) hX ha₀
-    (fun n => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) q T₀
+    (fun n => (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) q T₀
     (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n))
     (fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     hacc0 hm hDm D T hD hT

@@ -454,15 +454,15 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma eval0SCLE_symm_pi_single_at_basis_tuple
     (r : ℕ) (Idx : Fin r → Fin (Module.finrank ℝ E))
     (φ : Fin r → Fin (Module.finrank ℝ E)) :
-    ((eval0SCLE (E := E) r).symm
+    ((eval0SContinuousLinearEquiv (E := E) r).symm
         (Pi.single Idx (1 : ℝ)))
         (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) =
       Pi.single (M := fun _ => ℝ) Idx (1 : ℝ) φ := by
   classical
-  have h := (eval0SCLE (E := E) r).apply_symm_apply
+  have h := (eval0SContinuousLinearEquiv (E := E) r).apply_symm_apply
     (Pi.single Idx (1 : ℝ))
   have h' := congr_fun h φ
-  simpa [eval0SCLE_apply] using h'
+  simpa [eval0SContinuousLinearEquiv_apply] using h'
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
     [CompactSpace M] in
@@ -502,11 +502,11 @@ private lemma slotSubst_trivProj_entry_closedForm
               (tangentSlotCLM (I := I) r k
                 (chartLeviCivitaParallelCLM (I := I) g α b X)))
             (Tensor0SSpace.ofModel (I := I)
-              (((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
+              (((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
                 (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b)))) m =
         Tensor0SSpace.eval
           (Tensor0SSpace.ofModel (I := I)
-            (((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
+            (((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
               (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b)))
           (fun i =>
             (tangentSlotCLM (I := I) r k
@@ -521,14 +521,14 @@ private lemma slotSubst_trivProj_entry_closedForm
           (tangentSlotCLM (I := I) r k
             (chartLeviCivitaParallelCLM (I := I) g α b X)))
         (Tensor0SSpace.ofModel (I := I)
-          (((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
+          (((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
             (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))))
       (fun i : Fin r =>
         (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
           (chartTrivializationLinearMapSymm (I := I) (M := M) α b
             ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)))) = _
   rw [hslot_apply]
-  change (((eval0SCLE (E := E) r).symm
+  change (((eval0SContinuousLinearEquiv (E := E) r).symm
       (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
         (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))
     (fun i : Fin r =>
@@ -549,7 +549,7 @@ private lemma slotSubst_trivProj_entry_closedForm
               (chartTrivializationLinearMapSymm (I := I) (M := M) α b
                 ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)))))))
     with hRi_def
-  change ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri = _
+  change ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri = _
   by_cases hagree : ∀ i : Fin r, i ≠ k → Idx i = Jdx i
   · rw [ite_eq_left hagree]
     have hRi_other : ∀ i, i ≠ k →
@@ -587,9 +587,9 @@ private lemma slotSubst_trivProj_entry_closedForm
           ⟨b, chartLeviCivitaParallelCLM (I := I) g α b X⟩).2
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx k)))).symm
     have hsigma_eq :
-        ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri =
+        ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri =
         ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) *
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
                       else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Idx i)) := by
       have hupdate :
@@ -602,29 +602,29 @@ private lemma slotSubst_trivProj_entry_closedForm
         · subst hi; simp
         · simp [hi]
       rw [hRi_update]
-      have hsum := ((eval0SCLE (E := E) r).symm
+      have hsum := ((eval0SContinuousLinearEquiv (E := E) r).symm
         (Pi.single Idx (1 : ℝ))).toMultilinearMap.map_update_sum
         (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) (i := k)
         (g := fun a : Fin (Module.finrank ℝ E) => M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)
         (m := Ri)
       have hsum' :
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (Function.update Ri k
               (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) =
           ∑ a : Fin (Module.finrank ℝ E),
-            ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
               (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) := hsum
       rw [hsum']
       refine Finset.sum_congr rfl ?_
       intro a _
-      have hsmul := ((eval0SCLE (E := E) r).symm
+      have hsmul := ((eval0SContinuousLinearEquiv (E := E) r).symm
         (Pi.single Idx (1 : ℝ))).toMultilinearMap.map_update_smul
           (m := Ri) (i := k) (c := M_mat a (Jdx k)) (x := (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)
       have hsmul' :
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) =
           M_mat a (Jdx k) •
-            ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
               (Function.update Ri k ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) := hsmul
       rw [hsmul']
       have hupd_eq :
@@ -640,7 +640,7 @@ private lemma slotSubst_trivProj_entry_closedForm
     rw [hsigma_eq]
     have hphi_form :
         ∀ a : Fin (Module.finrank ℝ E),
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
                       else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Idx i)) =
             Pi.single (M := fun _ => ℝ) Idx (1 : ℝ)
@@ -659,13 +659,13 @@ private lemma slotSubst_trivProj_entry_closedForm
       have := eval0SCLE_symm_pi_single_at_basis_tuple (E := E) r Idx
         (fun i' => if i' = k then a else Idx i')
       change (show ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ from
-        (eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+        (eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
         (fun k_0 : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (
           (fun i' => if i' = k then a else Idx i') k_0)) = _
       exact this
     have hsum_simp :
         ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) *
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
                       else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Idx i)) =
         ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) *
@@ -769,35 +769,35 @@ private lemma slotSubst_trivProj_entry_closedForm
       · subst hi; simp
       · simp [hi]
     have hsigma_eq :
-        ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri =
+        ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri =
         ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) *
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
                       else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)) := by
       rw [hRi_update]
-      have hsum := ((eval0SCLE (E := E) r).symm
+      have hsum := ((eval0SContinuousLinearEquiv (E := E) r).symm
         (Pi.single Idx (1 : ℝ))).toMultilinearMap.map_update_sum
         (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) (i := k)
         (g := fun a : Fin (Module.finrank ℝ E) => M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)
         (m := Ri)
       have hsum' :
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (Function.update Ri k
               (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) =
           ∑ a : Fin (Module.finrank ℝ E),
-            ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
               (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) := hsum
       rw [hsum']
       refine Finset.sum_congr rfl ?_
       intro a _
-      have hsmul := ((eval0SCLE (E := E) r).symm
+      have hsmul := ((eval0SContinuousLinearEquiv (E := E) r).symm
         (Pi.single Idx (1 : ℝ))).toMultilinearMap.map_update_smul
           (m := Ri) (i := k) (c := M_mat a (Jdx k)) (x := (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)
       have hsmul' :
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) =
           M_mat a (Jdx k) •
-            ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
               (Function.update Ri k ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) := hsmul
       rw [hsmul']
       have hupd_eq :
@@ -813,7 +813,7 @@ private lemma slotSubst_trivProj_entry_closedForm
     rw [hsigma_eq]
     have hphi_zero :
         ∀ a : Fin (Module.finrank ℝ E),
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
                       else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)) = 0 := by
       intro a
@@ -830,7 +830,7 @@ private lemma slotSubst_trivProj_entry_closedForm
       have hwell := eval0SCLE_symm_pi_single_at_basis_tuple (E := E) r Idx
         (fun i' => if i' = k then a else Jdx i')
       change (show ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ from
-        (eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+        (eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
         (fun k_0 : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (
           (fun i' => if i' = k then a else Jdx i') k_0)) = 0
       rw [hwell]
@@ -841,7 +841,7 @@ private lemma slotSubst_trivProj_entry_closedForm
         exact hi₀_disagree hi₀_val.symm
       rw [Pi.single_eq_of_ne hne]
     rw [show (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) *
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
                       else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i))) = 0 from ?_]
     rw [Finset.sum_eq_zero]

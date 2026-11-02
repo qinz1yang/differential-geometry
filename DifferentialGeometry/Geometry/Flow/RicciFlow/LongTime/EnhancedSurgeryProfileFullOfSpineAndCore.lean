@@ -101,8 +101,8 @@ theorem a12EnhancedFull_of_gaps_gen (P : OrientedThreeStage.{u}) (g : P.Metric)
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} X1 Γ)
-          (C2P6.{u} X2 Γ) →
+        LargerBallCanonicalLateSupply F Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+          (secondClosedTermCeiling.{u} X2 Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
@@ -114,16 +114,16 @@ theorem a12EnhancedFull_of_gaps_gen (P : OrientedThreeStage.{u}) (g : P.Metric)
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      CanonicalLateCore F Γ.epsilon (C1P6.{u} X1 Γ)
-        (C2P6.{u} X2 Γ)) :
-    A12EnhancedFullConclusion P g := by
+      CanonicalLateCore F Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+        (secondClosedTermCeiling.{u} X2 Γ)) :
+    enhancedSurgeryFullExistence P g := by
   obtain ⟨Cdist, Γ, hmake⟩ := hpbase_of_provider P g
-  obtain ⟨εκ, hεκ, hKp⟩ := hKseed_of_producers P g
+  obtain ⟨εκ, hεκ, hKp⟩ := exists_localKappaWideScaledSupply P g
   obtain ⟨εsp, hεsp, hspinep⟩ := hspine
   obtain ⟨εP6, hεP6, hP6p⟩ := hP6b
   obtain ⟨εfull, hεfull, hfullp⟩ := hfull_ceiling P g
-  obtain ⟨ε₀, hε₀, hS8wire⟩ := s8_of_smallVolSeed.{u} Γ.epsilon (C1P6.{u} X1 Γ)
-    (C2P6.{u} X2 Γ) P
+  obtain ⟨ε₀, hε₀, hS8wire⟩ := s8_of_smallVolSeed.{u} Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+    (secondClosedTermCeiling.{u} X2 Γ) P
   have hεR : 0 < min εProf.{u} (min (εK_threshold εκ εsp εP6 εfull Γ) ε₀) :=
     lt_min εProf_pos (lt_min (εK_threshold_pos hεκ hεsp hεP6 hεfull Γ) hε₀)
   obtain ⟨pB, prepared, hbase, hdist, hres, hcollar, hstep⟩ := hmake _ hεR
@@ -195,8 +195,8 @@ theorem a12EnhancedFull_of_gaps_gen (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hSCRS : SameConstructionRetentionSupply T :=
     ⟨F, q, κ, records, ⟨hTower, hdiag, hfixed, hradq, hordq, haccq, hrc⟩, ⟨hκ, hκanti, hnc⟩,
       hwide, ⟨hδanti, hρanti, hδlim⟩, ⟨hwin, hrecent, hlinkS, hlate⟩, hcan, hTD⟩
-  have hP6 : LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} X1 Γ)
-      (C2P6.{u} X2 Γ) :=
+  have hP6 : LargerBallCanonicalLateSupply F Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+      (secondClosedTermCeiling.{u} X2 Γ) :=
     largerBallCanonicalLateSupply_of_core
       (hP6p Cdist _ T (fun j => (hQ j).1) hSCRS F q hTower hdiag haccP6 hradB hordB)
   have hcanP6 := historyCanonicalSupply_mono hcan (oldC1_le.{u} X1 Γ)
@@ -212,7 +212,7 @@ theorem a12EnhancedFull_of_gaps_gen (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hS17 := compatibleCapsSupply_of_eventDelta records
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
   exact a12EnhancedFull_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
-    C1P6.{u} X1 Γ, C2P6.{u} X2 Γ, hTower, rfl,
+    firstClosedTermCeiling.{u} X1 Γ, secondClosedTermCeiling.{u} X2 Γ, hTower, rfl,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ, hκanti, hδanti, hρanti, hcanP6, hnc, hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull F q⟩
 
@@ -243,8 +243,8 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_core (P : OrientedThreeSt
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
-          (C2P6.{u} p6X2std.{u} Γ) →
+        LargerBallCanonicalLateSupply F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+          (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εP6 Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
@@ -256,10 +256,10 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_core (P : OrientedThreeSt
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      CanonicalLateCore F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
-        (C2P6.{u} p6X2std.{u} Γ)) :
-    A12EnhancedFullConclusion P g :=
-  a12EnhancedFull_of_gaps_gen P g p6X1std.{u} p6X2std.{u} hspine hP6b
+      CanonicalLateCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+        (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)) :
+    enhancedSurgeryFullExistence P g :=
+  a12EnhancedFull_of_gaps_gen P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u} hspine hP6b
 
 theorem canonical_late_core_supply_of_retention_supply (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ)
@@ -282,8 +282,8 @@ theorem canonical_late_core_supply_of_retention_supply (P : OrientedThreeStage.{
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t ∧
         q.neckRadius t = (chainDiagonal T.toChain).neckRadius t) →
       pB.modelAccuracy ≤ εP6 Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
-      CanonicalLateCore F Γ.epsilon (C1P6.{u} X1 Γ)
-        (C2P6.{u} X2 Γ) := by
+      CanonicalLateCore F Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+        (secondClosedTermCeiling.{u} X2 Γ) := by
   obtain ⟨εP6, hεP6, hp⟩ := hP6b
   exact ⟨εP6, hεP6, fun _ _ T _ _ F q hT hd ha hr ho =>
     canonicalLateCore_mono (hp T.toChain F q hT hd ha hr ho) (oldC1_le X1 _)
@@ -317,8 +317,8 @@ theorem larger_ball_spine_supply_of_spine (P : OrientedThreeStage.{u}) (g : P.Me
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} X1 Γ)
-          (C2P6.{u} X2 Γ) →
+        LargerBallCanonicalLateSupply F Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+          (secondClosedTermCeiling.{u} X2 Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A) :
     ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}

@@ -1,13 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowZCMain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcapPt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862KappaCert
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseCurvatureDerivativeBoundBeyondTransition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84GlueKappa
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Pinch
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -194,7 +194,7 @@ theorem hasEventualDerivativeBounds_of_model_families_and_parabolic_windows {P :
               (C / (a * ρ) ^ 2))
     : L.hasEventualDerivativeBounds := by
   classical
-  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (hG2c_kappa_of_cert Hp hG2c)
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
   have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
   obtain ⟨Dcap, hD, hKL⟩ := hKL70
   have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (kcapPt Hp hKcap Dcap hD) hStrong hKL
@@ -203,7 +203,7 @@ theorem hasEventualDerivativeBounds_of_model_families_and_parabolic_windows {P :
   have hZ0 := micro_zero_order_doubled Hp (micro_low_scalar_point Hp) hKcan
   have hpt := pointwise_curvature_derivative_bound_of_capWindow_beyond_transition Hp hP5 Ctime hP2 hZ0
     (fun Ctime' hP2' => by
-      obtain ⟨θ, hθ, h⟩ := hZC Hp hdec hP3 hcompat Ctime' hP2'
+      obtain ⟨θ, hθ, h⟩ := pointwise_curvature_derivative_bound_of_capWindow_scalar_bound Hp hdec hP3 hcompat Ctime' hP2'
       refine ⟨θ, hθ, fun Dcap C0 hD hC0 K' => ?_⟩
       obtain ⟨B, T, hBT⟩ := h Dcap C0 hD hC0 K'
       exact ⟨B, T, fun s hs T₀ h1 h2 pp rec h3 h4 h5 h6 h7 h8 y ρ hρ hZ0' hcap k hk =>

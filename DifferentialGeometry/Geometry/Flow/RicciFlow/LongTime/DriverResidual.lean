@@ -35,7 +35,7 @@ def driverResidualInputKernel
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale) →
-    DrvResE_DT_Cg F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
+    timeDerivativeDriverResidualEstimateWithCurvatureLowerBound F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt
 
@@ -59,13 +59,13 @@ theorem driverResidualEstimates_of_inputKernel {P : OrientedThreeStage.{u}} {g :
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (h : driverResidualInputKernel F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
-    HgwResJ8H F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
-  ⟨h.1, hDrvJ_of_drvRes_DT_Cg (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
+    localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
+  ⟨h.1, exists_cutoffRecords_and_forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
       hfresh records hfine (h.2 records hfine),
-    hDext_of_drvRes_DT_Cg (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
+    forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
       hfresh records hfine (h.2 records hfine)⟩
 
-def HgwResJ8H5
+def driverResidualInputKernelWithCanonicalWitnessCeiling
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
     (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
@@ -79,7 +79,7 @@ def HgwResJ8H5
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale) →
-    DrvResE_DT_Cg F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
+    timeDerivativeDriverResidualEstimateWithCurvatureLowerBound F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt
 
@@ -102,11 +102,11 @@ theorem driverResidualEstimates_of_residualKernel {P : OrientedThreeStage.{u}} {
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
-    (h : HgwResJ8H5 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
+    (h : driverResidualInputKernelWithCanonicalWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
     localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
-  ⟨h.1, hDrvJ_of_drvRes_DT_Cg (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
+  ⟨h.1, exists_cutoffRecords_and_forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
       hfresh records hfine (h.2 records hfine),
-    hDext_of_drvRes_DT_Cg (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
+    forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
       hfresh records hfine (h.2 records hfine)⟩
 end ObservedHistory
 

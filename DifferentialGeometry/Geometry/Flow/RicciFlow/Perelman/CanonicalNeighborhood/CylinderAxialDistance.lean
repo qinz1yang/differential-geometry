@@ -13,7 +13,7 @@ theorem CylinderReference.axial_edist_le (C : CylinderReference) (p : Sphere 2) 
     riemannianEDistOf (C.metric 0) (p, a) (p, b) ≤ ENNReal.ofReal |a - b| := by
   have hforward (a b : ℝ) (hab : a ≤ b) :
       riemannianEDistOf (C.metric 0) (p, a) (p, b) ≤ ENNReal.ofReal (b - a) := by
-    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 (fun s : ℝ => (p, s)) (Icc a b) :=
+    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s : ℝ => (p, s)) (Icc a b) :=
       contMDiffOn_const.prodMk contMDiffOn_id
     exact (edistOf_le_metricPathELength (C.metric 0) hab hcurve).trans
       (C.axial_metricPathELength_le p a b)
@@ -31,7 +31,7 @@ theorem exists_cylinderReference_axial_distance_error :
   obtain ⟨gamma, hg0, hg1, hg, hlen⟩ := hpaths x.1 y.1
   have htrans : riemannianEDistOf (C.metric 0) x (y.1, x.2) ≤
       ENNReal.ofReal (Real.sqrt 2 * B) := by
-    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 (fun s : ℝ => (gamma s, x.2)) (Icc 0 1) :=
+    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s : ℝ => (gamma s, x.2)) (Icc 0 1) :=
       hg.prodMk contMDiffOn_const
     have hh := edistOf_le_metricPathELength (C.metric 0) (by norm_num : (0 : ℝ) ≤ 1) hcurve
     rw [hg0, hg1] at hh

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimEFE
-import DifferentialGeometry.Geometry.Fibration.StageChainFc38SaturationGivenFCW
+import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
+import DifferentialGeometry.Geometry.Fibration.CircleSaturationOnDomains
 import DifferentialGeometry.Topology.Compactness.RelativeFrontier
 
 set_option autoImplicit false
@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -36,13 +36,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 theorem remainder_saturated {cadj : ℝ}
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (A4 : SmoothStageBasesOn74 Ĉ.toChain) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
+    (Ĉ : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (A4 : SmoothStageBasis Ĉ.toChain) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ)
     (hγ1 : γ ≤ 3 / 4) (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -71,28 +71,28 @@ theorem remainder_saturated {cadj : ℝ}
         Set M₁) →
       A = M₂ ∩ ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪
         {p | 0 < Ĉ.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-          P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+          P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
             (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) ∩
-        {x | ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
-          blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-              P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
+        {x | ∃ k : P.toLocalChartAtlas.edge.finite_centres.toFinset,
+          blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+              P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
             ρ k.1 ∧
-          ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-              P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
+          ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+              P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
             4 * Δ * ρ k.1} →
       M₃ = M₂ \ Subtype.val '' interior (Subtype.val ⁻¹' A : Set M₂) →
-      M₃ = (fun x => (gafStageQ P.toLocalChartPackets.toLocalChartFamily
-          P.toLocalChartPackets.zero 0).starProjection (Ĉ.toChain.E x)) ⁻¹'
-        ((fun x => (gafStageQ P.toLocalChartPackets.toLocalChartFamily
-          P.toLocalChartPackets.zero 0).starProjection (Ĉ.toChain.E x)) '' M₃) ∩
-        {x | (gafStageQ P.toLocalChartPackets.toLocalChartFamily
-            P.toLocalChartPackets.zero 0).starProjection (Ĉ.toChain.E x) ∈
-          Ĉ.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets} ∧
-      (fun x => (gafStageQ P.toLocalChartPackets.toLocalChartFamily
-          P.toLocalChartPackets.zero 0).starProjection (Ĉ.toChain.E x)) '' M₃ ⊆
-        Ĉ.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets := by
+      M₃ = (fun x => (gafStageQ P.toLocalChartAtlas.toLocalChartFamily
+          P.toLocalChartAtlas.zero 0).starProjection (Ĉ.toChain.E x)) ⁻¹'
+        ((fun x => (gafStageQ P.toLocalChartAtlas.toLocalChartFamily
+          P.toLocalChartAtlas.zero 0).starProjection (Ĉ.toChain.E x)) '' M₃) ∩
+        {x | (gafStageQ P.toLocalChartAtlas.toLocalChartFamily
+            P.toLocalChartAtlas.zero 0).starProjection (Ĉ.toChain.E x) ∈
+          Ĉ.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas} ∧
+      (fun x => (gafStageQ P.toLocalChartAtlas.toLocalChartFamily
+          P.toLocalChartAtlas.zero 0).starProjection (Ĉ.toChain.E x)) '' M₃ ⊆
+        Ĉ.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas := by
   intro Z M₁ M₂ A M₃ hZ hM₁ hM₂ hA hM₃
-  have hM₂c : M₂ = Ĉ.toGaf02ChainE.cutM2 K₃.carrier := by
+  have hM₂c : M₂ = Ĉ.toStageChainWithPlanes.outsideSlimPieceInterior K₃.carrier := by
     rw [hM₂, hM₁, hZ]
     rfl
   refine Ĉ.saturation_given A4 hεr hσc hγ hγ1 hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 K₃ D₃ hD
@@ -106,9 +106,9 @@ theorem remainder_saturated {cadj : ℝ}
     (Subtype.ext (Subtype.ext hp')) hp
 
 theorem remainder_compact_given {cadj : ℝ}
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (Ĉ : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2)
     (K₃ D₃ : SmoothCompactOneDomain Ĉ.slimBs)
     (hD : D₃.carrier = K₃.carrier ∩ Ĉ.slimC3)
@@ -123,14 +123,14 @@ theorem remainder_compact_given {cadj : ℝ}
           Set M₁) →
         A = M₂ ∩ ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪
           {p | 0 < Ĉ.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-            P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+            P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
               (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) ∩
-          {x | ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
-            blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
+          {x | ∃ k : P.toLocalChartAtlas.edge.finite_centres.toFinset,
+            blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
               ρ k.1 ∧
-            ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
+            ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
               4 * Δ * ρ k.1} →
         M₃ = M₂ \ Subtype.val '' interior (Subtype.val ⁻¹' A : Set M₂) →
         IsCompact M₂ ∧ IsCompact M₃ ∧
@@ -156,6 +156,6 @@ theorem remainder_compact_given {cadj : ℝ}
   · rwa [hM₃]
   · rwa [hM₃]
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

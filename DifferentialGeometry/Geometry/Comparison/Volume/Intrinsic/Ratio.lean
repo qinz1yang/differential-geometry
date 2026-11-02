@@ -97,7 +97,7 @@ omit riemannianBundle
   riemannianManifold
   completeSpaceM
   continuousRiemannianBundle in
-theorem densUB_of_pole
+theorem curveDensity_le_mul_hyperbolicDensity_of_antitoneOn_div_of_eventually_le
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : SmoothRiemannianMetric I M) (γ : Real → M)
     (V : ι → ∀ t, TangentSpace I (γ t)) {q' : Real} {d : ℕ} {b N : Real}
@@ -281,7 +281,7 @@ theorem intrinsicDens_le_hyperbolic
   intro γ V ell
   obtain ⟨N, hN, hcap⟩ := intrinsicPoleCap (I := I) g hEnorm p u q hq v hv hperp hu
   exact ⟨N, hN,
-    densUB_of_pole (I := I) g γ V (mul_nonneg hq (Real.sqrt_nonneg _)) hanti hcap⟩
+    curveDensity_le_mul_hyperbolicDensity_of_antitoneOn_div_of_eventually_le (I := I) g γ V (mul_nonneg hq (Real.sqrt_nonneg _)) hanti hcap⟩
 
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem intrinsicNoConj_min

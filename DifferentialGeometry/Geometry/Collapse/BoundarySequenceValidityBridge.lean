@@ -39,7 +39,7 @@ def boundaryThresholdsSrc (D : BoundaryEarlyData) : BoundaryThresholdsWithDetail
   bcgUp_pos := fun _ _ => one_pos
   interior := fun _ _ _ =>
     { partialRowsStrategy D.toClosedEarlyData with
-      lc18 := threeSplittingExclusionThreshold.{0, 0}
+      threeSplittingExclusionBound := threeSplittingExclusionThreshold.{0, 0}
       threeSplittingExclusionBound_pos := threeSplittingExclusionThreshold_pos
       I₁ := ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
       I₁_pos := VolumeComparison.sectionalThree_hyperbolic_integral_pos }

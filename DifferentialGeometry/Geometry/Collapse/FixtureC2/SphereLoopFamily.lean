@@ -75,7 +75,7 @@ variable {Δ σc μ b s b' s' ε γc βc : ℝ}
 
 include hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ in
 def loopEdge (hΔ : 1 ≤ Δ) (hbs : b + s ≤ 1 / 100) :
-    EdgeFamily (LoopC ℓ) (loopMetric3 ℓ) (loopMS3_hmetric ℓ) (fun _ => R)
+    EdgeFamily (LoopC ℓ) (loopMetric3 ℓ) (loopMetric3_riemannianEDist_eq_dist ℓ) (fun _ => R)
       (fun _ => hR) β Δ σc μ b s b' s' ε γc βc where
   centres := ∅
   finite_centres := finite_empty

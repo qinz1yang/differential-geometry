@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUSC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUpperSemicontinuity
 import DifferentialGeometry.Analysis.Order.FirstExitWindow
 import DifferentialGeometry.Analysis.Order.FirstExit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative

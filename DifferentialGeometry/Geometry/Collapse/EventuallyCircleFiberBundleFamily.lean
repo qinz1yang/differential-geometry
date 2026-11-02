@@ -28,7 +28,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem eventually_circle_packet_family (hdim : Module.finrank ℝ E = 3) {Λ : ℝ} (hΛ : 0 < Λ)
+theorem eventually_circle_fiber_bundle_family (hdim : Module.finrank ℝ E = 3) {Λ : ℝ} (hΛ : 0 < Λ)
     (hΛsmall : Λ * 2000000 ≤ 1 / 100) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β : ℝ, 0 < β → β ≤ β₀ → ∃ w₀ : ℝ, 0 < w₀ ∧
@@ -99,7 +99,7 @@ theorem eventually_circle_packet_family (hdim : Module.finrank ℝ E = 3) {Λ : 
                 (∀ x, ζ x ∈ Icc 0 1) ∧ (∀ x ∈ ball j 200, ‖η x‖ ≤ 8 → ζ x = 1) ∧
                 (∀ x, ζ x ≠ 0 → x ∈ ball j 200 ∧ ‖η x‖ < 9) ∧
                 tsupport ζ ⊆ {x | x ∈ ball j 200 ∧ ‖η x‖ ≤ 9} := by
-  obtain ⟨a₂, ha₂, hCF2⟩ := exists_circle_packet_family.{uE, uH, u, 0, 0}
+  obtain ⟨a₂, ha₂, hCF2⟩ := exists_circleFiberBundle_family.{uE, uH, u, 0, 0}
   refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hfam⟩ := hCF2 γ hγ hγone
   refine ⟨β₀, hβ₀, hβ₀a, fun β hβ hββ₀ => ?_⟩
@@ -206,7 +206,7 @@ theorem eventually_circle_packet_family (hdim : Module.finrank ℝ E = 3) {Λ : 
       hζnz⟩ := hpack j hj
   exact ⟨Y ⟨j, hJS hj⟩, mY ⟨j, hJS hj⟩, a ⟨j, hJS hj⟩, (hF ⟨j, hJS hj⟩).some, η, hη, hrank, hq,
     hlip, hclose, h102, h2, h8, hbundle, hcircle, ζ, hζ, hsupp, hζ01, hζ1, hζnz,
-    @tsupport_subset_of_circle_packet (X i) ℝ² ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j)))
+    @tsupport_subset_of_ball_enclosure (X i) ℝ² ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j)))
       _ j η ζ hη.continuousOn h102 hζnz⟩
 
 end DifferentialGeometry.Geometry.Collapse

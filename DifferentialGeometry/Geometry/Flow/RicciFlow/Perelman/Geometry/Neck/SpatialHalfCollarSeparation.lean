@@ -13,8 +13,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p₀ p₁ : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p₀ p₁ : M}
 
 omit [T2Space M] in
 private theorem SpatialNeck.half_collar_disjoint_of_level_slab
@@ -126,8 +126,8 @@ theorem exists_spatial_neck_disjoint_half_collars_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (a b ν₀ ν₁ A : ℝ), |a| ≤ 3 → |b| ≤ 3 →
           (ν₀ = 1 ∨ ν₀ = -1) → (ν₁ = 1 ∨ ν₁ = -1) →

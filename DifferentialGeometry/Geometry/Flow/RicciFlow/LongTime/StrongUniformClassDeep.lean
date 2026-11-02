@@ -77,7 +77,7 @@ theorem strong_necks_full_uniform_of_youngWindowDeep (Deep : RecordHyp.{u})
           H.TerminalNoncollapsedBefore hH.2.1 G hG.2 κ ε t₀) →
         H.StronglyCanonicalBeforeFull (Fin.last H.eventCount) G ε ε
           (max C1 (max Ccore Cu)) (max C2 (max (max Ccore Cu) (Cgrad : ℝ))) qh s := by
-  have hε' : ε < 1 / 11 := (hεS.trans_lt εStrong_C12X_lt).trans (by norm_num)
+  have hε' : ε < 1 / 11 := (hεS.trans_lt fullNeckAccuracy_lt_one_hundredth).trans (by norm_num)
   obtain ⟨Cx, hCx, hXU⟩ := exists_uniform_crossingFull.{u} ε hε hεS
   obtain ⟨Cs₀, hCs₀, hcore⟩ :=
     RetainedCoreHistory.exists_capWindowCore_stronglyCanonicalWhereFull_uniform.{u} hε hε'

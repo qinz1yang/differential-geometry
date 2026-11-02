@@ -74,7 +74,7 @@ theorem exists_primitive_meridian_of_compressible_seam_of_no_transverse
     hcomp ?_
   intro M t ht a ha ρ hρ hreg hcpt hcvx U δ' hδ hU G ι γU q hγ hsm hMor hrange hint hneg hbd hweak
     hloc
-  exact hMY_concl_of_hNT t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
+  exact diskEmbedding_of_no_transverse_self_intersection t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
     (hNT M t ht a ha ρ hρ hreg hcpt hcvx γU q hγ hsm hMor hrange hint hneg hbd hweak hloc)
 
 end DifferentialGeometry.RicciFlow.LongTime

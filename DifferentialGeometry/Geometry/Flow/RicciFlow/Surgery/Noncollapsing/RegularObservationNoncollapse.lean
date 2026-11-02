@@ -232,7 +232,7 @@ theorem exists_regular_observation_noncollapsed
         (H.initialMetric (Fin.last H.eventCount)) (H.time_le_horizon.trans_lt hhor)
     · exact useIncoming B (S.restrictIncoming le_rfl S.lt le_rfl) le_rfl hS hhor
     · exact useIncoming s G hs hG (singular_time_gt_closed_end (H.finalSlab hlast) G
-        (hG.trans (H.final_initial hlast).symm) hsing)
+        (hG.trans (H.horizon_slab_initial_metric hlast).symm) hsing)
   · obtain ⟨_, _, _, _, _, hnc, _⟩ :=
       hcl p₀ δbound ρbound hacc hD hm hδb hρb hΛp H A hlast hhor hclass
     simpa only [hlast] using hnc

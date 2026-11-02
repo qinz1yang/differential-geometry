@@ -98,12 +98,12 @@ theorem ObservedHistory.hbcadC_of_pickedCenter
       PickedCenterNeighborhoodTerminal Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ ε C1
         C2 Cgrad (K n) (G n) (σ n) (y n)) :
     Topology.ObservedHistory.ShallowBcadC (fun n => (K n).toHistory) σ y R := by
-  obtain ⟨η₃, _, Lc, hη₃, _, hLc, hT0⟩ := shallowBcadC_of_sliceRC_any.{u}
+  obtain ⟨η₃, _, Lc, hη₃, _, hLc, hT0⟩ := boundedCurvatureAtDistance_of_shallowSliceCurvatureDichotomy_for_retainedCore.{u}
   refine hT0 K σ y R hRpos ?_ ?_
   · refine Eventually.of_forall fun n => ?_
     have h1 : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
     exact h1.trans ((le_max_left _ _).trans (hqR n))
-  · exact Topology.ObservedHistory.shallowSliceRC_of_pickedCenter_terminal (C1 := C1) (C2 := C2)
+  · exact Topology.ObservedHistory.shallow_slice_scalar_dichotomy_of_pickedCenterNeighborhood (C1 := C1) (C2 := C2)
       (Cgrad := Cgrad) hθ₀ hεle hκ hphi hCg hη₃ hLc hfin hG recordsF hHI hcanK hδF hacc hrad hord
       hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos hqR hT₀ Tn aSeed haT hsT has pT
       seedTrace L hL hwin ρV hρV hdistQC hPCF

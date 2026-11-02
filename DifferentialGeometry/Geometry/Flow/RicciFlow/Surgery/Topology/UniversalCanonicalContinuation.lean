@@ -298,7 +298,7 @@ private theorem universalCrossingContinuation :
       ¬ ((τmin ≤ G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) →
             ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
           |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-          ∀ v : TangentSpace I3 y,
+          ∀ v : TangentSpace ThreeSpaceModel y,
             |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
               Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
                 Real.sqrt ((G.flow.base.metric t).inner y v v)) := by

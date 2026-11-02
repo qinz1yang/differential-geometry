@@ -82,7 +82,7 @@ theorem rho_comparable_of_dist_lt (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hV : 0 ≤
   let _ := S.completion.complete
   have hΔ : 0 < Δ := by linarith
   have htr := (S.transport_spec.2.1 j hj).2
-  have hK0 := consumerConstant_ge hΔ hV hβ1 hb
+  have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hrj := S.rho_pos j
   have hqK : q ∈ ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * S.rho j) := by
     rw [mem_ball]
@@ -160,7 +160,7 @@ theorem edgeEta_eq_coord (j : S.EdgeIdx) (q : W.pieceInterior ⊤) :
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj := (Set.Finite.mem_toFinset _).mp j.2
-  rw [S.family.edgeB.coord_BAUGA_of_mem hj]
+  rw [S.family.edgeB.coord_eq_coordOfMem_of_mem hj]
   simp only [edgeEta, hj, ↓reduceDIte]
 
 theorem norm_edgeCoordW_val (j : S.EdgeIdx) (q : W.pieceInterior ⊤) :
@@ -284,11 +284,11 @@ theorem edge_scale_comparable (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
 theorem heightBlock_boundaryOriginalMap (q : W.pieceInterior ⊤) :
     ‖S.heightVector (S.boundaryOriginalMap q.val)‖ =
         S.rho q.val * S.edgeHeightW q.val *
-          (cgpEdgeH (S.edgeHeightW q.val / Δ) * cfsRamp lc87EdgeTransition (1 / 2) 1
+          (cgpEdgeH (S.edgeHeightW q.val / Δ) * cfsRamp edgeTransition (1 / 2) 1
             (∑ i : S.EdgeIdx, S.edgeCutoffW i q.val)) ∧
       S.heightMarker (S.boundaryOriginalMap q.val) =
         S.rho q.val * (cgpEdgeH (S.edgeHeightW q.val / Δ) *
-          cfsRamp lc87EdgeTransition (1 / 2) 1
+          cfsRamp edgeTransition (1 / 2) 1
             (∑ i : S.EdgeIdx, S.edgeCutoffW i q.val)) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
@@ -298,7 +298,7 @@ theorem heightBlock_boundaryOriginalMap (q : W.pieceInterior ⊤) :
     simp only [S.edgeCutoffW_val]
     rfl
   have hz : S.family.edgeBMarker q = cgpEdgeH (S.edgeHeightW q.val / Δ) *
-      cfsRamp lc87EdgeTransition (1 / 2) 1
+      cfsRamp edgeTransition (1 / 2) 1
         (∑ i : S.EdgeIdx, S.edgeCutoffW i q.val) := by
     rw [hsum, S.edgeHeightW_val]
     rfl
@@ -323,7 +323,7 @@ theorem heightBlock_boundaryOriginalMap (q : W.pieceInterior ⊤) :
 theorem edgeCutoffW_identity (hΔ : 0 < Δ) (j : S.EdgeIdx) (p : W.Carrier)
     (hp : p ∈ S.edgeDomW j) (hη : ‖S.edgeCoordW j p‖ < 8 * Δ) :
     S.edgeCutoffW j p =
-      1 - cfsRamp lc87EdgeTransition 8 9 (S.edgeHeightW p / Δ) := by
+      1 - cfsRamp edgeTransition 8 9 (S.edgeHeightW p / Δ) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   obtain ⟨q, hq, rfl⟩ := hp
@@ -332,8 +332,8 @@ theorem edgeCutoffW_identity (hΔ : 0 < Δ) (j : S.EdgeIdx) (p : W.Carrier)
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   rw [S.family.edgeB.cutoff_eq_formula hj hq, edgeCoordinateProfile_eq_one_sub_cfsRamp_abs,
     edgeHeightProfile_eq_one_sub_cfsRamp]
-  have h0 : cfsRamp lc87EdgeTransition 8 9 |S.family.edgeB.coord j.1 q / Δ| = 0 := by
-    refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
+  have h0 : cfsRamp edgeTransition 8 9 |S.family.edgeB.coord j.1 q / Δ| = 0 := by
+    refine cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) ?_
     rw [abs_div, abs_of_pos hΔ, div_le_iff₀ hΔ]
     linarith
   rw [h0, sub_zero, one_mul]
@@ -348,7 +348,7 @@ variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 
 theorem cutoffOne_binding (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
-    (f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hpert : ∀ p, ‖f p - S.boundaryOriginalMap p‖ ≤ 4 * cutoffKappa / 5 * S.rho p)
     (hZM : ∀ (j : S.EdgeIdx) (p : W.Carrier), S.edgeCutoffW j p = 0 →
       |S.edgeMarker j (f p)| ≤ S.rho j.1 / 32)
@@ -389,10 +389,10 @@ theorem cutoffOne_binding (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
   have hx₂ : ‖S.heightMarker‖ ≤ 1 := norm_blockMarkerCLM_le _
   obtain ⟨h1, h2, h3, h4, h5⟩ := bufferedEdgeCutoff_row (fun j : S.EdgeIdx => S.rho j.1)
     S.edgeVector S.edgeMarker S.scaleMarker S.heightVector
-    S.heightMarker lc87EdgeTransition_contDiff
-    (fun _ ht => lc87EdgeTransition_eq_zero ht) (fun _ ht => lc87EdgeTransition_eq_one ht)
-    lc87EdgeTransition_mem_Icc lc87EdgeTransition_monotone cgpProfileBound_spec.1
-    abs_deriv_lc87EdgeTransition_le_cgp edgeCount hu hv hs hx₁ hx₂
+    S.heightMarker edgeTransition_contDiff
+    (fun _ ht => edgeTransition_eq_zero ht) (fun _ ht => edgeTransition_eq_one ht)
+    edgeTransition_mem_Icc edgeTransition_monotone cgpProfileBound_spec.1
+    abs_deriv_edgeTransition_le_cgpProfileBound edgeCount hu hv hs hx₁ hx₂
     hΔ1 (fun _ => S.rho_pos _) S.rho S.rho_pos
     S.edgeDomW S.edgeCoordW S.edgeCutoffW
     (S.edgeCutoffW_mem_Icc hΔ) S.boundaryOriginalMap f

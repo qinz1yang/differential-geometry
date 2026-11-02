@@ -55,9 +55,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W]
+  [IsManifold ThreeSpaceModel ∞ W]
 
-theorem finiteHorn_isCompact_subradial_closedBall (g : SmoothRiemannianMetric I3 W)
+theorem finiteHorn_isCompact_subradial_closedBall (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
@@ -85,7 +85,7 @@ theorem finiteHorn_isCompact_subradial_closedBall (g : SmoothRiemannianMetric I3
 
 variable [SigmaCompactSpace W]
 
-theorem finiteHorn_exists_subradial_minimizer (g : SmoothRiemannianMetric I3 W)
+theorem finiteHorn_exists_subradial_minimizer (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
@@ -93,7 +93,7 @@ theorem finiteHorn_exists_subradial_minimizer (g : SmoothRiemannianMetric I3 W)
       ∃ R : ℝ, dist x y < R ∧ R < dist (x : UniformSpace.Completion W) H.endpoint ∧
         IsCompact (Metric.closedBall x R) ∧
         ∃ gamma : ℝ → W, gamma 0 = x ∧ gamma 1 = y ∧
-          ContMDiff 𝓘(ℝ, ℝ) I3 ∞ gamma ∧
+          ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ gamma ∧
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ Metric.closedBall x R) ∧
           metricPathELength g gamma 0 1 = ENNReal.ofReal (dist x y) ∧
           ∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1,

@@ -30,7 +30,7 @@ theorem eventually_metric_comparison_on_compact
     have hpull : Continuous (fun p : J × U => (p.1, p.2.1)) :=
       continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
     have hcomp := hq.comp hpull
-    simpa only [f, quad02, Tensor0SBundle.metricTensorField_apply, Function.comp_def] using hcomp
+    simpa only [f, tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply, Function.comp_def] using hcomp
   have he : ∀ᶠ t : J in nhds ⟨t₀, ht₀⟩, ∀ p ∈ S, c < f (t, p) ∧ f (t, p) < C := by
     apply hS.eventually_forall_of_forall_eventually
     intro p hp

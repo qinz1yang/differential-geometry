@@ -35,20 +35,20 @@ private local instance neckBufferSigma (O : TopologicalSpace.Opens NeckCylinder)
 private theorem exists_spatial_neck_curvature_constants_CXSP :
     ∃ B0 B2 : ℝ, 0 < B0 ∧ 0 < B2 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric I3 M) (eps : ℝ) (x : M),
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (x : M),
         SpatialNeck g eps x →
         curvDerivNorm 0 g x ≤ B0 * metricScalarAt g x ∧
         curvDerivNorm 2 g x ≤ B2 * metricScalarAt g x ^ 2 := by
   let U : TopologicalSpace.Opens NeckCylinder := neckBuffer (1 : ℝ)
   let _ : TopologicalSpace U := inferInstance
-  let _ : IsManifold IC ∞ U := inferInstance
-  let _ : IsManifold IC 1 U := IsManifold.of_le (n := ∞) (by decide)
-  let _ : IsManifold IC 2 U := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold CylinderModel ∞ U := inferInstance
+  let _ : IsManifold CylinderModel 1 U := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold CylinderModel 2 U := IsManifold.of_le (n := ∞) (by decide)
   let _ : T2Space U := inferInstance
   let _ : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
   let _ : CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
-  let G : SmoothRiemannianMetric IC U :=
+  let G : SmoothRiemannianMetric CylinderModel U :=
     DifferentialGeometry.RicciFlow.Surgery.Topology.roundCylinderMetric.restrictOpen U
   let K : Set U := neckClosedTest (1 : ℝ)
   have hK : IsCompact K := isCompact_neckClosedTest 1
@@ -78,9 +78,9 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
     exact_mod_cast hinv.trans (Nat.le_ceil eps⁻¹)
   obtain ⟨V, Phi, hPhi, hjets⟩ := nk.exists_neckBuffer_pullback_bound hfit
   let _ : T2Space V := inferInstance
-  let P : SmoothRiemannianMetric IC U :=
+  let P : SmoothRiemannianMetric CylinderModel U :=
     Diffeomorph.pullbackMetricCross (g.restrictOpen V) Phi
-  let gN : SmoothRiemannianMetric IC U := scaleMetric Q hQ P
+  let gN : SmoothRiemannianMetric CylinderModel U := scaleMetric Q hQ P
   let z : U := ⟨(nk.center, 0), by
     change -(1 : ℝ)⁻¹ - 1 < 0 ∧ 0 < (1 : ℝ)⁻¹ + 1
     norm_num⟩
@@ -89,7 +89,7 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
     norm_num
   have herr (a : ℕ) (ha : a ≤ 4) : metricDerivNorm a gN G G z ≤ eps :=
     hjets a (ha.trans h4) z
-  have hequiv (v : TangentSpace IC z) :
+  have hequiv (v : TangentSpace CylinderModel z) :
       (2 : ℝ)⁻¹ * G.inner z v v ≤ gN.inner z v v ∧
         gN.inner z v v ≤ 2 * G.inner z v v := by
     have hhalf : metricDerivNorm 0 gN G G z ≤ 1 / 2 :=
@@ -149,16 +149,16 @@ private theorem spatial_neck_scalar_coefficient_CXSP (B0 B2 Q : ℝ) :
 theorem exists_spatial_neck_scalar_time_constant :
     ∃ Cneck : ℝ, 0 < Cneck ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D),
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ t : ℝ, t ∈ D.regular → ∀ (x : M) (eps : ℝ),
         SpatialNeck (S.base.metric t) eps x →
           |derivWithin (fun r => S.scalar r x) (Iic t) t| ≤ Cneck * S.scalar t x ^ 2 := by
   obtain ⟨B0, B2, hB0, hB2, hbound⟩ := exists_spatial_neck_curvature_constants_CXSP.{u}
   refine ⟨3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2, by positivity, ?_⟩
   intro M _ _ _ _ _ D S hS t ht x eps nk
-  let _ : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
-  let _ : IsManifold I3 2 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 2 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let Q := S.scalar t x
   have hQ : 0 < Q := nk.Q_pos
@@ -170,8 +170,8 @@ theorem exists_spatial_neck_scalar_time_constant :
       simpa only [curvDerivNorm] using hR0
     have hnn : 0 ≤ curvDerivNormSq 0 (S.base.metric t) x := by
       simpa [curvDerivNormSq] using
-        normSq0S_nonneg (I := I3) (M := M) (S.base.metric t) x (0 + 4)
-          (curvCovDeriv (I := I3) (M := M) (S.base.metric t) 0 x)
+        normSq0S_nonneg (I := ThreeSpaceModel) (M := M) (S.base.metric t) x (0 + 4)
+          (curvCovDeriv (I := ThreeSpaceModel) (M := M) (S.base.metric t) 0 x)
     have hsq := (sq_le_sq₀ (Real.sqrt_nonneg _) (mul_nonneg hB0.le hQ.le)).mpr hR0'
     rwa [Real.sq_sqrt hnn] at hsq
   have hsecond : curvDerivNormSq 2 (S.base.metric t) x ≤ (B2 * Q ^ 2) ^ 2 := by
@@ -179,8 +179,8 @@ theorem exists_spatial_neck_scalar_time_constant :
       simpa only [curvDerivNorm] using hR2
     have hnn : 0 ≤ curvDerivNormSq 2 (S.base.metric t) x := by
       simpa [curvDerivNormSq] using
-        normSq0S_nonneg (I := I3) (M := M) (S.base.metric t) x (2 + 4)
-          (curvCovDeriv (I := I3) (M := M) (S.base.metric t) 2 x)
+        normSq0S_nonneg (I := ThreeSpaceModel) (M := M) (S.base.metric t) x (2 + 4)
+          (curvCovDeriv (I := ThreeSpaceModel) (M := M) (S.base.metric t) 2 x)
     have hsq := (sq_le_sq₀ (Real.sqrt_nonneg _)
       (mul_nonneg hB2.le (sq_nonneg Q))).mpr hR2'
     rwa [Real.sq_sqrt hnn] at hsq

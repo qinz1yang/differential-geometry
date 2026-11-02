@@ -495,7 +495,7 @@ theorem ObservedHistory.boundedCurvatureAtDistance_of_sliceData_lastSlab
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
     Topology.ObservedHistory.boundedCurvatureAtDistance_of_openSliceDichotomy_lastSlab.{u}
-  have hsl := Topology.ObservedHistory.hsliceR_lateHI_of_slice_data_terminalSlab hεle hκ hphi hCg hη₃ hLc hfin
+  have hsl := Topology.ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_terminal_slab hεle hκ hphi hCg hη₃ hLc hfin
     hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R
     hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQ hUVG hUVGF
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by

@@ -102,7 +102,7 @@ def recordsKRescale {p : CutoffParameters} {T₀ : ℝ}
     GeometricCutoffRecord (K.rescale c hc).toHistory i (p.rescale c hc) :=
   (recordsK i (le_time_of_rescale hc (t := K.time i.succ) hi)).rescale c hc
 
-theorem hHI_rescale {a₀ : ℝ}
+theorem inFixedHamiltonIveyRegion_rescale {a₀ : ℝ}
     (hHI : ∀ x, InFixedHamiltonIveyRegion (K.initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt (K.initialMetric 0) x) :
     ∀ x, InFixedHamiltonIveyRegion ((K.rescale c hc).initialMetric 0) (a₀ / c) x ∧
@@ -212,10 +212,10 @@ theorem KdataRescale :
           (((Ko n).rescale (c n) (hc n)).time i.succ) ∩ Ici (max 1 (T₀ n / c n))) phi) ∧
       (∀ n, ((Ko n).rescale (c n) (hc n)).EventSlabsDerivative Ctime₀ (c n * Q n)
         (Fin.last ((Ko n).rescale (c n) (hc n)).eventCount)) := by
-  obtain ⟨Phi, hPhi, hpinch⟩ := hpinchK0_rescale.{u}
+  obtain ⟨Phi, hPhi, hpinch⟩ := exists_admissible_pinching_function_rescale.{u}
   refine ⟨Phi, hPhi, ?_⟩
   intro Ko c hc Ctime₀ Q T₀ p pF recordsK a₀ recordsF ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
-  refine ⟨fun n => (Ko n).hHI_rescale (hc n) (hHI n),
+  refine ⟨fun n => (Ko n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI n),
     fun n => (Ko n).hcanK_rescale (hc n) (recordsK n) (hcanK n),
     fun n => (Ko n).hδF_rescale (hc n) (hδF n),
     fun n => (Ko n).hscaleK_rescale (hc n) (recordsK n) (hscaleK n),

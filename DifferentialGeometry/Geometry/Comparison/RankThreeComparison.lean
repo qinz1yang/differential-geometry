@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedPackets
+import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedAngles
 import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
 
 set_option autoImplicit false
@@ -8,7 +8,7 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-theorem exists_rank_three_packet_near_of_dimH_gt_two
+theorem exists_rank_three_pairedAngleComparison_near_of_dimH_gt_two
     {X : Type*} [MetricSpace X] [CompleteSpace X]
     (hcurves : ∀ x y : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
@@ -27,7 +27,7 @@ theorem exists_rank_three_packet_near_of_dimH_gt_two
   have hlocal : ∀ p : X, ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison 1 Ω ∧ p ∈ Ω :=
     fun _ => ⟨univ, isOpen_univ, hcomp.of_zero (by norm_num), mem_univ _⟩
   obtain ⟨m, hm, hd, _, hp⟩ :=
-    exists_global_rank_paired_packets_of_local_comparison_and_dimH
+    exists_global_rank_paired_angle_comparison_of_local_comparison_and_dimH
       hcurves (n := 3) (by simpa using hdimhi) hlocal
   have hmlo : 2 < m := by
     rw [hd] at hdimlo

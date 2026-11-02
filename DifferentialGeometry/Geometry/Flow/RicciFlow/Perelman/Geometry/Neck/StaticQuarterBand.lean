@@ -13,7 +13,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {g : SmoothRiemannianMetric I3 M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
   {eps : ℝ} {p : M} {W : Set M}
 
 theorem SpatialNeck.quarter_band_subset_ball_sdiff_of_outward_graph

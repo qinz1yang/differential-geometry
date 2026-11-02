@@ -17,13 +17,13 @@ noncomputable section
 
 variable {m : ℕ}
 
-def inversion (x₀ : ES m) (y : ES m) : ES m := x₀ + (‖y - x₀‖^2)⁻¹ • (y - x₀)
+def inversion (x₀ : EuclideanModelSpace m) (y : EuclideanModelSpace m) : EuclideanModelSpace m := x₀ + (‖y - x₀‖^2)⁻¹ • (y - x₀)
 
-theorem inversion_sub_center (x₀ y : ES m) :
+theorem inversion_sub_center (x₀ y : EuclideanModelSpace m) :
     inversion x₀ y - x₀ = (‖y - x₀‖^2)⁻¹ • (y - x₀) := by
   rw [inversion, add_sub_cancel_left]
 
-theorem inversion_ne_center {x₀ y : ES m} (h : y ≠ x₀) : inversion x₀ y ≠ x₀ := by
+theorem inversion_ne_center {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) : inversion x₀ y ≠ x₀ := by
   intro h00
   have h1 := inversion_sub_center x₀ y
   have h2 : (‖y - x₀‖^2)⁻¹ • (y - x₀) ≠ 0 :=
@@ -32,37 +32,37 @@ theorem inversion_ne_center {x₀ y : ES m} (h : y ≠ x₀) : inversion x₀ y 
   rw [← h1] at h2
   exact h2 (sub_eq_zero.mpr h00)
 
-theorem norm_inversion_sub_center {x₀ y : ES m} (h : y ≠ x₀) :
+theorem norm_inversion_sub_center {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) :
     ‖inversion x₀ y - x₀‖ = ‖y - x₀‖⁻¹ := by
   rw [inversion_sub_center, norm_smul, Real.norm_eq_abs]
   have hpos : (0:ℝ) < ‖y - x₀‖ := norm_pos_iff.mpr (sub_ne_zero.mpr h)
   rw [abs_of_pos (by positivity : (0:ℝ) < (‖y - x₀‖^2)⁻¹)]
   field_simp
 
-theorem inversion_involution {x₀ y : ES m} (h : y ≠ x₀) :
+theorem inversion_involution {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) :
     inversion x₀ (inversion x₀ y) = y := by
   have hnorm := norm_inversion_sub_center h
   rw [inversion, hnorm, inversion_sub_center, inv_pow, inv_inv, ← mul_smul,
     mul_inv_cancel₀ (pow_ne_zero 2 (norm_pos_iff.mpr (sub_ne_zero.mpr h)).ne'), one_smul,
     add_sub_cancel]
 
-theorem hasFDerivAt_inversion {x₀ y : ES m} (h : y ≠ x₀) :
+theorem hasFDerivAt_inversion {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) :
     HasFDerivAt (inversion x₀)
-      ((‖y - x₀‖^2)⁻¹ • ContinuousLinearMap.id ℝ (ES m)
+      ((‖y - x₀‖^2)⁻¹ • ContinuousLinearMap.id ℝ (EuclideanModelSpace m)
         + (((ContinuousLinearMap.toSpanSingleton ℝ (-((‖y - x₀‖^2)^2)⁻¹))).comp
             (2 • innerSL ℝ (y - x₀))).smulRight (y - x₀)) y := by
   have hu : y - x₀ ≠ 0 := sub_ne_zero.mpr h
   have hS : ‖y - x₀‖^2 ≠ 0 := pow_ne_zero 2 (norm_pos_iff.mpr hu).ne'
-  have h1 : HasFDerivAt (fun y : ES m => y - x₀) (ContinuousLinearMap.id ℝ (ES m)) y := by
-    have hh : HasFDerivAt (id - fun _ : ES m => x₀)
-        (ContinuousLinearMap.id ℝ (ES m) - 0) y :=
+  have h1 : HasFDerivAt (fun y : EuclideanModelSpace m => y - x₀) (ContinuousLinearMap.id ℝ (EuclideanModelSpace m)) y := by
+    have hh : HasFDerivAt (id - fun _ : EuclideanModelSpace m => x₀)
+        (ContinuousLinearMap.id ℝ (EuclideanModelSpace m) - 0) y :=
       (hasFDerivAt_id y).sub (hasFDerivAt_const x₀ y)
     rw [sub_zero] at hh
     exact hh
-  have h2 : HasFDerivAt (fun y : ES m => ‖y - x₀‖^2) (2 • innerSL ℝ (y - x₀)) y := by
+  have h2 : HasFDerivAt (fun y : EuclideanModelSpace m => ‖y - x₀‖^2) (2 • innerSL ℝ (y - x₀)) y := by
     have h12 := (hasStrictFDerivAt_norm_sq (y - x₀)).hasFDerivAt.comp y h1
     rwa [ContinuousLinearMap.comp_id] at h12
-  have h3 : HasFDerivAt (fun y : ES m => (‖y - x₀‖^2)⁻¹)
+  have h3 : HasFDerivAt (fun y : EuclideanModelSpace m => (‖y - x₀‖^2)⁻¹)
       ((ContinuousLinearMap.toSpanSingleton ℝ (-((‖y - x₀‖^2)^2)⁻¹)).comp (2 • innerSL ℝ (y - x₀))) y := by
     have hinv := (hasFDerivAt_inv hS).comp y h2
     rwa [Function.comp_def] at hinv
@@ -70,7 +70,7 @@ theorem hasFDerivAt_inversion {x₀ y : ES m} (h : y ≠ x₀) :
   have h5 := h4.const_add x₀
   exact h5
 
-theorem inversion_fderiv_apply {x₀ y : ES m} (h : y ≠ x₀) (v : ES m) :
+theorem inversion_fderiv_apply {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) (v : EuclideanModelSpace m) :
     fderiv ℝ (inversion x₀) y v
       = (‖y - x₀‖^2)⁻¹ • v + ((2 * ⟪y - x₀, v⟫_ℝ) * (-((‖y - x₀‖^2)^2)⁻¹)) • (y - x₀) := by
   rw [(hasFDerivAt_inversion h).fderiv]
@@ -79,7 +79,7 @@ theorem inversion_fderiv_apply {x₀ y : ES m} (h : y ≠ x₀) (v : ES m) :
     ContinuousLinearMap.toSpanSingleton_apply, ContinuousLinearMap.smulRight_apply]
   norm_num [smul_eq_mul]
 
-theorem inner_inversion_fderiv {x₀ y : ES m} (h : y ≠ x₀) (v w : ES m) :
+theorem inner_inversion_fderiv {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) (v w : EuclideanModelSpace m) :
     ⟪fderiv ℝ (inversion x₀) y v, fderiv ℝ (inversion x₀) y w⟫_ℝ
       = ((‖y - x₀‖^2)^2)⁻¹ * ⟪v, w⟫_ℝ := by
   rw [inversion_fderiv_apply h, inversion_fderiv_apply h]
@@ -90,19 +90,19 @@ theorem inner_inversion_fderiv {x₀ y : ES m} (h : y ≠ x₀) (v w : ES m) :
   field_simp [hS, hu0]
   ring
 
-theorem isConformalMap_fderiv_inversion {x₀ y : ES m} (h : y ≠ x₀) :
+theorem isConformalMap_fderiv_inversion {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) :
     IsConformalMap (fderiv ℝ (inversion x₀) y) := by
   have hu : y - x₀ ≠ 0 := sub_ne_zero.mpr h
   have hpos : (0:ℝ) < ‖y - x₀‖ := norm_pos_iff.mpr hu
   refine (isConformalMap_iff _).2 ⟨((‖y - x₀‖^2)^2)⁻¹, ?_, inner_inversion_fderiv h⟩
   positivity
 
-theorem confFactorSq_inversion (hm : 3 ≤ m) {x₀ y : ES m} (h : y ≠ x₀) :
+theorem confFactorSq_inversion (hm : 3 ≤ m) {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) :
     confFactorSq hm (inversion x₀) y = ((‖y - x₀‖^2)^2)⁻¹ := by
   rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, inner_inversion_fderiv h,
     stdBasis_inner, ite_eq_left rfl, mul_one]
 
-theorem recipConfFactor_inversion (hm : 3 ≤ m) {x₀ y : ES m} (h : y ≠ x₀) :
+theorem recipConfFactor_inversion (hm : 3 ≤ m) {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) :
     recipConfFactor hm (inversion x₀) y = ‖y - x₀‖^2 := by
   rw [recipConfFactor, confFactorSq_inversion hm h]
   have hpos : (0:ℝ) < ‖y - x₀‖ := norm_pos_iff.mpr (sub_ne_zero.mpr h)
@@ -111,7 +111,7 @@ theorem recipConfFactor_inversion (hm : 3 ≤ m) {x₀ y : ES m} (h : y ≠ x₀
   rw [show (-(1/2 : ℝ)) * (-1 : ℝ) = 1/2 by norm_num]
   rw [← Real.sqrt_eq_rpow, Real.sqrt_sq (by positivity : (0:ℝ) ≤ ‖y - x₀‖^2)]
 
-theorem confFactorSq_comp {F G : ES m → ES m} {y : ES m} (hm : 3 ≤ m)
+theorem confFactorSq_comp {F G : EuclideanModelSpace m → EuclideanModelSpace m} {y : EuclideanModelSpace m} (hm : 3 ≤ m)
     (hF : DifferentiableAt ℝ F (G y)) (hG : DifferentiableAt ℝ G y)
     (hFc : IsConformalMap (fderiv ℝ F (G y)))
     (hGc : IsConformalMap (fderiv ℝ G y)) :
@@ -128,7 +128,7 @@ theorem confFactorSq_comp {F G : ES m → ES m} {y : ES m} (hm : 3 ≤ m)
     ContinuousLinearMap.comp_apply, ← real_inner_self_eq_norm_sq, hFuv, hGuv,
     stdBasis_inner, ite_eq_left rfl, mul_one]
 
-theorem recipConfFactor_comp {F G : ES m → ES m} {y : ES m} (hm : 3 ≤ m)
+theorem recipConfFactor_comp {F G : EuclideanModelSpace m → EuclideanModelSpace m} {y : EuclideanModelSpace m} (hm : 3 ≤ m)
     (hF : DifferentiableAt ℝ F (G y)) (hG : DifferentiableAt ℝ G y)
     (hFc : IsConformalMap (fderiv ℝ F (G y)))
     (hGc : IsConformalMap (fderiv ℝ G y)) :
@@ -147,12 +147,12 @@ theorem recipConfFactor_comp {F G : ES m → ES m} {y : ES m} (hm : 3 ≤ m)
     = (confFactorSq hm F (G y)) ^ (-(1/2 : ℝ)) * (confFactorSq hm G y) ^ (-(1/2 : ℝ))
   rw [confFactorSq_comp hm hF hG hFc hGc, Real.mul_rpow hposF.le hposG.le]
 
-theorem recipConfFactor_pos {F : ES m → ES m} {U : Set (ES m)} (hm : 3 ≤ m)
-    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {x : ES m} (hx : x ∈ U) :
+theorem recipConfFactor_pos {F : EuclideanModelSpace m → EuclideanModelSpace m} {U : Set (EuclideanModelSpace m)} (hm : 3 ≤ m)
+    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {x : EuclideanModelSpace m} (hx : x ∈ U) :
     0 < recipConfFactor hm F x :=
   Real.rpow_pos_of_pos (confFactorSq_pos hm F hconf hx) _
 
-theorem confFactorSq_comp_inversion {F : ES m → ES m} {x₀ y : ES m} (hm : 3 ≤ m)
+theorem confFactorSq_comp_inversion {F : EuclideanModelSpace m → EuclideanModelSpace m} {x₀ y : EuclideanModelSpace m} (hm : 3 ≤ m)
     (hy : y ≠ x₀) (hF : DifferentiableAt ℝ F (inversion x₀ y))
     (hFc : IsConformalMap (fderiv ℝ F (inversion x₀ y))) :
     confFactorSq hm (F ∘ inversion x₀) y
@@ -160,7 +160,7 @@ theorem confFactorSq_comp_inversion {F : ES m → ES m} {x₀ y : ES m} (hm : 3 
   rw [confFactorSq_comp hm hF (hasFDerivAt_inversion hy).differentiableAt hFc
     (isConformalMap_fderiv_inversion hy), confFactorSq_inversion hm hy]
 
-theorem recipConfFactor_comp_inversion {F : ES m → ES m} {x₀ y : ES m} (hm : 3 ≤ m)
+theorem recipConfFactor_comp_inversion {F : EuclideanModelSpace m → EuclideanModelSpace m} {x₀ y : EuclideanModelSpace m} (hm : 3 ≤ m)
     (hy : y ≠ x₀) (hF : DifferentiableAt ℝ F (inversion x₀ y))
     (hFc : IsConformalMap (fderiv ℝ F (inversion x₀ y))) :
     recipConfFactor hm (F ∘ inversion x₀) y
@@ -168,18 +168,18 @@ theorem recipConfFactor_comp_inversion {F : ES m → ES m} {x₀ y : ES m} (hm :
   rw [recipConfFactor_comp hm hF (hasFDerivAt_inversion hy).differentiableAt hFc
     (isConformalMap_fderiv_inversion hy), recipConfFactor_inversion hm hy]
 
-theorem contDiffAt_inversion {x₀ y : ES m} (h : y ≠ x₀) :
+theorem contDiffAt_inversion {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) :
     ContDiffAt ℝ 3 (inversion x₀) y := by
   have h2 : ‖y - x₀‖^2 ≠ 0 := pow_ne_zero 2 (norm_pos_iff.mpr (sub_ne_zero.mpr h)).ne'
   exact contDiffAt_const.add
     ((((contDiffAt_id.sub contDiffAt_const).norm_sq ℝ).inv h2).smul
       (contDiffAt_id.sub contDiffAt_const))
 
-theorem continuousAt_inversion {x₀ y : ES m} (h : y ≠ x₀) :
+theorem continuousAt_inversion {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) :
     ContinuousAt (inversion x₀) y :=
   (contDiffAt_inversion h).continuousAt
 
-theorem isOpen_punctured_preimage_inversion {x₀ : ES m} {s : Set (ES m)} (hs : IsOpen s) :
+theorem isOpen_punctured_preimage_inversion {x₀ : EuclideanModelSpace m} {s : Set (EuclideanModelSpace m)} (hs : IsOpen s) :
     IsOpen ({x₀}ᶜ ∩ inversion x₀ ⁻¹' s) := by
   rw [isOpen_iff_mem_nhds]
   rintro y ⟨hyx, hy⟩
@@ -187,7 +187,7 @@ theorem isOpen_punctured_preimage_inversion {x₀ : ES m} {s : Set (ES m)} (hs :
     ((continuousAt_inversion (Set.mem_compl_singleton_iff.mp hyx)).preimage_mem_nhds
       (hs.mem_nhds hy))
 
-theorem inversion_image_eq_punctured_preimage {x₀ : ES m} {s : Set (ES m)}
+theorem inversion_image_eq_punctured_preimage {x₀ : EuclideanModelSpace m} {s : Set (EuclideanModelSpace m)}
     (hs : s ⊆ {x₀}ᶜ) :
     inversion x₀ '' s = {x₀}ᶜ ∩ inversion x₀ ⁻¹' s := by
   ext y
@@ -200,14 +200,14 @@ theorem inversion_image_eq_punctured_preimage {x₀ : ES m} {s : Set (ES m)}
   · rintro ⟨hyx, hy⟩
     exact ⟨inversion x₀ y, hy, inversion_involution (Set.mem_compl_singleton_iff.mp hyx)⟩
 
-theorem isOpen_inversion_image {x₀ : ES m} {s : Set (ES m)}
+theorem isOpen_inversion_image {x₀ : EuclideanModelSpace m} {s : Set (EuclideanModelSpace m)}
     (hs : s ⊆ {x₀}ᶜ) (hso : IsOpen s) : IsOpen (inversion x₀ '' s) := by
   rw [inversion_image_eq_punctured_preimage hs]
   exact isOpen_punctured_preimage_inversion hso
 
-theorem exists_contDiff_eq_inversion_on_ball {x₀ q : ES m} {rIn : ℝ}
+theorem exists_contDiff_eq_inversion_on_ball {x₀ q : EuclideanModelSpace m} {rIn : ℝ}
     (hrIn : 0 < rIn) (hd : rIn < dist q x₀) :
-    ∃ Jt : ES m → ES m, ContDiff ℝ 3 Jt
+    ∃ Jt : EuclideanModelSpace m → EuclideanModelSpace m, ContDiff ℝ 3 Jt
       ∧ (∀ z ∈ Metric.ball q rIn, Jt z = inversion x₀ z) := by
   have hq : 0 < dist q x₀ := hrIn.trans hd
   set rOut := (rIn + dist q x₀) / 2 with hrOut_def
@@ -228,7 +228,7 @@ theorem exists_contDiff_eq_inversion_on_ball {x₀ q : ES m} {rIn : ℝ}
         have hz2 : rOut ≤ dist z q := by rw [dist_comm z q]; linarith
         rw [ψ.zero_of_le_dist hz2]
         simp
-      have hbase : ContDiffAt ℝ 3 (fun _ : ES m => x₀) x₀ := contDiffAt_const
+      have hbase : ContDiffAt ℝ 3 (fun _ : EuclideanModelSpace m => x₀) x₀ := contDiffAt_const
       exact hbase.congr_of_eventuallyEq hEv
     · have hψ : ContDiffAt ℝ 3 ψ y := ψ.contDiffAt
       have h2 : ‖y - x₀‖^2 ≠ 0 := pow_ne_zero 2 (norm_pos_iff.mpr (sub_ne_zero.mpr hy)).ne'
@@ -242,9 +242,9 @@ theorem exists_contDiff_eq_inversion_on_ball {x₀ q : ES m} {rIn : ℝ}
       _ = x₀ + (‖z - x₀‖^2)⁻¹ • (z - x₀) := by rw [h1, one_mul]
       _ = inversion x₀ z := rfl
 
-theorem ne_pole_of_recipConfFactor_quadratic {F : ES m → ES m} {U : Set (ES m)} (hm : 3 ≤ m)
-    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {c : ES m} {r : ℝ}
-    (hball : Metric.ball c r ⊆ U) {A : ℝ} {x₀ : ES m}
+theorem ne_pole_of_recipConfFactor_quadratic {F : EuclideanModelSpace m → EuclideanModelSpace m} {U : Set (EuclideanModelSpace m)} (hm : 3 ≤ m)
+    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {c : EuclideanModelSpace m} {r : ℝ}
+    (hball : Metric.ball c r ⊆ U) {A : ℝ} {x₀ : EuclideanModelSpace m}
     (hquad : ∀ z ∈ Metric.ball c r, recipConfFactor hm F z = (A / 2) * ‖z - x₀‖ ^ 2) :
     ∀ z ∈ Metric.ball c r, z ≠ x₀ := by
   intro z hz hzx
@@ -253,8 +253,8 @@ theorem ne_pole_of_recipConfFactor_quadratic {F : ES m → ES m} {U : Set (ES m)
   rw [hquad x₀ (hzx ▸ hz)] at h1
   simp at h1
 
-theorem affine_eq_of_eq_on_open {L₁ L₂ : ES m →L[ℝ] ES m} {t₁ t₂ : ES m}
-    {s : Set (ES m)} (hs : IsOpen s) (hne : s.Nonempty)
+theorem affine_eq_of_eq_on_open {L₁ L₂ : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m} {t₁ t₂ : EuclideanModelSpace m}
+    {s : Set (EuclideanModelSpace m)} (hs : IsOpen s) (hne : s.Nonempty)
     (h : ∀ x ∈ s, L₁ x + t₁ = L₂ x + t₂) : L₁ = L₂ ∧ t₁ = t₂ := by
   obtain ⟨x, hx⟩ := hne
   have hEv : (fun y => L₁ y + t₁) =ᶠ[𝓝 x] fun y => L₂ y + t₂ :=
@@ -267,19 +267,19 @@ theorem affine_eq_of_eq_on_open {L₁ L₂ : ES m →L[ℝ] ES m} {t₁ t₂ : E
   rw [hder] at hxx
   exact add_left_cancel hxx
 
-theorem isSimilarity_comp_inversion_local (hm : 3 ≤ m) {F : ES m → ES m}
-    (hF : ContDiff ℝ 3 F) {U : Set (ES m)}
-    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {c : ES m} {r : ℝ}
-    (hball : Metric.ball c r ⊆ U) {A : ℝ} {x₀ : ES m}
+theorem isSimilarity_comp_inversion_local (hm : 3 ≤ m) {F : EuclideanModelSpace m → EuclideanModelSpace m}
+    (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)}
+    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {c : EuclideanModelSpace m} {r : ℝ}
+    (hball : Metric.ball c r ⊆ U) {A : ℝ} {x₀ : EuclideanModelSpace m}
     (hquad : ∀ z ∈ Metric.ball c r, recipConfFactor hm F z = (A / 2) * ‖z - x₀‖ ^ 2)
-    {p : ES m} (hp : p ∈ Metric.ball c r) :
-    ∃ V : Set (ES m), IsOpen V ∧ p ∈ V ∧ V ⊆ Metric.ball c r ∧
-      ∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m,
+    {p : EuclideanModelSpace m} (hp : p ∈ Metric.ball c r) :
+    ∃ V : Set (EuclideanModelSpace m), IsOpen V ∧ p ∈ V ∧ V ⊆ Metric.ball c r ∧
+      ∃ L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m, IsConformalMap L ∧ ∃ t : EuclideanModelSpace m,
         ∀ w ∈ V, F w = L (inversion x₀ w) + t := by
   have hballne : ∀ z ∈ Metric.ball c r, z ≠ x₀ :=
     ne_pole_of_recipConfFactor_quadratic hm hconf hball hquad
   have hpne : p ≠ x₀ := hballne p hp
-  set S : Set (ES m) := {x₀}ᶜ ∩ inversion x₀ ⁻¹' Metric.ball c r with hS_def
+  set S : Set (EuclideanModelSpace m) := {x₀}ᶜ ∩ inversion x₀ ⁻¹' Metric.ball c r with hS_def
   have hSopen : IsOpen S := isOpen_punctured_preimage_inversion Metric.isOpen_ball
   have hqmem : inversion x₀ p ∈ S := by
     refine ⟨inversion_ne_center hpne, ?_⟩
@@ -355,18 +355,18 @@ theorem isSimilarity_comp_inversion_local (hm : 3 ≤ m) {F : ES m → ES m}
     rw [inversion_involution hzne]
     exact h2 ▸ h1
 
-theorem isSimilarity_comp_inversion_on_ball (hm : 3 ≤ m) {F : ES m → ES m}
-    (hF : ContDiff ℝ 3 F) {U : Set (ES m)}
-    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {c : ES m} {r : ℝ} (hr : 0 < r)
-    (hball : Metric.ball c r ⊆ U) {A : ℝ} {x₀ : ES m}
+theorem isSimilarity_comp_inversion_on_ball (hm : 3 ≤ m) {F : EuclideanModelSpace m → EuclideanModelSpace m}
+    (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)}
+    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {c : EuclideanModelSpace m} {r : ℝ} (hr : 0 < r)
+    (hball : Metric.ball c r ⊆ U) {A : ℝ} {x₀ : EuclideanModelSpace m}
     (hquad : ∀ z ∈ Metric.ball c r, recipConfFactor hm F z = (A / 2) * ‖z - x₀‖ ^ 2) :
-    ∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m,
+    ∃ L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m, IsConformalMap L ∧ ∃ t : EuclideanModelSpace m,
       ∀ w ∈ Metric.ball c r, F w = L (inversion x₀ w) + t := by
   have hballne : ∀ z ∈ Metric.ball c r, z ≠ x₀ :=
     ne_pole_of_recipConfFactor_quadratic hm hconf hball hquad
   obtain ⟨V₀, hV₀open, hcV₀, hV₀sub, L₀, hL₀, t₀, hF₀⟩ :=
     isSimilarity_comp_inversion_local hm hF hconf hball hquad (Metric.mem_ball_self hr)
-  set T : Set (ES m) := {w | w ∈ Metric.ball c r ∧ ∃ V : Set (ES m),
+  set T : Set (EuclideanModelSpace m) := {w | w ∈ Metric.ball c r ∧ ∃ V : Set (EuclideanModelSpace m),
     IsOpen V ∧ w ∈ V ∧ V ⊆ Metric.ball c r ∧
       ∀ u ∈ V, F u = L₀ (inversion x₀ u) + t₀} with hT_def
   have hTopen : IsOpen T := by
@@ -414,13 +414,13 @@ theorem isSimilarity_comp_inversion_on_ball (hm : 3 ≤ m) {F : ES m → ES m}
     exact hFV w hwV
   · exact absurd hcT (hsub (Metric.mem_ball_self hr)).2
 
-theorem ddρ_const_on_preconnected {F : ES m → ES m} (hm : 3 ≤ m)
-    (hF : ContDiff ℝ 3 F) {U : Set (ES m)} (hU : IsOpen U)
+theorem ddρ_const_on_preconnected {F : EuclideanModelSpace m → EuclideanModelSpace m} (hm : 3 ≤ m)
+    (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)} (hU : IsOpen U)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hconn : IsPreconnected U) {c₀ : ES m} (hc₀ : c₀ ∈ U) :
+    (hconn : IsPreconnected U) {c₀ : EuclideanModelSpace m} (hc₀ : c₀ ∈ U) :
     ∀ z ∈ U, ∀ j, ddρ hm F j z = ddρ hm F ⟨0, by omega⟩ c₀ := by
   set A₀ : ℝ := ddρ hm F ⟨0, by omega⟩ c₀ with hA₀_def
-  set T : Set (ES m) := {z ∈ U | ∀ j, ddρ hm F j z = A₀} with hT_def
+  set T : Set (EuclideanModelSpace m) := {z ∈ U | ∀ j, ddρ hm F j z = A₀} with hT_def
   have hTopen : IsOpen T := by
     rw [isOpen_iff_mem_nhds]
     intro z hz
@@ -466,17 +466,17 @@ theorem ddρ_const_on_preconnected {F : ES m → ES m} (hm : 3 ≤ m)
   · exact fun z hz j => (hsub hz).2 j
   · exact absurd hcT (hsub hc₀).2
 
-theorem mobius_classification_on_domain {F : ES m → ES m} (hm : 3 ≤ m)
-    (hF : ContDiff ℝ 3 F) {U : Set (ES m)} (hU : IsOpen U)
+theorem mobius_classification_on_domain {F : EuclideanModelSpace m → EuclideanModelSpace m} (hm : 3 ≤ m)
+    (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)} (hU : IsOpen U)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hconn : IsPreconnected U) {c₀ : ES m} (hc₀ : c₀ ∈ U) :
-    (∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m, ∀ z ∈ U, F z = L z + t)
-    ∨ (∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m, ∃ x₀ : ES m,
+    (hconn : IsPreconnected U) {c₀ : EuclideanModelSpace m} (hc₀ : c₀ ∈ U) :
+    (∃ L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m, IsConformalMap L ∧ ∃ t : EuclideanModelSpace m, ∀ z ∈ U, F z = L z + t)
+    ∨ (∃ L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m, IsConformalMap L ∧ ∃ t : EuclideanModelSpace m, ∃ x₀ : EuclideanModelSpace m,
         ∀ z ∈ U, F z = L (inversion x₀ z) + t) := by
   have hA := ddρ_const_on_preconnected hm hF hU hconf hconn hc₀
   by_cases hA₀ : ddρ hm F ⟨0, by omega⟩ c₀ = 0
-  · have hloc : ∀ w ∈ U, ∃ V : Set (ES m), IsOpen V ∧ w ∈ V ∧ V ⊆ U ∧
-        ∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m,
+  · have hloc : ∀ w ∈ U, ∃ V : Set (EuclideanModelSpace m), IsOpen V ∧ w ∈ V ∧ V ⊆ U ∧
+        ∃ L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m, IsConformalMap L ∧ ∃ t : EuclideanModelSpace m,
           ∀ u ∈ V, F u = L u + t := by
       intro w hw
       obtain ⟨r, hr, A, a₀, Bv, hball, hquad, hdisc, hd, hdd⟩ :=
@@ -491,7 +491,7 @@ theorem mobius_classification_on_domain {F : ES m → ES m} (hm : 3 ≤ m)
           L, hL, t, ht⟩
       · exact absurd hAw hAne
     obtain ⟨V₀, hV₀open, hc₀V₀, hV₀sub, L₀, hL₀, t₀, hF₀⟩ := hloc c₀ hc₀
-    set T : Set (ES m) := {w ∈ U | ∃ V : Set (ES m), IsOpen V ∧ w ∈ V ∧ V ⊆ U ∧
+    set T : Set (EuclideanModelSpace m) := {w ∈ U | ∃ V : Set (EuclideanModelSpace m), IsOpen V ∧ w ∈ V ∧ V ⊆ U ∧
       ∀ u ∈ V, F u = L₀ u + t₀} with hT_def
     have hTopen : IsOpen T := by
       rw [isOpen_iff_mem_nhds]
@@ -532,9 +532,9 @@ theorem mobius_classification_on_domain {F : ES m → ES m} (hm : 3 ≤ m)
     have hAA : A = ddρ hm F ⟨0, by omega⟩ c₀ := by
       rw [← hdd₀ c₀ (Metric.mem_ball_self hr₀) ⟨0, by omega⟩]
     have hAne : A ≠ 0 := by rw [hAA]; exact hA₀
-    set G : ES m → ES m := fun z => ∑ j, (dρ hm F j z - A * (z j)) • stdBasis m j
+    set G : EuclideanModelSpace m → EuclideanModelSpace m := fun z => ∑ j, (dρ hm F j z - A * (z j)) • stdBasis m j
       with hG_def
-    have hGloc : ∀ (w : ES m) (r : ℝ) (Bv_w : ES m),
+    have hGloc : ∀ (w : EuclideanModelSpace m) (r : ℝ) (Bv_w : EuclideanModelSpace m),
         (∀ z ∈ Metric.ball w r, ∀ j, dρ hm F j z = A * (z j) + ⟪Bv_w, stdBasis m j⟫_ℝ) →
         ∀ z ∈ Metric.ball w r, G z = Bv_w := by
       intro w r Bv_w hd_w z hz
@@ -544,7 +544,7 @@ theorem mobius_classification_on_domain {F : ES m → ES m} (hm : 3 ≤ m)
       intro j _
       rw [hd_w z hz j, add_sub_cancel_left, inner_stdBasis_right]
     have haux : ∀ w ∈ U, ∃ r : ℝ, 0 < r ∧ Metric.ball w r ⊆ U ∧
-        ∃ Bv_w : ES m, ∀ z ∈ Metric.ball w r, G z = Bv_w := by
+        ∃ Bv_w : EuclideanModelSpace m, ∀ z ∈ Metric.ball w r, G z = Bv_w := by
       intro w hw
       obtain ⟨r, hr, A', a₀', Bv', hball, hquad, hdisc, hd, hdd⟩ :=
         recipConfFactor_quadratic_full hm F hF hconf hU hw
@@ -552,7 +552,7 @@ theorem mobius_classification_on_domain {F : ES m → ES m} (hm : 3 ≤ m)
         rw [← hdd w (Metric.mem_ball_self hr) ⟨0, by omega⟩, hA w hw ⟨0, by omega⟩, hAA]
       exact ⟨r, hr, hball, Bv', hGloc w r Bv' (hA' ▸ hd)⟩
     have hGconst : ∀ z ∈ U, G z = Bv := by
-      set TG : Set (ES m) := {z ∈ U | G z = Bv} with hTG_def
+      set TG : Set (EuclideanModelSpace m) := {z ∈ U | G z = Bv} with hTG_def
       have hTGopen : IsOpen TG := by
         rw [isOpen_iff_mem_nhds]
         intro z hz
@@ -581,7 +581,7 @@ theorem mobius_classification_on_domain {F : ES m → ES m} (hm : 3 ≤ m)
       obtain hsub | hsub := hconn.subset_or_subset hTGopen hTGcomp hdisj hcover
       · exact fun z hz => (hsub hz).2
       · exact absurd hcTG (hsub hc₀).2
-    set x₀ : ES m := -(1/A) • Bv with hx₀_def
+    set x₀ : EuclideanModelSpace m := -(1/A) • Bv with hx₀_def
     have hρx₀ : ∀ z ∈ U, recipConfFactor hm F z = (A / 2) * ‖z - x₀‖^2 := by
       intro z hz
       obtain ⟨r, hr, A', a₀', Bv', hball, hquad, hdisc, hd, hdd⟩ :=
@@ -602,8 +602,8 @@ theorem mobius_classification_on_domain {F : ES m → ES m} (hm : 3 ≤ m)
       have h1 := recipConfFactor_pos hm hconf hz
       rw [hρx₀ z hz, hzx] at h1
       simp at h1
-    have hlocV : ∀ w ∈ U, ∃ V : Set (ES m), IsOpen V ∧ w ∈ V ∧ V ⊆ U ∧
-        ∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m,
+    have hlocV : ∀ w ∈ U, ∃ V : Set (EuclideanModelSpace m), IsOpen V ∧ w ∈ V ∧ V ⊆ U ∧
+        ∃ L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m, IsConformalMap L ∧ ∃ t : EuclideanModelSpace m,
           ∀ u ∈ V, F u = L (inversion x₀ u) + t := by
       intro w hw
       obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hU w hw
@@ -613,7 +613,7 @@ theorem mobius_classification_on_domain {F : ES m → ES m} (hm : 3 ≤ m)
         isSimilarity_comp_inversion_local hm hF hconf hball hq (Metric.mem_ball_self hr)
       exact ⟨V, hVopen, hwV, hVsub.trans hball, L, hL, t, ht⟩
     obtain ⟨V₀, hV₀open, hc₀V₀, hV₀sub, L₀, hL₀, t₀, hF₀⟩ := hlocV c₀ hc₀
-    set T : Set (ES m) := {w ∈ U | ∃ V : Set (ES m), IsOpen V ∧ w ∈ V ∧ V ⊆ U ∧
+    set T : Set (EuclideanModelSpace m) := {w ∈ U | ∃ V : Set (EuclideanModelSpace m), IsOpen V ∧ w ∈ V ∧ V ⊆ U ∧
       ∀ u ∈ V, F u = L₀ (inversion x₀ u) + t₀} with hT_def
     have hTopen : IsOpen T := by
       rw [isOpen_iff_mem_nhds]
@@ -656,13 +656,13 @@ theorem mobius_classification_on_domain {F : ES m → ES m} (hm : 3 ≤ m)
       exact hFV z hwV
     · exact absurd hcT (hsub hc₀).2
 
-theorem mobius_classification_on_ball (hm : 3 ≤ m) {F : ES m → ES m}
-    (hF : ContDiff ℝ 3 F) {U : Set (ES m)} (hU : IsOpen U)
-    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {c : ES m} (hc : c ∈ U) :
+theorem mobius_classification_on_ball (hm : 3 ≤ m) {F : EuclideanModelSpace m → EuclideanModelSpace m}
+    (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)} (hU : IsOpen U)
+    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {c : EuclideanModelSpace m} (hc : c ∈ U) :
     ∃ r : ℝ, 0 < r ∧ Metric.ball c r ⊆ U ∧
-      ((∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m,
+      ((∃ L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m, IsConformalMap L ∧ ∃ t : EuclideanModelSpace m,
           ∀ z ∈ Metric.ball c r, F z = L z + t)
-        ∨ (∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m, ∃ x₀ : ES m,
+        ∨ (∃ L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m, IsConformalMap L ∧ ∃ t : EuclideanModelSpace m, ∃ x₀ : EuclideanModelSpace m,
           ∀ z ∈ Metric.ball c r, F z = L (inversion x₀ z) + t)) := by
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hU c hc
   refine ⟨r, hr, hball, ?_⟩

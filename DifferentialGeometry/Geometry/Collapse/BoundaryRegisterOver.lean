@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryProducerThresholds
+import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
 
 set_option autoImplicit false
 
@@ -8,7 +8,7 @@ open Set Function Filter
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-structure BoundaryRegisterOver {Θ : BoundaryProducerThresholds}
+structure BoundaryRegisterOver {Θ : BoundaryParameterThresholds}
     (E : BoundaryEarlyOver Θ) (V : ℝ) where
   δlocal : ℝ
   δlocal_pos : 0 < δlocal
@@ -51,7 +51,7 @@ protected def BoundaryLateRequests.trivial : BoundaryLateRequests where
 
 section Values
 
-variable (Rq : BoundaryLateRequests) {Θ : BoundaryProducerThresholds}
+variable (Rq : BoundaryLateRequests) {Θ : BoundaryParameterThresholds}
   (E : BoundaryEarlyOver Θ) (V δ : ℝ)
 
 def bdryLmax : ℝ := max (max 1 (400 * V + 1)) (Rq.Lmax V δ)
@@ -119,7 +119,7 @@ theorem bdryRd_bounds :
 
 end Values
 
-def BoundaryRegisterOver.ofRequests {Θ : BoundaryProducerThresholds}
+def BoundaryRegisterOver.ofRequests {Θ : BoundaryParameterThresholds}
     (E : BoundaryEarlyOver Θ) (V δ : ℝ) (hδ : 0 < δ) (hδ' : δ < E.δ')
     (Rq : BoundaryLateRequests) : BoundaryRegisterOver E V where
   δlocal := δ
@@ -141,7 +141,7 @@ def BoundaryRegisterOver.ofRequests {Θ : BoundaryProducerThresholds}
   rd_prod := (bdryRd_bounds Rq E V δ).2
   rd_le_cusp := min_le_right _ _
 
-theorem exists_boundaryRegisterOver {Θ : BoundaryProducerThresholds}
+theorem exists_boundaryRegisterOver {Θ : BoundaryParameterThresholds}
     (E : BoundaryEarlyOver Θ) (V δ : ℝ) (hδ : 0 < δ) (hδ' : δ < E.δ')
     (Rq : BoundaryLateRequests) :
     ∃ R : BoundaryRegisterOver E V, R.δlocal = δ ∧ Rq.Lmax V δ ≤ R.Lmax ∧

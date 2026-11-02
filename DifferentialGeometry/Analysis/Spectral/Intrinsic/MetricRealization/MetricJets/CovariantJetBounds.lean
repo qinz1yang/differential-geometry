@@ -650,13 +650,13 @@ theorem euclidPartial2_chartPushedRaw_abs_le_covariantJet_terms
     (hCval_bd : ∀ (a c : Fin (Module.finrank ℝ E))
       (p1 : Fin 0 → Fin (Module.finrank ℝ E)) (Jdx p2 : Fin 2 → Fin (Module.finrank ℝ E))
       (z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))), z ∈ K_eucl →
-        |secondCovDerivLOValueCoeff (I := I) (M := M) g_bg 0 2 α a c
+        |secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g_bg 0 2 α a c
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) p1 Jdx p2 z| ≤ Cval)
     (Cgrd : ℝ) (hCgrd_nn : 0 ≤ Cgrd)
     (hCgrd_bd : ∀ (a : Fin (Module.finrank ℝ E))
       (p1 : Fin 0 → Fin (Module.finrank ℝ E)) (Jdx p2 : Fin 2 → Fin (Module.finrank ℝ E))
       (z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))), z ∈ K_eucl →
-        |secondCovDerivLOGradCoeff (I := I) (M := M) g_bg 0 2 α a
+        |secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g_bg 0 2 α a
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) p1 Jdx p2 z| ≤ Cgrd)
     (S : SmoothCcTensor g_bg 0 2) (c a : Fin (Module.finrank ℝ E))
     (Jdx : Fin 2 → Fin (Module.finrank ℝ E))
@@ -704,11 +704,11 @@ theorem euclidPartial2_chartPushedRaw_abs_le_covariantJet_terms
       (covDerivComponentEuclid (I := I) (M := M) g_bg 0 2 α S a
         (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx) y' with hA_def
   set Bsum : ℝ := ∑ p : (Fin 0 → Fin (Module.finrank ℝ E)) × (Fin 2 → Fin (Module.finrank ℝ E)),
-      secondCovDerivLOValueCoeff (I := I) (M := M) g_bg 0 2 α a c
+      secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g_bg 0 2 α a c
           (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) p.1 Jdx p.2 y' *
         rawComponentEuclid (I := I) (M := M) g_bg 0 2 α S p.1 p.2 y' with hBsum_def
   set Dsum : ℝ := ∑ p : (Fin 0 → Fin (Module.finrank ℝ E)) × (Fin 2 → Fin (Module.finrank ℝ E)),
-      secondCovDerivLOGradCoeff (I := I) (M := M) g_bg 0 2 α a
+      secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g_bg 0 2 α a
           (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) p.1 Jdx p.2 y' *
         euclidPartial (E := E) c
           (rawComponentEuclid (I := I) (M := M) g_bg 0 2 α S p.1 p.2) y' with hDsum_def
@@ -731,7 +731,7 @@ theorem euclidPartial2_chartPushedRaw_abs_le_covariantJet_terms
   have hN1_nn : 0 ≤ N1 := norm_nonneg _
   have h_val_term : ∀ p : (Fin 0 → Fin (Module.finrank ℝ E)) ×
         (Fin 2 → Fin (Module.finrank ℝ E)),
-      |secondCovDerivLOValueCoeff (I := I) (M := M) g_bg 0 2 α a c
+      |secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g_bg 0 2 α a c
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) p.1 Jdx p.2 y' *
           rawComponentEuclid (I := I) (M := M) g_bg 0 2 α S p.1 p.2 y'| ≤
         Cval * (Craw2 * N0) := by
@@ -749,7 +749,7 @@ theorem euclidPartial2_chartPushedRaw_abs_le_covariantJet_terms
     exact le_rfl
   have h_grad_term : ∀ p : (Fin 0 → Fin (Module.finrank ℝ E)) ×
         (Fin 2 → Fin (Module.finrank ℝ E)),
-      |secondCovDerivLOGradCoeff (I := I) (M := M) g_bg 0 2 α a
+      |secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g_bg 0 2 α a
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) p.1 Jdx p.2 y' *
           euclidPartial (E := E) c
             (rawComponentEuclid (I := I) (M := M) g_bg 0 2 α S p.1 p.2) y'| ≤
@@ -818,26 +818,26 @@ theorem iteratedCovGrad_norm_le_jetSum
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-theorem secondCovDerivLO_valueCoeff_uniform_bound
+theorem secondCovDeriv_lowerOrder_valueCoeff_uniform_bound
     (g_bg : SmoothRiemannianMetric I M) (α : M)
     {K_eucl : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))}
     (hK : IsCompact K_eucl) (hKsub : K_eucl ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ∃ Cval : ℝ, 0 ≤ Cval ∧ ∀ (a c : Fin (Module.finrank ℝ E))
       (p1 : Fin 0 → Fin (Module.finrank ℝ E)) (Jdx p2 : Fin 2 → Fin (Module.finrank ℝ E))
       (z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))), z ∈ K_eucl →
-        |secondCovDerivLOValueCoeff (I := I) (M := M) g_bg 0 2 α a c
+        |secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g_bg 0 2 α a c
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) p1 Jdx p2 z| ≤ Cval := by
   classical
   have h_bound : ∀ (acIJ : (Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E)) ×
         ((Fin 0 → Fin (Module.finrank ℝ E)) × (Fin 2 → Fin (Module.finrank ℝ E)) ×
           (Fin 2 → Fin (Module.finrank ℝ E)))),
       ∃ Cv : ℝ, 0 ≤ Cv ∧ ∀ z ∈ K_eucl,
-        |secondCovDerivLOValueCoeff (I := I) (M := M) g_bg 0 2 α acIJ.1 acIJ.2.1
+        |secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g_bg 0 2 α acIJ.1 acIJ.2.1
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) acIJ.2.2.1
             acIJ.2.2.2.1 acIJ.2.2.2.2 z| ≤ Cv := by
     rintro ⟨a, c, p1, Jdx, p2⟩
     obtain ⟨Cv, hCv⟩ := hK.exists_bound_of_continuousOn
-      (((secondCovDerivLO_valueCoeff_contDiffOn (I := I) (M := M) g_bg 0 2 α a c
+      (((secondCovDerivLowerOrderValueCoeff_contDiffOn (I := I) (M := M) g_bg 0 2 α a c
         (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) p1 Jdx p2).continuousOn).mono hKsub)
     refine ⟨max Cv 0, le_max_right _ _, fun z hz => ?_⟩
     have := hCv z hz; rw [Real.norm_eq_abs] at this; exact this.trans (le_max_left _ _)
@@ -851,26 +851,26 @@ theorem secondCovDerivLO_valueCoeff_uniform_bound
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-theorem secondCovDerivLO_gradCoeff_uniform_bound
+theorem secondCovDeriv_lowerOrder_gradCoeff_uniform_bound
     (g_bg : SmoothRiemannianMetric I M) (α : M)
     {K_eucl : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))}
     (hK : IsCompact K_eucl) (hKsub : K_eucl ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ∃ Cgrd : ℝ, 0 ≤ Cgrd ∧ ∀ (a : Fin (Module.finrank ℝ E))
       (p1 : Fin 0 → Fin (Module.finrank ℝ E)) (Jdx p2 : Fin 2 → Fin (Module.finrank ℝ E))
       (z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))), z ∈ K_eucl →
-        |secondCovDerivLOGradCoeff (I := I) (M := M) g_bg 0 2 α a
+        |secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g_bg 0 2 α a
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) p1 Jdx p2 z| ≤ Cgrd := by
   classical
   have h_bound : ∀ (aIJ : (Fin (Module.finrank ℝ E)) ×
         ((Fin 0 → Fin (Module.finrank ℝ E)) × (Fin 2 → Fin (Module.finrank ℝ E)) ×
           (Fin 2 → Fin (Module.finrank ℝ E)))),
       ∃ Cg : ℝ, 0 ≤ Cg ∧ ∀ z ∈ K_eucl,
-        |secondCovDerivLOGradCoeff (I := I) (M := M) g_bg 0 2 α aIJ.1
+        |secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g_bg 0 2 α aIJ.1
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) aIJ.2.1
             aIJ.2.2.1 aIJ.2.2.2 z| ≤ Cg := by
     rintro ⟨a, p1, Jdx, p2⟩
     obtain ⟨Cg, hCg⟩ := hK.exists_bound_of_continuousOn
-      (((secondCovDerivLO_gradCoeff_contDiffOn (I := I) (M := M) g_bg 0 2 α a
+      (((secondCovDerivLowerOrderGradCoeff_contDiffOn (I := I) (M := M) g_bg 0 2 α a
         (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) p1 Jdx p2).continuousOn).mono hKsub)
     refine ⟨max Cg 0, le_max_right _ _, fun z hz => ?_⟩
     have := hCg z hz; rw [Real.norm_eq_abs] at this; exact this.trans (le_max_left _ _)
@@ -916,9 +916,9 @@ theorem euclidPartial2_chartPushedRaw_abs_le_jetSum
   obtain ⟨CLO2, hCLO2_nn, hCLO2_bd⟩ :=
     covDerivLowerOrderTerm_abs_le_riemannianFibreNorm (I := I) g_bg 2 α hK hKsub
   obtain ⟨Cval, hCval_nn, hCval_bd⟩ :=
-    secondCovDerivLO_valueCoeff_uniform_bound (I := I) g_bg α hK hKsub
+    secondCovDeriv_lowerOrder_valueCoeff_uniform_bound (I := I) g_bg α hK hKsub
   obtain ⟨Cgrd, hCgrd_nn, hCgrd_bd⟩ :=
-    secondCovDerivLO_gradCoeff_uniform_bound (I := I) g_bg α hK hKsub
+    secondCovDeriv_lowerOrder_gradCoeff_uniform_bound (I := I) g_bg α hK hKsub
   set Npairs : ℝ := (Fintype.card ((Fin 0 → Fin (Module.finrank ℝ E)) ×
       (Fin 2 → Fin (Module.finrank ℝ E))) : ℝ) with hNpairs_def
   have hNpairs_nn : 0 ≤ Npairs := by rw [hNpairs_def]; positivity

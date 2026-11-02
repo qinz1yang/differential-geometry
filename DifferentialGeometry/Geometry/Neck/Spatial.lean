@@ -28,15 +28,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-structure SpatialNeck (g : SmoothRiemannianMetric I3 M) (eps : ℝ) (x : M) where
+structure SpatialNeck (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (x : M) where
   eps_pos : 0 < eps
   eps_small : eps < 1 / 11
   Q_pos : 0 < metricScalarAt g x
   cylinder : CylinderReference
-  map : PartialDiffeomorph IC I3 Cylinder M ∞
+  map : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞
   center : Sphere 2
   center_eq : map (center, 0) = x
   domain : Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ ⊆ map.source
@@ -58,7 +58,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+  [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 def SpatialNeck.scaleMetric (nk : SpatialNeck g eps p) (c : ℝ) (hc : 0 < c) :
     SpatialNeck (DifferentialGeometry.scaleMetric c hc g) eps p := by

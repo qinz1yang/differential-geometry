@@ -94,7 +94,7 @@ theorem halfRiemannBackgroundDifference_eq_residualFieldSum_add_kernelContractio
       smoothCcTensorBilinForm (I := I) g₀ P x v w = smoothCcTensorBilinForm (I := I) g₀ P x w v) :
     (1 / 2 : ℝ) • (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁
         - ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀) =
-      ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁
+      ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁
         + backgroundRicciCommutatorDiffDecompositionRemainderField (I := I) (M := M) g₀ g₁
         + decompositionKernelContractionField (I := I) (M := M) g₀ g₁
             (iteratedCovGrad (I := I) g₀ 0 2 2 P)
@@ -124,10 +124,10 @@ theorem halfRiemannBackgroundDifference_eq_residualFieldSum_add_kernelContractio
           (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁)) =
       backgroundRicciCommutatorDiffDecompositionRemainderField (I := I) (M := M) g₀ g₁ from rfl]
   rw [operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2
-    (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+    (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
     (backgroundRicciCommutatorDiffDecompositionRemainderField (I := I) (M := M) g₀ g₁) W]
   rw [operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2
-    (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁
+    (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁
       + backgroundRicciCommutatorDiffDecompositionRemainderField (I := I) (M := M) g₀ g₁)
     (decompositionKernelContractionField (I := I) (M := M) g₀ g₁
       (iteratedCovGrad (I := I) g₀ 0 2 2
@@ -135,7 +135,7 @@ theorem halfRiemannBackgroundDifference_eq_residualFieldSum_add_kernelContractio
       (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1) W]
   rw [operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2
-    (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+    (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
     (backgroundRicciCommutatorDiffDecompositionRemainderField (I := I) (M := M) g₀ g₁) W]
   rw [operatorFieldApplication_decompositionKernelContractionField (I := I) (M := M) g₀ g₁
     (iteratedCovGrad (I := I) g₀ 0 2 2
@@ -155,7 +155,7 @@ theorem linearizedRicciConnectionDifferenceOrder0RiemannHalfBackgroundDiffCombIn
           + (1 / 2 : ℝ) • (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁
               - ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)) =
       ccInputSlotSymm (I := I) (M := M) g₀
-          (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+          (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
         + ccInputSlotSymm (I := I) (M := M) g₀
             (backgroundRicciCommutatorDiffDecompositionRemainderField (I := I) (M := M) g₀ g₁)
         + ccInputSlotSymm (I := I) (M := M) g₀

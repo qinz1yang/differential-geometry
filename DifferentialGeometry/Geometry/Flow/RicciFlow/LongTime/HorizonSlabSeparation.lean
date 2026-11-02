@@ -16,7 +16,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hJ9J10_of_horizonSep {pBase : CutoffParameters}
+theorem event_slabs_derivative_and_scalar_lower_bound_of_horizon_separation {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
@@ -41,7 +41,7 @@ theorem hJ9J10_of_horizonSep {pBase : CutoffParameters}
         (Fin.last (F.tower.history (ind n)).eventCount))) (Fin.last _)) ∧
     (∀ n, c n * qcanSup S ((F.tower.history (ind n)).time
         (Fin.last (F.tower.history (ind n)).eventCount)) < R n) :=
-  let h := hJ9J10_of_slabLocal S εcut Dcut mcut W hshift hoffset F hTower ind c hc σ y R hRdef
+  let h := eventSlabsDerivative_and_scalarScaleSeparation_at_lastEvent S εcut Dcut mcut W hshift hoffset F hTower ind c hc σ y R hRdef
     (hsepLoc_of_hsep S (fun n => F.tower.history (ind n)) hsep)
   ⟨h.1, h.2.1⟩
 

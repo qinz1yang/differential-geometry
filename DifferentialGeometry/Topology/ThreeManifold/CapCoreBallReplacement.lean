@@ -86,9 +86,9 @@ variable {Z M : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [T3Spac
 
 theorem CapCore.nonempty_ball_replacement
     {Ω : Set Z} (cap : CapCore Ω)
-    (b : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (P : PartialDiffeomorph I3 I3 Z M ∞)
-    (G : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+    (b : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+    (P : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
+    (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (hb : closedBall (0 : ThreeSpace) 1 ⊆ b.source)
     (hG : closedBall (0 : ThreeSpace) 1 ⊆ G.source)
     (hbΩ : b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
@@ -98,8 +98,8 @@ theorem CapCore.nonempty_ball_replacement
       G '' sphere (0 : ThreeSpace) 1) :
     Nonempty (CapCore (P '' (Ω \ b '' Metric.ball (0 : ThreeSpace) 1) ∪
       G '' closedBall (0 : ThreeSpace) 1)) ∧
-      ∃ (J : PartialDiffeomorph I3 I3 Z M ∞)
-        (D : Diffeomorph I3 I3 ThreeSpace ThreeSpace ∞),
+      ∃ (J : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
+        (D : Diffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace ThreeSpace ∞),
         Ω ⊆ J.source ∧
         J '' Ω = P '' (Ω \ b '' Metric.ball (0 : ThreeSpace) 1) ∪ G '' closedBall (0 : ThreeSpace) 1 ∧
         D '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1 ∧
@@ -130,8 +130,8 @@ variable {Z M : Type u} {ι : Type*}
 
 theorem CapCore.nonempty_finite_ball_replacement
     {Ω : Set Z} (cap : CapCore Ω) (s : Finset ι)
-    (b : ι → PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (G : ι → PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+    (b : ι → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+    (G : ι → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (hb : ∀ i ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (b i).source)
     (hG : ∀ i ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (G i).source)
     (hbΩ : ∀ i ∈ s, b i '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
@@ -139,7 +139,7 @@ theorem CapCore.nonempty_finite_ball_replacement
       (b i '' closedBall (0 : ThreeSpace) 1) (b j '' closedBall (0 : ThreeSpace) 1)))
     (hdisG : (s : Set ι).Pairwise (fun i j => Disjoint
       (G i '' closedBall (0 : ThreeSpace) 1) (G j '' closedBall (0 : ThreeSpace) 1)))
-    (P : PartialDiffeomorph I3 I3 Z M ∞)
+    (P : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
     (hP : Ω \ ⋃ i ∈ s, b i '' Metric.ball (0 : ThreeSpace) 1 ⊆ P.source)
     (hboundary : ∀ i ∈ s,
       P '' (b i '' sphere (0 : ThreeSpace) 1) = G i '' sphere (0 : ThreeSpace) 1)
@@ -147,7 +147,7 @@ theorem CapCore.nonempty_finite_ball_replacement
       G i '' closedBall (0 : ThreeSpace) 1 ⊆ G i '' sphere (0 : ThreeSpace) 1) :
     Nonempty (CapCore (P '' (Ω \ ⋃ i ∈ s, b i '' Metric.ball (0 : ThreeSpace) 1) ∪
       ⋃ i ∈ s, G i '' closedBall (0 : ThreeSpace) 1)) ∧
-      ∃ J : PartialDiffeomorph I3 I3 Z M ∞,
+      ∃ J : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞,
         Ω ⊆ J.source ∧
         J '' Ω = P '' (Ω \ ⋃ i ∈ s, b i '' Metric.ball (0 : ThreeSpace) 1) ∪
           ⋃ i ∈ s, G i '' closedBall (0 : ThreeSpace) 1 ∧

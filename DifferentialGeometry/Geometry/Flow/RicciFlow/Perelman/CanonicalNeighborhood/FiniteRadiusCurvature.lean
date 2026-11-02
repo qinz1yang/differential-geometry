@@ -38,7 +38,7 @@ theorem FiniteControlledRadius.exists_scalar_upper_bound_on_closedBall
   linarith
 
 theorem exists_eventually_curvature_bound_below_controlled_radius
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -48,7 +48,7 @@ theorem exists_eventually_curvature_bound_below_controlled_radius
               Ioo (-delta) 0 ⊆ (X.interval i).regular ∧
               ∀ t ∈ Icc (-delta) 0, ∀ y ∈
                 riemannianClosedBallOf ((X.term i).S.base.metric 0) (X.term i).basepoint r,
-                curvDerivNormSq (I := I3) 0 ((X.term i).S.base.metric t) y ≤ K := by
+                curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ K := by
   obtain ⟨epsStar, hepsStar, hbound⟩ :=
     exists_eventually_curvature_bound_of_terminal_scalar_le hmod
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -69,7 +69,7 @@ theorem exists_eventually_curvature_bound_below_controlled_radius
     exact ⟨by linarith [ht.1], ht.2⟩
 
 theorem exists_eventually_curvDerivNorm_bound_below_controlled_radius
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -77,7 +77,7 @@ theorem exists_eventually_curvDerivNorm_bound_below_controlled_radius
             ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ i in atTop,
               ∀ m : ℕ, ∀ y ∈
                 riemannianClosedBallOf ((X.term i).S.base.metric 0) (X.term i).basepoint r,
-                curvDerivNorm (I := I3) m ((X.term i).S.base.metric 0) y ≤ C m := by
+                curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C m := by
   obtain ⟨epsStar, hepsStar, hbound⟩ :=
     exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le hmod
   refine ⟨epsStar, hepsStar, ?_⟩

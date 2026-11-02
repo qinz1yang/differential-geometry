@@ -49,7 +49,7 @@ def residualOwner : S.ResidualFace → S.RowIndex
   | .inl ⟨.inr F, _⟩ => .inr (.inl F.1)
   | .inr e => .inr (.inr e.1.1.1)
 
-def boundaryM2 : Set W.Carrier :=
+def residualBoundary : Set W.Carrier :=
   ⋃ F, S.residualSet F
 
 end SlimPieces
@@ -69,15 +69,15 @@ def allPieces {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
   | .inr true => P.edgePiece
   | .inr false => R.region
 
-def regionM1 (Z : ZeroDomains W) (C : CuspCores W E) : Set W.Carrier :=
+def zeroCuspComplement (Z : ZeroDomains W) (C : CuspCores W E) : Set W.Carrier :=
   (interior ((⋃ i, range (Z.piece i).map) ∪ ⋃ b, range (C.piece b).map))ᶜ
 
-def regionM2 {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C) : Set W.Carrier :=
-  regionM1 Z C \ relInt (regionM1 Z C) S.union
+def slimExcisedRegion {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C) : Set W.Carrier :=
+  zeroCuspComplement Z C \ relInt (zeroCuspComplement Z C) S.union
 
-def regionM3 {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
+def edgeExcisedRegion {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
     (P : EdgeBundle W) : Set W.Carrier :=
-  regionM2 S \ relInt (regionM2 S) P.edgePiece
+  slimExcisedRegion S \ relInt (slimExcisedRegion S) P.edgePiece
 
 def EdgeBundle.horizontalDisks (P : EdgeBundle W) : Set W.Carrier :=
   ⋃ e : P.EdgeEnd, P.disk e.1
@@ -106,12 +106,12 @@ structure Junctions (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) (Z
           {c' | c' ∈ U ∧ c' ∈ R.cbase ∧ R.fibre c' ⊆ circleFaceSet S P f}) ∧
       (Surjective fun w : TangentSpace (𝓡 2) c => fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
       R.cbase ∩ U = {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0}
-  region_eq : regionM3 S P = R.region
-  frontier_M2 : frontier (regionM2 S) = S.boundaryM2
-  region_boundary : R.region ∩ S.boundaryM2 =
-    S.boundaryM2 \ relInt S.boundaryM2 P.horizontalDisks
-  slim_M2 : S.union ∩ regionM2 S = ⋃ e : S.NewEnd, S.endSet e.1
-  shared_removed : ∀ σ : SharedFace S, S.endSet σ.1 ⊆ relInt (regionM1 Z C) S.union
+  region_eq : edgeExcisedRegion S P = R.region
+  frontier_slimExcisedRegion_eq_residualBoundary : frontier (slimExcisedRegion S) = S.residualBoundary
+  region_boundary : R.region ∩ S.residualBoundary =
+    S.residualBoundary \ relInt S.residualBoundary P.horizontalDisks
+  slim_union_inter_slimExcisedRegion_eq_iUnion_endSet : S.union ∩ slimExcisedRegion S = ⋃ e : S.NewEnd, S.endSet e.1
+  shared_removed : ∀ σ : SharedFace S, S.endSet σ.1 ⊆ relInt (zeroCuspComplement Z C) S.union
 
 structure LabelledCornerTubes {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimPieces W Z C}
     {P : EdgeBundle W} {R : CircleBundle W} (J : Junctions W E Z C S P R) where

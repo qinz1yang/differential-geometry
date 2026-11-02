@@ -43,7 +43,7 @@ theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → 
     apply (hasNonnegativeSectionalCurvature_iff P.limit.metric).mpr
     intro x v w
     have hh := hnonneg x (mem_univ x) v w
-    have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+    have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> simp [vec4]
     simpa only [zero_mul, metricRm04StandardAt, tensor04StandardAt, hvec] using hh

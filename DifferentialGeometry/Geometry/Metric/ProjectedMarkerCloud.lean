@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.RetainedMarkerScaleBounds
-import DifferentialGeometry.Geometry.Fibration.CloudPackets
+import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 
 set_option autoImplicit false
 
@@ -35,7 +35,7 @@ theorem marker_scale_on_projected_cloud
       f p ∈ f '' cloud → f q ∈ f '' cloud →
       dist (f q) (f p) ≤ L' * max (σ * ρ q) (σ * ρ p) →
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p) := by
-  have hbase := original_packet_marker_scale_binding f ρ hρ center D Δ hΔ hD hsmall hpos
+  have hbase := retained_marker_scale_binding f ρ hρ center D Δ hΔ hD hsmall hpos
     ζ marker hmarker core hcore hplateau cloud hcover
   have hfull : ∀ x ∈ f '' cloud, ∃ i, marker i x = ρ (center i) := by
     rintro x ⟨p, hp, rfl⟩

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZClosed
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelClosed
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCountClosed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryPacketsBFRZClosed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsLocalChartFamilyClosed
 
 set_option autoImplicit false
 
@@ -32,10 +32,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalPacketsOn.instMetricN LocalPacketsOn.instChartedN
-  LocalPacketsOn.instMetricC
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN LocalChartFamilyWithZeroModelsOn.instChartedN
+  LocalChartFamilyWithZeroModelsOn.instMetricC
 
-theorem eventually_whole_support_counts_BFRZ_closed (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
+theorem eventually_uniform_whole_support_counts (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
@@ -81,17 +81,17 @@ theorem eventually_whole_support_counts_BFRZ_closed (K : ℕ) (hK : 10 ≤ K) (A
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
           ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        ∃ F : LocalPacketsOnBFRZ (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+        ∃ F : BoundaryLocalChartFamilyWithZeroSublevelTypes (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
           σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' univ univ univ univ (hor i),
         ∀ p : X i,
-          ((bdCircleList F.toLocalPacketsOnB p (10 * ρ p)).ncard +
-              (bdEdgeBList F.toLocalPacketsOnB p (10 * ρ p)).ncard +
-              (bdSlimList F.toLocalPacketsOnB p (10 * ρ p)).ncard ≤ tcp01SupportBound ∧
+          ((bdCircleList F.toLocalChartFamilyWithEdgeFamilyOn p (10 * ρ p)).ncard +
+              (bdEdgeBList F.toLocalChartFamilyWithEdgeFamilyOn p (10 * ρ p)).ncard +
+              (bdSlimList F.toLocalChartFamilyWithEdgeFamilyOn p (10 * ρ p)).ncard ≤ supportCountBound ∧
             (zeroMeetingListOn F.zero p 10).ncard ≤ 1) ∧
-          (bdEdgeBList F.toLocalPacketsOnB p (20 * Δ * ρ p)).ncard +
-              (bdSlimList F.toLocalPacketsOnB p (20 * Δ * ρ p)).ncard ≤ tcp01SupportBound ∧
-          (bdSlimList F.toLocalPacketsOnB p (950000 * Δ * ρ p)).ncard ≤ tcp01SupportBound := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localPacketsOnBFRZ_closed K hK A hA
+          (bdEdgeBList F.toLocalChartFamilyWithEdgeFamilyOn p (20 * Δ * ρ p)).ncard +
+              (bdSlimList F.toLocalChartFamilyWithEdgeFamilyOn p (20 * Δ * ρ p)).ncard ≤ supportCountBound ∧
+          (bdSlimList F.toLocalChartFamilyWithEdgeFamilyOn p (950000 * Δ * ρ p)).ncard ≤ supportCountBound := by
+  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_zeroModelRankTwoZeroSublevelsLocalChartFamily_closed K hK A hA
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩

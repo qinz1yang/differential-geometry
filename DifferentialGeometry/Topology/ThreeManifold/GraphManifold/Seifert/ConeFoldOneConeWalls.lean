@@ -390,13 +390,13 @@ theorem foldWall_subset_wallSet (i : Fin 3) : σ.foldWall i ⊆ σ.wallSet i := 
       refine Or.inr ⟨?_, ?_⟩
       · rw [he] at h1
         rw [σ.sinhN_of_wallOne hx]
-        have hw' := σ.window_lt_foldSD_mul h₁ h₂
+        have hw' := σ.windowEnd_lt_foldSinhDistance_mul_sin_thetaOne h₁ h₂
         have hv := σ.vertexOne_im_pos
         have hvy : σ.vertexOne.im = Real.sin σ.θ₁ / 4 := σ.vertexOne_im
         have hvH := σ.vertexOne_im_lt_foldH h₁ h₂
-        have hSD : σ.foldSD * Real.sin σ.θ₁ = 2 * (σ.foldH ^ 2 - σ.vertexOne.im ^ 2) / σ.foldH := by
+        have hSD : σ.foldSinhDistance * Real.sin σ.θ₁ = 2 * (σ.foldH ^ 2 - σ.vertexOne.im ^ 2) / σ.foldH := by
           have hs0 := σ.sin_θ₁_pos.ne'
-          unfold foldSD sinhRad
+          unfold foldSinhDistance sinhRad
           rw [hvy]
           field_simp
           ring
@@ -477,11 +477,11 @@ theorem sinhN_wallOne_gt {z : ℂ} (hx : z.re = σ.width) (hz : 0 < z.im) (h1 : 
   have h₂ := σ.adm_two_of_cusp hθ
   have hH := σ.foldH_pos
   rw [σ.sinhN_of_wallOne hx]
-  have hw' := σ.window_lt_foldSD_mul h₁ h₂
+  have hw' := σ.windowEnd_lt_foldSinhDistance_mul_sin_thetaOne h₁ h₂
   have hvy : σ.vertexOne.im = Real.sin σ.θ₁ / 4 := σ.vertexOne_im
-  have hSD : σ.foldSD * Real.sin σ.θ₁ = 2 * (σ.foldH ^ 2 - σ.vertexOne.im ^ 2) / σ.foldH := by
+  have hSD : σ.foldSinhDistance * Real.sin σ.θ₁ = 2 * (σ.foldH ^ 2 - σ.vertexOne.im ^ 2) / σ.foldH := by
     have hs0 := σ.sin_θ₁_pos.ne'
-    unfold foldSD sinhRad
+    unfold foldSinhDistance sinhRad
     rw [hvy]
     field_simp
     ring

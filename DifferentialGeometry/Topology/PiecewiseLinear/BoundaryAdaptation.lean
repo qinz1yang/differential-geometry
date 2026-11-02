@@ -45,7 +45,7 @@ theorem IsPLBoundarySide.image_sdiff_frontier_subset_interior_sdiff {M : Type u}
   rw [← hproper]
   exact ⟨hx.1, hmem⟩
 
-def IsPLBoundaryTubeProducer (M : Type u) [TopologicalSpace M]
+def hasPLBoundarySeamTubeCharts (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] : Prop :=
   ∀ (D : SingularTwoCell M) (BdM B W : Set M)
     (hD : NormalSingularCellData D BdM B)

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryArcADP
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyBoundaryArc
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DiskAutomorphismR5
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuationR5
 

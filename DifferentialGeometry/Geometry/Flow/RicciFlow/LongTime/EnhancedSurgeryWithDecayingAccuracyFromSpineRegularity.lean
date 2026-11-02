@@ -23,7 +23,7 @@ universe u
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1std p6X2std p6Ctime p6BadC htransMBad)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
 
 attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.topology
   CheegerGromovCompactness.PointedRiemannianManifold.charted
@@ -127,7 +127,7 @@ theorem exists_surgery_with_decaying_accuracy_enhanced_of_spineRegularity (P : O
             pBase.modelAccuracy ≤ ε₀ → LongTime.capWindowRadius + 1 ≤ pBase.modelRadius →
             2 ≤ pBase.modelOrder → DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore F ε C1 C2 Ctime →
             ε ≤ coneAccuracy →
-            DifferentialGeometry.RicciFlow.Surgery.C1ceil.{u} Γf ≤ C1 → DifferentialGeometry.RicciFlow.Surgery.C2ceil.{u} Γf ≤ C2 →
+            DifferentialGeometry.RicciFlow.Surgery.surgeryFirstCeiling.{u} Γf ≤ C1 → DifferentialGeometry.RicciFlow.Surgery.surgerySecondCeiling.{u} Γf ≤ C2 →
           ∀ A : ℝ, 0 < A →
           ∀ idx : ℕ → ℕ,
           let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -191,8 +191,8 @@ theorem exists_surgery_with_decaying_accuracy_enhanced_of_spineRegularity (P : O
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -397,8 +397,8 @@ theorem exists_surgery_with_decaying_accuracy_enhanced_of_spineRegularity (P : O
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -601,8 +601,8 @@ theorem exists_surgery_with_decaying_accuracy_enhanced_of_spineRegularity (P : O
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -862,8 +862,8 @@ theorem exists_surgery_with_decaying_accuracy_enhanced_of_spineRegularity (P : O
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -1126,8 +1126,8 @@ theorem exists_surgery_with_decaying_accuracy_enhanced_of_spineRegularity (P : O
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 C1f C2f m : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       C1f = max (LongTime.p6BadC.{u} Γ) 9 + Real.sqrt (LongTime.p6BadC.{u} Γ) →
       C2f = 1200 * LongTime.p6BadC.{u} Γ → m = LongTime.htransMBad.{u} Γ →
@@ -1192,8 +1192,8 @@ theorem exists_surgery_with_decaying_accuracy_enhanced_of_spineRegularity (P : O
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 C1f C2f m : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       C1f = max (LongTime.p6BadC.{u} Γ) 9 + Real.sqrt (LongTime.p6BadC.{u} Γ) →
       C2f = 1200 * LongTime.p6BadC.{u} Γ → m = LongTime.htransMBad.{u} Γ →
@@ -1235,7 +1235,7 @@ theorem exists_surgery_with_decaying_accuracy_enhanced_of_spineRegularity (P : O
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk)) :
-    DifferentialGeometry.RicciFlow.LongTime.A12EnhancedFullConclusion P g := by
+    DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g := by
   apply @enhanced_conclusion_of_footprint.{u} P g
     (@DifferentialGeometry.RicciFlow.LongTime.twoLevelSpineTime_of_guardFlow_and_regularNeckExclusion.{u} P g hflowA1 hnreg)
     kk εP6 hεP6 Csel T₀sel Qtsel hmono

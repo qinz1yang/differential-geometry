@@ -12,8 +12,8 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {p : M} {eps : ℝ}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps : ℝ}
 
 theorem SpatialNeck.set_subset_image_slab_of_intersects_unit_slab
     (nk : SpatialNeck g eps p) {K : Set M} {q C D : ℝ}
@@ -128,12 +128,12 @@ theorem SpatialNeck.disjoint_unit_slab_of_frontier_neck_of_subset
     hL (hLK.trans htarget) hfront hratio
   exact Set.not_nonempty_empty (hempty ▸ hinterior)
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] in
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
 theorem exists_neck_cap_separation_tolerance_of_subset
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] (g : SmoothRiemannianMetric I3 M)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
       (eps epsb : ℝ) (p pb : M), eps ≤ eta →
       ∀ (cut : SpatialNeck g eps p) (boundary : SpatialNeck g epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
@@ -182,12 +182,12 @@ theorem SpatialNeck.disjoint_unit_slab_of_frontier_neck
   exact cut.disjoint_unit_slab_of_frontier_neck_of_subset boundary hb hs Subset.rfl hK hinterior hfront
     hq hC hD heps hscalar hboundary hdiam hfit hsmall
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] in
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
 theorem exists_neck_cap_separation_tolerance
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] (g : SmoothRiemannianMetric I3 M)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
       (eps epsb : ℝ) (p pb : M), eps ≤ eta →
       ∀ (cut : SpatialNeck g eps p) (boundary : SpatialNeck g epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
@@ -213,7 +213,7 @@ theorem SpatialNeck.disjoint_unit_slab_of_ricci_lower_bound
     (hdiam : ∀ x ∈ K, ∀ y ∈ K,
       riemannianEDistOf (DifferentialGeometry.scaleMetric q hq g) x y ≤ ENNReal.ofReal D)
     (hz : z ∈ K)
-    (hRic : ∀ v : TangentSpace I3 z, κ * q * g.inner z v v ≤ ricciTensor g z v v)
+    (hRic : ∀ v : TangentSpace ThreeSpaceModel z, κ * q * g.inner z v v ≤ ricciTensor g z v v)
     (hfit : 2 * (15 + Real.sqrt (2 * C) * D) < eps⁻¹)
     (hκ : 11544 * C * eps < κ) :
     Disjoint K (nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
@@ -235,13 +235,13 @@ theorem exists_neck_separation_tolerance_of_ricci_lower_bound
     {C D κ : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hκ : 0 < κ) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] (g : SmoothRiemannianMetric I3 M)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
         (eps : ℝ) (p : M), eps ≤ eta → ∀ (cut : SpatialNeck g eps p)
         (K : Set M) (q : ℝ) (hq : 0 < q),
         (∀ x ∈ K, metricScalarAt g x ≤ C * q) →
         (∀ x ∈ K, ∀ y ∈ K,
           riemannianEDistOf (DifferentialGeometry.scaleMetric q hq g) x y ≤ ENNReal.ofReal D) →
-        ∀ z ∈ K, (∀ v : TangentSpace I3 z,
+        ∀ z ∈ K, (∀ v : TangentSpace ThreeSpaceModel z,
           κ * q * g.inner z v v ≤ ricciTensor g z v v) →
         Disjoint K (cut.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
   let R := 2 * (15 + Real.sqrt (2 * C) * D)
@@ -269,7 +269,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 theorem SpatialNeck.disjoint_unit_slab_of_frontier_sectional_lower_bound
     (cut : SpatialNeck g eps p)
-    (f : Sphere 2 → M) (hf : IsSmoothEmbedding I2 I3 ∞ f)
+    (f : Sphere 2 → M) (hf : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ f)
     {L K : Set M} (hLK : L ⊆ K) (hL : IsCompact L) (hinterior : (interior L).Nonempty)
     (hfront : frontier L = range f)
     {q C D c : ℝ} (hq : 0 < q) (hC : 0 < C) (hD : 0 ≤ D)
@@ -279,12 +279,12 @@ theorem SpatialNeck.disjoint_unit_slab_of_frontier_sectional_lower_bound
       riemannianEDistOf (DifferentialGeometry.scaleMetric q hq g) x y ≤ ENNReal.ofReal D)
     (hfit : 2 * (15 + Real.sqrt (2 * C) * D) < eps⁻¹)
     (hsmall : 1440 * C * eps < c)
-    (hsec : ∀ (z : Sphere 2) (u v : TangentSpace I2 z),
-      (c * q) * (g.inner (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z u) *
-        g.inner (f z) (mfderiv I2 I3 f z v) (mfderiv I2 I3 f z v) -
-        (g.inner (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z v)) ^ 2) ≤
-      metricRm04StandardAt g (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z v)
-        (mfderiv I2 I3 f z v) (mfderiv I2 I3 f z u)) :
+    (hsec : ∀ (z : Sphere 2) (u v : TangentSpace SphereModel z),
+      (c * q) * (g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z u) *
+        g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z v) -
+        (g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)) ^ 2) ≤
+      metricRm04StandardAt g (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)
+        (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z u)) :
     Disjoint K (cut.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
   apply disjoint_iff_inter_eq_empty.mpr
   apply Set.eq_empty_iff_forall_notMem.mpr
@@ -307,25 +307,25 @@ theorem SpatialNeck.disjoint_unit_slab_of_frontier_sectional_lower_bound
     f hf hL (hLK.trans htarget) hfront hratio hsec
   exact Set.not_nonempty_empty (hempty ▸ hinterior)
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] in
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
 theorem exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] (g : SmoothRiemannianMetric I3 M)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
         (eps : ℝ) (p : M), eps ≤ eta → ∀ cut : SpatialNeck g eps p,
-        ∀ (f : Sphere 2 → M), IsSmoothEmbedding I2 I3 ∞ f →
+        ∀ (f : Sphere 2 → M), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ f →
         ∀ (L K : Set M), L ⊆ K → IsCompact L → (interior L).Nonempty →
           frontier L = range f → ∀ (q : ℝ) (hq : 0 < q),
             (∀ x ∈ K, metricScalarAt g x ≤ C * q) →
             (∀ x ∈ K, ∀ y ∈ K,
               riemannianEDistOf (DifferentialGeometry.scaleMetric q hq g) x y ≤ ENNReal.ofReal D) →
-            (∀ (z : Sphere 2) (u v : TangentSpace I2 z),
-              (c * q) * (g.inner (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z u) *
-                g.inner (f z) (mfderiv I2 I3 f z v) (mfderiv I2 I3 f z v) -
-                (g.inner (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z v)) ^ 2) ≤
-              metricRm04StandardAt g (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z v)
-                (mfderiv I2 I3 f z v) (mfderiv I2 I3 f z u)) →
+            (∀ (z : Sphere 2) (u v : TangentSpace SphereModel z),
+              (c * q) * (g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z u) *
+                g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z v) -
+                (g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)) ^ 2) ≤
+              metricRm04StandardAt g (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)
+                (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z u)) →
             Disjoint K (cut.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
   let R := 2 * (15 + Real.sqrt (2 * C) * D)
   have hR : 0 < R := by dsimp [R]; positivity

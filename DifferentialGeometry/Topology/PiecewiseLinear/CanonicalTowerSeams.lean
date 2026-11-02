@@ -127,7 +127,7 @@ theorem IsCanonicalTower.finite_labelled_seams
 
 theorem IsCanonicalTower.seam_generator_or_bounds_disks
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ) {G : Set E3}
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ) {G : Set E3}
     (hG : G ∈ traceCircles (T'' i) (T'' (i + 1))) :
     (∀ k ∈ ({i, i + 1} : Set ℤ), ∀ hsub : G ⊆ S'' k, ∀ x : G,
       Function.Surjective (FundamentalGroup.map

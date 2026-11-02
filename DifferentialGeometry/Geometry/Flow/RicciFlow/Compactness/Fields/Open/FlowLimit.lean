@@ -239,7 +239,7 @@ noncomputable def smoothFlowLimitSubsequenceOfOpenMetricConvergence
       apply hLm t
       have htOpen := RealTimeInterval.openWindow_subset ht₀ n ht
       simpa only [hD, RealTimeInterval.openInterval] using htOpen
-    have hbridge := ofRP_supOn_convergence (I := I) Φ R bf hsrc htgt
+    have hbridge := restrictPullback_derivNormSupOn_tendsto_zero (I := I) Φ R bf hsrc htgt
       (RealTimeInterval.openWindowLeft a t₀ n)
       (RealTimeInterval.openWindowRight b t₀ n) coN
       (letI : TopologicalSpace L.M := L.topology;

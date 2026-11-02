@@ -107,15 +107,15 @@ section Constants
 
 def shiHigherShift (Astar : Real) : Real := 1 + 4 * Astar ^ 2
 
-def shiHigherLYCoeff (d m : ℕ) (T Astar : Real) : Real :=
+def shiHigherTopOrderReactionCoeff (d m : ℕ) (T Astar : Real) : Real :=
   ((m : Real) + 1) + rmTowerCost d (m + 1) * ((m : Real) + 2) * (T + Astar ^ 2 / 2)
 
-def shiHigherLXConst (d m : ℕ) (Astar : Real) : Real :=
+def shiHigherLowerOrderReactionConst (d m : ℕ) (Astar : Real) : Real :=
   rmTowerCost d m * ((m : Real) + 1) * Astar ^ 3
 
 def shiHigherFConst (d m : ℕ) (T Astar : Real) : Real :=
-  (1 + 5 * Astar ^ 2) * shiHigherLYCoeff d m T Astar +
-    (m : Real) * Astar ^ 2 + shiHigherLXConst d m Astar * T
+  (1 + 5 * Astar ^ 2) * shiHigherTopOrderReactionCoeff d m T Astar +
+    (m : Real) * Astar ^ 2 + shiHigherLowerOrderReactionConst d m Astar * T
 
 def shiHigherBernsteinCoeff (Astar : Real) : Real := 1 / (5 * (1 + 5 * Astar ^ 2) ^ 2)
 
@@ -135,38 +135,38 @@ theorem one_le_shiHigherShift (Astar : Real) : 1 ≤ shiHigherShift Astar := by
 theorem shiHigherShift_pos (Astar : Real) : 0 < shiHigherShift Astar :=
   lt_of_lt_of_le zero_lt_one (one_le_shiHigherShift Astar)
 
-theorem shiHigherLYCoeff_nonneg {T : Real} (hT : 0 ≤ T) (d m : ℕ) (Astar : Real) :
-    0 ≤ shiHigherLYCoeff d m T Astar := by
+theorem shiHigherTopOrderReactionCoeff_nonneg {T : Real} (hT : 0 ≤ T) (d m : ℕ) (Astar : Real) :
+    0 ≤ shiHigherTopOrderReactionCoeff d m T Astar := by
   have hc := rmTowerCost_nonneg d (m + 1)
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
   have hA : (0 : Real) ≤ Astar ^ 2 := sq_nonneg Astar
-  unfold shiHigherLYCoeff
+  unfold shiHigherTopOrderReactionCoeff
   have h1 : (0 : Real) ≤ rmTowerCost d (m + 1) * ((m : Real) + 2) * (T + Astar ^ 2 / 2) := by
     have h2 : (0 : Real) ≤ (m : Real) + 2 := by linarith
     have h3 : (0 : Real) ≤ T + Astar ^ 2 / 2 := by linarith
     exact mul_nonneg (mul_nonneg hc h2) h3
   linarith
 
-theorem shiHigherLXConst_nonneg {Astar : Real} (hA : 0 ≤ Astar) (d m : ℕ) :
-    0 ≤ shiHigherLXConst d m Astar := by
+theorem shiHigherLowerOrderReactionConst_nonneg {Astar : Real} (hA : 0 ≤ Astar) (d m : ℕ) :
+    0 ≤ shiHigherLowerOrderReactionConst d m Astar := by
   have hc := rmTowerCost_nonneg d m
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
-  unfold shiHigherLXConst
+  unfold shiHigherLowerOrderReactionConst
   have h2 : (0 : Real) ≤ (m : Real) + 1 := by linarith
   exact mul_nonneg (mul_nonneg hc h2) (by positivity)
 
 theorem shiHigherFConst_nonneg {T Astar : Real} (hT : 0 ≤ T) (hA : 0 ≤ Astar) (d m : ℕ) :
     0 ≤ shiHigherFConst d m T Astar := by
-  have h1 := shiHigherLYCoeff_nonneg hT d m Astar
-  have h2 := shiHigherLXConst_nonneg hA d m
+  have h1 := shiHigherTopOrderReactionCoeff_nonneg hT d m Astar
+  have h2 := shiHigherLowerOrderReactionConst_nonneg hA d m
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
   have hA2 : (0 : Real) ≤ Astar ^ 2 := sq_nonneg Astar
   unfold shiHigherFConst
-  have h3 : (0 : Real) ≤ (1 + 5 * Astar ^ 2) * shiHigherLYCoeff d m T Astar := by
+  have h3 : (0 : Real) ≤ (1 + 5 * Astar ^ 2) * shiHigherTopOrderReactionCoeff d m T Astar := by
     have : (0 : Real) ≤ 1 + 5 * Astar ^ 2 := by linarith
     exact mul_nonneg this h1
   have h4 : (0 : Real) ≤ (m : Real) * Astar ^ 2 := mul_nonneg hm hA2
-  have h5 : (0 : Real) ≤ shiHigherLXConst d m Astar * T := mul_nonneg h2 hT
+  have h5 : (0 : Real) ≤ shiHigherLowerOrderReactionConst d m Astar * T := mul_nonneg h2 hT
   linarith
 
 theorem shiHigherBernsteinCoeff_pos (Astar : Real) : 0 < shiHigherBernsteinCoeff Astar := by
@@ -395,7 +395,7 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_le
         (shiWeightedNormSq (I := I) S m) t x ≤
       -2 * (shiWeightedNormSq (I := I) S (m + 1) t x / t) +
         (m : Real) * (shiWeightedNormSq (I := I) S m t x / t) +
-        shiHigherLXConst (Module.finrank Real E) m Astar := by
+        shiHigherLowerOrderReactionConst (Module.finrank Real E) m Astar := by
   have htne : t ≠ 0 := ne_of_gt htpos
   have hraw := parabolicOperatorWithDrift_shiWeightedNormSq_raw (I := I) S hS hT m ht htreg x
   have hreact :
@@ -430,7 +430,7 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_le
         t ^ m * towerReactionSum (M := M) (nablaKRm04NormSqIntrinsic (I := I) S)
           (rmTowerCost (Module.finrank Real E) m) m t x := by ring
   rw [hexpand, hXt, ← hYt] at hraw
-  unfold shiHigherLXConst
+  unfold shiHigherLowerOrderReactionConst
   linarith
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
@@ -445,9 +445,9 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_succ_le
         (fun _ y => (0 : TangentSpace I y))
         (shiWeightedNormSq (I := I) S (m + 1)) t x ≤
       -2 * (t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1 + 1) t x) +
-        shiHigherLYCoeff (Module.finrank Real E) m T Astar *
+        shiHigherTopOrderReactionCoeff (Module.finrank Real E) m T Astar *
           (shiWeightedNormSq (I := I) S (m + 1) t x / t) +
-        shiHigherLYCoeff (Module.finrank Real E) m T Astar * t := by
+        shiHigherTopOrderReactionCoeff (Module.finrank Real E) m T Astar * t := by
   have htne : t ≠ 0 := ne_of_gt htpos
   have hTnn : (0 : Real) ≤ T := le_trans ht.1 ht.2
   have hraw :=
@@ -517,7 +517,7 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_succ_le
   have htail : (0 : Real) ≤ (((m : Real) + 1) +
       rmTowerCost (Module.finrank Real E) (m + 1) * ((m : Real) + 2) * T) * t :=
     mul_nonneg hbase ht.1
-  unfold shiHigherLYCoeff
+  unfold shiHigherTopOrderReactionCoeff
   nlinarith [hraw, hreact, hmul, htail]
 
 end WeightEvolution
@@ -776,8 +776,8 @@ theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_le
     linarith
   have hkey := shi_higher_product_le
     (hY0 := hY0) (hZ0 := hZ0) (hsig0 := hsig0)
-    (hCY0 := shiHigherLYCoeff_nonneg hTnn (Module.finrank Real E) m Astar)
-    (hCX0 := shiHigherLXConst_nonneg hAstar0 (Module.finrank Real E) m)
+    (hCY0 := shiHigherTopOrderReactionCoeff_nonneg hTnn (Module.finrank Real E) m Astar)
+    (hCX0 := shiHigherLowerOrderReactionConst_nonneg hAstar0 (Module.finrank Real E) m)
     (hmm0 := Nat.cast_nonneg m) (hXm0 := sq_nonneg Astar) (hq0 := hq0)
     (ht0 := htpos) (htT := ht.2) (hXmax := hXmax) (ha5 := ha5) (haX0 := haX0)
     (haXle := haXle) (hXp := hXp) (hYt := hYt) (hXZ := hXZ) (hYq := hYq)

@@ -52,13 +52,13 @@ theorem ofReal_five_lt_of_near_centre (j q : W.pieceInterior ⊤)
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem source_buffered (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) :
@@ -86,6 +86,6 @@ theorem source_buffered (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) :
     exact S.ofReal_five_lt_of_near_centre j.1 q hD (R := 1000000 * Δ) (by nlinarith)
       (by convert hd using 1)
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

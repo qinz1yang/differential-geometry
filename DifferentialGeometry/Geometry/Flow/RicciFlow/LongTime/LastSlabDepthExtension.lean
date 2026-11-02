@@ -160,12 +160,12 @@ theorem hdepth_toHistory_finalSlab_no :
       (Hs : ℕ → ObservedHistory.{u}) →
       (hHs : Hs = fun n => (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
         ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         (htl n) (htK n)).toHistory) →
       (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) →
       (hts' : HEq ts (fun n => ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime
         ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         (htl n) (htK n))) →
       (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) → (hys : ∀ n, HEq (ys n) (yG n)) →
       {epsG C1G C2G Cg : ℝ} → {CtG : ℝ≥0} →
@@ -287,14 +287,14 @@ theorem hdepth_toHistory_finalSlab_no :
       ((K (φ n)).prefixAt_time_last _)
       (((K (φ n)).finalSlab ((htl (φ n)).trans (htK (φ n)))).restrictIncoming le_rfl
         ((htl (φ n)).trans (htK (φ n))) le_rfl)
-      ((K (φ n)).final_initial ((htl (φ n)).trans (htK (φ n)))) (htl (φ n))
+      ((K (φ n)).horizon_slab_initial_metric ((htl (φ n)).trans (htK (φ n)))) (htl (φ n))
       (htK (φ n))).toHistory
   let ts' : ∀ n, Icc (0 : ℝ) (Hs' n).horizon := fun n =>
     ((K (φ n)).prefixAt (Fin.last (K (φ n)).eventCount)).extendAtTime
       ((K (φ n)).prefixAt_time_last _)
       (((K (φ n)).finalSlab ((htl (φ n)).trans (htK (φ n)))).restrictIncoming le_rfl
         ((htl (φ n)).trans (htK (φ n))) le_rfl)
-      ((K (φ n)).final_initial ((htl (φ n)).trans (htK (φ n)))) (htl (φ n)) (htK (φ n))
+      ((K (φ n)).horizon_slab_initial_metric ((htl (φ n)).trans (htK (φ n)))) (htl (φ n)) (htK (φ n))
   have hσ' : ∀ n, (ts' n : ℝ) = σ (φ n) := fun n => (hσ (φ n)).symm
   have hysK : ∀ n, HEq (ys (φ n)) (y (φ n)) := fun n => (hys (φ n)).trans (hyG (φ n)).symm
   have hHs' : ∀ n, Hs' n =
@@ -302,7 +302,7 @@ theorem hdepth_toHistory_finalSlab_no :
       ((K (φ n)).prefixAt_time_last _)
       (((K (φ n)).finalSlab ((htl (φ n)).trans (htK (φ n)))).restrictIncoming le_rfl
         ((htl (φ n)).trans (htK (φ n))) le_rfl)
-      ((K (φ n)).final_initial ((htl (φ n)).trans (htK (φ n)))) (htl (φ n))
+      ((K (φ n)).horizon_slab_initial_metric ((htl (φ n)).trans (htK (φ n)))) (htl (φ n))
       (htK (φ n))).toHistory := fun _ => rfl
   obtain ⟨ψ, hψ, hall⟩ := exists_strictMono_forall_depthExtendable_of_crossingDepth
     (H := fun n => (K (φ n)).prefixAt (Fin.last (K (φ n)).eventCount))
@@ -314,7 +314,7 @@ theorem hdepth_toHistory_finalSlab_no :
     (p := fun n => p (φ n)) (pF := fun n => pF (φ n)) (δb := fun n => δb (φ n))
     hphi (fun n => recordsF (φ n)) (fun n => hHI (φ n))
     (fun n => (K (φ n)).prefixAt_time_last _)
-    (fun n => (K (φ n)).final_initial ((htl (φ n)).trans (htK (φ n))))
+    (fun n => (K (φ n)).horizon_slab_initial_metric ((htl (φ n)).trans (htK (φ n))))
     (fun n => hcan (φ n)) (fun n => hδF (φ n)) hqcan' hpar' hscale' (hφt.eventually hbirthA)
     hθcap' (fun n => hpinch (φ n))
     (fun n => hslab (φ n)) (fun n => htl (φ n)) (fun n => htK (φ n)) (fun n => hderG (φ n))

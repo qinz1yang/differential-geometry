@@ -41,7 +41,7 @@ def Nabla0SSectionRealizes
     (nablaAlpha : Tensor0SSection (I := I) (M := M) (s + 1)) : Prop :=
   ∀ x : M, Nabla0SRealizesAt (I := I) s cov alpha (fun y => nablaAlpha y) x
 
-def Nabla20SRealizesAt
+def SecondNablaRealizesAt
     [IsManifold I 1 M] [IsManifold I 2 M]
     (s : ℕ) (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (alpha : Tensor0SSection (I := I) (M := M) s)
@@ -148,7 +148,7 @@ theorem Nabla0SSectionRealizes.eval_C1_slots
             (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             cov X V alpha x hV_at
 
-theorem Nabla20SRealizesAt.eval_smooth_slots
+theorem SecondNablaRealizesAt.eval_smooth_slots
     [IsManifold I 1 M] [IsManifold I 2 M]
     {s : ℕ} {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
     {alpha : Tensor0SSection (I := I) (M := M) s}
@@ -156,7 +156,7 @@ theorem Nabla20SRealizesAt.eval_smooth_slots
     {x : M}
     {nabla2Alpha :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x}
-    (h : Nabla20SRealizesAt (I := I) s cov alpha nablaAlpha x nabla2Alpha)
+    (h : SecondNablaRealizesAt (I := I) s cov alpha nablaAlpha x nabla2Alpha)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (V : Fin (s + 1) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :

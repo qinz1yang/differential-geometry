@@ -62,21 +62,21 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem linearizedRicciConnectionDifferenceOrderOneKernel_expansion (g₀ g₁ : SmoothRiemannianMetric I M) :
     linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁ =
       -(reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kOutPerm0312
-            (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kInPerm102
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotCycleOneThreeTwo
+            (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInputSlotSwapZeroOne
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kOutPerm0213
-              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kInPerm120
-        + rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kOutPerm2301
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotSwapOneTwo
+              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInputSlotCycleZeroOneTwo
+        + rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotDoubleTransposition
             (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kOutPerm1302
-              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kInPerm102
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotCycleZeroOneThreeTwo
+              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInputSlotSwapZeroOne
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kOutPerm1203
-              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kInPerm120) := by
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotCycleZeroOneTwo
+              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInputSlotCycleZeroOneTwo) := by
   rw [kernelField_eq_neg_term_combination (I := I) (M := M) g₀ g₁]
-  simp only [permAppEqRs, kInPerm102, kInPerm120]
+  simp only [permAppEqRs, kernelInputSlotSwapZeroOne, kernelInputSlotCycleZeroOneTwo]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -198,18 +198,18 @@ theorem ricciKerAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) 
   set O : SmoothCcTensor g₀ 3 4 := connectionDifferenceContravariantInsertionField (I := I) g₀ g₁ with hO_def
   set A0 : SmoothCcTensor g₀ 3 4 :=
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kOutPerm0312 O) kInPerm102 with hA0_def
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotCycleOneThreeTwo O) kernelInputSlotSwapZeroOne with hA0_def
   set A1 : SmoothCcTensor g₀ 3 4 :=
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kOutPerm0213 O) kInPerm120 with hA1_def
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotSwapOneTwo O) kernelInputSlotCycleZeroOneTwo with hA1_def
   set A2 : SmoothCcTensor g₀ 3 4 :=
-    rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kOutPerm2301 O with hA2_def
+    rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotDoubleTransposition O with hA2_def
   set A3 : SmoothCcTensor g₀ 3 4 :=
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kOutPerm1302 O) kInPerm102 with hA3_def
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotCycleZeroOneThreeTwo O) kernelInputSlotSwapZeroOne with hA3_def
   set A4 : SmoothCcTensor g₀ 3 4 :=
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kOutPerm1203 O) kInPerm120 with hA4_def
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotCycleZeroOneTwo O) kernelInputSlotCycleZeroOneTwo with hA4_def
   set F : SmoothCcTensor g₀ 3 4 → ℝ := fun X =>
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + l) x
       ((iteratedCovGrad (I := I) g₀ 3 4 l X).toSection x) with hF_def
@@ -230,7 +230,7 @@ theorem ricciKerAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) 
     exact riemannianFiberNormSqTermEq (I := I) (M := M) g₀ g₁ σ l x
   have h0 : F A0 = F O := harm _ _
   have h1 : F A1 = F O := harm _ _
-  have h2 : F A2 = F O := riemannianFiberNormSqTermEq (I := I) (M := M) g₀ g₁ kOutPerm2301 l x
+  have h2 : F A2 = F O := riemannianFiberNormSqTermEq (I := I) (M := M) g₀ g₁ kernelOutputSlotDoubleTransposition l x
   have h3 : F A3 = F O := harm _ _
   have h4 : F A4 = F O := harm _ _
   have hOnn : 0 ≤ F O := hFnn O

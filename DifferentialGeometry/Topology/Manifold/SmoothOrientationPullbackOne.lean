@@ -73,7 +73,7 @@ def pullbackSmoothOrientationOne (f : M → N) (hf : ContMDiff I J 1 f)
   smoothOrientationOfLocalRepresentations I (pullbackTangentOrientation I J f hbij o.val)
     (pullbackTangentOrientation_localRepresentations_one I J f hf hbij o)
 
-theorem pullbackSmoothOrientationOne_SSTD_apply (f : M → N) (hf : ContMDiff I J 1 f)
+theorem pullbackSmoothOrientationOne_apply (f : M → N) (hf : ContMDiff I J 1 f)
     (hbij : ∀ x : M, Bijective (mfderiv I J f x)) (o : SmoothOrientation J N) (x : M) :
     (pullbackSmoothOrientationOne I J f hf hbij o).val x =
       tangentOrientationEquiv (differentialEquivOfBijective I J f hbij x).symm.toLinearEquiv

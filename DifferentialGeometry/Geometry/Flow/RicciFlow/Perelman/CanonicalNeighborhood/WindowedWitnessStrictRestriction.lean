@@ -20,8 +20,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.mono_of_regular_strict_of_lt
     (hS : IsSolutionOn S) {delta eps kappa : ℝ} {x : M} {t : ℝ}
@@ -98,7 +98,7 @@ theorem orientedWitness_exists_strict_of_lt
     ∃ W' : WindowedModelWitness eps kappa S x t,
       (∃ oN : TangentOrientationSection W'.model.M,
         ∀ y ∈ W'.embedding.source,
-          ∃ hf : Function.Bijective (mfderiv I3 I3 W'.embedding y),
+          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W'.embedding y),
             PreservesTangentOrientationAt oN o W'.embedding y hf) ∧
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint
@@ -111,67 +111,67 @@ theorem orientedWitness_exists_strict_of_lt
 
 section RestrictOpen
 
-omit [IsManifold I3 ∞ M] [T2Space M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
 private theorem trans_subtypeVal_symm_source {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
-    (Φ : PartialDiffeomorph I3 I3 N M ∞) :
+    (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) :
     (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := I3) U ⟨x⟩).symm).source = Φ.source ∩ Φ ⁻¹' (U : Set M) := by
+      (I := ThreeSpaceModel) U ⟨x⟩).symm).source = Φ.source ∩ Φ ⁻¹' (U : Set M) := by
   rw [PartialDiffeomorph.trans_source]
   change Φ.source ∩ Φ ⁻¹' (U.openPartialHomeomorphSubtypeCoe ⟨x⟩).target = _
   rw [U.openPartialHomeomorphSubtypeCoe_target]
 
-omit [IsManifold I3 ∞ M] [T2Space M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
 private theorem trans_subtypeVal_symm_coe {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
-    (Φ : PartialDiffeomorph I3 I3 N M ∞) {y : N} (hy : Φ y ∈ (U : Set M)) :
+    (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {y : N} (hy : Φ y ∈ (U : Set M)) :
     ((Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := I3) U ⟨x⟩).symm) y : M) = Φ y := by
+      (I := ThreeSpaceModel) U ⟨x⟩).symm) y : M) = Φ y := by
   rw [PartialDiffeomorph.trans_apply]
-  apply (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U ⟨x⟩).right_inv'
+  apply (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩).right_inv'
   change Φ y ∈ (U.openPartialHomeomorphSubtypeCoe ⟨x⟩).target
   rwa [U.openPartialHomeomorphSubtypeCoe_target]
 
-omit [IsManifold I3 ∞ M] [T2Space M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
 private theorem mfderiv_eq_of_coe_eqOn {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] {U : TopologicalSpace.Opens M}
-    (F : PartialDiffeomorph I3 I3 N U ∞) (Φ : N → M)
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N U ∞) (Φ : N → M)
     (hF : ∀ z ∈ F.source, (F z : M) = Φ z) {y : N} (hy : y ∈ F.source) :
-    mfderiv I3 I3 F y = mfderiv I3 I3 Φ y := by
+    mfderiv ThreeSpaceModel ThreeSpaceModel F y = mfderiv ThreeSpaceModel ThreeSpaceModel Φ y := by
   have hlocal : (fun z => (F z : M)) =ᶠ[𝓝 y] Φ :=
     Filter.eventuallyEq_of_mem (F.open_source.mem_nhds hy) hF
-  exact (DifferentialGeometry.mfderiv_subtypeVal_comp (I := I3) (J := I3) F y).symm.trans
+  exact (DifferentialGeometry.mfderiv_subtypeVal_comp (I := ThreeSpaceModel) (J := ThreeSpaceModel) F y).symm.trans
     hlocal.mfderiv_eq
 
-omit [IsManifold I3 ∞ M] [T2Space M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
 private theorem trans_subtypeVal_symm_mfderiv {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
-    (Φ : PartialDiffeomorph I3 I3 N M ∞) {y : N}
+    (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {y : N}
     (hy : y ∈ (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := I3) U ⟨x⟩).symm).source) :
-    mfderiv I3 I3 (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := I3) U ⟨x⟩).symm) y = mfderiv I3 I3 Φ y := by
+      (I := ThreeSpaceModel) U ⟨x⟩).symm).source) :
+    mfderiv ThreeSpaceModel ThreeSpaceModel (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
+      (I := ThreeSpaceModel) U ⟨x⟩).symm) y = mfderiv ThreeSpaceModel ThreeSpaceModel Φ y := by
   exact mfderiv_eq_of_coe_eqOn
     (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := I3) U ⟨x⟩).symm) (Φ : N → M)
+      (I := ThreeSpaceModel) U ⟨x⟩).symm) (Φ : N → M)
     (fun z hz => trans_subtypeVal_symm_coe U x Φ (y := z)
       ((trans_subtypeVal_symm_source U x Φ).le hz).2) hy
 
 omit [T2Space M] in
 private theorem trans_subtypeVal_symm_preservesTangentOrientationAt
-    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
-    (U : TopologicalSpace.Opens M) (x : U) (Φ : PartialDiffeomorph I3 I3 N M ∞)
+    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+    (U : TopologicalSpace.Opens M) (x : U) (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (o : TangentOrientationSection M) (oN : TangentOrientationSection N)
-    (hO : ∀ y ∈ Φ.source, ∃ hf : Function.Bijective (mfderiv I3 I3 Φ y),
+    (hO : ∀ y ∈ Φ.source, ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y),
       PreservesTangentOrientationAt oN o Φ y hf) :
     ∀ y ∈ (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := I3) U ⟨x⟩).symm).source,
-      ∃ hf : Function.Bijective (mfderiv I3 I3
+      (I := ThreeSpaceModel) U ⟨x⟩).symm).source,
+      ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel
         (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-          (I := I3) U ⟨x⟩).symm) y),
+          (I := ThreeSpaceModel) U ⟨x⟩).symm) y),
         PreservesTangentOrientationAt oN (o.restrictOpen U)
           (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-            (I := I3) U ⟨x⟩).symm) y hf := by
+            (I := ThreeSpaceModel) U ⟨x⟩).symm) y hf := by
   intro y hy
   have hy' := (trans_subtypeVal_symm_source U x Φ).le hy
   obtain ⟨hf, hpres⟩ := hO y hy'.1
@@ -197,7 +197,7 @@ def WindowedModelWitness.toRestrictOpen
       (modelRadius eps + 1) ⊆ (U : Set M)) :
     WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t := by
   let F := W.embedding.trans
-    (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U ⟨x⟩).symm
+    (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩).symm
   have hsc : (solutionOnRestrictOpen S U).scalar t x = S.scalar t x.val :=
     scalar_restrictOpen S U t x
   have hQ : 0 < (solutionOnRestrictOpen S U).scalar t x := by rw [hsc]; exact W.scalar_pos
@@ -268,7 +268,7 @@ theorem WindowedModelWitness.toRestrictOpen_embedding
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
       (modelRadius eps + 1) ⊆ (U : Set M)) :
     (W.toRestrictOpen hU).embedding = W.embedding.trans
-      (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U ⟨x⟩).symm := rfl
+      (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩).symm := rfl
 
 theorem WindowedModelWitness.toRestrictOpen_source
     (W : WindowedModelWitness eps kappa S x.val t)
@@ -306,10 +306,10 @@ theorem WindowedModelWitness.toRestrictOpen_preservesTangentOrientationAt
       (modelRadius eps + 1) ⊆ (U : Set M))
     (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M)
     (hO : ∀ y ∈ W.embedding.source,
-      ∃ hf : Function.Bijective (mfderiv I3 I3 W.embedding y),
+      ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y),
         PreservesTangentOrientationAt oN o W.embedding y hf) :
     ∀ y ∈ (W.toRestrictOpen hU).embedding.source,
-      ∃ hf : Function.Bijective (mfderiv I3 I3 (W.toRestrictOpen hU).embedding y),
+      ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (W.toRestrictOpen hU).embedding y),
         PreservesTangentOrientationAt oN (o.restrictOpen U) (W.toRestrictOpen hU).embedding y
           hf := by
   exact trans_subtypeVal_symm_preservesTangentOrientationAt (N := W.model.M)
@@ -321,7 +321,7 @@ theorem WindowedModelWitness.orientedWitness_toRestrictOpen
       (modelRadius eps + 1) ⊆ (U : Set M))
     (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M)
     (hO : ∀ y ∈ W.embedding.source,
-      ∃ hf : Function.Bijective (mfderiv I3 I3 W.embedding y),
+      ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y),
         PreservesTangentOrientationAt oN o W.embedding y hf) :
     OrientedWitness (solutionOnRestrictOpen S U) (o.restrictOpen U) eps kappa x t :=
   ⟨W.toRestrictOpen hU, oN, W.toRestrictOpen_preservesTangentOrientationAt hU o oN hO⟩

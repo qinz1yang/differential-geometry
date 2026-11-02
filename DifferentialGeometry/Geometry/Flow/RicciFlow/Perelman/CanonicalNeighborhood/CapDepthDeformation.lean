@@ -13,14 +13,14 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem LocalCap.exists_strict_tube_depth [PreconnectedSpace M]
-    {S : SolutionOn (I := I3) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
     {eps alpha : ℝ} {x : M} {U : Set M} (cap : LocalCap S eps x 0 U)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < neckModelTolerance alpha)
-    (g : SmoothRiemannianMetric I3 M) {r : ℝ}
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {r : ℝ}
     (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ metricDistance g x y) :
     ∃ cap' : LocalCap S (2 * alpha) x 0 U, ∃ r' : ℝ, r < r' ∧
       ∀ y ∈ cap'.tube, r' ≤ metricDistance g x y := by
@@ -47,7 +47,7 @@ theorem LocalCap.exists_strict_tube_depth [PreconnectedSpace M]
   exact hout
 
 theorem CanonicalWitness.exists_cap_with_strict_depth [PreconnectedSpace M]
-    {S : SolutionOn (I := I3) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
     {eps alpha C1 C2 : ℝ} {x : M} (K : CanonicalWitness S eps C1 C2 x 0)
     (cap : LocalCap S eps x 0 K.domain.carrier)
     (hcap : ∃ depth, K.alternative = CanonicalAlternative.cap cap depth)

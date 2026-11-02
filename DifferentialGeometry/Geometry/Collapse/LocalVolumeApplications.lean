@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeDimension
-import DifferentialGeometry.Geometry.Collapse.LocalVolumePackets
+import DifferentialGeometry.Geometry.Collapse.LocalVolumeCubes
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeSequence
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
@@ -60,7 +60,7 @@ theorem dimH_three_of_sectional_bound_and_chart
     (fun a b η hη => exists_arbitrarily_short_riemannian_curve g hmetric a b hη)
     hcomp q hρ hL (by norm_num) f hlower hupper hopen
 
-theorem packet_distance_coordinates_volume_lower
+theorem pairedAngleComparison_distanceCoordinates_volume_lower
     {M : Type*} [MetricSpace M] [CompleteSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
     [MeasurableSpace M] [BorelSpace M]
@@ -128,7 +128,7 @@ theorem eventually_local_coordinate_cubes_of_limit_dimension
         distanceCoordinates 2 c '' ball (p n) 2 ∧
       LipschitzWith (NNReal.sqrt 3) (distanceCoordinates 2 c) := by
   have : CompleteSpace X := hconv.complete_space
-  obtain ⟨q, hq, a, b, hpacket, -, -⟩ := exists_local_volume_packet
+  obtain ⟨q, hq, a, b, hpacket, -, -⟩ := exists_local_paired_angle_anchors
     (hconv.arbitrarily_short_curves hcurves) hcompX hdimlo hdimhi x
   obtain ⟨a₀, A, r, R, -, -, hr, hrsmall, -, he, htail⟩ :=
     exists_uniform_local_volume_cubes hconv hcurves hcomp hpacket (mem_ball.mp hq)

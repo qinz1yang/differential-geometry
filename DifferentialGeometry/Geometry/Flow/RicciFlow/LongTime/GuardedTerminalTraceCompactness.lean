@@ -134,14 +134,14 @@ theorem
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), a n ≤ t →
       q n < ((H n).event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
-      GuardKX (Rtop n) (q n) C (s n) t z →
+      ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t z →
       |derivWithin (fun v => ((H n).event j).incoming.flow.scalar v
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl))) (Iic t) t| ≤
         C * ((H n).event j).incoming.flow.scalar t
           (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) ^ 2)
     (hfinal : ∀ n, ∀ y ∈ U n,
       ∀ t ∈ Ioo ((H n).time (last n)) (s n), a n ≤ t → q n < (G n).flow.scalar t y →
-      GuardKX (Rtop n) (q n) C (s n) t y →
+      ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (hpinch : ∀ n, ∀ j : Fin (H n).eventCount, j.succ ≤ last n →
       Perelman.PhiAlmostNonnegative ((H n).event j).incoming.flow
@@ -202,8 +202,8 @@ theorem
     nlinarith [hqQ n, mul_le_mul_of_nonneg_right hA (zero_le_one.trans hQ1)]
   let U' : Set ((H n).stage (last n)).Carrier := {z | z ∈ U n ∧ Rtop n z ≤ 2 * (A * Q n)}
   have hgd : ∀ z ∈ U', ∀ t, t ≤ s n → s n - θ / Q n ≤ t →
-      GuardKX (Rtop n) (q n) C (s n) t z :=
-    fun z hz t hts hst => guardKX_of_ceiling C.coe_nonneg hz.2 hqM hts hst hMc
+      ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t z :=
+    fun z hz t hts hst => scalarBackwardTimeGuard_of_scalar_ceiling C.coe_nonneg hz.2 hqM hts hst hMc
   have hlast : ∀ j : Fin (H n).eventCount, j.succ ≤ last n → (H n).time j.succ ≤ s n :=
     fun j hl => ((H n).time_strictMono.monotone hl).trans (G n).lt.le
   have hcov : ∀ y ∈ riemannianClosedBallOf
@@ -225,7 +225,7 @@ theorem
       (inter_subset_inter_right _ hsub)) hn.2.1
     htrace hstart p y hy
 
-theorem guardedTTCLeaf : GuardedTTCLeaf.{u} := by
+theorem terminalTraceCompactness : TerminalTraceCompactness.{u} := by
   intro Phi hPhi C H last s G L hinit x q Q Rtop hRtop hq hqQ hQ U a hQa hderiv hfinal hpinch
     hpinchFinal rho hrho hU hbuffer hvol
   dsimp only
@@ -264,7 +264,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem shortSLT_guarded_of_cone_tc (hS1 : GuardedConeLeaf.{u})
-    (hT4 : GuardedTCLeaf.{u}) {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded.{u} θ :=
-  shortSLT_guarded_of_cone_ttc_tc hS1 ObservedHistory.guardedTTCLeaf hT4 hθ
+    (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded.{u} θ :=
+  shortSLT_guarded_of_cone_ttc_tc hS1 ObservedHistory.terminalTraceCompactness hT4 hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

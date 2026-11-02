@@ -42,7 +42,7 @@ theorem IsCanonicalSurface.component_boundary_empty_or_annulus [d : DecidableEq 
     {X : ℤ → Geometry.SimplicialComplex ℝ E3}
     (hX : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h286 : Moise286) (h314 : Moise314) (i : ℤ)
+    (h286 : AnnularComponentBetweenPLSpheres) (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ)
     (hmodel : HasEssentialBoundaryPLEmbeddings (X i) (T'' (2 * i + 1)))
     (hzero₀ : nullTraceCount ((X (i - 1)).space ∪ (X i).space) (T'' (2 * i)) = 0)
     (hzero₁ : nullTraceCount ((X i).space ∪ (X (i + 1)).space) (T'' (2 * (i + 1))) = 0)

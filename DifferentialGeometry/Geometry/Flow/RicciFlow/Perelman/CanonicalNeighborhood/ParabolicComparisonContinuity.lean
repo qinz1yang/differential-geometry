@@ -16,13 +16,13 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measur
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance parabolicContinuityC1 : IsManifold I3 1 M :=
+private local instance parabolicContinuityC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem eventually_rescaledMetric_comparison_on_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)
     {a t depth Q : ℝ} (hdepth : 0 < depth) (hQ : 0 < Q)
     (hbuffer : a < t - depth / Q)
     (hslab : Icc a t ⊆ D.carrier) (hreg : Ioo a t ⊆ D.regular)
@@ -32,7 +32,7 @@ theorem eventually_rescaledMetric_comparison_on_compact
       (id : M → M) K (Icc (-depth) 0) order eps) := by
   classical
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I3 M
+  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace ThreeSpaceModel M
   let start := (a + (t - depth / Q)) / 2
   have has : a < start := by dsimp only [start]; linarith
   have hstart : start < t - depth / Q := by dsimp only [start]; linarith
@@ -49,14 +49,14 @@ theorem eventually_rescaledMetric_comparison_on_compact
   obtain ⟨B, hB₀, hB⟩ := exists_closedWindow_metric_time_fields S hS has hst hslab hreg
   let U : TopologicalSpace.Opens M := ⊤
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
-  let F := PartialDiffeomorph.refl (I := I3) M
-  have hzero (s : ℝ) (y : M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace I3 y) :
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+  let F := PartialDiffeomorph.refl (I := ThreeSpaceModel) M
+  have hzero (s : ℝ) (y : M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
       B 0 s y v = (S.base.metric s).inner (F y)
-        (mfderiv I3 I3 F y (v 0)) (mfderiv I3 I3 F y (v 1)) := by
+        (mfderiv ThreeSpaceModel ThreeSpaceModel F y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel F y (v 1)) := by
     change B 0 s y v = (S.base.metric s).inner y
-      (mfderiv I3 I3 (id : M → M) y (v 0))
-      (mfderiv I3 I3 (id : M → M) y (v 1))
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (id : M → M) y (v 0))
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (id : M → M) y (v 1))
     simp only [hB₀, metricTensorField_apply, mfderiv_id, ContinuousLinearMap.id_apply]
   have hBreg := partial_pullback_time_tower_contDiffOn_closed S hS has hst hslab hreg
     F U (Set.subset_univ _) B hzero (fun q s hs y _hy => (hB q s hs y).2)
@@ -122,7 +122,7 @@ theorem eventually_rescaledMetric_comparison_on_compact
       (fun _ => Q) (fun n => c (pick n) * (c (pick n))⁻¹ ^ j) (fun _ => Q * Q⁻¹ ^ j)
       (fun _ => hQ) hQ tendsto_const_nhds halim tendsto_const_nhds
       (fun n => y (phi n)) hylim i
-    have hzeroNorm (g : SmoothRiemannianMetric I3 M) (p : M) :
+    have hzeroNorm (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) :
         tensor02CovDerivNormWith i 0 g g p = 0 := by
       have hh := tensor02CovDerivNormWith_smul g g 0 (B j t) i p
       simpa only [zero_smul, abs_zero, zero_mul] using hh

@@ -57,7 +57,7 @@ theorem actualCloud_first_stage_identity_off_core {H : Type*} [NormedAddCommGrou
   refine ⟨hzero, ?_⟩
   rw [adjustmentMap_apply, hzero, zero_smul, add_zero]
 
-theorem markerLocalitySourceCutoff_consumer :
+theorem markerLocalitySourceCutoff_smoothTransition_bounds :
     ∃ P : ℝ, 1 ≤ P ∧
       let e : Fin 2 → EuclideanSpace ℝ (Fin 2) := fun j => EuclideanSpace.single j 1
       let u : ∀ _ : Unit, EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := fun _ => innerSL ℝ (e 0)
@@ -103,7 +103,7 @@ theorem markerLocalitySourceCutoff_consumer :
     simp [η] at hη
     norm_num at hη
 
-theorem actualCloud_marker_budget_consumer :
+theorem marker_budget_constants :
     80 * (1 : ℝ) * 1 ^ 2 ≤ 10000 * (1 + 1) ^ 2 * 1 ^ 4 ∧ (1 / 2500 : ℝ) ≤ 1 / 512 ∧
       (1 / 2500 : ℝ) ≤ 4 * (1 / (1000 * (1 + 1) * 1 ^ 2)) / 5 := by
   have h := actualCloud_marker_budget (N := 1) (P := 1) (by norm_num) le_rfl

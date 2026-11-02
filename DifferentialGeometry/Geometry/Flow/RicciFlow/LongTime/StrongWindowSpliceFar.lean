@@ -292,7 +292,7 @@ theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 
     have hmp := Sv.metric_pre ((records d.j).scale_eq d.b.1.1) P hv
     change metricDerivNorm m (localPullMetric (scaleMetric _ _ (P.gflow _)) Sv.Ψ Sv.Ψ_diffeo)
       _ _ w ≤ _
-    rw [hmp, HGI.metricDerivNorm_restrictOpen]
+    rw [hmp, MetricDerivativeNorm.metricDerivNorm_restrictOpen]
     have hwc : (w : neckBuffer ((records d.j).delta d.b.1.1)) ∈
         neckClosedTest ((records d.j).delta d.b.1.1) := abs_le.mp (hbandc _ hw)
     have := hDcl v hv _ hwc m (hm.trans ((Nat.le_max_left p₂ 2).trans horder))

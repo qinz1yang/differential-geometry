@@ -246,7 +246,7 @@ theorem hcloseF_plus :
       (R : ℕ → ℝ) → (_ : ∀ n, (σ n : ℝ) = t n) → (_ : ∀ n, HEq (y n) (yG n)) →
       (_ : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (_ : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
+      (_ : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) →
       (_ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -402,7 +402,7 @@ theorem hcloseF_plus :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_finalSlab_lateHI_prefix.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_terminal_slab_late_hamilton_ivey_prefix.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -441,10 +441,10 @@ theorem hcloseF_plus :
     exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
-  have hUVG := ObservedHistory.hUVG_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2'
+  have hUVG := ObservedHistory.global_canonical_scalar_control_of_selection_with_variable_threshold (Ctime' := Ctime') (Cg := Cg) hC2'
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR hclosG
-  have hUVGF := ObservedHistory.hUVGF_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2' hfin
+  have hUVGF := ObservedHistory.terminal_slab_canonical_control_of_selection_with_variable_threshold (Ctime' := Ctime') (Cg := Cg) hC2' hfin
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF hclosGF
   have hbcad := ObservedHistory.boundedCurvatureAtDistance_of_sliceData_lastSlab hεcone hκ hphi (by linarith)
     hfin hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y
@@ -527,7 +527,7 @@ theorem hcloseF_plus :
       (qcan n) (Fin.last ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) :=
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => hslab' n i (Fin.castSucc_lt_last i))
-  have hHI' := fun n => (K n).hHI_prefixAt (Fin.last (K n).eventCount) (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (Fin.last (K n).eventCount) (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n)
     (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount),
@@ -536,7 +536,7 @@ theorem hcloseF_plus :
         1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi
   obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq d.volume_ge
-  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841 d
+  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_noncollapsedCanonicalHypotheses d
   have hC20 : 0 ≤ C2' := (zero_le_one.trans hC).trans hC2
   have hnc := hnc_window hfin hG htl σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop :=
@@ -557,7 +557,7 @@ theorem hcloseF_plus :
   have hGi : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n => by
     rw [hG n]
-    exact (K n).final_initial ((htl n).trans (htK n))
+    exact (K n).horizon_slab_initial_metric ((htl n).trans (htK n))
   have hanchor0 := RetainedCoreHistory.hanchor0_lateW
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount)) (G := G)
     (s := fun n => (K n).horizon) (y := yG) (ρ := ρnc) hεcone d.kappa_pos hphi
@@ -575,7 +575,7 @@ theorem hcloseF_plus :
     (records := fun n => (K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
     hpar hscale hbirthA' hθcap hpinch hslab hderG hqR' hnot' hT₀' hRt hanchor0
-    (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ d.kappa_pos (hseed_of_pre841 d hr₀
+    (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ d.kappa_pos (eventually_riemannianBall_volume_ge_of_parabolic_rm_control d hr₀
       hctrl')
     d.kappa_pos ρnc hradii hkappa hPhi hpinchK (Cs := Cg) (Cq := Cg) (qs := fun n => Cg * R n)
     (qd := fun n => Cg * R n) (fun _ => le_rfl) (fun _ => le_rfl) hwit hderivK hbcad hsel

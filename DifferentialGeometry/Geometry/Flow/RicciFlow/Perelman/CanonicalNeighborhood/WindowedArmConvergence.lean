@@ -21,9 +21,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
 
-private local instance inverseComparisonC1 : IsManifold I3 1 N :=
+private local instance inverseComparisonC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -34,18 +34,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
-  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold I3 ∞ (M i)]
+  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
   [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i s, s ∈ Ioo (-modelDepth (delta i)) 0 →
       parabolicTime (t i) ((S i).scalar (t i) (x i)) s ∈ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
@@ -145,18 +145,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
-  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold I3 ∞ (M i)]
+  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
   [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem WindowedModelWitness.exists_composed_original_arm_rays
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i s, s ∈ Ioo (-modelDepth (delta i)) 0 →
       parabolicTime (t i) ((S i).scalar (t i) (x i)) s ∈ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
@@ -176,7 +176,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
           ((S (phi i)).scalar (t (phi i)) (x (phi i))) (W (phi i)).scalar_pos 0)
           ((arms i 0).point (r / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i)))))
           ((arms i 1).point (r / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))))))) :
-    let Psi : ∀ i, PartialDiffeomorph I3 I3 L.M (M (phi i)) ∞ := fun i => partialDiffeomorphTransMixed
+    let Psi : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (M (phi i)) ∞ := fun i => partialDiffeomorphTransMixed
       (F.partialDiffeomorph i) (W (phi i)).embedding
     let Q := fun i => (S (phi i)).scalar (t (phi i)) (x (phi i))
     ∃ rays : Fin 2 × ℝ≥0 → L.M,
@@ -204,7 +204,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
   have hdist (y z : L.M) : metricDistance (L.S.base.metric 0) y z = dist y z := by
     exact (congrArg ENNReal.toReal (hrealizes y z)).trans
       (ENNReal.toReal_ofReal dist_nonneg)
-  let Psi : ∀ i, PartialDiffeomorph I3 I3 L.M (M (phi i)) ∞ := fun i => partialDiffeomorphTransMixed
+  let Psi : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (M (phi i)) ∞ := fun i => partialDiffeomorphTransMixed
     (F.partialDiffeomorph i) (W (phi i)).embedding
   let Q := fun i => (S (phi i)).scalar (t (phi i)) (x (phi i))
   let g := fun i => rescaledMetric (S (phi i)) (t (phi i)) (Q i) (W (phi i)).scalar_pos 0

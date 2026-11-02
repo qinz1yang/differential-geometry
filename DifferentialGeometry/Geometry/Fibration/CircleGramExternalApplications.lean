@@ -39,7 +39,7 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.gram_explicit
         (ContinuousLinearMap.adjoint
           (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x)) -
       ContinuousLinearMap.id ℝ ℝ²‖ ≤ 2 * (γ + β 2) + (γ + β 2) ^ 2 :=
-  Collapse.gram_explicit P.toLocalChartPackets hβ hd hj hx
+  Collapse.gram_explicit P.toLocalChartAtlas hβ hd hj hx
 
 theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.gram_external
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
@@ -52,7 +52,7 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.gram_external
         (ContinuousLinearMap.adjoint
           (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x)) -
       ContinuousLinearMap.id ℝ ℝ²‖ < γT / 4 :=
-  Collapse.gram_external P.toLocalChartPackets hγT hγT1 hγ hβ hβT hj hx
+  Collapse.gram_external P.toLocalChartAtlas hγT hγT1 hγ hβ hβT hj hx
 
 theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.gram_right_inverse
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
@@ -65,6 +65,6 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.gram_right_inverse
     ∃ R : ℝ² →L[ℝ] TangentSpace 𝓘(ℝ, E3) x,
       (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x).comp R =
         ContinuousLinearMap.id ℝ ℝ² ∧ ‖R‖ ≤ 1 / (1 - (γ + β 2)) ∧ ‖R‖ < 2 :=
-  Collapse.gram_right_inverse P.toLocalChartPackets hβ hd hj hx
+  Collapse.gram_right_inverse P.toLocalChartAtlas hβ hd hj hx
 
 end DifferentialGeometry.Geometry.Collapse

@@ -203,7 +203,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace :
       have hk' : H.time (Fin.last H.eventCount) < t' := hk ▸ hkv
       have hb := hB H p₀ δbound ρbound records hfam hδb hRp hmp hζp qcan a₀ τ hqcan hτΘ.le hHI
         hlow (Fin.last H.eventCount) H.horizon
-        ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl) (H.final_initial hlt) hder t' hk'
+        ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl) (H.horizon_slab_initial_metric hlt) hder t' hk'
         (ht't.trans_le t.2.2) hdbb j hji (A.point (Fin.last H.eventCount) hji hit)
         (A.restrictLast hji hit) b x hmark hage' hxD hbirth haq
       rw [hτeq] at hb

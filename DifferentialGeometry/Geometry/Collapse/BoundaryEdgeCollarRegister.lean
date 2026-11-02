@@ -35,8 +35,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
   {D : BoundaryEarlyData} {Tb : BoundaryStaticThresholds D}
 
-theorem LocalPacketsOnBFRZ.edge_b_collar_two_stratum (R : BoundaryStaticRegister D Tb)
-    (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
+theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.edge_b_collar_two_stratum (R : BoundaryStaticRegister D Tb)
+    (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
       R.later.circle.βc Lmax τ R.later.circle.γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hβ : β 2 = R.later.excl.β₂) {j : X} (hj : j ∈ F.edgeB.centres) {x : X}
     (hx : dist x j < 100 * R.later.excl.Δ * ρ j)
@@ -58,8 +58,8 @@ theorem LocalPacketsOnBFRZ.edge_b_collar_two_stratum (R : BoundaryStaticRegister
   rw [← hβ] at h3 hβ2
   exact F.edgeB_collar_twoStratum h3 hβ2 hj hx hη hF1 hF2
 
-theorem LocalPacketsOnBFRZ.edge_b_collar_covered_by_circle (R : BoundaryStaticRegister D Tb)
-    (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
+theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.edge_b_collar_covered_by_circle (R : BoundaryStaticRegister D Tb)
+    (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
       R.later.circle.βc Lmax τ R.later.circle.γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hβ : β 2 = R.later.excl.β₂) {j : X} (hj : j ∈ F.edgeB.centres) {x : X}
     (hx : dist x j < 100 * R.later.excl.Δ * ρ j)
@@ -85,8 +85,8 @@ theorem LocalPacketsOnBFRZ.edge_b_collar_covered_by_circle (R : BoundaryStaticRe
   rw [← hβ] at h3 hβ2
   exact F.edgeB_collar_coveredByCircle h3 hβ2 hγ hj hx hη hF1 hF2
 
-theorem LocalPacketsOnBFRZ.edge_b_band_covered_by_circle (R : BoundaryStaticRegister D Tb)
-    (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
+theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.edge_b_band_covered_by_circle (R : BoundaryStaticRegister D Tb)
+    (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
       R.later.circle.βc Lmax τ R.later.circle.γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hβ : β 2 = R.later.excl.β₂) {h : ℝ} (hh : h ≤ 1 / 1000) {j : X}
     (hj : j ∈ F.edgeB.centres) {x : X} (hx : dist x j < 100 * R.later.excl.Δ * ρ j)
@@ -110,8 +110,8 @@ theorem LocalPacketsOnBFRZ.edge_b_band_covered_by_circle (R : BoundaryStaticRegi
        ‖c.coord x‖ < 2 * (1 + R.later.circle.γ)) ∧ F.circle.cutoff a x = 1 := by
   obtain ⟨h3, hβ2, hγ, hΔ⟩ := R.collar_side_conditions
   rw [← hβ] at h3 hβ2
-  exact ⟨F.edgeB_edp06Band_twoStratum h3 hβ2 hΔ hh hj hx hη ht,
-    F.edgeB_edp06Band_coveredByCircle h3 hβ2 hγ hΔ hh hj hx hη ht⟩
+  exact ⟨F.edgeB_collar_band_twoStratum h3 hβ2 hΔ hh hj hx hη ht,
+    F.edgeB_collar_band_coveredByCircle h3 hβ2 hγ hΔ hh hj hx hη ht⟩
 
 theorem exists_boundary_static_register_edge_b_collar (D : BoundaryEarlyData)
     (Tb : BoundaryStaticThresholds D) :
@@ -122,7 +122,7 @@ theorem exists_boundary_static_register_edge_b_collar (D : BoundaryEarlyData)
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc Lmax τ δ εr e T V vs ζ Λz : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
         (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3)
-        (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
+        (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
           R.later.circle.βc Lmax τ R.later.circle.γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM),
         β 2 = R.later.excl.β₂ → ∀ j (hj : j ∈ F.edgeB.centres), j ∈ Ue₁ ∧
           ∀ x, dist x j < 100 * R.later.excl.Δ * ρ j → x ∈ U₁ ∧

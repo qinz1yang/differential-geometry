@@ -63,7 +63,7 @@ theorem MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveOrRo
 open Set in
 theorem isPoincareStandard_of_ball_cap_cover
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {K : Set M.Carrier} (B : PartialDiffeomorph I3 I3 ThreeSpace M.Carrier ∞)
+    {K : Set M.Carrier} (B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M.Carrier ∞)
     (hB : Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source)
     (cap : CapCore K)
     (hcover : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪ K = univ) :

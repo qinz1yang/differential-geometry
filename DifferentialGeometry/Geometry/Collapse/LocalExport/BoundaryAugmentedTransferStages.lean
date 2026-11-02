@@ -35,12 +35,12 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 theorem sgpGraphBound_pos : 0 < sgpGraphBound := by
   have hV : ∀ K r : ℝ, K < 0 → 0 < r → 0 < VolumeComparison.modelVolume K 3 r := fun K r hK hr =>
     VolumeComparison.modelVolume_pos (by norm_num) hr ⟨hr.le, fun h => absurd h (not_lt.mpr hK.le)⟩
-  have hs : 0 < egp02SlimCount := by
-    unfold egp02SlimCount
+  have hs : 0 < slimChartCountBound := by
+    unfold slimChartCountBound
     exact div_pos (hV _ _ (by norm_num) (by norm_num)) (hV _ _ (by norm_num) (by norm_num))
   have h1 : 0 < max sgpProfileBound zeroProfileBound + 1 := by
     linarith [le_max_left sgpProfileBound zeroProfileBound, sgpProfileBound_spec.1]
-  have h2 : 0 < egp02SlimCount + 2 := by linarith
+  have h2 : 0 < slimChartCountBound + 2 := by linarith
   rw [sgpGraphBound]
   exact mul_pos (mul_pos (by norm_num) h2) h1
 
@@ -299,7 +299,7 @@ theorem exists_boundaryEdgeSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
         (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) = x →
         (dist q (ref ⟨x, hx⟩) < 100 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.edgeEta (ref ⟨x, hx⟩) q| ≤ 8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧ dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
           S.edgeEta (ref ⟨x, hx⟩) q = S.edgeEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
-      (∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+      (∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
         (∀ x ∈ (actualSlots S).stageCloudEnlarged 1,
           (actualSlots S).stageProj 1 (S.boundaryOriginalMap (sel x).val) = x) →
         ∀ L' : ℝ, 0 ≤ L' → L' * (5 / 4 * sg) ≤ 1 / 5 →
@@ -456,7 +456,7 @@ theorem exists_boundarySlimSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
         (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = x →
         (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.slimEta (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧ dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
           S.slimEta (ref ⟨x, hx⟩) q = S.slimEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
-      (∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+      (∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
         (∀ x ∈ (actualSlots S).stageCloudEnlarged 2,
           (actualSlots S).stageProj 2 (S.boundaryOriginalMap (sel x).val) = x) →
         ∀ L' : ℝ, 0 ≤ L' → L' * (5 / 4 * sg) ≤ 1 / 5 →

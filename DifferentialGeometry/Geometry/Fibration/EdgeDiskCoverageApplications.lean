@@ -254,7 +254,7 @@ theorem initial_fibre
     exact (L.edge_enclosure hΔ0 hμ hτ hlam hj (by norm_num) (by norm_num) hp.1 h41.2.1
       h41.2.2).2 (by norm_num)
 
-theorem initial_fibre_staged (P : C14Pre)
+theorem initial_fibre_staged (P : LocalChartFamilyParameters)
     (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ P.Λ β P.Δ σs K P.σc P.μ P.b s b' s' ε P.γc P.βc
       Lmax P.τ γ δ εr e T V vs ζ Λz)
     {j : X} (hj : j ∈ L.edge.centres) {a : ℝ} (ha : |a| < 4 * P.Δ) :
@@ -270,7 +270,7 @@ theorem initial_fibre_staged (P : C14Pre)
       {p | p ∈ ball j (100 * P.Δ * ρ j) ∧ |η p| ≤ 41 / 10 * P.Δ ∧ t p ≤ 41 / 10 * P.Δ} ⊆
         interior Q ∧ Fa ⊆ interior Q) ∧
     Nonempty (Fa ≃ₜ ClosedCell 2) ∧ IsCompact Fa ∧ IsConnected Fa := by
-  obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, -, -, -⟩ := preSplit_parameter_bounds P.toC14PreSplit
+  obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, -, -, -⟩ := preSplit_parameter_bounds P.toLocalChartFamilySplitParameters
   exact initial_fibre L hΔ hμ hτ hlam hσc hb hj ha
 
 end DifferentialGeometry.Geometry.Collapse

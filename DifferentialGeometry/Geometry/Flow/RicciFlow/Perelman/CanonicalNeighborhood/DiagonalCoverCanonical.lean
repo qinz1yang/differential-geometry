@@ -24,22 +24,22 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private theorem cap_tube_eq_of_heq
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {eps : ℝ} {p : M} {t : ℝ}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {p : M} {t : ℝ}
     {U V : Set M} (hUV : U = V) {a : LocalCap S eps p t U} {b : LocalCap S eps p t V} (h : HEq a b) : a.tube = b.tube := by
   cases hUV
   rw [eq_of_heq h]
 
 private theorem cap_tube_map_eq_of_heq
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {eps : ℝ} {p : M} {t : ℝ}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {p : M} {t : ℝ}
     {U V : Set M} (hUV : U = V) {a : LocalCap S eps p t U} {b : LocalCap S eps p t V}
     (h : HEq a b) : a.tubeMap = b.tubeMap := by
   cases hUV
   rw [eq_of_heq h]
 
 theorem exists_canonicalWitness_with_neck_tube_of_diagonal_cylinder_cover
-    (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (cover : ShrinkingCylinderCover P) (hdiagonal : cover.DiagonalModel)
     (hscalar : PointedFlowScalarAtBase P 1) {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (H : ℝ) :
@@ -97,7 +97,7 @@ theorem exists_canonicalWitness_with_neck_tube_of_diagonal_cylinder_cover
   exact hpbase ▸ hresult
 
 theorem exists_canonicalWitness_of_diagonal_cylinder_cover
-    (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (cover : ShrinkingCylinderCover P) (hdiagonal : cover.DiagonalModel)
     (hscalar : PointedFlowScalarAtBase P 1) {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (H : ℝ) :

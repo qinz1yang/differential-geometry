@@ -30,14 +30,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_diagonal_basepoint_canonical_transport_with_compact_exterior
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -85,7 +85,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_compact_exterior
                   Nonempty (SmoothSideClosure (Phi.map i '' U)ᶜ (frontier (Phi.map i '' U))) ∧
                   range (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) =
                     frontier (Phi.map i '' U) ∧
-                  Manifold.IsSmoothEmbedding I2 I3 ∞
+                  Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
                     (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) := by
   let _ : ConnectedSpace F.M := hF.connected
   obtain ⟨p, hpbase, L, r, C, rsource, Csource, hL, hpL, hr, hC, hrs, hrsC, hCs,
@@ -104,7 +104,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_compact_exterior
   have hrange : range (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) =
       frontier (Phi.map i '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1))))) := by
     simpa only [hboundary] using cap'.range_outer_boundary_eq
-  have hemb : Manifold.IsSmoothEmbedding I2 I3 ∞
+  have hemb : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
       (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) := by
     simpa only [hboundary] using cap'.outer_boundary_isSmoothEmbedding
   have hexterior := cap'.complementary_region
@@ -142,14 +142,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_diagonal_basepoint_canonical_transport_with_exterior_ball
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -197,9 +197,9 @@ theorem exists_diagonal_basepoint_canonical_transport_with_exterior_ball
                   Nonempty (SmoothSideClosure (Phi.map i '' U)ᶜ (frontier (Phi.map i '' U))) ∧
                   range (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) =
                     frontier (Phi.map i '' U) ∧
-                  Manifold.IsSmoothEmbedding I2 I3 ∞
+                  Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
                     (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) ∧
-                  ∃ G : PartialDiffeomorph I3 I3 ThreeSpace F.M ∞,
+                  ∃ G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace F.M ∞,
                     Metric.closedBall (0 : ThreeSpace) 1 ⊆ G.source ∧
                     G '' Metric.ball (0 : ThreeSpace) 1 = (Phi.map i '' U)ᶜ ∧
                     G '' Metric.closedBall (0 : ThreeSpace) 1 = closure (Phi.map i '' U)ᶜ ∧
@@ -255,14 +255,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentation
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := I3) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -310,14 +310,14 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
                   Nonempty (SmoothSideClosure (Phi.map i '' U)ᶜ (frontier (Phi.map i '' U))) ∧
                   range (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) =
                     frontier (Phi.map i '' U) ∧
-                  Manifold.IsSmoothEmbedding I2 I3 ∞
+                  Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
                     (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) ∧
-                  ∃ G : PartialDiffeomorph I3 I3 ThreeSpace F.M ∞,
+                  ∃ G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace F.M ∞,
                     Metric.closedBall (0 : ThreeSpace) 1 ⊆ G.source ∧
                     G '' Metric.ball (0 : ThreeSpace) 1 = (Phi.map i '' U)ᶜ ∧
                     G '' Metric.closedBall (0 : ThreeSpace) 1 = closure (Phi.map i '' U)ᶜ ∧
                     G '' Metric.sphere (0 : ThreeSpace) 1 = frontier (Phi.map i '' U) ∧
-                    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮I3, I3⟯ F.M,
+                    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ F.M,
                       (∀ z : Cylinder, z ∈ univ ×ˢ Icc (-(L + 1)) (L + 1) →
                         e (Geometry.cylinderDiagonalQuotientDiffeomorph (cylinderDiagonalQuotientMap z)).val =
                           Phi.map i (d (cylinderDiagonalQuotientMap z))) ∧
@@ -326,7 +326,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
                           (cylinderDiagonalQuotientMap (z.1, L + z.2))).val = cap'.tubeMap z) ∧
                       ∃ pr : ProjectivePresentation F.M,
                         (∀ a : Sphere 3, pr.quotient a = e (realProjectiveSpaceQuotientMap a)) ∧
-                        ∃ D : ThreeSpace ≃ₘ⟮I3, I3⟯ ThreeSpace,
+                        ∃ D : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace,
                           D '' Metric.closedBall (0 : ThreeSpace) 1 = Metric.closedBall (0 : ThreeSpace) 1 ∧
                           (∀ z ∈ Metric.closedBall (0 : ThreeSpace) 1,
                             e (realProjectiveThreeAffineBallMap (L + 1) z) = G (D z)) := by

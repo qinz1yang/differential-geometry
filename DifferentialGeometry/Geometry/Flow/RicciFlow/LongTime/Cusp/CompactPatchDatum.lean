@@ -22,7 +22,7 @@ def restrictDom {F L F' L' : Fin (H.eventCount + 1)} (hFL : F ≤ L) (hFL' : F' 
   ⟨fun w => ⟨H.backwardSurvivorMap F L hFL L' (hF.trans hFL') hL w,
       ⟨((Classical.choice w.property).restrictLast (hF.trans hFL') hL).restrictFirst hF hFL'⟩⟩,
     Continuous.subtype_mk
-      (survivorCM H F L hFL L' (hF.trans hFL') hL).continuous _⟩
+      (backwardSurvivorContinuousMap H F L hFL L' (hF.trans hFL') hL).continuous _⟩
 
 theorem survivorMap_restrictDom {F L F' L' : Fin (H.eventCount + 1)} (hFL : F ≤ L)
     (hFL' : F' ≤ L') (hF : F ≤ F') (hL : L' ≤ L) (j : Fin (H.eventCount + 1)) (hj : F' ≤ j)

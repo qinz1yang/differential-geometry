@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem RetainedCoreHistory.tested_kappaGF_window (K : RetainedCoreHistory.{u})
+theorem RetainedCoreHistory.kappa_noncollapsed_on_window (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
     (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
@@ -78,7 +78,7 @@ theorem RetainedCoreHistory.tested_kappaGF_window (K : RetainedCoreHistory.{u})
   rw [hpt, ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem ObservedHistory.hnc_window_sameStageGF {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
+theorem ObservedHistory.noncollapsed_on_window_of_same_stage {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
     (htK : ∀ n, t n < (K n).horizon)
@@ -117,7 +117,7 @@ theorem ObservedHistory.hnc_window_sameStageGF {K : ℕ → RetainedCoreHistory.
         let Bh := ((K n).prefixAt (Fin.last (K n).eventCount)).extendHorizon T
           ((K n).prefixAt_time_last _ ▸ hT.le)
           ((G n).closedPrefix T hT hTs)
-          (by rw [hG n]; exact (K n).final_initial ((htl n).trans (htK n)))
+          (by rw [hG n]; exact (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (Fin.last (K n).eventCount)).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩
@@ -137,7 +137,7 @@ theorem ObservedHistory.hnc_window_sameStageGF {K : ℕ → RetainedCoreHistory.
   filter_upwards [hkappa (max Rad 1) (max B 1) (by positivity) (by positivity)] with n hn
   have hfin : (K n).time (Fin.last (K n).eventCount) < (K n).horizon := (htl n).trans (htK n)
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
-  have hsingle := (K n).tested_kappaGF_window hfin (G n) (hG n) (htl n) (σ n) (hσ n)
+  have hsingle := (K n).kappa_noncollapsed_on_window hfin (G n) (hG n) (htl n) (σ n) (hσ n)
     (y n) (yG n) (hyG n) (Rad := max Rad 1 / Real.sqrt (R n)) (θ := max B 1 / R n)
     (qg := Cg * R n) (cg := 1 / (2 * max (Ctime' : ℝ) 1)) hκ.le hn
   have hU : ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
@@ -171,7 +171,7 @@ theorem ObservedHistory.hnc_window_sameStageGF {K : ℕ → RetainedCoreHistory.
   intro Bh tm z hz hg
   exact hbridge T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-theorem ObservedHistory.hnc_window_of_freshGF {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
+theorem ObservedHistory.noncollapsed_on_window_of_fresh_data {K : ℕ → RetainedCoreHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0} (hCg0 : 0 ≤ Cg)
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
     (htK : ∀ n, t n < (K n).horizon)
@@ -235,7 +235,7 @@ theorem ObservedHistory.hnc_window_of_freshGF {K : ℕ → RetainedCoreHistory.{
         let Bh := ((K n).prefixAt (Fin.last (K n).eventCount)).extendHorizon T
           ((K n).prefixAt_time_last _ ▸ hT.le)
           ((G n).closedPrefix T hT hTs)
-          (by rw [hG n]; exact (K n).final_initial ((htl n).trans (htK n)))
+          (by rw [hG n]; exact (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (Fin.last (K n).eventCount)).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩
@@ -256,9 +256,9 @@ theorem ObservedHistory.hnc_window_of_freshGF {K : ℕ → RetainedCoreHistory.{
       Real.tendsto_sqrt_atTop.comp hRlim
     refine (hs.const_mul_atTop (by positivity : (0 : ℝ) < r / 200)).congr fun n => ?_
     rw [hRn n]
-  · exact hnc_window_sameStageGF hCg0 htl htK G hG σ hσ y yG hyG R hRpos hRn hκ
+  · exact noncollapsed_on_window_of_same_stage hCg0 htl htK G hG σ hσ y yG hyG R hRpos hRn hκ
       (fun _ => r / 200)
-      (hkappaSG_of_fresh hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
+      (parabolic_volume_lower_bound_of_fresh_kappa_seed_window hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

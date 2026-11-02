@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryProducerThresholds
+import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPieces
 
 set_option autoImplicit false
@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 theorem register_thresholds {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ b₀ μ₀ Λ₀ : ℝ, 0 < b₀ ∧ 0 < μ₀ ∧ 0 < Λ₀ ∧
-      (∀ b, b < b₀ → b < 1 / 1000000 ∧ b ≤ bcf02Eta Δ ∧ 3 * b ≤ bcf02Sigma Δ ∧
+      (∀ b, b < b₀ → b < 1 / 1000000 ∧ b ≤ edgeReplacementCutoff Δ ∧ 3 * b ≤ edgeReplacementScale Δ ∧
         b * (2 * (20 * Δ + 1)) ≤ 1) ∧
       (∀ μ, μ < μ₀ → μ ≤ 1 / 10 ^ 8 ∧ μ * Δ < 1 / 10000) ∧
       (∀ Λ, Λ < Λ₀ → 1000000 * Δ * Λ < 1 / 100000) ∧
@@ -19,13 +19,13 @@ theorem register_thresholds {Δ : ℝ} (hΔ : 2 ≤ Δ) :
   obtain ⟨hσ, -, hη, -⟩ := constants_spec hΔ
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hH : 0 < 2 * (20 * Δ + 1) := by positivity
-  set b₀ := min (min (1 / 10 ^ 7) (bcf02Eta Δ)) (min (bcf02Sigma Δ / 3)
+  set b₀ := min (min (1 / 10 ^ 7) (edgeReplacementCutoff Δ)) (min (edgeReplacementScale Δ / 3)
     (1 / (2 * (20 * Δ + 1)))) with hb₀
   set μ₀ := min (1 / 10 ^ 8) (1 / (10000 * Δ)) with hμ₀
   set Λ₀ := 1 / (100000000000 * Δ) with hΛ₀
   have hb₀1 : b₀ ≤ 1 / 10 ^ 7 := (min_le_left _ _).trans (min_le_left _ _)
-  have hb₀2 : b₀ ≤ bcf02Eta Δ := (min_le_left _ _).trans (min_le_right _ _)
-  have hb₀3 : b₀ ≤ bcf02Sigma Δ / 3 := (min_le_right _ _).trans (min_le_left _ _)
+  have hb₀2 : b₀ ≤ edgeReplacementCutoff Δ := (min_le_left _ _).trans (min_le_right _ _)
+  have hb₀3 : b₀ ≤ edgeReplacementScale Δ / 3 := (min_le_right _ _).trans (min_le_left _ _)
   have hb₀4 : b₀ ≤ 1 / (2 * (20 * Δ + 1)) := (min_le_right _ _).trans (min_le_right _ _)
   have hb₀pos : 0 < b₀ :=
     lt_min (lt_min (by norm_num) hη) (lt_min (div_pos hσ (by norm_num)) (by positivity))
@@ -58,8 +58,8 @@ theorem register_example {Δ : ℝ} (hΔ : 2 ≤ Δ) :
       0 < Λ ∧ 0 < μ ∧ 0 < τ ∧ 0 < σc ∧ 0 < σs ∧ 0 < b ∧ 0 < s ∧ 0 < β₂ ∧ 0 < Lmax ∧
       0 ≤ Λ ∧ μ ≤ 1 / 10 ^ 8 ∧ τ ≤ 1 / 10 ^ 8 ∧ σc ≤ 1 / 1000 ∧ 1140 * Δ ≤ 35 * (n : ℝ) ∧
       1000 * Δ ≤ T ∧ 0 ≤ σs ∧ σs ≤ 1 / 100 ∧ b < 1 / 1000000 ∧ s < 1 / 1000000 ∧
-      β₂ < 1 / 1000000 ∧ (bcf02Sigma Δ)⁻¹ ≤ Lmax ∧ b ≤ bcf02Eta Δ ∧
-      3 * b ≤ bcf02Sigma Δ ∧ b * (2 * (20 * Δ + 1)) ≤ 1 ∧
+      β₂ < 1 / 1000000 ∧ (edgeReplacementScale Δ)⁻¹ ≤ Lmax ∧ b ≤ edgeReplacementCutoff Δ ∧
+      3 * b ≤ edgeReplacementScale Δ ∧ b * (2 * (20 * Δ + 1)) ≤ 1 ∧
       1000000 * Δ * Λ < 1 / 100000 ∧ μ * Δ < 1 / 10000 := by
   obtain ⟨hσ, -, -, -⟩ := constants_spec hΔ
   obtain ⟨b₀, μ₀, Λ₀, hb₀, hμ₀, hΛ₀, hb, hμ, hΛ, n₀, hn⟩ :=
@@ -67,12 +67,12 @@ theorem register_example {Δ : ℝ} (hΔ : 2 ≤ Δ) :
   obtain ⟨hb1, hb2, hb3, hb4⟩ := hb (b₀ / 2) (by linarith only [hb₀])
   obtain ⟨hμ1, hμ2⟩ := hμ (μ₀ / 2) (by linarith only [hμ₀])
   refine ⟨Λ₀ / 2, μ₀ / 2, 1 / 10 ^ 9, 1 / 2000, 1 / 200, b₀ / 2, 1 / 10 ^ 7, 1 / 10 ^ 7,
-    1000 * Δ, (bcf02Sigma Δ)⁻¹, n₀, by positivity, by positivity, by norm_num, by norm_num,
+    1000 * Δ, (edgeReplacementScale Δ)⁻¹, n₀, by positivity, by positivity, by norm_num, by norm_num,
     by norm_num, by positivity, by norm_num, by norm_num, inv_pos.mpr hσ, by positivity, hμ1,
     by norm_num, by norm_num, hn n₀ le_rfl, le_rfl, by norm_num, by norm_num, hb1, by norm_num,
     by norm_num, le_rfl, hb2, hb3, hb4, hΛ (Λ₀ / 2) (by linarith only [hΛ₀]), hμ2⟩
 
-theorem register_given {Θ : BoundaryProducerThresholds}
+theorem register_given {Θ : BoundaryParameterThresholds}
     (E : BoundaryEarlyOver Θ) :
     2 ≤ E.Δ ∧ 0 ≤ E.Λ ∧ E.μ ≤ 1 / 10 ^ 8 ∧ E.τ ≤ 1 / 10 ^ 8 ∧ 0 ≤ E.σs ∧ E.σs ≤ 1 / 100 ∧
       E.b < 1 / 1000000 ∧ E.b * (2 * (20 * E.Δ + 1)) ≤ 1 ∧ E.s < 1 / 1000000 ∧

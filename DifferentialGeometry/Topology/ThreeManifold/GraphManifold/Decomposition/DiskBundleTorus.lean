@@ -4,7 +4,7 @@ import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-import DifferentialGeometry.Topology.Manifold.AddCircle.CircleSimpHGI
+import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 
 set_option autoImplicit false
 

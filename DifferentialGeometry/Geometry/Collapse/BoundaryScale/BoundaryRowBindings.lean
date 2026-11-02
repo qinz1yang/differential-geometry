@@ -52,7 +52,7 @@ theorem collar_pinching_and_volume_bounds :
         riemannianEDistOf (B.collar i).cusp.torusMetric x y ≤ ENNReal.ofReal (2 * δ)) ∧
       ∀ i : Fin B.count, (Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
         (B.collar i).cusp.torusMetric univ).toReal ≤ 4 * Real.pi * δ ^ 2 := by
-  obtain ⟨δG, hδG, hG⟩ := G_consumer_clauses.{u}
+  obtain ⟨δG, hδG, hG⟩ := boundary_curvature_and_volume_bounds.{u}
   obtain ⟨δ₁, hδ₁, hpin⟩ := cusp_sectional_pinching.{u}
   refine ⟨min (min δG δ₁) (1 / 100), lt_min (lt_min hδG hδ₁) (by norm_num), ?_⟩
   intro W g K δ hK hδ0 hδ B
@@ -88,7 +88,7 @@ theorem standing_inequality_and_derivative_bounds :
           ∀ k ≤ K, ∀ q ∈ riemannianBallOf g p (C * firstVolumeScale g p w),
             curvatureDerivativeNorm g k q ≤
               boundaryDerivativeConstant A K C w * (firstVolumeScale g p w ^ (k + 2))⁻¹ := by
-  obtain ⟨δG, hδG, hG⟩ := G_consumer_clauses.{u}
+  obtain ⟨δG, hδG, hG⟩ := boundary_curvature_and_volume_bounds.{u}
   refine ⟨δG, hδG, ?_⟩
   intro W g K δ hK hδ0 hδ B hcoll A hderiv n hn hδn p
   have hstand := ofReal_two_mul_firstVolumeScale_lt_curvatureRadius_of_boundary_data W g hn hδ0
@@ -173,7 +173,7 @@ theorem clauses_of_scale :
           ∀ b : ℝ, b ≤ n / 2 →
             riemannianBallOf g p (b * ρ p) ⊆ W.model.interior W.Carrier) := by
   obtain ⟨δS, hδS, h4⟩ := standing_inequality_and_derivative_bounds.{u}
-  obtain ⟨δG, hδG, hG⟩ := G_consumer_clauses.{u}
+  obtain ⟨δG, hδG, hG⟩ := boundary_curvature_and_volume_bounds.{u}
   refine ⟨min δS δG, lt_min hδS hδG, ?_⟩
   intro W _ g K δ hK hδ0 hδ B hcoll A hderiv hA n w' hn hδn hwn hwc ρ hρ hρu p
   have hnpos : 0 < n := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3) hn
@@ -250,7 +250,7 @@ theorem exists_smooth_firstVolumeScale_between_and_normalizedCenterMetric_bounds
               n / 2 < (distanceToBoundary W g p).toReal / ρ p ∧
               ∀ b : ℝ, b ≤ n / 2 →
                 riemannianBallOf g p (b * ρ p) ⊆ W.model.interior W.Carrier) := by
-  obtain ⟨δH, hδH, hH⟩ := H_bsa05.{u}
+  obtain ⟨δH, hδH, hH⟩ := exists_smooth_scale_with_small_collar_values.{u}
   obtain ⟨δC, hδC, hC⟩ := clauses_of_scale.{u}
   refine ⟨min δH δC, lt_min hδH hδC, ?_⟩
   intro W _ g K δ hK hδ0 hδ B hcoll A hderiv hA Λ w n hΛ hw hwc hn h2S hnw hδn hδa
@@ -327,7 +327,7 @@ theorem row_eventually :
     ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _))) (B n)
     (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos fun p => (hbd p).2
 
-theorem bcp05a_zeroBall_small_of_scale :
+theorem zeroBall_bounds_of_scale :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
       (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,
       boundaryVolumeCollapsed W g δ →
@@ -337,7 +337,7 @@ theorem bcp05a_zeroBall_small_of_scale :
       ∀ (z : W.Carrier) {R₀ V : ℝ}, (B.collar i).toFun q ∈ riemannianBallOf g z R₀ →
         R₀ ≤ V * ρ z → V < n →
         curvatureRadius g z < 3 ∧ ρ z < 3 / n ∧ R₀ < 3 * V / n := by
-  obtain ⟨δG, hδG, hG⟩ := G_consumer_clauses.{u}
+  obtain ⟨δG, hδG, hG⟩ := boundary_curvature_and_volume_bounds.{u}
   obtain ⟨δ₁, hδ₁, hpin⟩ := cusp_sectional_pinching.{u}
   refine ⟨min δG δ₁, lt_min hδG hδ₁, ?_⟩
   intro W g K δ hK hδ0 hδ B hcoll n w' hn hδn hwn ρ hρ hρu i q hq z R₀ V hx hR₀ hVn

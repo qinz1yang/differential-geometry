@@ -85,7 +85,7 @@ section Packet
 
 variable {ι : Type*}
 
-theorem packet_opposite_inner
+theorem inner_lt_neg_cos_of_pairedAngleComparison_opposite
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (o : M) {R δ : ℝ} {W : Set M} {a b : ι → M}
     (hpacket : PairedAngleComparison δ W a b) (hδ : δ ≤ Real.pi)
@@ -106,7 +106,7 @@ theorem packet_opposite_inner
   rw [Real.cos_pi_sub] at hc
   linarith
 
-theorem packet_cross_inner
+theorem inner_lt_sin_of_pairedAngleComparison_cross
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (o : M) {R δ : ℝ} {W : Set M} {a b : ι → M}
     (hpacket : PairedAngleComparison δ W a b) (hδ : δ ≤ Real.pi / 2)

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84CapExclude
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarExclusion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype

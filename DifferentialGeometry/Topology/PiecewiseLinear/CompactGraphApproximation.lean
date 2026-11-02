@@ -150,7 +150,7 @@ theorem ncard_neighborSet_restrict_section34CompactGraphSkeleton_ne_one
   omega
 
 open Classical in
-theorem exists_compactGraphApproximation (h331 : Moise331OnTube) {C V : Set E3}
+theorem exists_compactGraphApproximation (h331 : PLTubeApproximationExtension) {C V : Set E3}
     {h : E3 → E3} (hC : IsPLBall 3 C) (hV : IsOpen V) (hCV : C ⊆ V)
     (hh : Topology.IsEmbedding (V.domRestrict h)) {δ : ℝ} (hδ : 0 < δ) :
     ∃ M : Geometry.SimplicialComplex ℝ E3, M.faces.Finite ∧

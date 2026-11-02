@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixCoarseContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalSlabContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKernelContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
@@ -30,8 +30,8 @@ open DifferentialGeometry.RicciFlow.LongTime (epsW)
 namespace ObservedHistory
 
 theorem hrestP_of_jointPrefix_bad_coarse_gate_locC :
-    KernelExpCT.{u} →
-    KernelDecCT.{u} →
+    KernelBodyWithLastSlab.{u} →
+    KernelBodyWithLastSlabDecoupled.{u} →
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ (2 : ℕ)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), 0 < ζ C n ∧ ζ C n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -981,7 +981,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_locC :
     (hlocH_of_transfers F (P := P) (g := g) (ε := ε) (C1 := C1) (C2 := C2)
       (Ctime := Ctime) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) hε hsmall
       (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-      (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hL1 hL2)
+      (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))

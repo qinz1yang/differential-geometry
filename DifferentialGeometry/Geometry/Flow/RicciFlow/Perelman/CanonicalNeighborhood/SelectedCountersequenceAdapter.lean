@@ -22,9 +22,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 section ClosedSources
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-structure ClosedModelHypotheses (S : SolutionOn (I := I3) (M := M) D)
+structure ClosedModelHypotheses (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop where
   isSolution : IsSolutionOn S
   complete : ∀ s ∈ D.carrier, RiemannianMetricComplete (S.base.metric s)
@@ -35,9 +35,9 @@ structure ClosedModelHypotheses (S : SolutionOn (I := I3) (M := M) D)
 
 def ModelRadiusWorksClosed (eps kappa sigma : ℝ) (Phi : ℝ → ℝ) (r : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
     (o : TangentOrientationSection M) (T : ℝ) (hT : 1 ≤ T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closed 0 T (by linarith))),
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closed 0 T (by linarith))),
     ClosedModelHypotheses S kappa sigma Phi → ∀ x t, t ∈ Set.Icc 1 T →
       r⁻¹ ^ 2 ≤ S.scalar t x → OrientedWitness S o eps kappa x t
 
@@ -50,13 +50,13 @@ structure SelectedCountersequence (eps kappa sigma : ℝ) (Phi : ℝ → ℝ)
 section Upstream
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem scalar_timeRestrict (S : SolutionOn (I := I3) (M := M) D) (D' : RealTimeInterval) :
+theorem scalar_timeRestrict (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (D' : RealTimeInterval) :
     (S.timeRestrict D').scalar = S.scalar := rfl
 
-def WindowedModelWitness.timeRestrict {S : SolutionOn (I := I3) (M := M) D}
+def WindowedModelWitness.timeRestrict {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t)
     (D' : RealTimeInterval) (htime : t ∈ D'.carrier)
     (hwindow : Set.Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D'.carrier) :
@@ -75,7 +75,7 @@ def WindowedModelWitness.timeRestrict {S : SolutionOn (I := I3) (M := M) D}
   comparison := W.comparison
   source_capture := W.source_capture
 
-def WindowedModelWitness.ofTimeRestrict {S : SolutionOn (I := I3) (M := M) D}
+def WindowedModelWitness.ofTimeRestrict {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {eps kappa : ℝ} {x : M} {t : ℝ} {D' : RealTimeInterval}
     (W : WindowedModelWitness eps kappa (S.timeRestrict D') x t)
     (hsub : D'.carrier ⊆ D.carrier) :
@@ -101,7 +101,7 @@ private theorem parabolicTime_window_start {tau A s eps Q : ℝ} (hA : 0 < A) (h
   field_simp [hA.ne', heps.ne', hQ.ne']
   ring
 
-def WindowedModelWitness.parabolic {S : SolutionOn (I := I3) (M := M) D}
+def WindowedModelWitness.parabolic {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {eps kappa : ℝ} {x : M} {tau A : ℝ} (hA : 0 < A) (htau : tau ∈ D.carrier) {s : ℝ}
     (W : WindowedModelWitness eps kappa S x (parabolicTime tau A s)) :
     WindowedModelWitness eps kappa (parabolicSolution S tau A hA htau) x s := by
@@ -143,7 +143,7 @@ def WindowedModelWitness.parabolic {S : SolutionOn (I := I3) (M := M) D}
     exact ⟨hstart ▸ hmono hu.1, hmono hu.2⟩
   · let _ : TopologicalSpace W.model.M := W.model.topology
     let _ : ChartedSpace ThreeSpace W.model.M := W.model.charted
-    let _ : IsManifold I3 ∞ W.model.M := W.model.smooth
+    let _ : IsManifold ThreeSpaceModel ∞ W.model.M := W.model.smooth
     let _ : SigmaCompactSpace W.model.M := W.model.sigmaCompact
     let _ : T2Space W.model.M := W.model.t2
     rw [hmetric]
@@ -151,7 +151,7 @@ def WindowedModelWitness.parabolic {S : SolutionOn (I := I3) (M := M) D}
   · rw [hmetric]
     exact W.source_capture
 
-def WindowedModelWitness.ofParabolic {S : SolutionOn (I := I3) (M := M) D}
+def WindowedModelWitness.ofParabolic {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {eps kappa : ℝ} {x : M} {tau A : ℝ} (hA : 0 < A) (htau : tau ∈ D.carrier) {s : ℝ}
     (W : WindowedModelWitness eps kappa (parabolicSolution S tau A hA htau) x s) :
     WindowedModelWitness eps kappa S x (parabolicTime tau A s) := by
@@ -202,7 +202,7 @@ def WindowedModelWitness.ofParabolic {S : SolutionOn (I := I3) (M := M) D}
     simpa only [parabolicTime_back hA.ne'] using hsource
   · let _ : TopologicalSpace W.model.M := W.model.topology
     let _ : ChartedSpace ThreeSpace W.model.M := W.model.charted
-    let _ : IsManifold I3 ∞ W.model.M := W.model.smooth
+    let _ : IsManifold ThreeSpaceModel ∞ W.model.M := W.model.smooth
     let _ : SigmaCompactSpace W.model.M := W.model.sigmaCompact
     let _ : T2Space W.model.M := W.model.t2
     rw [← hmetric]
@@ -211,7 +211,7 @@ def WindowedModelWitness.ofParabolic {S : SolutionOn (I := I3) (M := M) D}
     exact W.source_capture
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem orientedWitness_paraSolution_iff (S : SolutionOn (I := I3) (M := M) D)
+theorem orientedWitness_paraSolution_iff (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (o : TangentOrientationSection M) {tau A : ℝ} (hA : 0 < A) (htau : tau ∈ D.carrier)
     (s : ℝ) (x : M) (eps kappa : ℝ) :
     OrientedWitness (parabolicSolution S tau A hA htau) o eps kappa x s ↔
@@ -220,7 +220,7 @@ theorem orientedWitness_paraSolution_iff (S : SolutionOn (I := I3) (M := M) D)
     fun h => h.elim fun W hW => ⟨W.parabolic hA htau, hW⟩⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem orientedWitness_timeRestrict {S : SolutionOn (I := I3) (M := M) D}
+theorem orientedWitness_timeRestrict {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {o : TangentOrientationSection M} {eps kappa : ℝ} {x : M} {t : ℝ}
     (D' : RealTimeInterval) (htime : t ∈ D'.carrier)
     (hwindow : Set.Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D'.carrier)
@@ -229,14 +229,14 @@ theorem orientedWitness_timeRestrict {S : SolutionOn (I := I3) (M := M) D}
   h.elim fun W hW => ⟨W.timeRestrict D' htime hwindow, hW⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem orientedWitness_of_timeRestrict {S : SolutionOn (I := I3) (M := M) D}
+theorem orientedWitness_of_timeRestrict {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {o : TangentOrientationSection M} {eps kappa : ℝ} {x : M} {t : ℝ}
     {D' : RealTimeInterval} (hsub : D'.carrier ⊆ D.carrier)
     (h : OrientedWitness (S.timeRestrict D') o eps kappa x t) :
     OrientedWitness S o eps kappa x t :=
   h.elim fun W hW => ⟨W.ofTimeRestrict hsub, hW⟩
 
-theorem spatiallyKappaNoncollapsed_timeRestrict {S : SolutionOn (I := I3) (M := M) D}
+theorem spatiallyKappaNoncollapsed_timeRestrict {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {D' : RealTimeInterval} {kappa rho : ℝ} (hsub : D'.carrier ⊆ D.carrier)
     (h : Perelman.SpatiallyKappaNoncollapsedBelowScale S kappa rho) :
     Perelman.SpatiallyKappaNoncollapsedBelowScale (S.timeRestrict D') kappa rho := by
@@ -245,7 +245,7 @@ theorem spatiallyKappaNoncollapsed_timeRestrict {S : SolutionOn (I := I3) (M := 
   exact h.2 ⟨(t : ℝ), hsub t.2⟩ ⟨B.center, B.radius, B.radius_pos⟩ hradius
 
 theorem parabolicallyKappaNoncollapsedBelowScale_timeRestrict
-    {S : SolutionOn (I := I3) (M := M) D}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {D' : RealTimeInterval} {kappa rho : ℝ} (hsub : D'.carrier ⊆ D.carrier)
     (h : ParabolicallyKappaNoncollapsedBelowScale S kappa rho) :
     ParabolicallyKappaNoncollapsedBelowScale (S.timeRestrict D') kappa rho := by
@@ -259,14 +259,14 @@ structure ClosedModelCounterexample (eps kappa sigma : ℝ) (Phi : ℝ → ℝ) 
   M : Type u
   [topology : TopologicalSpace M]
   [charted : ChartedSpace ThreeSpace M]
-  [smooth : IsManifold I3 ∞ M]
+  [smooth : IsManifold ThreeSpaceModel ∞ M]
   [t2 : T2Space M]
   [sigmaCompact : SigmaCompactSpace M]
   [connected : ConnectedSpace M]
   orientation : TangentOrientationSection M
   T : ℝ
   one_le_T : 1 ≤ T
-  S : SolutionOn (I := I3) (M := M)
+  S : SolutionOn (I := ThreeSpaceModel) (M := M)
     (RealTimeInterval.closed 0 T (le_trans zero_le_one one_le_T))
   hyp : ClosedModelHypotheses S kappa sigma Phi
   point : M
@@ -373,11 +373,11 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
     obtain ⟨Cn, hCn⟩ := (CE n).hyp.curvature 0 (CE n).T
       (le_trans zero_le_one (CE n).one_le_T) Set.Subset.rfl
     refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt Cn, fun y s hs => ?_⟩
-    have h1 := scalar_abs_le_rm (I := I3) ((CE n).S.base.metric s) y
-    have h2 : DifferentialGeometry.Tensor0SBundle.normSq0S (I := I3)
-        ((CE n).S.base.metric s) y 4 (metricRm04At (I := I3) ((CE n).S.base.metric s) y)
+    have h1 := scalar_abs_le_rm (I := ThreeSpaceModel) ((CE n).S.base.metric s) y
+    have h2 : DifferentialGeometry.Tensor0SBundle.normSq0S (I := ThreeSpaceModel)
+        ((CE n).S.base.metric s) y 4 (metricRm04At (I := ThreeSpaceModel) ((CE n).S.base.metric s) y)
         ≤ Cn := hCn s hs y
-    have h3 : Module.finrank ℝ (TangentSpace I3 y) = Module.finrank ℝ ThreeSpace := rfl
+    have h3 : Module.finrank ℝ (TangentSpace ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
     have h4 : (0:ℝ) ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 := by positivity
     rw [h3] at h1
     exact le_trans (le_abs_self _)
@@ -497,8 +497,8 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
   · intro n s hs
     have hmem := hcarSub n s hs
     have hg := (CE n).hyp.complete (parabolicTime (tsel n) (Q n) s) hmem
-    have hscaled : DifferentialGeometry.RiemannianMetricComplete (I := I3)
-        (scaleMetric (I := I3) (Q n) (hQpos n)
+    have hscaled : DifferentialGeometry.RiemannianMetricComplete (I := ThreeSpaceModel)
+        (scaleMetric (I := ThreeSpaceModel) (Q n) (hQpos n)
           ((CE n).S.base.metric (parabolicTime (tsel n) (Q n) s))) :=
       DifferentialGeometry.RiemannianMetricComplete.of_lower hg (hQpos n)
         (fun _ _ => le_rfl)

@@ -158,7 +158,7 @@ theorem circle_scale_comparable (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
   have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
     (S.family.circle.centres_subset hj).1
   have htr := (S.transport_spec.2.1 j.1 hj1).2
-  have hK0 := consumerConstant_ge hΔ hV hβ1 hb
+  have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hrj := S.rho_pos j.1
   have hqK : q ∈ ball j.1 ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * S.rho j.1) :=
     _root_.Metric.ball_subset_ball (by nlinarith) hqb
@@ -248,9 +248,9 @@ theorem cutoffZero_binding (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
   let _ := S.completion.complete
   have hu : ∀ j, ‖S.circleVector j‖ ≤ 1 := fun _ => norm_blockVectorCLM_le _
   have hv : ∀ j, ‖S.circleMarker j‖ ≤ 1 := fun _ => norm_blockMarkerCLM_le _
-  obtain ⟨h1, h2, h3, h4, -, h6⟩ := markerLocalitySourceCutoff_row lc87EdgeTransition_contDiff
-    (fun _ ht => lc87EdgeTransition_eq_zero ht) (fun _ ht => lc87EdgeTransition_eq_one ht)
-    lc87EdgeTransition_mem_Icc cgpProfileBound_spec.1 abs_deriv_lc87EdgeTransition_le_cgp
+  obtain ⟨h1, h2, h3, h4, -, h6⟩ := markerLocalitySourceCutoff_row edgeTransition_contDiff
+    (fun _ ht => edgeTransition_eq_zero ht) (fun _ ht => edgeTransition_eq_one ht)
+    edgeTransition_mem_Icc cgpProfileBound_spec.1 abs_deriv_edgeTransition_le_cgpProfileBound
     circleCount S.circleVector S.circleMarker hu hv
     (fun j : S.CircleIdx => S.rho j.1) (fun j => S.rho_pos _) S.rho S.rho_pos
     S.circleDomW S.circleCoordW S.circleCutoffW S.boundaryOriginalMap

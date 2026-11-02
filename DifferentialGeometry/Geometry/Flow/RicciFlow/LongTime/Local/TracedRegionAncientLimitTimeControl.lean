@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.A13bSeedVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SeedVolumeScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappaNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.A13bSeedVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.TracedRegionSeedVolumeLowerBound
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false

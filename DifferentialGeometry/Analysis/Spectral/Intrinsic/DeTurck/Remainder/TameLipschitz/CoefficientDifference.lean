@@ -638,8 +638,8 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_unitModel_ballUni
         ∃ (C₀ : SmoothCcTensor g₀ 2 2) (C₁ : SmoothCcTensor g₀ 3 2) (C₂ : SmoothCcTensor g₀ 4 2),
           (∀ (x : M) (v : Fin 2 → E),
             unitModel (I := I) (M := M) g₀ 2
-                (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-                  deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') x v =
+                (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+                  deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') x v =
             unitModel (I := I) (M := M) g₀ 2
               (operatorFieldApply (I := I) (M := M) g₀ 2 2 C₀
                 (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
@@ -671,15 +671,15 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_unitModel_ballUni
     let vt : Fin 2 → TangentSpace I x := fun i =>
       (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i)
     rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub (I := I) g₀ 2 _ _ x, sub_apply]
-    rw [show (unitModel (I := I) (M := M) g₀ 2 (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ) x) v =
+    rw [show (unitModel (I := I) (M := M) g₀ 2 (deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ) x) v =
           deTurckRicciRHS (I := I) g_bg g₁ x (vt 0) (vt 1) from
       unitModel_of_deTurckRHSSection_realize (I := I) g₀ g_bg T hδ_lt hδ
-        (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ) rfl x v]
-    rw [show (unitModel (I := I) (M := M) g₀ 2 (deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ') x) v
+        (deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ) rfl x v]
+    rw [show (unitModel (I := I) (M := M) g₀ 2 (deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ') x) v
       =
           deTurckRicciRHS (I := I) g_bg g₁' x (vt 0) (vt 1) from
       unitModel_of_deTurckRHSSection_realize (I := I) g₀ g_bg T' hδ'_lt hδ'
-        (deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ') rfl x v]
+        (deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ') rfl x v]
     have hsplit : ∀ (g : SmoothRiemannianMetric I M),
         deTurckRicciRHS (I := I) g_bg g x (vt 0) (vt 1) =
           ((-2 : ℝ) • ricciTensor (I := I) g x (vt 0) (vt 1)) +
@@ -768,8 +768,8 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_coeffC0_ballUnifo
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ∃ (C₀ : SmoothCcTensor g₀ 2 2) (C₁ : SmoothCcTensor g₀ 3 2) (C₂ : SmoothCcTensor g₀ 4 2),
-          (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-              deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') =
+          (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+              deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') =
             (operatorFieldApply (I := I) (M := M) g₀ 2 2 C₀
               (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
               operatorFieldApply (I := I) (M := M) g₀ 3 2 C₁
@@ -815,8 +815,8 @@ private theorem deTurckRHSCovariantTermDifference_order0_riemannianFiberNormSq_i
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
-              ((deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-                  deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ').toSection x)
+              ((deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+                  deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ').toSection x)
                     ≤
             Λa ^ 2 * ∑ i ∈ Finset.range (a + 2 + 1),
               ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2 := by
@@ -886,8 +886,8 @@ private theorem deTurckRHSCovariantTermDifference_order0_riemannianFiberNormSq_i
   have hΛsq : (Real.sqrt (4 * 3) * (ΛC * Cemb)) ^ 2 = (4 * 3) * (ΛC ^ 2 * Cemb ^ 2) := by
     rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 4 * 3)]; ring
   calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
-          ((deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ -
-              deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ').toSection x)
+          ((deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ -
+              deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ').toSection x)
       = riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x ((A₀ + A₁ + A₂).toSection x) := by
         rw [hid]
     _ ≤ 4 * (riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x (A₀.toSection x)
@@ -1283,8 +1283,8 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_bal
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ∃ (C₀ : SmoothCcTensor g₀ 2 2) (C₁ : SmoothCcTensor g₀ 3 2) (C₂ : SmoothCcTensor g₀ 4 2),
-          (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-              deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') =
+          (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+              deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') =
             (operatorFieldApply (I := I) (M := M) g₀ 2 2 C₀
               (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
               operatorFieldApply (I := I) (M := M) g₀ 3 2 C₁
@@ -1336,15 +1336,15 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_bal
     let vt : Fin 2 → TangentSpace I x := fun i =>
       (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i)
     rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub (I := I) g₀ 2 _ _ x, sub_apply]
-    rw [show (unitModel (I := I) (M := M) g₀ 2 (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ) x) v =
+    rw [show (unitModel (I := I) (M := M) g₀ 2 (deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ) x) v =
           deTurckRicciRHS (I := I) g_bg g₁ x (vt 0) (vt 1) from
       unitModel_of_deTurckRHSSection_realize (I := I) g₀ g_bg T hδ_lt hδ
-        (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ) rfl x v]
-    rw [show (unitModel (I := I) (M := M) g₀ 2 (deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ') x) v
+        (deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ) rfl x v]
+    rw [show (unitModel (I := I) (M := M) g₀ 2 (deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ') x) v
       =
           deTurckRicciRHS (I := I) g_bg g₁' x (vt 0) (vt 1) from
       unitModel_of_deTurckRHSSection_realize (I := I) g₀ g_bg T' hδ'_lt hδ'
-        (deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ') rfl x v]
+        (deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ') rfl x v]
     have hsplit : ∀ (g : SmoothRiemannianMetric I M),
         deTurckRicciRHS (I := I) g_bg g x (vt 0) (vt 1) =
           ((-2 : ℝ) • ricciTensor (I := I) g x (vt 0) (vt 1)) +
@@ -1436,8 +1436,8 @@ private theorem deTurckRHSCovariantTermDifference_topOrder_l2_intrinsic_ballUnif
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ‖iteratedCovGrad (I := I) g₀ 0 2 a
-            (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-              deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ')‖ ≤
+            (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+              deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ')‖ ≤
           Λc * Real.sqrt (∑ i ∈ Finset.range (a + 2 + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2) := by
   classical
@@ -1607,8 +1607,8 @@ private theorem deTurckRHSCovariantTermDifference_topOrder_l2_intrinsic_ballUnif
     (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T')) with hA₁
   set A₂ := operatorFieldApply (I := I) (M := M) g₀ 4 2 C₂
     (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T')) with hA₂
-  have hN_split : deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ -
-      deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ' = A₀ + A₁ + A₂ := by
+  have hN_split : deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ -
+      deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ' = A₀ + A₁ + A₂ := by
     rw [hA₀, hA₁, hA₂]; exact hid
   set base : ℝ := Kmax * (Cemb ^ 2 * Γ ^ 2 + ΛC ^ 2) with hbase_def
   have hbase_nn : 0 ≤ base := by rw [hbase_def]; positivity
@@ -1662,18 +1662,18 @@ private theorem deTurckRHSCovariantTermDifference_endpoints_l2_tame_ballUniform
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         (∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
-                ((deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-                    deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ').toSection
+                ((deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+                    deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ').toSection
                       x) ≤
               Λ₀ ^ 2 * ∑ i ∈ Finset.range (a + 2 + 1),
                 ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2) ∧
-          ‖deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-              deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ'‖ ≤
+          ‖deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+              deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ'‖ ≤
             Λ₀ * Real.sqrt (∑ i ∈ Finset.range (a + 2 + 1),
               ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2) ∧
           ‖iteratedCovGrad (I := I) g₀ 0 2 a
-              (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-                deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ')‖ ≤
+              (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+                deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ')‖ ≤
             Λ₀ * Real.sqrt (∑ i ∈ Finset.range (a + 2 + 1),
               ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2) := by
   classical
@@ -1693,8 +1693,8 @@ private theorem deTurckRHSCovariantTermDifference_endpoints_l2_tame_ballUniform
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   set N : SmoothCcTensor g₀ 0 2 :=
-    deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ -
-      deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ' with hN_def
+    deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ -
+      deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ' with hN_def
   set S : ℝ := ∑ i ∈ Finset.range (a + 2 + 1),
     ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2 with hS_def
   have hS_nn : 0 ≤ S := Finset.sum_nonneg fun i _ => sq_nonneg _
@@ -1777,8 +1777,8 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ∀ q : ℕ, q ≤ a →
           ‖iteratedCovGrad (I := I) g₀ 0 2 q
-              (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-                deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ')‖ ≤
+              (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+                deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ')‖ ≤
             C * Real.sqrt (∑ i ∈ Finset.range (a + 2 + 1),
               ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2) := by
   classical
@@ -1793,18 +1793,18 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
       (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
       (∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
-              ((deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-                  deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ').toSection x)
+              ((deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+                  deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ').toSection x)
                     ≤
             Λ₀ ^ 2 * ∑ i ∈ Finset.range (a + 2 + 1),
               ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2) ∧
-        ‖deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-            deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ'‖ ≤
+        ‖deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+            deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ'‖ ≤
           Λ₀ * Real.sqrt (∑ i ∈ Finset.range (a + 2 + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2) ∧
         ‖iteratedCovGrad (I := I) g₀ 0 2 a
-            (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-              deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ')‖ ≤
+            (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+              deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ')‖ ≤
           Λ₀ * Real.sqrt (∑ i ∈ Finset.range (a + 2 + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2) := by
     intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball
@@ -1847,15 +1847,15 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
         (DifferentialGeometry.Analysis.Spectral.smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) g₀ T)
         (DifferentialGeometry.Analysis.Spectral.smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) g₀ T') hTballS hT'ballS
     have hN_eq :
-        deTurckRHSTermG0 (I := I) g₀ g_bg (ccTensor02Symm (I := I) g₀ T)
+        deTurckRHSTerm (I := I) g₀ g_bg (ccTensor02Symm (I := I) g₀ T)
             (lt_of_le_of_lt hδ_le hδ₀) hδS -
-          deTurckRHSTermG0 (I := I) g₀ g_bg (ccTensor02Symm (I := I) g₀ T')
+          deTurckRHSTerm (I := I) g₀ g_bg (ccTensor02Symm (I := I) g₀ T')
             (lt_of_le_of_lt hδ'_le hδ₀) hδ'S =
-        deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-          deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ' := by
-      rw [deTurckRHSTermG0_ccTensor02Symm_eq (I := I) g₀ g_bg T
+        deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+          deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ' := by
+      rw [deTurckRHSTerm_symmetrization_eq (I := I) g₀ g_bg T
           (lt_of_le_of_lt hδ_le hδ₀) hδ (lt_of_le_of_lt hδ_le hδ₀) hδS,
-        deTurckRHSTermG0_ccTensor02Symm_eq (I := I) g₀ g_bg T'
+        deTurckRHSTerm_symmetrization_eq (I := I) g₀ g_bg T'
           (lt_of_le_of_lt hδ'_le hδ₀) hδ' (lt_of_le_of_lt hδ'_le hδ₀) hδ'S]
     rw [hN_eq] at hC0S hL0S hLaS
     refine ⟨fun x => ?_, ?_, ?_⟩
@@ -1880,8 +1880,8 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
     have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
     have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
     set N : SmoothCcTensor g₀ 0 2 :=
-      deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ -
-        deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ' with hN_def
+      deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ -
+        deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ' with hN_def
     set S : ℝ := ∑ i ∈ Finset.range (a + 2 + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2 with hS_def
     have hS_nn : 0 ≤ S := Finset.sum_nonneg fun i _ => sq_nonneg _
@@ -1976,8 +1976,8 @@ theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_ballUniform_le
   have hS_nn : 0 ≤ S := Finset.sum_nonneg fun i _ => sq_nonneg _
   have hsqrtS_nn : 0 ≤ Real.sqrt S := Real.sqrt_nonneg _
   set N : SmoothCcTensor g₀ 0 2 :=
-    deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ -
-      deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ' with hN_def
+    deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ -
+      deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ' with hN_def
   have hjet_split :
       iteratedCovGrad (I := I) g₀ 0 2 q
           (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ -
@@ -2023,8 +2023,8 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_cru
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ∃ (C₀ : SmoothCcTensor g₀ 2 2) (C₁ : SmoothCcTensor g₀ 3 2) (C₂ : SmoothCcTensor g₀ 4 2),
-          (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-              deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') =
+          (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+              deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') =
             (operatorFieldApply (I := I) (M := M) g₀ 2 2 C₀
               (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
               operatorFieldApply (I := I) (M := M) g₀ 3 2 C₁
@@ -2096,9 +2096,9 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_cru
       intro v
       exact symmAbsorbedCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ 2 (T - T') C₂ σ'₂ hσ'₂ x v
     rw [he0, he1, he2, ccTensor02Symm_sub g₀ T T',
-      ← deTurckRHSTermG0_ccTensor02Symm_eq g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ
+      ← deTurckRHSTerm_symmetrization_eq g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ
         (lt_of_le_of_lt hδ_le hδ₀) hδ_s,
-      ← deTurckRHSTermG0_ccTensor02Symm_eq g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ'
+      ← deTurckRHSTerm_symmetrization_eq g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ'
         (lt_of_le_of_lt hδ'_le hδ₀) hδ'_s]
     exact hid
   · intro x
@@ -2127,8 +2127,8 @@ private theorem deTurckSmoothRemainderDiff_connLapResidual_topCoeff_crude_ballUn
         ∀ (C₀ : SmoothCcTensor g₀ 2 2) (C₁ : SmoothCcTensor g₀ 3 2) (C₂arm : SmoothCcTensor g₀ 4 2),
           (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (C₂arm.toSection x) ≤ ΛC ^ 2) →
           (∑ i ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 4 2 i C₂arm‖ ^ 2) ≤ Γ ^ 2 →
-          (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-              deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') =
+          (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+              deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') =
             (operatorFieldApply (I := I) (M := M) g₀ 2 2 C₀
               (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
               operatorFieldApply (I := I) (M := M) g₀ 3 2 C₁

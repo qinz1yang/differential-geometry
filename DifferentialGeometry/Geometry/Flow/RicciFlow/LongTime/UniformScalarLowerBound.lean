@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem cws_uniform_of_diagonal_T_P6KT2c :
+theorem uniformCapWindowScalarLowerBound_of_diagonalDerivativeBounds :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -101,7 +101,7 @@ theorem cws_uniform_of_diagonal_T_P6KT2c :
   exact scalar_ge_of_age_factor hc hq hage0
     (lt_of_le_of_lt hqage (hθ1 n)) hmain
 
-theorem hnotK_of_diagonal_cws_T_P6KT2c :
+theorem noCapWindowPoint_of_scalarLowerBound :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -142,7 +142,7 @@ theorem hnotK_of_diagonal_cws_T_P6KT2c :
             ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
             t n - (K n).time i.succ ≤
               (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨c, hc, hall⟩ := cws_uniform_of_diagonal_T_P6KT2c.{u}
+  obtain ⟨c, hc, hall⟩ := uniformCapWindowScalarLowerBound_of_diagonalDerivativeBounds.{u}
   refine ⟨c, hc, fun C => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, hdiag⟩ := hall C
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, ?_⟩

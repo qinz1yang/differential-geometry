@@ -70,7 +70,7 @@ def connectionDifferenceIteratedCommKernelBilin (g₀ g₁ : SmoothRiemannianMet
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
-@[simp] lemma connectionDifferenceAACommKernelBilin_apply (g₀ g₁ : SmoothRiemannianMetric I M)
+@[simp] lemma connectionDifferenceIteratedCommutatorKernel_apply (g₀ g₁ : SmoothRiemannianMetric I M)
     (x : M) (p q v0 v1 : TangentSpace I x) :
     connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x p q v0 v1 =
       g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
@@ -80,7 +80,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
   rw [connectionDifferenceIteratedCommKernelBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk, sub_apply]
 
-def frameConnectionDifferenceAACommKernel (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+def connectionDifferenceIteratedCommutatorKernelAtVectors (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (v0 v1 : TangentSpace I x) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
@@ -91,13 +91,13 @@ def frameConnectionDifferenceAACommKernel (g₀ g₁ : SmoothRiemannianMetric I 
         LinearMap.toContinuousLinearMap
           { toFun := fun q => connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x p q v0 v1
             map_add' := fun q q' => by
-              rw [connectionDifferenceAACommKernelBilin_apply, connectionDifferenceAACommKernelBilin_apply,
-                connectionDifferenceAACommKernelBilin_apply]
+              rw [connectionDifferenceIteratedCommutatorKernel_apply, connectionDifferenceIteratedCommutatorKernel_apply,
+                connectionDifferenceIteratedCommutatorKernel_apply]
               simp only [map_add, add_apply]
               ring
             map_smul' := fun c q => by
-              rw [RingHom.id_apply, connectionDifferenceAACommKernelBilin_apply,
-                connectionDifferenceAACommKernelBilin_apply]
+              rw [RingHom.id_apply, connectionDifferenceIteratedCommutatorKernel_apply,
+                connectionDifferenceIteratedCommutatorKernel_apply]
               simp only [map_smul, smul_apply, smul_eq_mul]
               ring }
       map_add' := fun p p' => by
@@ -105,8 +105,8 @@ def frameConnectionDifferenceAACommKernel (g₀ g₁ : SmoothRiemannianMetric I 
         intro q
         simp only [add_apply, LinearMap.coe_toContinuousLinearMap']
         simp only [LinearMap.coe_mk, AddHom.coe_mk]
-        rw [connectionDifferenceAACommKernelBilin_apply, connectionDifferenceAACommKernelBilin_apply,
-          connectionDifferenceAACommKernelBilin_apply]
+        rw [connectionDifferenceIteratedCommutatorKernel_apply, connectionDifferenceIteratedCommutatorKernel_apply,
+          connectionDifferenceIteratedCommutatorKernel_apply]
         simp only [map_add, add_apply]
         ring
       map_smul' := fun c p => by
@@ -115,21 +115,21 @@ def frameConnectionDifferenceAACommKernel (g₀ g₁ : SmoothRiemannianMetric I 
         intro q
         simp only [smul_apply, LinearMap.coe_toContinuousLinearMap']
         simp only [LinearMap.coe_mk, AddHom.coe_mk]
-        rw [connectionDifferenceAACommKernelBilin_apply, connectionDifferenceAACommKernelBilin_apply]
+        rw [connectionDifferenceIteratedCommutatorKernel_apply, connectionDifferenceIteratedCommutatorKernel_apply]
         simp only [map_smul, smul_apply, smul_eq_mul]
         ring }
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
-@[simp] lemma frameConnectionDifferenceAACommKernel_apply (g₀ g₁ : SmoothRiemannianMetric I M)
+@[simp] lemma connectionDifferenceIteratedCommutatorKernelAtVectors_apply (g₀ g₁ : SmoothRiemannianMetric I M)
     (x : M) (v0 v1 p q : TangentSpace I x) :
-    frameConnectionDifferenceAACommKernel (I := I) g₀ g₁ x v0 v1 p q =
+    connectionDifferenceIteratedCommutatorKernelAtVectors (I := I) g₀ g₁ x v0 v1 p q =
       connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x p q v0 v1 := by
-  rw [frameConnectionDifferenceAACommKernel, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
+  rw [connectionDifferenceIteratedCommutatorKernelAtVectors, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
 
-def connectionDifferenceAACommSummandFib (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+def connectionDifferenceIteratedCommutatorSummandAtFiber (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (p q : TangentSpace I x) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x :=
   haveI : FiniteDimensional ℝ (Tensor0SSpace 2 I x) := inferInstance
@@ -147,47 +147,47 @@ def connectionDifferenceAACommSummandFib (g₀ g₁ : SmoothRiemannianMetric I M
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
-@[simp] lemma connectionDifferenceAACommSummandFib_toModel (g₀ g₁ : SmoothRiemannianMetric I M)
+@[simp] lemma connectionDifferenceIteratedCommutatorSummandAtFiber_toModel (g₀ g₁ : SmoothRiemannianMetric I M)
     (x : M) (p q : TangentSpace I x) (D : Tensor0SSpace 2 I x) (v : Fin 2 → E) :
-    Tensor0SSpace.toModel (connectionDifferenceAACommSummandFib (I := I) g₀ g₁ x p q D) v =
+    Tensor0SSpace.toModel (connectionDifferenceIteratedCommutatorSummandAtFiber (I := I) g₀ g₁ x p q D) v =
       (Tensor0SSpace.toModel D ![(p : E), (q : E)]) *
         connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x p q (v 0) (v 1) := by
   with_unfolding_all
-    rw [connectionDifferenceAACommSummandFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
+    rw [connectionDifferenceIteratedCommutatorSummandAtFiber, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
       AddHom.coe_mk, Tensor0SSpace.toModel_smul, smul_apply,
       Tensor0SSpace.toModel_ofModel, smul_eq_mul]
     rfl
 
-def connectionDifferenceAACommBiContrFibFixedFrame (g₀ g₁ : SmoothRiemannianMetric I M)
+def connectionDifferenceIteratedCommutatorBicontractionFixedFrame (g₀ g₁ : SmoothRiemannianMetric I M)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x :=
   ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-    connectionDifferenceAACommSummandFib (I := I) g₀ g₁ x (B a x) (B b x)
+    connectionDifferenceIteratedCommutatorSummandAtFiber (I := I) g₀ g₁ x (B a x) (B b x)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma connectionDifferenceAACommBiContrFibFixedFrame_toModel (g₀ g₁ : SmoothRiemannianMetric I M)
+lemma connectionDifferenceIteratedCommutatorBicontractionFixedFrame_toModel (g₀ g₁ : SmoothRiemannianMetric I M)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M)
     (D : Tensor0SSpace 2 I x) (v : Fin 2 → E) :
     Tensor0SSpace.toModel
-        (connectionDifferenceAACommBiContrFibFixedFrame (I := I) g₀ g₁ B x D) v =
+        (connectionDifferenceIteratedCommutatorBicontractionFixedFrame (I := I) g₀ g₁ B x D) v =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         (Tensor0SSpace.toModel D ![(B a x : E), (B b x : E)]) *
           connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x (B a x) (B b x) (v 0) (v 1) := by
   classical
-  rw [connectionDifferenceAACommBiContrFibFixedFrame, sum_apply,
+  rw [connectionDifferenceIteratedCommutatorBicontractionFixedFrame, sum_apply,
     ← Tensor0SSpace.toModelL_apply, map_sum, sum_apply]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [sum_apply, Tensor0SSpace.toModelL_apply,
     ← Tensor0SSpace.toModelL_apply, map_sum, sum_apply]
   refine Finset.sum_congr rfl (fun b _ => ?_)
-  rw [Tensor0SSpace.toModelL_apply, connectionDifferenceAACommSummandFib_toModel]
+  rw [Tensor0SSpace.toModelL_apply, connectionDifferenceIteratedCommutatorSummandAtFiber_toModel]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem connectionDifferenceAACommKernelBilin_homSection_contMDiff
+theorem connectionDifferenceIteratedCommutatorKernel_homSection_contMDiff
     (g₀ g₁ : SmoothRiemannianMetric I M)
     {p q : Π b : M, TangentSpace I b}
     (hp : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% p))
@@ -245,13 +245,13 @@ theorem connectionDifferenceAACommKernelBilin_homSection_contMDiff
   filter_upwards with y
   change connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ y (p y) (q y) (V0 y) (W y) =
     (trivializationAt ℝ (Bundle.Trivial M ℝ) x ⟨y, _⟩).2
-  rw [connectionDifferenceAACommKernelBilin_apply]
+  rw [connectionDifferenceIteratedCommutatorKernel_apply]
   rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem connectionDifferenceAACommBiContrFibFixedFrame_apply_section_contMDiff
+theorem connectionDifferenceIteratedCommutatorBicontractionFixedFrame_apply_section_contMDiff
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (hB : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i)))
@@ -259,13 +259,13 @@ theorem connectionDifferenceAACommBiContrFibFixedFrame_apply_section_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) x
-        (connectionDifferenceAACommBiContrFibFixedFrame (I := I) g₀ g₁ B x (Y x))) := by
+        (connectionDifferenceIteratedCommutatorBicontractionFixedFrame (I := I) g₀ g₁ B x (Y x))) := by
   classical
   have hsummand : ∀ a b : Fin (Module.finrank ℝ E),
       ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
           (E := fun z : M => Tensor0SSpace 2 I z) x
-          (connectionDifferenceAACommSummandFib (I := I) g₀ g₁ x (B a x) (B b x) (Y x))) := by
+          (connectionDifferenceIteratedCommutatorSummandAtFiber (I := I) g₀ g₁ x (B a x) (B b x) (Y x))) := by
     intro a b
     have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (fun x : M => Tensor0SSpace.toModel (Y x) ![(B a x : E), (B b x : E)]) := by
@@ -284,7 +284,7 @@ theorem connectionDifferenceAACommBiContrFibFixedFrame_apply_section_contMDiff
       fin_cases i <;> rfl
     have hbilin := contMDiff_bilinSection_of_homSection (I := I)
       (fun x => connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x (B a x) (B b x))
-      (connectionDifferenceAACommKernelBilin_homSection_contMDiff (I := I) g₀ g₁ (hB a) (hB b))
+      (connectionDifferenceIteratedCommutatorKernel_homSection_contMDiff (I := I) g₀ g₁ (hB a) (hB b))
     have hsmul := ContMDiff.smul_section (f := fun x : M =>
         Tensor0SSpace.toModel (Y x) ![(B a x : E), (B b x : E)]) hscalar hbilin
     refine hsmul.congr ?_
@@ -294,45 +294,45 @@ theorem connectionDifferenceAACommBiContrFibFixedFrame_apply_section_contMDiff
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) x
         (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          connectionDifferenceAACommSummandFib (I := I) g₀ g₁ x (B a x) (B b x) (Y x))) :=
+          connectionDifferenceIteratedCommutatorSummandAtFiber (I := I) g₀ g₁ x (B a x) (B b x) (Y x))) :=
     ContMDiff.sum_section (s := Finset.univ)
       (fun a _ => ContMDiff.sum_section (s := Finset.univ) (fun b _ => hsummand a b))
   refine hsum.congr ?_
   intro x
   refine congrArg (TotalSpace.mk' (Tensor0SModel 2 ℝ E)
     (E := fun z : M => Tensor0SSpace 2 I z) x) ?_
-  simp only [connectionDifferenceAACommBiContrFibFixedFrame, sum_apply]
+  simp only [connectionDifferenceIteratedCommutatorBicontractionFixedFrame, sum_apply]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem connectionDifferenceAACommBiContrFibFixedFrame_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
+theorem connectionDifferenceIteratedCommutatorBicontractionFixedFrame_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (hB : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i))) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 2 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel 2 2 ℝ E)
         (E := fun z : M => TensorRSSpace 2 2 I z) x
         (TensorRSSpace.ofCLM
-          (connectionDifferenceAACommBiContrFibFixedFrame (I := I) g₀ g₁ B x))) := by
+          (connectionDifferenceIteratedCommutatorBicontractionFixedFrame (I := I) g₀ g₁ B x))) := by
   classical
   apply contMDiff_clm_section_of_pointwise (I := I)
     (F₁ := Tensor0SModel 2 ℝ E) (V₁ := fun z : M => Tensor0SSpace 2 I z)
     (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun z : M => Tensor0SSpace 2 I z)
-    (φ := fun x : M => connectionDifferenceAACommBiContrFibFixedFrame (I := I) g₀ g₁ B x)
+    (φ := fun x : M => connectionDifferenceIteratedCommutatorBicontractionFixedFrame (I := I) g₀ g₁ B x)
   intro Y
-  exact connectionDifferenceAACommBiContrFibFixedFrame_apply_section_contMDiff
+  exact connectionDifferenceIteratedCommutatorBicontractionFixedFrame_apply_section_contMDiff
     (I := I) g₀ g₁ B hB Y
 
-def connectionDifferenceAACommBiContrFib (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
+def connectionDifferenceIteratedCommutatorBicontraction (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x :=
-  connectionDifferenceAACommBiContrFibFixedFrame (I := I) g₀ g₁ (smoothOrthoFrame (I := I) g₁ x) x
+  connectionDifferenceIteratedCommutatorBicontractionFixedFrame (I := I) g₀ g₁ (smoothOrthoFrame (I := I) g₁ x) x
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma connectionDifferenceAACommBiContrFib_toModel (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma connectionDifferenceIteratedCommutatorBicontraction_toModel (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SSpace 2 I x) (v : Fin 2 → E) :
-    Tensor0SSpace.toModel (connectionDifferenceAACommBiContrFib (I := I) g₀ g₁ x D) v =
+    Tensor0SSpace.toModel (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ g₁ x D) v =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         (Tensor0SSpace.toModel D
           ![(smoothOrthoFrame (I := I) g₁ x a x : E),
@@ -340,16 +340,16 @@ lemma connectionDifferenceAACommBiContrFib_toModel (g₀ g₁ : SmoothRiemannian
           connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x
             (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
             (v 0) (v 1) := by
-  rw [connectionDifferenceAACommBiContrFib, connectionDifferenceAACommBiContrFibFixedFrame_toModel]
+  rw [connectionDifferenceIteratedCommutatorBicontraction, connectionDifferenceIteratedCommutatorBicontractionFixedFrame_toModel]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem connectionDifferenceAACommBiContrFib_eq_fixedFrame_on_neighborhood
+theorem connectionDifferenceIteratedCommutatorBicontraction_eq_fixedFrame_on_neighborhood
     (g₀ g₁ : SmoothRiemannianMetric I M) (x₀ : M)
     {y : M} (hy : y ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :
-    connectionDifferenceAACommBiContrFib (I := I) g₀ g₁ y =
-      connectionDifferenceAACommBiContrFibFixedFrame (I := I) g₀ g₁
+    connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ g₁ y =
+      connectionDifferenceIteratedCommutatorBicontractionFixedFrame (I := I) g₀ g₁
         (smoothOrthoFrame (I := I) g₁ x₀) y := by
   classical
   apply ContinuousLinearMap.ext
@@ -357,8 +357,8 @@ theorem connectionDifferenceAACommBiContrFib_eq_fixedFrame_on_neighborhood
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro v
-  rw [connectionDifferenceAACommBiContrFib, connectionDifferenceAACommBiContrFibFixedFrame_toModel,
-    connectionDifferenceAACommBiContrFibFixedFrame_toModel]
+  rw [connectionDifferenceIteratedCommutatorBicontraction, connectionDifferenceIteratedCommutatorBicontractionFixedFrame_toModel,
+    connectionDifferenceIteratedCommutatorBicontractionFixedFrame_toModel]
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
   let e := (tangentSpaceModelContinuousLinearEquiv (I := I) y).toContinuousLinearMap
@@ -395,13 +395,13 @@ theorem connectionDifferenceAACommBiContrFib_eq_fixedFrame_on_neighborhood
           connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ y
             (Bf a) (Bf b) (vt 0) (vt 1) =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        frameConnectionDifferenceAACommKernel (I := I) g₀ g₁ y
+        connectionDifferenceIteratedCommutatorKernelAtVectors (I := I) g₀ g₁ y
             (vt 0) (vt 1) (Bf a) (Bf b) *
           Dd (Bf a) (Bf b) := by
     intro Bf
     refine Finset.sum_congr rfl (fun a _ => ?_)
     refine Finset.sum_congr rfl (fun b _ => ?_)
-    rw [frameConnectionDifferenceAACommKernel_apply]
+    rw [connectionDifferenceIteratedCommutatorKernelAtVectors_apply]
     dsimp only [Dd, Dmodel, e]
     rw [ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply,
@@ -411,7 +411,7 @@ theorem connectionDifferenceAACommBiContrFib_eq_fixedFrame_on_neighborhood
   rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₁ y a y),
     hrewrite (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)]
   exact metric_doubleOrthonormalContraction_independent (I := I) (M := M) g₁ y
-    (frameConnectionDifferenceAACommKernel (I := I) g₀ g₁ y (vt 0) (vt 1)) Dd
+    (connectionDifferenceIteratedCommutatorKernelAtVectors (I := I) g₀ g₁ y (vt 0) (vt 1)) Dd
     (fun a => smoothOrthoFrame (I := I) g₁ y a y)
     (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g₁ y i j)
@@ -419,19 +419,19 @@ theorem connectionDifferenceAACommBiContrFib_eq_fixedFrame_on_neighborhood
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem connectionDifferenceAACommBiContrFib_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M) :
+theorem connectionDifferenceIteratedCommutatorBicontraction_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 2 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel 2 2 ℝ E)
         (E := fun z : M => TensorRSSpace 2 2 I z) x
-        (TensorRSSpace.ofCLM (connectionDifferenceAACommBiContrFib (I := I) g₀ g₁ x))) := by
+        (TensorRSSpace.ofCLM (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ g₁ x))) := by
   classical
   intro x₀
   have h_fixed : ContMDiffAt I (I.prod 𝓘(ℝ, TensorRSModel 2 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel 2 2 ℝ E)
         (E := fun z : M => TensorRSSpace 2 2 I z) x
-        (TensorRSSpace.ofCLM (connectionDifferenceAACommBiContrFibFixedFrame (I := I) g₀ g₁
+        (TensorRSSpace.ofCLM (connectionDifferenceIteratedCommutatorBicontractionFixedFrame (I := I) g₀ g₁
           (smoothOrthoFrame (I := I) g₁ x₀) x))) x₀ :=
-    connectionDifferenceAACommBiContrFibFixedFrame_contMDiff (I := I) g₀ g₁
+    connectionDifferenceIteratedCommutatorBicontractionFixedFrame_contMDiff (I := I) g₀ g₁
       (smoothOrthoFrame (I := I) g₁ x₀)
       (fun i => smoothOrthoFrame_smooth (I := I) g₁ x₀ i) x₀
   refine h_fixed.congr_of_eventuallyEq ?_
@@ -439,37 +439,37 @@ theorem connectionDifferenceAACommBiContrFib_contMDiff (g₀ g₁ : SmoothRieman
   exact congrArg (TotalSpace.mk' (TensorRSModel 2 2 ℝ E)
     (E := fun z : M => TensorRSSpace 2 2 I z) y)
     (congrArg TensorRSSpace.ofCLM
-      (connectionDifferenceAACommBiContrFib_eq_fixedFrame_on_neighborhood (I := I) g₀ g₁ x₀ hy))
+      (connectionDifferenceIteratedCommutatorBicontraction_eq_fixedFrame_on_neighborhood (I := I) g₀ g₁ x₀ hy))
 
-def ricciOrderZeroAACommCoeffField (g₀ g₁ : SmoothRiemannianMetric I M) :
+def ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 2 2 where
   toSection :=
     { toFun := fun x : M =>
         (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (connectionDifferenceAACommBiContrFib (I := I) g₀ g₁ x))
-      contMDiff_toFun := connectionDifferenceAACommBiContrFib_contMDiff (I := I) g₀ g₁ }
+          TensorRSSpace.ofCLM (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ g₁ x))
+      contMDiff_toFun := connectionDifferenceIteratedCommutatorBicontraction_contMDiff (I := I) g₀ g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-@[simp] theorem ricciOrderZeroAACommCoeffField_toSection
+@[simp] theorem ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_toSection
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁).toSection x =
+    (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁).toSection x =
       (show TensorRSSpace 2 2 I x from
-        TensorRSSpace.ofCLM (connectionDifferenceAACommBiContrFib (I := I) g₀ g₁ x)) := rfl
+        TensorRSSpace.ofCLM (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ g₁ x)) := rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
-theorem connectionDifferenceAACommBiContrFib_self (g₀ : SmoothRiemannianMetric I M) (x : M) :
-    connectionDifferenceAACommBiContrFib (I := I) g₀ g₀ x = 0 := by
+theorem connectionDifferenceIteratedCommutatorBicontraction_self (g₀ : SmoothRiemannianMetric I M) (x : M) :
+    connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ g₀ x = 0 := by
   classical
   apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro v
-  rw [connectionDifferenceAACommBiContrFib, connectionDifferenceAACommBiContrFibFixedFrame_toModel]
+  rw [connectionDifferenceIteratedCommutatorBicontraction, connectionDifferenceIteratedCommutatorBicontractionFixedFrame_toModel]
   have hconn : RicciFlow.DeTurck.connectionDifference (I := I) g₀ g₀ = 0 :=
     RicciFlow.DeTurck.connectionDifference_self (I := I) g₀
   rw [show (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
@@ -492,12 +492,12 @@ theorem connectionDifferenceAACommBiContrFib_self (g₀ : SmoothRiemannianMetric
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem ricciOrderZeroAACommCoeffField_self (g₀ : SmoothRiemannianMetric I M) :
-    ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₀ = 0 := by
+theorem ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_self (g₀ : SmoothRiemannianMetric I M) :
+    ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₀ = 0 := by
   classical
   refine SmoothCcTensor.ext ?_
   refine ContMDiffSection.ext (fun x => ?_)
-  rw [ricciOrderZeroAACommCoeffField_toSection, connectionDifferenceAACommBiContrFib_self]
+  rw [ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_toSection, connectionDifferenceIteratedCommutatorBicontraction_self]
   rfl
 
 end TensorSpectral

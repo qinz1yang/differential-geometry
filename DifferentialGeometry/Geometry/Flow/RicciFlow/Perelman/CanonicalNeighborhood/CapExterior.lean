@@ -21,20 +21,20 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {x : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
 theorem LocalCap.outer_boundary_isSmoothEmbedding (cap : LocalCap S eps x t U) :
-    Manifold.IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) := by
+    Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) := by
   let f : Sphere 2 → Cylinder := fun z => (z, 1)
-  have hf : Manifold.IsSmoothEmbedding I2 IC ∞ f :=
-    (Manifold.IsSmoothEmbedding.id : Manifold.IsSmoothEmbedding I2 I2 ∞ (Prod.fst ∘ f)).of_comp
-      (J := IC) (by simp) (contMDiff_id.prodMk contMDiff_const) contMDiff_fst
+  have hf : Manifold.IsSmoothEmbedding SphereModel CylinderModel ∞ f :=
+    (Manifold.IsSmoothEmbedding.id : Manifold.IsSmoothEmbedding SphereModel SphereModel ∞ (Prod.fst ∘ f)).of_comp
+      (J := CylinderModel) (by simp) (contMDiff_id.prodMk contMDiff_const) contMDiff_fst
   have hsrc (z : Sphere 2) : f z ∈ cap.tubeMap.source :=
     cap.tube_domain ⟨mem_univ _, zero_le_one, le_rfl⟩
-  have hcont : ContMDiff I2 I3 ∞ (cap.tubeMap ∘ f) :=
+  have hcont : ContMDiff SphereModel ThreeSpaceModel ∞ (cap.tubeMap ∘ f) :=
     contMDiffOn_univ.mp (cap.tubeMap.contMDiffOn_toFun.comp hf.contMDiff.contMDiffOn
       (fun z _ => hsrc z))
   have hinj : Function.Injective (cap.tubeMap ∘ f) := by
@@ -43,8 +43,8 @@ theorem LocalCap.outer_boundary_isSmoothEmbedding (cap : LocalCap S eps x t U) :
   refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv (by simp) hcont ?_,
     (hcont.continuous.isClosedEmbedding hinj).isEmbedding⟩
   intro z
-  change Function.Injective (mfderiv I2 I3 (cap.tubeMap ∘ f) z)
-  have hlocal := cap.tubeMap.isLocalDiffeomorphAt IC I3 ∞ (hsrc z)
+  change Function.Injective (mfderiv SphereModel ThreeSpaceModel (cap.tubeMap ∘ f) z)
+  have hlocal := cap.tubeMap.isLocalDiffeomorphAt CylinderModel ThreeSpaceModel ∞ (hsrc z)
   rw [mfderiv_comp z (hlocal.contMDiffAt.mdifferentiableAt (by simp))
     (hf.contMDiff.mdifferentiable (by simp) z)]
   exact (hlocal.mfderivToContinuousLinearEquiv (by simp)).injective.comp
@@ -85,8 +85,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {x : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
@@ -125,7 +125,7 @@ theorem LocalCap.complementary_region [PreconnectedSpace M] [CompactSpace M]
       IsConnected (closure Uᶜ) ∧ closure Uᶜ = (interior U)ᶜ ∧
       frontier Uᶜ = frontier U ∧ U ∪ closure Uᶜ = univ ∧ U ∩ closure Uᶜ = frontier U ∧
       range (fun z : Sphere 2 => cap.tubeMap (z, 1)) = frontier Uᶜ ∧
-      Manifold.IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) := by
+      Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) := by
   have hc : IsClosed U := cap.isCompact_carrier.isClosed
   have hext := cap.isConnected_interior_and_compl.2
   refine ⟨hc.isOpen_compl, hext, isClosed_closure.isCompact, hext.closure,
@@ -164,8 +164,8 @@ open DifferentialGeometry.Topology.SphereSeparation
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.interior_closure_compl (cap : LocalCap S eps x t U) :
@@ -190,7 +190,7 @@ theorem LocalCap.nonempty_smoothSideClosure_compl (cap : LocalCap S eps x t U) :
     simpa only [hK] using K.regular_closed
   have hc : IsClosed U := cap.isCompact_carrier.isClosed
   let e : Sphere 2 → M := fun z => cap.tubeMap (z, 1)
-  have he : Manifold.IsSmoothEmbedding I2 I3 ∞ e := cap.outer_boundary_isSmoothEmbedding
+  have he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e := cap.outer_boundary_isSmoothEmbedding
   have hrange : range e = frontier U := cap.range_outer_boundary_eq
   have hBclosure : closure Uᶜ = Uᶜ ∪ range e := by
     rw [hrange, ← frontier_compl U]

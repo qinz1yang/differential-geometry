@@ -62,7 +62,7 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
 
 open Classical in
 theorem gafStage_projMap_mvfderiv (st : Fin 3) {p : X}
-    (hF : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²))
+    (hF : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
       (cgpGlobalMap L Z) p) (w : TangentSpace 𝓘(ℝ, E3) p) :
     mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (gafStageTags L Z st)) p w =
       (gafStageQ L Z st).starProjection (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p w) := by
@@ -73,27 +73,27 @@ theorem gafStage_projMap_mvfderiv (st : Fin 3) {p : X}
   exact DifferentialGeometry.Analysis.mvfderiv_clm_comp _ hF w
 
 theorem gafStage_two_normal
-    (hF : ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²))
+    (hF : ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
       (cgpGlobalMap L Z) p)
-    (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²))) (centres : Set X) {eg : ℝ}
-    (hrank : ∀ x ∈ gafCloud L Z 1, ∃ i ∈ centres, ∀ q : X, cgpProjMap L Z (cgpQ2Tags L Z) q = x →
+    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) (centres : Set X) {eg : ℝ}
+    (hrank : ∀ x ∈ gafCloud L Z 1, ∃ i ∈ centres, ∀ q : X, cgpProjMap L Z (cgpEdgeProjectionTags L Z) q = x →
       ∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
-        ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) q w -
+        ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpEdgeProjectionTags L Z)) q w -
           (plane x).starProjection
-            ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) q w)‖ < eg) (p : X) :
+            ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpEdgeProjectionTags L Z)) q w)‖ < eg) (p : X) :
     (gafStageQ L Z 1).starProjection (cgpGlobalMap L Z p) ∈ gafCloud L Z 1 →
-    ∀ w, ‖(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)) -
+    ∀ w, ‖(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) -
         (plane ((gafStageQ L Z 1).starProjection (cgpGlobalMap L Z p))).starProjection)
       ((gafStageQ L Z 1).starProjection (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p w))‖ ≤
       eg * Real.sqrt (g.inner p w w) := by
   intro hx w
-  have htags : cgpQ2Tags L Z = gafStageTags L Z 1 := rfl
+  have htags : cgpEdgeProjectionTags L Z = gafStageTags L Z 1 := rfl
   set x := (gafStageQ L Z 1).starProjection (cgpGlobalMap L Z p) with hxdef
   have hx' : x ∈ gafCloud L Z 1 := by rw [hxdef]; exact hx
   let i := Classical.choose (hrank x hx')
   have hi := (Classical.choose_spec (hrank x hx')).2
-  have hq : cgpProjMap L Z (cgpQ2Tags L Z) p = x := by
+  have hq : cgpProjMap L Z (cgpEdgeProjectionTags L Z) p = x := by
     rw [htags, hxdef]
     exact (gafStageQ_starProjection_globalMap L Z 1 p).symm
   rw [← gafStage_projMap_mvfderiv L Z 1 (hF p), ← htags]
@@ -109,13 +109,13 @@ theorem gafStage_two_normal
     rw [← hss]
     field_simp [(hρ i).ne', hs.ne']
   have hlt := hi p hq (((ρ i)⁻¹ * s)⁻¹ • w) hw
-  have heq : (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) p
+  have heq : (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpEdgeProjectionTags L Z)) p
         (((ρ i)⁻¹ * s)⁻¹ • w) -
-      (plane x).starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) p
+      (plane x).starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpEdgeProjectionTags L Z)) p
         (((ρ i)⁻¹ * s)⁻¹ • w)) =
-      s⁻¹ • (ContinuousLinearMap.id ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)) -
+      s⁻¹ • (ContinuousLinearMap.id ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) -
         (plane x).starProjection)
-        (mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) p w) := by
+        (mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpEdgeProjectionTags L Z)) p w) := by
     have hcs : (ρ i)⁻¹ * ((ρ i)⁻¹ * s)⁻¹ = s⁻¹ := by
       calc
         (ρ i)⁻¹ * ((ρ i)⁻¹ * s)⁻¹ = (ρ i)⁻¹ * (s⁻¹ * ρ i) := by
@@ -125,36 +125,36 @@ theorem gafStage_two_normal
             inv_mul_cancel₀ (hρ i).ne', mul_one]
     rw [map_smul, smul_smul, hcs, map_smul, sub_apply, ContinuousLinearMap.id_apply, smul_sub]
   rw [heq, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hs)] at hlt
-  have h2 : ‖(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)) -
+  have h2 : ‖(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) -
       (plane x).starProjection)
-      (mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) p w)‖ < eg * s := by
+      (mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpEdgeProjectionTags L Z)) p w)‖ < eg * s := by
     rw [inv_mul_lt_iff₀ hs] at hlt
     linarith
   exact h2.le
 
 theorem gafStage_three_normal
-    (hF : ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²))
+    (hF : ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
       (cgpGlobalMap L Z) p)
-    (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²))) {eg : ℝ}
+    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) {eg : ℝ}
     (hrank : ∀ x ∈ gafCloud L Z 2, ∃ i : L.slim.finite_centres.toFinset,
-      ∀ q, cgpProjMap L Z (cgpQ3Tags L Z) q = x → ∀ v,
-        ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ3Tags L Z)) q v -
+      ∀ q, cgpProjMap L Z (cgpSlimProjectionTags L Z) q = x → ∀ v,
+        ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpSlimProjectionTags L Z)) q v -
             ((plane x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (cgpProjMap L Z (cgpQ3Tags L Z)) q) v : BlockSpace (fun _ : CGPTag L Z => ℝ²))‖ ≤
+              (cgpProjMap L Z (cgpSlimProjectionTags L Z)) q) v : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))‖ ≤
           eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) (p : X) :
     (gafStageQ L Z 2).starProjection (cgpGlobalMap L Z p) ∈ gafCloud L Z 2 →
-    ∀ w, ‖(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)) -
+    ∀ w, ‖(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) -
         (plane ((gafStageQ L Z 2).starProjection (cgpGlobalMap L Z p))).starProjection)
       ((gafStageQ L Z 2).starProjection (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p w))‖ ≤
       eg * Real.sqrt (g.inner p w w) := by
   intro hx w
   obtain ⟨i, hi⟩ := hrank _ hx
-  have hq : cgpProjMap L Z (cgpQ3Tags L Z) p =
+  have hq : cgpProjMap L Z (cgpSlimProjectionTags L Z) p =
       (gafStageQ L Z 2).starProjection (cgpGlobalMap L Z p) :=
     (gafStageQ_starProjection_globalMap L Z 2 p).symm
   have hn := normal_error_of_rank _ _ (inv_pos.mpr (hρ i.1)) w (hi p hq w)
-  simpa only [show cgpQ3Tags L Z = gafStageTags L Z 2 from rfl,
+  simpa only [show cgpSlimProjectionTags L Z = gafStageTags L Z 2 from rfl,
     gafStage_projMap_mvfderiv L Z 2 (hF p)] using hn
 
 end Model
@@ -168,26 +168,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_GAF6s
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_GAF6s
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_GAF6s
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem stageTwo_cutoff_point
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
-    (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hpert : ∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤
       4 * gafKappa / 5 * ρ p)
     (hZM : ∀ (j : P.edge.finite_centres.toFinset) p, P.edge.cutoff j.1 p = 0 →
@@ -212,11 +212,11 @@ theorem stageTwo_cutoff_point
   · exact (hcut.1.contDiffAt (hopen.mem_nhds hseg.1)).differentiableAt (by simp)
 
 theorem stageThree_cutoff_point
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
-    (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hpert : ∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤
       4 * gafKappa / 5 * ρ p)
     (hZM : ∀ (j : P.slim.finite_centres.toFinset) p, P.slim.cutoff j.1 p = 0 →
@@ -238,19 +238,19 @@ theorem stageThree_cutoff_point
     ⟨j, hj, by rw [norm_planeAxis]; exact hη⟩
 
 theorem stageTwo_step
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
-    (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1)
         (sel x) = x)
-    (plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-    (Pst : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+    (Pst : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     {Ξ sg eg E H₀ : ℝ} (hΞ : 0 ≤ Ξ) (hsg : 0 < sg) (heg : 0 ≤ eg) (hE0 : 0 ≤ E)
     (hE : E ≤ 3 * sg / 10) (hEκ : E ≤ 4 * gafKappa / 5) (hH₀ : 0 ≤ H₀)
     (hPst : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∀ z ∈ ball x (sg * ρ (sel x)),
@@ -259,16 +259,16 @@ theorem stageTwo_step
       DifferentiableAt ℝ Pst z ∧ ‖fderiv ℝ Pst z - (plane x).starProjection‖ ≤ Ξ)
     (hrank : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∃ i ∈ P.edge.centres,
       ∀ q : X,
-      cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x →
+      cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) q = x →
         ∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
           ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-              (cgpQ2Tags P.toLocalChartFamily P.zero)) q w -
+              (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w -
             (plane x).starProjection
               ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                (cgpQ2Tags P.toLocalChartFamily P.zero)) q w)‖ < eg)
-    (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+                (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) q w)‖ < eg)
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hf : ∀ p, MDifferentiableAt 𝓘(ℝ, E3)
-      𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) f p)
+      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) f p)
     (hprior : ∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ E * ρ p)
     (hpriorD : ∀ p w, ‖mvfderiv 𝓘(ℝ, E3) f p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
@@ -302,7 +302,7 @@ theorem stageTwo_step
   have hder := derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, hσs_one⟩ hσc hγc
     hεr
   have hF : ∀ q, MDifferentiableAt 𝓘(ℝ, E3)
-      𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
       (cgpGlobalMap P.toLocalChartFamily P.zero) q := fun q =>
     (hder.1 q).mdifferentiableAt (by simp)
   have hnormal := gafStage_two_normal P.toLocalChartFamily P.zero hF plane P.edge.centres
@@ -318,19 +318,19 @@ theorem stageTwo_step
       (fun w => Real.sqrt_nonneg _) (hder.2 p) hnormal (hpriorD p)
 
 theorem stageThree_step
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
-    (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2)
         (sel x) = x)
-    (plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-    (Pst : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+    (Pst : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     {Ξ sg eg E H₀ : ℝ} (hΞ : 0 ≤ Ξ) (hsg : 0 < sg) (heg : 0 ≤ eg) (hE0 : 0 ≤ E)
     (hE : E ≤ 3 * sg / 10) (hEκ : E ≤ 4 * gafKappa / 5) (hH₀ : 0 ≤ H₀)
     (hPst : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2, ∀ z ∈ ball x (sg * ρ (sel x)),
@@ -339,16 +339,16 @@ theorem stageThree_step
       DifferentiableAt ℝ Pst z ∧ ‖fderiv ℝ Pst z - (plane x).starProjection‖ ≤ Ξ)
     (hrank : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
-      ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q = x →
+      ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q = x →
         ∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-            (cgpQ3Tags P.toLocalChartFamily P.zero)) q v -
+            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v -
             ((plane x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero))
-                q) v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))‖ ≤
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero))
+                q) v : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))‖ ≤
           eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v))
-    (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hf : ∀ p, MDifferentiableAt 𝓘(ℝ, E3)
-      𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) f p)
+      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) f p)
     (hprior : ∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ E * ρ p)
     (hpriorD : ∀ p w, ‖mvfderiv 𝓘(ℝ, E3) f p w -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
@@ -381,7 +381,7 @@ theorem stageThree_step
   have hder := derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith only [hσs1]⟩ hσc hγc
     hεr
   have hF : ∀ q, MDifferentiableAt 𝓘(ℝ, E3)
-      𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
       (cgpGlobalMap P.toLocalChartFamily P.zero) q := fun q =>
     (hder.1 q).mdifferentiableAt (by simp)
   have hnormal := gafStage_three_normal P.toLocalChartFamily P.zero hF plane hrank p

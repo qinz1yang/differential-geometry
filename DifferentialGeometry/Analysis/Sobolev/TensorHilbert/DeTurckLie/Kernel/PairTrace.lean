@@ -165,8 +165,8 @@ private lemma deTurckLieConnectionDifferenceDerivativePairTraceOperator_toModel 
 def deTurckLieConnectionDifferenceDerivativeSymCc (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 4 :=
   domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-      (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg) +
-    deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg
+      (deTurckLieConnectionDifferenceDerivativeLoweredLinearizedCc (I := I) (M := M) g₀ T g₁ g_bg) +
+    deTurckLieConnectionDifferenceDerivativeLoweredLinearizedCc (I := I) (M := M) g₀ T g₁ g_bg
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
@@ -177,13 +177,13 @@ private lemma deTurckLieConnectionDifferenceDerivativeLoweredG1Cc_unitModel_appl
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w)
     (x : M) (m : Fin 4 → E) :
     unitModel (I := I) (M := M) g₀ 4
-        (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg) x m =
+        (deTurckLieConnectionDifferenceDerivativeLoweredLinearizedCc (I := I) (M := M) g₀ T g₁ g_bg) x m =
       g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) := by
-  rw [deTurckLieConnectionDifferenceDerivativeLoweredG1Cc, unitModel_add_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 4]
+  rw [deTurckLieConnectionDifferenceDerivativeLoweredLinearizedCc, unitModel_add_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 4]
   rw [deTurckLieConnectionDifferenceDerivativeLoweredCc_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x m]
   rw [deTurckLieConnectionDifferenceDerivativeLoweredPerturbCc_unitModel_apply (I := I) (M := M) g₀ T g₁ g_bg x m]
   rw [htie x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x
@@ -214,7 +214,7 @@ private lemma deTurckLieConnectionDifferenceDerivativeSymCc_unitModel_apply (g�
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) := by
   rw [deTurckLieConnectionDifferenceDerivativeSymCc, unitModel_add_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 4]
   rw [domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-    (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg) x]
+    (deTurckLieConnectionDifferenceDerivativeLoweredLinearizedCc (I := I) (M := M) g₀ T g₁ g_bg) x]
   rw [ContinuousMultilinearMap.domDomCongr_apply]
   rw [deTurckLieConnectionDifferenceDerivativeLoweredG1Cc_unitModel_apply (I := I) (M := M) g₀ T g₁ g_bg htie x
     (fun i => m ((Equiv.swap (0 : Fin 4) 1) i))]
@@ -225,7 +225,7 @@ private lemma deTurckLieConnectionDifferenceDerivativeSymCc_unitModel_apply (g�
     show (Equiv.swap (0 : Fin 4) 1) 3 = 3 from by decide]
 
 omit [SigmaCompactSpace M] in
-lemma iteratedCovGrad_succ_cometricDT_zero_deTurckLieConnectionDifferenceDerivative (g₀ : SmoothRiemannianMetric I M) (s m : ℕ) :
+lemma iteratedCovGrad_positive_cometricDoubleTraceField_eq_zero (g₀ : SmoothRiemannianMetric I M) (s m : ℕ) :
     iteratedCovGrad (I := I) g₀ (s + 2) s (m + 1)
       (cometricDoubleTraceField (I := I) g₀ s) = 0 := by
   induction m with
@@ -310,7 +310,7 @@ private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemanni
                 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) = 0 := by
     intro i' _ hi'0
     obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi'0
-    rw [iteratedCovGrad_succ_cometricDT_zero_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ s m]
+    rw [iteratedCovGrad_positive_cometricDoubleTraceField_eq_zero (I := I) (M := M) g₀ s m]
     rw [show ((0 : SmoothCcTensor g₀ (s + 2) (s + (m + 1))).toSection x) =
         (0 : TensorRSSpace (s + 2) (s + (m + 1)) I x) from by
       rw [SmoothCcTensor.toSection_zero]; rfl]

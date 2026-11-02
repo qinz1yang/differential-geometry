@@ -119,7 +119,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace csModel M] [IsManifold (
   (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡 3) N)
   (a : csSphere ≃ₜ csSphere)
 
-abbrev CSIndex := {f : OpenPartialHomeomorph M csModel // f ∈ atlas csModel M} ⊕
+abbrev ConnectedSumChartIndex := {f : OpenPartialHomeomorph M csModel // f ∈ atlas csModel M} ⊕
   ({g : OpenPartialHomeomorph N csModel // g ∈ atlas csModel N} ⊕ Unit)
 
 def seamChartX : OpenPartialHomeomorph (ConnectedSumQuotient c d a) csModel :=
@@ -156,7 +156,7 @@ theorem seamChartX_symm_apply (x : Seam) :
     rw [seamChartX_source]
     exact Set.mem_range_self x)
 
-def csChart (k : CSIndex (M := M) (N := N)) :
+def csChart (k : ConnectedSumChartIndex (M := M) (N := N)) :
     OpenPartialHomeomorph (ConnectedSumQuotient c d a) csModel :=
   match k with
   | .inl f => (leftChart c d a (by norm_num : 0 < (3 : ℕ)) f.1).symm
@@ -178,7 +178,7 @@ theorem csChart_inr_inl (g : {g : OpenPartialHomeomorph N csModel // g ∈ atlas
 
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] in
 theorem csChart_covers (x : ConnectedSumQuotient c d a) :
-    ∃ k : CSIndex (M := M) (N := N), x ∈ (csChart c d a k).source := by
+    ∃ k : ConnectedSumChartIndex (M := M) (N := N), x ∈ (csChart c d a k).source := by
   rcases jointly_surjective c d a x with ⟨p, rfl⟩ | ⟨q, rfl⟩
   · rcases BallChart.interior_boundary_cover c p with ⟨y, rfl⟩ | ⟨z, rfl⟩
     · refine ⟨Sum.inl ⟨chartAt csModel (y : M), chart_mem_atlas csModel (y : M)⟩, ?_⟩
@@ -705,7 +705,7 @@ theorem contDiffOn_rightChart_trans_seamChart (g : OpenPartialHomeomorph N csMod
     rw [hz3]
     exact (reflectMapInv_reflectMap a z).symm
 
-def csChartFamily : CSIndex (M := M) (N := N) →
+def csChartFamily : ConnectedSumChartIndex (M := M) (N := N) →
     OpenPartialHomeomorph (ConnectedSumQuotient c d a) csModel :=
   fun k => csChart c d a k
 

@@ -755,7 +755,7 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
         (ContinuousLinearMap.inl ℝ _ _)) ((D.chart q hq).leftModelSphere ε) (f q - ε - c)
         ?_ ?_ ?_
       · intro y hy
-        exact (D.chart q hq).le_subset_ball (D.chart q hq).hRR'
+        exact (D.chart q hq).le_subset_ball (D.chart q hq).normalFormRadius_lt_chartBallRadius
           ((D.chart q hq).morseNorm_le_R_of_mem_leftModelSphere (hεR q hq) hy)
       · intro y hy
         refine ⟨negPart (D.chart q hq).hk y, hy.2, ?_⟩
@@ -771,7 +771,7 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
         (ContinuousLinearMap.inr ℝ _ _)) ((D.chart p hp).rightModelSphere ε) (f p + ε - c)
         ?_ ?_ ?_
       · intro y hy
-        exact (D.chart p hp).le_subset_ball (D.chart p hp).hRR'
+        exact (D.chart p hp).le_subset_ball (D.chart p hp).normalFormRadius_lt_chartBallRadius
           ((D.chart p hp).morseNorm_le_R_of_mem_rightModelSphere (hεR p hp) hy)
       · intro y hy
         refine ⟨posPart (D.chart p hp).hk y, hy.2, ?_⟩

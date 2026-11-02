@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaleConsumers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledFootprintAndKappa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalCutoffSupply
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromLateLinkedRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryRestrictionContradiction
@@ -29,7 +29,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1std p6X2std p6Ctime p6BadC htransMBad)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
 
 namespace ObservedHistory
 
@@ -82,8 +82,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -287,8 +287,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -490,8 +490,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -750,8 +750,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -1013,8 +1013,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -1076,8 +1076,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ (Rrad ζ₀ B Dcap : ℝ), 0 < ζ₀ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -1145,8 +1145,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
         (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -1200,8 +1200,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∃ Cder : ℝ≥0,
@@ -1278,8 +1278,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∃ Cgrad : ℝ≥0,
@@ -1346,8 +1346,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ Aseed : ℝ, 1 < Aseed →
         ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -1425,8 +1425,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ QA : ℝ, 0 < QA →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -1481,7 +1481,7 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       2 ≤ pB.modelOrder →
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength
         pB.fixed.collar_pos) :
-    DifferentialGeometry.RicciFlow.LongTime.HP6bTwoLevelTime.{u} P g := by
+    DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCoreTwoLevelTime.{u} P g := by
   obtain ⟨_c₀w, -, Cbw, Rnw, ζw, δ₀w, m₀w, hCbw, hζw, hδ₀w, hRnw, hm₀w, hWr⟩ :=
     outerTwoLevelTime_no.{u} hkerJx
   obtain ⟨_c₀r, -, Cbr, Rnr, ζr, δ₀r, m₀r, hCbr, hζr, hδ₀r, hRnr, hm₀r, -, hB⟩ :=
@@ -1501,11 +1501,11 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
   have hFF : F = F₀ := DifferentialGeometry.RicciFlow.LongTime.rawSurgery_ext (hF.trans hF₀.symm)
   subst F₀
   have hOS := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
-    (le_refl (DifferentialGeometry.RicciFlow.Surgery.C1ceil.{u} Γ)) (le_refl (DifferentialGeometry.RicciFlow.Surgery.C2ceil.{u} Γ))
+    (le_refl (DifferentialGeometry.RicciFlow.Surgery.surgeryFirstCeiling.{u} Γ)) (le_refl (DifferentialGeometry.RicciFlow.Surgery.surgerySecondCeiling.{u} Γ))
     (le_refl Γ.Ctime)
   have hcan₁ := DifferentialGeometry.RicciFlow.LongTime.hcan1_of_scrsPlus_fine hS hfine F q hF hq
   obtain ⟨hcb, hL1, hL2, -⟩ := hrestP_bad_numerics.{u} Γ
-    (C1 := LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ) (C2 := LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ)
+    (C1 := LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ) (C2 := LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ)
     (Ctime := LongTime.p6Ctime.{u} Γ) le_rfl le_rfl le_rfl
   have hdom := DifferentialGeometry.RicciFlow.LongTime.hdomL_bad.{u} Γ
   have hc1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadC.{u} Γ
@@ -1514,14 +1514,14 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
   have hC2f : 1 ≤ 1200 * LongTime.p6BadC.{u} Γ := by linarith only [hc1]
   have hm1 : LongTime.htransMBad.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
   have hE := transverse_estimate_of_late_linked_records (F := F) (qc := q₀) (ε := Γ.epsilon)
-    (C1 := LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ) (C2 := LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ)
+    (C1 := LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ) (C2 := LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ)
     (Ctime := LongTime.p6Ctime.{u} Γ)
     (C1f := max (LongTime.p6BadC.{u} Γ) 9 + Real.sqrt (LongTime.p6BadC.{u} Γ))
     (C2f := 1200 * LongTime.p6BadC.{u} Γ) (m := LongTime.htransMBad.{u} Γ)
     (η₁ := LongTime.p6FineEta Γ.epsilon) (C1₁ := LongTime.p6BadC.{u} Γ) (C2₁ := LongTime.p6BadC.{u} Γ)
     (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊) hP5L₀ hδ₀ Γ.epsilon_pos (LongTime.p6FineEta_pos Γ.epsilon_pos)
     (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le Γ.epsilon)
-    (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS Γ.epsilon)
+    (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness Γ.epsilon)
     hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith only [hdom.2])
   have hmo := hmono hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
   obtain ⟨phi, hphi, hpin⟩ := hpinch hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
@@ -1530,8 +1530,8 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
       rfl rfl rfl rfl
   obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
       rfl rfl rfl rfl rfl
-  have hfoot := hfootE_of_fresh_hP6bEnv (P := P) (g := g) (F := F) (ε := Γ.epsilon)
-    (C1 := LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ) (C2 := LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ)
+  have hfoot := eventually_bufferedFootprintData_of_fresh_environment (P := P) (g := g) (F := F) (ε := Γ.epsilon)
+    (C1 := LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ) (C2 := LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ)
     (Ctime := LongTime.p6Ctime.{u} Γ) (q := q)
     (C1f := max (LongTime.p6BadC.{u} Γ) 9 + Real.sqrt (LongTime.p6BadC.{u} Γ))
     (C2f := 1200 * LongTime.p6BadC.{u} Γ) (m := LongTime.htransMBad.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
@@ -1545,7 +1545,7 @@ theorem exists_canonicalLateTimeCore_of_eventSlabEstimates (P : OrientedThreeSta
     (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
     Γ.epsilon_pos hε11 hC1f hC2f (DifferentialGeometry.RicciFlow.LongTime.htransMBad_pos.{u} Γ) hm1 le_rfl
   have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
-    (C1 := LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ) (C2 := LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ)
+    (C1 := LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ) (C2 := LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ)
     (Ctime := LongTime.p6Ctime.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ)
@@ -1641,7 +1641,7 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
           pBase.modelAccuracy ≤ ε₀ → LongTime.capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          DifferentialGeometry.RicciFlow.Surgery.C1ceil.{u} Γf ≤ C1 → DifferentialGeometry.RicciFlow.Surgery.C2ceil.{u} Γf ≤ C2 →
+          DifferentialGeometry.RicciFlow.Surgery.surgeryFirstCeiling.{u} Γf ≤ C1 → DifferentialGeometry.RicciFlow.Surgery.surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -1705,8 +1705,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -1910,8 +1910,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -2113,8 +2113,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -2373,8 +2373,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -2636,8 +2636,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -2699,8 +2699,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ (Rrad ζ₀ B Dcap : ℝ), 0 < ζ₀ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -2768,8 +2768,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
         (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -2823,8 +2823,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∃ Cder : ℝ≥0,
@@ -2901,8 +2901,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
       ∃ Cgrad : ℝ≥0,
@@ -2969,8 +2969,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ Aseed : ℝ, 1 < Aseed →
         ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -3048,8 +3048,8 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ QA : ℝ, 0 < QA →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -3104,7 +3104,7 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       2 ≤ pB.modelOrder →
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength
         pB.fixed.collar_pos) :
-    DifferentialGeometry.RicciFlow.LongTime.A12EnhancedFullConclusion P g :=
+    DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g :=
   DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7two_contracts P g
     (DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime P g hglue hguard hnative)
     (exists_canonicalLateTimeCore_of_eventSlabEstimates P g hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel
@@ -3141,8 +3141,8 @@ theorem hgapJ_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       hgapJ_no F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀) :
@@ -3164,8 +3164,8 @@ theorem hgapJ_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -3352,7 +3352,7 @@ theorem hgapJ_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
                   C * ((Kh n).event j').incoming.flow.scalar v w) :=
   h
 
-theorem hgapJ8_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem local_gap_with_eightfold_scalar_lower_bound_of_uniform_estimates (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -3383,11 +3383,11 @@ theorem hgapJ8_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
-      hgapJ8_no F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+      canonicalCutoffEightfoldGapWithCutoffConstants F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
         (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
         (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime Ctime₀ T₀ Qt
         Cb Rn ζ δ₀ m₀) :
@@ -3409,8 +3409,8 @@ theorem hgapJ8_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -3600,7 +3600,7 @@ theorem hgapJ8_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
                   C * ((Kh n).event j').incoming.flow.scalar v w) :=
   h
 
-theorem hgapJF_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem terminal_slab_local_gap_with_fourfold_scalar_lower_bound_of_uniform_estimates (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -3626,11 +3626,11 @@ theorem hgapJF_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
-      hgapJF_no F q ε C1 C2 Ctime T₀ Qt) :
+      canonicalCutoffFourfoldGap F q ε C1 C2 Ctime T₀ Qt) :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
@@ -3644,8 +3644,8 @@ theorem hgapJF_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -3892,7 +3892,7 @@ theorem hgapJF_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
                 ENNReal.ofReal (L n / Real.sqrt (R n))) :=
   h
 
-theorem hgapJF8_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem terminal_slab_local_gap_with_eightfold_scalar_lower_bound_of_uniform_estimates (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -3918,11 +3918,11 @@ theorem hgapJF8_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
-      hgapJF8_no F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+      canonicalCutoffEightfoldGapWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
         (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
         (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt) :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
@@ -3938,8 +3938,8 @@ theorem hgapJF8_slot_of_contract (P : OrientedThreeStage.{u}) (g : P.Metric)
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
       Qt = Qtsel Γ T F q →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),

@@ -139,18 +139,18 @@ include h₁ h₂ in
 theorem foldPhiB_lt_of_lens {z : ℂ} (hz : z ∈ σ.domOne) (h1 : σ.foldH ≤ σ.etaOne z)
     (hφ : 0 ≤ discAngle (σ.discOne z) ∧ discAngle (σ.discOne z) ≤ σ.θ₁)
     (hs : σ.sinhN z < 1 / 10) : σ.foldPhiB < discAngle (σ.discOne z) := by
-  have hD := σ.foldSD_pos h₁ h₂
+  have hD := σ.foldSinhDistance_pos h₁ h₂
   have hH := σ.foldH_pos
   have hmono := σ.sinhRad_le_sinhRad hH h1
   have hθ := σ.θ₁_le
   have hsin0 : 0 ≤ Real.sin (σ.θ₁ - discAngle (σ.discOne z)) :=
     Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith [hφ.1, Real.pi_pos])
   rw [σ.sinhN_eq_sinhRad hz] at hs
-  have h2 : σ.foldSD * Real.sin (σ.θ₁ - discAngle (σ.discOne z)) < 1 / 10 :=
+  have h2 : σ.foldSinhDistance * Real.sin (σ.θ₁ - discAngle (σ.discOne z)) < 1 / 10 :=
     lt_of_le_of_lt (mul_le_mul_of_nonneg_right hmono hsin0) hs
   have h3 : Real.sin (σ.θ₁ - discAngle (σ.discOne z)) < Real.sin (σ.θ₁ - σ.foldPhiB) := by
     rw [σ.sin_sub_foldPhiB h₁ h₂, lt_div_iff₀ hD]
-    linarith [mul_comm σ.foldSD (Real.sin (σ.θ₁ - discAngle (σ.discOne z)))]
+    linarith [mul_comm σ.foldSinhDistance (Real.sin (σ.θ₁ - discAngle (σ.discOne z)))]
   have hb := σ.foldPhiB_pos h₁ h₂
   have hb' := σ.foldPhiB_lt h₁ h₂
   by_contra hle

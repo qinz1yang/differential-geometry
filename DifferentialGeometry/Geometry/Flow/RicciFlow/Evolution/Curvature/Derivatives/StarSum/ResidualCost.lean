@@ -47,7 +47,7 @@ theorem e0Field_cost_any {Idx : Type*} [Fintype Idx]
       (StarSum2Cost.base 0 0 0 0 σD1))
       (StarSum2Cost.base 0 0 0 0 σD2))
       (StarSum2Cost.base 0 0 0 0 σD3))
-      (StarSum2Cost.base 0 0 0 0 σD4) using 1
+      (StarSum2Cost.base 0 0 0 0 driftTermFourStarPermutation) using 1
   all_goals ring
 
 def rmBaseReact {Idx : Type*} [Fintype Idx]
@@ -75,7 +75,7 @@ theorem e0Field_comp_any {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
           + starBaseField (I := I) S t 0 0 0 0 σD1 x (fun p => basis (m p))
           + starBaseField (I := I) S t 0 0 0 0 σD2 x (fun p => basis (m p))
           + starBaseField (I := I) S t 0 0 0 0 σD3 x (fun p => basis (m p))
-          + starBaseField (I := I) S t 0 0 0 0 σD4 x (fun p => basis (m p)) := rfl
+          + starBaseField (I := I) S t 0 0 0 0 driftTermFourStarPermutation x (fun p => basis (m p)) := rfl
   rw [hev, btStar_eq (I := I) S t basis horth m,
     btStar2 (I := I) S t basis horth m, btStar3 (I := I) S t basis horth m,
     btStar4 (I := I) S t basis horth m, drStar1 (I := I) S t basis horth m,

@@ -118,7 +118,7 @@ private lemma metricLoweredConnectionDifference_unitModel_apply (g₀ g₁ g_bg 
       g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1) -
         RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x (m 0) (m 1)) (m 2) from by
     rw [map_sub, sub_apply]]
-  rw [connectionDifference_endpoint_cocycle (I := I) g₀ g₁ g_bg x (m 0) (m 1)]
+  rw [connectionDifference_cocycle (I := I) g₀ g₁ g_bg x (m 0) (m 1)]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

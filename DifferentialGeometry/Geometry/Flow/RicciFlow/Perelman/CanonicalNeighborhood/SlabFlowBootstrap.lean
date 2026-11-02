@@ -168,25 +168,25 @@ variable {X : FlowSequence.{u}} {depthBound : ℝ}
 
 theorem IsSlabLimit.isSolutionOn_of_spatialJets
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
-    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hlim : IsSlabLimit L delta hd g)
     (hjets : ∀ (p : L.space.M) (r : ℕ) (i j : Fin (Module.finrank ℝ ThreeSpace)),
       ContinuousOn (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
-        (chartGramOnE (I := I3) (g q.1) p i j) q.2)
-        (Icc (-delta) 0 ×ˢ (extChartAt I3 p).target)) :
+        (chartGramOnE (I := ThreeSpaceModel) (g q.1) p i j) q.2)
+        (Icc (-delta) 0 ×ˢ (extChartAt ThreeSpaceModel p).target)) :
     IsSolutionOn (flowOn (N := L.space.M)
       (RealTimeInterval.closed (-delta) 0 (by linarith)) g) := by
-  have hpde : ∀ t ∈ Ioo (-delta) 0, ∀ (x : L.space.M) (v w : TangentSpace I3 x),
+  have hpde : ∀ t ∈ Ioo (-delta) 0, ∀ (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x),
       HasDerivAt (fun s => (g s).inner x v w)
-        (-2 * ricciTensor (I := I3) (g t) x v w) t :=
+        (-2 * ricciTensor (I := ThreeSpaceModel) (g t) x v w) t :=
     fun t ht => IsSlabLimit.metric_hasDerivAt L hle hlim ht
   have hgram : ∀ (p : L.space.M) (i j : Fin (Module.finrank ℝ ThreeSpace)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I3) 𝓘(ℝ) ∞
-        (fun q : ℝ × L.space.M => chartGramMatrix (I := I3) (g q.1) p q.2 i j)
-        (Icc (-delta) 0 ×ˢ (trivializationAt ThreeSpace (TangentSpace I3) p).baseSet) := by
+      ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeSpaceModel) 𝓘(ℝ) ∞
+        (fun q : ℝ × L.space.M => chartGramMatrix (I := ThreeSpaceModel) (g q.1) p q.2 i j)
+        (Icc (-delta) 0 ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeSpaceModel) p).baseSet) := by
     intro p i j
     have hmodel := chartGram_contDiffOn_of_spatialJets g p (by linarith : -delta < 0)
-      (isOpen_extChartAt_target (I := I3) p) Subset.rfl (hjets p)
+      (isOpen_extChartAt_target (I := ThreeSpaceModel) p) Subset.rfl (hjets p)
       hpde
     exact slabGram_model_to_manifold g (Icc (-delta) 0) p i j
       ((contDiffOn_pi.mp (contDiffOn_pi.mp hmodel i)) j)

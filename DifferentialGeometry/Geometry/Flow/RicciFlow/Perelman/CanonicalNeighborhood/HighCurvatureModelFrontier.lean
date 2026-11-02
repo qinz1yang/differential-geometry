@@ -28,7 +28,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
 theorem tendsto_add_const_atTop_nat (N : ℕ) :
@@ -37,7 +37,7 @@ theorem tendsto_add_const_atTop_nat (N : ℕ) :
   exact le_trans (Nat.le_add_right b N) (Nat.add_le_add_right hx N)
 
 def MaximalPointSlabCompactness {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) : Prop :=
   ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
     ∀ (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
@@ -45,18 +45,18 @@ def MaximalPointSlabCompactness {T : ℝ} (hT : 0 < T)
       (hpos : ∀ i, 0 < S.scalar (t i) (x i)),
       (∀ i, theta ≤ t i) →
       Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
-      ∃ (L : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) (phi : ℕ → ℕ)
-        (F : PointedRiemannianConvergenceMaps (I := I3)
+      ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
+        (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
           ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
-          (L.atTime (I := I3) 0) phi),
-        StrictMono phi ∧ IsAncientKappaSolution (I := I3) kappa L ∧
-        PointedFlowScalarAtBase (I := I3) L 1 ∧
+          (L.atTime (I := ThreeSpaceModel) 0) phi),
+        StrictMono phi ∧ IsAncientKappaSolution (I := ThreeSpaceModel) kappa L ∧
+        PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
         (∀ t' : ℝ, t' ≤ 0 →
-          ∃ Ft : PointedRiemannianConvergenceMaps (I := I3)
+          ∃ Ft : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
             ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime t')
-            (L.atTime (I := I3) t') phi,
-            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := I3) Ft
-              (CanonicalMetricCompactness.canonicalSourceData (I := I3) Ft) K 2) ∧
+            (L.atTime (I := ThreeSpaceModel) t') phi,
+            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := ThreeSpaceModel) Ft
+              (CanonicalMetricCompactness.canonicalSourceData (I := ThreeSpaceModel) Ft) K 2) ∧
         (∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
           ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
             K ⊆ (F.partialDiffeomorph i).source ∧
@@ -66,18 +66,18 @@ def MaximalPointSlabCompactness {T : ℝ} (hT : 0 < T)
                   (phi i)).S.base.metric s)
               (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta)) ∧
         (∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
-          riemannianBallOf (I := I3)
+          riemannianBallOf (I := ThreeSpaceModel)
               (rescaledMetric S (t (phi i)) (S.scalar (t (phi i)) (x (phi i)))
                 (hpos (phi i)) 0) (x (phi i)) r ⊆
             (fun a => F.partialDiffeomorph i a) '' (F.partialDiffeomorph i).source) ∧
         (∃ ori : TangentOrientationSection L.M, ∀ i y,
           y ∈ (F.partialDiffeomorph i).source →
-          ∃ hf : Function.Bijective (mfderiv I3 I3 (F.partialDiffeomorph i) y),
+          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y),
             PreservesTangentOrientationAt ori o (F.partialDiffeomorph i) y hf)
 
 theorem maximal_point_singularity_model_of_maximalPointSlabCompactness
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactness.{u} hT S hS o) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
@@ -115,7 +115,7 @@ theorem maximal_point_singularity_model_of_maximalPointSlabCompactness
 
 theorem arbitrary_high_curvature_blowup_of_maximalPointSlabCompactness
     [CompactSpace M] {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactness.{u} hT S hS o) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ (x : ℕ → M) (t : ℕ → ℝ),
@@ -130,16 +130,16 @@ theorem arbitrary_high_curvature_blowup_of_maximalPointSlabCompactness
     intro s hs
     exact ⟨hs.1, lt_of_le_of_lt hs.2 (by linarith)⟩
   obtain ⟨C, _hCnn, hC⟩ :=
-    exists_curvature_bound_on_carrier_interval_of_isSolutionOn (I := I3) (M := M) S hS hsub
+    exists_curvature_bound_on_carrier_interval_of_isSolutionOn (I := ThreeSpaceModel) (M := M) S hS hsub
   let Msc : ℝ := (3 : ℝ) ^ 2 * Real.sqrt C
   have hbound : ∀ s ∈ Set.Icc 0 (T / 2), ∀ y : M, S.scalar s y ≤ Msc := by
     intro s hs y
-    have h1 := scalar_abs_le_rm (I := I3) (M := M) (S.base.metric s) y
-    have h2 : normSq0S (I := I3) (S.base.metric s) y 4
-        (metricRm04At (I := I3) (S.base.metric s) y) ≤ C := by
+    have h1 := scalar_abs_le_rm (I := ThreeSpaceModel) (M := M) (S.base.metric s) y
+    have h2 : normSq0S (I := ThreeSpaceModel) (S.base.metric s) y 4
+        (metricRm04At (I := ThreeSpaceModel) (S.base.metric s) y) ≤ C := by
       have h := hC s hs y
       simpa only [SolutionOn.family_metric] using h
-    have h3 : Module.finrank ℝ (TangentSpace I3 y) = Module.finrank ℝ ThreeSpace := rfl
+    have h3 : Module.finrank ℝ (TangentSpace ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
     rw [h3, hdim] at h1
     refine le_trans (le_abs_self _) (le_trans h1 ?_)
     exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt h2) (by positivity)
@@ -194,8 +194,8 @@ theorem buffered_canonical_pullback_of_windowedCanonicalPullback
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
         ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
           ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-            (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
+            [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
             IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
             Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
             OrientedWitness S o delta kappa x t → Nonempty (CanonicalWitness S eps C1 C2 x t) :=
@@ -204,13 +204,13 @@ theorem buffered_canonical_pullback_of_windowedCanonicalPullback
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem isEmpty_windowedModelWitness_of_one_le {D : RealTimeInterval}
-    (S : SolutionOn (I := I3) (M := M) D) (x : M) (t : ℝ) {eps kappa : ℝ} (h : 1 ≤ eps) :
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (x : M) (t : ℝ) {eps kappa : ℝ} (h : 1 ≤ eps) :
     IsEmpty (WindowedModelWitness eps kappa S x t) :=
   ⟨fun W => absurd W.eps_lt_one (not_lt.mpr h)⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem isEmpty_orientedWitness_of_one_le {D : RealTimeInterval}
-    (S : SolutionOn (I := I3) (M := M) D) (o : TangentOrientationSection M) (x : M) (t : ℝ)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M) (x : M) (t : ℝ)
     {eps kappa : ℝ} (h : 1 ≤ eps) :
     IsEmpty (OrientedWitness S o eps kappa x t) :=
   ⟨fun hw => by
@@ -218,19 +218,19 @@ theorem isEmpty_orientedWitness_of_one_le {D : RealTimeInterval}
     exact absurd W.eps_lt_one (not_lt.mpr h)⟩
 
 theorem isEmpty_canonicalWitness_of_one_le {D : RealTimeInterval}
-    (S : SolutionOn (I := I3) (M := M) D) (x : M) (t : ℝ) {eps C1 C2 : ℝ} (h : 1 ≤ eps) :
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (x : M) (t : ℝ) {eps C1 C2 : ℝ} (h : 1 ≤ eps) :
     IsEmpty (CanonicalWitness S eps C1 C2 x t) :=
   ⟨fun W => absurd W.eps_lt_one (not_lt.mpr h)⟩
 
 theorem isEmpty_canonicalWitness_of_nonpos {D : RealTimeInterval}
-    (S : SolutionOn (I := I3) (M := M) D) (x : M) (t : ℝ) {eps C1 C2 : ℝ} (h : eps ≤ 0) :
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (x : M) (t : ℝ) {eps C1 C2 : ℝ} (h : eps ≤ 0) :
     IsEmpty (CanonicalWitness S eps C1 C2 x t) :=
   ⟨fun W => absurd W.eps_pos (not_lt.mpr h)⟩
 
 theorem not_pointedFlowScalarBounded_of_scalarAtBase_lt
-    {P : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval} {r c : ℝ}
-    (hbase : PointedFlowScalarAtBase (I := I3) P r) (hc : c < r) :
-    ¬ PointedFlowScalarBounded (I := I3) P c := by
+    {P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval} {r c : ℝ}
+    (hbase : PointedFlowScalarAtBase (I := ThreeSpaceModel) P r) (hc : c < r) :
+    ¬ PointedFlowScalarBounded (I := ThreeSpaceModel) P c := by
   intro h
   have h0 : (0 : ℝ) ∈ ancientTimeInterval.carrier := by simp
   have hle : P.S.scalar 0 P.basepoint ≤ c := (h 0 h0 P.basepoint).2

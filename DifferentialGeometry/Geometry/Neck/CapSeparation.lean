@@ -21,8 +21,8 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {p : M} {eps : ℝ}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps : ℝ}
 
 private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private local instance : ConnectedSpace (Sphere 2) :=
@@ -64,16 +64,16 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 theorem SpatialNeck.interior_eq_empty_of_frontier_sectional_lower_bound
     (cut : SpatialNeck g eps p)
-    (f : Sphere 2 → M) (hf : IsSmoothEmbedding I2 I3 ∞ f)
+    (f : Sphere 2 → M) (hf : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ f)
     {K : Set M} (hK : IsCompact K)
     (hcapture : K ⊆ cut.cylindricalChart.target) (hfront : frontier K = range f)
     {b : ℝ} (hsmall : 720 * eps < b / metricScalarAt g p)
-    (hsec : ∀ (z : Sphere 2) (u v : TangentSpace I2 z),
-      b * (g.inner (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z u) *
-        g.inner (f z) (mfderiv I2 I3 f z v) (mfderiv I2 I3 f z v) -
-        (g.inner (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z v)) ^ 2) ≤
-      metricRm04StandardAt g (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z v)
-        (mfderiv I2 I3 f z v) (mfderiv I2 I3 f z u)) : interior K = ∅ := by
+    (hsec : ∀ (z : Sphere 2) (u v : TangentSpace SphereModel z),
+      b * (g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z u) *
+        g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z v) -
+        (g.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)) ^ 2) ≤
+      metricRm04StandardAt g (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)
+        (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z u)) : interior K = ∅ := by
   let h := DifferentialGeometry.scaleMetric 2 (by norm_num)
     (Geometry.roundMetric (E := ThreeSpace) (n := 2))
   have hprod : Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2) =
@@ -91,9 +91,9 @@ theorem SpatialNeck.interior_eq_empty_of_frontier_sectional_lower_bound
     exact hh
   · intro z u v
     change (b / Q) *
-      (gQ.inner (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z u) *
-        gQ.inner (f z) (mfderiv I2 I3 f z v) (mfderiv I2 I3 f z v) -
-        (gQ.inner (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z v)) ^ 2) ≤ _
+      (gQ.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z u) *
+        gQ.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z v) (mfderiv SphereModel ThreeSpaceModel f z v) -
+        (gQ.inner (f z) (mfderiv SphereModel ThreeSpaceModel f z u) (mfderiv SphereModel ThreeSpaceModel f z v)) ^ 2) ≤ _
     simp only [gQ, scaleMetric_inner, metricRmStandard_scale]
     have hQ : Q ≠ 0 := cut.Q_pos.ne'
     have heq (a d e : ℝ) : (b / Q) * (Q * a * (Q * d) - (Q * e) ^ 2) =

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterStd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBFRZ
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterExt
 
 set_option autoImplicit false

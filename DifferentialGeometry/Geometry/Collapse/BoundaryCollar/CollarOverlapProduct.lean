@@ -159,7 +159,7 @@ theorem NearlyCuspidalBoundary.product_of_overlapping_collars [ConnectedSpace W.
       (fun x hx => hGireg x (by linarith)) hregj htr
   exact ⟨u, a, b, hab, hu, hureg, D, hDu, hDi, hDj⟩
 
-theorem NearlyCuspidalBoundary.bcp03 [ConnectedSpace W.Carrier]
+theorem NearlyCuspidalBoundary.product_diffeomorph_or_separated_collars [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) :
     (∃ (i j : Fin B.count), i ≠ j ∧ ∃ (u : W.Carrier → ℝ) (a b : ℝ) (hab : a < b),
       ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u ∧ (∀ x, mfderiv W.model 𝓘(ℝ, ℝ) u x ≠ 0) ∧
@@ -184,6 +184,6 @@ theorem NearlyCuspidalBoundary.bcp03 [ConnectedSpace W.Carrier]
         ((B.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := by
       rw [Set.disjoint_iff_inter_eq_empty, ← Set.not_nonempty_iff_eq_empty]
       exact fun hne => h ⟨i, j, hij, hne⟩
-    exact ⟨hdisj, B.bcp03b_inner_collars hK hδ0 hδ hdisj⟩
+    exact ⟨hdisj, B.exists_inner_collar_functions_of_disjoint_collar_images hK hδ0 hδ hdisj⟩
 
 end DifferentialGeometry.Geometry.Collapse

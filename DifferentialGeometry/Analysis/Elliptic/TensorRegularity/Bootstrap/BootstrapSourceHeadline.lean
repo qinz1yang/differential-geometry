@@ -266,7 +266,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
     fun a y => densityOnEuclid (I := I) g α y *
       covChartMetricGram (I := I) (M := M) g r s α a.1 a.2.1 y *
       chartInvGramEuclid (I := I) g α a.2.2.1 a.2.2.2 y *
-      lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ a.2.2.2 a.2.1 y
+      lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ a.2.2.2 a.2.1 y
       with hcA_def
   set cBC : IdxBC → EuclN → ℝ :=
     fun a y => densityOnEuclid (I := I) g α y *
@@ -276,7 +276,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
         a.1.1 a.2.2.2.2.1 a.1.2 a.2.2.2.2.2 y *
       (euclidPartial (E := E) a.2.2.2.1
           (gramInvEntry (I := I) (M := M) g r s α a.2.1 P₀) y +
-        lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀
+        lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀
           a.2.2.2.1 a.2.1 y) with hcBC_def
   have hcA_cd : ∀ a ∈ (Finset.univ : Finset IdxA),
       ContDiffOn ℝ ∞ (cA a) (chartTargetEuclid (I := I) (M := M) α) := by
@@ -284,7 +284,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
     exact (((densityOnEuclid_contDiffOn (I := I) g α).mul
       (covChartMetricGram_contDiffOn (I := I) (M := M) g r s α a.1 a.2.1)).mul
       (chartInvGramEuclid_contDiffOn (I := I) g α a.2.2.1 a.2.2.2)).mul
-      (lowerOrderRotationLOCoeff_contDiffOn (I := I) (M := M)
+      (lowerOrderRotationCoeff_contDiffOn (I := I) (M := M)
         g r s α P₀ a.2.2.2 a.2.1)
   have hcBC_cd : ∀ a ∈ (Finset.univ : Finset IdxBC),
       ContDiffOn ℝ ∞ (cBC a) (chartTargetEuclid (I := I) (M := M) α) := by
@@ -296,7 +296,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
         a.1.1 a.2.2.2.2.1 a.1.2 a.2.2.2.2.2)).mul ?_
     exact (euclidPartial_contDiffOn_target (I := I) (M := M) α a.2.2.2.1
       (gramInvEntry_contDiffOn (I := I) (M := M) g r s α a.2.1 P₀)).add
-      (lowerOrderRotationLOCoeff_contDiffOn (I := I) (M := M)
+      (lowerOrderRotationCoeff_contDiffOn (I := I) (M := M)
         g r s α P₀ a.2.2.2.1 a.2.1)
   obtain ⟨KcA, hKcA_nn, hKcA⟩ :=
     exists_wkpNorm_chartCoeffSum_bddBy (I := I) (M := M) α hK hK_target m
@@ -398,7 +398,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
           (chartInvGramEuclid (I := I) g α k l y *
             (euclidPartial (E := E) k
                 (tensorComponentEuclid (I := I) (M := M) g r s T α P) y *
-              lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y +
+              lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y +
             (∑ p : CompIdx E r s,
               covDerivLowerOrderCoeff (I := I) (M := M) g r s α k P.1 p.1
                 P.2 p.2 y *
@@ -409,12 +409,12 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
               covDerivLowerOrderCoeff (I := I) (M := M) g r s α k P.1 p.1
                 P.2 p.2 y *
                 tensorComponentEuclid (I := I) (M := M) g r s T α p y) *
-              lowerOrderRotationLOCoeff (I := I) (M := M)
+              lowerOrderRotationCoeff (I := I) (M := M)
                 g r s α P₀ l Q y))) =
         densityOnEuclid (I := I) g α y *
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
             chartInvGramEuclid (I := I) g α k l y *
-            lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y *
+            lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y *
             euclidPartial (E := E) k
               (tensorComponentEuclid (I := I) (M := M) g r s T α P) y +
           densityOnEuclid (I := I) g α y *
@@ -426,7 +426,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
                 tensorComponentEuclid (I := I) (M := M) g r s T α p y) *
               (euclidPartial (E := E) l
                   (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-                lowerOrderRotationLOCoeff (I := I) (M := M)
+                lowerOrderRotationCoeff (I := I) (M := M)
                   g r s α P₀ l Q y)) from by ring]
     rw [Finset.sum_mul, Finset.mul_sum]
     refine congrArg₂ (· + ·) (by ring) (Finset.sum_congr rfl fun p _ => by ring)

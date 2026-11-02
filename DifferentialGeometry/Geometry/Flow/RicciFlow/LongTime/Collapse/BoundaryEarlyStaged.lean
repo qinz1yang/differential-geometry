@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryProducerThresholds
-import DifferentialGeometry.Geometry.Collapse.BoundaryStagedRequestsBSTG
+import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBFRZ
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
 
 set_option autoImplicit false
 
@@ -24,11 +24,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 theorem exists_boundaryEarlyChoices_staged (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (t : C14Tol)
+    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (t : LocalChartFamilyTolerances)
     (ϑ : Fin 3 → ℝ) (hϑ : ∀ j, 0 < ϑ j) (c₃ : ℝ) (hc₃ : 0 ≤ c₃) (Pstar : ℝ) (hP : 1 ≤ Pstar)
-    (N : ℕ) (hN : tcp01SupportBound + 1 ≤ N) (Rq : C14StagedRequestsSTG) :
+    (N : ℕ) (hN : supportCountBound + 1 ≤ N) (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
     ∃ E : BoundaryEarlyChoices K hK A hA, E.ϑ = ϑ ∧ E.c₃ = c₃ ∧ E.Pstar = Pstar ∧ E.N = N ∧
-      ∃ P : C14Pre, P.toC14Tol = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
+      ∃ P : LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
         E.toBoundaryEarlyParams = P.toBdryParams := by
   let Θ := bdryThresholds K hK A hA
   let RqB := Rq.withBdryCaps (ϑ 2) (hϑ 2)
@@ -37,7 +37,7 @@ theorem exists_boundaryEarlyChoices_staged (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   obtain ⟨p1, rfl, h1a, h1γ, e1, h⟩ :=
     c14_stage_circ t ha₂ (RqB.γ_pos t) h0
   obtain ⟨p2, rfl, h2βc, h2γc, e2σ, e2Δ, h⟩ := exists_collar_parameter_refinement p1
-    (fun g => min (RqB.βc g.toC14PreCirc)
+    (fun g => min (RqB.βc g.toLocalChartFamilyCircleParameters)
       (c14β₂Value RqB g / 3))
     (fun g => lt_min (RqB.βc_pos _)
       (div_pos (c14β₂Value_pos _ g) zero_lt_three))
@@ -83,7 +83,7 @@ theorem exists_boundaryEarlyChoices_staged (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   have hM : RqB.toStagedRequests.Meets P :=
     ⟨h1γ, h2γc, h2βc.trans (min_le_left _ _), h3β₂, h4Δ, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s',
       h6Λ, h7w, h8b, h9σs, h9vs, h10ζ, h10β, h11cap, h12T, h12e⟩
-  obtain ⟨hMR, hw2, hvs8⟩ := C14StagedRequestsSTG.meets_of_withBdryCaps hM
+  obtain ⟨hMR, hw2, hvs8⟩ := LocalChartFamilyCollarScaleToleranceBounds.meets_of_withBdryCaps hM
   have hcap := boundaryVolumeCap_pos
   have hϑ2 := hϑ 2
   refine ⟨{ toBoundaryEarlyParams := P.toBdryParams
@@ -166,16 +166,16 @@ theorem exists_boundaryEarlyChoices_staged (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     by rw [P.β_two]; exact h3βc, rfl⟩
 
 theorem exists_bdry_staged_early_continuation (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (t : C14Tol)
+    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (t : LocalChartFamilyTolerances)
     (ϑ : Fin 3 → ℝ) (hϑ : ∀ j, 0 < ϑ j) (c₃ : ℝ) (hc₃ : 0 ≤ c₃) (Pstar : ℝ) (hP : 1 ≤ Pstar)
-    (N : ℕ) (hN : tcp01SupportBound + 1 ≤ N) (Rq : C14StagedRequestsSTG) :
+    (N : ℕ) (hN : supportCountBound + 1 ≤ N) (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
     ∃ E : BoundaryEarlyChoices K hK A hA, E.ϑ = ϑ ∧
-      (∃ P : C14Pre, P.toC14Tol = t ∧ Rq.toStagedRequests.Meets P ∧
+      (∃ P : LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧
         E.toBoundaryEarlyParams = P.toBdryParams) ∧
       ∀ S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar,
       ∃ V : ℝ, E.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < E.δ' ∧ ∀ Lmax : ℝ, 0 < Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → ∀ᶠ n in atTop,
-        @BoundaryPacketsOutBFRZ (S.W n) (S.conn n) (S.g n) K A
+        @BoundaryCollarCompletionWithOrientation (S.W n) (S.conn n) (S.g n) K A
           (boundaryCounterexampleRatio S.δ₀ (n + 1)) (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ
           E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc Lmax E.τ E.γ δ E.εr E.e E.T V E.vs E.ζ
           E.Λz βd εN := by

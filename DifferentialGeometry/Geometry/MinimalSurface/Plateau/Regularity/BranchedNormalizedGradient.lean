@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_normalized_gradient_bounds
+theorem DiskRegularity.morrey_branched_coordinate_with_normalized_gradient_bounds
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -73,7 +73,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_normalized_
                       DifferentiableAt ℝ R w ∧ ‖fderiv ℝ R w‖ ≤ K) ∧
                     LipschitzOnWith (3 * K).toNNReal R (Metric.ball (0 : ℂ) ε)) := by
   obtain ⟨m, B, hB, hBne, hfactor, hpositive, hrest⟩ :=
-    DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_normalized_height_hessian_bound
+    _root_.DiskRegularity.morrey_branched_coordinate_with_normalized_height_hessian_bound
       hu hγ ha
   dsimp only at hrest
   obtain ⟨r, δ, hr, hδ, hsub, hchart, hreg, hcenter, hgap, hcover, hcard,

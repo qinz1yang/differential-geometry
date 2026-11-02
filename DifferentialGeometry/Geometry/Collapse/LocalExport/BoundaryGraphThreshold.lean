@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdOBDg
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdInterior
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRim
 
 set_option autoImplicit false

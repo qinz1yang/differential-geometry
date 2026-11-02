@@ -28,13 +28,13 @@ theorem exists_prepared_firstExit_of_regular_supply
         pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder →
         LargerBallCanonicalLateSupply F Γ.epsilon
-          (C1P6.{u} p6X1std.{u} Γ)
-          (C2P6.{u} p6X2std.{u} Γ) →
+          (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+          (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) →
       ∀ Afac : ℝ, 1 < Afac → ∃ Kwin : ℝ, 4 ≤ Kwin ∧
         ∀ L : ℝ, ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ n : ℕ,
         let H := (F.tower.history n).toHistory
-        let C1 := C1P6.{u} p6X1std.{u} Γ
-        let C2 := C2P6.{u} p6X2std.{u} Γ
+        let C1 := firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ
+        let C2 := secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
         ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →

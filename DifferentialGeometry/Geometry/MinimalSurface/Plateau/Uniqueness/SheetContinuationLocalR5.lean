@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDiskR3B
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.BranchAreaR5
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetLocalFactorR5
 import DifferentialGeometry.Topology.LocallyFinite.DiscreteSet

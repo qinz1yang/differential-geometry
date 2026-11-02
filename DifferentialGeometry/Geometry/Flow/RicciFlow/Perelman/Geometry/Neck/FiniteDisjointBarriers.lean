@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+  [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 private def SpatialNeck.signedLevelChart (nk : SpatialNeck g eps p)
     (a ν : ℝ) (hν : ν = 1 ∨ ν = -1) : OpenPartialHomeomorph Cylinder M :=
@@ -76,8 +76,8 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (ι : Type v) [Finite ι] (p : ι → M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (ι : Type v) [Finite ι] (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ),
           (∀ i, |a i| ≤ 3) →
           Pairwise (fun i j => Disjoint (range (fun q : Sphere 2 => (nk i).map (q, a i)))
@@ -250,8 +250,8 @@ theorem exists_finite_disjoint_spatial_neck_barriers_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (ι : Type v) (p : ι → M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ) (s : Finset ι),
           (∀ i ∈ s, |a i| ≤ 3) →
           ∀ (A : ℝ) (P : Set M), (∀ i ∈ s, A < (1 - 4323 * eps) * metricScalarAt g (p i)) →

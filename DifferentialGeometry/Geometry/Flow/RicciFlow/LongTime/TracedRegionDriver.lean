@@ -24,7 +24,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExten
 
 universe u
 
-theorem hTR_fun_of_contract {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_uniformTracedRegionConstant_of_driverContract {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hC :
       ∀ (T r : ℝ), 0 < T → 0 < r → ∃ Kt : ℝ, 0 ≤ Kt ∧
@@ -123,7 +123,7 @@ theorem hTR_fun_of_contract {P : OrientedThreeStage.{u}} {g : P.Metric}
     simp only [hT, hr, and_self, ↓reduceDIte]
     exact (Classical.choose_spec (hC T r hT hr)).2
 
-theorem hTR_of_driver :
+theorem isTracedRegion_at_event_of_driver :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters}
@@ -755,8 +755,8 @@ theorem hTR_of_driver :
               ∀ (tt : Icc (0 : ℝ) (Kh k).horizon), (tt : ℝ) = t →
               ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
                 (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
-  obtain ⟨ε₁, hε₁, hG1⟩ := exists_R4_center_family_of_notTR.{u}
-  obtain ⟨ε₂, hε₂, hW⟩ := hwitC_hderivC_of_hPN_anyPos.{u}
+  obtain ⟨ε₁, hε₁, hG1⟩ := false_of_forall_not_isTracedRegion.{u}
+  obtain ⟨ε₂, hε₂, hW⟩ := exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of_dist_le.{u}
   refine ⟨min ε₁ ε₂, lt_min hε₁ hε₂, ?_⟩
   intro P g F ε C1 C2 Ctime pF records hcanF hacc hord hrad hε hεX hεN hsepWK hTn2 Cst r₀ w κ Phi
     hr₀ hw hκ hPhi hsurvive hK hextend hseed hkappaC hpinch hbcadC T r hT hr

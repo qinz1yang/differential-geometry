@@ -1,0 +1,118 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleNormalFormOfNecks
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open scoped Manifold ContDiff Topology
+
+universe u
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+local instance diskCharts_ASML1bP : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
+
+local instance ballCharts_ASML1bP : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
+
+
+theorem endCoord_mem_Icc {b : Bool} {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
+    endCoord b s ∈ Icc (0 : ℝ) 1 := by
+  cases b
+  · exact ⟨hs, hs'⟩
+  · exact ⟨by simp [endCoord]; linarith, by simp [endCoord]; linarith⟩
+
+namespace RimProductAt
+
+variable {W : CompactCarrier.{u}}
+  {χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞}
+  {H : EdgeHandle W} {b : Bool}
+
+theorem map_center_mem_rim (hχ : RimProductAt χ H b) (θ : Circle) :
+    χ (θ, (0, 0)) ∈ (fun x : ClosedCell 2 => H.map (x, iccEnd b)) '' diskRim := by
+  obtain ⟨a, ha, -, A, ρ, τ, -, -, hρ0, hτ0, -, -, heq⟩ := hχ
+  have hn : ‖ρ 0 • A (planeOfCircle θ)‖ = 1 := by
+    rw [hρ0, one_smul, LinearIsometryEquiv.norm_map, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one]
+  let w : ClosedCell 2 := ⟨ρ 0 • A (planeOfCircle θ), by
+    rw [hn]⟩
+  refine ⟨w, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.mpr hn, ?_⟩
+  symm
+  apply heq θ 0 0 w (iccEnd b) (by linarith) le_rfl le_rfl (by linarith) rfl
+  rw [hτ0]
+  cases b <;> simp [endCoord, iccEnd]
+
+theorem exists_map_mem_endDisk (hχ : RimProductAt χ H b) :
+    ∃ a : ℝ, 3 / 4 < a ∧ ∀ (θ : Circle) (x : ℝ), -a < x → x ≤ 0 → χ (θ, (x, 0)) ∈ H.endDisk b := by
+  obtain ⟨a, ha, -, A, ρ, τ, hρ, -, hρ0, hτ0, hρd, -, heq⟩ := hχ
+  refine ⟨a, ha, fun θ x hx hx' => ?_⟩
+  have hmono : StrictMonoOn ρ (Ioc (-a) 0) := by
+    apply strictMonoOn_of_deriv_pos (convex_Ioc (-a) 0) hρ.continuous.continuousOn
+    intro y hy
+    rw [interior_Ioc] at hy
+    exact (hρd y (Ioo_subset_Ioc_self hy)).2
+  have hle : ρ x ≤ 1 := by
+    rw [← hρ0]
+    exact hmono.monotoneOn ⟨hx, hx'⟩ ⟨by linarith, le_rfl⟩ hx'
+  have hpos : 0 < ρ x := (hρd x ⟨hx, hx'⟩).1
+  have hn : ‖ρ x • A (planeOfCircle θ)‖ = ρ x := by
+    rw [norm_smul, LinearIsometryEquiv.norm_map, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one, mul_one,
+      Real.norm_of_nonneg hpos.le]
+  let w : ClosedCell 2 := ⟨ρ x • A (planeOfCircle θ), by
+    rw [hn]
+    exact hle⟩
+  refine ⟨w, ?_⟩
+  symm
+  apply heq θ x 0 w (iccEnd b) hx hx' le_rfl (by linarith) rfl
+  rw [hτ0]
+  cases b <;> simp [endCoord, iccEnd]
+
+end RimProductAt
+
+namespace BallHandleCycle
+
+variable {W : CompactCarrier.{u}}
+
+theorem exists_cycleNormalForm_of_necks (C : BallHandleCycle W)
+    {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
+    (N : Fin C.len → Bool → PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
+      (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞)
+    (hsrc : ∀ k b, closedNeckDomain ε ⊆ (N k b).source)
+    (hdisj : ∀ k b k' b', (k, b) ≠ (k', b') → Disjoint (N k b).target (N k' b').target)
+    (hball : ∀ k b {q}, q ∈ (N k b).source →
+      (N k b q ∈ range (C.ball (rimBall C.len k b)).map ↔ q.2 ≤ 0))
+    (hhandle : ∀ k b {q}, q ∈ (N k b).source →
+      (N k b q ∈ range (C.handle k).map ↔ (0 ≤ q.2 ∧ ‖q.1‖ ≤ 1)))
+    (hunion : ∀ k b {q}, q ∈ neckDomain ε →
+      (N k b q ∈ range C.union.map ↔ neckRounding ε q ≤ 0))
+    (hpieces : ∀ k b, (N k b).target ∩ ((⋃ j, range (C.ball j).map) ∪
+      ⋃ j, range (C.handle j).map) ⊆
+        range (C.ball (rimBall C.len k b)).map ∪ range (C.handle k).map)
+    (hfillet : ∀ k b, C.fillet k b ⊆ N k b '' {q | q ∈ neckDomain ε ∧ neckRounding ε q ≤ 0})
+    (hH : ∀ k, ∃ h : ClosedCell 2 × Icc (0 : ℝ) 1 → W.Carrier,
+      ContMDiff ((𝓡∂ 2).prod (𝓡∂ 1)) W.model ∞ h ∧
+      (∀ q, Bijective (mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) W.model h q)) ∧ Injective h ∧
+      range h = range (C.handle k).map ∧
+      (∀ b, h '' {q | q.2 = iccEnd b} = (C.handle k).endDisk b) ∧
+      ∀ b (q : ClosedCell 2 × Icc (0 : ℝ) 1), |(q.2 : ℝ) - (iccEnd b : ℝ)| < 2 * ε →
+        h q = N k b (handleEnd b q))
+    (hB : ∀ j, ∃ β : ClosedCell 3 → W.Carrier, ContMDiff (𝓡∂ 3) W.model ∞ β ∧
+      (∀ x, Bijective (mfderiv (𝓡∂ 3) W.model β x)) ∧
+      Injective β ∧ range β = range (C.ball j).map ∧
+      ∀ k b x, rimBall C.len k b = j → x ∈ neckCapRegion ε b →
+        β x = N k b (capMap b (x : EuclideanSpace ℝ (Fin 3)))) :
+    ∃ ε' : ℝ, Nonempty (CycleNormalForm W.model W.Carrier C.len ε' (range C.union.map)) := by
+  choose h hh using hH
+  choose β hβ using hB
+  exact ⟨ε, C.cycleNormalForm_of_necks hε hε' N hsrc hdisj hball hhandle hunion hpieces hfillet h hh
+    β (fun j => ⟨(hβ j).1, (hβ j).2.1, (hβ j).2.2.1, (hβ j).2.2.2.1⟩)
+    (fun k b x hx => (hβ _).2.2.2.2 k b x rfl hx)⟩
+
+end BallHandleCycle
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

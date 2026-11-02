@@ -229,7 +229,7 @@ private lemma gradCoeff02_center_eq
     (g₀ : SmoothRiemannianMetric I M) (x : M)
     (m : Fin (Module.finrank ℝ E))
     (Jdx Jdx' : Fin 2 → Fin (Module.finrank ℝ E)) :
-    secondCovDerivLOGradCoeff (I := I) (M := M) g₀ 0 2 x m ![] ![] Jdx Jdx'
+    secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g₀ 0 2 x m ![] ![] Jdx Jdx'
         (toEuclidean (E := E) (extChartAt I x x)) =
       - (chartChristoffel (I := I) g₀ x (Jdx 0) m (Jdx' 0) (extChartAt I x x) *
             (if Jdx 1 = Jdx' 1 then (1 : ℝ) else 0)
@@ -244,7 +244,7 @@ private lemma gradCoeff02_center_eq
     symm_toEuclidean_symm_toEuclidean_extChartAt (I := I) (M := M) x (mem_chart_source H x)
   have hsymm : ((toEuclidean (E := E)).symm ((toEuclidean (E := E)) (extChartAt I x x))) =
       extChartAt I x x := (toEuclidean (E := E)).symm_apply_apply _
-  unfold secondCovDerivLOGradCoeff
+  unfold secondCovDerivLowerOrderGradCoeff
   rw [lowerOrderCoeff02_eqOn_chartChristoffelEuclid (I := I) (M := M) g₀ x m Jdx Jdx' hcenter]
   simp only [chartChristoffelEuclid_def, hsymm]
 
@@ -254,7 +254,7 @@ private lemma valueCoeff02_center_eq
     (g₀ : SmoothRiemannianMetric I M) (x : M)
     (m a : Fin (Module.finrank ℝ E))
     (Jdx Jdx' : Fin 2 → Fin (Module.finrank ℝ E)) :
-    secondCovDerivLOValueCoeff (I := I) (M := M) g₀ 0 2 x m a ![] ![] Jdx Jdx'
+    secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g₀ 0 2 x m a ![] ![] Jdx Jdx'
         (toEuclidean (E := E) (extChartAt I x x)) =
       - (euclidPartial (E := E) a
               (chartChristoffelEuclid (I := I) g₀ x (Jdx 0) m (Jdx' 0))
@@ -270,7 +270,7 @@ private lemma valueCoeff02_center_eq
   have hcenter : (toEuclidean (E := E)) (extChartAt I x x) ∈
       chartTargetEuclid (I := I) (M := M) x :=
     toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) x (mem_chart_source H x)
-  unfold secondCovDerivLOValueCoeff
+  unfold secondCovDerivLowerOrderValueCoeff
   have heq : Set.EqOn
       (covDerivLowerOrderCoeff (I := I) (M := M) g₀ 0 2 x m ![] ![] Jdx Jdx')
       (fun y =>
@@ -328,7 +328,7 @@ lemma firstOrderCovariantDerivativeCorrection_center_eq
   rw [show (Matrix.vecTail (![a, b, c] : Fin (2 + 1) → Fin (Module.finrank ℝ E))) = ![b, c] from by
     funext j; fin_cases j <;> rfl]
   rw [show (![a, b, c] : Fin (2 + 1) → Fin (Module.finrank ℝ E)) 0 = a from rfl]
-  exact covDerivLowerOrderTerm02_center_eq (I := I) (M := M) g₀ h x a b c
+  exact covDerivLowerOrderTerm_rankZeroTwo_center_eq (I := I) (M := M) g₀ h x a b c
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma sum_two_slot_indicator_collapse
@@ -417,7 +417,7 @@ private lemma secondOrderCovariantDerivativePairTerm1_center_eq
       (mem_chart_source H x)
   have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) x) :=
     chartTargetEuclid_isOpen (I := I) (M := M) x
-  rw [euclidPartial_covDerivLowerOrderTerm02_center_eq_sum (I := I) (M := M) g₀ h x a b c d]
+  rw [euclidPartial_covDerivLowerOrderTerm_rankZeroTwo_center_eq_sum (I := I) (M := M) g₀ h x a b c d]
   have : Unique (Fin 0 → Fin (Module.finrank ℝ E)) :=
     ⟨⟨![]⟩, fun f => by funext j; exact absurd j.2 (by simp)⟩
   rw [Fintype.sum_prod_type]
@@ -441,9 +441,9 @@ private lemma secondOrderCovariantDerivativePairTerm1_center_eq
       rw [euclidPartial_def, euclidPartial_def,
         Filter.EventuallyEq.fderiv_eq (heqraw.eventuallyEq_of_mem (hopen.mem_nhds hcenter))]
     have hsummand : ∀ J' : Fin 2 → Fin (Module.finrank ℝ E),
-        secondCovDerivLOValueCoeff (I := I) (M := M) g₀ 0 2 x b a ![] ![] ![c, d] J' Y *
+        secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g₀ 0 2 x b a ![] ![] ![c, d] J' Y *
             rawComponentEuclid (I := I) (M := M) g₀ 0 2 x h ![] J' Y +
-          secondCovDerivLOGradCoeff (I := I) (M := M) g₀ 0 2 x b ![] ![] ![c, d] J' Y *
+          secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g₀ 0 2 x b ![] ![] ![c, d] J' Y *
             euclidPartial (E := E) a (rawComponentEuclid (I := I) (M := M) g₀ 0 2 x h ![] J') Y =
           (((fun r => - euclidPartial (E := E) a (chartChristoffelEuclid (I := I) g₀ x c b r) Y)
             (J' 0) *
@@ -526,7 +526,7 @@ private lemma rawCompCovGrad03_center_eq
   rw [show (Matrix.vecTail (![p, q, r] : Fin (2 + 1) → Fin (Module.finrank ℝ E))) = ![q, r] from by
     funext j; fin_cases j <;> rfl]
   rw [show (![p, q, r] : Fin (2 + 1) → Fin (Module.finrank ℝ E)) 0 = p from rfl]
-  rw [covDerivLowerOrderTerm02_center_eq (I := I) (M := M) g₀ h x p q r]
+  rw [covDerivLowerOrderTerm_rankZeroTwo_center_eq (I := I) (M := M) g₀ h x p q r]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -574,7 +574,7 @@ private lemma secondOrderCovariantDerivativePairTerm2_center_eq
                     chartChristoffel (I := I) g₀ x b r t (extChartAt I x x) *
                       tensorChartComponentRaw (I := I) (M := M) g₀ 0 2 h x ![] ![c, t] x)))) := by
   classical
-  rw [covDerivLowerOrderTerm03_center_eq (I := I) (M := M) g₀
+  rw [covDerivLowerOrderTerm_rankZeroThree_center_eq (I := I) (M := M) g₀
     (covGrad (I := I) (M := M) g₀ 0 2 h) x a b c d]
   rw [show (∑ r : Fin (Module.finrank ℝ E),
         chartChristoffel (I := I) g₀ x a b r (extChartAt I x x) *

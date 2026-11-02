@@ -212,7 +212,7 @@ instance NonzeroResolventEigenvalue.instFiniteDimensional
       (resolventEigenspace (I := I) (M := M) g μ.val) :=
   resolventEigenspace_finiteDim_of_eigenvalue_ne_zero (I := I) (M := M) g μ.val_ne_zero
 
-noncomputable def resolventEigenspaceONB
+noncomputable def resolventEigenspaceOrthonormalBasis
     {g : SmoothRiemannianMetric I M}
     (μ : NonzeroResolventEigenvalue (I := I) (M := M) g) :
     OrthonormalBasis
@@ -248,7 +248,7 @@ noncomputable def resolventEigenbasisVec
       Fin (Module.finrank ℝ
         (resolventEigenspace (I := I) (M := M) g μ.val))) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  ((resolventEigenspaceONB i.1 i.2 :
+  ((resolventEigenspaceOrthonormalBasis i.1 i.2 :
     resolventEigenspace (I := I) (M := M) g i.1.val) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
 
@@ -260,15 +260,15 @@ theorem resolventEigenbasisVec_mem
     resolventEigenbasisVec (I := I) (M := M) g i ∈
       resolventEigenspace (I := I) (M := M) g i.1.val := by
   unfold resolventEigenbasisVec
-  exact (resolventEigenspaceONB (I := I) (M := M) i.1 i.2).property
+  exact (resolventEigenspaceOrthonormalBasis (I := I) (M := M) i.1 i.2).property
 
 theorem resolventEigenbasisVec_orthonormal (g : SmoothRiemannianMetric I M) :
     Orthonormal ℝ
       (resolventEigenbasisVec (I := I) (M := M) g) := by
   have h_fam := resolventEigenspace_orthogonalFamily_nonzero (I := I) (M := M) g
   have h_each : ∀ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-      Orthonormal ℝ (resolventEigenspaceONB (I := I) (M := M) μ) :=
-    fun μ => (resolventEigenspaceONB (I := I) (M := M) μ).orthonormal
+      Orthonormal ℝ (resolventEigenspaceOrthonormalBasis (I := I) (M := M) μ) :=
+    fun μ => (resolventEigenspaceOrthonormalBasis (I := I) (M := M) μ).orthonormal
   have h_sig := h_fam.orthonormal_sigma_orthonormal h_each
   convert h_sig using 1
   funext a
@@ -296,7 +296,7 @@ private lemma resolventEigenspace_le_span_resolventEigenbasisVec
     resolventEigenspace (I := I) (M := M) g μ.val
   let S : Submodule ℝ (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :=
     Submodule.span ℝ (Set.range (resolventEigenbasisVec (I := I) (M := M) g))
-  let b := resolventEigenspaceONB (I := I) (M := M) μ
+  let b := resolventEigenspaceOrthonormalBasis (I := I) (M := M) μ
   have hb : Submodule.span ℝ (Set.range b.toBasis) ≤ S.comap V.subtype := by
     apply Submodule.span_le.mpr
     rintro _ ⟨k, rfl⟩

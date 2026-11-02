@@ -81,7 +81,7 @@ theorem residual_of_event_prefix {K : ℕ → RetainedCoreHistory.{u}}
         ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
           ((K n).toHistory.activeStage_mono (has n))
           ((K n).toHistory.activeStage_mono (hsT n))) (yK n) ≠ ⊤)
-    (hres : J10ResE2 K σ yK qK T₀K recordsK a₀K) :
+    (hres : capWindowAvoidanceResidual K σ yK qK T₀K recordsK a₀K) :
     rescaledHighScalarCapWindowResidual K σ yK R qK T₀K := by
   obtain ⟨ha₀pos, hDmK, hT₀Kσ, hres'⟩ := hres
   intro j hjt htj yG hyG H s t G yy hend hGi hat hts Hs ts qX T₀X ys hys
@@ -153,7 +153,7 @@ theorem residual_of_event_prefix {K : ℕ → RetainedCoreHistory.{u}}
     rw [hfun]
     exact tendsto_atTop_mono (fun n => le_mul_of_one_le_right (hRpos n).le (hσ1 n)) hRlim
   · intro n τ x
-    exact (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n)
+    exact (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n)
       (ObservedHistory.hpin_kernel K recordsFK ha₀pos hHIK n) τ x
   · intro n
     have h1' : (1 : ℝ) ≤ aE n := (h1 n).trans (haa n)
@@ -186,7 +186,7 @@ theorem block_of_residual {K : ℕ → RetainedCoreHistory.{u}}
     (hev : ∀ n, ∃ j : Fin (K n).eventCount, (K n).time j.castSucc < (σ n : ℝ) ∧
       (σ n : ℝ) < (K n).time j.succ)
     (hJ : rescaledHighScalarCapWindowResidual K σ y R qK T₀K) :
-    J10Blk K σ y R := by
+    depthExtensionBlock K σ y R := by
   choose j hjt htj using hev
   have hact : ∀ n, (K n).toHistory.activeStage (σ n) = (j n).castSucc := fun n =>
     DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.activeStage_eq_of_mem_slab_P6X (K n) (j n) (σ n) (hjt n).le (htj n)
@@ -276,7 +276,7 @@ theorem block_of_residual {K : ℕ → RetainedCoreHistory.{u}}
           (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n)).symm.trans (hscalE n))
       have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
         K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-      exact ObservedHistory.drvSlots_K_of_J10_sepT
+      exact ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
         (H := fun n => (K n).prefixAt (j n).castSucc)
         (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
         (t := fun n => (σ n : ℝ)) (y := yG)
@@ -368,8 +368,8 @@ theorem block_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     (hev : ∀ n, ∃ j : Fin (K n).eventCount, (K n).time j.castSucc < (σ n : ℝ) ∧
       (σ n : ℝ) < (K n).time j.succ)
     (ha₀ : ∀ n, 0 < a₀K n) (hT₀X : ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2)
-    (h3 : J10ResE3 K σ yK qK T₀K recordsK) :
-    J10Blk K σ yK R := by
+    (h3 : pointwiseCapWindowAvoidanceResidual K σ yK qK T₀K recordsK) :
+    depthExtensionBlock K σ yK R := by
   obtain ⟨N₁, hN₁⟩ := Filter.eventually_atTop.1 (hT₀X.and (hR1.and hhalf))
   obtain ⟨N₀, hN₀⟩ := exists_nat_gt (StandardCap.transitionEnd + 10)
   have hNd : StandardCap.transitionEnd + 10 < ((N₀ + N₁ : ℕ) : ℝ) := by

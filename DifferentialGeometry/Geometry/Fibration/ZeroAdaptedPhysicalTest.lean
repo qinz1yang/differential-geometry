@@ -8,21 +8,21 @@ import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroLimitStructure
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskProducer
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyEdgeKernels
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyQuantitativeBounds
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyExhaustion
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarConstruction
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroCoresWithCircleCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZero
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroProducer
+import DifferentialGeometry.Geometry.Collapse.ScaleComparisonBounds
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
+import DifferentialGeometry.Geometry.Collapse.ZeroShellSplitting
+import DifferentialGeometry.Geometry.Collapse.ZeroShellSplittingConstruction
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
@@ -30,7 +30,7 @@ import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciLower
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimension
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrier
 import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
@@ -72,7 +72,7 @@ import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCoverFixedDerivativeBounds
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
@@ -187,22 +187,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
 
 local instance instMetricNZ_ZAP_KA5
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNZ_ZAP_KA5
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCZ_ZAP_KA5
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem zero_radial_mdifferentiableAt
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius) :
@@ -261,7 +261,7 @@ theorem zero_double_geodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   exact h1
 
 theorem zero_adapted_test_phys
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius) {r : ℝ} (hr : 0 < r)
@@ -343,7 +343,7 @@ theorem zero_adapted_test_phys
   exact hT'
 
 theorem zero_adapted_deriv_bound
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius) {r : ℝ} (hr : 0 < r)

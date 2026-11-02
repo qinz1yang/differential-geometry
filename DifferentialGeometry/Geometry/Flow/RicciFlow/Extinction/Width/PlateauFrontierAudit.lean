@@ -42,7 +42,7 @@ theorem smooth_exact_disk_density_of_plateauSmoothLoopDiskDensity
   hd γ.toContinuousLoop hγ v
 
 omit hSigma in
-theorem conformal_disk_producer_of_plateauSpanningFrontier
+theorem exists_conformal_harmonic_minimizing_disk_of_plateauSpanningFrontier
     (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
     (F : PlateauSpanningFrontier (I := I) (Q := Q) g γ.toContinuousLoop) :
     ∃ u : SmoothDisk (I := I) (Q := Q), ∃ σ : SmoothWeaklyMonotoneCircleMap,

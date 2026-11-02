@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Ims05Radius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalDiskRadiusBound
 import DifferentialGeometry.Geometry.MinimalSurface.SurvivorConfinement
 
 set_option autoImplicit false
@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X]
 
-theorem confined_of_ims05 (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
+theorem disk_range_subset_of_neck_exclusion (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
     {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)
     {γU : freeLoop U} {q : C(closedDisk, U)} (hMor : IsMorreyDisk G γU q)
     (hloc : ∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z), G.inner y = (g.restrictOpen U).inner y)

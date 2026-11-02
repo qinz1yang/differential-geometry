@@ -65,7 +65,7 @@ variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 theorem cutoff_eq_one_of_abs_coord_le (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) {x : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hc : |c.coord x| ≤ 8 * 10 ^ 5 * Δ) : c.cutoff x = 1 := by
   have hd : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -79,7 +79,7 @@ theorem cutoff_eq_one_of_abs_coord_le (c : SlimCentre X g hmetric ρ hρ β₁ �
 
 theorem abs_coord_le_of_mem_tsupport (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) {x : X}
     (hx : x ∈ tsupport c.cutoff) : |c.coord x| ≤ 89 * 10 ^ 4 * Δ := by
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -99,7 +99,7 @@ theorem Icc_subset_image_coord (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K
     rw [mem_ball]
     linarith
   intro t ht
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -197,7 +197,7 @@ theorem circle_support_scale_buffer
       ball j ((102 + 4 * R) * ρ j) ⊆ ball j (200 * ρ j) ∧
       ∀ x ∈ ball p (R * ρ p), (ball j (200 * ρ j))ᶜ.Nonempty →
         (200 - 102 - 4 * R) * ρ j ≤ infDist x (ball j (200 * ρ j))ᶜ :=
-  DifferentialGeometry.Geometry.Fibration.finite_packet_support_scale_buffer L.lipschitz_scale
+  DifferentialGeometry.Geometry.Fibration.support_scale_buffer_of_lipschitz L.lipschitz_scale
     (hρ p) (hρ j) hR (by norm_num) (by rwa [Real.coe_toNNReal _ hΛ]) (by linarith)
     (L.circle.tsupport_cutoff_subset_closedBall hj) subset_rfl hmeet
 
@@ -219,7 +219,7 @@ theorem slim_support_scale_buffer
     rw [dite_eq_left hj]
     exact (L.slim.centre j hj).tsupport_cutoff_subset
   exact ⟨(L.slim.centre j hj).contMDiffOn_coord,
-    DifferentialGeometry.Geometry.Fibration.finite_packet_support_scale_buffer L.lipschitz_scale
+    DifferentialGeometry.Geometry.Fibration.support_scale_buffer_of_lipschitz L.lipschitz_scale
       (hρ p) (hρ j) hR (by positivity) (by rwa [Real.coe_toNNReal _ hΛ]) hgap hS subset_rfl hmeet⟩
 
 end LocalChartFamily

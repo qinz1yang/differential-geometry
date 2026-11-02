@@ -19,47 +19,47 @@ universe u
 variable {M : Type u} {N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
 
-theorem partialDiffeomorph_injOn_of_subset_source (F : PartialDiffeomorph I3 I3 M N ∞)
+theorem partialDiffeomorph_injOn_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
     {s : Set M} (hs : s ⊆ F.source) : InjOn (F : M → N) s := by
   intro x hx y hy hxy
   have h := congrArg F.invFun hxy
   rwa [F.left_inv' (hs hx), F.left_inv' (hs hy)] at h
 
-theorem partialDiffeomorph_image_inter_of_subset_source (F : PartialDiffeomorph I3 I3 M N ∞)
+theorem partialDiffeomorph_image_inter_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
     {s t : Set M} (hs : s ⊆ F.source) (ht : t ⊆ F.source) :
     F '' (s ∩ t) = F '' s ∩ F '' t :=
   Set.image_inter_on fun _x hx _y hy hxy =>
     partialDiffeomorph_injOn_of_subset_source F (Set.union_subset hs ht)
       (Or.inr hx) (Or.inl hy) hxy
 
-theorem partialDiffeomorph_isImage_image_of_subset_source (F : PartialDiffeomorph I3 I3 M N ∞)
+theorem partialDiffeomorph_isImage_image_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
     {s : Set M} (hs : s ⊆ F.source) :
     F.toOpenPartialHomeomorph.IsImage s (F '' s) :=
   F.toOpenPartialHomeomorph.isImage_image_of_subset_source hs
 
-theorem partialDiffeomorph_image_interior_of_subset_source (F : PartialDiffeomorph I3 I3 M N ∞)
+theorem partialDiffeomorph_image_interior_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
     {s : Set M} (hs : s ⊆ F.source) :
     F '' interior s = interior (F '' s) :=
   F.toOpenPartialHomeomorph.image_interior_of_subset_source hs
 
-theorem partialDiffeomorph_image_frontier_of_subset_source (F : PartialDiffeomorph I3 I3 M N ∞)
+theorem partialDiffeomorph_image_frontier_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
     {s : Set M} (hs : s ⊆ F.source) (hsc : IsClosed s) (htc : IsClosed (F '' s)) :
     F '' frontier s = frontier (F '' s) :=
   F.toOpenPartialHomeomorph.image_frontier_of_subset_source hs hsc htc
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-variable {Mm : Type u} [TopologicalSpace Mm] [ChartedSpace ThreeSpace Mm] [IsManifold I3 ∞ Mm]
+variable {Mm : Type u} [TopologicalSpace Mm] [ChartedSpace ThreeSpace Mm] [IsManifold ThreeSpaceModel ∞ Mm]
   [T2Space Mm] [SigmaCompactSpace Mm]
 
 omit [T2Space P] [SigmaCompactSpace P] [T2Space Mm] [SigmaCompactSpace Mm] in
 theorem StrongNeck.axial_fderiv_eq_of_right_trans
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}
-    {ym₀ ym₁ : P} {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
+    {ym₀ ym₁ : P} {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := Mm) D}
     {eps t₀ t : ℝ} {x₀ x₁ : Mm}
     {nk₀ : StrongNeck Sm eps ym₀ t₀} {nk₁ : StrongNeck Sm eps ym₁ t₀}
     {nk₀' : StrongNeck S eps x₀ t} {nk₁' : StrongNeck S eps x₁ t}
-    (e : PartialDiffeomorph I3 I3 P Mm ∞)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P Mm ∞)
     (h₁ : nk₁'.map = nk₁.map.trans e) (h₀ : nk₀'.map = nk₀.map.trans e)
     {z : Cylinder} (hz : z ∈ nk₀'.map.source) (hzs : nk₀.map z ∈ e.source) :
     fderiv ℝ (fun a : ℝ => (nk₁'.map.symm (nk₀'.map (z.1, a))).2) z.2 1 =
@@ -84,11 +84,11 @@ theorem StrongNeck.axial_fderiv_eq_of_right_trans
   exact congrArg (fun A : ℝ →L[ℝ] ℝ => A 1) hev.fderiv_eq
 
 def orderedNeckChainTransport
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := Mm) D}
     {eps t₀ t : ℝ} {V : Set P}
     (c : OrderedNeckChain Sm eps t₀ V)
-    (e : PartialDiffeomorph I3 I3 P Mm ∞) (hV : V ⊆ e.source)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P Mm ∞) (hV : V ⊆ e.source)
     (necks : ∀ i, StrongNeck S eps (e (c.centers i)) t)
     (hmap : ∀ i, (necks i).map = (c.necks i).map.trans e) :
     OrderedNeckChain S eps t (e '' V) where
@@ -133,11 +133,11 @@ def orderedNeckChainTransport
     exact hsrc
 
 def LocalCap.map
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := Mm) D}
     {eps t₀ t : ℝ} {ym : P} {Um : Set P}
     (L : LocalCap (M := P) Sm eps ym t₀ Um)
-    (e : PartialDiffeomorph I3 I3 P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (chain : OrderedNeckChain S eps t (e '' L.tube)) :
     LocalCap (M := Mm) S eps (e ym) t (e '' Um) := by
   have hcoreU : L.core.carrier ⊆ Um := Set.subset_union_left.trans L.union_eq.ge
@@ -216,38 +216,38 @@ def LocalCap.map
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 @[simp] theorem LocalCap.map_tube
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := Mm) D}
     {eps t : ℝ} {ym : P} {Um : Set P}
     (L : LocalCap (M := P) Sm eps ym 0 Um)
-    (e : PartialDiffeomorph I3 I3 P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (chain : OrderedNeckChain S eps t (e '' L.tube)) :
     (LocalCap.map L e hU chain).tube = e '' L.tube := rfl
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 @[simp] theorem LocalCap.map_core_carrier
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := Mm) D}
     {eps t : ℝ} {ym : P} {Um : Set P}
     (L : LocalCap (M := P) Sm eps ym 0 Um)
-    (e : PartialDiffeomorph I3 I3 P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (chain : OrderedNeckChain S eps t (e '' L.tube)) :
     (LocalCap.map L e hU chain).core.carrier =
       e '' L.core.carrier := rfl
 
 omit [T2Space Mm] [SigmaCompactSpace Mm] in
 theorem nonempty_orderedNeckChain_of_swept_eq {D : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := Mm) D} {eps t : ℝ} {x : Mm} {V : Set Mm}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := Mm) D} {eps t : ℝ} {x : Mm} {V : Set Mm}
     (nt : StrongNeck S eps x t) (hV : V = nt.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) :
     Nonempty (OrderedNeckChain S eps t V) :=
   ⟨hV.symm ▸ OrderedNeckChain.single nt⟩
 
 def LocalCap.mapOfNeckFamily
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := Mm) D}
     {eps t : ℝ} {ym : P} {Um : Set P}
     (L : LocalCap (M := P) Sm eps ym 0 Um)
-    (e : PartialDiffeomorph I3 I3 P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (necks : ∀ i, StrongNeck S eps (e (L.chain.centers i)) t)
     (hmap : ∀ i, (necks i).map = (L.chain.necks i).map.trans e) :
     LocalCap (M := Mm) S eps (e ym) t (e '' Um) :=
@@ -257,11 +257,11 @@ def LocalCap.mapOfNeckFamily
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 theorem canonicalAlternative_transport_cap {Dm : RealTimeInterval}
-    {Sm : SolutionOn (I := I3) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := Mm) D}
+    {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := Mm) D}
     {eps C t : ℝ} {ym : P} {x : Mm} {Um : Set P}
     (L : LocalCap (M := P) Sm eps ym 0 Um)
-    (e : PartialDiffeomorph I3 I3 P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (chain : OrderedNeckChain S eps t (e '' L.tube)) (hbase : e ym = x)
     (deep : ∀ y ∈ e '' L.tube,
       10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y) :
@@ -272,11 +272,11 @@ theorem canonicalAlternative_transport_cap {Dm : RealTimeInterval}
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 theorem canonicalAlternative_transport_cap_of_necks {Dm : RealTimeInterval}
-    {Sm : SolutionOn (I := I3) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := Mm) D}
+    {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := Mm) D}
     {eps C t : ℝ} {ym : P} {x : Mm} {Um : Set P}
     (L : LocalCap (M := P) Sm eps ym 0 Um)
-    (e : PartialDiffeomorph I3 I3 P Mm ∞) (hU : Um ⊆ e.source)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
     (necks : ∀ i, StrongNeck S eps (e (L.chain.centers i)) t)
     (hmap : ∀ i, (necks i).map = (L.chain.necks i).map.trans e) (hbase : e ym = x)
     (deep : ∀ y ∈ e '' L.tube,

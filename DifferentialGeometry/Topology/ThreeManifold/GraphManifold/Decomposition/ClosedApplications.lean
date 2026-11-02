@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExtPortCertificateXPI
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCertificate
 
 set_option autoImplicit false
 
@@ -10,10 +10,10 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
 
 theorem extport_exists_adaptedEdgeRimData :
     Nonempty (AdaptedEdgeRimWithLocalCorners extportPrepared extportSafe) :=
   exists_adaptedEdgeRimData extportPrepared extportSafe
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort

@@ -25,15 +25,15 @@ def εStrong : ℝ :=
   min coneAccuracy (min ObservedHistory.crossingStrongEpsW.{u}
     (min crossingNeckAccuracy.{u} crossingWindowNeckAccuracy.{u}))
 
-theorem εStrong_C12X_pos : 0 < εStrong.{u} :=
-  lt_min coneAccuracy_pos (lt_min ObservedHistory.crossingStrongEpsW_C12X_pos
+theorem fullNeckAccuracy_pos : 0 < εStrong.{u} :=
+  lt_min coneAccuracy_pos (lt_min ObservedHistory.boundedAncientPointedFlowLimitAccuracy_pos
     (lt_min crossingNeckAccuracy_pos crossingWindowNeckAccuracy_pos))
 
-theorem εStrong_C12X_le_coneAccuracy : εStrong.{u} ≤ coneAccuracy :=
+theorem fullNeckAccuracy_le_coneAccuracy : εStrong.{u} ≤ coneAccuracy :=
   min_le_left _ _
 
-theorem εStrong_C12X_lt : εStrong.{u} < 1 / 100 :=
-  εStrong_C12X_le_coneAccuracy.trans_lt LongTime.coneAccuracy_lt
+theorem fullNeckAccuracy_lt_one_hundredth : εStrong.{u} < 1 / 100 :=
+  fullNeckAccuracy_le_coneAccuracy.trans_lt LongTime.coneAccuracy_lt
 
 def StrongSpatialCrossingContinuationFull (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     Prop :=

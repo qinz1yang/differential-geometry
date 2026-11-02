@@ -49,7 +49,7 @@ theorem lieCorrectionZeroRiemCap (g₀ : SmoothRiemannianMetric I M)
         HasCapWin (I := I) (M := M) g₀ P (lieCorrectionZeroRiemann (I := I) (M := M) g₀ g₁) K := by
   classical
   have hΛ0 : (0 : ℝ) ≤ Λ := le_trans zero_le_one hΛ1
-  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
+  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   choose SPass hSPass_nn hSPass using
     (fun l : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor
       (I := I) (M := M) g₀ 2 (4 + l)
@@ -251,13 +251,13 @@ theorem ricciConnectionDifferenceQuadraticKernel_eq_sum (g₀ g₁ : SmoothRiema
     ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g₀ g₁ =
       doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP3201 aaP102 +
         reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 4
-          (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP2301 aaP102) innerCoreInPerm10 +
+          (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP2301 aaP102) innerContractionInputSwap +
         doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP3102 aaP120 +
         reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 4
-          (permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP1302) innerCoreInPerm10 +
+          (permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP1302) innerContractionInputSwap +
         permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP1203 +
         reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 4
-          (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP2103 aaP120) innerCoreInPerm10 := by
+          (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP2103 aaP120) innerContractionInputSwap := by
   rw [ricciConnectionDifferenceQuadraticKernel]
   apply congrArg₂ (· + ·)
   · apply congrArg₂ (· + ·)
@@ -358,7 +358,7 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_capWindow (g₀ : SmoothRi
         (fun l y => hcd g₁ P htie hδ_le hδ0 hδ l y)
     refine capCongr (I := I) (M := M) g₀ P
       (connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend (I := I) (M := M) g₀ g₁) ?_
-    exact capReindex (I := I) (M := M) g₀ P innerCoreInPerm10
+    exact capReindex (I := I) (M := M) g₀ P innerContractionInputSwap
       (capSlotExt (I := I) (M := M) g₀ P hcdcap)
   have hShapeA : ∀ (ρ : Equiv.Perm (Fin 4)) (ρ' : Equiv.Perm (Fin 3)),
       HasCapWin (I := I) (M := M) g₀ P (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ ρ') KA := by
@@ -388,15 +388,15 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_capWindow (g₀ : SmoothRi
         (capAdd (I := I) (M := M) g₀ P
           (capAdd (I := I) (M := M) g₀ P
             (capAdd (I := I) (M := M) g₀ P (hA' aaP3201 aaP102)
-              (capReindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hA' aaP2301 aaP102)))
+              (capReindex (I := I) (M := M) g₀ P innerContractionInputSwap (hA' aaP2301 aaP102)))
             (hA' aaP3102 aaP120))
-          (capReindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hB' aaP1302)))
+          (capReindex (I := I) (M := M) g₀ P innerContractionInputSwap (hB' aaP1302)))
         (hB' aaP1203))
-      (capReindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hA' aaP2103 aaP120))
+      (capReindex (I := I) (M := M) g₀ P innerContractionInputSwap (hA' aaP2103 aaP120))
     refine capMono (I := I) (M := M) g₀ P (fun i => ?_) hsum
     exact le_of_eq (by ring)
   have hFT : HasCapWin (I := I) (M := M) g₀ P
-      (ricciCometricFourTraceCastG0 (I := I) g₀ g₁) KFT := by
+      (ricciCometricFourTraceCoefficient (I := I) g₀ g₁) KFT := by
     refine capOfTerm (I := I) (M := M) g₀ P hΛ1 hP0 hP1 _ hKft_nn (fun n y => ?_)
     have hbnn := covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P y
     refine le_trans (hft g₁ P htie hδ_le hδ0 hδ n y) ?_

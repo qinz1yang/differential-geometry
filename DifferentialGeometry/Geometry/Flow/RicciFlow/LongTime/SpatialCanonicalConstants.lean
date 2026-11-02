@@ -11,14 +11,14 @@ open scoped NNReal Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness I3)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness ThreeSpaceModel)
 
 universe u
 
 namespace ObservedHistory
 
 theorem exists_witness_monoEps {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M}
+    [IsManifold Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel M}
     {eps eps' C1 C2 : ℝ} {x : M} (heps : eps ≤ eps') (hsmall : eps' < 1 / 11)
     (h : ∃ W : SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps) :
     ∃ W : SpatialCanonicalWitness g eps' C1 C2 x, W.capTubeHasNeckChart eps' :=

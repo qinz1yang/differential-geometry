@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
 
 set_option autoImplicit false
 
@@ -55,7 +55,7 @@ theorem ofReal_mul_lt_of_scale {n ρ r' r₁ : ℝ} {c : ℝ≥0∞}
   refine (ENNReal.ofReal_le_ofReal ?_).trans_lt hst
   nlinarith
 
-theorem radius_add_five_le_of_bcp04a {d ρ n V R : ℝ} (hd : 10 < d) (hρ : 0 < ρ)
+theorem radius_add_five_le_of_distance_ratio {d ρ n V R : ℝ} (hd : 10 < d) (hρ : 0 < ρ)
     (hn : 300 * V < n) (hR : R ≤ V * ρ) (hbcp : n * d / (d + 3) < d / ρ) :
     R + 5 ≤ d := by
   have hd0 : 0 < d := by linarith
@@ -84,7 +84,7 @@ theorem ofReal_radius_add_five_le (W : CompactCarrier.{0})
   have hd : 10 < (distanceToBoundary W g z).toReal :=
     (ENNReal.ofReal_lt_iff_lt_toReal (by norm_num) htop).mp hz
   rw [← ENNReal.ofReal_toReal htop]
-  exact ENNReal.ofReal_le_ofReal (radius_add_five_le_of_bcp04a hd (hρ z) hn hR h)
+  exact ENNReal.ofReal_le_ofReal (radius_add_five_le_of_distance_ratio hd (hρ z) hn hR h)
 
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior

@@ -61,7 +61,7 @@ theorem hfineK_of_tower {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hsc i (hlate i hi) b] at e1
     exact e1.trans e2.symm
 
-theorem ObservedHistory.sliceBCBD_kernel_R4center_fine
+theorem ObservedHistory.eventSlabScalarComparison_of_fineRecords
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -191,7 +191,7 @@ theorem ObservedHistory.sliceBCBD_kernel_R4center_fine
         max ((φ l : ℝ) + 1) (ρs (φ l) s ^ 2)⁻¹ := fun l s => by
     rw [inv_pow, Real.sq_sqrt (hXpos l s).le, inv_inv]
     exact max_eq_right ((hφ1 l).trans (le_max_left _ _))
-  obtain ⟨Q₀, -, hev⟩ := sliceBCBD_kernel_R4center_G
+  obtain ⟨Q₀, -, hev⟩ := incomingSlab_scalar_ball_bound_of_two_scale_comparison
     (K := fun l => K (φ l)) (j := fun l => j (φ l)) (t := fun l => t (φ l))
     (T₀ := fun l => T₀ (φ l)) (p := pf) (recordsK := recf) (yG := fun l => yG (φ l))
     (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hθ₀ := hθ₀)

@@ -1,0 +1,46 @@
+import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneCurve
+
+set_option autoImplicit false
+
+open Set Function
+open scoped ContDiff
+
+noncomputable section
+
+namespace DifferentialGeometry.Topology
+
+local notation "E2" => EuclideanSpace ℝ (Fin 2)
+
+theorem exists_curve_coordinates :
+    ∃ (ε : ℝ) (N : Set E2) (c : ℝ → E2), 0 < ε ∧ IsOpen N ∧ (0 : E2) ∈ N ∧
+      ContDiffOn ℝ ∞ c (Ioo (-ε) ε) ∧ c 0 = 0 ∧
+      (∀ s ∈ Ioo (-ε) ε, c s ∈ N ∧ c s 0 = 0 ∧ c s 1 = s) ∧
+      (∀ x ∈ N, x 0 = 0 → x 1 ∈ Ioo (-ε) ε ∧ c (x 1) = x) ∧
+      (∀ s ∈ Ioo (-ε) ε, deriv c s ≠ 0) := by
+  have hu : ContDiff ℝ ∞ (fun x : E2 => x 0) :=
+    (EuclideanSpace.proj (0 : Fin 2) : E2 →L[ℝ] ℝ).contDiff
+  have hw : ContDiff ℝ ∞ (fun x : E2 => x 1) :=
+    (EuclideanSpace.proj (1 : Fin 2) : E2 →L[ℝ] ℝ).contDiff
+  have hproj : ∀ i : Fin 2, fderiv ℝ (fun x : E2 => x i) 0 = EuclideanSpace.proj i := fun i =>
+    ((EuclideanSpace.proj i : E2 →L[ℝ] ℝ).hasFDerivAt (x := (0 : E2))).fderiv
+  obtain ⟨ε, N, c, hε, hN, h0N, -, hc, hc0, h1, h2, h3⟩ := exists_curve_of_independent
+    (u := fun x : E2 => x 0) (w := fun x : E2 => x 1) (P := univ) isOpen_univ (mem_univ _)
+    hu.contDiffOn hw.contDiffOn rfl rfl (by
+      intro v v' h
+      have h0 : fderiv ℝ (fun x : E2 => x 0) 0 v = v 0 :=
+        congrArg (fun L : E2 →L[ℝ] ℝ => L v) (hproj 0)
+      have h0' : fderiv ℝ (fun x : E2 => x 0) 0 v' = v' 0 :=
+        congrArg (fun L : E2 →L[ℝ] ℝ => L v') (hproj 0)
+      have h1 : fderiv ℝ (fun x : E2 => x 1) 0 v = v 1 :=
+        congrArg (fun L : E2 →L[ℝ] ℝ => L v) (hproj 1)
+      have h1' : fderiv ℝ (fun x : E2 => x 1) 0 v' = v' 1 :=
+        congrArg (fun L : E2 →L[ℝ] ℝ => L v') (hproj 1)
+      have hh := Prod.mk.inj h
+      rw [h0, h0', h1, h1'] at hh
+      ext i
+      fin_cases i
+      · exact hh.1
+      · exact hh.2)
+  exact ⟨ε, N, c, hε, hN, h0N, hc, hc0, fun s hs => h1 s hs, h2, h3⟩
+
+end DifferentialGeometry.Topology

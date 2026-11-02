@@ -31,7 +31,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq)
 
 namespace ObservedHistory
 
-theorem exists_hctrl_lateHI_no
+theorem exists_parabolically_rm_controlled_ball_radius_kappa_free
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
@@ -104,12 +104,12 @@ theorem exists_hctrl_lateHI_no
       (Hs : ℕ → ObservedHistory.{u})
       (hHs : Hs = fun n => (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
         ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         (htl n) (htK n)).toHistory)
       (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
       (hts' : HEq ts (fun n => ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime
         ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         (htl n) (htK n)))
       (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (hys : ∀ n, HEq (ys n) (yG n))
       {epsG C1G C2G Cg : ℝ} {CtG : ℝ≥0}
@@ -184,16 +184,16 @@ theorem exists_hctrl_lateHI_no
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
     ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun n => (hσ n).symm
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => (hys n).trans (hyG n).symm
   have hHs' : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
   have hgoodE := hgood_seq (haTK := haT) (hsTK := hsT) (hasK := has)
     (haTE := haTE) (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hgood
@@ -203,7 +203,7 @@ theorem exists_hctrl_lateHI_no
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) hC2G hrX
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
     htl htK Hs rfl
     TnE aE ts haTE hsTE hasE pTE hsmall hclock seedE a₀X ha₀X hpinX ys R L hR hRlim hL hgoodE
     hwinE hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
@@ -212,7 +212,7 @@ theorem exists_hctrl_lateHI_no
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG)
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
     htl htK hanchor0 Hs ts ys R rfl HEq.rfl hys hRn 1 one_pos
   have hQb1 : (1 : ℝ) ≤ max (max Q Cg) 1 := le_max_right _ _
   have hC0 : (0 : ℝ) ≤ 2 * (CtG : ℝ) * max (max Q Cg) 1 :=
@@ -228,7 +228,7 @@ theorem exists_hctrl_lateHI_no
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) hphi recordsF hHI
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
     hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab htl htK hderG hnot hT₀ hRt Hs ts ys R
     rfl HEq.rfl hys hRn hRlim hQb1 (hceilQ Q hQ) 1 _ one_pos hT hstep
   let m : ℝ := min 1 (min (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) (1 / (K₀ + 1)))
@@ -246,7 +246,7 @@ theorem exists_hctrl_lateHI_no
   exact (K n).isParabolicallyRmControlledBall ((htl n).trans (htK n)) (htl n) (htK n)
     (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
-theorem false_of_selection_finalSlab_lateHI_prefix_full_exp :
+theorem false_of_selection_last_slab_late_hamilton_ivey_prefix_full_uniform :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∀ C : ℝ, 1 ≤ C →
@@ -496,12 +496,12 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp :
       (Hs : ℕ → ObservedHistory.{u}) →
       (hHs : Hs = fun n => (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
         ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         (htl n) (htK n)).toHistory) →
       (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) →
       (hts' : HEq ts (fun n => ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime
         ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         (htl n) (htK n))) →
       (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) → (hys : ∀ n, HEq (ys n) (yG n)) →
       {epsG C1G C2G Cg : ℝ} → {CtG : ℝ≥0} →
@@ -604,23 +604,23 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp :
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
     ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun n => (hσ n).symm
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => (hys n).trans (hyG n).symm
   have hHs' : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full
+  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_forall_depthExtendable_of_no_cap_window
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) hphi recordsF hHI
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab htl htK hderG hnot hT₀ hRt hanchor0 Hs ts ys
     R rfl HEq.rfl hys hRn hr₀ hw (hseed_seq hHs' hσ' hysK hseed) hκ ρnc hradii
@@ -642,7 +642,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp :
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) (fun n => (K n).prefixAt_time_last _)
-    (fun n => (K n).final_initial ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
+    (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
   have hscal := fun n =>
     (metricScalarAt_eq_of_finalExtension (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
       (ys n) (y n) (hysK n)).symm.trans (hscalE n)
@@ -663,7 +663,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp :
   exact false_of_not_good_of_eventually_good hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
     (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) hgood
 
-theorem false_of_selection_finalSlab_lateHI_prefix_full_dec {η₁ : ℝ}
+theorem false_of_selection_last_slab_late_hamilton_ivey_prefix_full_decoupled {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -830,12 +830,12 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_dec {η₁ : ℝ}
       (Hs : ℕ → ObservedHistory.{u}) →
       (hHs : Hs = fun n => (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
         ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         (htl n) (htK n)).toHistory) →
       (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) →
       (hts' : HEq ts (fun n => ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime
         ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+          le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
         (htl n) (htK n))) →
       (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) → (hys : ∀ n, HEq (ys n) (yG n)) →
       {epsG C1G C2G Cg : ℝ} → {CtG : ℝ≥0} →
@@ -940,23 +940,23 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_dec {η₁ : ℝ}
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
     ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun n => (hσ n).symm
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => (hys n).trans (hyG n).symm
   have hHs' : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full
+  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_forall_depthExtendable_of_no_cap_window
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) hphi recordsF hHI
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab htl htK hderG hnot hT₀ hRt hanchor0 Hs ts ys
     R rfl HEq.rfl hys hRn hr₀ hw (hseed_seq hHs' hσ' hysK hseed) hκ ρnc hradii
@@ -978,7 +978,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_dec {η₁ : ℝ}
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) (fun n => (K n).prefixAt_time_last _)
-    (fun n => (K n).final_initial ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
+    (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
   have hscal := fun n =>
     (metricScalarAt_eq_of_finalExtension (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
       (ys n) (y n) (hysK n)).symm.trans (hscalE n)

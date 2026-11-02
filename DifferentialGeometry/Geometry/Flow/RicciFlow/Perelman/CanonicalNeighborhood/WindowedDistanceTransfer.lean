@@ -64,8 +64,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.metricDistance_embedding_bounds
     {delta kappa rho : ℝ} {x : M} {t : ℝ}
@@ -94,12 +94,12 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   have hequiv : ∀ a ∈ riemannianClosedBallOf g W.model.basepoint (modelRadius delta),
-      ∀ v : TangentSpace I3 a,
+      ∀ v : TangentSpace ThreeSpaceModel a,
       (1 - delta) * g.inner a v v ≤
-          ghat.inner (W.embedding a) (mfderiv I3 I3 W.embedding a v)
-            (mfderiv I3 I3 W.embedding a v) ∧
-        ghat.inner (W.embedding a) (mfderiv I3 I3 W.embedding a v)
-            (mfderiv I3 I3 W.embedding a v) ≤ (1 + delta) * g.inner a v v := by
+          ghat.inner (W.embedding a) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding a v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding a v) ∧
+        ghat.inner (W.embedding a) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding a v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding a v) ≤ (1 + delta) * g.inner a v v := by
     intro a ha v
     have h := W.comparison.equivalence 0 ht0 a ha v
     rw [W.comparison.pullback_eq 0 a ha (fun _ => v)] at h

@@ -15,7 +15,7 @@ import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSidedConsumers
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSidedCarrier
 import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 
 set_option autoImplicit false

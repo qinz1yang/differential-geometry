@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
 import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 
@@ -36,7 +36,7 @@ theorem cutoff_eq_one (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (h�
     (hσs1 : σs ≤ 1 / 100) {x : X} (hx : x ∈ ball j (2 * (Δ * ρ j))) : c.cutoff x = 1 := by
   have hd : (ρ j)⁻¹ * dist x j < 2 * Δ :=
     inv_mul_dist_lt_of_mem_ball (hρ j) (by rwa [← mul_assoc] at hx)
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -51,19 +51,19 @@ theorem cutoff_eq_one (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (h�
 end SlimCentreOn
 
 theorem slim_list_mem_self
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) {i : X} (hi : i ∈ L.slim.centres) :
     i ∈ slimList L.slim i := by
   refine ⟨hi, i, ?_, mem_ball_self (by have := hρ i; positivity)⟩
   apply subset_tsupport
   have h1 : L.slim.cutoff i i = 1 := by
-    rw [L.slim.cutoff_BCNT_of_mem hi]
+    rw [L.slim.cutoff_eq_centre_cutoff_of_mem hi]
     exact (L.slim.centre i hi).cutoff_eq_one hΔ hσs hσs1
       (mem_ball_self (by have := hρ i; positivity))
   rw [Function.mem_support, h1]
   exact one_ne_zero
 
-theorem slim_list_bounds (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem slim_list_bounds (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {i j : X}
     (hj : j ∈ slimList L.slim i) :
     j ∈ L.slim.centres ∧ 99 / 100 < ρ j / ρ i ∧ ρ j / ρ i < 101 / 100 ∧
@@ -111,7 +111,7 @@ theorem exists_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ)
         (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (Q : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂),
+        (Q : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         ∀ i ∈ Q.slim.centres, ∀ j ∈ slimList Q.slim i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
           ∀ x ∈ ball i (30 * (1000000 * Δ) * ρ i),
@@ -174,10 +174,10 @@ theorem exists_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   let _ := Sj.instZ
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Si.Z)) (WithLp 2 (E1 × Si.Z))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), Si.z)) (β 1) Si.split
-    (realProdIso Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_SGP_zero Si.z)
+    (realProdIso Si.Z) (WithLp.toLp 2 ((0 : E1), Si.z)) (realProdIso_zero Si.z)
   let φ₀ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Sj.Z)) (WithLp 2 (E1 × Sj.Z))
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ j (WithLp.toLp 2 ((0 : ℝ), Sj.z)) (β 1) Sj.split
-    (realProdIso Sj.Z) (WithLp.toLp 2 ((0 : E1), Sj.z)) (realProdIso_SGP_zero Sj.z)
+    (realProdIso Sj.Z) (WithLp.toLp 2 ((0 : E1), Sj.z)) (realProdIso_zero Sj.z)
   have hmetq : mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj) =
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio mX hri hrj).symm
@@ -246,12 +246,12 @@ theorem exists_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   rw [hrw, LinearIsometryEquiv.norm_map, Real.norm_eq_abs] at hmain
   exact hmain.trans_lt hτE
 
-theorem LocalPacketsOnB.slim_value_sgpRaw {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem LocalChartFamilyWithEdgeFamilyOn.slim_value_sgpRaw {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ P.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
     |(P.slim.centre j hj).coord x - slimRaw P.slim j x| < vs := by
   rw [slim_raw_of_mem P.slim hj]

@@ -64,11 +64,11 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField
   deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
   deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection
-  deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib
-  domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA
-  deTurckLieSecondOrderDivSlotPermAT traceHessianCoeff_toSection)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA deTurckLieSecondOrderDivSlotPermATranspose traceHessianCoeff_toSection)
+
+
+
+
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
 open Analysis.Parabolic.TensorSpectral
@@ -1976,7 +1976,7 @@ private theorem riemannianFiberNormSq_comp_slotExtendIterFib_operator_le (g : Sm
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem riemannianFiberNormSq_operatorFieldComposition_ricciCometricFourTraceCastG0_corner_op_le (g₀ g₁ : SmoothRiemannianMetric I M)
+theorem riemannianFiberNormSq_operatorFieldComposition_ricciCometricFourTraceCoefficient_le (g₀ g₁ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
@@ -1986,7 +1986,7 @@ theorem riemannianFiberNormSq_operatorFieldComposition_ricciCometricFourTraceCas
     riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (4 + i) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 4 2
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
               (I := I) g₀ g₁) i i) U).toSection x) ≤
       4 * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x (U.toSection x) := by
@@ -2074,7 +2074,7 @@ theorem riemannianFiberNormSq_operatorFieldComposition_ricciCometricFourTraceCas
             fiberNormSqComponent (I := I) (M := M) g₀ x 4 2
               (show TensorRSSpace 4 2 I x from
                 (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-                  (Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+                  (Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
                     (I := I) g₀ g₁).toSection x)) n e Q L) ^ 2 ≤
         (4 * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2) *
           ∑ Q : Fin 4 → Fin n, (V Q) ^ 2 := by
@@ -2092,23 +2092,23 @@ theorem riemannianFiberNormSq_operatorFieldComposition_ricciCometricFourTraceCas
         _ = 4 * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2 := by ring
   rw [operatorFieldComposition_toSection (I := I) (M := M) g₀ 2 (4 + i) (2 + i)
     (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 4 2
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
         (I := I) g₀ g₁) i i) U x]
   rw [show (show Tensor0SSpace (4 + i) I x →L[ℝ] Tensor0SSpace (2 + i) I x from
         (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 4 2
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
             (I := I) g₀ g₁) i i).toSection x) =
       slotExtendIterFib (I := I) (M := M) g₀ 4 2 x
         (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
             (I := I) g₀ g₁).toSection x) i from
     operatorFieldApplicationLeibnizPsi_diagonal_toSection (I := I) (M := M) g₀ 4 2
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
         (I := I) g₀ g₁) i x]
   exact riemannianFiberNormSq_comp_slotExtendIterFib_operator_le (I := I) (M := M) g₀ x e bse hnE hbse horth
     i 2 4 2
     (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
         (I := I) g₀ g₁).toSection x)
     (4 * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2) (by positivity)
     hA
@@ -2145,7 +2145,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
   obtain ⟨Ktop0, hKtop0_nn, Kc, hKc_nn, hTS⟩ :=
     riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_topOrderSeparated_le (I := I) (M := M) g₀ hδ₀
   obtain ⟨C4, hC4_nn, hC4⟩ :=
-    riemannianFiberNormSq_iteratedCovGrad_ricciCometricFourTraceCastG0_diagonalProductGrid_le
+    ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGridSum
       (I := I) (M := M) g₀ hδ₀
   obtain ⟨CK, hCK_nn, hCK⟩ :=
     linearizedRicciConnectionDifferenceOrder0KernelField_jet_norm_sq_le_antidiagonalTupleGrid
@@ -2572,7 +2572,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
   have hcval : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (4 + i) (2 + i)
         (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 4 2
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
             (I := I) g₀ g₁) i i)
         (iteratedCovGrad (I := I) g₀ 2 4 i
           (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0KernelField
@@ -2584,7 +2584,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
             (I := I) g₀ g₁)).toSection x) := by
     rw [show (2 * Real.sqrt fr * d) ^ 2 = 4 * fr * d ^ 2 from by
       rw [mul_pow, mul_pow, Real.sq_sqrt hfr]; norm_num]
-    exact riemannianFiberNormSq_operatorFieldComposition_ricciCometricFourTraceCastG0_corner_op_le (I := I) (M := M) g₀ g₁ P htie hδ₀
+    exact riemannianFiberNormSq_operatorFieldComposition_ricciCometricFourTraceCoefficient_le (I := I) (M := M) g₀ g₁ P htie hδ₀
       hδ_le hδ0 hbound i
       (iteratedCovGrad (I := I) g₀ 2 4 i
         (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0KernelField
@@ -2593,20 +2593,20 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
       ((∑ k ∈ Finset.range i,
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 (4 + k) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 4 2
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
               (I := I) g₀ g₁) i k)
           (iteratedCovGrad (I := I) g₀ 2 4 k
             (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0KernelField
               (I := I) g₀ g₁))).toSection x) ≤ Clow i * w := by
     refine le_trans (riemannianFiberNormSq_operatorFieldComposition_argLower_le (I := I) (M := M) g₀ 2 4 2
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0 (I := I)
+      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient (I := I)
         g₀ g₁)
       (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0KernelField
         (I := I) g₀ g₁) i x) ?_
     have hcell : ∀ k ∈ Finset.range i,
         riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + (i - k)) x
             ((iteratedCovGrad (I := I) g₀ 4 2 (i - k)
-              (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+              (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
                 (I := I) g₀ g₁)).toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + k) x
             ((iteratedCovGrad (I := I) g₀ 2 4 k
@@ -2617,7 +2617,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
       rw [Finset.mem_range] at hk
       have h4 : riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + (i - k)) x
           ((iteratedCovGrad (I := I) g₀ 4 2 (i - k)
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
               (I := I) g₀ g₁)).toSection x) ≤
           C4 (i - k) * Combinatorics.boundedFactorGridWindow b (i + 1) (i - k + 1) :=
         le_trans (hC4 g₁ P htie hδ_le hδ0 hbound (i - k) x)
@@ -2635,7 +2635,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
             (hCK_nn k))
       calc riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + (i - k)) x
               ((iteratedCovGrad (I := I) g₀ 4 2 (i - k)
-                (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+                (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
                   (I := I) g₀ g₁)).toSection x) *
             riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + k) x
               ((iteratedCovGrad (I := I) g₀ 2 4 k
@@ -2664,7 +2664,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
             ∑ k ∈ Finset.range i,
               riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + (i - k)) x
                   ((iteratedCovGrad (I := I) g₀ 4 2 (i - k)
-                    (Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+                    (Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
                       (I := I) g₀ g₁)).toSection x) *
                 riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + k) x
                   ((iteratedCovGrad (I := I) g₀ 2 4 k
@@ -2684,7 +2684,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
                 (I := I) (M := M) g₀ g₁)).toSection x =
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 (4 + i) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 4 2
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
               (I := I) g₀ g₁) i i)
           (iteratedCovGrad (I := I) g₀ 2 4 i
             (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0KernelField
@@ -2692,7 +2692,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
       (∑ k ∈ Finset.range i,
           ccOperatorFieldComp (I := I) (M := M) g₀ 2 (4 + k) (2 + i)
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 4 2
-              (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+              (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
                 (I := I) g₀ g₁) i k)
             (iteratedCovGrad (I := I) g₀ 2 4 k
               (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0KernelField
@@ -2701,7 +2701,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
       [linearizedRicciConnectionDifferenceOrder0CoeffField_eq_ricciCometricFourTrace_comp_kernelField
       (I := I) (M := M) g₀ g₁,
       iteratedCovGrad_operatorFieldComposition_eq_argCorner_add_lower (I := I) (M := M) g₀ 2 4 2
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
           (I := I) g₀ g₁)
         (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0KernelField
           (I := I) g₀ g₁) i,
@@ -2731,7 +2731,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
     have hcs : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (4 + i) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 4 2
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
               (I := I) g₀ g₁) i i)
           (iteratedCovGrad (I := I) g₀ 2 4 i
             (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0KernelField
@@ -2748,7 +2748,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
         ((∑ k ∈ Finset.range i,
           ccOperatorFieldComp (I := I) (M := M) g₀ 2 (4 + k) (2 + i)
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 4 2
-              (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCastG0
+              (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
                 (I := I) g₀ g₁) i k)
             (iteratedCovGrad (I := I) g₀ 2 4 k
               (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0KernelField

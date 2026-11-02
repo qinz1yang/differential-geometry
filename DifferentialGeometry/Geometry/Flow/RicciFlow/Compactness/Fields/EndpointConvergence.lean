@@ -170,9 +170,9 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
         (chartBasisVecFiber (I := I) x₀ i x) (chartBasisVecFiber (I := I) x₀ j x)
         (hframe x hx i) (hframe x hx j)
       simp only [d, dite_eq_left hs, norm_mul, Real.norm_eq_abs,
-        abs_of_nonneg (bf.chi01 k x).1]
+        abs_of_nonneg (bf.chi_mem_Icc k x).1]
       simpa only [abs_mul] using
-        ((mul_le_of_le_one_left (abs_nonneg _) (bf.chi01 k x).2).trans hbound).trans
+        ((mul_le_of_le_one_left (abs_nonneg _) (bf.chi_mem_Icc k x).2).trans hbound).trans
           (le_max_right 0 _)
     · simp only [d, dite_eq_right hs, norm_zero]
       exact le_max_left _ _

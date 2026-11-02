@@ -129,7 +129,7 @@ theorem lowerRm_eq_rm04 (g : SmoothRiemannianMetric I M) (x : M) :
 
 omit [SigmaCompactSpace M] in
 theorem ricciDrift_sub (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
-    ricciDrift04 (I := I) g₁ x - ricciDrift04 (I := I) g₂ x =
+    ricciDrift (I := I) g₁ x - ricciDrift (I := I) g₂ x =
       driftSlots (I := I)
         (lowerTri (I := I)
           (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x)
@@ -137,7 +137,7 @@ theorem ricciDrift_sub (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
       driftSlots (I := I)
         (lowerTri (I := I) (metricRicciAt (I := I) g₂ x)
           (rmDiffVec (I := I) g₁ g₂ x)) := by
-  rw [ricciDrift04, ricciDrift04, driftSlots_sub, lowerTri_split, driftSlots_add]
+  rw [ricciDrift, ricciDrift, driftSlots_sub, lowerTri_split, driftSlots_add]
   rfl
 
 variable [NeZero (Module.finrank Real E)]
@@ -146,7 +146,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem ricciDriftSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     normSq0S (I := I) g₁ x 4
-        (ricciDrift04 (I := I) g₁ x - ricciDrift04 (I := I) g₂ x) ≤
+        (ricciDrift (I := I) g₁ x - ricciDrift (I := I) g₂ x) ≤
       32 * (Module.finrank Real E : Real) ^ 6 *
         (normSq0S (I := I) g₁ x 2
             (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) *
@@ -241,7 +241,7 @@ theorem ricciDrift_low
               metricRicciAt (I := I) g x (vec2 (I := I) (basis l) (basis a))) *
             metricRm04At (I := I) g x
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis p)))) =
-      ricciDrift04 (I := I) g x := by
+      ricciDrift (I := I) g x := by
   apply lowOfComp_ext (I := I)
   intro i j k l
   exact ricciDrift_comp (I := I) g basis gInv hinv i j k l

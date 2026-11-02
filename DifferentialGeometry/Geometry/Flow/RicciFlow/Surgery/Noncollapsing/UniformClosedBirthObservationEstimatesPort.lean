@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-theorem exists_uniform_closed_birth_observation_estimate_packet :
+theorem exists_uniform_closed_birth_observation_estimate :
     ∃ εbar : ℝ, 0 < εbar ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
     ∃ (C1 C2 C1s C2s Cs τmin Cbirth : ℝ) (Ctime Cgrad : ℝ≥0),
@@ -44,7 +44,7 @@ theorem exists_uniform_closed_birth_observation_estimate_packet :
           Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
           ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
             ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
-  obtain ⟨εa, hεa, analytic⟩ := exists_uniform_observation_estimate_packet.{u}
+  obtain ⟨εa, hεa, analytic⟩ := exists_uniform_observation_estimates.{u}
   obtain ⟨εb, hεb, birth⟩ :=
     RetainedCoreHistory.exists_uniform_spatialCanonicalWitness_at_nonzero_birth.{u}
   refine ⟨min εa εb, lt_min hεa hεb, ?_⟩

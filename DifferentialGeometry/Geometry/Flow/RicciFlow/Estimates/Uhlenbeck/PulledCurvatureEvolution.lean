@@ -42,7 +42,7 @@ theorem riemann_pullback_hasDerivWithinAt_of_evolution
     (hRm : HasDerivWithinAt (fun s => S.base.rm04 s x)
       (roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-        ricciDrift04 (S.family.metric t) x) J t)
+        ricciDrift (S.family.metric t) x) J t)
     (hι : ∀ v, HasDerivWithinAt (fun s => ι s v)
       (ricciSharp (I := I) (S.family.metric t) x (ι t v)) J t)
     (v : Fin 4 → F) :
@@ -75,14 +75,14 @@ theorem riemann_pullback_hasDerivWithinAt_of_evolution
     funext q
     fin_cases q <;> rfl
   have hsum : (∑ q : Fin 4, S.base.rm04 t x (Function.update w q (R (w q)))) =
-      ricciDrift04 (S.family.metric t) x w := by
+      ricciDrift (S.family.metric t) x w := by
     rw [Fin.sum_univ_four, hu0, hu1, hu2, hu3]
-    rw [← hw, ricciDrift04_apply]
+    rw [← hw, ricciDrift_apply]
     rfl
   apply hd.congr_deriv
   change ((roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
       (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-      ricciDrift04 (S.family.metric t) x) w +
+      ricciDrift (S.family.metric t) x) w +
       ∑ q : Fin 4, S.base.rm04 t x (Function.update w q (R (w q)))) = _
   rw [hsum]
   simp only [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
@@ -147,7 +147,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_of_evolution
     (hRm : HasDerivWithinAt (fun s => S.base.rm04 s x)
       (roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-        ricciDrift04 (S.family.metric t) x) J t)
+        ricciDrift (S.family.metric t) x) J t)
     (hι : ∀ v, HasDerivWithinAt (fun s => ι s v)
       (ricciSharp (I := I) (S.family.metric t) x (ι t v)) J t) :
     HasDerivWithinAt
@@ -235,7 +235,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_evolution
     (hRm : HasDerivWithinAt (fun s => S.base.rm04 s x)
       (roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-        ricciDrift04 (S.family.metric t) x) J t)
+        ricciDrift (S.family.metric t) x) J t)
     (hode : ∀ v, HasDerivWithinAt (fun s => ι s x v)
       (ricciSharp (I := I) (S.family.metric t) x (ι t x v)) J t) :
     HasDerivWithinAt

@@ -26,7 +26,7 @@ universe u
 
 theorem exists_blockData_nrBridge (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+      (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
       (∀ m, 0 < rad m) ∧ (∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1) ∧
       (∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,

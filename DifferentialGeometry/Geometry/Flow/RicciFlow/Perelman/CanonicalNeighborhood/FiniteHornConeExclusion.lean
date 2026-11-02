@@ -45,19 +45,19 @@ theorem RealizedFiniteHorn.exists_original_source_local_coneChart
         (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
           ((X.term (H.subseq (j i))).S.base.metric 0)) (H.maps (j i)) ball {0} i
             (1 / ((i : ℝ) + 2))))
-    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold I3 ∞ Q]
+    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold ThreeSpaceModel ∞ Q]
     [T2Space Q] [SigmaCompactSpace Q]
-    (g : SmoothRiemannianMetric I3 Q) (V U : TopologicalSpace.Opens Q)
+    (g : SmoothRiemannianMetric ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
     (hVU : V ≤ U) (q : Q) (hq : q ∈ V)
-    (f : ∀ k, PartialDiffeomorph I3 I3 Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
-    (G : ℕ → SmoothRiemannianMetric I3 U)
+    (f : ∀ k, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
+    (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel U)
     (hG : MetricCInfConvergenceOnCompacts G (g.restrictOpen U) (g.restrictOpen U))
     (hsource : ∀ᶠ k in atTop, (U : Set Q) ⊆ (f k).source)
-    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace I3 x),
+    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace ThreeSpaceModel x),
       (G k).inner x v w =
         (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k)))) (hQ (nseq k))
           ((X.term (H.subseq (j (psi (nseq k))))).S.base.metric 0)).inner (f k x)
-            (mfderiv I3 I3 (f k) x v) (mfderiv I3 I3 (f k) x w))
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x w))
     (hbase : ∀ k, f k q = H.maps (j (psi (nseq k))) (ray.point (d (N + nseq k))))
  :
     ∃ W : Set V, IsOpen W ∧ (⟨q, hq⟩ : V) ∈ W ∧ Nonempty (ConeChart (g.restrictOpen V) W) := by
@@ -66,7 +66,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_coneChart
       hpsi hnseq hQ ha hlambda ha1 h1b hR hscale hcompact hdiagonal
       g V U hVU q hq f G hG hsource hmetric hbase
   let : SecondCountableTopology Q := ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace Q
-  let : LocallyCompactSpace Q := Manifold.locallyCompact_of_finiteDimensional (M := Q) I3
+  let : LocallyCompactSpace Q := Manifold.locallyCompact_of_finiteDimensional (M := Q) ThreeSpaceModel
   let : LocallyCompactSpace V := V.isOpen.locallyCompactSpace
   let : SigmaCompactSpace V := inferInstance
   obtain ⟨W, hW, hqW, _, hcone⟩ :=
@@ -122,22 +122,22 @@ theorem RealizedFiniteHorn.false_of_original_source_nonnegative_local_flow_limit
         (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
           ((X.term (H.subseq (j i))).S.base.metric 0)) (H.maps (j i)) ball {0} i
             (1 / ((i : ℝ) + 2))))
-    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold I3 ∞ Q]
+    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold ThreeSpaceModel ∞ Q]
     [T2Space Q] [SigmaCompactSpace Q]
-    (g : SmoothRiemannianMetric I3 Q) (V U : TopologicalSpace.Opens Q)
+    (g : SmoothRiemannianMetric ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
     (hVU : V ≤ U) (q : Q) (hq : q ∈ V)
-    (f : ∀ k, PartialDiffeomorph I3 I3 Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
-    (G : ℕ → SmoothRiemannianMetric I3 U)
+    (f : ∀ k, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
+    (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel U)
     (hG : MetricCInfConvergenceOnCompacts G (g.restrictOpen U) (g.restrictOpen U))
     (hsource : ∀ᶠ k in atTop, (U : Set Q) ⊆ (f k).source)
-    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace I3 x),
+    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace ThreeSpaceModel x),
       (G k).inner x v w =
         (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k)))) (hQ (nseq k))
           ((X.term (H.subseq (j (psi (nseq k))))).S.base.metric 0)).inner (f k x)
-            (mfderiv I3 I3 (f k) x v) (mfderiv I3 I3 (f k) x w))
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x w))
     (hbase : ∀ k, f k q = H.maps (j (psi (nseq k))) (ray.point (d (N + nseq k))))
     {delta : ℝ} (hdelta : 0 < delta)
-    (S : SolutionOn (I := I3) (M := V)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := V)
       (RealTimeInterval.closed (-delta) 0 (by linarith)))
     (hS : IsSolutionOn S) (hterminal : S.base.metric 0 = g.restrictOpen V)
     (hnonnegative : ∀ t ∈ Icc (-delta) 0, SecLower (S.base.metric t) 0 univ)
@@ -147,7 +147,7 @@ theorem RealizedFiniteHorn.false_of_original_source_nonnegative_local_flow_limit
       hQ ha hlambda ha1 h1b hR hscale hcompact hdiagonal
       g V U hVU q hq f G hG hsource hmetric hbase
   let : SecondCountableTopology Q := ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace Q
-  let : LocallyCompactSpace Q := Manifold.locallyCompact_of_finiteDimensional (M := Q) I3
+  let : LocallyCompactSpace Q := Manifold.locallyCompact_of_finiteDimensional (M := Q) ThreeSpaceModel
   let : LocallyCompactSpace V := V.isOpen.locallyCompactSpace
   let : SigmaCompactSpace V := inferInstance
   have cone' : ConeChart (S.base.metric 0) W := hterminal.symm ▸ cone
@@ -184,7 +184,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_pos_not_nonempty_realizedFiniteHorn
-    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -280,7 +280,7 @@ theorem exists_pos_not_nonempty_realizedFiniteHorn
   let := hman
   let := hT2
   let := hsecond
-  let : LocallyCompactSpace Q := Manifold.locallyCompact_of_finiteDimensional (M := Q) I3
+  let : LocallyCompactSpace Q := Manifold.locallyCompact_of_finiteDimensional (M := Q) ThreeSpaceModel
   let : SigmaCompactSpace Q := inferInstance
   let nseq : ℕ → ℕ := fun k => phi (rho k + offset)
   have hindex : StrictMono (fun k => rho k + offset) :=
@@ -293,12 +293,12 @@ theorem exists_pos_not_nonempty_realizedFiniteHorn
       atTop (𝓝 lambda) := hscale.comp hfullindex.tendsto_atTop
   have hfsource : ∀ k, (U : Set Q) ⊆ (f (rho k)).source :=
     fun k _ hx => (hf (rho k)).1 (subset_closure hx)
-  have hpull : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace I3 x),
+  have hpull : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace ThreeSpaceModel x),
       (G (rho k + offset)).inner x v w =
         (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k))))
           (zero_lt_one.trans_le (hQ (nseq k)))
           ((X.term (H.subseq (j (psi (nseq k))))).S.base.metric 0)).inner (f (rho k) x)
-            (mfderiv I3 I3 (f (rho k)) x v) (mfderiv I3 I3 (f (rho k)) x w) := by
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (f (rho k)) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f (rho k)) x w) := by
     filter_upwards [hindex.tendsto_atTop.eventually hG] with k hk
     intro x v w
     have hnear : (f (rho k) : Q → _) =ᶠ[𝓝 (x : Q)] F (rho k + offset) :=
@@ -314,7 +314,7 @@ theorem exists_pos_not_nonempty_realizedFiniteHorn
     gQ V U hVU q hqV (fun k => f (rho k)) (fun k => G (rho k + offset))
     (hGconv.comp_subseq hindex) (Eventually.of_forall hfsource) hpull
     (fun k => (hf (rho k)).2.2.1) (delta := c / 24) hdelta
-    ({ base.metric := g } : SolutionOn (I := I3) (M := V)
+    ({ base.metric := g } : SolutionOn (I := ThreeSpaceModel) (M := V)
       (RealTimeInterval.closed (-(c / 24)) 0 (le_of_lt (neg_lt_zero.mpr hdelta))))
     hflow hg0 hnonnegative (hnormalized hqV)
 

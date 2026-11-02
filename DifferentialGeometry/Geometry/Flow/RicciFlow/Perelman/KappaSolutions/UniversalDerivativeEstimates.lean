@@ -28,23 +28,23 @@ private local instance threeSpace_finrank_neZero : NeZero (Module.finrank ℝ Th
 def mixedCurvatureWeight (a b : ℕ) : ℝ := 1 + (a : ℝ) / 2 + b
 
 def UniversalMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
-  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
-    IsAncientKappaSolution (I := I3) kappa F → ∀ t ≤ 0, ∀ x : F.M,
+  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
+    IsAncientKappaSolution (I := ThreeSpaceModel) kappa F → ∀ t ≤ 0, ∀ x : F.M,
       mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
 
 def RoundMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
-  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
-    IsAncientKappaSolution (I := I3) kappa F →
-    IsShrinkingSphericalSpaceFormFlow (I := I3) F → ∀ t ≤ 0, ∀ x : F.M,
+  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
+    IsAncientKappaSolution (I := ThreeSpaceModel) kappa F →
+    IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
       mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
 
 theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
-        IsAncientKappaSolution (I := I3) kappa F →
-        ¬ IsShrinkingSphericalSpaceFormFlow (I := I3) F → ∀ t ≤ 0, ∀ x : F.M,
+      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
+        IsAncientKappaSolution (I := ThreeSpaceModel) kappa F →
+        ¬ IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
           mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
-  obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := I3)
+  obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := ThreeSpaceModel)
     finrank_threeSpace_eq_three universalKappaConstant 0 le_rfl a b
   refine ⟨C, hC, ?_⟩
   intro kappa F hF hnotround t ht x
@@ -62,7 +62,7 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
     (by simp [riemannianEDistOf_self])).2
   have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ ht) a b 0 x ≤ C :=
     hnorm
-  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := I3) F.S F.isSolution
+  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := ThreeSpaceModel) F.S F.isSolution
     hF.carrier_eq hF.regular_eq t Q hQ ht a b (le_refl (0 : ℝ)) x
   have hpt : parabolicTime t Q 0 = t := by simp [parabolicTime]
   rw [hpt] at hscale
@@ -82,7 +82,7 @@ theorem exists_universal_mixed_jet_bound (a b : ℕ) {C₁ : ℝ}
   intro kappa F hF t ht x
   have hR : 0 ≤ F.S.scalar t x ^ mixedCurvatureWeight a b :=
     Real.rpow_nonneg (ancientKappa_scalar_pos F hF ht x).le _
-  by_cases hsph : IsShrinkingSphericalSpaceFormFlow (I := I3) F
+  by_cases hsph : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F
   · exact (hround kappa F hF hsph t ht x).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hR)
   · exact (hmain kappa F hF hsph t ht x).trans

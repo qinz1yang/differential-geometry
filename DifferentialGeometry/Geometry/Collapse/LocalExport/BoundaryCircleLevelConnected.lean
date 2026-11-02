@@ -36,8 +36,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem isCompact_circleSlab_of_localPackets
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem isCompact_circleSlab_of_localCover
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ} (ha : a < 100) :
     IsCompact {p | p ∈ ball j (200 * ρ j) ∧ ‖circleCoord L j hj p‖ ≤ a} := by
   have hr := hρ j
@@ -51,8 +51,8 @@ theorem isCompact_circleSlab_of_localPackets
   ext x
   exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := 200)).symm
 
-theorem isConnected_circleLevel_of_localPackets
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem isConnected_circleLevel_of_localCover
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ²} (ha : ‖a‖ < 100) :
     IsConnected {p | p ∈ ball j (200 * ρ j) ∧ circleCoord L j hj p = a} := by
   have hr := hρ j
@@ -86,7 +86,7 @@ theorem isConnected_circleLevel_of_localPackets
     exact ⟨(mem_ball_rescale_iff (m := mX) hr (k := 200)).mp hxR', hy'⟩
 
 theorem circle_gram_right_inverse
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j)) :
     ∃ R : ℝ² →L[ℝ] E3,

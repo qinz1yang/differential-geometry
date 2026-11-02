@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducerIdx
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyAtSuccessor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransport
 
 set_option autoImplicit false

@@ -545,21 +545,21 @@ lemma riemannianFiberNormSq_iteratedCovGrad_WBform_le (g₀ : SmoothRiemannianMe
     (X : SmoothCcTensor g₀ 0 4) (l : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
         ((iteratedCovGrad (I := I) g₀ 2 6 l
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X))).toSection x) ≤
       ((Module.finrank ℝ E : ℝ) * (Module.finrank ℝ E : ℝ)) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
           ((iteratedCovGrad (I := I) g₀ 0 4 l X).toSection x) := by
   have heq1 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
       ((iteratedCovGrad (I := I) g₀ 2 6 l
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X))).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
         ((iteratedCovGrad (I := I) g₀ 2 6 l
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)).toSection x) :=
-    riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 2 6 sigmaE0
+    riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X))
       (fun y d => by
         rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) l x
@@ -685,23 +685,23 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
       ricciOrderZeroRiemannMixedCoeff (I := I) (M := M) g₀ g₁ =
       (2 : ℝ) • (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (pairTraceOp (I := I) (M := M) g₀ g₁ - pairTraceOp (I := I) (M := M) g₀ g₀)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁))) +
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff))) := by
     rw [riemannCoeff_eq_pairTrace (I := I) (M := M) g₀ g₁]
     rw [riemannMixedCoeff_eq_pairTrace (I := I) (M := M) g₀ g₁]
     rw [← smul_sub]
     congr 1
     rw [operatorFieldComposition_sub_left (I := I) (M := M) g₀ 2 6 2]
-    have hWsub : rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+    have hWsub : rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff) =
-        rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+        rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁)) -
-        rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+        rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁)) := by
       rw [hLdiff_def]
@@ -719,7 +719,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
         rw [slotExtend_sub (I := I) (M := M) g₀ 0 4]
         rw [slotExtend_sub (I := I) (M := M) g₀ 1 5]
         rfl]
-      rw [rsDomDomCongr_sub (I := I) (M := M) g₀ 2 6 sigmaE0]
+      rw [rsDomDomCongr_sub (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation]
     rw [hWsub]
     rw [ccOperatorFieldComp_sub_right (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)]
     abel
@@ -727,21 +727,21 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
   have hsmulsec : (iteratedCovGrad (I := I) g₀ 2 2 i
       ((2 : ℝ) • (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (pairTraceOp (I := I) (M := M) g₀ g₁ - pairTraceOp (I := I) (M := M) g₀ g₀)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁))) +
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff))))).toSection x =
       (2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (pairTraceOp (I := I) (M := M) g₀ g₁ - pairTraceOp (I := I) (M := M) g₀ g₀)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁))))).toSection x +
       (iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff)))).toSection x) := by
     rw [iteratedCovGrad_smul, iteratedCovGrad_add]
     rw [SmoothCcTensor.toSection_smul, SmoothCcTensor.toSection_add]
@@ -750,7 +750,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
   have hT2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff)))).toSection x) ≤
       (cB i * (dim * dim)) * RHS := by
     rw [pairTraceOp_self_eq (I := I) (M := M) g₀]
@@ -760,14 +760,14 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
           (slotExtendIter (I := I) (M := M) g₀ 6 2 i (phiDtPair (I := I) (M := M) g₀))
           (iteratedCovGrad (I := I) g₀ 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff)))).toSection x) ≤
         riemannianFiberNormSq (I := I) (M := M) g₀ (6 + i) (2 + i) x
             ((slotExtendIter (I := I) (M := M) g₀ 6 2 i
               (phiDtPair (I := I) (M := M) g₀)).toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + i) x
             ((iteratedCovGrad (I := I) g₀ 2 6 i
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff))).toSection x) := by
       rw [operatorFieldComposition_toSection]
       exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 2 (6 + i) (2 + i) x _ _
@@ -798,7 +798,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
         (fun j _ => hRHS_cell_nn j) (Finset.mem_range.mpr (by omega))
     have hWB_nn := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 6 i
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff))).toSection x)
     have hLd_nn := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 0 4 i Ldiff).toSection x)
@@ -807,7 +807,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
             (phiDtPair (I := I) (M := M) g₀)).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + i) x
           ((iteratedCovGrad (I := I) g₀ 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff))).toSection x)
         ≤ cB i * ((dim * dim) *
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
@@ -822,14 +822,14 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
       ((iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (pairTraceOp (I := I) (M := M) g₀ g₁ - pairTraceOp (I := I) (M := M) g₀ g₀)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁))))).toSection x) ≤
       (operatorFieldApplicationGdiag (E := E) i * (∑ j ∈ Finset.range (i + 1), CΔ j) * (dim * dim) * 2) * RHS := by
     refine le_trans (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ i 2 6 2
       (pairTraceOp (I := I) (M := M) g₀ g₁ - pairTraceOp (I := I) (M := M) g₀ g₀)
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁))) x) ?_
     have hL11 : ∀ l : ℕ, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
@@ -858,7 +858,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
           ∑ l ∈ Finset.range (i + 1 - j),
             riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
               ((iteratedCovGrad (I := I) g₀ 2 6 l
-                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁)))).toSection x) ≤
         (CΔ j * (dim * dim) * 2) * RHS := by
@@ -870,7 +870,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
       have hA2 : (∑ l ∈ Finset.range (i + 1 - j),
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
             ((iteratedCovGrad (I := I) g₀ 2 6 l
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁)))).toSection x)) ≤
           ∑ l ∈ Finset.range (i + 1 - j), (dim * dim) * (2 * Lterm l) := by
@@ -885,7 +885,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
       have hA2_nn : 0 ≤ ∑ l ∈ Finset.range (i + 1 - j),
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
             ((iteratedCovGrad (I := I) g₀ 2 6 l
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁)))).toSection x) :=
         Finset.sum_nonneg fun l _ =>
@@ -944,7 +944,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
           ∑ l ∈ Finset.range (i + 1 - j),
             riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
               ((iteratedCovGrad (I := I) g₀ 2 6 l
-                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁)))).toSection x)
           ≤ (CΔ j * ∑ l' ∈ Finset.range (j + 1),
@@ -961,7 +961,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
               ∑ l ∈ Finset.range (i + 1 - j),
                 riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
                   ((iteratedCovGrad (I := I) g₀ 2 6 l
-                    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+                    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
                       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                         (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁)))).toSection x)
         ≤ operatorFieldApplicationGdiag (E := E) i *
@@ -977,12 +977,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
         ((iteratedCovGrad (I := I) g₀ 2 2 i
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
             (pairTraceOp (I := I) (M := M) g₀ g₁ - pairTraceOp (I := I) (M := M) g₀ g₀)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁))))).toSection x +
         (iteratedCovGrad (I := I) g₀ 2 2 i
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff)))).toSection x)
       ≤ (2 : ℝ) ^ 2 * (2 * ((operatorFieldApplicationGdiag (E := E) i * (∑ j ∈ Finset.range (i + 1), CΔ j) *
             (dim * dim) * 2) * RHS) + 2 * ((cB i * (dim * dim)) * RHS)) := by
@@ -990,12 +990,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
           ((iteratedCovGrad (I := I) g₀ 2 2 i
             (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (pairTraceOp (I := I) (M := M) g₀ g₁ - pairTraceOp (I := I) (M := M) g₀ g₀)
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁))))).toSection x)
           ((iteratedCovGrad (I := I) g₀ 2 2 i
             (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff)))).toSection x)
         exact tracegrid_add_tail _ _ _ _ _ hadd hT1 hT2
     _ ≤ (8 * (cB i * (dim * dim)) +

@@ -106,7 +106,7 @@ theorem NormalizedSequence.exists_terminal_scalar_point_selection
     exact ⟨by linarith [X.depth_pos i], le_rfl⟩
   have hB (i : ℕ) (p : (X.term i).M) : (X.term i).S.scalar 0 p ≤ B i := by
     have hrm := (hC i 0 (hzero i) p).trans (le_max_left (C i) 0)
-    have hscal := scalar_abs_le_rm (I := I3) ((X.term i).S.base.metric 0) p
+    have hscal := scalar_abs_le_rm (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) p
     exact (le_abs_self _).trans (hscal.trans
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
   have hex (n : ℕ) : ∃ i : ℕ, n ≤ i ∧ ∃ y : (X.term i).M,
@@ -136,8 +136,8 @@ theorem NormalizedSequence.exists_terminal_scalar_point_selection
         metricDistance ((X.term (ind n)).S.base.metric 0) (X.term (ind n)).basepoint z < D + 1 ∧
           (X.term (ind n)).S.scalar 0 z ≤ 2 * (X.term (ind n)).S.scalar 0 p := by
     let _ : ConnectedSpace (X.term (ind n)).M := X.connected (ind n)
-    let _ : IsManifold I3 1 (X.term (ind n)).M := IsManifold.of_le (n := ∞) (by decide)
-    let _ : TopologicalSpace.MetrizableSpace (X.term (ind n)).M := Manifold.metrizableSpace I3 _
+    let _ : IsManifold ThreeSpaceModel 1 (X.term (ind n)).M := IsManifold.of_le (n := ∞) (by decide)
+    let _ : TopologicalSpace.MetrizableSpace (X.term (ind n)).M := Manifold.metrizableSpace ThreeSpaceModel _
     have hc : RiemannianMetricComplete ((X.term (ind n)).S.base.metric 0) :=
       ⟨X.complete (ind n) 0 (hzero (ind n))⟩
     have hfy : 0 < (X.term (ind n)).S.scalar 0 (y n) := by
@@ -146,7 +146,7 @@ theorem NormalizedSequence.exists_terminal_scalar_point_selection
       (((X.term (ind n)).S.base.metric 0).exists_weighted_point_selection
         (f := (X.term (ind n)).S.scalar 0) (eta := 1 / 4)
         (hc.closedEBall_isCompact (X.term (ind n)).basepoint (D + 1))
-        (metricScalar_smooth (I := I3) ((X.term (ind n)).S.base.metric 0)).continuous.continuousOn
+        (metricScalar_smooth (I := ThreeSpaceModel) ((X.term (ind n)).S.base.metric 0)).continuous.continuousOn
         (by change metricDistance _ _ _ < D + 1; linarith [hdist n]) hfy (by norm_num))
     refine ⟨p, hp, hfp, hw, fun z hz => ?_⟩
     have hh := hb z (by simpa only [metricDistance, div_eq_mul_inv, one_mul, mul_comm] using hz)

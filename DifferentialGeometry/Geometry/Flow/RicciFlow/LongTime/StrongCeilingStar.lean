@@ -13,69 +13,69 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def C1ceil (C : ClosedBirthConstants) : ℝ :=
-  C1star C (strongCore.{u} C.epsilon) (strongWindow.{u} C.epsilon)
+def surgeryFirstCeiling (C : ClosedBirthConstants) : ℝ :=
+  firstTotalCeiling C (strongCore.{u} C.epsilon) (strongWindow.{u} C.epsilon)
 
-def C2ceil (C : ClosedBirthConstants) : ℝ :=
-  C2star C (strongCore.{u} C.epsilon) (strongWindow.{u} C.epsilon)
+def surgerySecondCeiling (C : ClosedBirthConstants) : ℝ :=
+  secondTotalCeiling C (strongCore.{u} C.epsilon) (strongWindow.{u} C.epsilon)
 
-theorem C1ceil_eq (C : ClosedBirthConstants) :
-    C1ceil.{u} C = max (max C.C1s C.Cbirth) (strongC1.{u} C.epsilon C.C1) :=
+theorem surgeryFirstCeiling_eq (C : ClosedBirthConstants) :
+    surgeryFirstCeiling.{u} C = max (max C.C1s C.Cbirth) (strongC1.{u} C.epsilon C.C1) :=
   rfl
 
-theorem C2ceil_eq (C : ClosedBirthConstants) :
-    C2ceil.{u} C = max (max C.C2s (max C.Cbirth (C.Cgrad : ℝ)))
+theorem surgerySecondCeiling_eq (C : ClosedBirthConstants) :
+    surgerySecondCeiling.{u} C = max (max C.C2s (max C.Cbirth (C.Cgrad : ℝ)))
       (strongC2.{u} C.epsilon C.C2 C.Cgrad) :=
   rfl
 
 theorem strongC1_le (C : ClosedBirthConstants) :
-    strongC1.{u} C.epsilon C.C1 ≤ C1ceil.{u} C :=
-  C1S_le C _ _
+    strongC1.{u} C.epsilon C.C1 ≤ surgeryFirstCeiling.{u} C :=
+  firstCoreWindowCeiling_le_firstTotalCeiling C _ _
 
 theorem strongC2_le (C : ClosedBirthConstants) :
-    strongC2.{u} C.epsilon C.C2 C.Cgrad ≤ C2ceil.{u} C :=
-  C2S_le C _ _
+    strongC2.{u} C.epsilon C.C2 C.Cgrad ≤ surgerySecondCeiling.{u} C :=
+  secondCoreWindowCeiling_le_secondTotalCeiling C _ _
 
 theorem oldC1_le (C : ClosedBirthConstants) :
-    max C.C1s C.Cbirth ≤ C1ceil.{u} C :=
-  C1zero_le C _ _
+    max C.C1s C.Cbirth ≤ surgeryFirstCeiling.{u} C :=
+  firstZerothOrderCeiling_le_firstTotalCeiling C _ _
 
 theorem oldC2_le (C : ClosedBirthConstants) :
-    max C.C2s (max C.Cbirth (C.Cgrad : ℝ)) ≤ C2ceil.{u} C :=
-  C2zero_le C _ _
+    max C.C2s (max C.Cbirth (C.Cgrad : ℝ)) ≤ surgerySecondCeiling.{u} C :=
+  secondZerothOrderCeiling_le_secondTotalCeiling C _ _
 
 theorem strongCore_le (C : ClosedBirthConstants) :
-    strongCore.{u} C.epsilon ≤ C1ceil.{u} C :=
+    strongCore.{u} C.epsilon ≤ surgeryFirstCeiling.{u} C :=
   core_constant_le_first_total_ceiling C _ _
 
 theorem strongWindow_le (C : ClosedBirthConstants) :
-    strongWindow.{u} C.epsilon ≤ C1ceil.{u} C :=
+    strongWindow.{u} C.epsilon ≤ surgeryFirstCeiling.{u} C :=
   window_constant_le_first_total_ceiling C _ _
 
 theorem core_constant_le_second_ceiling (C : ClosedBirthConstants) :
-    strongCore.{u} C.epsilon ≤ C2ceil.{u} C :=
+    strongCore.{u} C.epsilon ≤ surgerySecondCeiling.{u} C :=
   core_constant_le_second_total_ceiling C _ _
 
 theorem window_constant_le_second_ceiling (C : ClosedBirthConstants) :
-    strongWindow.{u} C.epsilon ≤ C2ceil.{u} C :=
+    strongWindow.{u} C.epsilon ≤ surgerySecondCeiling.{u} C :=
   window_constant_le_second_total_ceiling C _ _
 
-theorem one_le_first_ceiling (C : ClosedBirthConstants) : 1 ≤ C1ceil.{u} C :=
+theorem one_le_first_ceiling (C : ClosedBirthConstants) : 1 ≤ surgeryFirstCeiling.{u} C :=
   one_le_first_total_ceiling C _ _
 
-theorem one_le_second_ceiling (C : ClosedBirthConstants) : 1 ≤ C2ceil.{u} C :=
+theorem one_le_second_ceiling (C : ClosedBirthConstants) : 1 ≤ surgerySecondCeiling.{u} C :=
   one_le_second_total_ceiling C _ _
 
 theorem first_ceiling_le_of_component_bounds (C : ClosedBirthConstants) {K : ℝ} (h1 : C.C1s ≤ K)
     (h2 : C.Cbirth ≤ K) (h3 : C.C1 ≤ K) (h4 : strongCore.{u} C.epsilon ≤ K)
-    (h5 : strongWindow.{u} C.epsilon ≤ K) : C1ceil.{u} C ≤ K :=
-  C1star_le_of_forall C h1 h2 h3 h4 h5
+    (h5 : strongWindow.{u} C.epsilon ≤ K) : surgeryFirstCeiling.{u} C ≤ K :=
+  firstTotalCeiling_le_of_forall_constants_le C h1 h2 h3 h4 h5
 
 theorem second_ceiling_le_of_component_bounds (C : ClosedBirthConstants) {K : ℝ} (h1 : C.C2s ≤ K)
     (h2 : C.Cbirth ≤ K) (h3 : (C.Cgrad : ℝ) ≤ K) (h4 : C.C2 ≤ K)
     (h5 : strongCore.{u} C.epsilon ≤ K) (h6 : strongWindow.{u} C.epsilon ≤ K) :
-    C2ceil.{u} C ≤ K :=
-  C2star_le_of_forall C h1 h2 h3 h4 h5 h6
+    surgerySecondCeiling.{u} C ≤ K :=
+  secondTotalCeiling_le_of_forall_constants_le C h1 h2 h3 h4 h5 h6
 
 end DifferentialGeometry.RicciFlow.Surgery
 

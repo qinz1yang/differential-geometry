@@ -1294,7 +1294,7 @@ theorem IntrinsicJacobiJetAtom.a_time_zero
     exact intrinsicLaunchA_self (I := I) g hEnorm p u a s t
   rw [hAB]
   rw [hf]
-  exact intrinsicLaunchDJ_time0 (I := I) g hEnorm p u a a r
+  exact intrinsic_varSnd_initial_covariant_derivative (I := I) g hEnorm p u a a r
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1308,7 +1308,7 @@ theorem IntrinsicJacobiJetAtom.b_time_zero
     (p : M) (u a b : E) (r : Real) :
     (IntrinsicJacobiJetAtom.bTime 0).eval (I := I) g hEnorm p u a b (r, 0) = b := by
   simpa only [IntrinsicJacobiJetAtom.eval, covFstIter_zero] using
-    intrinsicLaunchDJ_time0 (I := I) g hEnorm p u a b r
+    intrinsic_varSnd_initial_covariant_derivative (I := I) g hEnorm p u a b r
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

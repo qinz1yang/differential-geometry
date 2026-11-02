@@ -70,8 +70,8 @@ theorem edgeCutoff_eq_one (hΔ : 0 < Δ) (j : S.EdgeIdx) (q : W.pieceInterior �
     rw [S.norm_edgeCoordW_val]
     exact hη
   rw [S.edgeCutoffW_identity hΔ j q.val hmem hη', S.edgeHeightW_val]
-  have h0 : cfsRamp lc87EdgeTransition 8 9 (S.edgeHeightRaw q / Δ) = 0 := by
-    refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
+  have h0 : cfsRamp edgeTransition 8 9 (S.edgeHeightRaw q / Δ) = 0 := by
+    refine cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) ?_
     rw [div_le_iff₀ hΔ]
     exact ht
   rw [h0, sub_zero]
@@ -88,7 +88,7 @@ theorem edgeBMarker_eq_one (hΔ : 0 < Δ) (j : S.EdgeIdx) (q : W.pieceInterior �
   have hζ := S.edgeCutoff_eq_one hΔ j q hd hη ht
   rw [S.edgeCutoffW_val] at hζ
   have hsum : 1 ≤ S.family.edgeBSum q := by
-    unfold LocalPacketsOnB.edgeBSum
+    unfold LocalChartFamilyWithEdgeFamilyOn.edgeBSum
     have h := Finset.single_le_sum
       (f := fun i : S.family.edgeB.finite_centres.toFinset => S.family.edgeB.cutoff i.1 q)
       (fun i _ => (S.family.edgeB.cutoff_mem_Icc hΔ i.1 q).1) (Finset.mem_univ j)
@@ -99,14 +99,14 @@ theorem edgeBMarker_eq_one (hΔ : 0 < Δ) (j : S.EdgeIdx) (q : W.pieceInterior �
     exact ht3
   have hH : cgpEdgeH (S.family.edgeBHeight q / Δ) = 1 := by
     rw [cgpEdgeH_eq_of_le h3]
-    have h0 : cfsRamp lc87EdgeTransition 8 9 (S.family.edgeBHeight q / Δ) = 0 := by
-      refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
+    have h0 : cfsRamp edgeTransition 8 9 (S.family.edgeBHeight q / Δ) = 0 := by
+      refine cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) ?_
       rw [div_le_iff₀ hΔ]
       exact ht
     rw [h0, sub_zero]
-  unfold LocalPacketsOnB.edgeBMarker
+  unfold LocalChartFamilyWithEdgeFamilyOn.edgeBMarker
   rw [hH, one_mul]
-  exact cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hsum
+  exact cfsRamp_eq_one (fun y hy => edgeTransition_eq_one hy) (by norm_num) hsum
 
 theorem heightCoord_boundaryOriginalMap (q : W.pieceInterior ⊤) :
     S.heightCoord (S.boundaryOriginalMap q.val) =
@@ -122,24 +122,24 @@ theorem heightCoord_boundaryOriginalMap (q : W.pieceInterior ⊤) :
   change ((S.rho q.val * S.family.edgeBMarker q) • planeAxis (S.family.edgeBHeight q))
     0 = _
   rw [planeAxis_apply]
-  unfold LocalPacketsOnB.edgeBHeight
+  unfold LocalChartFamilyWithEdgeFamilyOn.edgeBHeight
   simp only [PiLp.smul_apply, PiLp.single_apply, ite_true, smul_eq_mul, mul_one]
   field_simp
 
 def edgeRatio (j : S.EdgeIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
   (S.rho j.1)⁻¹ • (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).comp (S.edgeVector j)
 
 theorem abs_proj_edgeVector_le (j : S.EdgeIdx)
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     |EuclideanSpace.proj (0 : Fin 2) (S.edgeVector j z)| ≤ ‖z‖ := by
   have h := DifferentialGeometry.Geometry.Collapse.abs_proj_blockVector_le
-    (κ := S.IntTag ⊕ Fin S.packet.cusp.count) (Sum.inl (.inr (.inr (.inl j)))) z
+    (κ := S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) (Sum.inl (.inr (.inr (.inl j)))) z
   unfold edgeVector
   exact h
 
 theorem abs_edgeRatio_le (j : S.EdgeIdx)
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     |S.edgeRatio j z| ≤ ‖z‖ / S.rho j.1 := by
   have hr := S.rho_pos j.1
   unfold edgeRatio

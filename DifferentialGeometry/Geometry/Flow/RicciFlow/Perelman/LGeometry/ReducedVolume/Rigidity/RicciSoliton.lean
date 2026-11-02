@@ -69,7 +69,7 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_of_redVolume_eq_one
       exact mem_univ y
     obtain ⟨W, hW, hend⟩ := hy
     change lExp S T x W r = y at hend
-    have hJ := redLength_HJ_of_rm S hS T hg x hRm hrpos hW
+    have hJ := redLength_hamilton_jacobi_of_rm S hS T hg x hRm hrpos hW
     rw [hend] at hJ
     have he : (fun q => perelmanPotential (Module.finrank ℝ E) q (u q) y) =ᶠ[𝓝 r]
         (fun q => redLength S T x y q) := by

@@ -22,7 +22,7 @@ universe u
 
 private theorem exists_projective_compactDomain_diagonalSlab
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) :
     ∃ K : CompactDomain M,
       K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
@@ -65,7 +65,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_projective_compactDomain_around_diagonalPoint
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) (p : Cylinder) (hp : |p.2| < L) :
     ∃ K : CompactDomain M,
       K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
@@ -98,10 +98,10 @@ open KappaSolutions.CylinderDiagonalQuotient
 
 private theorem exists_projective_diagonal_slab_with_collar
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (p : Cylinder) {L R : ℝ} (hp : |p.2| < L) (hLR : L < R) :
     let U := d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-R) R))
-    ∃ (K : CompactDomain M) (tube : PartialDiffeomorph IC I3 Cylinder M ∞),
+    ∃ (K : CompactDomain M) (tube : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
       K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
       Nonempty (CapCore K.carrier) ∧
       d (Geometry.cylinderDiagonalQuotientMap p) ∈ interior K.carrier ∧

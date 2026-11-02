@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenStrongMin
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighAbs
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEL
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEulerLagrange
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighStab
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
 import DifferentialGeometry.Analysis.Spectral.Dirichlet.PositiveFirstEigenfunction

@@ -30,12 +30,12 @@ private local instance capWindowSigmaCompact_P6CW (D : ℝ) :
 theorem abs_mfderiv_metricScalarAt_le_of_scaled_jet {Q : OrientedThreeStage.{u}}
     (g : Q.Metric) {q B c : ℝ} (hq : 0 < q) (hc : 0 < c) (x : Q.Carrier)
     (hfirst : curvDerivNormSq 1 g x ≤ q ^ 3 * B) (hR : c * q ≤ metricScalarAt g x)
-    (v : TangentSpace I3 x) :
-    |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
+    (v : TangentSpace ThreeSpaceModel x) :
+    |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) *
         metricScalarAt g x * Real.sqrt (metricScalarAt g x) * Real.sqrt (g.inner x v v) :=
   abs_scalarDifferential_le_of_scaled_curvature_jet
-    (⟨⟨fun _ => g⟩⟩ : SolutionOn (I := I3) (M := Q.Carrier) (RealTimeInterval.univ 0))
+    (⟨⟨fun _ => g⟩⟩ : SolutionOn (I := ThreeSpaceModel) (M := Q.Carrier) (RealTimeInterval.univ 0))
     (t := 0) hq hc x hfirst hR v
 
 namespace MetricCutCapEvent.PresentedStaticCap
@@ -121,8 +121,8 @@ theorem exists_capWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε 
     rw [localPullMetric_inner, scaleMetric_inner]
     exact S'.window_inner y v w
   obtain ⟨hRout, hjout⟩ := hjet S' hεjet h4m z (show ‖z.val‖ < Dw by linarith)
-  have hgradOut : ∀ w : TangentSpace I3 (S'.window z),
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (S'.window z) w)| ≤
+  have hgradOut : ∀ w : TangentSpace ThreeSpaceModel (S'.window z),
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (S'.window z) w)| ≤
         C2 * metricScalarAt E.outputMetric (S'.window z) *
           Real.sqrt (metricScalarAt E.outputMetric (S'.window z)) *
           Real.sqrt (E.outputMetric.inner (S'.window z) w w) := by
@@ -142,8 +142,8 @@ theorem exists_capWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε 
       E.outputMetric) S'.window S'.window_isLocalDiffeomorph) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hg]
-    have hgradG' : ∀ v : TangentSpace I3 z,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt S'.witness.windowMetric) z v)| ≤
+    have hgradG' : ∀ v : TangentSpace ThreeSpaceModel z,
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt S'.witness.windowMetric) z v)| ≤
           C2 * metricScalarAt S'.witness.windowMetric z *
             Real.sqrt (metricScalarAt S'.witness.windowMetric z) *
             Real.sqrt (S'.witness.windowMetric.inner z v v) := by

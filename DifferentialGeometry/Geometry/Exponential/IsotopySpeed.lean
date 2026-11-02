@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.HCX3ExtNoSpeed
+import DifferentialGeometry.Geometry.Exponential.TransferFieldIsotopyWithoutSpeed
 
 set_option autoImplicit false
 

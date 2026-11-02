@@ -36,19 +36,19 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.exists_source_capture_reserve
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
     ∃ eta : ℝ, 0 < eta ∧
-      riemannianClosedBallOf (I := I3)
+      riemannianClosedBallOf (I := ThreeSpaceModel)
         (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x
         (modelRadius eps - 1 + eta) ⊆
-          W.embedding '' riemannianClosedBallOf (I := I3)
+          W.embedding '' riemannianClosedBallOf (I := ThreeSpaceModel)
             (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (I := I3) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
@@ -63,17 +63,17 @@ theorem WindowedModelWitness.exists_source_capture_reserve
   let eta := (R / L - (R - 1)) / 2
   have heta : 0 < eta := by dsimp only [eta]; linarith
   have hr : R - 1 + eta < R / L := by dsimp only [eta]; linarith
-  have hsource : riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
+  have hsource : riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
       W.model.basepoint R ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball
   have htime : (0 : ℝ) ∈ Icc (-modelDepth eps) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
-  have hlower : ∀ y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-      W.model.basepoint R, ∀ v : TangentSpace I3 y,
+  have hlower : ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
+      W.model.basepoint R, ∀ v : TangentSpace ThreeSpaceModel y,
       (W.model.S.base.metric 0).inner y v v ≤
         L ^ 2 * (rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner
-          (W.embedding y) (mfderiv I3 I3 W.embedding y v)
-          (mfderiv I3 I3 W.embedding y v) := by
+          (W.embedding y) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v)
+          (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) := by
     intro y hy v
     have hc := (W.comparison.equivalence 0 htime y hy v).1
     rw [W.comparison.pullback_eq 0 y hy (fun _ => v)] at hc

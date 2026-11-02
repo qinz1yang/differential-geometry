@@ -21,7 +21,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
-    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, ∃ hc : 0 < c, 0 < epsStar ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
@@ -34,7 +34,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
                     ∃ psi : ℕ → ℕ, StrictMono psi ∧ StrictMono (H.subseq ∘ j ∘ psi) ∧
                     let hq := fun n => zero_lt_one.trans_le (hQ n)
                     let Y := H.rescaledSourceSeq ray d N (j ∘ psi) hq
-                    ∃ S : ∀ n, SolutionOn (I := I3) (M := (Y.obj n).M)
+                    ∃ S : ∀ n, SolutionOn (I := ThreeSpaceModel) (M := (Y.obj n).M)
                       (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
                     (∀ n, IsSolutionOn (S n)) ∧
                     (∀ n t, (S n).base.metric t =
@@ -53,28 +53,28 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
                     (∀ n m, ∀ t ∈ Icc (-(c / 24)) 0,
                       ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := I3) m ((S n).base.metric t) y ≤ B m) ∧
+                      curvDerivNorm (I := ThreeSpaceModel) m ((S n).base.metric t) y ≤ B m) ∧
                     (∀ n, ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                       (c / (2 * Real.sqrt 3)), HasInjRadiusAt (Y.obj n) y eta) ∧
                     ∃ phi : ℕ → ℕ, StrictMono phi ∧
                       StrictMono (H.subseq ∘ j ∘ psi ∘ phi) ∧
                       ∃ Q : Type, ∃ top : TopologicalSpace Q, letI := top
                       ∃ charts : ChartedSpace ThreeSpace Q, letI := charts
-                      ∃ hman : IsManifold I3 ∞ Q, letI := hman
+                      ∃ hman : IsManifold ThreeSpaceModel ∞ Q, letI := hman
                       ∃ hT2 : T2Space Q, letI := hT2
                       ∃ hsecond : SecondCountableTopology Q, letI := hsecond
-                      ∃ (gQ : SmoothRiemannianMetric I3 Q)
+                      ∃ (gQ : SmoothRiemannianMetric ThreeSpaceModel Q)
                         (V U : TopologicalSpace.Opens Q) (q : Q)
                         (F : ∀ k, Q → (Y.obj (phi k)).M)
-                        (G : ℕ → SmoothRiemannianMetric I3 U),
+                        (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel U),
                         IsCompact (closure (V : Set Q)) ∧ closure (V : Set Q) ⊆ U ∧ q ∈ V ∧
-                        (∀ᶠ k in atTop, ∀ (z : U) (v w : TangentSpace I3 z),
+                        (∀ᶠ k in atTop, ∀ (z : U) (v w : TangentSpace ThreeSpaceModel z),
                           (G k).inner z v w = (Y.obj (phi k)).metric.inner (F k z)
-                            (mfderiv I3 I3 (F k) (z : Q) v)
-                            (mfderiv I3 I3 (F k) (z : Q) w)) ∧
+                            (mfderiv ThreeSpaceModel ThreeSpaceModel (F k) (z : Q) v)
+                            (mfderiv ThreeSpaceModel ThreeSpaceModel (F k) (z : Q) w)) ∧
                         MetricCInfConvergenceOnCompacts G (gQ.restrictOpen U) (gQ.restrictOpen U) ∧
                         ∃ offset : ℕ,
-                          ∃ f : ∀ k, PartialDiffeomorph I3 I3 Q (Y.obj (phi (k + offset))).M ∞,
+                          ∃ f : ∀ k, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (Y.obj (phi (k + offset))).M ∞,
                             (∀ k, closure (U : Set Q) ⊆ (f k).source ∧
                               EqOn (f k) (F (k + offset)) (f k).source ∧
                               f k q = (Y.obj (phi (k + offset))).basepoint ∧
@@ -88,21 +88,21 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
                                   (Y.obj (phi (k + offset))).basepoint y <
                                     ENNReal.ofReal (c / (2 * Real.sqrt 3))}) ∧
                             ∃ hVU : V ≤ U,
-                              ∃ T : ℕ → SolutionOn (I := I3) (M := V)
+                              ∃ T : ℕ → SolutionOn (I := ThreeSpaceModel) (M := V)
                                 (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
                               (∀ k, IsSolutionOn (T k)) ∧
-                              (∀ k t (z : V) (v w : TangentSpace I3 z),
+                              (∀ k t (z : V) (v w : TangentSpace ThreeSpaceModel z),
                                 ((T k).base.metric t).inner z v w =
                                   ((S (phi (k + offset))).base.metric t).inner (f k z)
-                                    (mfderiv I3 I3 (f k) z v) (mfderiv I3 I3 (f k) z w)) ∧
+                                    (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) z w)) ∧
                               (∀ k, (T k).base.metric 0 =
                                 (G (k + offset)).restrictOpenOfSubset hVU) ∧
                               ∃ rho : ℕ → ℕ, StrictMono rho ∧
                                 StrictMono (fun k => H.subseq (j (psi (phi (rho k + offset))))) ∧
-                                ∃ g : ℝ → SmoothRiemannianMetric I3 V,
+                                ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel V,
                                   g 0 = gQ.restrictOpen V ∧
                                   IsSolutionOn ({ base.metric := g } : SolutionOn
-                                    (I := I3) (M := V)
+                                    (I := ThreeSpaceModel) (M := V)
                                     (RealTimeInterval.closed (-(c / 24)) 0 (by linarith))) ∧
                                   ∀ K : Set V, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ,
                                     0 < epsilon → ∃ k0 : ℕ, ∀ k ≥ k0,
@@ -133,9 +133,9 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
   let hq := fun n => zero_lt_one.trans_le (hQ n)
   let Y := H.rescaledSourceSeq ray d N (j ∘ psi) hq
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 V.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel V.isOpen)
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
   have hVU : V ≤ U := fun _ hz => hVUclosure (subset_closure hz)
   obtain ⟨offset, hoffset⟩ := eventually_atTop.1 (hG.and hmaps)
   have htail := fun k => hoffset (k + offset) (Nat.le_add_left offset k)
@@ -199,7 +199,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
       (gQ.restrictOpen V) hab hslab hreg hTterminal (by
         intro K _ m
         exact ⟨B m, hB m, Eventually.of_forall fun k t ht z _ => hTcurv k m t ht z⟩)
-  let P : PointedRiemannianManifold I3 := {
+  let P : PointedRiemannianManifold ThreeSpaceModel := {
     M := V
     topology := inferInstance
     charted := inferInstance
@@ -209,7 +209,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
     t2TangentBundle := inferInstance
     basepoint := ⟨q, hqV⟩
     metric := gQ.restrictOpen V }
-  have hflow : IsSolutionOn ({ base.metric := g } : SolutionOn (I := I3) (M := V)
+  have hflow : IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeSpaceModel) (M := V)
       (RealTimeInterval.closed (-(c / 24)) 0 hab.le)) := by
     apply isSolutionOn_of_fixed_domain_metric_convergence P T hT hab hslab
       (Ioo_subset_Ico_self.trans hreg) rho hrho g hconv

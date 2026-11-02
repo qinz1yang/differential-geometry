@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvatureConsequences
 
 set_option autoImplicit false
 
@@ -48,13 +48,13 @@ theorem reference_domain (hsep : S.SeparatedCollarZero) (hΛ : 0 < Λ) (hΔ : 1 
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    (S.packet.toBoundaryCollar.boundarySupportList p (C * S.rho p)).Subsingleton ∧
-      ∀ i ∈ S.packet.toBoundaryCollar.boundarySupportList p (C * S.rho p),
+    (S.boundaryCollar.toBoundaryCollar.boundarySupportList p (C * S.rho p)).Subsingleton ∧
+      ∀ i ∈ S.boundaryCollar.toBoundaryCollar.boundarySupportList p (C * S.rho p),
         S.rho p < β 1 ^ 3 / 500 ∧
         (∀ y ∈ riemannianBallOf g p (C * S.rho p), ∃ q ∈ cuspDomain,
-          (S.packet.toBoundaryCollar.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
-            q.2.val 0 < 91 ∧ 19 < S.packet.toBoundaryCollar.height i y ∧
-            S.packet.toBoundaryCollar.height i y < 91) ∧
+          (S.boundaryCollar.toBoundaryCollar.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
+            q.2.val 0 < 91 ∧ 19 < S.boundaryCollar.toBoundaryCollar.height i y ∧
+            S.boundaryCollar.toBoundaryCollar.height i y < 91) ∧
         ∀ z (hz : z ∈ S.family.zero.centres),
           Disjoint (riemannianBallOf g p (C * S.rho p))
             (riemannianBallOf g z.val (S.family.zero.zero z hz).radius) := by
@@ -67,15 +67,15 @@ theorem reference_domain (hsep : S.SeparatedCollarZero) (hΛ : 0 < Λ) (hΔ : 1 
     (cuspTolerance_le_thousandth _ _ _).trans (by norm_num)
   have hΔ0 : 0 < Δ := by linarith
   have hΛΔ' := hundred_delta_lambda_le (Δ := Δ) (Λ := Λ) hΛΔ
-  have hdisj : ∀ i j : Fin S.packet.toBoundaryCollar.cusp.count, i ≠ j →
-      Disjoint ((S.packet.toBoundaryCollar.cusp.collar i).toFun ''
+  have hdisj : ∀ i j : Fin S.boundaryCollar.toBoundaryCollar.cusp.count, i ≠ j →
+      Disjoint ((S.boundaryCollar.toBoundaryCollar.cusp.collar i).toFun ''
           {q : CuspHalfSpace | q.2.val 0 < 92})
-        ((S.packet.toBoundaryCollar.cusp.collar j).toFun ''
+        ((S.boundaryCollar.toBoundaryCollar.cusp.collar j).toFun ''
           {q : CuspHalfSpace | q.2.val 0 < 92}) := fun i j hij => (hsep.1 i j hij).1
-  refine ⟨S.packet.toBoundaryCollar.boundarySupportList_subsingleton hε hdisj
+  refine ⟨S.boundaryCollar.toBoundaryCollar.boundarySupportList_subsingleton hε hdisj
       S.rho_pos hΛ hΔ0 hβ1 S.scale_spec.2.1 S.scale_spec.2.2.2.1 hΛΔ' hreq hC p,
     fun i hi => ?_⟩
-  have h := S.packet.toBoundaryCollar.mem_boundarySupportList hε S.rho_pos hΛ
+  have h := S.boundaryCollar.toBoundaryCollar.mem_boundarySupportList hε S.rho_pos hΛ
     hΔ0 hβ1 S.scale_spec.2.1 S.scale_spec.2.2.2.1 hΛΔ' hreq hC
     (fun z : {z // z ∈ S.family.zero.centres} => z.1.val)
     (fun z => (S.family.zero.zero z.1 z.2).radius) (fun z i => hsep.2.1 z.1 z.2 i) hi
@@ -84,9 +84,9 @@ theorem reference_domain (hsep : S.SeparatedCollarZero) (hΛ : 0 < Λ) (hΔ : 1 
 theorem stage_lists (hsep : S.SeparatedCollarZero) (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
     (st : Fin 3) (a : W.Carrier) :
-    (S.packet.toBoundaryCollar.boundarySupportList a
+    (S.boundaryCollar.toBoundaryCollar.boundarySupportList a
         (boundaryStageDomain Δ st * S.rho a)).Subsingleton ∧
-      ∀ i ∈ S.packet.toBoundaryCollar.boundarySupportList a
+      ∀ i ∈ S.boundaryCollar.toBoundaryCollar.boundarySupportList a
         (boundaryStageDomain Δ st * S.rho a), S.rho a < β 1 ^ 3 / 500 := by
   have hC : boundaryStageDomain Δ st ≤ 95 / 100 * (1000000 * Δ) := by
     fin_cases st <;> simp [boundaryStageDomain] <;> nlinarith
@@ -101,17 +101,17 @@ theorem boundary_support_and_cover_rows (hsep : S.SeparatedCollarZero) (hΛ : 0 
     letI := S.family.instChartedN
     letI := S.family.instMetricC
     (∀ (p : W.Carrier) (C : ℝ), C ≤ 95 / 100 * (1000000 * Δ) →
-      (S.packet.toBoundaryCollar.boundarySupportList p (C * S.rho p)).Subsingleton ∧
-      ∀ i ∈ S.packet.toBoundaryCollar.boundarySupportList p (C * S.rho p),
+      (S.boundaryCollar.toBoundaryCollar.boundarySupportList p (C * S.rho p)).Subsingleton ∧
+      ∀ i ∈ S.boundaryCollar.toBoundaryCollar.boundarySupportList p (C * S.rho p),
         S.rho p < β 1 ^ 3 / 500 ∧
         (∀ y ∈ riemannianBallOf g p (C * S.rho p), ∃ q ∈ cuspDomain,
-          (S.packet.toBoundaryCollar.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
-            q.2.val 0 < 91 ∧ 19 < S.packet.toBoundaryCollar.height i y ∧
-            S.packet.toBoundaryCollar.height i y < 91) ∧
+          (S.boundaryCollar.toBoundaryCollar.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
+            q.2.val 0 < 91 ∧ 19 < S.boundaryCollar.toBoundaryCollar.height i y ∧
+            S.boundaryCollar.toBoundaryCollar.height i y < 91) ∧
         ∀ z (hz : z ∈ S.family.zero.centres),
           Disjoint (riemannianBallOf g p (C * S.rho p))
             (riemannianBallOf g z.val (S.family.zero.zero z hz).radius)) ∧
-    (∀ i, ContMDiff W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.packet.toBoundaryCollar.block i)) ∧
+    (∀ i, ContMDiff W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.boundaryCollar.toBoundaryCollar.block i)) ∧
     (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 35 ≤ distanceToBoundary W g x →
       (∃ c, ∃ hc : c ∈ S.family.zero.centres,
           x ∈ ball c ((S.family.zero.zero c hc).radius / 10)) ∨
@@ -131,12 +131,12 @@ theorem boundary_support_and_cover_rows (hsep : S.SeparatedCollarZero) (hΛ : 0 
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   refine ⟨fun p C hC => S.reference_domain hsep hΛ hΔ hβ1 hΛΔ hreq p hC,
-    fun i => S.packet.toBoundaryCollar.contMDiff_block i, fun x hx => ?_,
+    fun i => S.boundaryCollar.toBoundaryCollar.contMDiff_block i, fun x hx => ?_,
     fun j hj => S.family.edgeB_collar_centres_no_euclideanSplitting hj⟩
   have hU : {x : W.pieceInterior ⊤ | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} ⊆
       {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} := fun y hy =>
     lt_of_lt_of_le (ENNReal.ofReal_lt_ofReal_iff (by norm_num) |>.mpr (by norm_num)) hy
-  exact S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.fourFamilyCover hU x hx
+  exact S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.fourFamilyCover hU x hx
 
 end BoundarySupplyCore
 

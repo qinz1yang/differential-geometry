@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem exists_polyhedral_disk_split_reducing_seams (h303 : Moise303)
+theorem exists_polyhedral_disk_split_reducing_seams (h303 : SeparationPreservingAnnularSplit)
     (I H K R T L Δ D₁ D₂ Ω F : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3)
     (hI : IsOpen I) (hIc : IsConnected I) (hHI : H ⊆ I) (hKI : K ⊆ I)
     (hHK : Disjoint H K) (hH : IsClosed (((↑) : I → E3) ⁻¹' H))

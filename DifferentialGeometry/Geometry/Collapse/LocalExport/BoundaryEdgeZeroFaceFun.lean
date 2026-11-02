@@ -37,7 +37,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 def zeroRatio (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz θ W g δn n B oM) (k : S.ZeroIdx)
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) : ℝ :=
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) : ℝ :=
   ((z (Sum.inl (S.zeroTag k))).fst : ℝ²) 0 / (z (Sum.inl (S.zeroTag k))).snd - 2 / 5
 
 theorem contDiffOn_zeroRatio
@@ -45,14 +45,14 @@ theorem contDiffOn_zeroRatio
       T V vs ζ Λz θ W g δn n B oM) (k : S.ZeroIdx) :
     ContDiffOn ℝ ∞ (zeroRatio S k)
       {z | (z (Sum.inl (S.zeroTag k))).snd ≠ 0} := by
-  have hu : ContDiff ℝ ∞ fun z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) =>
+  have hu : ContDiff ℝ ∞ fun z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) =>
       ((z (Sum.inl (S.zeroTag k))).fst : ℝ²) 0 :=
     (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).contDiff.comp
-      (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+      (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
         (Sum.inl (S.zeroTag k))).contDiff
-  have hv : ContDiff ℝ ∞ fun z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) =>
+  have hv : ContDiff ℝ ∞ fun z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) =>
       (z (Sum.inl (S.zeroTag k))).snd :=
-    (blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    (blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl (S.zeroTag k))).contDiff
   exact (hu.contDiffOn.div hv.contDiffOn fun z hz => hz).sub contDiffOn_const
 
@@ -66,13 +66,13 @@ theorem zeroRadius_pos
   let _ := S.family.instMetricC
   exact (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem stageMap_one_zeroBlock (k : S.ZeroIdx) (p : W.Carrier) :
     C.toChain.stageMap 1 p (Sum.inl (S.zeroTag k)) =
@@ -104,16 +104,16 @@ private theorem interior_sublevel_iff_BG4 {α : Type*} [TopologicalSpace α]
     exact interior_maximal hsub hopen hp
 
 theorem exists_zeroFaceFun {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     (k : S.ZeroIdx) :
-    ∃ h : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ,
+    ∃ h : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ,
       ContinuousOn h (Bs.base 1) ∧
       (∀ y ∈ Bs.base 1,
         (h y < 0 ↔ Bs.fibre 1 y ⊆ interior (C.toChain.actualZeroDomain k)) ∧
         (h y = 0 ↔ Bs.fibre 1 y ⊆ C.toChain.actualZeroFace k) ∧
         (0 < h y ↔ Bs.fibre 1 y ⊆ (C.toChain.actualZeroDomain k)ᶜ)) ∧
       (∀ y ∈ Bs.base 1, h y = 0 → ∃ O : Set (BoundaryAmbient S.IntTag
-        (Fin S.packet.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
+        (Fin S.boundaryCollar.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
       (∀ p ∈ Bs.source 1, h (C.toChain.stageMap 1 p) = 0 →
         ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ (fun q => h (C.toChain.stageMap 1 q)) p ∧
         mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0 ∧
@@ -150,9 +150,9 @@ theorem exists_zeroFaceFun {Bs : Bases C.toChain}
     exact C.toChain.zeroFace_saturated (zeroTag_mem_stageTags S 1 k) hqf
       (hq'.2.trans hq.2.symm)
   have hR0 : 0 < S.zeroRadius k := zeroRadius_pos S k
-  have hΩ : IsOpen {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) |
+  have hΩ : IsOpen {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) |
       (z (Sum.inl (S.zeroTag k))).snd ≠ 0} :=
-    isOpen_ne_fun (blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    isOpen_ne_fun (blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl (S.zeroTag k))).continuous continuous_const
   have hsameO : ∀ q ∈ O, zeroRatio S k (C.toChain.stageMap 1 q) = Z.defFn k q := by
     intro q hq
@@ -179,7 +179,7 @@ theorem exists_zeroFaceFun {Bs : Bases C.toChain}
   refine ⟨h, hcont, hsign, ?_, ?_⟩
   · intro y hy h0
     obtain ⟨V, hVo, hyV, hVeq⟩ := hsm y hy ((hsign y hy).2.1.mp h0)
-    have hyΩ : y ∈ {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) |
+    have hyΩ : y ∈ {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) |
         (z (Sum.inl (S.zeroTag k))).snd ≠ 0} := by
       obtain ⟨p, hp⟩ : (Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y}).Nonempty := by
         rw [← Bs.image_eq 1] at hy
@@ -208,7 +208,7 @@ theorem exists_zeroFaceFun {Bs : Bases C.toChain}
       exact mvfderiv_ne_zero_iff.mpr (Z.defFn_regular k p hdef0)
     refine ⟨(Z.defFn_smooth k p).congr_of_eventuallyEq hheq, hreg, fun hT => ?_⟩
     have hyΩ : C.toChain.stageMap 1 p ∈ {z : BoundaryAmbient S.IntTag
-        (Fin S.packet.cusp.count) | (z (Sum.inl (S.zeroTag k))).snd ≠ 0} := hΩO p hpO
+        (Fin S.boundaryCollar.cusp.count) | (z (Sum.inl (S.zeroTag k))).snd ≠ 0} := hΩO p hpO
     have hca : ContDiffAt ℝ ∞ (zeroRatio S k) (C.toChain.stageMap 1 p) :=
       (contDiffOn_zeroRatio S k).contDiffAt (hΩ.mem_nhds hyΩ)
     have hhd : DifferentiableAt ℝ h (C.toChain.stageMap 1 p) :=
@@ -216,6 +216,6 @@ theorem exists_zeroFaceFun {Bs : Bases C.toChain}
         (Filter.mem_of_superset (hVo.mem_nhds hyV) fun z hz => hVeq z hz)
     exact C.surjective_comp_height (Bs.source_one_subset_edgeParent hp) hT hhd hreg
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

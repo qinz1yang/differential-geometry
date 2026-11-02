@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Ims05HC2Closed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedDiskRadiusBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWAssembly
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -21,7 +21,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_analyticAdmissibility
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) := by
   obtain ⟨H⟩ := hadm
   exact hasAttainedExteriorAreaObstructionAfter_of_scalar_radius_bound K hK δ H hdec L j hj C
-    fun M => h6_of_HC2_closed M
+    fun M => exists_uniform_radius_bound_in_exterior_of_prescribedCuspMeridianTop M
 
 theorem hasExteriorAreaObstructionAfter_of_analyticAdmissibility
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}

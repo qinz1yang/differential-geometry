@@ -18,9 +18,9 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 private noncomputable def toGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M]
-    {h : ℝ → SmoothRiemannianMetric IC Cylinder}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : Cylinder → M}
+    [IsManifold ThreeSpaceModel ∞ M]
+    {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Cylinder → M}
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps) :
     DifferentialGeometry.MetricComparison h g F U times order eps where
@@ -34,9 +34,9 @@ private noncomputable def toGeneralMetricComparison
 
 private noncomputable def ofGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M]
-    {h : ℝ → SmoothRiemannianMetric IC Cylinder}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : Cylinder → M}
+    [IsManifold ThreeSpaceModel ∞ M]
+    {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Cylinder → M}
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : DifferentialGeometry.MetricComparison h g F U times order eps) :
     MetricComparisonOn h g F U times order eps where
@@ -48,20 +48,20 @@ private noncomputable def ofGeneralMetricComparison
   equivalence := C.equivalence
   close := C.close
 
-local instance : IsManifold IC ((∞ : WithTop ℕ∞) + 1) Cylinder :=
-  by simpa using (inferInstance : IsManifold IC (∞ : WithTop ℕ∞) Cylinder)
+local instance : IsManifold CylinderModel ((∞ : WithTop ℕ∞) + 1) Cylinder :=
+  by simpa using (inferInstance : IsManifold CylinderModel (∞ : WithTop ℕ∞) Cylinder)
 
-def cylinderAxialReflectionIsometry : Cylinder ≃ₘ⟮IC, IC⟯ Cylinder where
+def cylinderAxialReflectionIsometry : Cylinder ≃ₘ⟮CylinderModel, CylinderModel⟯ Cylinder where
   toFun := (cylinderAxialReflection : Cylinder → Cylinder)
   invFun := (cylinderAxialReflection.symm : Cylinder → Cylinder)
   left_inv y := cylinderAxialReflection.left_inv' (mem_univ y)
   right_inv y := cylinderAxialReflection.right_inv' (mem_univ y)
   contMDiff_toFun := by
-    have h : ContMDiffOn IC IC ∞ (cylinderAxialReflection : Cylinder → Cylinder) Set.univ :=
+    have h : ContMDiffOn CylinderModel CylinderModel ∞ (cylinderAxialReflection : Cylinder → Cylinder) Set.univ :=
       cylinderAxialReflection.contMDiffOn_toFun
     exact contMDiffOn_univ.mp h
   contMDiff_invFun := by
-    have h : ContMDiffOn IC IC ∞ (cylinderAxialReflection.symm : Cylinder → Cylinder) Set.univ :=
+    have h : ContMDiffOn CylinderModel CylinderModel ∞ (cylinderAxialReflection.symm : Cylinder → Cylinder) Set.univ :=
       cylinderAxialReflection.symm.contMDiffOn_toFun
     exact contMDiffOn_univ.mp h
 
@@ -80,8 +80,8 @@ theorem cylinderAxialReflectionIsometry_eq_diffeomorph :
   funext y
   simp
 
-theorem cylinderAxialReflection_mfderiv (y : Cylinder) (v : TangentSpace IC y) :
-    mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y v =
+theorem cylinderAxialReflection_mfderiv (y : Cylinder) (v : TangentSpace CylinderModel y) :
+    mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y v =
       cylinderAxialReflectionTangent y v := by
   have hcoe : (cylinderAxialReflection : Cylinder → Cylinder) =
       (DifferentialGeometry.Geometry.Metric.cylinderAxialDiffeomorph (I := 𝓡 2) 0 (-1)
@@ -92,28 +92,28 @@ theorem cylinderAxialReflection_mfderiv (y : Cylinder) (v : TangentSpace IC y) :
   simp
 
 theorem tensor02CovDerivNormWith_axialReflection (a : ℕ)
-    (A : Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2)
-    (g : SmoothRiemannianMetric IC Cylinder)
-    (hg : ∀ y : Cylinder, ∀ v w : TangentSpace IC y,
+    (A : Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2)
+    (g : SmoothRiemannianMetric CylinderModel Cylinder)
+    (hg : ∀ y : Cylinder, ∀ v w : TangentSpace CylinderModel y,
       g.inner (cylinderAxialReflection y)
-        (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y v)
-        (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y w) =
+        (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y v)
+        (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y w) =
           g.inner y v w)
     (y : Cylinder) :
     tensor02CovDerivNormWith a (pullbackTensor02FieldCross cylinderAxialReflectionIsometry A)
         g g y =
       tensor02CovDerivNormWith a A g g (cylinderAxialReflection y) := by
-  have hδ : ∀ x ∈ (⊤ : Set Cylinder), ∀ v : Fin 2 → TangentSpace IC x,
+  have hδ : ∀ x ∈ (⊤ : Set Cylinder), ∀ v : Fin 2 → TangentSpace CylinderModel x,
       pullbackTensor02FieldCross cylinderAxialReflectionIsometry A x v =
         A (cylinderAxialReflection x)
-          (fun q => mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) x (v q)) := by
+          (fun q => mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) x (v q)) := by
     intro x _ v
     rw [pullbackTensor02FieldCross_apply, cylinderAxialReflectionIsometry_coe]
-  have hG : ∀ x ∈ (⊤ : Set Cylinder), ∀ v w : TangentSpace IC x,
+  have hG : ∀ x ∈ (⊤ : Set Cylinder), ∀ v w : TangentSpace CylinderModel x,
       g.inner x v w =
         g.inner (cylinderAxialReflection x)
-          (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) x v)
-          (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) x w) := by
+          (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) x v)
+          (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) x w) := by
     intro x _ v w
     exact (hg x v w).symm
   exact tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph (Φ := cylinderAxialReflection)
@@ -121,7 +121,7 @@ theorem tensor02CovDerivNormWith_axialReflection (a : ℕ)
     (pullbackTensor02FieldCross cylinderAxialReflectionIsometry A) g hδ hG a y trivial
 
 theorem CylinderReference.covDerivNormWith_axialReflection (h : CylinderReference)
-    (a : ℕ) (A : Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2) {s : ℝ} (hs : s ≤ 0)
+    (a : ℕ) (A : Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2) {s : ℝ} (hs : s ≤ 0)
     (y : Cylinder) :
     tensor02CovDerivNormWith a (pullbackTensor02FieldCross cylinderAxialReflectionIsometry A)
         (h.metric s) (h.metric s) y =
@@ -136,39 +136,39 @@ section Reflection
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 noncomputable def axialReflectionMetricComparison
-    {h : ℝ → SmoothRiemannianMetric IC Cylinder}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : Cylinder → M} {U : Set Cylinder}
+    {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Cylinder → M} {U : Set Cylinder}
     {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    (hiso : ∀ s ∈ times, ∀ y : Cylinder, ∀ v w : TangentSpace IC y,
+    (hiso : ∀ s ∈ times, ∀ y : Cylinder, ∀ v w : TangentSpace CylinderModel y,
       (h s).inner (cylinderAxialReflection y)
-          (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y v)
-          (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y w) =
+          (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y v)
+          (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y w) =
         (h s).inner y v w)
     (hU : ∀ y ∈ U, cylinderAxialReflection y ∈ U)
-    (hF : ∀ y ∈ U, MDifferentiableAt IC I3 F (cylinderAxialReflection y))
+    (hF : ∀ y ∈ U, MDifferentiableAt CylinderModel ThreeSpaceModel F (cylinderAxialReflection y))
     (C : MetricComparisonOn h g F U times order eps) :
     MetricComparisonOn h g (fun y => F (cylinderAxialReflection y)) U times order eps := by
-  have hT : ∀ s ∈ times, ∀ y : Cylinder, ∀ v w : TangentSpace IC y,
+  have hT : ∀ s ∈ times, ∀ y : Cylinder, ∀ v w : TangentSpace CylinderModel y,
       (h s).inner (cylinderAxialReflectionIsometry y)
-          (mfderiv IC IC (cylinderAxialReflectionIsometry : Cylinder → Cylinder) y v)
-          (mfderiv IC IC (cylinderAxialReflectionIsometry : Cylinder → Cylinder) y w) =
+          (mfderiv CylinderModel CylinderModel (cylinderAxialReflectionIsometry : Cylinder → Cylinder) y v)
+          (mfderiv CylinderModel CylinderModel (cylinderAxialReflectionIsometry : Cylinder → Cylinder) y w) =
         (h s).inner y v w := by
     intro s hs y v w
     change (h s).inner (cylinderAxialReflection y)
-        (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y v)
-        (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y w) =
+        (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y v)
+        (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y w) =
       (h s).inner y v w
     exact hiso s hs y v w
   have hF' : ∀ y ∈ cylinderAxialReflectionIsometry ⁻¹' U,
-      MDifferentiableAt IC I3 F (cylinderAxialReflectionIsometry y) := by
+      MDifferentiableAt CylinderModel ThreeSpaceModel F (cylinderAxialReflectionIsometry y) := by
     intro y hy
     have hyU : y ∈ U := by
       have h := hU (cylinderAxialReflection y) hy
       simpa only [cylinderAxialReflection_apply, neg_neg] using h
-    change MDifferentiableAt IC I3 F (cylinderAxialReflection y)
+    change MDifferentiableAt CylinderModel ThreeSpaceModel F (cylinderAxialReflection y)
     exact hF y hyU
   let CG := toGeneralMetricComparison C
   let CG' : DifferentialGeometry.MetricComparison h g
@@ -184,8 +184,8 @@ section NeckReflection
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {eps t : ℝ} {x : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
 
 noncomputable def StrongNeck.axialReflection (nk : StrongNeck S eps x t) :
     StrongNeck S eps x t := by
@@ -197,12 +197,12 @@ noncomputable def StrongNeck.axialReflection (nk : StrongNeck S eps x t) :
     simp only [cylinderAxialReflection_apply, Set.mem_Ioo] at *
     exact ⟨by linarith [h2.2], by linarith [h2.1]⟩
   have hF : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹,
-      MDifferentiableAt IC I3 (nk.map : Cylinder → M) (cylinderAxialReflection y) :=
+      MDifferentiableAt CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) (cylinderAxialReflection y) :=
     fun y hy => nk.map.mdifferentiableAt (by decide) (nk.domain (hU y hy))
-  have hiso : ∀ s ∈ Set.Icc (-1 : ℝ) 0, ∀ y : Cylinder, ∀ v w : TangentSpace IC y,
+  have hiso : ∀ s ∈ Set.Icc (-1 : ℝ) 0, ∀ y : Cylinder, ∀ v w : TangentSpace CylinderModel y,
       (nk.cylinder.metric s).inner (cylinderAxialReflection y)
-          (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y v)
-          (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y w) =
+          (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y v)
+          (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y w) =
         (nk.cylinder.metric s).inner y v w := fun s hs y v w => by
     rw [cylinderAxialReflection_mfderiv, cylinderAxialReflection_mfderiv]
     exact CylinderReference.inner_axialReflection nk.cylinder hs.2 y v w

@@ -33,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-theorem cometricCastG0_perOrder_l2_tameEnvelope
+theorem cometricDoubleTraceCast_jetL2_tameEnvelope_of_uniform_jet_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -108,7 +108,7 @@ theorem cometricCastG0_perOrder_l2_tameEnvelope
       with hW_def
     have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ =
         Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W := by
-      have h := cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+      have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
       rw [← hΦ_def, ← hW_def] at h
       exact h
     have hstep2 : ∀ q : ℕ,
@@ -297,7 +297,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_tameEnvelope
     cometricDoubleTraceField_order0sup_jetL2_ballUniform
       (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨KC, hKC_nn, hKC⟩ :=
-    cometricCastG0_perOrder_l2_tameEnvelope (I := I) (M := M) g₀ a ha_super hR hδ₀
+    cometricDoubleTraceCast_jetL2_tameEnvelope_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   refine ⟨fun i => diagonalGridGrowthFactor (E := E) i *
       (exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
         (I := I) (M := M) g₀ 1 3 2 1 i).choose *
@@ -317,7 +317,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_tameEnvelope
       (I := I) (M := M) g₀ 1 3 2 1 i).choose_spec.2
       (raisedKoszul (I := I) g₀ g₁) (cometricDoubleTraceCastG0 (I := I) g₀ g₁) ΛA ΛB hΛA hΛB hΦsup
         hWsup
-  rw [ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0 (I := I) (M := M)
+  rw [ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCast (I := I) (M := M)
     g₀ g₁]
   have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ 3 (2 + i)
     (iteratedCovGrad (I := I) g₀ 3 2 i

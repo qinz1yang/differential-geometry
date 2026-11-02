@@ -17,14 +17,14 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
+  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 theorem MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
-    {g : SmoothRiemannianMetric I3 P} {g' : SmoothRiemannianMetric I3 N}
-    {F : PartialDiffeomorph I3 I3 P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ}
     {delta K : ℝ} (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order delta)
     (hU : (U : Set P) ⊆ F.source) (hdelta0 : 0 ≤ delta) (hdelta : delta ≤ 1 / 4)
     (horder : 2 ≤ order) {y : P} (hy : y ∈ U)
@@ -35,7 +35,7 @@ theorem MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
     have h0 := normSq0S_nonneg g y 4 (metricRm04At g y)
     have h1 := Real.sq_sqrt h0
     nlinarith [Real.sqrt_nonneg (normSq0S g y 4 (metricRm04At g y))]
-  have hop : ∀ a b c : TangentSpace I3 y,
+  have hop : ∀ a b c : TangentSpace ThreeSpaceModel y,
       Real.sqrt (g.inner y (riemannOp (cov := LeviCivita g) y a b c)
           (riemannOp (cov := LeviCivita g) y a b c)) ≤
         K * Real.sqrt (g.inner y a a) * Real.sqrt (g.inner y b b) *
@@ -48,7 +48,7 @@ theorem MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
   have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
     rw [show Module.finrank ℝ ThreeSpace = 3 from finrank_euclideanSpace_fin]
     norm_num
-  have hRic : ∀ v w : TangentSpace I3 y, |ricciTensor g y v w| ≤
+  have hRic : ∀ v w : TangentSpace ThreeSpaceModel y, |ricciTensor g y v w| ≤
       (3 * K) * Real.sqrt (g.inner y v v) * Real.sqrt (g.inner y w w) := by
     intro v w
     have h := abs_ricciTensor_le_of_riemannOp_le g hop v w
@@ -60,8 +60,8 @@ theorem MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
 
 omit [SigmaCompactSpace N] in
 theorem MetricComparisonOn.rmNormSq_image_le_of_mem_opens
-    {g : SmoothRiemannianMetric I3 P} {g' : SmoothRiemannianMetric I3 N}
-    {F : PartialDiffeomorph I3 I3 P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ}
     {delta K : ℝ} (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order delta)
     (hU : (U : Set P) ⊆ F.source) (hdelta0 : 0 ≤ delta) (hdelta : delta ≤ 1 / 10)
     (hK : 40 * delta ≤ K) (horder : 2 ≤ order) {y : P} (hy : y ∈ U)
@@ -83,13 +83,13 @@ theorem SpatialNeck.exists_scale_invariant_transport_tolerance {alpha Lam : ℝ}
     (hsmall : 2 * alpha < 1 / 11) (hLam : 1 ≤ Lam) {order : ℕ}
     (horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ order) :
     ∃ delta0 eta0 : ℝ, 0 < delta0 ∧ 0 < eta0 ∧
-      ∀ (g : SmoothRiemannianMetric I3 P) (p : P) (nk : SpatialNeck g (neckModelTolerance alpha) p),
+      ∀ (g : SmoothRiemannianMetric ThreeSpaceModel P) (p : P) (nk : SpatialNeck g (neckModelTolerance alpha) p),
         (metricScalarAt g p)⁻¹ ≤ Lam →
       ∀ U : TopologicalSpace.Opens P,
         (∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map y ∈ U) →
-      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
-        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric I3 N)
-        (F : PartialDiffeomorph I3 I3 P N ∞), (U : Set P) ⊆ F.source →
+      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric ThreeSpaceModel N)
+        (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
       ∀ delta : ℝ, 0 ≤ delta → delta ≤ delta0 →
         MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order delta →
         |metricScalarAt g' (F p) - metricScalarAt g p| ≤ eta0 * metricScalarAt g p →
@@ -154,7 +154,7 @@ theorem SpatialNeck.exists_scale_invariant_transport_tolerance {alpha Lam : ℝ}
     hout hUF
 
 omit [T2Space P] [SigmaCompactSpace P] in
-private theorem SpatialNeck.map_mem_closedBall_of_mem_window {g : SmoothRiemannianMetric I3 P}
+private theorem SpatialNeck.map_mem_closedBall_of_mem_window {g : SmoothRiemannianMetric ThreeSpaceModel P}
     {eps alpha : ℝ} {v : P} (nk : SpatialNeck g eps v) (heps : eps ≤ alpha)
     {y : Cylinder} (hy : y ∈ (univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹ : Set Cylinder)) :
     nk.map y ∈ riemannianClosedBallOf g v
@@ -169,9 +169,9 @@ private theorem SpatialNeck.map_mem_closedBall_of_mem_window {g : SmoothRiemanni
   have hq : 0 ≤ Real.sqrt (metricScalarAt g v) := Real.sqrt_nonneg _
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (by linarith) hs) hq
 
-private def SpatialLocalCap.singleNeckChain {g : SmoothRiemannianMetric I3 P}
+private def SpatialLocalCap.singleNeckChain {g : SmoothRiemannianMetric ThreeSpaceModel P}
     {eps eps0 eps' : ℝ} {x : P} {W : Set P} (L : SpatialLocalCap g eps x W)
-    {g' : SmoothRiemannianMetric I3 N} (F : PartialDiffeomorph I3 I3 P N ∞)
+    {g' : SmoothRiemannianMetric ThreeSpaceModel N} (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞)
     {v : P} (nk : SpatialNeck g eps0 v) (hnk : ∀ z, L.tubeMap z = nk.map z)
     (nk' : SpatialNeck g' eps' (F v)) (hmap : nk'.map = nk.map.trans F) :
     SpatialOrderedNeckChain g' eps' (F '' L.tube) where
@@ -206,27 +206,27 @@ private theorem nine_tenths_le_sqrt_one_sub {δ : ℝ} (hδ : δ ≤ 1 / 10) :
   Real.le_sqrt_of_sq_le (by linarith)
 
 omit [T2Space P] [SigmaCompactSpace P] in
-private theorem closedBall_center_mem (g : SmoothRiemannianMetric I3 P) (x : P) (R : ℝ) :
-    x ∈ riemannianClosedBallOf (I := I3) g x R := by
+private theorem closedBall_center_mem (g : SmoothRiemannianMetric ThreeSpaceModel P) (x : P) (R : ℝ) :
+    x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x R := by
   change riemannianEDistOf g x x ≤ ENNReal.ofReal R
   rw [riemannianEDistOf_self]
   exact zero_le
 
 omit [SigmaCompactSpace N] in
 private theorem edist_transfer_of_comparison_two_radius
-    {g : SmoothRiemannianMetric I3 P} {g' : SmoothRiemannianMetric I3 N}
-    {F : PartialDiffeomorph I3 I3 P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order δ)
     (hUF : U ⊆ F.source) {x : P} {r Rb : ℝ} (hr : 0 < r) (hRb : 8 * r < Rb)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 10)
-    (hcpt : IsCompact (riemannianClosedBallOf (I := I3) g x Rb))
-    (hball : riemannianClosedBallOf (I := I3) g x Rb ⊆ U) :
-    ∀ a ∈ riemannianClosedBallOf (I := I3) g x (2 * r),
-      ∀ b ∈ riemannianClosedBallOf (I := I3) g x (2 * r),
-      ENNReal.ofReal (Real.sqrt (1 - δ)) * riemannianEDistOf (I := I3) g a b ≤
-          riemannianEDistOf (I := I3) g' (F a) (F b) ∧
-        riemannianEDistOf (I := I3) g' (F a) (F b) ≤
-          ENNReal.ofReal (Real.sqrt (1 + δ)) * riemannianEDistOf (I := I3) g a b := by
+    (hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb))
+    (hball : riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb ⊆ U) :
+    ∀ a ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * r),
+      ∀ b ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * r),
+      ENNReal.ofReal (Real.sqrt (1 - δ)) * riemannianEDistOf (I := ThreeSpaceModel) g a b ≤
+          riemannianEDistOf (I := ThreeSpaceModel) g' (F a) (F b) ∧
+        riemannianEDistOf (I := ThreeSpaceModel) g' (F a) (F b) ≤
+          ENNReal.ofReal (Real.sqrt (1 + δ)) * riemannianEDistOf (I := ThreeSpaceModel) g a b := by
   have hsp := sqrt_one_add_le_one_add hδ0
   have hsm := nine_tenths_le_sqrt_one_sub hδ
   have hRb0 : 0 < Rb := by linarith
@@ -249,28 +249,28 @@ private theorem one_le_margin_factor {m δ : ℝ} (hm : 0 < m) (hm1 : m ≤ 1 / 
 
 omit [SigmaCompactSpace N] in
 private theorem ball_subset_image_of_comparison
-    {g : SmoothRiemannianMetric I3 P} {g' : SmoothRiemannianMetric I3 N}
-    {F : PartialDiffeomorph I3 I3 P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order δ)
     (hUF : U ⊆ F.source) {x : P} {r m Rb : ℝ} {D : Set P} (hr : 0 < r) (hm : 0 < m)
     (hδ : δ ≤ m / 100000) (hm1 : m ≤ 1 / 2) (hRb : (1 + m / 2) * r ≤ Rb)
-    (hcpt : IsCompact (riemannianClosedBallOf (I := I3) g x Rb))
-    (hball : riemannianClosedBallOf (I := I3) g x Rb ⊆ U)
-    (hin : riemannianBallOf (I := I3) g x ((1 + m) * r) ⊆ D) :
-    riemannianBallOf (I := I3) g' (F x) r ⊆ F '' D := by
+    (hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb))
+    (hball : riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb ⊆ U)
+    (hin : riemannianBallOf (I := ThreeSpaceModel) g x ((1 + m) * r) ⊆ D) :
+    riemannianBallOf (I := ThreeSpaceModel) g' (F x) r ⊆ F '' D := by
   have hR0pos : 0 < (1 + m / 2) * r := by positivity
   have hpos : 0 < 1 - δ := by linarith
   have hLsq : 0 < (1 - δ)⁻¹ := inv_pos.mpr hpos
   have hL : 0 < Real.sqrt ((1 - δ)⁻¹) := Real.sqrt_pos.mpr hLsq
-  have hsub : riemannianClosedBallOf (I := I3) g x ((1 + m / 2) * r) ⊆
-      riemannianClosedBallOf (I := I3) g x Rb := riemannianClosedBallOf_mono g x hRb
-  have hcpt0 : IsCompact (riemannianClosedBallOf (I := I3) g x ((1 + m / 2) * r)) :=
+  have hsub : riemannianClosedBallOf (I := ThreeSpaceModel) g x ((1 + m / 2) * r) ⊆
+      riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb := riemannianClosedBallOf_mono g x hRb
+  have hcpt0 : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x ((1 + m / 2) * r)) :=
     hcpt.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x _) hsub
   have hsub0 := hsub.trans hball
-  have hlower : ∀ y ∈ riemannianClosedBallOf (I := I3) g x ((1 + m / 2) * r),
-      ∀ v : TangentSpace I3 y,
+  have hlower : ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x ((1 + m / 2) * r),
+      ∀ v : TangentSpace ThreeSpaceModel y,
       g.inner y v v ≤ Real.sqrt ((1 - δ)⁻¹) ^ 2 * g'.inner (F y)
-        (mfderiv I3 I3 (F : P → N) y v) (mfderiv I3 I3 (F : P → N) y v) := by
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (F : P → N) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : P → N) y v) := by
     intro y hy v
     have hyU := hsub0 hy
     have heq := C.pullback_eq 0 y hyU (fun _ => v)
@@ -297,21 +297,21 @@ private theorem ball_subset_image_of_comparison
 
 omit [SigmaCompactSpace N] in
 private theorem image_subset_ball_of_comparison
-    {g : SmoothRiemannianMetric I3 P} {g' : SmoothRiemannianMetric I3 N}
-    {F : PartialDiffeomorph I3 I3 P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order δ)
     (hUF : U ⊆ F.source) {x : P} {r m Rb : ℝ} {D : Set P} (hr : 0 < r) (hm : 0 < m)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ m / 100000) (hm1 : m ≤ 1 / 2) (hRb : 8 * r < Rb)
-    (hcpt : IsCompact (riemannianClosedBallOf (I := I3) g x Rb))
-    (hball : riemannianClosedBallOf (I := I3) g x Rb ⊆ U)
-    (hout : D ⊆ riemannianBallOf (I := I3) g x ((2 - m) * r)) :
-    F '' D ⊆ riemannianBallOf (I := I3) g' (F x) (2 * r) := by
+    (hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb))
+    (hball : riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb ⊆ U)
+    (hout : D ⊆ riemannianBallOf (I := ThreeSpaceModel) g x ((2 - m) * r)) :
+    F '' D ⊆ riemannianBallOf (I := ThreeSpaceModel) g' (F x) (2 * r) := by
   have htr := edist_transfer_of_comparison_two_radius C hUF hr hRb hδ0 (by linarith) hcpt hball
   have hsp := sqrt_one_add_le_one_add hδ0
   rintro _ ⟨y, hy, rfl⟩
   have hyb := hout hy
   change riemannianEDistOf g x y < ENNReal.ofReal ((2 - m) * r) at hyb
-  have hy2 : y ∈ riemannianClosedBallOf (I := I3) g x (2 * r) := by
+  have hy2 : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * r) := by
     change riemannianEDistOf g x y ≤ ENNReal.ofReal (2 * r)
     exact hyb.le.trans (ENNReal.ofReal_le_ofReal (by have := mul_pos hm hr; linarith))
   have hfin : riemannianEDistOf g x y ≠ ⊤ := ne_top_of_lt hyb
@@ -362,16 +362,16 @@ private theorem depth_margin_real {m δ θ q q' : ℝ} (hm : 0 < m) (hm1 : m ≤
 
 omit [SigmaCompactSpace N] in
 private theorem depth_image_of_comparison
-    {g : SmoothRiemannianMetric I3 P} {g' : SmoothRiemannianMetric I3 N}
-    {F : PartialDiffeomorph I3 I3 P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : Set P} {order : ℕ} {δ : ℝ}
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order δ)
     (hUF : U ⊆ F.source) {x : P} {r m θ Rb : ℝ} {T : Set P} (hr : 0 < r) (hm : 0 < m)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ m / 100000) (hm1 : m ≤ 1 / 2) (hθ0 : 0 ≤ θ)
     (hθ : θ ≤ m / 100000) (hRb : 8 * r < Rb)
-    (hcpt : IsCompact (riemannianClosedBallOf (I := I3) g x Rb))
-    (hball : riemannianClosedBallOf (I := I3) g x Rb ⊆ U) (hq : 0 < metricScalarAt g x)
+    (hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb))
+    (hball : riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb ⊆ U) (hq : 0 < metricScalarAt g x)
     (hq' : (1 - θ) * metricScalarAt g x ≤ metricScalarAt g' (F x))
-    (hT : T ⊆ riemannianBallOf (I := I3) g x (2 * r))
+    (hT : T ⊆ riemannianBallOf (I := ThreeSpaceModel) g x (2 * r))
     (hdeep : ∀ y ∈ T,
       (10000 + m) / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y) :
     ∀ y ∈ F '' T, 10000 / Real.sqrt (metricScalarAt g' (F x)) ≤ metricDistance g' (F x) y := by
@@ -379,7 +379,7 @@ private theorem depth_image_of_comparison
   rintro _ ⟨y, hy, rfl⟩
   have hyb : riemannianEDistOf g x y < ENNReal.ofReal (2 * r) := hT hy
   have hfin : riemannianEDistOf g x y ≠ ⊤ := ne_top_of_lt hyb
-  have hy2 : y ∈ riemannianClosedBallOf (I := I3) g x (2 * r) := hyb.le
+  have hy2 : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * r) := hyb.le
   have h := htr x (closedBall_center_mem g x _) y hy2
   have hfin' : riemannianEDistOf g' (F x) (F y) ≠ ⊤ :=
     ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin) h.2
@@ -395,8 +395,8 @@ private theorem depth_image_of_comparison
 
 omit [SigmaCompactSpace N] in
 private theorem rm_image_le_of_comparison
-    {g : SmoothRiemannianMetric I3 P} {g' : SmoothRiemannianMetric I3 N}
-    {F : PartialDiffeomorph I3 I3 P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ} {δ : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ} {δ : ℝ}
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order δ)
     (hUF : (U : Set P) ⊆ F.source) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 10) (horder : 2 ≤ order)
     {y : P} (hy : y ∈ U) {K : ℝ} (hK : 40 * δ ≤ K)
@@ -414,15 +414,15 @@ private theorem rm_image_le_of_comparison
     _ = 18 * K := Real.sqrt_sq (by positivity)
 
 private theorem volume_image_lower_of_comparison
-    {g : SmoothRiemannianMetric I3 P} {g' : SmoothRiemannianMetric I3 N}
-    {F : PartialDiffeomorph I3 I3 P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ} {δ : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ} {δ : ℝ}
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order δ)
     (hUF : (U : Set P) ⊆ F.source) {D : Set P} (hD : IsCompact D) (hDU : D ⊆ U)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 10) {q q' C2 C2' : ℝ} (hq : 0 < q) (hq' : q / 2 ≤ q')
     (hC2 : 1 ≤ C2) (hC2' : 1000 * C2 ≤ C2')
-    (hvol : ENNReal.ofReal (C2⁻¹ / (q * Real.sqrt q)) ≤ riemannianVolumeMeasure I3 P g D) :
+    (hvol : ENNReal.ofReal (C2⁻¹ / (q * Real.sqrt q)) ≤ riemannianVolumeMeasure ThreeSpaceModel P g D) :
     ENNReal.ofReal (C2'⁻¹ / (q' * Real.sqrt q')) ≤
-      riemannianVolumeMeasure I3 N g' ((F : P → N) '' D) := by
+      riemannianVolumeMeasure ThreeSpaceModel N g' ((F : P → N) '' D) := by
   have hV := MetricComparisonOn.volume_image_ge F C rfl hδ0 (by linarith) U.isOpen subset_rfl
     hUF hD hDU
   have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_euclideanSpace_fin
@@ -460,7 +460,7 @@ private theorem volume_image_lower_of_comparison
         ENNReal.ofReal_le_ofReal hreal
     _ = ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * ENNReal.ofReal (C2⁻¹ / (q * Real.sqrt q)) :=
         ENNReal.ofReal_mul (Real.sqrt_nonneg _)
-    _ ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * riemannianVolumeMeasure I3 P g D :=
+    _ ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * riemannianVolumeMeasure ThreeSpaceModel P g D :=
         mul_le_mul' le_rfl hvol
     _ ≤ _ := hV
 
@@ -524,12 +524,12 @@ private theorem radius_bounds_real {m θ q q' r C1 : ℝ} (hm : 0 < m) (hm1 : m 
     nlinarith
 
 omit [T2Space P] [SigmaCompactSpace P] in
-private theorem neck_window_subset_closedBall {g : SmoothRiemannianMetric I3 P}
+private theorem neck_window_subset_closedBall {g : SmoothRiemannianMetric ThreeSpaceModel P}
     {eps alpha : ℝ} {x v : P} (nk : SpatialNeck g eps v) (heps : eps ≤ alpha) {d s : ℝ}
-    (hv : riemannianEDistOf (I := I3) g x v ≤ ENNReal.ofReal d) (hd : 0 ≤ d)
+    (hv : riemannianEDistOf (I := ThreeSpaceModel) g x v ≤ ENNReal.ofReal d) (hd : 0 ≤ d)
     (hs : d + (alpha⁻¹ + 6) * (3 / 2) / Real.sqrt (metricScalarAt g v) ≤ s) :
     ∀ y ∈ (univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹ : Set Cylinder),
-      nk.map y ∈ riemannianClosedBallOf (I := I3) g x s := by
+      nk.map y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x s := by
   intro y hy
   have h := nk.map_mem_closedBall_of_mem_window heps hy
   have hai : 0 < alpha⁻¹ := inv_pos.mpr (nk.eps_pos.trans_le heps)
@@ -548,21 +548,21 @@ private theorem neck_window_subset_closedBall {g : SmoothRiemannianMetric I3 P}
   rw [← ENNReal.ofReal_add hd hw0]
   exact ENNReal.ofReal_le_ofReal (by linarith)
 
-private theorem exists_spatialCanonicalWitness_of_bounds {g' : SmoothRiemannianMetric I3 N}
+private theorem exists_spatialCanonicalWitness_of_bounds {g' : SmoothRiemannianMetric ThreeSpaceModel N}
     {eps C1 C2 : ℝ} {x : N} (heps : 0 < eps) (heps1 : eps < 1)
     (hQ : 0 < metricScalarAt g' x) (K : CompactDomain N) (hx : x ∈ interior K.carrier)
     {r : ℝ} (hr1 : (Real.sqrt (metricScalarAt g' x))⁻¹ ≤ r)
     (hr2 : r ≤ C1 / Real.sqrt (metricScalarAt g' x))
-    (hin : riemannianBallOf (I := I3) g' x r ⊆ K.carrier)
-    (hout : K.carrier ⊆ riemannianBallOf (I := I3) g' x (2 * r))
+    (hin : riemannianBallOf (I := ThreeSpaceModel) g' x r ⊆ K.carrier)
+    (hout : K.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) g' x (2 * r))
     (hsc : ∀ y ∈ K.carrier, C2⁻¹ * metricScalarAt g' x ≤ metricScalarAt g' y ∧
       metricScalarAt g' y ≤ C2 * metricScalarAt g' x)
     (hrm : ∀ y ∈ K.carrier,
-      Real.sqrt (normSq0S (I := I3) g' y 4 (metricRm04 g' y)) ≤ C2 * metricScalarAt g' x)
+      Real.sqrt (normSq0S (I := ThreeSpaceModel) g' y 4 (metricRm04 g' y)) ≤ C2 * metricScalarAt g' x)
     (hvol : ENNReal.ofReal (C2⁻¹ / (metricScalarAt g' x * Real.sqrt (metricScalarAt g' x))) ≤
-      riemannianVolumeMeasure I3 N g' K.carrier)
-    (hgrad : ∀ v : TangentSpace I3 x,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g') x v)| ≤
+      riemannianVolumeMeasure ThreeSpaceModel N g' K.carrier)
+    (hgrad : ∀ v : TangentSpace ThreeSpaceModel x,
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') x v)| ≤
         C2 * metricScalarAt g' x * Real.sqrt (metricScalarAt g' x) * Real.sqrt (g'.inner x v v))
     (A : SpatialCanonicalAlternative g' eps C2 x K.carrier)
     (hA : ∀ (cap : SpatialLocalCap g' eps x K.carrier)
@@ -615,24 +615,24 @@ private theorem window_radius_real {r C1 C2 ai q qv : ℝ} (hq : 0 < q) (hqv : q
   linarith
 
 private theorem exists_transported_witness_of_alternative
-    {g : SmoothRiemannianMetric I3 P} {g' : SmoothRiemannianMetric I3 N}
-    {F : PartialDiffeomorph I3 I3 P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ} {δ θ : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ} {δ θ : ℝ}
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order δ)
     (hUF : (U : Set P) ⊆ F.source) (horder2 : 2 ≤ order)
     {alpha m C1 C2 C2' : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (hm : 0 < m)
     (hm1 : m ≤ 1 / 2) (hC2 : 1 ≤ C2) (hC2' : 1000 * C2 ≤ C2') {x : P}
     (W : SpatialCanonicalWitness g (neckModelTolerance alpha) C1 C2 x) (hM : W.HasMargins m)
     {Rb : ℝ} (hRbr : 8 * W.radius < Rb)
-    (hcpt : IsCompact (riemannianClosedBallOf (I := I3) g x Rb))
-    (hball : riemannianClosedBallOf (I := I3) g x Rb ⊆ U)
+    (hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb))
+    (hball : riemannianClosedBallOf (I := ThreeSpaceModel) g x Rb ⊆ U)
     (hdomF : W.domain.carrier ⊆ F.source) (hdomU : W.domain.carrier ⊆ U)
     (hδ0 : 0 < δ) (hδ10 : δ ≤ 1 / 10) (hδm : δ ≤ m / 100000)
     (hK : 40 * δ ≤ C2 * metricScalarAt g x) (hθm : θ ≤ m / 100000)
     (hθC : θ ≤ 1 / (2 * C2))
     (hscal : ∀ y ∈ W.domain.carrier,
       |metricScalarAt g' (F y) - metricScalarAt g y| ≤ θ * metricScalarAt g x)
-    (hgrad : ∀ v : TangentSpace I3 (F x),
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
+    (hgrad : ∀ v : TangentSpace ThreeSpaceModel (F x),
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
         C2' * metricScalarAt g' (F x) * Real.sqrt (metricScalarAt g' (F x)) *
           Real.sqrt (g'.inner (F x) v v))
     (A' : SpatialCanonicalAlternative g' (2 * alpha) C2' (F x) (F '' W.domain.carrier))
@@ -662,7 +662,7 @@ private theorem exists_transported_witness_of_alternative
   have hinside := image_subset_ball_of_comparison C hUF hr0 hm hδ0.le hδm hm1 hRbr hcpt hball
     hout
   have hvolW : ENNReal.ofReal (C2⁻¹ / (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-      riemannianVolumeMeasure I3 P g W.domain.carrier := by
+      riemannianVolumeMeasure ThreeSpaceModel P g W.domain.carrier := by
     apply W.volume
     rcases hshape with ⟨n, hn⟩ | ⟨c, d, hcd⟩
     · rw [hn]
@@ -678,7 +678,7 @@ private theorem exists_transported_witness_of_alternative
     exact scalar_bounds_real hq hC2 hC2' hθC (W.scalar_bounds y hy).1
       (W.scalar_bounds y hy).2 (hscal y hy) hq'2 hq'4
   have hrmW : ∀ y ∈ F '' W.domain.carrier,
-      Real.sqrt (normSq0S (I := I3) g' y 4 (metricRm04 g' y)) ≤
+      Real.sqrt (normSq0S (I := ThreeSpaceModel) g' y 4 (metricRm04 g' y)) ≤
         C2' * metricScalarAt g' (F x) := by
     rintro _ ⟨y, hy, rfl⟩
     have h := rm_image_le_of_comparison C hUF hδ0.le hδ10 horder2 (hdomU hy) hK
@@ -697,8 +697,8 @@ private theorem exists_transported_witness_of_alternative
   exact ⟨W', hW', by rw [hdom]; rfl⟩
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace N] in
-private theorem transport_neck_alternative {g : SmoothRiemannianMetric I3 P}
-    {g' : SmoothRiemannianMetric I3 N} {F : PartialDiffeomorph I3 I3 P N ∞} {x : P}
+private theorem transport_neck_alternative {g : SmoothRiemannianMetric ThreeSpaceModel P}
+    {g' : SmoothRiemannianMetric ThreeSpaceModel N} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {x : P}
     {D : Set P} {eps alpha C2' : ℝ} (hD : IsCompact D) (hDF : D ⊆ F.source)
     (n : SpatialLocalNeck g eps x D) (nk' : SpatialNeck g' (2 * alpha) (F x))
     (hmap : nk'.map = n.neck.map.trans F) :
@@ -717,8 +717,8 @@ private theorem transport_neck_alternative {g : SmoothRiemannianMetric I3 P}
     exact congrArg (fun s => F '' s) n.boundary_eq
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace N] in
-private theorem transport_cap_alternative {g : SmoothRiemannianMetric I3 P}
-    {g' : SmoothRiemannianMetric I3 N} {F : PartialDiffeomorph I3 I3 P N ∞} {x : P}
+private theorem transport_cap_alternative {g : SmoothRiemannianMetric ThreeSpaceModel P}
+    {g' : SmoothRiemannianMetric ThreeSpaceModel N} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {x : P}
     {D : Set P} {eps alpha C2' : ℝ} (hD : IsCompact D) (hDF : D ⊆ F.source)
     (c : SpatialLocalCap g eps x D)
     (hnk : ∃ (v : P) (nk : SpatialNeck g eps v), ∀ z, c.tubeMap z = nk.map z)
@@ -753,22 +753,22 @@ theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
     {alpha m C1 C2 Rlow : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hm : 0 < m) (hm1 : m ≤ 1 / 2) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) :
     ∃ δ : ℝ, 0 < δ ∧
-    ∀ (g : SmoothRiemannianMetric I3 P) (x : P)
+    ∀ (g : SmoothRiemannianMetric ThreeSpaceModel P) (x : P)
       (W : SpatialCanonicalWitness g (neckModelTolerance alpha) C1 C2 x),
       W.capTubeHasNeckChart (neckModelTolerance alpha) → W.HasMargins m →
       Rlow ≤ metricScalarAt g x →
     ∀ U : TopologicalSpace.Opens P,
-      IsCompact (riemannianClosedBallOf (I := I3) g x
+      IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x
         ((8 * C1 + 3 * (alpha⁻¹ + 7) * Real.sqrt C2) / Real.sqrt (metricScalarAt g x))) →
-      riemannianClosedBallOf (I := I3) g x
+      riemannianClosedBallOf (I := ThreeSpaceModel) g x
         ((8 * C1 + 3 * (alpha⁻¹ + 7) * Real.sqrt C2) / Real.sqrt (metricScalarAt g x)) ⊆ U →
-    ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
-      [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric I3 N)
-      (F : PartialDiffeomorph I3 I3 P N ∞), (U : Set P) ⊆ F.source →
+    ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+      [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric ThreeSpaceModel N)
+      (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
       MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} (max 2 ⌈(2 * alpha)⁻¹⌉₊) δ →
     ∀ C2' : ℝ, 1000 * C2 ≤ C2' →
-      (∀ v : TangentSpace I3 (F x),
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
+      (∀ v : TangentSpace ThreeSpaceModel (F x),
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
           C2' * metricScalarAt g' (F x) * Real.sqrt (metricScalarAt g' (F x)) *
             Real.sqrt (g'.inner (F x) v v)) →
       ∃ W' : SpatialCanonicalWitness g' (2 * alpha) (2 * C1) C2' (F x),
@@ -835,11 +835,11 @@ theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
       exact div_lt_div_of_pos_right (lt_add_of_pos_right _ hpos) hsq
     exact h1.trans_lt h2
   have hdom2 : ∀ y ∈ W.domain.carrier,
-      riemannianEDistOf (I := I3) g x y ≤ ENNReal.ofReal (2 * W.radius) := fun y hy =>
+      riemannianEDistOf (I := ThreeSpaceModel) g x y ≤ ENNReal.ofReal (2 * W.radius) := fun y hy =>
     le_of_lt (show riemannianEDistOf g x y < _ from W.inside_ball hy)
   have hdomU : W.domain.carrier ⊆ U := fun y hy =>
     hball (riemannianClosedBallOf_mono g x (by linarith only [hr0, hRbr]) (hdom2 y hy :
-      y ∈ riemannianClosedBallOf (I := I3) g x (2 * W.radius)))
+      y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * W.radius)))
   have hdomF : W.domain.carrier ⊆ F.source := hdomU.trans hUF
   have hRq : 1 ≤ Rlow⁻¹ * metricScalarAt g x := by
     rw [inv_mul_eq_div, one_le_div hRlow]

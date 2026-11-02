@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
 
 set_option autoImplicit false
 
@@ -35,21 +35,21 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace Bases
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} (Bs : Bases C)
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} (Bs : Bases C)
 
-def slimPieceOf (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) :
+def slimPieceOf (Kset : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) :
     Set W.Carrier :=
   Bs.source 2 ∩ C.stageMap 2 ⁻¹' (Kset ∩ Bs.slimBaseDomain)
 
-def M₂Of (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) :
+def M₂Of (Kset : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) :
     Set W.Carrier :=
   C.zeroDomainCuspCoreInteriorComplement \ relInterior C.zeroDomainCuspCoreInteriorComplement (Bs.slimPieceOf Kset)
 
 end Bases
 
-structure BoundarySlimCut {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+structure BoundarySlimCut {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
     (Bs : Bases C)
-    (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) : Prop where
+    (Kset : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) : Prop where
   subset_base : Kset ⊆ Bs.base 2
   isCompact : IsCompact Kset
   slabs_subset : C.stageMap 2 '' (Subtype.val '' S.slimSlabs) ⊆ relInterior (Bs.base 2) Kset
@@ -57,7 +57,7 @@ structure BoundarySlimCut {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder �
     relInterior (Bs.base 2) Kset
   piece_regular : closure (interior (Bs.slimPieceOf Kset)) = Bs.slimPieceOf Kset
 
-structure BoundarySlimChartIntervals {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+structure BoundarySlimChartIntervals {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
     (Bs : Bases C) {ι : Type*} (At : GraphAtlas1 ι (Bs.base 2)) : Type _ where
   count : ℕ
   chart : Fin count → ι
@@ -77,10 +77,10 @@ structure BoundarySlimChartIntervals {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw 
 
 namespace BoundarySlimChartIntervals
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
   {ι : Type*} {At : GraphAtlas1 ι (Bs.base 2)} (Ki : Collapse.BoundarySlimChartIntervals Bs At)
 
-def K₃ : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+def K₃ : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   ⋃ r, At.param (Ki.chart r) '' Icc (Ki.lo r) (Ki.hi r)
 
 theorem slimCut : BoundarySlimCut Bs Ki.K₃ where
@@ -97,7 +97,7 @@ end BoundarySlimChartIntervals
 
 namespace CompactSlimChoice
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
   (Kc : CompactSlimChoice Bs)
 
 theorem piece_eq_slimPieceOf : Kc.piece = Bs.slimPieceOf Kc.K₃ :=
@@ -115,10 +115,10 @@ theorem slimCut : BoundarySlimCut Bs Kc.K₃ where
 
 end CompactSlimChoice
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S S.emptySlots}
-  (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
   (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
 
 theorem emptySlimCut : BoundarySlimCut (C.emptyBases hc hF) ∅ := by
@@ -176,6 +176,6 @@ theorem emptyDecomposition_slimCut :
     (C.emptySlimChartIntervals hc hF (C.emptySlimAtlas hc hF)).slimCut, h1, h2, ?_⟩
   rw [CompactSlimChoice.M₂_eq_M₂Of, h1]
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 end DifferentialGeometry.Geometry.Collapse

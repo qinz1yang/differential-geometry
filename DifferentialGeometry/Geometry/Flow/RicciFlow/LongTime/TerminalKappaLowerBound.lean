@@ -211,7 +211,7 @@ theorem terminal_kappa_lower_bound_of_depth_extendable_of_scalar_curvature_ge_ei
     (fun n => (Ho n).recordsKRescale (hc n) (recP n))
     (hsepK_of_scale hc recP σ hRpos hRQ hscP) hT₀K
     (fun n => (Ho n).hcanK_rescale (hc n) (recP n) (hcanP n)) haccP hradP hordP
-  have hfpL := ObservedHistory.hfpL_hPN_of_depthExt (haT := haT) seedTrace σ y R hsT has L
+  have hfpL := ObservedHistory.far_past_distance_bound_of_depth_extendable (haT := haT) seedTrace σ y R hsT has L
     hRpos hL hstayK hDext hdistσ
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
   have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
@@ -228,7 +228,7 @@ theorem terminal_kappa_lower_bound_of_depth_extendable_of_scalar_curvature_ge_ei
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
     exact (ObservedHistory.freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
-  exact hJ11_of_fresh_fpL (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
+  exact exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
     hsupK hTf (fun k => (hprep0 k).2.1) hsm (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2) hclock hwin hwin' hradii hfpL

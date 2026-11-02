@@ -275,15 +275,15 @@ theorem eventually_uniform_relative_metric_bound
         Continuous (fun p : D.carrier × U => p.2.1)))
     convert hc using 1
     ext p
-    simp only [Function.comp_apply, quad02, Tensor0SBundle.metricTensorField_apply]
+    simp only [Function.comp_apply, tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply]
     rfl
   have hclose := (Metric.tendsto_nhds.mp (hF.tendsto t₀)) ε hε
   filter_upwards [hclose] with t ht
   have heval (q : Q) (v : TangentSpace I q) :
-      quad02 (Tensor0SBundle.metricTensorField (g t) q -
+      tensorQuadraticForm (Tensor0SBundle.metricTensorField (g t) q -
         Tensor0SBundle.metricTensorField (g t₀) q) v =
       (g t).inner q v v - (g t₀).inner q v v := by
-    unfold quad02
+    unfold tensorQuadraticForm
     rw [sub_apply, Tensor0SBundle.metricTensorField_apply,
       Tensor0SBundle.metricTensorField_apply]
   have hall := unitAbsBound_to_all (g t₀)

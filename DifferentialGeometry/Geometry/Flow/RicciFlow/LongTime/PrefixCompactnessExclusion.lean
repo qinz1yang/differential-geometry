@@ -44,7 +44,7 @@ private theorem scalar_eq_of_eventPrefix_P6CDH (K : RetainedCoreHistory.{u}) (j 
   rw [hττ]
   exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
-theorem false_of_selection_eventSlab_lateHI_prefix_cond_exp :
+theorem false_of_selection_eventSlab_lateHamiltonIvey_prefix_with_explicit_constants :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∀ C : ℝ, 1 ≤ C →
@@ -308,7 +308,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_cond_exp :
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_cond
+  obtain ⟨ψ, hψ, hall⟩ := exists_subsequence_traced_extension_late_hamilton_ivey
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI

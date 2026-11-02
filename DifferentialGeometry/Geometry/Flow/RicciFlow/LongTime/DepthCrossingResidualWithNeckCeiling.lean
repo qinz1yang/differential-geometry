@@ -746,7 +746,7 @@ theorem hgwResJFD_J6R_of_JFE_DT_C2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (h : HgwResJFE_DT_J6R_C2 F q ε C1 C2 Ctime T₀ Qt a₀) :
     HgwResJFD_J6R_C2 F q ε C1 C2 Ctime T₀ Qt a₀ := by
   rcases h with ⟨hdriver, hcross⟩
-  have hb := hDextJF_of_drvResF (P := P) (g := g) (F := F) (q := q)
+  have hb := exists_subseq_forall_depthExtendable_of_driverResidual (P := P) (g := g) (F := F) (q := q)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt)
     hε hεX hεN hεle hC2 hanti hder hfresh records hfine (hdriver records hfine)
   refine ⟨hb, ?_⟩

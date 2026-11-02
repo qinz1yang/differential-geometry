@@ -35,7 +35,7 @@ private theorem exists_rank_packet_near_of_dimH_gt
   have hlocal : ∀ z : Z, ∃ Ω : Set Z, IsOpen Ω ∧ fourPointComparison 1 Ω ∧ z ∈ Ω :=
     fun _ => ⟨univ, isOpen_univ, hcomp.of_zero (by norm_num), mem_univ _⟩
   obtain ⟨m, _hm, hd, _, hp⟩ :=
-    exists_global_rank_paired_packets_of_local_comparison_and_dimH
+    exists_global_rank_paired_angle_comparison_of_local_comparison_and_dimH
       hcurves (n := n + 1) (by simpa only [Nat.cast_add, Nat.cast_one] using hdimhi) hlocal
   have hmlo : n < m := by
     rw [hd] at hdimlo

@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hanchor0_hPN_frame_G9S_Cg {Cg : ℝ} (hCg : 2 ≤ Cg)
+theorem eventually_metricScalarAt_le_mul_on_ball_of_globalCanonicalWindows {Cg : ℝ} (hCg : 2 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεcone : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
@@ -168,7 +168,7 @@ theorem hanchor0_hPN_frame_G9S_Cg {Cg : ℝ} (hCg : 2 ≤ Cg)
     have hA0 : 0 < A := by linarith
     have h7 : (A + 7)⁻¹ ≤ A⁻¹ := inv_anti₀ hA0 (by linarith)
     exact mul_le_mul_of_nonneg_right h7 (by positivity)
-  have hS := ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq_ev
+  have hS := ObservedHistory.incoming_ball_scalar_comparison_of_fresh_kappa_seed_and_separation_eventually
     (K := K) (j := j)
     (t := fun n => (σ n : ℝ)) (T₀ := fun n => (Tn n : ℝ) - 1 ^ 2 / 2) (p := p)
     (recordsK := recordsK) (yG := yG) (hεcone := hεcone) (hC20 := hC2) (hphi := hphi)
@@ -183,9 +183,9 @@ theorem hanchor0_hPN_frame_G9S_Cg {Cg : ℝ} (hCg : 2 ≤ Cg)
     (hsmall := hsmallK) (hclock := hclock) (a₀ := fun _ => 0) (ha₀ := fun _ => le_rfl)
     (hpin := fun n s x =>
       ObservedHistory.hpin_rescaled_of_records F records ind c hc n s x)
-    (hRa := hRa_of_hPN R (fun n => (aSeed n : ℝ)) hRle ha1)
+    (hRa := one_le_mul_of_natCast_add_one_le_of_one_le R (fun n => (aSeed n : ℝ)) hRle ha1)
     (T₀X := fun n => T₀o n / c n)
-    (hT₀X := hT₀X_of_hPN T₀o c (fun n => (aSeed n : ℝ)) hc hT₀o)
+    (hT₀X := div_le_of_le_mul_of_pos T₀o c (fun n => (aSeed n : ℝ)) hc hT₀o)
     (hOldX := fun _ _ _ => rfl) (hdσ := fun n => ne_top_of_lt (hyball n)) (hκ := hκ)
     (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
     (Tκ := fun n => Tf / c n) (Aκ := A + 7) (hWK := fun n => hsup ind c hc n) (hTκ := hTκ)
@@ -198,7 +198,7 @@ theorem hanchor0_hPN_frame_G9S_Cg {Cg : ℝ} (hCg : 2 ≤ Cg)
   exact ObservedHistory.hanchor0_driver_of_kernel_comparable Kh rfl σ y hjt htj hyG R hRpos
     hRn R hRpos one_pos (Filter.Eventually.of_forall fun n => by rw [← hRdef n, one_mul]) hS
 
-theorem hanchor0_hPN_frame_RU_Cg {Cg : ℝ} (hCg : 2 ≤ Cg)
+theorem eventually_metricScalarAt_le_mul_on_ball_of_fineCanonicalWindows {Cg : ℝ} (hCg : 2 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεcone : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
@@ -345,7 +345,7 @@ theorem hanchor0_hPN_frame_RU_Cg {Cg : ℝ} (hCg : 2 ≤ Cg)
     have e2 := ((records (ind (φ l)) i).static b).rescale_scale (c (φ l)) (hc (φ l))
     rw [hscf l (ind (φ l)) i h' b] at e1
     exact e1.trans e2.symm
-  have hG := hanchor0_hPN_frame_G9S_Cg hCg hεcone hC2 hanti hder
+  have hG := eventually_metricScalarAt_le_mul_on_ball_of_globalCanonicalWindows hCg hεcone hC2 hanti hder
     (fun l => T₀o (φ l)) hsupA hphi hθ₀
     records hA (fun l => ind (φ l)) (fun l => Tno (φ l)) (fun l => pTo (φ l)) (fun l => r (φ l))
     (fun l => hr (φ l)) (fun l => (hφ1 l).trans (hNT (φ l))) (fun l => htime (φ l))

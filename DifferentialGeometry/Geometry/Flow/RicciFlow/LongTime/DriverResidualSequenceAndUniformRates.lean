@@ -102,7 +102,7 @@ def DriverResidualEstimateWithSequenceRates {P : OrientedThreeStage.{u}} {g : P.
           (∀ n : ℕ, (qK n).modelAccuracy ≤ ζ n) ∧
           (∀ n : ℕ, Rn n ≤ (qK n).modelRadius) ∧
           (∀ n : ℕ, m₀ n ≤ (qK n).modelOrder) ∧
-          J10ResE K σ y R ∧
+          eventSlotResidual K σ y R ∧
           ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
           (∀ᶠ n in atTop,
               ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
@@ -283,7 +283,7 @@ def DriverResidualEstimateWithUniformRates {P : OrientedThreeStage.{u}} {g : P.M
           (∀ n : ℕ, (qK n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) ∧
           (∀ n : ℕ, (n : ℝ) + 1 ≤ (qK n).modelRadius) ∧
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
-          J10ResE K σ y R ∧
+          eventSlotResidual K σ y R ∧
           ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
           (∀ᶠ n in atTop,
               ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverGenericBCFApplications
-import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.LineGraphAtlasGenericCover
+import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoice
 
 set_option autoImplicit false
 

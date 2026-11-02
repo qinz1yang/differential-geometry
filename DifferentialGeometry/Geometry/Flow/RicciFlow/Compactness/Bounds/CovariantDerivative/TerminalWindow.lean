@@ -32,25 +32,25 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem StaticTerminalLimit.eventually_positive_covariant_bounds_of_local_pullbacks
     {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
     {width : ℝ} (hw : 0 < width) (hwd : width < depthBound)
-    (G : ℕ → ℝ → SmoothRiemannianMetric I3 L.space.M)
+    (G : ℕ → ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M)
     (hG : ∀ K : Set L.space.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set L.space.M, IsOpen U ∧ K ⊆ U ∧
         U ⊆ (L.maps.partialDiffeomorph i).source ∧
-        ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I3 x,
+        ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace ThreeSpaceModel x,
           (G i t).inner x v w = ((X.term (L.subseq i)).S.base.metric t).inner
             (L.maps.partialDiffeomorph i x)
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph i) x v)
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph i) x w)) :
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph i) x v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph i) x w)) :
     ∀ K : Set L.space.M, IsCompact K → ∀ p : ℕ, 1 ≤ p →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc (-width) 0,
         ∀ x ∈ K, metricCovDerivNorm p (G i t) L.space.metric x ≤ C := by
   classical
   intro K hK p hp
-  let _ : LocallyCompactSpace L.space.M := Manifold.locallyCompact_of_finiteDimensional I3
+  let _ : LocallyCompactSpace L.space.M := Manifold.locallyCompact_of_finiteDimensional ThreeSpaceModel
   obtain ⟨Kbig, hKbig, hKint, _hbig⟩ := exists_compact_between hK isOpen_univ (subset_univ K)
   let U : TopologicalSpace.Opens L.space.M := ⟨interior Kbig, isOpen_interior⟩
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
   obtain ⟨B, hB, hBsource⟩ := L.eventually_metric_uniformly_equivalent_on_compact hKbig hw hwd
   have hBbound : ∀ᶠ i in atTop, ∀ t ∈ Icc (-width) 0,
       MetricUniformEquivalentOn Kbig L.space.metric (G i t) B := by
@@ -73,7 +73,7 @@ theorem StaticTerminalLimit.eventually_positive_covariant_bounds_of_local_pullba
     rw [curvNormSq_eq]
     exact hi q t ht x hx
   obtain ⟨KShi, hKShi, hShiOf⟩ := exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
-    (I := I3) (M := L.space.M) p A
+    (I := ThreeSpaceModel) (M := L.space.M) p A
   have hterminal := KappaSolutions.eventually_pointed_extension_positive_covariant_bound
     L.maps L.converges L.canonical_domains (fun i => G i 0) Kbig hKbig
     (by
@@ -83,19 +83,19 @@ theorem StaticTerminalLimit.eventually_positive_covariant_bounds_of_local_pullba
     p 1 zero_lt_one
   obtain ⟨N, hN⟩ := eventually_atTop.mp
     ((hG Kbig hKbig).and (hBbound.and (hA.and hterminal)))
-  let gSeq : ℕ → ℝ → SmoothRiemannianMetric I3 L.space.M := fun i t => G (i + N) t
+  let gSeq : ℕ → ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M := fun i t => G (i + N) t
   have hgate (i : ℕ) := hN (i + N) (by omega)
   have hUmap (i : ℕ) : (U : Set L.space.M) ⊆ (L.maps.partialDiffeomorph (i + N)).source :=
     interior_subset.trans ((hgate i).1.choose_spec.2.1.trans (hgate i).1.choose_spec.2.2.1)
   have hpair (i : ℕ) (t : ℝ) (x : L.space.M) (hx : x ∈ U)
-      (v w : TangentSpace I3 x) :
+      (v w : TangentSpace ThreeSpaceModel x) :
       (gSeq i t).inner x v w = ((X.term (L.subseq (i + N))).S.base.metric t).inner
         (L.maps.partialDiffeomorph (i + N) x)
-        (mfderiv I3 I3 (L.maps.partialDiffeomorph (i + N)) x v)
-        (mfderiv I3 I3 (L.maps.partialDiffeomorph (i + N)) x w) :=
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (i + N)) x v)
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (i + N)) x w) :=
     (hgate i).1.choose_spec.2.2.2 t x
       ((hgate i).1.choose_spec.2.1 (interior_subset hx)) v w
-  have hflow (i : ℕ) : ∃ S : SolutionOn (I := I3) (M := U) (X.interval (L.subseq (i + N))),
+  have hflow (i : ℕ) : ∃ S : SolutionOn (I := ThreeSpaceModel) (M := U) (X.interval (L.subseq (i + N))),
       IsSolutionOn S ∧ ∀ t : ℝ, S.family.metric t = (gSeq i t).restrictOpen U :=
     KappaSolutions.exists_local_solution_of_pullback
       (X.term (L.subseq (i + N))).S (X.term (L.subseq (i + N))).isSolution
@@ -168,15 +168,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem StaticTerminalLimit.eventually_covariant_bounds_of_local_pullbacks
     {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
     {width : ℝ} (hw : 0 < width) (hwd : width < depthBound)
-    (G : ℕ → ℝ → SmoothRiemannianMetric I3 L.space.M)
+    (G : ℕ → ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M)
     (hG : ∀ K : Set L.space.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set L.space.M, IsOpen U ∧ K ⊆ U ∧
         U ⊆ (L.maps.partialDiffeomorph i).source ∧
-        ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I3 x,
+        ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace ThreeSpaceModel x,
           (G i t).inner x v w = ((X.term (L.subseq i)).S.base.metric t).inner
             (L.maps.partialDiffeomorph i x)
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph i) x v)
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph i) x w))
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph i) x v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph i) x w))
     (K : Set L.space.M) (hK : IsCompact K) (p : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ q ≤ p, ∀ t ∈ Icc (-width) 0,
       ∀ x ∈ K, metricCovDerivNorm q (G i t) L.space.metric x ≤ C := by

@@ -23,7 +23,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
-    {P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval}
+    {P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval}
     {alpha : ℝ} {y : P.M}
     (nk : StrongNeck P.S (neckModelTolerance alpha) y 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
@@ -34,16 +34,16 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     (hUR : (U : Set P.M) ⊆ riemannianClosedBallOf (P.S.base.metric 0) P.basepoint R) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (delta kappa : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t), delta ≤ delta₀ →
         IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         ∀ hmodel : W.model = P,
           ∃ nk' : StrongNeck S (2 * alpha) (W.embedding (hmodel.symm ▸ y)) t,
             nk'.map = (hmodel.symm ▸ nk.map).trans W.embedding := by
-  haveI : IsManifold I3 1 P.M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold I3 2 P.M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold ThreeSpaceModel 1 P.M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold ThreeSpaceModel 2 P.M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨eta, beta, heta, hbeta, htransport⟩ :=
     nk.exists_rescaled_transport_tolerances_of_ancient P.isSolution ha hsmall U hUc hK hKU houter
   let n := ⌈(2 * alpha)⁻¹⌉₊
@@ -70,10 +70,10 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   refine ⟨delta₀, hd0, ?_⟩
   intro M _ _ _ _ _ D S delta kappa x t W hd hS hreg hmodel
   subst P
-  haveI : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold I3 2 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold I3 1 W.model.M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold I3 2 W.model.M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold ThreeSpaceModel 2 M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold ThreeSpaceModel 1 W.model.M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold ThreeSpaceModel 2 W.model.M := IsManifold.of_le (n := ∞) (by decide)
   have hd4 : delta ≤ 1 / 4 := hd.trans (min_le_left _ _)
   have hdrest := hd.trans (min_le_right _ _)
   have hdalpha : delta ≤ 2 * alpha := hdrest.trans (min_le_left _ _)
@@ -202,22 +202,22 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   exact ⟨nk', hnk⟩
 
 theorem StrongNeck.exists_windowed_transport_tolerance
-    {P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval}
+    {P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval}
     [PreconnectedSpace P.M]
     {alpha : ℝ} {y : P.M}
     (nk : StrongNeck P.S (neckModelTolerance alpha) y 0)
     (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (delta kappa : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t), delta ≤ delta₀ →
         IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         ∀ hmodel : W.model = P,
           ∃ nk' : StrongNeck S (2 * alpha) (W.embedding (hmodel.symm ▸ y)) t,
             nk'.map = (hmodel.symm ▸ nk.map).trans W.embedding := by
-  let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional I3
+  let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional ThreeSpaceModel
   let _ : RegularSpace P.M := inferInstance
   let _ : PseudoMetricSpace P.M := (P.S.base.metric 0).toPseudoMetricSpace
   have hba : neckModelTolerance alpha < alpha :=

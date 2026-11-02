@@ -49,45 +49,45 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-abbrev CGPMarkerIndex (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
+abbrev RetainedMarkerIndex (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
     Type :=
   L.circle.finite_centres.toFinset ⊕ L.slim.finite_centres.toFinset ⊕
     L.edge.finite_centres.toFinset
 
 def cgpMarkerTag (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) :
-    CGPMarkerIndex L → CGPTag L Z
+    RetainedMarkerIndex L → GlobalBlockIndex L Z
   | .inl j => .inl j
   | .inr (.inl j) => .inr (.inl j)
   | .inr (.inr j) => .inr (.inr (.inl j))
 
 def cgpMarkerCentre (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
-    CGPMarkerIndex L → X
+    RetainedMarkerIndex L → X
   | .inl j => j.1
   | .inr (.inl j) => j.1
   | .inr (.inr j) => j.1
 
 def cgpMarkerDomain (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
-    CGPMarkerIndex L → ℝ
+    RetainedMarkerIndex L → ℝ
   | .inl _ => 200
   | .inr (.inl _) => 1000000 * Δ
   | .inr (.inr _) => 100 * Δ
 
 def cgpMarkerCore (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
-    CGPMarkerIndex L → Set X
+    RetainedMarkerIndex L → Set X
   | .inl j => ball j.1 (2 * ρ j.1)
   | .inr (.inl j) => ball j.1 (2 * (Δ * ρ j.1))
   | .inr (.inr j) => ball j.1 (3 * Δ * ρ j.1)
 
 def cgpMarkerCutoff (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
-    CGPMarkerIndex L → X → ℝ
+    RetainedMarkerIndex L → X → ℝ
   | .inl j => L.circle.cutoff j
   | .inr (.inl j) => L.slim.cutoff j
   | .inr (.inr j) => L.edge.cutoff j
 
 def cgpMarker (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
-    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : CGPMarkerIndex L)
-    (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) : ℝ :=
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : RetainedMarkerIndex L)
+    (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : ℝ :=
   (y (cgpMarkerTag L Z i)).snd
 
 def cgpRetainedCloud (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) :
@@ -96,13 +96,13 @@ def cgpRetainedCloud (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc
 
 theorem lipschitzWith_cgpMarker
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
-    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : CGPMarkerIndex L) :
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : RetainedMarkerIndex L) :
     LipschitzWith 1 (cgpMarker L Z i) :=
   lipschitzWith_blockSnd (cgpMarkerTag L Z i)
 
 theorem cgpMarkerCutoff_ne_zero
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
-    (i : CGPMarkerIndex L) (p : X) (hp : cgpMarkerCutoff L i p ≠ 0) :
+    (i : RetainedMarkerIndex L) (p : X) (hp : cgpMarkerCutoff L i p ≠ 0) :
     p ∈ ball (cgpMarkerCentre L i) (cgpMarkerDomain L i * ρ (cgpMarkerCentre L i)) := by
   rcases i with j | j | j
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -124,7 +124,7 @@ theorem cgpMarkerCutoff_ne_zero
 theorem cgpMarker_globalMap
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ)
-    (i : CGPMarkerIndex L) (p : X) :
+    (i : RetainedMarkerIndex L) (p : X) :
     cgpMarker L Z i (cgpGlobalMap L Z p) = ρ (cgpMarkerCentre L i) *
       (Subtype.val : ball (cgpMarkerCentre L i)
         (cgpMarkerDomain L i * ρ (cgpMarkerCentre L i)) → X).extend
@@ -134,7 +134,7 @@ theorem cgpMarker_globalMap
 
 theorem cgpMarkerCutoff_core
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
-    (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (i : CGPMarkerIndex L) {p : X}
+    (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (i : RetainedMarkerIndex L) {p : X}
     (hp : p ∈ cgpMarkerCore L i) : cgpMarkerCutoff L i p = 1 := by
   rcases i with j | j | j
   · exact L.circle.plateau j.1 ((Set.Finite.mem_toFinset _).mp j.2) p hp
@@ -146,7 +146,7 @@ theorem cgpMarkerCutoff_core
 
 theorem cgpMarkerCore_subset
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 1 ≤ Δ)
-    (i : CGPMarkerIndex L) :
+    (i : RetainedMarkerIndex L) :
     cgpMarkerCore L i ⊆
       ball (cgpMarkerCentre L i) (cgpMarkerDomain L i * ρ (cgpMarkerCentre L i)) := by
   rcases i with j | j | j <;> refine _root_.Metric.ball_subset_ball ?_
@@ -188,7 +188,7 @@ theorem retained_cloud_marker_radius_bounds (L : LocalChartFamily X g hmetric ρ
   have hsmall' : ((Real.toNNReal Λ : NNReal) : ℝ) * (1000000 * Δ) ≤ 1 / 4 := by
     rw [Real.coe_toNNReal _ hΛ]
     exact hsmall
-  obtain ⟨hs, hf, -⟩ := original_packet_marker_scale_binding (cgpGlobalMap L Z) ρ
+  obtain ⟨hs, hf, -⟩ := retained_marker_scale_binding (cgpGlobalMap L Z) ρ
     L.lipschitz_scale (cgpMarkerCentre L) (cgpMarkerDomain L) Δ hΔ hD hsmall'
     (fun i => hρ _) (fun i z => cgpMarkerCutoff L i z.1) (cgpMarker L Z)
     (cgpMarker_globalMap L Z hΔ0) (cgpMarkerCore L) (cgpMarkerCore_subset L hΔ)
@@ -207,7 +207,7 @@ theorem retained_cloud_radius_comparison (L : LocalChartFamily X g hmetric ρ h�
     (∀ p ∈ cgpRetainedCloud L, ∀ q ∈ cgpRetainedCloud L,
       dist (cgpGlobalMap L Z p) (cgpGlobalMap L Z q) ≤ L' * max (sg * ρ p) (sg * ρ q) →
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p) ∧
-    (∀ select : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X,
+    (∀ select : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X,
       (∀ x ∈ cgpGlobalMap L Z '' cgpRetainedCloud L,
         select x ∈ cgpRetainedCloud L ∧ cgpGlobalMap L Z (select x) = x) →
       ∀ x ∈ cgpGlobalMap L Z '' cgpRetainedCloud L, ∀ y ∈ cgpGlobalMap L Z '' cgpRetainedCloud L,
@@ -235,7 +235,7 @@ theorem retained_cloud_radius_comparison (L : LocalChartFamily X g hmetric ρ h�
     (cgpRetainedCloud L) (fun p hp => hp) hsg hL' hLsg
   have hscale : ∀ p q : X, |ρ p - ρ q| ≤ dist (cgpGlobalMap L Z p) (cgpGlobalMap L Z q) := by
     intro p q
-    have h := (lipschitzWith_blockSnd (V := fun _ : CGPTag L Z => ℝ²)
+    have h := (lipschitzWith_blockSnd (V := fun _ : GlobalBlockIndex L Z => ℝ²)
       (cgpScaleTag L Z)).dist_le_mul (cgpGlobalMap L Z p) (cgpGlobalMap L Z q)
     rw [NNReal.coe_one, one_mul, Real.dist_eq, cgpGlobalMap_scale, cgpGlobalMap_scale] at h
     exact h

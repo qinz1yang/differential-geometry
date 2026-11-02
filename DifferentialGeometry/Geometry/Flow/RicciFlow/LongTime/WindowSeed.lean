@@ -757,7 +757,7 @@ end FirstFailure
 
 section GuardForm
 
-theorem pickedCenterWindowSeed_guardKX {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem pickedCenterWindowSeed_of_scalar_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') (K : RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier} {r : ℝ}

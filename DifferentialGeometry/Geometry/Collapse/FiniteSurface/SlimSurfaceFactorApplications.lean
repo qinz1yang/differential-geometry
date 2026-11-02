@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorProducer
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart

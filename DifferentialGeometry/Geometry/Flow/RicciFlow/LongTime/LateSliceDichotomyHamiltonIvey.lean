@@ -19,7 +19,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hsliceR_lateHI_core
+theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -292,7 +292,7 @@ theorem ObservedHistory.hsliceR_lateHI_core
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-theorem ObservedHistory.hsliceRC_lateHI_of_slice_data
+theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_of_uniform_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -436,7 +436,7 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
-    Topology.ObservedHistory.hsliceR_lateHI_core hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF
+    Topology.ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF
       hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT
       has pT
       seedTrace L hL hwin ρV hρV A Dd hA hDd
@@ -450,7 +450,7 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data
   rw [sub_eq_add_neg, ← neg_div]
   linarith
 
-theorem ObservedHistory.hsliceR_lateHI_of_slice_data
+theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_of_eventual_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -587,7 +587,7 @@ theorem ObservedHistory.hsliceR_lateHI_of_slice_data
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
-    Topology.ObservedHistory.hsliceR_lateHI_core hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF
+    Topology.ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF
       hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT
       has pT
       seedTrace L hL hwin ρV hρV A Dd hA hDd

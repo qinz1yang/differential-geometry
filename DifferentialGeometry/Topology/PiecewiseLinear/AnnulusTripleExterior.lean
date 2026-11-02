@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem exists_exterior_pair_of_annuli (h267 : Moise267) (M : Fin 3 → Set E3)
+theorem exists_exterior_pair_of_annuli (h267 : UnboundedComplementFrontierOfThreeSurfaces) (M : Fin 3 → Set E3)
     {J₀ J₁ : Set E3} (hM : ∀ i, IsPLAnnulusWithEnds (M i) J₀ J₁)
     (hmeet : ∀ i j, i ≠ j → M i ∩ M j = J₀ ∪ J₁) :
     ∃ x, x ∉ ⋃ i, M i ∧ ¬ Bornology.IsBounded (connectedComponentIn (⋃ i, M i)ᶜ x) ∧
@@ -47,7 +47,7 @@ theorem exists_exterior_pair_of_annuli (h267 : Moise267) (M : Fin 3 → Set E3)
 
 theorem IsPLAnnulusWithEnds.exists_exterior_complementary_annulus
     {C B₀ B₁ J₀ J₁ : Set E3} (hC : IsPLAnnulusWithEnds C J₀ J₁)
-    (h267 : Moise267) (hB₀ : IsPLAnnulusWithEnds B₀ J₀ J₁)
+    (h267 : UnboundedComplementFrontierOfThreeSurfaces) (hB₀ : IsPLAnnulusWithEnds B₀ J₀ J₁)
     (hB₁ : IsPLAnnulusWithEnds B₁ J₀ J₁)
     (hC₀ : C ∩ B₀ = J₀ ∪ J₁) (hC₁ : C ∩ B₁ = J₀ ∪ J₁)
     (h₀₁ : B₀ ∩ B₁ = J₀ ∪ J₁) :

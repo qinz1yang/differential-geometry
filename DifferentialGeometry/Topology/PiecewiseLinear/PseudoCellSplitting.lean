@@ -35,7 +35,7 @@ end Leaves
 section Assemblies
 
 open Classical in
-theorem moise322_of_moise307 (h307 : Moise307) : Moise322 := by
+theorem moise322_of_moise307 (h307 : NestedSolidToriContainCylindricalSolidTorus) : PseudoCellSplitsDualCells := by
   intro K N C D Dbd h N' ht u hu v hv huv he W hW hWint hWsub hWfr hWK
   set P' : E3 := h (({u, v} : Finset E3).centroid ℝ id) with hP'
   have hcard : ({u, v} : Finset E3).card = 2 := Finset.card_pair huv
@@ -142,7 +142,7 @@ theorem moise322_of_moise307 (h307 : Moise307) : Moise322 := by
   exact ⟨_, _, _, U₁, U₂, hE, rfl, hUW, hsepU, hEK, hU₁, hU₂, hc₁, hc₂, hd, hcover, hpre,
     hf₁, hf₂, hF₁, hF₂⟩
 
-theorem moise321_of_moise307 (h307 : Moise307) : Moise321 := by
+theorem moise321_of_moise307 (h307 : NestedSolidToriContainCylindricalSolidTorus) : PseudoCellSeparatesDualCells := by
   intro K N C D Dbd h N' ht u hu v hv huv he W hW hWint hWsub hWfr hWK
   obtain ⟨Ec, Eint, Ebd, -, -, hpc, hbd, hsub, hsep, hK, -⟩ :=
     moise322_of_moise307 h307 K N C D Dbd h N' ht u hu v hv huv he W hW hWint hWsub
@@ -150,7 +150,7 @@ theorem moise321_of_moise307 (h307 : Moise307) : Moise321 := by
   exact ⟨Ec, Eint, Ebd, hpc, hbd, hsub, hsep, hK⟩
 
 open Classical in
-theorem moise323_of_moise307 (h307 : Moise307) : Moise323 := by
+theorem moise323_of_moise307 (h307 : NestedSolidToriContainCylindricalSolidTorus) : TubeHandleDecompositionRefinement := by
   intro K N C D Dbd h N' ht V hV
   obtain ⟨W, hW⟩ := exists_edgeCollarFamily ht V hV
   have hall : ∀ e : Finset E3, ∃ Ec Eint Ebd : Set E3, e ∈ K.faces → e.card = 2 →
@@ -236,7 +236,7 @@ theorem moise323_of_moise307 (h307 : Moise307) : Moise323 := by
     obtain ⟨-, -, -, -, hVe, -⟩ := hW e he₁ he₂
     exact (hVe v he₃).2
 
-theorem moise324 : Moise324 := by
+theorem moise324 : PseudoCellLocalDisk := by
   intro Ec Eint Ebd P hE δ hδ
   obtain ⟨Bl, Dc, Dcint, hBl, hBδ, hPB, hDc, hDcE, hDcδ, hPDc, hBE, hgp⟩ :=
     exists_generalPosition_ball_pseudoCell hE hδ
@@ -245,13 +245,13 @@ theorem moise324 : Moise324 := by
       Metric.isOpen_ball hBδ hDcδ
   exact ⟨Δ, Δbd, r, hr, hΔbd, hΔδ, hΔE, DJ, DJint, hDJ, hDJE, hDJbd, hPDJ⟩
 
-theorem moise322 : Moise322 :=
+theorem moise322 : PseudoCellSplitsDualCells :=
   moise322_of_moise307 moise307
 
-theorem moise321 : Moise321 :=
+theorem moise321 : PseudoCellSeparatesDualCells :=
   moise321_of_moise307 moise307
 
-theorem moise323 : Moise323 :=
+theorem moise323 : TubeHandleDecompositionRefinement :=
   moise323_of_moise307 moise307
 
 end Assemblies

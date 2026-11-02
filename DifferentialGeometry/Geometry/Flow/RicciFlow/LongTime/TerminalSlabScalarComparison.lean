@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.sliceBCBD_body_theta_ev_alignedG
+theorem ObservedHistory.incomingBall_scalarComparison_of_parabolicNoncollapsing_noCapWindow_terminalSlab
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount)
@@ -190,7 +190,7 @@ theorem ObservedHistory.sliceBCBD_body_theta_ev_alignedG
       y R hRpos hR1 Tn aSeed haT hsT has pT seedTrace L hL hgood hr hsmall hclock a₀ ha₀
     hpin hRa recordsK hcanK hacc hrad hT₀ T₀X hT₀X hOldX hdσ
   obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq hvolK
-  have hnc := Topology.ObservedHistory.hnc_window_sameStageGF (Ctime' := Ctime') hCg0' htl htK G hG σ hσ
+  have hnc := Topology.ObservedHistory.noncollapsed_on_window_of_same_stage (Ctime' := Ctime') hCg0' htl htK G hG σ hσ
     y yG hyG R hRpos hRn hκd ρnc
     (fun D T hD hT => (hkappa D T hD hT).mono fun _ hn x hx v hvt hvT _ _ => hn x hx v hvt hvT)
   have hρ : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop :=
@@ -198,9 +198,9 @@ theorem ObservedHistory.sliceBCBD_body_theta_ev_alignedG
   have hW := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.hW_Cg (fun n => (htl n).trans (htK n)) hG htl σ hσ y yG hyG R
       hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
-  have hgrad := hgradGF_of_selection_sameSlab_Cg hC20 htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
+  have hgrad := scalarDifferential_abs_le_of_sameSlab_selection hC20 htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistWG
-  have hder := hderSelGF_of_selection_sameSlab_Cg htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
+  have hder := scalar_derivWithin_abs_le_of_sameSlab_selection htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistWG
   have hR0 : ∀ n, 0 < (G n).flow.scalar (t n) (yG n) :=
     fun n => (hRn n) ▸ hRpos n
@@ -212,13 +212,13 @@ theorem ObservedHistory.sliceBCBD_body_theta_ev_alignedG
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := G)
     (s := fun n => (K n).horizon) (y := yG) (ρ := ρnc) hεcone hκd hphi hθ₀
-    (fun n => (K n).prefixAt_time_last _) (fun n => by rw [hG n]; exact (K n).final_initial ((htl
+    (fun n => (K n).prefixAt_time_last _) (fun n => by rw [hG n]; exact (K n).horizon_slab_initial_metric ((htl
         n).trans (htK n))) hcan hpar
     (fun _ => le_rfl) hpinch htl htK hnot' hT₀' hRt hRlimG hR0 (Cq := Cg)
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-theorem ObservedHistory.sliceBCBD_body_sep_alignedG
+theorem ObservedHistory.incomingBall_scalarComparison_of_parabolicNoncollapsing_noCapWindow_and_separation_terminalSlab
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount)
@@ -360,7 +360,7 @@ theorem ObservedHistory.sliceBCBD_body_sep_alignedG
     have hC := hc i hi hl A b h3
     have hP := hsep4 n i hi b hl h3
     linarith
-  exact sliceBCBD_body_theta_ev_alignedG (hεcone := hεcone) (hC20 := hC20)
+  exact incomingBall_scalarComparison_of_parabolicNoncollapsing_noCapWindow_terminalSlab (hεcone := hεcone) (hC20 := hC20)
     (hphi := hphi) (hθ₀ := hθ₀) (htl := htl) (htK := htK) (G := G) (hG := hG) (hcanK := hcanK) (hacc
         := hacc)
     (hrad := fun n => le_trans (by linarith) (hrad2 n)) (hord := hord) (hpinchK0 := hpinchK0)
@@ -376,7 +376,7 @@ theorem ObservedHistory.sliceBCBD_body_sep_alignedG
 
 namespace ObservedHistory
 
-theorem sliceBCBD_body_sep_alignedG_ev
+theorem incomingBall_scalarComparison_of_parabolicNoncollapsing_noCapWindow_and_separation_terminalSlab_eventually
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount)
@@ -510,7 +510,7 @@ theorem sliceBCBD_body_sep_alignedG_ev
     rw [hρinv]
     exact max_eq_right ((hcast0 m).trans (le_max_left _ _))
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := sliceBCBD_body_sep_alignedG
+  obtain ⟨Q, hQ, hev⟩ := incomingBall_scalarComparison_of_parabolicNoncollapsing_noCapWindow_and_separation_terminalSlab
     (K := fun m => K (m + N)) (t := fun m => t (m + N))
     (T₀ := fun m => T₀ (m + N)) (p := fun m => p (m + N))
     (recordsK := fun m => recordsK (m + N)) (yG := fun m => yG (m + N))

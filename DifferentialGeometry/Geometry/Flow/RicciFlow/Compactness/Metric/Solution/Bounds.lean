@@ -92,17 +92,17 @@ structure SolutionZeroOrderMetricBounds
     (K : Set M) (beta psiT : Real)
     (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
     (gRef : SmoothRiemannianMetric I M) where
-  U0 : Set M
-  subset_domain : K ⊆ U0
-  B0 : Real -> Real
-  uniform_equivalence : MetricUniformEquivalentOnWindow (I := I) U0 beta psiT gRef gSeq B0
+  uniformDomain : Set M
+  subset_domain : K ⊆ uniformDomain
+  metricEquivalenceBound : Real -> Real
+  uniform_equivalence : MetricUniformEquivalentOnWindow (I := I) uniformDomain beta psiT gRef gSeq metricEquivalenceBound
   Bmax0 : Real
   one_le_equivalenceBound : 1 <= Bmax0
-  equivalence_le_bound : forall t, t ∈ Set.Icc beta psiT -> B0 t <= Bmax0
+  equivalence_le_bound : forall t, t ∈ Set.Icc beta psiT -> metricEquivalenceBound t <= Bmax0
   KShi0 : Real
   curvatureBound_nonneg : 0 <= KShi0
   ricci_bound : forall i : Nat, forall t : Real, t ∈ Set.Icc beta psiT -> forall x : M,
-    x ∈ U0 ->
+    x ∈ uniformDomain ->
       Real.sqrt
         (Tensor0SBundle.normSq0S (I := I) (gSeq i t) x 2
           (ricCovTower (I := I) (gSeq i t) (gSeq i t) 0 x)) <= KShi0
@@ -418,7 +418,7 @@ theorem metricWindowSubsequence_of_solution
     MetricWindowSubsequence (E := E) (H := H) (I := I) (M := M) K beta psiT p gSeq gRef := by
   classical
   obtain ⟨e, he, hdense⟩ := denseIccSeq hbeta
-  have h0 := hgLip0Solution (I := I) H0.subset_domain H0.B0 H0.uniform_equivalence H0.Bmax0 H0.one_le_equivalenceBound
+  have h0 := hgLip0Solution (I := I) H0.subset_domain H0.metricEquivalenceBound H0.uniform_equivalence H0.Bmax0 H0.one_le_equivalenceBound
     H0.equivalence_le_bound H0.KShi0 H0.curvatureBound_nonneg H0.ricci_bound D S hS hmet hreg
   obtain ⟨L, hL, hgLip⟩ :=
     hgLipFinSolution (I := I) hK hS hmet hreg hswap h0 Hlip

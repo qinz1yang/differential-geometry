@@ -133,8 +133,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem LocalPacketsOnB.limit_inputs
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem LocalChartFamilyWithEdgeFamilyOn.limit_inputs
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {Y : Type} (E : X → Y) (π₂ : Y → Y) (u v : X → Y → ℝ) {c₃ : ℝ}
     (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hc₃ : c₃ ≤ 1 / 1000) {i : X} (hi : i ∈ F.edgeB.centres) {q : X}
@@ -182,7 +182,7 @@ section Carrier
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem LocalPacketsOnBFRZ.isClosed_edgePiece {Δ : ℝ} (hΔ : 2 ≤ Δ) :
+theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.isClosed_edgePiece {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -203,7 +203,7 @@ theorem LocalPacketsOnBFRZ.isClosed_edgePiece {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∀ (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3),
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]
-      (F : LocalPacketsOnBFRZ (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+      (F : BoundaryLocalChartFamilyWithZeroSublevelTypes (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
         (fun x => ρ x) (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
         {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
@@ -235,7 +235,7 @@ theorem LocalPacketsOnBFRZ.isClosed_edgePiece {Δ : ℝ} (hΔ : 2 ≤ Δ) :
       P = ⋃ i ∈ F.edgeB.centres, M₂ ∩ Vh ∩ {x | v i (π₂ (E x)) = ρ i} ∩
           {x | |u i (π₂ (E x))| ≤ 4 * Δ * ρ i} ∧
         IsClosed P ∧ (IsCompact M₂ → IsCompact P) := by
-  obtain ⟨σ, hσ, hσ1, η, hη, hR⟩ := Collapse.LocalPacketsOnBFRZ.strict_replacement hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, hR⟩ := Collapse.BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro W _ g ĝ hle ρ hρ n hbcp Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz c₃
     hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hc₃ hσL hbη h3b hbH hLΛ hμΔ oM
@@ -246,7 +246,7 @@ theorem LocalPacketsOnBFRZ.isClosed_edgePiece {Δ : ℝ} (hΔ : 2 ≤ Δ) :
   have hre : ∀ x ∈ M₂, x ∈ Vh → ∀ i ∈ F.edgeB.centres, v i (π₂ (E x)) = ρ i →
       |u i (π₂ (E x))| ≤ 4 * Δ * ρ i → x ∈ P := by
     intro x hx hxV i hi hmi hwi
-    obtain ⟨-, -, hball, hηi⟩ := F.toLocalPacketsOnB.limit_inputs E π₂ u v hΔ hΛ hlam
+    obtain ⟨-, -, hball, hηi⟩ := F.toLocalChartFamilyWithEdgeFamilyOn.limit_inputs E π₂ u v hΔ hΛ hlam
       (by linarith) (by linarith) hc₃ hi (hERRu i hi x) (hERRv i hi x) (hAM0 i hi x) hmi hwi
     have ht := hEZ x hxV i hi hmi hwi
     obtain ⟨h35, hZ, hS⟩ := hM₂ x hx

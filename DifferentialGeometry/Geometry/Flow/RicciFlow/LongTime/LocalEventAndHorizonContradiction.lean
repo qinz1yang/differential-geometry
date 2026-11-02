@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-theorem false_of_jointPrefix_eventRerun8_loc_P6KT2c_CH2 :
+theorem false_of_joint_prefix_event_and_local_canonical_cutoff_supply_with_witness_ceilings :
     NotKKernelDecT.{u} →
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
     (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -298,7 +298,7 @@ theorem false_of_jointPrefix_eventRerun8_loc_P6KT2c_CH2 :
       _) (LongTime.p6CoarseC_le_p6Coarse _) (Real.toNNReal_le_toNNReal (LongTime.p6CoarseC_le_p6Coarse
         _)) hC2'
 
-theorem false_of_jointPrefix_finalRerun8_loc_P6KT2c_CH2
+theorem false_of_joint_prefix_terminal_slab_and_local_canonical_cutoff_supply_with_witness_ceilings
     (hkerF8 : KernelDecT.{u}) {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})

@@ -902,7 +902,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_seedVol :
             (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (η₁ := LongTime.p6FineEta ε)
             (C1₁ := cb) (C2₁ := cb) (kk := kk) hP5L hδq hε (LongTime.p6FineEta_pos hε)
             (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-            (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hcb1 hcb1 hC1f hC2f hm hm' hC1d hC2d
+            (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hcb1 hcb1 hC1f hC2f hm hm' hC1d hC2d
           exact (hB ε hε hsmall hεW hεA hεX hεN hεcone).2 hC1 hC2 hCt (P := P) (g := g)
             (F := F) (q := q) (C1f := C1f) (C2f := C2f) (m := m) (kk := kk) Ctime₀ T₀ Qt
             (cb := cb) hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL hcenE hfootE hE

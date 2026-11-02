@@ -5,9 +5,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixHgeom
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCrossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockDataBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaConsumer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNodeSupply
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFreshObligation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaPre841ThreeFineCap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoncollapsingDataFineCap
 import DifferentialGeometry.Analysis.Calculus.AdapterTrunc
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceDistortionTerminal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
@@ -60,11 +60,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixDecomposition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadiusAntitone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Wire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WideAt
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialClosenessTimeJets
@@ -73,7 +73,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NoncollapsedGeometricObservationPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.RegularMinimizerBallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylNK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylinderComparison
 import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ScalarBoundsAtDistanceWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
@@ -102,7 +102,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq)
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_lateHI_prefix_full_dec {η₁ : ℝ}
+theorem false_of_selection_event_slab_late_hamilton_ivey_prefix_full_decoupled {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -371,7 +371,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_full_dec {η₁ : ℝ}
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => (hys n).trans (hyG n).symm
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full
+  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_forall_depthExtendable_of_no_cap_window
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI
@@ -419,7 +419,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_full_dec {η₁ : ℝ}
     (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m))
     ⟨ψ', hψ', hev⟩
 
-theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec {η₁ : ℝ}
+theorem false_of_selection_event_slab_late_hamilton_ivey_closed_rings_without_separation_decoupled {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -667,7 +667,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec {η₁ : ℝ}
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i hi => ((K n).toHistory.event i).incoming.derivativeBoundBefore_mono
         (le_min le_rfl (hpreT n i hi)) (hslabT' n i))
-  have hHI' := fun n => (K n).hHI_prefixAt (j n).castSucc (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (j n).castSucc (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (j n).castSucc (recordsK n) (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (j n).castSucc).eventCount),
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
@@ -698,7 +698,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec {η₁ : ℝ}
   have hrX : (0 : ℝ) < 1 / 100 := by norm_num
   have hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
       InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ n + τ) x :=
-    fun n τ x => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n)
+    fun n τ x => (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n)
       (ObservedHistory.hiActive_of_records (K n).toHistory (recordsF n) (ha₀ n) (hHI n)) τ x
   let recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (p n) := fun n =>
@@ -743,7 +743,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec {η₁ : ℝ}
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmE hacc hmX hsepE
     hfinE
   have hctrl' := hctrl r₀ hr₀ le_rfl
-  exact false_of_selection_eventSlab_lateHI_prefix_full_dec hη hε hεW hεX hεN hC1 hC2 hCt
+  exact false_of_selection_event_slab_late_hamilton_ivey_prefix_full_decoupled hη hε hεW hεX hεN hC1 hC2 hCt
     hphi hjt htj
     (records := fun n => (K n).prefixLateRecords (j n).castSucc (recordsK n))
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) hHI' hcan hδF' hqcan hpar
@@ -762,7 +762,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec {η₁ : ℝ}
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmE hacc hmX hsepE
     hfinE hsel
 
-theorem false_of_selection_eventSlab_lateHI_closed_noJ10_dec
+theorem false_of_selection_event_slab_late_hamilton_ivey_closed_without_separation_decoupled
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -1061,14 +1061,14 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_dec
   have hanchor0 := hanchor0_eventSlab_local hWBloc hεcone hC20 hphi hjt htj hcan hpar hθcap
     hpinch hnot' hT₀' hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT has pT
     seedTrace L hL hCg hgood hwin hdistW hslabsLoc
-  exact false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec
+  exact false_of_selection_event_slab_late_hamilton_ivey_closed_rings_without_separation_decoupled
     hη hε hεW hεX hεN hC1 hC2 hCt hC2' hphi hjt htj recordsF hHI hcanK hδF hacc hrad hord hscaleK
     hbirthA
     hpinchK0 hslabK hnotK Kh hKh σ y R hσ hyG hRn hRpos hRlt hκd hvolK haP hpinL hT₀ Tn aSeed haT
     hsT has hTnK pT seedTrace L hL Cg hgood hwin hdistC hanchor0 hbcadC hclock hsmall hhalf ha₀
     hRa hsepX hfinX hsel
 
-theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_dec
+theorem false_of_selected_event_interior_late_hamilton_ivey_conditional_kappa_only_no_cap_window_without_separation_decoupled
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -1460,7 +1460,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_dec
   obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := hev
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
     fun n => (hRdef n).trans (hsc n)
-  exact false_of_selection_eventSlab_lateHI_closed_noJ10_dec
+  exact false_of_selection_event_slab_late_hamilton_ivey_closed_without_separation_decoupled
     hWBloc hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2' hphi (K := K) (t := fun n => (σ n : ℝ)) hjt
     htj (recordsK := recordsK)
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK

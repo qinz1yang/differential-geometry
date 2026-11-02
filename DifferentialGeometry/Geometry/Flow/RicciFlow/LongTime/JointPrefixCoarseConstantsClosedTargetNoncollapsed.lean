@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSegmentExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKernelEventContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalTimeControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixCanonicalWitnessResidual
@@ -947,7 +947,7 @@ theorem exists_joint_prefix_coarse_constants_closed_target_noncollapsed :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  have hres := false_of_jointPrefix_eventRerun8_loc_KC_CH2.{u}
+  have hres := false_of_joint_prefix_and_local_kernel_event_with_refined_ceiling.{u}
   have hkf := not_finalSegmentFailure.{u}
   let c₀ := hres.choose
   let h1 := hres.choose_spec
@@ -993,7 +993,7 @@ theorem exists_joint_prefix_coarse_constants_closed_target_noncollapsed :
   exact hrestP_of_slots_gate (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-      (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hL1 hL2)
+      (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))

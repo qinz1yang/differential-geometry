@@ -150,7 +150,7 @@ theorem seamSphereSmoothlyEmbedded_of_isEmpty_childCapBoundary
     ∀ b : E.ChildCapBoundary c, E.seamSphereSmoothlyEmbedded c b :=
   fun b => (IsEmpty.false b).elim
 
-theorem simplyConnectedSpace_childCarrier_of_univ_V_producer
+theorem simplyConnectedSpace_childCarrier_of_coreCapCover_V_eq_univ
     (h : ∀ c : ConnectedComponents Q.Carrier,
       SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
         ∃ d : E.ChildCarrierCoreCapCover c, d.V = univ)
@@ -168,17 +168,17 @@ def childCoreCapCover : Prop :=
           fun y : Sphere 2 => E.childSeamSphere c b y)) →
         Nonempty (E.ChildCarrierCoreCapCover c)
 
-theorem childCoreCapCoverProducer_of_seamCollarFrontier
+theorem childCoreCapCoverExists_of_childCoreCapCover_and_seamCollarFrontier
     (hfrontier : ∀ (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c),
       E.seamSphereSmoothlyEmbedded c b)
     (hassembly : E.childCoreCapCover) :
-    E.childCoreCapCoverProducer := by
+    E.childCoreCapCoverExists := by
   intro c hpar
   exact hassembly c hpar fun b =>
     E.nonempty_twoSidedCollar_of_seamSphereSmoothlyEmbedded c b (hfrontier c b)
 
-theorem childCoreCapCoverProducer_of_childCoreCapCover
-    (hassembly : E.childCoreCapCover) : E.childCoreCapCoverProducer := by
+theorem childCoreCapCoverExists_of_childCoreCapCover
+    (hassembly : E.childCoreCapCover) : E.childCoreCapCoverExists := by
   intro c hpar
   exact hassembly c hpar (E.nonempty_twoSidedCollar_childSeamSphere c)
 

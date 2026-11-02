@@ -16,40 +16,40 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surg
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem chain_dist_triangle (g : SmoothRiemannianMetric I3 M) {x y z : M}
+private theorem chain_dist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) {x y z : M}
     (hxy : riemannianEDistOf g x y ≠ ⊤) (hyz : riemannianEDistOf g y z ≠ ⊤) :
     metricDistance g x z ≤ metricDistance g x y + metricDistance g y z :=
   DifferentialGeometry.riemannianEDistOf_toReal_triangle g x y z hxy hyz
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem chain_dist_comm (g : SmoothRiemannianMetric I3 M) (x y : M) :
+private theorem chain_dist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
     metricDistance g x y = metricDistance g y x := by
   unfold metricDistance
   rw [DifferentialGeometry.riemannianEDistOf_comm]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem chain_edist_comm_ne_top (g : SmoothRiemannianMetric I3 M) {x y : M}
+private theorem chain_edist_comm_ne_top (g : SmoothRiemannianMetric ThreeSpaceModel M) {x y : M}
     (h : riemannianEDistOf g x y ≠ ⊤) : riemannianEDistOf g y x ≠ ⊤ := by
   rwa [DifferentialGeometry.riemannianEDistOf_comm]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem chain_edist_ne_top_trans (g : SmoothRiemannianMetric I3 M) {x y z : M}
+private theorem chain_edist_ne_top_trans (g : SmoothRiemannianMetric ThreeSpaceModel M) {x y z : M}
     (hxy : riemannianEDistOf g x y ≠ ⊤) (hyz : riemannianEDistOf g y z ≠ ⊤) :
     riemannianEDistOf g x z ≠ ⊤ :=
   ne_top_of_le_ne_top (ENNReal.add_ne_top.mpr ⟨hxy, hyz⟩)
     (DifferentialGeometry.riemannianEDistOf_triangle g x y z)
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem chain_dist_self (g : SmoothRiemannianMetric I3 M) (x : M) :
+private theorem chain_dist_self (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M) :
     metricDistance g x x = 0 := by
   unfold metricDistance
   rw [DifferentialGeometry.riemannianEDistOf_self, ENNReal.toReal_zero]
 
-private theorem exists_slice_point_on_minimizer {g : SmoothRiemannianMetric I3 M}
+private theorem exists_slice_point_on_minimizer {g : SmoothRiemannianMetric ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {p y : M} {S : Set M}
     (hfin : riemannianEDistOf g p y ≠ ⊤)
     (hsep : y ∉ connectedComponentIn Sᶜ p) :
@@ -90,7 +90,7 @@ private theorem exists_slice_point_on_minimizer {g : SmoothRiemannianMetric I3 M
     abs_of_nonpos (by linarith [hs.2])]
   ring
 
-theorem metricDistance_ge_of_separating_slices {g : SmoothRiemannianMetric I3 M}
+theorem metricDistance_ge_of_separating_slices {g : SmoothRiemannianMetric ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) (c : ℕ → M) (slice : ℕ → Set M) (e : ℕ → ℝ)
     {i m : ℕ} (him : i < m) (he : ∀ k, 0 ≤ e k)
     (hmem : ∀ k, i < k → k ≤ m → c k ∈ slice k)
@@ -150,7 +150,7 @@ theorem metricDistance_ge_of_separating_slices {g : SmoothRiemannianMetric I3 M}
   exact h
 
 omit [SigmaCompactSpace M] in
-theorem SpatialNeck.metricDistance_center_axial_bounds {g : SmoothRiemannianMetric I3 M}
+theorem SpatialNeck.metricDistance_center_axial_bounds {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) {L : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹) :
     riemannianEDistOf g x (nk.map (nk.center, L)) ≠ ⊤ ∧
       Real.sqrt (1 - eps) * L / Real.sqrt (metricScalarAt g x) ≤
@@ -216,7 +216,7 @@ private theorem necklace_angle_cosine {u v w δ : ℝ} (hu : 0 < u) (hv : 0 < v)
     mul_nonneg hδ0 (mul_nonneg (by linarith) (by linarith))
   nlinarith
 
-theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
+theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps L D : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹)
     (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, SpatialNeck g eps (c k)) {i₀ m : ℕ}
     (hi₀ : i₀ ≤ m) (hstep : ∀ k < m, c (k + 1) = (nk k).map ((nk k).center, L))
@@ -437,7 +437,7 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
       exact Real.arccos_nonneg _
 
 theorem exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) J} {eps L D t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps L D t : ℝ}
     (hg : RiemannianMetricComplete (S.base.metric t)) (hL : 0 < L) (hLeps : L < eps⁻¹)
     (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, StrongNeck S eps (c k) t) {i₀ m : ℕ}
     (hi₀ : i₀ ≤ m) (hstep : ∀ k < m, c (k + 1) = (nk k).map ((nk k).center, L))

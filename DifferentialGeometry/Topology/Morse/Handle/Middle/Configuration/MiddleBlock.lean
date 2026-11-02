@@ -115,7 +115,7 @@ theorem dimH_image_sardMap_lt (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     rintro w ⟨hw0, hland⟩
     have hw0' : w ≠ 0 := hw0
     have hland' : D.landing p hq ε c η w ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' :=
-      (D.chart p hp).image_lt_subset_image_ball (D.chart p hp).hRR'.le hland
+      (D.chart p hp).image_lt_subset_image_ball (D.chart p hp).normalFormRadius_lt_chartBallRadius.le hland
     have hsp : ContMDiffAt 𝓘(ℝ, Fin (D.chart q hq).k → ℝ) 𝓘(ℝ, Fin n → ℝ) ∞
         ((D.chart q hq).sphereParam ε) w :=
       contMDiffAt_iff_contDiffAt.2 ((D.chart q hq).contDiffAt_sphereParam ε hw0')
@@ -2159,7 +2159,7 @@ theorem sardAgree_twisted_of_ne (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       exact h2 (ModelField.support_twist_subset (D.chart p hp).hk hη hρ z
         (Function.mem_support.2 h3))
     · exact twistY_eq_zero_of_notMem hη hρ h1
-  have htwR : twistR η ρ < (D.chart p hp).R' := (twistR_lt_R hsupp).trans (D.chart p hp).hRR'
+  have htwR : twistR η ρ < (D.chart p hp).R' := (twistR_lt_R hsupp).trans (D.chart p hp).normalFormRadius_lt_chartBallRadius
   have hKmodc : IsCompact Kmod :=
     (isCompact_morseNorm_le _).of_isClosed_subset
       ((isClosed_le continuous_morseNorm continuous_const).inter
@@ -2354,7 +2354,7 @@ theorem sardAgree_twisted_of_ne (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have h1 : E.flow T x ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' :=
       hOball (hKO hland)
     have h2 : E.flow T x ∈ (D.chart p' hp').χ '' Metric.ball 0 (D.chart p' hp').R' :=
-      image_mono ((D.chart p' hp').lt_subset_ball (D.chart p' hp').hRR'.le) hend
+      image_mono ((D.chart p' hp').lt_subset_ball (D.chart p' hp').normalFormRadius_lt_chartBallRadius.le) hend
     exact (D.disjoint p' hp' p hp hp'p).notMem_of_mem_left h2 h1
   clear starD hKc hKO hOball S O hf hρ hsupp hfree hpa hqb hlev' hlevel hεη hp'p
   refine sardAgree_of_flow_agree D Dt hDtchart hp' hq hε hεR ?_ c c'
@@ -2733,7 +2733,7 @@ theorem isCancellingPair_of_isolated [DecidableEq M] {f : M → ℝ} {a b : ℝ}
     (fun r hr => min (D₁.chart r hr).R (2 * ρ)) (fun r hr => min (D₁.chart r hr).R' (3 * ρ))
     (fun r hr => D₁.rm r hr)
     (fun r hr => ⟨lt_min (D₁.chart r hr).hr₀R (by linarith only [hr₀₁ r hr, hρ]), min_le_left _ _⟩)
-    (fun r hr => ⟨lt_min ((min_le_left _ _).trans_lt (D₁.chart r hr).hRR')
+    (fun r hr => ⟨lt_min ((min_le_left _ _).trans_lt (D₁.chart r hr).normalFormRadius_lt_chartBallRadius)
       ((min_le_right _ _).trans_lt (by linarith only [hρ])), min_le_left _ _⟩)
     (fun r hr => ⟨(D₁.hrm r hr).1, le_rfl, le_min (D₁.hrm r hr).2 (by linarith only [hrm₁ρ r hr, hρ])⟩)
     (fun r hr => (image_mono (Metric.ball_subset_ball (min_le_left _ _))).trans (D₁.inStrip r hr))
@@ -2820,7 +2820,7 @@ theorem isCancellingPair_of_isolated [DecidableEq M] {f : M → ℝ} {a b : ℝ}
     (fun r hr => (D₂.chart r (hsub r hr)).R) (fun r hr => (D₂.chart r (hsub r hr)).R')
     (fun r hr => D₂.rm r (hsub r hr))
     (fun r hr => ⟨(D₂.chart r (hsub r hr)).hr₀R, le_rfl⟩)
-    (fun r hr => ⟨(D₂.chart r (hsub r hr)).hRR', le_rfl⟩)
+    (fun r hr => ⟨(D₂.chart r (hsub r hr)).normalFormRadius_lt_chartBallRadius, le_rfl⟩)
     (fun r hr => ⟨(D₂.hrm r (hsub r hr)).1, le_rfl, (D₂.hrm r (hsub r hr)).2⟩)
     (fun r hr => by
       have hR' : (D₂.chart r (hsub r hr)).R' ≤ σ := by

@@ -277,7 +277,7 @@ theorem false_of_eventSlab_without_canonicalTimeControl {η₁ : ℝ}
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i hi => ((K n).toHistory.event i).incoming.derivativeBoundBefore_mono
         (le_min le_rfl (hpreT n i hi)) (hslabT' n i))
-  have hHI' := fun n => (K n).hHI_prefixAt (j n).castSucc (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (j n).castSucc (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (j n).castSucc (recordsK n) (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (j n).castSucc).eventCount),
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
@@ -306,7 +306,7 @@ theorem false_of_eventSlab_without_canonicalTimeControl {η₁ : ℝ}
   have hrX : (0 : ℝ) < 1 / 100 := by norm_num
   have hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
       InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ n + τ) x :=
-    fun n τ x => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n)
+    fun n τ x => (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n)
       (ObservedHistory.hiActive_of_records (K n).toHistory (recordsF n) (ha₀ n) (hHI n)) τ x
   let recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (p n) := fun n =>
@@ -349,7 +349,7 @@ theorem false_of_eventSlab_without_canonicalTimeControl {η₁ : ℝ}
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE
     hfinE
   have hctrl' := hctrl r₀ hr₀ le_rfl
-  exact false_of_selection_eventSlab_lateHI_prefix_decomposition hη hε hεW hεX hεN hC1 hC2 hCt
+  exact false_of_selection_eventSlab_lateHamiltonIvey_prefix_decomposition hη hε hεW hεX hεN hC1 hC2 hCt
     hphi hjt htj
     (records := fun n => (K n).prefixLateRecords (j n).castSucc (recordsK n))
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) hHI' hcan hδF' hqcan hpar

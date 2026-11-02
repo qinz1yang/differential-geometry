@@ -290,7 +290,7 @@ theorem canonicalLateTimeCore_of_jointD_T :
   obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws_T.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
-  obtain ⟨epsW, hepsW, hB⟩ := (canonicalLateTimeCore_of_jointWN_T.{u} hkerJ)
+  obtain ⟨epsW, hepsW, hB⟩ := (canonicalLateTimeCore_of_truncatedJointWeakNoncollapsingExclusion.{u} hkerJ)
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩

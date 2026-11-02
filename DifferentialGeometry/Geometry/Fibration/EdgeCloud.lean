@@ -93,10 +93,10 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 theorem full_marker (hΔ : 0 < Δ) (j : L.edge.finite_centres.toFinset) {q : X}
-    (hq : cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpQ2Tags L Z) q) = ρ j.1) :
+    (hq : cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpEdgeProjectionTags L Z) q) = ρ j.1) :
     L.edge.cutoff j.1 q = 1 ∧ q ∈ ball j.1 (100 * Δ * ρ j.1) ∧
       |L.edge.coord j.1 q| ≤ 8 * Δ ∧ cgpHeight L q ≤ 8 * Δ := by
-  rw [cgpMarker_projMap L Z (edge_mem_cgpQ2Tags L Z j)] at hq
+  rw [cgpMarker_projMap L Z (edge_marker_mem_cgpEdgeProjectionTags L Z j)] at hq
   have hblk : cgpMarker L Z (.inr (.inr j)) (cgpGlobalMap L Z q) =
       ρ j.1 * L.edge.cutoff j.1 q := (cgpGlobalMap_edgeBlock L Z j q).2
   rw [hblk] at hq
@@ -107,13 +107,13 @@ theorem full_marker (hΔ : 0 < Δ) (j : L.edge.finite_centres.toFinset) {q : X}
 
 theorem exact_coordinate (j : L.edge.finite_centres.toFinset) {p q : X}
     (hcut : L.edge.cutoff j.1 p = 1)
-    (hpq : cgpProjMap L Z (cgpQ2Tags L Z) q = cgpProjMap L Z (cgpQ2Tags L Z) p) :
+    (hpq : cgpProjMap L Z (cgpEdgeProjectionTags L Z) q = cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) :
     L.edge.cutoff j.1 q = 1 ∧ L.edge.coord j.1 q = L.edge.coord j.1 p := by
   have hrj := hρ j.1
   have hblk : cgpGlobalMap L Z q (cgpEdgeBlockTag L Z j) =
       cgpGlobalMap L Z p (cgpEdgeBlockTag L Z j) := by
-    have h1 := cgpProjMap_apply_of_mem L Z (edge_mem_cgpQ2Tags L Z j) q
-    have h2 := cgpProjMap_apply_of_mem L Z (edge_mem_cgpQ2Tags L Z j) p
+    have h1 := cgpProjMap_apply_of_mem L Z (edge_marker_mem_cgpEdgeProjectionTags L Z j) q
+    have h2 := cgpProjMap_apply_of_mem L Z (edge_marker_mem_cgpEdgeProjectionTags L Z j) p
     rw [hpq] at h1
     exact h1.symm.trans h2
   obtain ⟨hfq, hsq⟩ := cgpGlobalMap_edgeBlock L Z j q

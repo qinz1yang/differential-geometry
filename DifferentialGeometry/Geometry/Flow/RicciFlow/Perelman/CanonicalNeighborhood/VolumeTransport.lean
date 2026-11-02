@@ -18,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance volumeTransportMeasurable : MeasurableSpace M := borel M
 private local instance volumeTransportBorel : BorelSpace M := ⟨rfl⟩
@@ -32,13 +32,13 @@ theorem MetricComparisonOn.inner_image_bounds
     [CompleteSpace E'] {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
     [T2Space N] [SigmaCompactSpace N]
-    {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {f : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g f U times order eps)
     {s : ℝ} (hs : s ∈ times) {y : N} (hy : y ∈ U) (v : TangentSpace J y) :
     (1 - eps) * (h s).inner y v v ≤
-        (g s).inner (f y) (mfderiv J I3 f y v) (mfderiv J I3 f y v) ∧
-      (g s).inner (f y) (mfderiv J I3 f y v) (mfderiv J I3 f y v) ≤
+        (g s).inner (f y) (mfderiv J ThreeSpaceModel f y v) (mfderiv J ThreeSpaceModel f y v) ∧
+      (g s).inner (f y) (mfderiv J ThreeSpaceModel f y v) (mfderiv J ThreeSpaceModel f y v) ≤
         (1 + eps) * (h s).inner y v v := by
   have hp := C.pullback_eq s y hy (fun _ => v)
   have he := C.equivalence s hs y hy v
@@ -54,37 +54,37 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [IsManifold J ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 omit [J.Boundaryless] [FiniteDimensional ℝ E'] [CompleteSpace E']
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   [IsManifold J ∞ P] [T2Space P] [SigmaCompactSpace P] in
 private theorem exists_opensDiffeo_of_subset_source
-    (F : PartialDiffeomorph J I3 P M ∞) {U : Set P} (hU : IsOpen U)
+    (F : PartialDiffeomorph J ThreeSpaceModel P M ∞) {U : Set P} (hU : IsOpen U)
     (hsrc : U ⊆ F.source) :
-    ∃ (V : Opens P) (W : Opens M) (Phi : Diffeomorph J I3 V W ∞),
+    ∃ (V : Opens P) (W : Opens M) (Phi : Diffeomorph J ThreeSpaceModel V W ∞),
       (V : Set P) = U ∧ (W : Set M) = (F : P → M) '' U ∧
       (∀ p : V, ((Phi p : W) : M) = (F : P → M) (p : P)) ∧
       (∀ (p : V) (v : TangentSpace J p),
-        mfderiv J I3 (Phi : V → W) p v = mfderiv J I3 (F : P → M) (p : P) v) :=
+        mfderiv J ThreeSpaceModel (Phi : V → W) p v = mfderiv J ThreeSpaceModel (F : P → M) (p : P) v) :=
   ⟨⟨U, hU⟩, ⟨(F : P → M) '' U, image_opens_isOpen F (U := ⟨U, hU⟩) hsrc⟩,
     PartialDiffeomorph.toOpensDiffeo F (U := ⟨U, hU⟩) hsrc, rfl, rfl, fun _ => rfl,
     fun p v => PartialDiffeomorph.mfderiv_toOpensDiffeo F hsrc p v⟩
 
 omit [CompleteSpace E'] in
 theorem riemannianVolumeMeasure_image_sandwich
-    (k : SmoothRiemannianMetric J P) (g : SmoothRiemannianMetric I3 M)
-    (F : PartialDiffeomorph J I3 P M ∞) {U : Set P} (hU : IsOpen U)
+    (k : SmoothRiemannianMetric J P) (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (F : PartialDiffeomorph J ThreeSpaceModel P M ∞) {U : Set P} (hU : IsOpen U)
     (hsrc : U ⊆ F.source) {K : Set P} (hK : IsCompact K) (hKU : K ⊆ U)
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hlower : ∀ y ∈ U, ∀ v : TangentSpace J y,
       k.inner y v v ≤ a * g.inner ((F : P → M) y)
-        (mfderiv J I3 (F : P → M) y v) (mfderiv J I3 (F : P → M) y v))
+        (mfderiv J ThreeSpaceModel (F : P → M) y v) (mfderiv J ThreeSpaceModel (F : P → M) y v))
     (hupper : ∀ y ∈ U, ∀ v : TangentSpace J y,
       g.inner ((F : P → M) y)
-          (mfderiv J I3 (F : P → M) y v) (mfderiv J I3 (F : P → M) y v) ≤
+          (mfderiv J ThreeSpaceModel (F : P → M) y v) (mfderiv J ThreeSpaceModel (F : P → M) y v) ≤
         b * k.inner y v v) :
     riemannianVolumeMeasure J P k K ≤
         ENNReal.ofReal (Real.sqrt (a ^ Module.finrank ℝ E')) *
-          riemannianVolumeMeasure I3 M g ((F : P → M) '' K) ∧
-      riemannianVolumeMeasure I3 M g ((F : P → M) '' K) ≤
+          riemannianVolumeMeasure ThreeSpaceModel M g ((F : P → M) '' K) ∧
+      riemannianVolumeMeasure ThreeSpaceModel M g ((F : P → M) '' K) ≤
         ENNReal.ofReal (Real.sqrt (b ^ Module.finrank ℝ E')) * riemannianVolumeMeasure J P k K := by
   classical
   let : SecondCountableTopology H' := J.secondCountableTopology
@@ -93,7 +93,7 @@ theorem riemannianVolumeMeasure_image_sandwich
   have : SecondCountableTopology M :=
     ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace M
   have : LocallyCompactSpace P := Manifold.locallyCompact_of_finiteDimensional J
-  have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I3
+  have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional ThreeSpaceModel
   obtain ⟨V, W, Phi, hVU, hWU, hPhi, hdPhi⟩ :=
     exists_opensDiffeo_of_subset_source F hU hsrc
   have : LocallyCompactSpace V := V.2.locallyCompactSpace
@@ -107,8 +107,8 @@ theorem riemannianVolumeMeasure_image_sandwich
   have hGinner : ∀ (p : V) (v : TangentSpace J p),
       (Diffeomorph.pullbackMetricCross (g.restrictOpen W) Phi).inner p v v =
         g.inner ((F : P → M) (p : P))
-          (mfderiv J I3 (F : P → M) (p : P) v)
-          (mfderiv J I3 (F : P → M) (p : P) v) := by
+          (mfderiv J ThreeSpaceModel (F : P → M) (p : P) v)
+          (mfderiv J ThreeSpaceModel (F : P → M) (p : P) v) := by
     intro p v
     rw [Diffeomorph.pullbackMetricCross_inner,
       SmoothRiemannianMetric.restrictOpen_inner, hdPhi p v, hPhi p]
@@ -158,7 +158,7 @@ theorem riemannianVolumeMeasure_image_sandwich
   have h2 : riemannianVolumeMeasure J V
         (Diffeomorph.pullbackMetricCross (g.restrictOpen W) Phi)
         ((Subtype.val : V → P) ⁻¹' K)
-      = riemannianVolumeMeasure I3 M g ((F : P → M) '' K) := by
+      = riemannianVolumeMeasure ThreeSpaceModel M g ((F : P → M) '' K) := by
     have hemb : MeasurableEmbedding (Phi : V → W) :=
       Phi.toHomeomorph.toMeasurableEquiv.measurableEmbedding
     have hmp := (volumeMeasurePreserving_pullbackMetricCross
@@ -190,8 +190,8 @@ theorem riemannianVolumeMeasure_image_sandwich
     exact hres
 
 private theorem comparison_volume_bounds
-    {h : ℝ → SmoothRiemannianMetric J P} {g : ℝ → SmoothRiemannianMetric I3 M}
-    (F : PartialDiffeomorph J I3 P M ∞)
+    {h : ℝ → SmoothRiemannianMetric J P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    (F : PartialDiffeomorph J ThreeSpaceModel P M ∞)
     {U : Set P} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g (F : P → M) U times order eps)
     {s : ℝ} (hs : s ∈ times) (heps : 0 ≤ eps) (heps1 : eps < 1)
@@ -199,8 +199,8 @@ private theorem comparison_volume_bounds
     {K : Set P} (hK : IsCompact K) (hKV : K ⊆ V) :
     riemannianVolumeMeasure J P (h s) K ≤
         ENNReal.ofReal (Real.sqrt (((1 - eps)⁻¹) ^ Module.finrank ℝ E')) *
-          riemannianVolumeMeasure I3 M (g s) ((F : P → M) '' K) ∧
-      riemannianVolumeMeasure I3 M (g s) ((F : P → M) '' K) ≤
+          riemannianVolumeMeasure ThreeSpaceModel M (g s) ((F : P → M) '' K) ∧
+      riemannianVolumeMeasure ThreeSpaceModel M (g s) ((F : P → M) '' K) ≤
         ENNReal.ofReal (Real.sqrt ((1 + eps) ^ Module.finrank ℝ E')) *
           riemannianVolumeMeasure J P (h s) K := by
   have h1e : (0 : ℝ) < 1 - eps := by linarith
@@ -213,8 +213,8 @@ private theorem comparison_volume_bounds
     exact (C.inner_image_bounds hs (hVU hy) v).2
 
 theorem MetricComparisonOn.volume_image_ge
-    {h : ℝ → SmoothRiemannianMetric J P} {g : ℝ → SmoothRiemannianMetric I3 M}
-    (F : PartialDiffeomorph J I3 P M ∞)
+    {h : ℝ → SmoothRiemannianMetric J P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    (F : PartialDiffeomorph J ThreeSpaceModel P M ∞)
     {U : Set P} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g (F : P → M) U times order eps)
     {s : ℝ} (hs : s ∈ times) (heps : 0 ≤ eps) (heps1 : eps < 1)
@@ -222,7 +222,7 @@ theorem MetricComparisonOn.volume_image_ge
     {K : Set P} (hK : IsCompact K) (hKV : K ⊆ V) :
     ENNReal.ofReal (Real.sqrt ((1 - eps) ^ Module.finrank ℝ E')) *
         riemannianVolumeMeasure J P (h s) K ≤
-      riemannianVolumeMeasure I3 M (g s) ((F : P → M) '' K) := by
+      riemannianVolumeMeasure ThreeSpaceModel M (g s) ((F : P → M) '' K) := by
   have h1e : (0 : ℝ) < 1 - eps := by linarith
   have hb := (comparison_volume_bounds F C hs heps heps1 hV hVU hVsrc hK hKV).1
   have hinv : ENNReal.ofReal (Real.sqrt ((1 - eps) ^ Module.finrank ℝ E')) *
@@ -234,20 +234,20 @@ theorem MetricComparisonOn.volume_image_ge
         riemannianVolumeMeasure J P (h s) K
       ≤ ENNReal.ofReal (Real.sqrt ((1 - eps) ^ Module.finrank ℝ E')) *
           (ENNReal.ofReal (Real.sqrt (((1 - eps)⁻¹) ^ Module.finrank ℝ E')) *
-            riemannianVolumeMeasure I3 M (g s) ((F : P → M) '' K)) :=
+            riemannianVolumeMeasure ThreeSpaceModel M (g s) ((F : P → M) '' K)) :=
         mul_le_mul' le_rfl hb
-    _ = riemannianVolumeMeasure I3 M (g s) ((F : P → M) '' K) := by
+    _ = riemannianVolumeMeasure ThreeSpaceModel M (g s) ((F : P → M) '' K) := by
         rw [← mul_assoc, hinv, one_mul]
 
 theorem MetricComparisonOn.volume_image_le
-    {h : ℝ → SmoothRiemannianMetric J P} {g : ℝ → SmoothRiemannianMetric I3 M}
-    (F : PartialDiffeomorph J I3 P M ∞)
+    {h : ℝ → SmoothRiemannianMetric J P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    (F : PartialDiffeomorph J ThreeSpaceModel P M ∞)
     {U : Set P} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g (F : P → M) U times order eps)
     {s : ℝ} (hs : s ∈ times) (heps : 0 ≤ eps) (heps1 : eps < 1)
     {V : Set P} (hV : IsOpen V) (hVU : V ⊆ U) (hVsrc : V ⊆ F.source)
     {K : Set P} (hK : IsCompact K) (hKV : K ⊆ V) :
-    riemannianVolumeMeasure I3 M (g s) ((F : P → M) '' K) ≤
+    riemannianVolumeMeasure ThreeSpaceModel M (g s) ((F : P → M) '' K) ≤
       ENNReal.ofReal (Real.sqrt ((1 + eps) ^ Module.finrank ℝ E')) *
         riemannianVolumeMeasure J P (h s) K :=
   (comparison_volume_bounds F C hs heps heps1 hV hVU hVsrc hK hKV).2
@@ -255,7 +255,7 @@ theorem MetricComparisonOn.volume_image_le
 end CrossModel
 
 variable {P : Type v} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold I3 ∞ P] [T2Space P] [SigmaCompactSpace P]
+  [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 theorem volume_reserve_constant_pos {R Cm eps : ℝ} (hR : 0 < R) (hCm : 0 < Cm)
     (heps1 : eps < 1) :
@@ -265,8 +265,8 @@ theorem volume_reserve_constant_pos {R Cm eps : ℝ} (hR : 0 < R) (hCm : 0 < Cm)
     (Real.sqrt_pos.mpr (pow_pos h1e 3))
 
 theorem volume_reserve_image_of_scaled_comparison
-    {k : SmoothRiemannianMetric I3 P} {gt : SmoothRiemannianMetric I3 M}
-    (F : PartialDiffeomorph I3 I3 P M ∞)
+    {k : SmoothRiemannianMetric ThreeSpaceModel P} {gt : SmoothRiemannianMetric ThreeSpaceModel M}
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
     {U : Set P} {times : Set ℝ} {order : ℕ} {eps Q : ℝ} (hQ : 0 < Q)
     (C : MetricComparisonOn (fun _ => k) (fun _ => scaleMetric Q hQ gt)
       (F : P → M) U times order eps)
@@ -274,15 +274,15 @@ theorem volume_reserve_image_of_scaled_comparison
     {V : Set P} (hV : IsOpen V) (hVU : V ⊆ U) (hVsrc : V ⊆ F.source)
     {K : Set P} (hK : IsCompact K) (hKV : K ⊆ V) {R Cm : ℝ}
     (hmodel : ENNReal.ofReal (Cm⁻¹ / (R * Real.sqrt R)) ≤
-      riemannianVolumeMeasure I3 P k K) :
+      riemannianVolumeMeasure ThreeSpaceModel P k K) :
     ENNReal.ofReal
         ((Cm * (R * Real.sqrt R) / Real.sqrt ((1 - eps) ^ 3))⁻¹ / (Q * Real.sqrt Q)) ≤
-      riemannianVolumeMeasure I3 M gt ((F : P → M) '' K) := by
+      riemannianVolumeMeasure ThreeSpaceModel M gt ((F : P → M) '' K) := by
   have h1e : (0 : ℝ) < 1 - eps := by linarith
   have hsQ : (0 : ℝ) < Q * Real.sqrt Q := mul_pos hQ (Real.sqrt_pos.mpr hQ)
   have hge : ENNReal.ofReal (Real.sqrt ((1 - eps) ^ 3)) *
-      riemannianVolumeMeasure I3 P k K ≤
-      riemannianVolumeMeasure I3 M (scaleMetric Q hQ gt) ((F : P → M) '' K) := by
+      riemannianVolumeMeasure ThreeSpaceModel P k K ≤
+      riemannianVolumeMeasure ThreeSpaceModel M (scaleMetric Q hQ gt) ((F : P → M) '' K) := by
     simpa [ThreeSpace] using
       MetricComparisonOn.volume_image_ge F C hs heps heps1 hV hVU hVsrc hK hKV
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -295,15 +295,15 @@ theorem volume_reserve_image_of_scaled_comparison
     rw [hcube, Real.sq_sqrt hQ.le]
   have hchain : ENNReal.ofReal
         (Real.sqrt ((1 - eps) ^ 3) * (Cm⁻¹ / (R * Real.sqrt R))) ≤
-      riemannianVolumeMeasure I3 M gt ((F : P → M) '' K) *
+      riemannianVolumeMeasure ThreeSpaceModel M gt ((F : P → M) '' K) *
         ENNReal.ofReal (Q * Real.sqrt Q) := by
     rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
     calc ENNReal.ofReal (Real.sqrt ((1 - eps) ^ 3)) *
           ENNReal.ofReal (Cm⁻¹ / (R * Real.sqrt R))
         ≤ ENNReal.ofReal (Real.sqrt ((1 - eps) ^ 3)) *
-            riemannianVolumeMeasure I3 P k K := mul_le_mul' le_rfl hmodel
-      _ ≤ riemannianVolumeMeasure I3 M (scaleMetric Q hQ gt) ((F : P → M) '' K) := hge
-      _ = riemannianVolumeMeasure I3 M gt ((F : P → M) '' K) *
+            riemannianVolumeMeasure ThreeSpaceModel P k K := mul_le_mul' le_rfl hmodel
+      _ ≤ riemannianVolumeMeasure ThreeSpaceModel M (scaleMetric Q hQ gt) ((F : P → M) '' K) := hge
+      _ = riemannianVolumeMeasure ThreeSpaceModel M gt ((F : P → M) '' K) *
             ENNReal.ofReal (Q * Real.sqrt Q) := by
           rw [hscale, hpow, mul_comm]
   have hconst : (Cm * (R * Real.sqrt R) / Real.sqrt ((1 - eps) ^ 3))⁻¹ =
@@ -315,8 +315,8 @@ theorem volume_reserve_image_of_scaled_comparison
   exact hchain
 
 theorem CompactDomain.map_volume_reserve
-    (Dom : CompactDomain P) {k : SmoothRiemannianMetric I3 P}
-    {gt : SmoothRiemannianMetric I3 M} (F : PartialDiffeomorph I3 I3 P M ∞)
+    (Dom : CompactDomain P) {k : SmoothRiemannianMetric ThreeSpaceModel P}
+    {gt : SmoothRiemannianMetric ThreeSpaceModel M} (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
     (hDsrc : Dom.carrier ⊆ F.source)
     {U : Set P} {times : Set ℝ} {order : ℕ} {eps Q : ℝ} (hQ : 0 < Q)
     (C : MetricComparisonOn (fun _ => k) (fun _ => scaleMetric Q hQ gt)
@@ -325,10 +325,10 @@ theorem CompactDomain.map_volume_reserve
     {V : Set P} (hV : IsOpen V) (hVU : V ⊆ U) (hVsrc : V ⊆ F.source)
     (hDV : Dom.carrier ⊆ V) {R Cm : ℝ}
     (hmodel : ENNReal.ofReal (Cm⁻¹ / (R * Real.sqrt R)) ≤
-      riemannianVolumeMeasure I3 P k Dom.carrier) :
+      riemannianVolumeMeasure ThreeSpaceModel P k Dom.carrier) :
     ENNReal.ofReal
         ((Cm * (R * Real.sqrt R) / Real.sqrt ((1 - eps) ^ 3))⁻¹ / (Q * Real.sqrt Q)) ≤
-      riemannianVolumeMeasure I3 M gt (Dom.map F hDsrc).carrier := by
+      riemannianVolumeMeasure ThreeSpaceModel M gt (Dom.map F hDsrc).carrier := by
   rw [CompactDomain.map_carrier]
   exact volume_reserve_image_of_scaled_comparison F hQ C hs heps heps1 hV hVU hVsrc
     Dom.compact hDV hmodel

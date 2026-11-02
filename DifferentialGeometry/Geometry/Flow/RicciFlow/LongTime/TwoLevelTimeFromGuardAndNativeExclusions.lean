@@ -79,7 +79,7 @@ theorem hspineTwoLevelTime (P : OrientedThreeStage.{u}) (g : P.Metric)
           pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -105,9 +105,9 @@ theorem hspineTwoLevelTime (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hA0 : 0 < A := zero_lt_one.trans hA
   have haccg : pB.modelAccuracy ≤ ε₀g := hacc.trans (min_le_left _ _)
   have haccn : pB.modelAccuracy ≤ ε₀n := hacc.trans (min_le_right _ _)
-  have hC1 : C1ceil.{u} Γf ≤ C1P6.{u} p6X1std.{u} Γ :=
+  have hC1 : surgeryFirstCeiling.{u} Γf ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ :=
     hFine.2.1.trans (first_ceiling_le_first_closed_term_ceiling _ Γ)
-  have hC2 : C2ceil.{u} Γf ≤ C2P6.{u} p6X2std.{u} Γ :=
+  have hC2 : surgerySecondCeiling.{u} Γf ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
     hFine.2.2.1.trans (second_ceiling_le_second_closed_term_ceiling _ Γ)
   by_contra hnot
   obtain ⟨idx, t, p, x, r, h2r, hsmall, hvol, hx, htime, hesc, hreg, hratio⟩ :=
@@ -180,7 +180,7 @@ theorem a12EnhancedFull_of_regimes (P : OrientedThreeStage.{u}) (g : P.Metric)
           pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -198,8 +198,8 @@ theorem a12EnhancedFull_of_regimes (P : OrientedThreeStage.{u}) (g : P.Metric)
           (∀ i, r i < q.neckRadius (t i)) →
           Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
         False)
-    (hp : HP6bTwoLevelTime.{u} P g) :
-    A12EnhancedFullConclusion P g :=
+    (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
+    enhancedSurgeryFullExistence P g :=
   a12EnhancedFull_of_v7two_contracts P g
     (hspineTwoLevelTime P g hglue hguard hnative) hp
 

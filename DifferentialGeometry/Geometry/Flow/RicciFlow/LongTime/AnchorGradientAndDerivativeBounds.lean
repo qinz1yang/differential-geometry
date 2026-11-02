@@ -609,7 +609,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
       (fun e he b hve he4 => hsep e he b (lt_of_le_of_lt hv'σ hve) he4)
   · intro z hz v' hv' hwin hRv' hg
     obtain ⟨⟨haτ, hLτ⟩, hd⟩ := hcl z hz v' hg hv'.2.le hv'.1
-    exact (Kh k).deriv_of_hgood_slab_Cg_P6SD (haT k) (hsT k) (has k) (seedTrace k) (y k)
+    exact (Kh k).scalar_deriv_le_of_good_slab (haT k) (hsT k) (has k) (seedTrace k) (y k)
       (R k) (L k) (hgood k) (i k) v' hv'.1 (hv'.2.trans ht.2) haτ (hv'.2.le.trans htσ) hLτ h1 h2 z
       hd ((mul_le_mul_of_nonneg_right hCg4 hRk0.le).trans hRv'.le)
 

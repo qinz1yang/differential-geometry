@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryNeckSG
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryCollar
 
 set_option autoImplicit false
 noncomputable section

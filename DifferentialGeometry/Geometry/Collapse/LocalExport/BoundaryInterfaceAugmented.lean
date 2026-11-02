@@ -46,10 +46,10 @@ variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
   ζ Λz W g δn n B oM)
 
 def LabelledWholeProduct : Prop :=
-  ∃ (i j : Fin S.packet.cusp.count), i ≠ j ∧
+  ∃ (i j : Fin S.boundaryCollar.cusp.count), i ≠ j ∧
     ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
-      (∀ p, D p ∈ S.packet.cusp.component i ↔ p.2.1 = 0) ∧
-        ∀ p, D p ∈ S.packet.cusp.component j ↔ p.2.1 = 1
+      (∀ p, D p ∈ S.boundaryCollar.cusp.component i ↔ p.2.1 = 0) ∧
+        ∀ p, D p ∈ S.boundaryCollar.cusp.component j ↔ p.2.1 = 1
 
 def SeparatedCollarZero : Prop :=
   letI := inducedMetricSpace S.completion.metric
@@ -57,20 +57,20 @@ def SeparatedCollarZero : Prop :=
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  (∀ i j : Fin S.packet.cusp.count, i ≠ j →
-    Disjoint ((S.packet.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
-      ((S.packet.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) ∧
-    Disjoint {x | S.packet.level i x ≤ 90} {y | S.packet.level j y ≤ 90} ∧
-    ∀ x y, S.packet.level i x ≤ 90 → S.packet.level j y ≤ 90 →
+  (∀ i j : Fin S.boundaryCollar.cusp.count, i ≠ j →
+    Disjoint ((S.boundaryCollar.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
+      ((S.boundaryCollar.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) ∧
+    Disjoint {x | S.boundaryCollar.level i x ≤ 90} {y | S.boundaryCollar.level j y ≤ 90} ∧
+    ∀ x y, S.boundaryCollar.level i x ≤ 90 → S.boundaryCollar.level j y ≤ 90 →
       ENNReal.ofReal 1 ≤ riemannianEDistOf g x y) ∧
-  (∀ z (hz : z ∈ S.family.zero.centres) (i : Fin S.packet.cusp.count),
+  (∀ z (hz : z ∈ S.family.zero.centres) (i : Fin S.boundaryCollar.cusp.count),
     Disjoint (riemannianBallOf g z.val (S.family.zero.zero z hz).radius)
-      ((S.packet.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
+      ((S.boundaryCollar.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
   Disjoint (⋃ z, ⋃ hz : z ∈ S.family.zero.centres,
       riemannianBallOf g z.val (S.family.zero.zero z hz).radius)
-    (⋃ i, tsupport (S.packet.toBoundaryCollar.block i))
+    (⋃ i, tsupport (S.boundaryCollar.toBoundaryCollar.block i))
 
-theorem geometric_cases_BIF : S.LabelledWholeProduct ∨ S.SeparatedCollarZero := by
+theorem labelledWholeProduct_or_separatedCollarZero : S.LabelledWholeProduct ∨ S.SeparatedCollarZero := by
   unfold LabelledWholeProduct SeparatedCollarZero
   exact S.geometric_cases
 
@@ -110,37 +110,37 @@ variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   θ W g δn n B oM)
 
 open Classical in
-def circleRow (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) : ℝ² →L[ℝ] ℝ :=
+def circleRow (j : W.pieceInterior ⊤) (i : Fin S.boundaryCollar.cusp.count) : ℝ² →L[ℝ] ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
-  if h : j ∈ S.family.forgetBFR.circle.centres ∧
-      ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
+  if h : j ∈ S.family.forgetZeroSublevelTypes.circle.centres ∧
+      ∃ x ∈ tsupport (S.boundaryCollar.toBoundaryCollar.block i),
         riemannianEDistOf g j.val x < ENNReal.ofReal (10 * S.rho j) then
     (EuclideanSpace.proj (0 : Fin 1)).comp (Classical.choose (S.ba_spec.1 j h.1 i h.2))
   else 0
 
 open Classical in
-def edgeRow (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) : ℝ →L[ℝ] ℝ :=
+def edgeRow (j : W.pieceInterior ⊤) (i : Fin S.boundaryCollar.cusp.count) : ℝ →L[ℝ] ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
-  if h : j ∈ S.family.forgetBFR.edgeB.centres ∧
-      ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
+  if h : j ∈ S.family.forgetZeroSublevelTypes.edgeB.centres ∧
+      ∃ x ∈ tsupport (S.boundaryCollar.toBoundaryCollar.block i),
         riemannianEDistOf g j.val x < ENNReal.ofReal (20 * Δ * S.rho j) then
     Classical.choose (S.ba_spec.2.1 j h.1 i h.2) • ContinuousLinearMap.id ℝ ℝ
   else 0
 
 open Classical in
-def slimRow (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) : ℝ →L[ℝ] ℝ :=
+def slimRow (j : W.pieceInterior ⊤) (i : Fin S.boundaryCollar.cusp.count) : ℝ →L[ℝ] ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
-  if h : j ∈ S.family.forgetBFR.slim.centres ∧
-      ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
+  if h : j ∈ S.family.forgetZeroSublevelTypes.slim.centres ∧
+      ∃ x ∈ tsupport (S.boundaryCollar.toBoundaryCollar.block i),
         riemannianEDistOf g j.val x < ENNReal.ofReal (950000 * Δ * S.rho j) then
     Classical.choose (S.ba_spec.2.2 j h.1 i h.2) • ContinuousLinearMap.id ℝ ℝ
   else 0
 
-def boundaryList (st : Fin 3) (a : W.pieceInterior ⊤) : Set (Fin S.packet.cusp.count) :=
-  S.packet.toBoundaryCollar.boundarySupportList a.val (boundaryStageDomain Δ st * S.rho a)
+def boundaryList (st : Fin 3) (a : W.pieceInterior ⊤) : Set (Fin S.boundaryCollar.cusp.count) :=
+  S.boundaryCollar.toBoundaryCollar.boundarySupportList a.val (boundaryStageDomain Δ st * S.rho a)
 
 end BoundarySupply
 
@@ -153,32 +153,32 @@ structure BoundaryInteriorSlots (S : BoundarySupply K A β βd εN Λ w Δ σs �
   stageTags : Fin 3 → Finset S.IntTag
   stageCore : Fin 3 → Set (W.pieceInterior ⊤)
   stageEnlargement : Fin 3 → Set (W.pieceInterior ⊤)
-  cutoff : Fin 3 → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ
+  cutoff : Fin 3 → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ
 
 namespace BoundaryInteriorSlots
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} (Φ : Collapse.BoundaryInteriorSlots S)
 
-def stageTagsAug (st : Fin 3) : Finset (S.IntTag ⊕ Fin S.packet.cusp.count) :=
+def stageTagsAug (st : Fin 3) : Finset (S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) :=
   (Φ.stageTags st).disjSum Finset.univ
 
 def stageProj (st : Fin 3) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ]
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
-  blockRestrict (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Φ.stageTagsAug st)
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ]
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
+  blockRestrict (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) (Φ.stageTagsAug st)
 
 def stageQ (st : Fin 3) :
-    Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+    Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   LinearMap.range (Φ.stageProj st :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ]
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
 
-def stageCloud (st : Fin 3) : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+def stageCloud (st : Fin 3) : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   (fun p : W.pieceInterior ⊤ => Φ.stageProj st (S.boundaryOriginalMap p.val)) '' Φ.stageCore st
 
 def stageCloudEnlarged (st : Fin 3) :
-    Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+    Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   (fun p : W.pieceInterior ⊤ => Φ.stageProj st (S.boundaryOriginalMap p.val)) ''
     Φ.stageEnlargement st
 
@@ -186,11 +186,11 @@ end BoundaryInteriorSlots
 
 theorem BoundarySupplyCore.augmentedBoundaryCoord_boundaryOriginalMap
     (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-      W g δn n B oM) (p : W.Carrier) (i : Fin S.packet.cusp.count) :
+      W g δn n B oM) (p : W.Carrier) (i : Fin S.boundaryCollar.cusp.count) :
     augmentedBoundaryCoord i (S.boundaryOriginalMap p) =
-      S.packet.toBoundaryCollar.block i p :=
+      S.boundaryCollar.toBoundaryCollar.block i p :=
   augmentedBoundaryCoord_boundaryAugmentedMap S.interiorMapW
-    S.packet.toBoundaryCollar.block p i
+    S.boundaryCollar.toBoundaryCollar.block p i
 
 section References
 
@@ -200,9 +200,9 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 structure BoundaryStageReferences (Φ : BoundaryInteriorSlots S) (st : Fin 3) (E : Type)
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-    (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) : Type where
+    (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ) : Type where
   planes : StagePlaneData (W.pieceInterior ⊤) (BoundaryAmbient S.IntTag
-    (Fin S.packet.cusp.count)) E (W.pieceInterior ⊤) (Φ.stageCloud st) (Φ.stageCloudEnlarged st)
+    (Fin S.boundaryCollar.cusp.count)) E (W.pieceInterior ⊤) (Φ.stageCloud st) (Φ.stageCloudEnlarged st)
   ref_mem : ∀ x, planes.ref x ∈ S.stageCentres st
   coord_eq : ∀ a ∈ S.stageCentres st, planes.coord a = eta a
   rpre_spec : ∀ x : Φ.stageCloudEnlarged st,
@@ -213,11 +213,11 @@ structure BoundaryStageReferences (Φ : BoundaryInteriorSlots S) (st : Fin 3) (E
        dist (planes.pre x) (planes.ref x) < boundaryStageDomain Δ st * S.rho (planes.ref x))
   model_listed : ∀ a ∈ S.stageCentres st, ∀ i ∈ S.boundaryList st a, ∀ z : E,
     planes.model a z (Sum.inr i) = planeBlockEmbed
-      (boundaryModel (S.packet.height i a) (S.rho a) (row a i) (eta a a) z)
+      (boundaryModel (S.boundaryCollar.height i a) (S.rho a) (row a i) (eta a a) z)
   model_unlisted : ∀ a ∈ S.stageCentres st, ∀ i ∉ S.boundaryList st a, ∀ z : E,
     planes.model a z (Sum.inr i) = 0
   prune_boundary : ∀ a, ∀ v ∈ (augmentedBoundarySubmodule :
-    Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))),
+    Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))),
     planes.prune a v = v
 
 end References
@@ -234,17 +234,17 @@ namespace BoundaryAugmentedData
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} (D : BoundaryAugmentedData S Φ)
 
-def stagePlane : Fin 3 → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-    Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+def stagePlane : Fin 3 → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+    Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   ![D.circle.planes.plane, D.edge.planes.plane, D.slim.planes.plane]
 
 def stageSel :
-    Fin 3 → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤ :=
+    Fin 3 → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤ :=
   ![D.circle.planes.rsel (Classical.arbitrary _), D.edge.planes.rsel (Classical.arbitrary _),
     D.slim.planes.rsel (Classical.arbitrary _)]
 
 def stageRadius (st : Fin 3) (sg : ℝ)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     ℝ :=
   sg * S.rho (D.stageSel st x)
 

@@ -33,19 +33,19 @@ private theorem strongNeckBackgroundMetric_eq_reference (epsilon s : ℝ) (hs : 
       (cylinderReferenceMetric_inner s hs x.val v w).symm
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {yStar : SpatialNeckSphere} {p : M} {t epsilon : ℝ}
 
 private theorem strongNeckTensorNorm_bound
     (W : StrongNeckWitness S yStar p t epsilon)
     (hKU : (univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹ : Set Cylinder) ⊆
       spatialNeckBuffer epsilon)
-    (jet : ℕ → ℝ → Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2)
+    (jet : ℕ → ℝ → Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2)
     (hjet : ∀ (b : ℕ) (s : ℝ), s ∈ Icc (-1 : ℝ) 0 →
       ∀ (x : spatialNeckBuffer epsilon),
         x.val ∈ (univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹ : Set Cylinder) →
-        ∀ (v : Fin 2 → TangentSpace IC x), jet b s x.val v = W.jet b s x v)
+        ∀ (v : Fin 2 → TangentSpace CylinderModel x), jet b s x.val v = W.jet b s x v)
     (a b : ℕ) (hab : a + 2 * b ≤ Nat.ceil epsilon⁻¹)
     (s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0) (y : Cylinder)
     (hy : y ∈ (univ ×ˢ Ioo (-epsilon⁻¹) epsilon⁻¹ : Set Cylinder)) :
@@ -59,7 +59,7 @@ private theorem strongNeckTensorNorm_bound
   have hnear : {z : spatialNeckBuffer epsilon | z.val ∈ U} ∈ 𝓝 x :=
     ((isOpen_univ.prod isOpen_Ioo).preimage continuous_subtype_val).mem_nhds hy
   have heq : ∀ᶠ z : spatialNeckBuffer epsilon in 𝓝 x,
-      restrictOpen0S (I := IC) 2 (V := spatialNeckBuffer epsilon) (jet b s) z =
+      restrictOpen0S (I := CylinderModel) 2 (V := spatialNeckBuffer epsilon) (jet b s) z =
         W.jet b s z := by
     filter_upwards [hnear] with z hz
     ext v
@@ -69,7 +69,7 @@ private theorem strongNeckTensorNorm_bound
     tensor02CovDerivNormWith a (jet b s)
         (cylinderReferenceMetric s) (cylinderReferenceMetric s) y =
       tensor02CovDerivNormWith a
-        (restrictOpen0S (I := IC) 2 (V := spatialNeckBuffer epsilon) (jet b s))
+        (restrictOpen0S (I := CylinderModel) 2 (V := spatialNeckBuffer epsilon) (jet b s))
         (strongNeckBackgroundMetric epsilon s) (strongNeckBackgroundMetric epsilon s) x := by
           rw [strongNeckBackgroundMetric_eq_reference epsilon s hs.2,
             tensor02CovDerivNormWith_restrictOpen0S]
@@ -98,28 +98,28 @@ theorem KappaSolutions.StrongNeckWitness.exists_strongNeck
     exact ⟨(sub_lt_self (-epsilon⁻¹) zero_lt_one).trans_le hx.2.1,
       hx.2.2.trans_lt (lt_add_one epsilon⁻¹)⟩
   have hUK : U ⊆ K := fun _ hx => ⟨hx.1, hx.2.1.le, hx.2.2.le⟩
-  let P : ℝ → Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2 := fun s =>
+  let P : ℝ → Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2 := fun s =>
     (exists_tensor0SField_eqOn_openSubtype 2 (spatialNeckBuffer epsilon) hK hKU
       (metricTensorField (strongNeckNormalizedMetric S p t W.scalar_pos W.smooth_embedding s))).choose
   have hP (s : ℝ) (x : spatialNeckBuffer epsilon) (hx : x.val ∈ K)
-      (v : Fin 2 → TangentSpace IC x) :
+      (v : Fin 2 → TangentSpace CylinderModel x) :
       P s x.val v =
         (strongNeckNormalizedMetric S p t W.scalar_pos W.smooth_embedding s).inner x (v 0) (v 1) :=
     (exists_tensor0SField_eqOn_openSubtype 2 (spatialNeckBuffer epsilon) hK hKU
       (metricTensorField (strongNeckNormalizedMetric S p t W.scalar_pos W.smooth_embedding s))).choose_spec
         x hx v
-  let J : ℕ → ℝ → Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2 := fun b s =>
+  let J : ℕ → ℝ → Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2 := fun b s =>
     (exists_tensor0SField_eqOn_openSubtype 2 (spatialNeckBuffer epsilon) hK hKU (W.jet b s)).choose
   have hJ (b : ℕ) (s : ℝ) (x : spatialNeckBuffer epsilon) (hx : x.val ∈ K)
-      (v : Fin 2 → TangentSpace IC x) : J b s x.val v = W.jet b s x v :=
+      (v : Fin 2 → TangentSpace CylinderModel x) : J b s x.val v = W.jet b s x v :=
     (exists_tensor0SField_eqOn_openSubtype 2 (spatialNeckBuffer epsilon) hK hKU
       (W.jet b s)).choose_spec x hx v
-  let jet : ℕ → ℝ → Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2
+  let jet : ℕ → ℝ → Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2
     | 0, s => P s - metricTensorField (cylinderReferenceMetric s)
     | b + 1, s => J (b + 1) s
   have hjet (b : ℕ) (s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0)
       (x : spatialNeckBuffer epsilon) (hx : x.val ∈ K)
-      (v : Fin 2 → TangentSpace IC x) : jet b s x.val v = W.jet b s x v := by
+      (v : Fin 2 → TangentSpace CylinderModel x) : jet b s x.val v = W.jet b s x v := by
     cases b with
     | zero =>
       change P s x.val v - (cylinderReferenceMetric s).inner x.val (v 0) (v 1) = _
@@ -129,15 +129,15 @@ theorem KappaSolutions.StrongNeckWitness.exists_strongNeck
         strongNeckBackgroundMetric_eq_reference epsilon s hs.2,
         SmoothRiemannianMetric.restrictOpen_inner]
     | succ b => exact hJ (b + 1) s x hx v
-  have hderiv (x : spatialNeckBuffer epsilon) (v : TangentSpace IC x) :
-      mfderiv IC I3 W.embedding x v = mfderiv IC I3 F x.val v := by
+  have hderiv (x : spatialNeckBuffer epsilon) (v : TangentSpace CylinderModel x) :
+      mfderiv CylinderModel ThreeSpaceModel W.embedding x v = mfderiv CylinderModel ThreeSpaceModel F x.val v := by
     have hfun : (F ∘ (Subtype.val : spatialNeckBuffer epsilon → Cylinder)) =
         W.embedding := funext hmap
     have hF := F.mdifferentiableAt (by decide)
       (by rw [hsource]; exact x.property)
-    have hval : MDifferentiableAt IC IC
+    have hval : MDifferentiableAt CylinderModel CylinderModel
         (Subtype.val : spatialNeckBuffer epsilon → Cylinder) x :=
-      (contMDiff_subtype_val (I := IC) (U := spatialNeckBuffer epsilon)
+      (contMDiff_subtype_val (I := CylinderModel) (U := spatialNeckBuffer epsilon)
         (n := ∞)).mdifferentiableAt (by decide)
     have h := mfderiv_comp x hF hval
     rw [hfun, mfderiv_subtype_val] at h

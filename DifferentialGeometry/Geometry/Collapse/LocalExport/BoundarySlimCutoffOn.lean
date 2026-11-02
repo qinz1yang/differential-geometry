@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 
 set_option autoImplicit false
 
@@ -27,7 +27,7 @@ namespace SlimCentreOn
 variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
 def cutoff (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
-  let P := S.packet
+  let P := S.zeroLevelChart
   letI := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -44,7 +44,7 @@ theorem tsupport_cutoff_subset (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs
     tsupport S.cutoff ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
   intro x hx
   have hr := hρ j
-  let P := S.packet
+  let P := S.zeroLevelChart
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -62,7 +62,7 @@ theorem tsupport_cutoff_subset (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs
 
 theorem contMDiff_cutoff (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.cutoff := by
-  let P := S.packet
+  let P := S.zeroLevelChart
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -76,7 +76,7 @@ theorem contMDiff_cutoff (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) 
 
 theorem cutoff_mem_Icc (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (x : X) :
     S.cutoff x ∈ Icc (0 : ℝ) 1 := by
-  let P := S.packet
+  let P := S.zeroLevelChart
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -98,7 +98,7 @@ open Classical in
 def cutoff (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) : X → ℝ :=
   if hj : j ∈ S.centres then (S.centre j hj).cutoff else 0
 
-theorem cutoff_BCNT_of_mem (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {j : X}
+theorem cutoff_eq_centre_cutoff_of_mem (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {j : X}
     (hj : j ∈ S.centres) : S.cutoff j = (S.centre j hj).cutoff := by
   unfold cutoff
   rw [dite_eq_left hj]
@@ -106,7 +106,7 @@ theorem cutoff_BCNT_of_mem (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁
 theorem tsupport_cutoff_subset (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) :
     tsupport (S.cutoff j) ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
   by_cases hj : j ∈ S.centres
-  · rw [S.cutoff_BCNT_of_mem hj]
+  · rw [S.cutoff_eq_centre_cutoff_of_mem hj]
     exact (S.centre j hj).tsupport_cutoff_subset
   · have h0 : S.cutoff j = 0 := by
       unfold cutoff
@@ -117,7 +117,7 @@ theorem tsupport_cutoff_subset (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K 
 theorem contMDiff_cutoff (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (j : X) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (S.cutoff j) := by
   by_cases hj : j ∈ S.centres
-  · rw [S.cutoff_BCNT_of_mem hj]
+  · rw [S.cutoff_eq_centre_cutoff_of_mem hj]
     exact (S.centre j hj).contMDiff_cutoff
   · have h0 : S.cutoff j = fun _ => 0 := by
       unfold cutoff

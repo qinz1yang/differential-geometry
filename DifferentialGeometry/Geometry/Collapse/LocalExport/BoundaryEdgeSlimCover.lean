@@ -26,7 +26,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -37,11 +37,11 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem exists_open_avoid_other_arcs {Bs : Bases C.toChain}
     (Kc : CompactSlimChoice Bs) (j : Fin Kc.arcCount) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    ∃ N : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)), IsOpen N ∧
+    ∃ N : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)), IsOpen N ∧
       Kc.arc j t ∈ N ∧ ∀ k, k ≠ j → Disjoint N (Kc.arc k '' Icc 0 1) := by
   have hcomp : IsCompact (⋃ k : {k : Fin Kc.arcCount // k ≠ j}, Kc.arc k.1 '' Icc 0 1) :=
     isCompact_iUnion fun k => isCompact_Icc.image_of_continuousOn (Kc.arc_smooth k.1).continuousOn
@@ -55,7 +55,7 @@ theorem exists_open_avoid_other_arcs {Bs : Bases C.toChain}
     refine Set.disjoint_left.mpr fun z hz hzk => hz (mem_iUnion.mpr ⟨⟨k, hk⟩, hzk⟩)
 
 theorem mem_relInterior_of_arc_interior {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (j : Fin Kc.arcCount) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) {p : W.Carrier}
     (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement)
     (hpt : C.toChain.stageMap 2 p = Kc.arc j t) :
@@ -81,7 +81,7 @@ theorem mem_relInterior_of_arc_interior {Bs : Bases C.toChain}
   exact ⟨hrX, hK, ⟨r, ⟨hrM, hrX⟩, rfl⟩⟩
 
 theorem not_arcEnd_of_mem_relInterior {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     {p : W.Carrier} (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement)
     (hrel : p ∈ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece) (j : Fin Kc.arcCount) {e : ℝ}
     (he : e = 0 ∨ e = 1) : C.toChain.stageMap 2 p ≠ Kc.arc j e := by
@@ -91,7 +91,7 @@ theorem not_arcEnd_of_mem_relInterior {Bs : Bases C.toChain}
     · exact ⟨le_rfl, zero_le_one⟩
     · exact ⟨zero_le_one, le_rfl⟩
   obtain ⟨N', hN', hyN', hN'K⟩ : ∃ N' : Set (BoundaryAmbient S.IntTag
-      (Fin S.packet.cusp.count)), IsOpen N' ∧ C.toChain.stageMap 2 p ∈ N' ∧
+      (Fin S.boundaryCollar.cusp.count)), IsOpen N' ∧ C.toChain.stageMap 2 p ∈ N' ∧
       ∀ z ∈ N' ∩ Bs.base 2, z ∈ Kc.K₃ := by
     by_cases hfr : p ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement
     · have hmem := Kc.faces_subset ⟨p, ⟨hfr, hpX⟩, rfl⟩
@@ -118,7 +118,7 @@ theorem not_arcEnd_of_mem_relInterior {Bs : Bases C.toChain}
   · exact Set.disjoint_left.mp (hdisj'' k hkj) hzN.2 hk
 
 theorem exists_arc_interior_of_mem_relInterior {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     {p : W.Carrier} (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement)
     (hrel : p ∈ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece) :
     ∃ j : Fin Kc.arcCount, ∃ t ∈ Ioo (0 : ℝ) 1, C.toChain.stageMap 2 p = Kc.arc j t := by
@@ -135,6 +135,6 @@ theorem exists_arc_interior_of_mem_relInterior {Bs : Bases C.toChain}
   exact ⟨j, t, ⟨lt_of_le_of_ne ht.1 fun h0 => hne 0 (Or.inl rfl) h0,
     lt_of_le_of_ne ht.2 fun h1 => hne 1 (Or.inr rfl) h1.symm⟩, hpt'⟩
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

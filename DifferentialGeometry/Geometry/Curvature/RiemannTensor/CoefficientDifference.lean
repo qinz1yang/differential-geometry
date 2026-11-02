@@ -30,7 +30,7 @@ def algebraicCoefficient (g₀ g₁ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) (W : SmoothCcTensor g₀ 0 2) :
     SmoothCcTensor g₀ 0 2 :=
   operatorFieldApply (I := I) (M := M) g₀ 2 2
-    (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁
+    (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁
       + (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
             (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₁
               - ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)

@@ -470,12 +470,12 @@ theorem heatDuhamelGradientMap_norm_le
             (mul_nonneg (inv_nonneg.mpr (heatScale_pos hpos).le)
               (heatC1_nonneg (V := V)))
         _ = heatDuhamelGradientMajor (V := V) B t s := by
-          rw [← heatScale12_eq hpos]
+          rw [← heatScaleHalfInv_eq hpos]
           unfold heatDuhamelGradientMajor
           ring
     _ = 2 * (B : Real) * heatC1 V * Real.sqrt t := by
       unfold heatDuhamelGradientMajor
-      rw [intervalIntegral.integral_const_mul, timeScale12_int,
+      rw [intervalIntegral.integral_const_mul, intervalIntegral_heatScaleHalfInv_comp_sub,
         Real.sqrt_eq_rpow]
       ring
 

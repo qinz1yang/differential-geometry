@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryPackets
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryCollars
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
@@ -80,94 +80,94 @@ variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
 
 theorem chainBoundary_boundaryOriginalMap :
     chainBoundaryU S.boundaryOriginalMap =
-        S.packet.toBoundaryCollar.originalBoundaryU ∧
+        S.boundaryCollar.toBoundaryCollar.originalBoundaryU ∧
       chainBoundaryV S.boundaryOriginalMap =
-        S.packet.toBoundaryCollar.originalBoundaryV :=
-  S.packet.toBoundaryCollar.chainBoundary_original_eq S.interiorMapW
+        S.boundaryCollar.toBoundaryCollar.originalBoundaryV :=
+  S.boundaryCollar.toBoundaryCollar.chainBoundary_original_eq S.interiorMapW
 
 theorem supply_original_cuspCore_row :
-    (∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
+    (∀ i, S.boundaryCollar.toBoundaryCollar.BoundaryCuspCoreComponent
         (chainBoundaryU S.boundaryOriginalMap) (chainBoundaryV S.boundaryOriginalMap)
         i) ∧
-      BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
+      BoundaryCollar.BoundaryGeometricOutput S.boundaryCollar.toBoundaryCollar
         (chainBoundaryU S.boundaryOriginalMap) (chainBoundaryV S.boundaryOriginalMap)
         S.zeroBall := by
   obtain ⟨eU, eV⟩ := S.chainBoundary_boundaryOriginalMap
   rw [eU, eV]
   exact S.row_supply
-    (fun i => S.packet.toBoundaryCollar.contMDiff_originalBoundaryU i)
+    (fun i => S.boundaryCollar.toBoundaryCollar.contMDiff_originalBoundaryU i)
     (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
-    (fun i => S.packet.toBoundaryCollar.originalBoundaryU_V_abs_sub_block_lt (by norm_num) i)
-    (fun i => S.packet.toBoundaryCollar.originalBoundaryV_eq_one_of_mem_safeBand i)
-    (fun i => S.packet.toBoundaryCollar.original (by norm_num) i)
+    (fun i => S.boundaryCollar.toBoundaryCollar.originalBoundaryU_V_abs_sub_block_lt (by norm_num) i)
+    (fun i => S.boundaryCollar.toBoundaryCollar.originalBoundaryV_eq_one_of_mem_safeBand i)
+    (fun i => S.boundaryCollar.toBoundaryCollar.original (by norm_num) i)
 
 end BoundarySupplyCore
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM}
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
-  {bcut bder κ : ℝ} (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  {bcut bder κ : ℝ} (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
 
 theorem E_eq_boundaryOriginalMap_of_emptySlots : C.E = S.boundaryOriginalMap := by
   rw [E_eq]
   simp only [Ψ, BoundarySupply.emptySlots_adjust, Function.id_comp]
 
 theorem emptySlots_cuspCore_row_chain :
-    ((∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
+    ((∀ i, S.boundaryCollar.toBoundaryCollar.BoundaryCuspCoreComponent
         (chainBoundaryU C.E) (chainBoundaryV C.E) i) ∧
-      BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
+      BoundaryCollar.BoundaryGeometricOutput S.boundaryCollar.toBoundaryCollar
         (chainBoundaryU C.E) (chainBoundaryV C.E)
         S.toBoundarySupplyCore.zeroBall) ∧
       ∀ ZC : BoundaryInitialCoresSpec C,
-        BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
+        BoundaryCollar.BoundaryGeometricOutput S.boundaryCollar.toBoundaryCollar
           (chainBoundaryU C.E) (chainBoundaryV C.E) ZC.core := by
   have hE := C.E_eq_boundaryOriginalMap_of_emptySlots
   obtain ⟨eU, eV⟩ := S.toBoundarySupplyCore.chainBoundary_boundaryOriginalMap
-  have hU : chainBoundaryU C.E = S.packet.toBoundaryCollar.originalBoundaryU := by
+  have hU : chainBoundaryU C.E = S.boundaryCollar.toBoundaryCollar.originalBoundaryU := by
     rw [hE]
     exact eU
-  have hV : chainBoundaryV C.E = S.packet.toBoundaryCollar.originalBoundaryV := by
+  have hV : chainBoundaryV C.E = S.boundaryCollar.toBoundaryCollar.originalBoundaryV := by
     rw [hE]
     exact eV
   have hu : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU C.E i) := fun i => by
     rw [hU]
-    exact S.packet.toBoundaryCollar.contMDiff_originalBoundaryU i
-  have hBI : ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
+    exact S.boundaryCollar.toBoundaryCollar.contMDiff_originalBoundaryU i
+  have hBI : ∀ (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier),
       |(augmentedBoundaryCoord i (C.E p)).1 -
-          (S.packet.toBoundaryCollar.block i p).1| < 1 / 10000000 ∧
+          (S.boundaryCollar.toBoundaryCollar.block i p).1| < 1 / 10000000 ∧
         |(augmentedBoundaryCoord i (C.E p)).2 -
-          (S.packet.toBoundaryCollar.block i p).2| < 1 / 10000000 := fun i p => by
+          (S.boundaryCollar.toBoundaryCollar.block i p).2| < 1 / 10000000 := fun i p => by
     have h1 : (augmentedBoundaryCoord i (C.E p)).1 =
-        S.packet.toBoundaryCollar.originalBoundaryU i p := congrFun (congrFun hU i) p
+        S.boundaryCollar.toBoundaryCollar.originalBoundaryU i p := congrFun (congrFun hU i) p
     have h2 : (augmentedBoundaryCoord i (C.E p)).2 =
-        S.packet.toBoundaryCollar.originalBoundaryV i p := congrFun (congrFun hV i) p
+        S.boundaryCollar.toBoundaryCollar.originalBoundaryV i p := congrFun (congrFun hV i) p
     rw [h1, h2]
-    exact S.packet.toBoundaryCollar.originalBoundaryU_V_abs_sub_block_lt (by norm_num) i p
-  have hBFM : ∀ (i : Fin S.packet.cusp.count),
-      ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
+    exact S.boundaryCollar.toBoundaryCollar.originalBoundaryU_V_abs_sub_block_lt (by norm_num) i p
+  have hBFM : ∀ (i : Fin S.boundaryCollar.cusp.count),
+      ∀ p ∈ S.boundaryCollar.toBoundaryCollar.safeBand i,
         (augmentedBoundaryCoord i (C.E p)).2 = 1 := fun i p hp => by
     have h2 : (augmentedBoundaryCoord i (C.E p)).2 =
-        S.packet.toBoundaryCollar.originalBoundaryV i p := congrFun (congrFun hV i) p
+        S.boundaryCollar.toBoundaryCollar.originalBoundaryV i p := congrFun (congrFun hV i) p
     rw [h2]
-    exact S.packet.toBoundaryCollar.originalBoundaryV_eq_one_of_mem_safeBand i p hp
-  have hBD : ∀ (i : Fin S.packet.cusp.count),
-      ∀ x ∈ S.packet.toBoundaryCollar.collarBand i,
-      38 ≤ S.packet.toBoundaryCollar.height i x →
-      S.packet.toBoundaryCollar.height i x ≤ 42 →
+    exact S.boundaryCollar.toBoundaryCollar.originalBoundaryV_eq_one_of_mem_safeBand i p hp
+  have hBD : ∀ (i : Fin S.boundaryCollar.cusp.count),
+      ∀ x ∈ S.boundaryCollar.toBoundaryCollar.collarBand i,
+      38 ≤ S.boundaryCollar.toBoundaryCollar.height i x →
+      S.boundaryCollar.toBoundaryCollar.height i x ≤ 42 →
       ∀ v : TangentSpace W.model x,
         |mvfderiv W.model (fun y => chainBoundaryU C.E i y -
-            S.packet.toBoundaryCollar.height i y) x v| ≤
+            S.boundaryCollar.toBoundaryCollar.height i y) x v| ≤
           1 / 1000000 * Real.sqrt (g.inner x v v) := fun i => by
     rw [hU]
-    exact S.packet.toBoundaryCollar.original (by norm_num) i
+    exact S.boundaryCollar.toBoundaryCollar.original (by norm_num) i
   exact ⟨C.row_chain hu (by norm_num) (by norm_num) (by norm_num) hBI hBFM hBD,
     fun ZC => C.output_chain_initialCores hu (by norm_num) (by norm_num)
       (by norm_num) hBI hBFM hBD ZC⟩
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 end Supply
 

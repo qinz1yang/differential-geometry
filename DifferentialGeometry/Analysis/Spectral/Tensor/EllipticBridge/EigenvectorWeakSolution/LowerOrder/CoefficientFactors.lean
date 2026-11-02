@@ -265,7 +265,7 @@ def valuePartialFactor
   fun y =>
     covChartMetricGram (I := I) (M := M) g r s α P Q y *
         chartInvGramEuclid (I := I) g α k l y *
-      lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y
+      lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -277,7 +277,7 @@ lemma valuePartialFactor_contDiffOn
       (chartTargetEuclid (I := I) (M := M) α) :=
   ((covChartMetricGram_contDiffOn (I := I) (M := M) g r s α P Q).mul
       (chartInvGramEuclid_contDiffOn (I := I) g α k l)).mul
-    (lowerOrderRotationLOCoeff_contDiffOn (I := I) (M := M) g r s α P₀ l Q)
+    (lowerOrderRotationCoeff_contDiffOn (I := I) (M := M) g r s α P₀ l Q)
 
 def valueComponentFactor
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -290,7 +290,7 @@ def valueComponentFactor
           chartInvGramEuclid (I := I) g α k l y *
         (euclidPartial (E := E) l
               (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-            lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y) *
+            lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y) *
       covDerivLowerOrderCoeff (I := I) (M := M) g r s α k P.1 p.1 P.2 p.2 y
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
@@ -306,7 +306,7 @@ lemma valueComponentFactor_contDiffOn
         (chartInvGramEuclid_contDiffOn (I := I) g α k l)).mul
       ((euclidPartial_contDiffOn_target (I := I) (M := M) α l
           (gramInvEntry_contDiffOn (I := I) (M := M) g r s α Q P₀)).add
-        (lowerOrderRotationLOCoeff_contDiffOn (I := I) (M := M)
+        (lowerOrderRotationCoeff_contDiffOn (I := I) (M := M)
           g r s α P₀ l Q))).mul
     (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α k P.1 p.1 P.2 p.2)
 
@@ -345,23 +345,23 @@ lemma covLowerOrderRotationValueCoeff_pouSmul_eqOn_section
                 (chartPushedRaw I α
                   (tensorChartComponentRaw (I := I) (M := M)
                     g r s (pouSmul (I := I) (M := M) g r s α wₙ) α P.1 P.2)) y *
-              lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y
+              lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y
             + covDerivLowerOrderTerm (I := I) (M := M) g r s
                   (pouSmul (I := I) (M := M) g r s α wₙ) α k P.1 P.2 y *
                 euclidPartial (E := E) l
                   (gramInvEntry (I := I) (M := M) g r s α Q P₀) y
             + covDerivLowerOrderTerm (I := I) (M := M) g r s
                   (pouSmul (I := I) (M := M) g r s α wₙ) α k P.1 P.2 y *
-                lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y) =
+                lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y) =
         chartInvGramEuclid (I := I) g α k l y *
-            lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y *
+            lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y *
             euclidPartial (E := E) k
               (tensorChartComponent (I := I) (M := M) g r s wₙ α P.1 P.2) y
           + ∑ p : TensorCompIdx (E := E) r s,
               chartInvGramEuclid (I := I) g α k l y *
                   (euclidPartial (E := E) l
                       (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-                    lowerOrderRotationLOCoeff (I := I) (M := M)
+                    lowerOrderRotationCoeff (I := I) (M := M)
                       g r s α P₀ l Q y) *
                   covDerivLowerOrderCoeff (I := I) (M := M)
                     g r s α k P.1 p.1 P.2 p.2 y *
@@ -382,7 +382,7 @@ lemma covLowerOrderRotationValueCoeff_pouSmul_eqOn_section
               chartInvGramEuclid (I := I) g α k l y *
                   (euclidPartial (E := E) l
                       (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-                    lowerOrderRotationLOCoeff (I := I) (M := M)
+                    lowerOrderRotationCoeff (I := I) (M := M)
                       g r s α P₀ l Q y) *
                   covDerivLowerOrderCoeff (I := I) (M := M)
                     g r s α k P.1 p.1 P.2 p.2 y *
@@ -401,7 +401,7 @@ lemma covLowerOrderRotationValueCoeff_pouSmul_eqOn_section
                       g r s α k P.1 p.1 P.2 p.2 y *
                     tensorChartComponent (I := I) (M := M)
                       g r s wₙ α p.1 p.2 y) *
-                lowerOrderRotationLOCoeff (I := I) (M := M)
+                lowerOrderRotationCoeff (I := I) (M := M)
                   g r s α P₀ l Q y) from by
       rw [Finset.sum_mul, Finset.sum_mul, Finset.mul_sum, Finset.mul_sum,
         ← Finset.sum_add_distrib]
@@ -414,7 +414,7 @@ lemma covLowerOrderRotationValueCoeff_pouSmul_eqOn_section
       covChartMetricGram (I := I) (M := M) g r s α P Q y *
           (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
             (chartInvGramEuclid (I := I) g α k l y *
-                  lowerOrderRotationLOCoeff (I := I) (M := M)
+                  lowerOrderRotationCoeff (I := I) (M := M)
                     g r s α P₀ l Q y *
                   euclidPartial (E := E) k
                     (tensorChartComponent (I := I) (M := M)
@@ -423,7 +423,7 @@ lemma covLowerOrderRotationValueCoeff_pouSmul_eqOn_section
                   chartInvGramEuclid (I := I) g α k l y *
                       (euclidPartial (E := E) l
                           (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-                        lowerOrderRotationLOCoeff (I := I) (M := M)
+                        lowerOrderRotationCoeff (I := I) (M := M)
                           g r s α P₀ l Q y) *
                       covDerivLowerOrderCoeff (I := I) (M := M)
                         g r s α k P.1 p.1 P.2 p.2 y *
@@ -444,7 +444,7 @@ lemma covLowerOrderRotationValueCoeff_pouSmul_eqOn_section
               covChartMetricGram (I := I) (M := M) g r s α P Q y *
                 ∑ l : Fin (Module.finrank ℝ E),
                   (chartInvGramEuclid (I := I) g α k l y *
-                        lowerOrderRotationLOCoeff (I := I) (M := M)
+                        lowerOrderRotationCoeff (I := I) (M := M)
                           g r s α P₀ l Q y *
                         euclidPartial (E := E) k
                           (tensorChartComponent (I := I) (M := M)
@@ -454,7 +454,7 @@ lemma covLowerOrderRotationValueCoeff_pouSmul_eqOn_section
                             (euclidPartial (E := E) l
                                 (gramInvEntry (I := I) (M := M)
                                   g r s α Q P₀) y +
-                              lowerOrderRotationLOCoeff (I := I) (M := M)
+                              lowerOrderRotationCoeff (I := I) (M := M)
                                 g r s α P₀ l Q y) *
                             covDerivLowerOrderCoeff (I := I) (M := M)
                               g r s α k P.1 p.1 P.2 p.2 y *

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hwitC_hderivC_of_hPN :
+theorem exists_eventually_canonicalWitness_and_scalarDerivativeBound :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
@@ -99,7 +99,7 @@ theorem hwitC_hderivC_of_hPN :
             (Iic (v : ℝ)) v| ≤
             Ctime' * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2) := by
-  obtain ⟨ε₀, hε₀, hQC⟩ := hdistQC_of_C11G3_eventually.{u}
+  obtain ⟨ε₀, hε₀, hQC⟩ := traceDistance_le_seedDistance_add_of_tracedRegion.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro eps C1' C2' Ctime' K j t hjt htj Kh σ y R r L Tn aSeed haT hsT has pT seedTrace hσt
     hhalf htime hR hL hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀

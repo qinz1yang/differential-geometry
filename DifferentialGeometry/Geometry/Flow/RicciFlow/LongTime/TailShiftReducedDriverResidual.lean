@@ -135,7 +135,7 @@ def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE3 K σ y qK T₀K recordsK ∧
+          pointwiseCapWindowAvoidanceResidual K σ y qK T₀K recordsK ∧
           (∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2) ∧
           (∀ n, (K n).EventSlabsDerivative Ctime (Q n) (Fin.last (K n).eventCount)) ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -318,7 +318,7 @@ def TimeDerivativeTailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE3 K σ y qK T₀K recordsK ∧
+          pointwiseCapWindowAvoidanceResidual K σ y qK T₀K recordsK ∧
           (∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2) ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
             (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab

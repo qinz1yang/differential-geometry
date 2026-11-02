@@ -23,7 +23,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_CXOU2_pos p6CoarseC p6CoarseC_eq)
+open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos p6CoarseC p6CoarseC_eq)
 
 namespace ObservedHistory
 
@@ -337,7 +337,7 @@ theorem no_coarse_joint_prefix :
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  refine ⟨epsW_CXOU2_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
+  refine ⟨LongTime.epsW_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨hC, hdec⟩ := Classical.choose_spec
     ((Classical.choose_spec ancientWitness_decoupled.{u}).2 ε hε hsmall)
   have hcoarse := LongTime.p6CoarseC_eq.{u} ⟨hε, hsmall⟩
@@ -350,7 +350,7 @@ theorem no_coarse_joint_prefix :
     exact false_of_jointPrefix_and_not_spatialCanonicalTimeControl.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX hεN
       hεcone _ hC
       (hcloseF_plus_kappaOnly_exp.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX hεN hεcone _ hC
-        (false_of_selection_finalSlab_lateHI_prefix_exp.{u} LongTime.epsW.{u} ε hε hsmall hεW
+        (false_of_noCanonicalTimeControl_terminal_slab_lateHamiltonIveySelection.{u} LongTime.epsW.{u} ε hε hsmall hεW
           hεX hεN _ hC (hdec ε hε hεW))) hC1' hC2' hCtime'
       (P := P) (g := g) (F := F) (q := q)
 

@@ -22,10 +22,10 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling p6BadCHN badTransitionMargin)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling badSpatialWitnessCeiling badTransitionMargin)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem neckScaleLowerBound_and_tracedRegion_of_driver :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -49,8 +49,8 @@ theorem neckScaleLowerBound_and_tracedRegion_of_driver :
       2 ≤ pB.modelOrder →
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ (pF : CutoffParameters) (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
@@ -560,8 +560,8 @@ theorem neckScaleLowerBound_and_tracedRegion_of_driver :
       2 ≤ pB.modelOrder →
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ →
       ∀ (pF : CutoffParameters) (records : ∀ n (e : Fin (F.tower.history n).eventCount),
         GeometricCutoffRecord (F.tower.history n).toHistory e pF),
@@ -674,7 +674,7 @@ theorem neckScaleLowerBound_and_tracedRegion_of_driver :
             ∀ (tt : Icc (0 : ℝ) (Kh k).horizon), (tt : ℝ) = t →
             ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
               (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
-  obtain ⟨ε₀, hε₀, hdrv⟩ := hTR_of_driver_gate.{u}
+  obtain ⟨ε₀, hε₀, hdrv⟩ := isTracedRegion_of_driver_gate.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g εP6 hle hεP6' hpk
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol ε C1 C2 Ctime
@@ -720,7 +720,7 @@ theorem neckScaleLowerBound_and_tracedRegion_of_driver :
   have hTD := timeDerivativeSupply_mono hTD₀
     (((DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime.{u} hfine).trans
       (DifferentialGeometry.RicciFlow.LongTime.standardTimeCeiling_le_extendedTimeCeiling.{u} Γ)).trans_eq hCt.symm)
-  have hsupA := DifferentialGeometry.RicciFlow.LongTime.hsupA_of_hP6bEnv (hεP6' Γ Γf) hcol T hcert F q₀ hF h2
+  have hsupA := DifferentialGeometry.RicciFlow.LongTime.exists_kappaSeedWindowFwd_rescaled_of_certifiedTower (hεP6' Γ Γf) hcol T hcert F q₀ hF h2
     hacc hrad hord
   have hdq : ∀ x : ℝ, 0 ≤ x → q₀.neckRadius x = q.neckRadius x := fun x hx =>
     (h2 x hx).2.trans (hq x hx).2.symm

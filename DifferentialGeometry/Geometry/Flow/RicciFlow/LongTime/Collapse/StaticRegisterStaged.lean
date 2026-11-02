@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdp06
+import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 

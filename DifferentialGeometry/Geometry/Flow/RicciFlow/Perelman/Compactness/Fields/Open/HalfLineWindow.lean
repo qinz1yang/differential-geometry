@@ -81,9 +81,9 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
   classical
   let Φ := FlowSequence.singletonTimeMaps P.maps 0 hzero
   have hsrc : SourceIsSigmaCompact Φ := fun i =>
-    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (Φ.source_open i)
+    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (Φ.source_open i)
   have htgt : TargetIsSigmaCompact Φ := fun i =>
-    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (Φ.target_open i)
+    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (Φ.target_open i)
   obtain ⟨bf⟩ := nonempty_bumpFamily Φ
   refine ⟨bf, hsrc, htgt, ?_⟩
   apply nonempty_halfLineMetricConvergenceData (Φ := Φ)
@@ -185,9 +185,9 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
   let Ψ := pointedCGHMapsOfManifold (L.windowSequence (hw.le.trans hwd.le))
     L.space L.subseq L.maps
   have ksrc : SourceIsSigmaCompact Ψ := fun i =>
-    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (Ψ.source_open i)
+    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (Ψ.source_open i)
   have ktgt : TargetIsSigmaCompact Ψ := fun i =>
-    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (Ψ.target_open i)
+    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (Ψ.target_open i)
   obtain ⟨cg⟩ := nonempty_bumpFamily Ψ
   refine ⟨cg, ksrc, ktgt, ?_⟩
   obtain ⟨n, hn⟩ := exists_nat_ge width

@@ -887,7 +887,7 @@ theorem eventually_exists_bufferedFootprint_of_blockTower {P : OrientedThreeStag
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk) := by
   exact eventually_exists_bufferedFootprint_of_guardedLocalSupplies hεle hphi hmargin hrecords hpinch hderivL hgradL
-    (DifferentialGeometry.RicciFlow.LongTime.hsupA_of_hP6bEnv hεP6 hcollar Tw hcert F q hF hq hacc hrad hord)
+    (DifferentialGeometry.RicciFlow.LongTime.exists_kappaSeedWindowFwd_rescaled_of_certifiedTower hεP6 hcollar Tw hcert F q hF hq hacc hrad hord)
     hdistLA hscaleSep hε0 hε hC1f hC2f hm0 hm1 hkk
 
 theorem eventually_exists_bufferedFootprint_of_hamiltonIveyInitial {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -1288,7 +1288,7 @@ theorem eventually_exists_bufferedFootprint_of_hamiltonIveyInitial {P : Oriented
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk) := by
-  obtain ⟨phi, hphi, hpinch, -⟩ := hpinch_slot_of_HIProp (ε := ε) (C1 := C1) (C2 := C2)
+  obtain ⟨phi, hphi, hpinch, -⟩ := exists_admissiblePinchingFunction_with_eventual_slab_control_of_hamiltonIvey (ε := ε) (C1 := C1) (C2 := C2)
     (Ctime := Ctime) F hinit hrecT
   exact eventually_exists_bufferedFootprint_of_blockTower hεle hphi hmargin hrecords hpinch hderivL hgradL
     hεP6

@@ -18,7 +18,7 @@ variable {V E H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ V] [FiniteDimensional ℝ E]
 
-theorem finite_packet_graph_rank (Φ : E → H) (Q : H →L[ℝ] E)
+theorem graph_projection_surjective_and_rank_bounds (Φ : E → H) (Q : H →L[ℝ] E)
     (hQ : ‖Q‖ ≤ 1) (hgraph : ∀ u, Q (Φ u) = u)
     (η : V → E) (f : V → H) (x : V)
     (hΦ : DifferentiableAt ℝ Φ (η x)) {a e b l : ℝ}
@@ -44,7 +44,7 @@ theorem finite_packet_graph_rank (Φ : E → H) (Q : H →L[ℝ] E)
   exact ContinuousLinearMap.projected_range_surjective_of_approximation _ _ _ ha he hl
     hlower hT hL herror
 
-theorem finite_packet_pruned_rank (Φ : E → H) (K : H →L[ℝ] H)
+theorem pruned_graph_projection_surjective_and_rank_bounds (Φ : E → H) (K : H →L[ℝ] H)
     (Q : H →L[ℝ] E) (hK : ‖K‖ ≤ 1) (hQ : ‖Q‖ ≤ 1)
     (hgraph : ∀ u, Q (K (Φ u)) = u)
     (η : V → E) (f : V → H) (x : V) (hf : DifferentiableAt ℝ f x)
@@ -72,7 +72,7 @@ theorem finite_packet_pruned_rank (Φ : E → H) (K : H →L[ℝ] H)
   exact ContinuousLinearMap.pruned_graph_range_surjective_of_approximation _ _ _ _ _
     hK hQ hQT hKD ha he hl hT hL herror
 
-theorem finite_packet_normalized_normal_reduction [FiniteDimensional ℝ H]
+theorem normalized_normal_reduction_rank [FiniteDimensional ℝ H]
     {A : Type*} (S : Finset A) (hS : S.Nonempty) (L : A → Submodule ℝ H)
     (x : A → H) (w : A → ℝ) (hw : ∀ i ∈ S, 0 < w i)
     {k : ℕ} (hdim : ∀ i ∈ S, Module.finrank ℝ (L i) ≤ k) (z : H) :
@@ -92,7 +92,7 @@ theorem finite_packet_normalized_normal_reduction [FiniteDimensional ℝ H]
     (fun i => w i / ∑ j ∈ S, w j) hnorm hdim (Ici (1 / 2 : ℝ)) (by norm_num) z
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ E] in
-theorem finite_packet_adjustment_ledger {Z : Type*}
+theorem retained_projection_cutoff_adjustment_invariants {Z : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (K : H →L[ℝ] Z) (J : E →L[ℝ] H) (hKJ : K.comp J = 0)
     (ψ : H → ℝ) (v : H → E) (f : V → H) {x : V}
@@ -120,7 +120,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
 omit [CompleteSpace H] in
-theorem finite_packet_orthogonal_cutoff_adjustment_value_derivative_le
+theorem orthogonal_cutoff_adjustment_value_derivative_le
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     {f : E → H} {ψ : H → ℝ} {P : Q → Q} {x : E} (A : Q →L[ℝ] Q)
     (hf : DifferentiableAt ℝ f x) (hψ : DifferentiableAt ℝ ψ (f x))
@@ -140,7 +140,7 @@ theorem finite_packet_orthogonal_cutoff_adjustment_value_derivative_le
     hcutoff hvalue hcutoffDeriv hfirst hcomparison hnormal
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace H] in
-theorem finite_packet_orthogonal_cutoff_retains_complement
+theorem orthogonal_cutoff_retains_complement
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     (ψ : H → ℝ) (v : H → Q) :
     (fun x => Qᗮ.starProjection (x + ψ x • Q.subtypeL (v x))) = Qᗮ.starProjection := by
@@ -149,14 +149,14 @@ theorem finite_packet_orthogonal_cutoff_retains_complement
   exact Q.starProjection_orthogonal_apply_eq_zero x.property
 
 omit [CompleteSpace H] in
-theorem finite_packet_cutoff_postcomposition_fiber_kernel_inclusions {f : E → H} {Ψ : H → H} {x : E}
+theorem cutoff_postcomposition_fiber_kernel_inclusions {f : E → H} {Ψ : H → H} {x : E}
     (hf : DifferentiableAt ℝ f x) (hΨ : DifferentiableAt ℝ Ψ (f x)) :
     (∀ p q, f p = f q → (Ψ ∘ f) p = (Ψ ∘ f) q) ∧
       (fderiv ℝ f x).ker ≤ (fderiv ℝ (Ψ ∘ f) x).ker := by
   exact ⟨fun _ _ h => congrArg Ψ h, ker_fderiv_le_ker_postcomp hf hΨ⟩
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace H] in
-theorem finite_packet_nested_orthogonal_cutoff_factor (Q₂ Q₃ : Submodule ℝ H)
+theorem nested_orthogonal_cutoff_factor (Q₂ Q₃ : Submodule ℝ H)
     [Q₂.HasOrthogonalProjection] [Q₃.HasOrthogonalProjection] (hle : Q₃ ≤ Q₂)
     (φ : H → ℝ) (P : H → H) :
     (fun x => Q₂.starProjection (x + φ (Q₂.starProjection x) •

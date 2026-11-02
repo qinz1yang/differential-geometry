@@ -84,7 +84,7 @@ theorem eventually_zero_cutoff_family_of_assignment (hdim : Module.finrank ℝ E
   obtain ⟨β₀, hβ₀, hβ₀a, hS2⟩ := hS2 γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun β hβ2 hββ₀ hβ3 hβ1 hβone ζ hβζ hζone => ?_⟩
   obtain ⟨ε, δ', Λ', hε, -, hδ', hΛ', hZ⟩ :=
-    exists_selected_zero_packets_with_cutoffs.{u, v} (E := E) (H := H) (I := I) hdim hβ1 hβone
+    exists_zero_splitting_cover_with_cutoffs.{u, v} (E := E) (H := H) (I := I) hdim hβ1 hβone
       hβζ hζone
   refine ⟨ε, δ', Λ', hε, hδ', hΛ', fun σ hσ hσa hση Λ hΛ hΛs => ?_⟩
   obtain ⟨w₀, hw₀, hS2⟩ := hS2 β hβ2 hββ₀ hβ3 σ hσ hσa hση Λ hΛ hΛs

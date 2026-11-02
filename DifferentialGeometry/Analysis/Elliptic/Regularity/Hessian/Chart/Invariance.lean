@@ -838,7 +838,7 @@ def chartFrobeniusSqGradVectorBridge
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [T2Space M] [SigmaCompactSpace M] in
-@[simp] lemma chartFrobeniusSqHSBridge_def
+@[simp] lemma chartFrobeniusSqGradVectorBridge_iff
     (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ) (x : M) :
     chartFrobeniusSqGradVectorBridge (I := I) (M := M) g α f x ↔
       chartHessFrobeniusSqOnChartAlpha (I := I) (M := M) g α f x =
@@ -854,13 +854,13 @@ theorem chartFrobeniusInvariance_of_gradVectorBridge
     chartFrobeniusInvariance (I := I) (M := M) g α f x := by
   classical
   rw [chartFrobeniusInvariance_def]
-  rw [chartFrobeniusSqHSBridge_def] at h_HS
+  rw [chartFrobeniusSqGradVectorBridge_iff] at h_HS
   rw [h_HS]
   exact frobeniusSq_grad_vector_eq_chartHessFrobeniusSq (I := I) g hf x
 
 omit [CompactSpace M] in
 omit [SigmaCompactSpace M] in
-theorem smoothTensorPairingChart_eq_hessPairingChart_of_HSBridge
+theorem smoothTensorPairingChart_eq_hessPairingChart_of_gradVectorBridge
     (g : SmoothRiemannianMetric I M) (α : M)
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)

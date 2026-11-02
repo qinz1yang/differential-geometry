@@ -62,11 +62,11 @@ universe u
 
 private theorem capCore_of_puncturedProjectiveDiffeomorph
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮I3, I3⟯ M)
-    (ball : PartialDiffeomorph I3 I3 ThreeSpace RealProjectiveThreeSpace ∞)
+    (e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M)
+    (ball : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace RealProjectiveThreeSpace ∞)
     (hball : Metric.closedBall (0 : ThreeSpace) 2 ⊆ ball.source)
     (hcenter : ball 0 = realProjectiveThreeSpacePuncture) :
-    ∃ F : PartialDiffeomorph I3 I3 RealProjectiveThreeSpace M ∞,
+    ∃ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel RealProjectiveThreeSpace M ∞,
       F.source = {q | q ≠ realProjectiveThreeSpacePuncture} ∧
       (∀ q : PuncturedRealProjectiveThreeSpace, F q.val = e q) ∧
       Nonempty (CapCore (F '' (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ)) := by
@@ -77,7 +77,7 @@ private theorem capCore_of_puncturedProjectiveDiffeomorph
       ⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩
     let y := twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture (z,0)
     exact ⟨⟨realProjectiveSpaceQuotientMap y.val,y.property⟩⟩
-  let G : PartialDiffeomorph I3 I3 M RealProjectiveThreeSpace ∞ :=
+  let G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M RealProjectiveThreeSpace ∞ :=
     PartialDiffeomorph.liftTargetOpen (U := O) e.symm.toPartialDiffeomorph rfl
   let F := G.symm
   have hFsource : F.source = {q | q ≠ realProjectiveThreeSpacePuncture} := rfl
@@ -96,8 +96,8 @@ private theorem capCore_of_puncturedProjectiveDiffeomorph
     exact hq ⟨0, by simp, hcenter.trans heq.symm⟩
   let Z := ULift.{u} RealProjectiveThreeSpace
   let : ChartedSpace ThreeSpace Z := Topology.uliftChartedSpace _ _
-  let : IsManifold I3 ∞ Z := Topology.isManifold_ulift I3 _
-  let lift : RealProjectiveThreeSpace ≃ₘ⟮I3,I3⟯ Z := Topology.uliftDiffeomorph I3 _
+  let : IsManifold ThreeSpaceModel ∞ Z := Topology.isManifold_ulift ThreeSpaceModel _
+  let lift : RealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel,ThreeSpaceModel⟯ Z := Topology.uliftDiffeomorph ThreeSpaceModel _
   let bp := ball.trans lift.toPartialDiffeomorph
   let fp := lift.symm.toPartialDiffeomorph.trans F
   let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
@@ -155,7 +155,7 @@ universe u
 
 private theorem capCore_diagonalSlab
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) :
     Nonempty (CapCore (d '' (Geometry.cylinderDiagonalQuotientMap ''
       (univ ×ˢ Icc (-L) L)))) := by

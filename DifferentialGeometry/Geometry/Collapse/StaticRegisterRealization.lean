@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
 
 set_option autoImplicit false
@@ -27,11 +27,11 @@ theorem posOr_pos (x : ℝ) : 0 < posOr x := by
 theorem posOr_eq {x : ℝ} (h : 0 < x) : posOr x = x := by
   simp only [posOr, h, ↓reduceIte]
 
-def closedβV3 (β₁ : ℝ) (ex : ClosedExclusions) (n : ℕ) : ℝ :=
+def closedBetaByDimension (β₁ : ℝ) (ex : ClosedExclusions) (n : ℕ) : ℝ :=
   if n = 1 then β₁ else if n = 2 then ex.β₂ else if n = 3 then ex.β₃ else 0
 
-theorem ClosedCollapseRegister.β_eq_closedβV3 {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
-    (R : ClosedCollapseRegister D T) : R.β = closedβV3 R.later.split.β₁ R.later.excl :=
+theorem ClosedCollapseRegister.β_eq_closedBetaByDimension {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+    (R : ClosedCollapseRegister D T) : R.β = closedBetaByDimension R.later.split.β₁ R.later.excl :=
   rfl
 
 theorem boundaryDerivativeConstant_pos {A : ℝ → ℝ} {K : ℕ} (hA : ∀ x, 0 < x → 0 < A x)
@@ -69,7 +69,7 @@ def partialClosedZeroCurvatureFamilyOnTail (K : ℕ) (Wseq : ℕ → CompactCarr
       R.later.split.b R.later.split.β₁ ∧
     ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
       Nonempty (PartialClosedZeroCurvatureFamily K R M δ εr Λz) ∧
-        Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ Lc18ExclusionOut R M
+        hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnCollapseScaleWindow R M
 
 def closedFamilyAt (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
@@ -102,12 +102,12 @@ structure ClosedStrategyRefines {D : ClosedEarlyData} (T U : ClosedCollapseThres
   LmaxLow_eq : T.LmaxLow = U.LmaxLow
   endpointUp_eq : T.endpointUp = U.endpointUp
   circleUp_le : ∀ st θs θe θ₂, T.circleUp st θs θe θ₂ ≤ U.circleUp st θs θe θ₂
-  threeSplittingExclusionBound_le : T.lc18 ≤ U.lc18
+  threeSplittingExclusionBound_le : T.threeSplittingExclusionBound ≤ U.threeSplittingExclusionBound
   β₂Up_le : ∀ st ci β₃, T.β₂Up st ci β₃ ≤ U.β₂Up st ci β₃
   ΔLow_ge : ∀ st ci β₃ β₂, U.ΔLow st ci β₃ β₂ ≤ T.ΔLow st ci β₃ β₂
   errorsUp_le : ∀ st ci ex, T.errorsUp st ci ex ≤ U.errorsUp st ci ex
   sectionUp_le : ∀ st ci ex co, T.sectionUp st ci ex co ≤ U.sectionUp st ci ex co
-  lfr29W_le : ∀ st ci ex co bd, T.lfr29W st ci ex co bd ≤ U.lfr29W st ci ex co bd
+  coarseBorderScale_le : ∀ st ci ex co bd, T.coarseBorderBound st ci ex co bd ≤ U.coarseBorderBound st ci ex co bd
   σcolUp_le : ∀ st ci ex co bd wk s, T.σcolUp st ci ex co bd wk s ≤ U.σcolUp st ci ex co bd wk s
   scaleUp_le : ∀ st ci ex er, T.scaleUp st ci ex er ≤ U.scaleUp st ci ex er
   wUp_le : ∀ st ci ex er Λ, T.wUp st ci ex er Λ ≤ U.wUp st ci ex er Λ

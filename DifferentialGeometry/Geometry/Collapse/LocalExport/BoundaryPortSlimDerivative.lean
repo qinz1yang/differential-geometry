@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
 import DifferentialGeometry.Geometry.Fibration.CircleGram
@@ -31,7 +31,7 @@ local instance instMetricN_BSD_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -41,7 +41,7 @@ local instance instChartedN_BSD_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -51,7 +51,7 @@ local instance instMetricC_BSD_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -137,7 +137,7 @@ theorem SlimCentreOn.abs_coord_sub_le_SGP2_BAUGP {β₁ : ℝ} {j : X}
   suffices h' : |S.coord y - S.coord z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) by
     calc |S.coord y - S.coord z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) := h'
       _ = (1 + σs) * (ρ j)⁻¹ * dist y z := by ring
-  let P := S.packet
+  let P := S.zeroLevelChart
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
@@ -203,7 +203,7 @@ theorem SlimCentreOn.test_phys {β₁ : ℝ} {j : X} (S : SlimCentreOn X g hmetr
       ((splitMap S y).fst - (splitMap S x).fst) / r| < σs by
     rw [hsm] at hT'
     exact abs_sub_lt_of_normalized hrpos hT'
-  let P := S.packet
+  let P := S.zeroLevelChart
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
@@ -558,7 +558,7 @@ theorem exists_slim_chart_derivative_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 �
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         ∀ i (hi : i ∈ P.slim.centres), ∀ j (hj : j ∈ slimList P.slim i), ∃ a : ℝ,
@@ -595,8 +595,8 @@ theorem exists_slim_chart_derivative_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 �
   have hβref : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (θ ^ 2 / (2 * 10 ^ 6) / 100) :=
     hβ1.trans (min_le_right _ _)
   obtain ⟨a, ha, hRA⟩ := hRArow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂
-    Ue₁ Ue₂ P.toLocalPacketsOnB hβ2 hβη hLmax hΛ hLΛ i hi j hj
-  obtain ⟨-, hs1, hs2, hdij⟩ := slim_list_bounds P.toLocalPacketsOnB hΔ0 hΛ hLΛ hj
+    Ue₁ Ue₂ P.toLocalChartFamilyWithEdgeFamilyOn hβ2 hβη hLmax hΛ hLΛ i hi j hj
+  obtain ⟨-, hs1, hs2, hdij⟩ := slim_list_bounds P.toLocalChartFamilyWithEdgeFamilyOn hΔ0 hΛ hLΛ hj
   have hri := hρ i
   have hii : i ∈ ball i (10 ^ 6 * Δ * ρ i) := mem_ball_self (by positivity)
   have hvs0 : 0 ≤ vs := (abs_nonneg _).trans (P.slim_value_sgpRaw hi hii).le

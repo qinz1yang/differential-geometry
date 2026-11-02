@@ -40,7 +40,7 @@ structure SlimCentre (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   factor_dist : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ
   split : @KleinerLottApprox X (WithLp 2 (ℝ × Z)) (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j
     (WithLp.toLp 2 ((0 : ℝ), z)) β₁
-  packet :
+  zeroLevelChart :
     let hMc : CompleteSpace X := complete_of_compact
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -64,7 +64,7 @@ structure SlimCentre (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
       radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI : CompleteSpace X :=
       (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-    SlimProductModel packet.toSlimChart K
+    SlimProductModel zeroLevelChart.toSlimChart K
 
 structure SlimFamily (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))

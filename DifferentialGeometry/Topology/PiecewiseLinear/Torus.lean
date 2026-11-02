@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsBallPairOfInteriorEssentialDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Moise252Producer
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.OrientableLoopTheorem
 import DifferentialGeometry.Topology.PiecewiseLinear.NestedTori
 import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
 import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellHomology
@@ -15,7 +15,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem moise306_of_moise252 (h252 : Moise252) : Moise306 := by
+theorem moise306_of_moise252 (h252 : OrientableLoopTheorem) : ToroidalShellContainsSeparatingPLTorus := by
   intro Y T₀ T₁ hY
   obtain ⟨L, hLfin, hL, hLc, hLo, -, hsep, -, -, hχ, hLY, -⟩ :=
     hY.exists_separating_surface_bettiOne_eq_two h252
@@ -24,7 +24,7 @@ theorem moise306_of_moise252 (h252 : Moise252) : Moise306 := by
     hL.nonempty_homeomorph_torus_of_isOrientable_of_eulerChar_eq_zero L hLc hLo hχ⟩,
     hLY, hsep⟩
 
-theorem moise307_of_moise306_of_moise252 (h306 : Moise306) (h252 : Moise252) : Moise307 := by
+theorem moise307_of_moise306_of_moise252 (h306 : ToroidalShellContainsSeparatingPLTorus) (h252 : OrientableLoopTheorem) : NestedSolidToriContainCylindricalSolidTorus := by
   classical
   intro S₁ S₂ hS₁ hS₂ h₁₂ hshell
   obtain ⟨T, hT, hTshell, hsep⟩ := h306 _ _ _ hshell
@@ -104,13 +104,13 @@ theorem moise307_of_moise306_of_moise252 (h306 : Moise306) (h252 : Moise252) : M
     rw [heq] at hnull
     exact (not_nullhomotopic_inclusion_of_nested_tori hS₁ hS₂ h₁₂ hshell hnull).elim
 
-theorem moise307_of_moise252 (h252 : Moise252) : Moise307 := by
+theorem moise307_of_moise252 (h252 : OrientableLoopTheorem) : NestedSolidToriContainCylindricalSolidTorus := by
   exact moise307_of_moise306_of_moise252 (moise306_of_moise252 h252) h252
 
-theorem moise306 : Moise306 :=
+theorem moise306 : ToroidalShellContainsSeparatingPLTorus :=
   moise306_of_moise252 moise252
 
-theorem moise307 : Moise307 :=
+theorem moise307 : NestedSolidToriContainCylindricalSolidTorus :=
   moise307_of_moise252 moise252
 
 end DifferentialGeometry.Topology.PiecewiseLinear

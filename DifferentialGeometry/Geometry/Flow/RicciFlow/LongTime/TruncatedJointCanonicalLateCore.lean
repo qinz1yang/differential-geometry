@@ -26,7 +26,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 
 namespace ObservedHistory
 
-theorem canonicalLateTimeCore_of_jointWN_T :
+theorem canonicalLateTimeCore_of_truncatedJointWeakNoncollapsingExclusion :
     (∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -658,7 +658,7 @@ theorem canonicalLateTimeCore_of_jointWN_T :
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 
-theorem canonicalLateCore_of_jointWN_T :
+theorem canonicalLateCore_of_truncatedJointWeakNoncollapsingExclusion :
     (∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -1110,7 +1110,7 @@ theorem canonicalLateCore_of_jointWN_T :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore F ε C1 C2 := by
   intro hkerJ
-  obtain ⟨epsW, hepsW, hB⟩ := canonicalLateTimeCore_of_jointWN_T hkerJ
+  obtain ⟨epsW, hepsW, hB⟩ := canonicalLateTimeCore_of_truncatedJointWeakNoncollapsingExclusion hkerJ
   refine ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩

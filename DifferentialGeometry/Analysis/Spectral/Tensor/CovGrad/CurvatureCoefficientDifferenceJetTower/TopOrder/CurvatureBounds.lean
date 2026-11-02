@@ -805,7 +805,7 @@ end TopOrderSeparatedRungSlotInsert
 
 section TopOrderSeparatedRungLoweringSplit
 
-theorem riemannianFiberNormSq_iteratedCovGrad_riemannG1LoweringDifference_topOrderSeparated_le
+theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_topOrderSeparated_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
@@ -875,7 +875,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannG1LoweringDifference_topOrd
       riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁ =
       domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1) Ybig := by
     rw [hYbig_def, hWS_def, hRLCmix_def, hDress_def]
-    exact riemannG1LoweringDifference_slotInsert_repr (I := I) (M := M) g₀ g₁ T htie
+    exact riemannLoweringDifference_slotInsert_repr (I := I) (M := M) g₀ g₁ T htie
   obtain ⟨σo, hσo⟩ := exists_iteratedCovGrad_domDomCongrSection_eq (I := I) (M := M) g₀
     (Equiv.swap (0 : Fin 4) 1) Ybig i
   obtain ⟨σw, hσw⟩ := exists_iteratedCovGrad_domDomCongrSection_eq (I := I) (M := M) g₀
@@ -1671,13 +1671,13 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
     riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference_topOrderSeparated_le
       (I := I) (M := M) g₀ hδ₀
   obtain ⟨KtA', hKtA'_nn, KcA', hKcA'_nn, hA'⟩ :=
-    riemannianFiberNormSq_iteratedCovGrad_riemannG1LoweringDifference_topOrderSeparated_le
+    riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_topOrderSeparated_le
       (I := I) (M := M) g₀ hδ₀
   obtain ⟨CA, hCA_nn, hCA⟩ :=
     riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference_diagonalProductGrid_le
       (I := I) (M := M) g₀ hδ₀
   obtain ⟨C1, hC1_nn, hC1⟩ :=
-    riemannianFiberNormSq_iteratedCovGrad_riemannG1LoweringDifference_diagonalProductGrid_le
+    riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonalProductGrid_le
       (I := I) (M := M) g₀ hδ₀
   obtain ⟨CD, hCD_nn, hCD⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
     (I := I) (M := M) g₀ hδ₀
@@ -1749,21 +1749,21 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
         slotExtend (I := I) (M := M) g₀ 1 5 (slotExtend (I := I) (M := M) g₀ 0 4 Z) :=
     fun Z => rfl
   set WBig : SmoothCcTensor g₀ 2 6 :=
-    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
       (slotExtend (I := I) (M := M) g₀ 1 5
         (slotExtend (I := I) (M := M) g₀ 0 4 RLC11)) with hWBig_def
   set WVd : SmoothCcTensor g₀ 2 6 :=
-    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
       (slotExtend (I := I) (M := M) g₀ 1 5
         (slotExtend (I := I) (M := M) g₀ 0 4 Vd)) with hWVd_def
-  have hWfix_sub : rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
+  have hWfix_sub : rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation
         (slotExtend (I := I) (M := M) g₀ 1 5
           (slotExtend (I := I) (M := M) g₀ 0 4 RLCfix)) =
       WBig - WVd := by
     rw [hWBig_def, hWVd_def, hVd_def]
     rw [slotExtend_sub (I := I) (M := M) g₀ 0 4 RLC11 RLCfix]
     rw [slotExtend_sub (I := I) (M := M) g₀ 1 5]
-    rw [rsDomDomCongr_sub (I := I) (M := M) g₀ 2 6 sigmaE0]
+    rw [rsDomDomCongr_sub (I := I) (M := M) g₀ 2 6 pairTraceSlotPermutation]
     exact (sub_sub_cancel _ _).symm
   have hRiemD : ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁ -
       ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀ =
@@ -1787,7 +1787,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
   obtain ⟨HW2c, h2c_head, h2c_res⟩ := exists_slotExtend_head_transport (I := I) (M := M)
     g₀ 1 5 (slotExtend (I := I) (M := M) g₀ 0 4 RLC11) i HW1c
   obtain ⟨HW11, h11_head, h11_res⟩ := exists_rsDomDomCongrSection_head_transport (I := I) (M := M)
-    g₀ 2 6 sigmaE0
+    g₀ 2 6 pairTraceSlotPermutation
     (slotExtend (I := I) (M := M) g₀ 1 5 (slotExtend (I := I) (M := M) g₀ 0 4 RLC11))
     i HW2c
   obtain ⟨HW1d, h1d_head, h1d_res⟩ := exists_slotExtend_head_transport (I := I) (M := M)
@@ -1795,7 +1795,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
   obtain ⟨HW2d, h2d_head, h2d_res⟩ := exists_slotExtend_head_transport (I := I) (M := M)
     g₀ 1 5 (slotExtend (I := I) (M := M) g₀ 0 4 Vd) i HW1d
   obtain ⟨HWd, hWd_head, hWd_res⟩ := exists_rsDomDomCongrSection_head_transport (I := I) (M := M)
-    g₀ 2 6 sigmaE0
+    g₀ 2 6 pairTraceSlotPermutation
     (slotExtend (I := I) (M := M) g₀ 1 5 (slotExtend (I := I) (M := M) g₀ 0 4 Vd))
     i HW2d
   set HdT1 : SmoothCcTensor g₀ 2 (2 + i) :=
@@ -2090,7 +2090,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
               Combinatorics.antidiagonalTupleGrid b k') + 4 * cfix k) := by
           rw [hWBig_def]
           rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq (I := I) (M := M) g₀ 2 6
-            sigmaE0 _ k x]
+            pairTraceSlotPermutation _ k x]
           refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 5
             (slotExtend (I := I) (M := M) g₀ 0 4 RLC11) k x) ?_
           have hinner : riemannianFiberNormSq (I := I) (M := M) g₀ 1 ((4 + 1) + k) x

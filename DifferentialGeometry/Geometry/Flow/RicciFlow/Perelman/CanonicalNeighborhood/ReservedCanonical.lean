@@ -13,18 +13,18 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-structure ReservedCanonicalWitness (g : SmoothRiemannianMetric I3 M)
+structure ReservedCanonicalWitness (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (ε C1 C2 ν : ℝ) (x : M) where
   witness : SpatialCanonicalWitness g ε C1 C2 x
   cap_neck : witness.capTubeHasNeckChart ε
   reserve : ¬ witness.alternative.requiresVolume →
     ENNReal.ofReal (ν / (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-      riemannianVolumeMeasure I3 M g (connectedComponent x)
+      riemannianVolumeMeasure ThreeSpaceModel M g (connectedComponent x)
 
 namespace ReservedCanonicalWitness
-variable {g : SmoothRiemannianMetric I3 M} {ε C1 C2 ν : ℝ} {x : M}
+variable {g : SmoothRiemannianMetric ThreeSpaceModel M} {ε C1 C2 ν : ℝ} {x : M}
 
 def ofVolumeRequired (W : SpatialCanonicalWitness g ε C1 C2 x)
     (hc : W.capTubeHasNeckChart ε) (hv : W.alternative.requiresVolume) :
@@ -54,11 +54,11 @@ def weakenReserve (W : ReservedCanonicalWitness g ε C1 C2 ν x)
 
 end ReservedCanonicalWitness
 
-theorem reservedCanonicalBallConsumer (ε C1 C2 ν : ℝ) (hν : 0 < ν) :
+theorem exists_ball_volume_of_reservedCanonicalWitness (ε C1 C2 ν : ℝ) (hν : 0 < ν) :
     ∃ k : ℝ, 0 < k ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
       (_V : ReservedCanonicalWitness g ε C1 C2 ν x) (r : ℝ), 0 < r →
       r^4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
-      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure I3 P.Carrier g
+      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure ThreeSpaceModel P.Carrier g
         (riemannianBallOf g x r) := by
   obtain ⟨k₀,hk₀,h₀⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u} ε C1 C2
   obtain ⟨kr,hkr,hrnd⟩ := exists_ball_volume_of_normalizedComponentVolume.{u} C1 C2 ν hν

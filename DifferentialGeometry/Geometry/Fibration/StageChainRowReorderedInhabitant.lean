@@ -37,17 +37,17 @@ theorem dihedralTinyRowBeta_le {β₂ : ℝ} (h : β₂ ≤ 1 / 4) :
   intro j hj1 hj3
   interval_cases j <;> simp [dihedralTinyRowBeta] <;> linarith
 
-abbrev dihedralTinyRowPackets (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) :
+abbrev dihedralTinyBetaFamily (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) :
     LocalChartFamilyWithZeroCurvatureAndEdgeSections dihedralZeroSource dihedralTinyMetric dihedralTiny_hmetric
       dihedralTinyRho dihedralTinyRho_pos 0 (dihedralTinyRowBeta β₂) 1200 σs 0 0 0 0 0
       0 0 0 γc 0 Lmax 0 0 (1 / 2) 0 (1 / 100) (1600 * (1000000 * 1200)) (1600 * (1000000 * 1200))
       0 ζ 0 :=
-  dihedral_chartPackets (dihedralTinyRowBeta_le h) (by norm_num) (by norm_num) (by norm_num)
+  dihedralChartFamilyWithZeroCurvatureAndEdgeSections (dihedralTinyRowBeta_le h) (by norm_num) (by norm_num) (by norm_num)
     le_rfl (by norm_num) (by norm_num) (by norm_num) le_rfl
 
-theorem exists_gaf02Chain_row_dihedralTiny (Kj : ℕ) :
+theorem exists_dihedralTiny_beta_chain (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02Chain (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).toLocalChartPackets Kj Ξ Γ S eg
+      (C : StageChain (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartAtlas Kj Ξ Γ S eg
         c cw),
       0 < β₂ ∧ 0 < γc ∧ 0 < σs ∧ 0 < ζ ∧ C.sel = fun _ _ => dihedralTinyBase := by
   obtain ⟨θ, Ξ, c, Γ, S, eg, cw, hj, -, -, -, σ, η₂, γ₀, ηc, θt, hσ, -, hη₂, hγ₀, -, hηc, hθt,
@@ -96,7 +96,7 @@ theorem exists_gaf02Chain_row_dihedralTiny (Kj : ℕ) :
   have hL3 : Lc₂ ≤ Lmax := ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
   have hq : β₂ ≤ 1 / 4 := by linarith
   have hθt2 : (0 : ℝ) ≤ θt ^ 2 / 1000 := by positivity
-  obtain ⟨C, hC⟩ := hrow' (dihedralTinyRowPackets β₂ γ₀ Lmax σs ζ hq) le_rfl (by norm_num)
+  obtain ⟨C, hC⟩ := hrow' (dihedralTinyBetaFamily β₂ γ₀ Lmax σs ζ hq) le_rfl (by norm_num)
     (by norm_num) (by norm_num) hL0 (by norm_num) le_rfl le_rfl (by norm_num) le_rfl hθt2
     (by rw [zero_mul]; positivity) (by rw [dihedralTinyRowBeta_three]; norm_num)
     (by rw [dihedralTinyRowBeta_three]; norm_num)
@@ -115,17 +115,17 @@ theorem exists_gaf02Chain_row_dihedralTiny (Kj : ℕ) :
 
 theorem core_row_dihedralTiny (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02Chain (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).toLocalChartPackets Kj Ξ Γ S eg
+      (C : StageChain (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartAtlas Kj Ξ Γ S eg
         c cw),
       0 < β₂ ∧
-      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag
-        (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).toLocalChartFamily
-        (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero => ℝ²)) ∞ C.E ∧
-      (∀ p, ‖C.E p - cgpGlobalMap (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).toLocalChartFamily
-        (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero p‖ < c 2 * dihedralTinyRho p) ∧
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex
+        (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartFamily
+        (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero => ℝ²)) ∞ C.E ∧
+      (∀ p, ‖C.E p - cgpGlobalMap (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartFamily
+        (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero p‖ < c 2 * dihedralTinyRho p) ∧
       ∀ p, 0 < C.scale p := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, -, -, -, -⟩ :=
-    exists_gaf02Chain_row_dihedralTiny Kj
+    exists_dihedralTiny_beta_chain Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, C.stage_smooth.2.2,
     C.stage_error_lt.2.2, fun p => (C.scale_pos p).2⟩
 

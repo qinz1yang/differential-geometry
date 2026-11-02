@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -27,18 +27,18 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
   (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
   (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
 
 theorem exists_rims_of_faces3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Rw : StageCutRows74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut)
+    (Rw : CutRows (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut)
     (hRw : Rw = (S.stagesAtZ B hT hεr A).rows
-      (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr)
+      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
         (S.slimExitAt3 B hT hεr A hK)) edge final)
-    (F : JunctionFaceFacts74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut Rw)
+    (F : JunctionFaceFacts (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut Rw)
     (hprim : ∀ e : Rw.edge.EdgeEnd, ∃ (b : Rw.edge.Base → ℝ)
       (U : TopologicalSpace.Opens Rw.edge.Base), e.1 ∈ U ∧
       ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b e.1 ≠ 0 ∧
@@ -46,28 +46,28 @@ theorem exists_rims_of_faces3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
       ∃ N' : Set W.Carrier, IsOpen N' ∧ Rw.edge.rim e.1 ⊆ N' ∧ ∀ x ∈ N',
         ∃ hx : x ∈ Rw.edge.source,
           Rw.slimPieces.residualFn (F.horizontal e) x = b (Rw.edge.proj ⟨x, hx⟩)) :
-    Nonempty (JunctionRimFacts74 (S.stagesAtZ B hT hεr A).A
+    Nonempty (JunctionRimFacts (S.stagesAtZ B hT hεr A).A
       (S.stagesAtZ B hT hεr A).cut Rw) := by
   obtain ⟨rimBase, hsm, hrim⟩ := S.exists_rimBase_contMDiffOn B hT hεr A
-    (S.zsp02SmoothExit74 hεr) hNb hcw Rw.edgeFacts Rw.circleFacts
+    (S.zeroDomainExit hεr) hNb hcw Rw.edgeFacts Rw.circleFacts
   have hlf := Rw.localFaces_assemble F
-    (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zsp02SmoothExit74 hεr)) rimBase hrim
-    (S.cut_edgeSet_inter_M₃_eq_vertical B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw
+    (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zeroDomainExit hεr)) rimBase hrim
+    (S.cut_edgeSet_inter_M₃_eq_vertical B hT hεr A (S.zeroDomainExit hεr) hNb hcw
       Rw.edgeFacts)
-    (S.cut_cover_facts B hT hεr A (S.zsp02SmoothExit74 hεr)
+    (S.cut_cover_facts B hT hεr A (S.zeroDomainExit hεr)
       (S.goodCut_edgeSet_eq B hT hεr hNb hcw)).edgeSet_subset_M₂
-    (fun x y hx hy hxy => S.cornerT_const_on_fibre B hT hεr A (S.zsp02SmoothExit74 hεr) Rw x y
+    (fun x y hx hy hxy => S.cornerT_const_on_fibre B hT hεr A (S.zeroDomainExit hεr) Rw x y
       hx hy hxy)
     (by
       subst hRw
       exact fun Fl x y hx hy hxy =>
         S.hconstH_atExit3 B hT hεr A hK edge final Fl x y hx hy hxy)
     hprim
-  exact ⟨S.junctionRimFacts_ofPrimitives B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw Rw
+  exact ⟨S.junctionRimFacts_ofPrimitives B hT hεr A (S.zeroDomainExit hεr) hNb hcw Rw
     rimBase hsm hrim hlf⟩
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

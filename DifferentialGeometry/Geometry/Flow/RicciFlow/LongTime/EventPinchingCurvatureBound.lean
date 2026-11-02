@@ -129,7 +129,7 @@ theorem conj1_of_recent_ceil {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 namespace ObservedHistory
 
-theorem curvatureLB_stage_of_eventPinched (K : RetainedCoreHistory.{u})
+theorem curvature_operator_lower_bound_of_event_pinched (K : RetainedCoreHistory.{u})
     {phi : ℝ → ℝ} {w : ℝ}
     (hev : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
       (K.toHistory.event i).incoming.flow

@@ -13,9 +13,9 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTaylor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorLocalModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZEligibility
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZJointBABIND
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
+import DifferentialGeometry.Geometry.Collapse.BoundaryWeakEdgeEligibility
+import DifferentialGeometry.Geometry.Collapse.BoundaryJointConstruction
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
@@ -23,35 +23,35 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamil
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSupportLink
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortPacketsResidualApplications
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroBallRatio
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeetingTcp
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValuesBF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValuesBFRIdx
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueOscillation
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroProducer
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyEdgeKernels
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyQuantitativeBounds
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyExhaustion
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarConstruction
+import DifferentialGeometry.Geometry.Collapse.ScaleComparisonBounds
+import DifferentialGeometry.Geometry.Collapse.ZeroShellSplitting
+import DifferentialGeometry.Geometry.Collapse.ZeroShellSplittingConstruction
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimension
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrier
 import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
@@ -74,7 +74,7 @@ import DifferentialGeometry.Topology.VectorBundle.SphereBundleEndsApplications
 import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
 import DifferentialGeometry.Geometry.Boundary.BoundaryInteriorAnalytic
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCoverFixedDerivativeBounds
 import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModelApplications
 
 set_option autoImplicit false
@@ -118,22 +118,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricNZ_ZAP_KA5_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNZ_ZAP_KA5_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCZ_ZAP_KA5_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem zero_radial_mdifferentiable_at
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius) :
@@ -211,7 +211,7 @@ private theorem zero_adapted_phys_secant_cancel_KA5_BAUGP
   field_simp [hR, hlam, hd] <;> ring
 
 theorem zero_adapted_physical
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius) {r : ℝ} (hr : 0 < r)
@@ -295,7 +295,7 @@ theorem zero_adapted_physical
   exact hT'
 
 theorem abs_zeroRadial_mvfderiv_le
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius) {r : ℝ} (hr : 0 < r)

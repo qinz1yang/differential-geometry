@@ -174,7 +174,7 @@ theorem lSourceGaussian_mass
   have hF : Integrable (fun y ↦ c * q y) := hq.const_mul c
   have hFn : ∀ y, 0 ≤ c * q y := fun y ↦ mul_nonneg hc0 (Real.exp_pos _).le
   have hFint : ∫ y, c * q y = 1 := by
-    rw [integral_const_mul, gaussSPD_int A (lSourceGram_posDef S T x)]
+    rw [integral_const_mul, gaussianIntegral_posDef A (lSourceGram_posDef S T x)]
     simp only [c, A, Fintype.card_fin]
     rw [show lSourceDensity S T x = Real.sqrt (lSourceGram S T x).det from rfl]
     have hsqrt : Real.sqrt (lSourceGram S T x).det ≠ 0 :=

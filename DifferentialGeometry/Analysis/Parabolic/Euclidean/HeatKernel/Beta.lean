@@ -12,8 +12,8 @@ namespace Parabolic
 namespace Euclidean
 
 private theorem heatScale12_eq_zero_of_nonpos {s : ℝ} (hs : s ≤ 0) :
-    heatScale12 s = 0 := by
-  unfold heatScale12
+    heatScaleHalfInv s = 0 := by
+  unfold heatScaleHalfInv
   rw [Real.rpow_def_of_nonpos hs]
   by_cases h0 : s = 0
   · subst s
@@ -49,13 +49,13 @@ private theorem betaIntegral_half_re :
   simp
 
 theorem scale12_int {a : ℝ} :
-    ∫ s : ℝ in 0..a, heatScale12 s = 2 * a ^ (1 / 2 : ℝ) := by
+    ∫ s : ℝ in 0..a, heatScaleHalfInv s = 2 * a ^ (1 / 2 : ℝ) := by
   by_cases ha : 0 < a
-  · have hleft : (∫ s : ℝ in 0..a, heatScale12 s) =
+  · have hleft : (∫ s : ℝ in 0..a, heatScaleHalfInv s) =
         ∫ s : ℝ in 0..a, (a - s) ^ ((1 : ℝ) - 1) * s ^ ((1 / 2 : ℝ) - 1) := by
       apply intervalIntegral.integral_congr
       intro s _
-      unfold heatScale12
+      unfold heatScaleHalfInv
       norm_num
     rw [hleft]
     rw [DifferentialGeometry.Analysis.SpecialFunctions.integral_betaKernel
@@ -64,7 +64,7 @@ theorem scale12_int {a : ℝ} :
     rw [show (1 : ℝ) + 1 / 2 - 1 = 1 / 2 by norm_num]
     ring
   · have ha' : a ≤ 0 := le_of_not_gt ha
-    have hzero : ∀ s ∈ uIcc 0 a, heatScale12 s = 0 := by
+    have hzero : ∀ s ∈ uIcc 0 a, heatScaleHalfInv s = 0 := by
       intro s hs
       rw [uIcc_of_ge ha'] at hs
       exact heatScale12_eq_zero_of_nonpos hs.2
@@ -79,9 +79,9 @@ theorem scale12_int {a : ℝ} :
     rw [harpow, mul_zero]
 
 def criticalTimeKernel (t s : ℝ) : ℝ :=
-  heatScale12 (t - s) * heatScale12 s
-private theorem heatScale12_nonneg (s : ℝ) : 0 ≤ heatScale12 s := by
-  unfold heatScale12
+  heatScaleHalfInv (t - s) * heatScaleHalfInv s
+private theorem heatScale12_nonneg (s : ℝ) : 0 ≤ heatScaleHalfInv s := by
+  unfold heatScaleHalfInv
   rcases le_total 0 s with hs | hs
   · exact Real.rpow_nonneg hs _
   · by_cases hs0 : s = 0
@@ -97,11 +97,11 @@ theorem criticalTimeKernel_nonneg (t s : ℝ) : 0 ≤ criticalTimeKernel t s := 
 theorem criticalTimeKernel_integrable_left {t : ℝ} (ht : 0 < t) :
     IntervalIntegrable (criticalTimeKernel t) volume 0 (t / 2) := by
   have hhalf : 0 < t / 2 := by positivity
-  have hpow : IntervalIntegrable heatScale12 volume 0 (t / 2) := by
-    unfold heatScale12
+  have hpow : IntervalIntegrable heatScaleHalfInv volume 0 (t / 2) := by
+    unfold heatScaleHalfInv
     exact intervalIntegral.intervalIntegrable_rpow' (by norm_num)
-  have hcont : ContinuousOn (fun s : ℝ => heatScale12 (t - s)) [[0, t / 2]] := by
-    unfold heatScale12
+  have hcont : ContinuousOn (fun s : ℝ => heatScaleHalfInv (t - s)) [[0, t / 2]] := by
+    unfold heatScaleHalfInv
     refine (continuousOn_const.sub continuousOn_id).rpow_const ?_
     intro s hs
     left
@@ -113,7 +113,7 @@ private theorem criticalTimeKernel_integrable_right {t : ℝ} (ht : 0 < t) :
   have hleft := criticalTimeKernel_integrable_left ht
   have hhalf : t - t / 2 = t / 2 := by ring
   have hraw : IntervalIntegrable
-      (fun x : ℝ => heatScale12 x * heatScale12 (t - x))
+      (fun x : ℝ => heatScaleHalfInv x * heatScaleHalfInv (t - x))
       volume (t / 2) t := by
     simpa only [criticalTimeKernel, hhalf, sub_zero, sub_sub_cancel] using
       hleft.symm.comp_sub_left t
@@ -143,32 +143,32 @@ theorem criticalTimeKernel_integral_right_eq_left {t : ℝ} :
     _ = ∫ s : ℝ in 0..t / 2, criticalTimeKernel t s := by
       apply intervalIntegral.integral_congr
       intro s _
-      change heatScale12 (t - (t - s)) * heatScale12 (t - s) =
-        heatScale12 (t - s) * heatScale12 s
+      change heatScaleHalfInv (t - (t - s)) * heatScaleHalfInv (t - s) =
+        heatScaleHalfInv (t - s) * heatScaleHalfInv s
       rw [show t - (t - s) = s by ring, mul_comm]
 theorem criticalTimeKernel_integral_left_le {t : ℝ} (ht : 0 < t) :
     (∫ s : ℝ in 0..t / 2, criticalTimeKernel t s) ≤ 2 := by
   have hhalf : 0 < t / 2 := by positivity
   have hleft := criticalTimeKernel_integrable_left ht
-  have hpow : IntervalIntegrable heatScale12 volume 0 (t / 2) := by
-    unfold heatScale12
+  have hpow : IntervalIntegrable heatScaleHalfInv volume 0 (t / 2) := by
+    unfold heatScaleHalfInv
     exact intervalIntegral.intervalIntegrable_rpow' (by norm_num)
   have hmajor : IntervalIntegrable
-      (fun s : ℝ => heatScale12 (t / 2) * heatScale12 s) volume 0 (t / 2) :=
+      (fun s : ℝ => heatScaleHalfInv (t / 2) * heatScaleHalfInv s) volume 0 (t / 2) :=
     hpow.const_mul _
   calc
     (∫ s : ℝ in 0..t / 2, criticalTimeKernel t s)
-        ≤ ∫ s : ℝ in 0..t / 2, heatScale12 (t / 2) * heatScale12 s := by
+        ≤ ∫ s : ℝ in 0..t / 2, heatScaleHalfInv (t / 2) * heatScaleHalfInv s := by
       apply intervalIntegral.integral_mono_on_of_le_Ioo hhalf.le hleft hmajor
       intro s hs
-      have hdec : heatScale12 (t - s) ≤ heatScale12 (t / 2) := by
-        unfold heatScale12
+      have hdec : heatScaleHalfInv (t - s) ≤ heatScaleHalfInv (t / 2) := by
+        unfold heatScaleHalfInv
         exact Real.rpow_le_rpow_of_nonpos hhalf (by linarith [hs.2]) (by norm_num)
       exact mul_le_mul_of_nonneg_right hdec (heatScale12_nonneg s)
-    _ = heatScale12 (t / 2) * (2 * (t / 2) ^ (1 / 2 : ℝ)) := by
+    _ = heatScaleHalfInv (t / 2) * (2 * (t / 2) ^ (1 / 2 : ℝ)) := by
       rw [intervalIntegral.integral_const_mul, scale12_int]
     _ = 2 := by
-      unfold heatScale12
+      unfold heatScaleHalfInv
       calc
         (t / 2) ^ (-(1 : ℝ) / 2) * (2 * (t / 2) ^ (1 / 2 : ℝ))
             = 2 * ((t / 2) ^ (-(1 : ℝ) / 2) * (t / 2) ^ (1 / 2 : ℝ)) := by
@@ -184,7 +184,7 @@ theorem criticalTimeKernel_integral_le {t : ℝ} (ht : 0 < t) :
         (t - s) ^ ((1 / 2 : ℝ) - 1) * s ^ ((1 / 2 : ℝ) - 1) := by
     apply intervalIntegral.integral_congr
     intro s _
-    unfold criticalTimeKernel heatScale12
+    unfold criticalTimeKernel heatScaleHalfInv
     norm_num
   rw [hleft]
   rw [DifferentialGeometry.Analysis.SpecialFunctions.integral_betaKernel

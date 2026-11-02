@@ -113,11 +113,11 @@ private theorem not_isCompact_upper_half (T : GlobalNeckTube W) :
   dsimp [q] at hle
   linarith
 
-variable [IsManifold I3 ∞ W]
+variable [IsManifold ThreeSpaceModel ∞ W]
 
 theorem GlobalNeckCrossSection.outer_side_of_center_in_subend
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    {F : PartialDiffeomorph IC I3 Cylinder W ∞}
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+    {F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞}
     (G : GlobalNeckCrossSection F H.subend H.axial.point H.axial.length)
     (i : ℕ) (hcenter : ∀ p : Sphere 2, F (p, 0) ∈ H.subend i) :
     ∀ x : W, x ∉ H.subend i → (1 / 2 : ℝ) < G.tube.height x := by
@@ -161,9 +161,9 @@ theorem GlobalNeckCrossSection.outer_side_of_center_in_subend
     exact (not_isCompact_upper_half G.tube hcompact).elim
 
 theorem finiteHorn_exists_inner_collar
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (x y : W)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (x y : W)
     {eta : ℝ} (heta : 0 < eta) :
-    ∃ (w : W) (C : CylinderReference) (F : PartialDiffeomorph IC I3 Cylinder W ∞)
+    ∃ (w : W) (C : CylinderReference) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞)
       (p : Sphere 2) (G : GlobalNeckCrossSection F H.subend H.axial.point H.axial.length),
       F (p, 0) = w ∧ univ ×ˢ Icc (-H.collarDepth) H.collarDepth ⊆ F.source ∧
       ∃ hQ : 0 < metricScalarAt g w,
@@ -239,8 +239,8 @@ theorem finiteHorn_exists_inner_collar
   · exact G.outer_side_of_center_in_subend g H i hinside y hyi
 
 theorem GlobalNeckCrossSection.endRay_meets_center
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    {F : PartialDiffeomorph IC I3 Cylinder W ∞}
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+    {F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞}
     (G : GlobalNeckCrossSection F H.subend H.axial.point H.axial.length)
     (a : EndRay H.endpoint) (houter : (1 / 2 : ℝ) < G.tube.height (a.point a.length)) :
     ∃ s ∈ Ioc (0 : ℝ) a.length, ∃ p : Sphere 2, F (p, 0) = a.point s := by

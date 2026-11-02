@@ -24,10 +24,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-private local instance canonicalBoundsSourceC1 : IsManifold I3 1 M :=
+private local instance canonicalBoundsSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [SigmaCompactSpace M] in
@@ -96,9 +96,9 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain
     (hbuffer : 2 * C1 ≤ modelRadius delta) (hv : K.alternative.requiresVolume) :
     ENNReal.ofReal (Real.sqrt ((1 - delta) ^ 3) * C2⁻¹ /
         (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure I3 M (S.base.metric t) (W.embedding '' K.domain.carrier) := by
+      riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t) (W.embedding '' K.domain.carrier) := by
   let gm := W.model.S.base.metric 0
-  let V := riemannianBallOf (I := I3) gm W.model.basepoint (modelRadius delta)
+  let V := riemannianBallOf (I := ThreeSpaceModel) gm W.model.basepoint (modelRadius delta)
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
   have hr : K.radius ≤ C1 := by
     simpa only [hbase, Real.sqrt_one, div_one] using K.radius_upper
@@ -106,7 +106,7 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain
     K.inside_ball.trans (riemannianBallOf_mono gm W.model.basepoint (by linarith))
   have hVopen : IsOpen V := isOpen_lt
     (continuous_riemannianEDist gm W.model.basepoint) continuous_const
-  have hVU : V ⊆ riemannianClosedBallOf (I := I3) gm W.model.basepoint (modelRadius delta) :=
+  have hVU : V ⊆ riemannianClosedBallOf (I := ThreeSpaceModel) gm W.model.basepoint (modelRadius delta) :=
     fun _ hy => (show riemannianEDistOf gm W.model.basepoint _ <
       ENNReal.ofReal (modelRadius delta) from hy).le
   have hVsrc : V ⊆ W.embedding.source :=
@@ -117,11 +117,11 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain
   have hge := MetricComparisonOn.volume_image_ge W.embedding W.comparison ht0
     W.eps_pos.le W.eps_lt_one hVopen hVU hVsrc K.domain.compact hKV
   have hmodel : ENNReal.ofReal C2⁻¹ ≤
-      riemannianVolumeMeasure I3 W.model.M gm K.domain.carrier := by
+      riemannianVolumeMeasure ThreeSpaceModel W.model.M gm K.domain.carrier := by
     simpa only [hbase, Real.sqrt_one, mul_one, div_one] using K.volume hv
   simp only [rescaledMetric, parabolicTime_zero] at hge
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hscale := volume_scale_apply (I := I3) (S.scalar t x) W.scalar_pos
+  have hscale := volume_scale_apply (I := ThreeSpaceModel) (S.scalar t x) W.scalar_pos
     (S.base.metric t) (W.embedding '' K.domain.carrier)
   rw [hdim] at hscale hge
   exact canonicalBounds_volume_lower_bound_of_scale
@@ -134,7 +134,7 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain_of_le_half
     (hdelta : delta ≤ 1 / 2) (hbuffer : 2 * C1 ≤ modelRadius delta)
     (hv : K.alternative.requiresVolume) :
     ENNReal.ofReal ((4 * C2)⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure I3 M (S.base.metric t) (W.embedding '' K.domain.carrier) := by
+      riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t) (W.embedding '' K.domain.carrier) := by
   apply le_trans (ENNReal.ofReal_le_ofReal ?_) (W.volume_lower_bound_on_canonical_domain K hbuffer hv)
   apply div_le_div_of_nonneg_right _ (mul_nonneg W.scalar_pos.le (Real.sqrt_nonneg _))
   have hhalf : (1 / 2 : ℝ) ≤ 1 - delta := by linarith

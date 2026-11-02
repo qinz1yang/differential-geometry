@@ -60,7 +60,7 @@ private theorem integral_fin_partition
 private theorem action_partition_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : ℝ) {m : ℕ} (t : Fin (m + 1) → ℝ)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
     (p : Fin m → M) (gamma : ℝ → M)
@@ -95,7 +95,7 @@ private theorem action_partition_on_carrier
 private theorem action_split_chart_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : ℝ) (hab : a ≤ b) (p : M) (alpha : ℝ → M)
     (u : timeH1 E (b - a))
     (hsrc : MapsTo alpha (Icc a b) (chartAt H p).source)
@@ -125,7 +125,7 @@ private theorem action_split_chart_on_carrier
 private theorem action_chart_tendsto_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : ℝ) (hab : a ≤ b) (p : M)
     (alpha : ℕ → ℝ → M) (gamma : ℝ → M)
     (u : ℕ → timeH1 E (b - a)) (uLim : timeH1 E (b - a))
@@ -188,7 +188,7 @@ private theorem action_chart_tendsto_on_carrier
 private theorem action_finite_tendsto_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : ℝ) {m : ℕ} (t : Fin (m + 1) → ℝ)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
     (p : Fin m → M) (alpha : ℕ → ℝ → M) (gamma : ℝ → M)
@@ -319,7 +319,7 @@ private theorem exists_flat_chart_approx
 theorem exists_lRegAction_c1_approx_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : ℝ) {m : ℕ} (t : Fin (m + 1) → ℝ)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
     (p : Fin m → M) (gamma : ℝ → M)
@@ -369,7 +369,7 @@ theorem exists_lRegAction_c1_approx_on_carrier
 theorem exists_lRegAction_join_lt_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T b : ℝ) {c : ℝ} (hc : 0 < c) (hcb : c < b)
     (alpha beta : ℝ → M)
     (halpha : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 alpha (Icc (0 : ℝ) c))

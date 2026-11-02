@@ -50,7 +50,7 @@ theorem ceiling_canonical_of_prepared_chain
       (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t)
     (X1 X2 : ClosedBirthConstants → ℝ) :
     HistoryCanonicalSupply F q.neckRadius Γ.epsilon
-      (C1P6.{u} X1 Γ) (C2P6.{u} X2 Γ) :=
+      (firstClosedTermCeiling.{u} X1 Γ) (secondClosedTermCeiling.{u} X2 Γ) :=
   historyCanonicalSupply_mono
     (native_canonical_of_prepared_chain S F hTower q hdiag)
     (oldC1_le X1 Γ) (oldC2_le X2 Γ)

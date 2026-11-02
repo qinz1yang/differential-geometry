@@ -47,7 +47,7 @@ private theorem freezeAllButSlots_apply
   · subst hi; simp [freezeAllButSlots]
   · simp [freezeAllButSlots, Function.update_of_ne hi]
 
-noncomputable def freezeAllBut04Field
+noncomputable def tensor0SFieldOneFormAtSlot
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (q : Fin 4)
@@ -155,28 +155,28 @@ noncomputable def freezeAllBut04Field
   change F y (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ (σ 0) y) = _
   simp only [F, oneFormAtSlot0S_apply]
 
-@[simp] theorem freezeAllBut04Field_apply
+@[simp] theorem tensor0SFieldOneFormAtSlot_apply
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (x : M) :
-    freezeAllBut04Field (I := I) (M := M) A q Y x =
+    tensor0SFieldOneFormAtSlot (I := I) (M := M) A q Y x =
       oneFormAtSlot0S (I := I) (A x) (fun i : Fin 4 => Y i x) q := by
-  unfold freezeAllBut04Field
+  unfold tensor0SFieldOneFormAtSlot
   rfl
 
-theorem freezeAllBut04Field_apply_vec
+theorem tensor0SFieldOneFormAtSlot_apply_vec
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (x : M) (W : TangentSpace I x) :
-    freezeAllBut04Field (I := I) (M := M) A q Y x (fun _ : Fin 1 => W) =
+    tensor0SFieldOneFormAtSlot (I := I) (M := M) A q Y x (fun _ : Fin 1 => W) =
       A x (Function.update (fun i : Fin 4 => Y i x) q W) := by
-  rw [freezeAllBut04Field_apply]
+  rw [tensor0SFieldOneFormAtSlot_apply]
   exact oneFormAtSlot0S_apply (I := I) (A x) (fun i : Fin 4 => Y i x) q W
 
 private theorem allBut04FreezeNabla
@@ -194,7 +194,7 @@ private theorem allBut04FreezeNabla
     (U : TangentSpace I x) :
     let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 1 :=
-      freezeAllBut04Field (I := I) (M := M) A q Y
+      tensor0SFieldOneFormAtSlot (I := I) (M := M) A q Y
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 cov B x (vec2 (I := I) (X x) U) =
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -203,7 +203,7 @@ private theorem allBut04FreezeNabla
   classical
   let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
-    freezeAllBut04Field (I := I) (M := M) A q Y
+    tensor0SFieldOneFormAtSlot (I := I) (M := M) A q Y
   obtain ⟨Usec, hUsec, hUcov⟩ :=
     TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x U
   let V4 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -247,7 +247,7 @@ private theorem allBut04FreezeNabla
       rw [show
           B p (fun _ : Fin 1 => Usec p) =
             A p (Function.update (fun i : Fin 4 => Y i p) q (Usec p)) from
-        freezeAllBut04Field_apply_vec (I := I) (M := M) A q Y p (Usec p)]
+        tensor0SFieldOneFormAtSlot_apply_vec (I := I) (M := M) A q Y p (Usec p)]
     rw [hfun]
   have hBcorr :
       (∑ a : Fin 1,
@@ -269,7 +269,7 @@ private theorem allBut04FreezeNabla
         B x (fun _ : Fin 1 => (cov (fun p : M => Usec p) x) (X x)) =
           A x (Function.update (fun i : Fin 4 => Y i x) q
             ((cov (fun p : M => Usec p) x) (X x))) from
-      freezeAllBut04Field_apply_vec (I := I) (M := M) A q Y x
+      tensor0SFieldOneFormAtSlot_apply_vec (I := I) (M := M) A q Y x
         ((cov (fun p : M => Usec p) x) (X x))]
   have hAcorr :
       (∑ a : Fin 4,
@@ -355,7 +355,7 @@ def rmFrozenSlotField
       (TangentSpace I : M → Type _)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
-  freezeAllBut04Field (I := I) (M := M) (S.base.rm04 t) q Y
+  tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.base.rm04 t) q Y
 
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
@@ -367,7 +367,7 @@ omit [SigmaCompactSpace M] in
     (x : M) :
     rmFrozenSlotField (I := I) S t q Y x =
       oneFormAtSlot0S (I := I) (S.base.rm04 t x) (fun i : Fin 4 => Y i x) q :=
-  freezeAllBut04Field_apply (I := I) (M := M) (S.base.rm04 t) q Y x
+  tensor0SFieldOneFormAtSlot_apply (I := I) (M := M) (S.base.rm04 t) q Y x
 
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
@@ -379,7 +379,7 @@ theorem rmFrozenSlotField_apply_vec
     (x : M) (W : TangentSpace I x) :
     rmFrozenSlotField (I := I) S t q Y x (fun _ : Fin 1 => W) =
       S.base.rm04 t x (Function.update (fun i : Fin 4 => Y i x) q W) :=
-  freezeAllBut04Field_apply_vec (I := I) (M := M) (S.base.rm04 t) q Y x W
+  tensor0SFieldOneFormAtSlot_apply_vec (I := I) (M := M) (S.base.rm04 t) q Y x W
 
 def nablaRmFrozenSlotField
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

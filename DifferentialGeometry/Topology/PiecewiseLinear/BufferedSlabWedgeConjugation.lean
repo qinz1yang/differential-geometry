@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
 import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
-import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeEndpointHomotopy
+import DifferentialGeometry.Topology.PiecewiseLinear.BufferedSlabWedgeHomotopy
 
 open Set Topology ContinuousMap
 open scoped Manifold

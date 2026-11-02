@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
 import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamilySection
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
@@ -135,7 +135,7 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
               Fs (sec a) / ρ j / (ρ (sec a) / ρ j) < Δ / 100 ∧ dist (sec a) j < 10 * Δ := by
   classical
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hE⟩ :=
-    exists_edgeDiskPackets_sections_of_strong_edge_family hβc hβγ hγc hγc1
+    exists_edgeDiskCollar_section_of_strong_edge_family hβc hβγ hγc hγc1
   refine ⟨min σ₀ (1 / 10 ^ 10), lt_min hσ₀ (by norm_num), Δ₀, hΔ₀,
     fun β₂ Δ hβ₂ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by

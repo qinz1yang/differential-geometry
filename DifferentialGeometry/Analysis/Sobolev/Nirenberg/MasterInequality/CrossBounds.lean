@@ -296,9 +296,9 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
     · rw [← mul_assoc, mul_div_cancel₀ _ (ne_of_gt hd_pos)]
     · ring
   rw [h_total_eq]
-  have h_diffQuot_sq_le := integral_diffQuot_sq_on_tsupport_le_gradL2sqOn (d := d)
+  have h_diffQuot_sq_le := integral_diffQuot_sq_on_tsupport_le_gradientL2NormSqOn (d := d)
     hu k hh η hΩ' hΩ'_compact h_thick_in_Ω'
-  unfold gradL2sqOn at h_diffQuot_sq_le
+  unfold gradientL2NormSqOn at h_diffQuot_sq_le
   have h_factor_nn : 0 ≤ (1 / (ε / d_real)) * Λ^2 * N^2 := by
     refine mul_nonneg (mul_nonneg ?_ (sq_nonneg _)) (sq_nonneg _)
     exact (one_div_pos.mpr hε'_pos).le
@@ -976,7 +976,7 @@ theorem coeff_diffQuot_cutoff_deriv_cross_bound
         ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) ≤
         ∫ x in Ω',
           ∑ i : Fin d, ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E) :=
-      integral_diffQuot_sq_on_tsupport_le_gradL2sqOn (d := d) hu k hh η hΩ'
+      integral_diffQuot_sq_on_tsupport_le_gradientL2NormSqOn (d := d) hu k hh η hΩ'
         hΩ'_compact h_thick_in_Ω'
     have h_term1 :
         d_real * ∑ i : Fin d, M * N *
@@ -1360,7 +1360,7 @@ theorem c_term_bound
       ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) ≤
         ∫ x in Ω', ∑ i : Fin d, ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2
           ∂(volume : Measure E) :=
-    integral_diffQuot_sq_on_tsupport_le_gradL2sqOn (d := d) hu k hh η hΩ'
+    integral_diffQuot_sq_on_tsupport_le_gradientL2NormSqOn (d := d) hu k hh η hΩ'
       hΩ'_compact h_thick_in_Ω'
   have h_partial_le_sum : ∀ x : E,
       (η x)^2 *
@@ -1634,7 +1634,7 @@ theorem f_term_bound
       ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) ≤
         ∫ x in Ω', ∑ i : Fin d, ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2
           ∂(volume : Measure E) :=
-    integral_diffQuot_sq_on_tsupport_le_gradL2sqOn (d := d) hu k hh η hΩ'
+    integral_diffQuot_sq_on_tsupport_le_gradientL2NormSqOn (d := d) hu k hh η hΩ'
       hΩ'_compact h_thick_in_Ω'
   have h_partial_le_sum : ∀ x : E,
       (η x)^2 *

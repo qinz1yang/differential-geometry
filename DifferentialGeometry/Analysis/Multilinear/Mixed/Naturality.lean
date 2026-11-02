@@ -37,7 +37,7 @@ namespace ContinuousMultilinearMap
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-theorem dualMultilinearEquivMultilinearOfDual_compCCLM (r : ℕ) (L : F →L[𝕜] F)
+theorem dualMultilinearEquivMultilinearOfDual_compContinuousLinearMap (r : ℕ) (L : F →L[𝕜] F)
     (ω : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜)
     (α : Fin r → (F →L[𝕜] 𝕜)) :
     dualMultilinearEquivMultilinearOfDual 𝕜 F r
@@ -48,14 +48,14 @@ theorem dualMultilinearEquivMultilinearOfDual_compCCLM (r : ℕ) (L : F →L[�
     ω (tensorOfDualLinearForms 𝕜 F r (fun i => (α i).comp L))
   congr 1
 
-theorem dualMultilinearEquivMultilinearOfDual_compCCLM_ext (r : ℕ) (L : F →L[𝕜] F)
+theorem dualMultilinearEquivMultilinearOfDual_compContinuousLinearMap_ext (r : ℕ) (L : F →L[𝕜] F)
     (ω : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜) :
     dualMultilinearEquivMultilinearOfDual 𝕜 F r
         (ω.comp (compContinuousLinearMapL (fun _ : Fin r => L))) =
       compContinuousLinearMapL (fun _ : Fin r => (ContinuousLinearMap.compL 𝕜 F F 𝕜).flip L)
         (dualMultilinearEquivMultilinearOfDual 𝕜 F r ω) := by
   ext α
-  rw [dualMultilinearEquivMultilinearOfDual_compCCLM r L ω α,
+  rw [dualMultilinearEquivMultilinearOfDual_compContinuousLinearMap r L ω α,
     compContinuousLinearMapL_apply, compContinuousLinearMap_apply]
   rfl
 
@@ -131,7 +131,7 @@ private lemma multilinearHomEquivDualMultilinearTensor_naturality_tmul
     simp only [LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
       TensorProduct.congr_tmul, LinearEquiv.refl_apply]
   rw [hMHE_apply_h_symm]
-  rw [dualMultilinearEquivMultilinearOfDual_compCCLM_ext r Φ.toContinuousLinearMap η]
+  rw [dualMultilinearEquivMultilinearOfDual_compContinuousLinearMap_ext r Φ.toContinuousLinearMap η]
   rw [hη_def]
   rw [LinearEquiv.apply_symm_apply]
   rfl

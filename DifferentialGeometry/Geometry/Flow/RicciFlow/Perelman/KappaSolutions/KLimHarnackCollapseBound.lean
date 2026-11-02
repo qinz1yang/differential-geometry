@@ -109,9 +109,9 @@ theorem exists_normalized_klim_local_curvature_constants_of_harnackCollapse
     kLimLocalCurvatureBound_of_harnackCollapseBound (I := I) hdim h
 
 theorem kLimLocalCurvatureBound_threeSpace_of_harnackCollapseBound
-    (h : KLimHarnackCollapseBound.{u, 0, 0} (I := I3) universalKappaConstant) :
-    KLimLocalCurvatureBound.{u, 0, 0} (I := I3) universalKappaConstant :=
-  kLimLocalCurvatureBound_of_harnackCollapseBound (I := I3)
+    (h : KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) universalKappaConstant) :
+    KLimLocalCurvatureBound.{u, 0, 0} (I := ThreeSpaceModel) universalKappaConstant :=
+  kLimLocalCurvatureBound_of_harnackCollapseBound (I := ThreeSpaceModel)
     finrank_threeSpace_eq_three h
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

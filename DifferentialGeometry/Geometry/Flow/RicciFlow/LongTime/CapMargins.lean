@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCollarExtendCXCC
-import DifferentialGeometry.Geometry.Neck.NeckRmBoundCXCC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarExtension
+import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 import DifferentialGeometry.Geometry.Metric.Distance.Boundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckRmBoundCXCC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialNeckCurvatureBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
@@ -25,8 +25,8 @@ open DifferentialGeometry.Tensor0SBundle
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
 
 private theorem margin_numerics_CXCC {a b r m0 : ℝ} (ha : 0 < a) (hb : 0 < b) (har : a ≤ r)
     (hmr : m0 * r ≤ b / 10) (hm0 : 0 < m0) (hm1 : m0 ≤ 1 / 10) :
@@ -370,14 +370,14 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
     linarith only [hN2, this, e]
   have fvol : ENNReal.ofReal ((1200 * C2)⁻¹ /
       (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-        riemannianVolumeMeasure I3 M g D'.carrier := by
+        riemannianVolumeMeasure ThreeSpaceModel M g D'.carrier := by
     rw [hD'c]
     refine le_trans ?_ ((W.volume hvol).trans (MeasureTheory.measure_mono hUsub))
     apply ENNReal.ofReal_le_ofReal
     apply div_le_div_of_nonneg_right _ (by positivity)
     exact inv_anti₀ (by linarith only [hC2]) (by linarith only [hC2])
-  have fgrad : ∀ w : TangentSpace I3 x,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) x w)| ≤
+  have fgrad : ∀ w : TangentSpace ThreeSpaceModel x,
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x w)| ≤
         1200 * C2 * metricScalarAt g x * Real.sqrt (metricScalarAt g x) *
           Real.sqrt (g.inner x w w) := fun w => (W.gradient w).trans (by
     apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)

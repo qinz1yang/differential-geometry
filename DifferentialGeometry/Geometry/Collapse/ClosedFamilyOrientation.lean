@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
 import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
 
 set_option autoImplicit false
@@ -24,7 +24,7 @@ def ClosedModel.orientation {W : CompactCarrier.{u}}
     finrank_euclideanSpace_fin M.ψ M.ψ.contMDiff
     (fun x => (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective) W.orientation
 
-theorem ClosedModel.orientation_RGC_spec {W : CompactCarrier.{u}}
+theorem ClosedModel.orientation_map_eq {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (x : M.X) :
     Orientation.map (Fin 3) (DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective
       (𝓡 3) W.model M.ψ (fun x => (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective)
@@ -40,16 +40,16 @@ structure ClosedFamilyInstanceOriented (K : ℕ) {D : ClosedEarlyData} {T : Clos
   ρ_pos : ∀ p, 0 < ρ p
   ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
     ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale)
-  family : ChartPacketsWithZeroSublevelTypes M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
+  family : LocalChartFamilyWithZeroSublevelTypes M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
     R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
     R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz M.orientation
-  witness : Lpa02Witness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
+  witness : radialConeWitness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
     R.later.split.T₀ R.later.split.V δ
   selected : ∀ c (hc : c ∈ family.zero.centres), ∃ s ∈ Icc R.later.split.T₀ R.later.split.V,
     ∃ hs : 0 < s, (family.zero.zero c hc).radius = s * ρ c ∧
-      Lpa02WitnessAt M.gX K εr R.later.err.co.e₀ δ c (ρ c) s (ρ_pos c) hs
+      radialConeWitnessAt M.gX K εr R.later.err.co.e₀ δ c (ρ c) s (ρ_pos c) hs
 
 def ClosedFamilyInstanceOriented.toDensityInstance {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
@@ -63,9 +63,9 @@ theorem nonempty_closed_family_instance_oriented {K : ℕ} {D : ClosedEarlyData}
     (hV : R.later.split.V = V) (ρ : M.X → ℝ) (ρ_pos : ∀ p, 0 < ρ p)
     (hwin : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
       ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale))
-    (hwit : Lpa02Witness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
+    (hwit : radialConeWitness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
       R.later.split.T₀ V δ)
-    (P : ChartPacketsWithZeroSublevelTypes M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
+    (P : LocalChartFamilyWithZeroSublevelTypes M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
       R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
@@ -73,7 +73,7 @@ theorem nonempty_closed_family_instance_oriented {K : ℕ} {D : ClosedEarlyData}
       M.orientation)
     (hsel : ∀ c (hc : c ∈ P.zero.centres), ∃ t ∈ Icc R.later.split.T₀ V, ∃ ht : 0 < t,
       (P.zero.zero c hc).radius = t * ρ c ∧
-        Lpa02WitnessAt M.gX K εr R.later.err.co.e₀ δ c (ρ c) t (ρ_pos c) ht) :
+        radialConeWitnessAt M.gX K εr R.later.err.co.e₀ δ c (ρ c) t (ρ_pos c) ht) :
     Nonempty (ClosedFamilyInstanceOriented K R M δ εr Λz) := by
   subst hV
   exact ⟨⟨ρ, ρ_pos, hwin, P, hwit, hsel⟩⟩
@@ -86,7 +86,7 @@ def ClosedFamilyOnTailOriented (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
       R.later.split.b R.later.split.β₁ ∧
     ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
       Nonempty (ClosedFamilyInstanceOriented K R M δ εr Λz) ∧
-        Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnScaleWindow R M
+        hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnScaleWindow R M
 
 def closedFamilyAtOriented (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShellRegular
-import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
+import DifferentialGeometry.Topology.Manifold.LinearChartMaps
 
 set_option autoImplicit false
 

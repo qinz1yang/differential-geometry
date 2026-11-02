@@ -23,7 +23,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-theorem hT0X_of_contract {T₀ c a Tn σ L R T₀K : ℕ → ℝ} (hc : ∀ n, 0 < c n)
+theorem threshold_le_slabTime_sub_oneHundredthSq {T₀ c a Tn σ L R T₀K : ℕ → ℝ} (hc : ∀ n, 0 < c n)
     (hR : ∀ n, 0 < R n) (hlate : ∀ n, T₀ n ≤ c n * a n) (hclock : ∀ n, a n = Tn n - 1 ^ 2)
     (h1 : ∀ n, 1 ≤ a n) (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (hT : ∀ n, T₀K n ≤ max 1 (T₀ n / c n)) :
@@ -42,7 +42,7 @@ theorem Lsq_div_le {Tn σ L R : ℕ → ℝ} (hsT : ∀ n, σ n ≤ Tn n)
   have := hroom n
   linarith
 
-theorem hns_T0K_not_le {T₀ c σ L R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
+theorem eventually_slabTime_sub_oneHundredthSq_lt_threshold {T₀ c σ L R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
     (hL : Filter.Tendsto L Filter.atTop Filter.atTop)
     (hLR : ∀ n, L n ^ 2 / R n ≤ 1 / 2) :
     ∀ᶠ n in Filter.atTop,
@@ -165,7 +165,7 @@ def ThresholdDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE3 K σ y qK T₀K recordsK ∧
+          pointwiseCapWindowAvoidanceResidual K σ y qK T₀K recordsK ∧
           (∀ n, T₀K n ≤ max 1 (T₀ n / c n)) ∧
           (∀ n, (K n).EventSlabsDerivative Ctime (Q n) (Fin.last (K n).eventCount)) ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -348,7 +348,7 @@ def TimeDerivativeThresholdDriverResidualEstimate {P : OrientedThreeStage.{u}} {
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE3 K σ y qK T₀K recordsK ∧
+          pointwiseCapWindowAvoidanceResidual K σ y qK T₀K recordsK ∧
           (∀ n, T₀K n ≤ max 1 (T₀ n / c n)) ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
             (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -448,7 +448,7 @@ theorem depthExtendableDriverResidualEstimate_of_thresholdDriverResidualEstimate
       (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
   have hhalf := ObservedHistory.hhalf_of_room_one σ Tn R L hRpos hroom
   have hT₀X' : ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2 :=
-    Filter.Eventually.of_forall (hT0X_of_contract (fun n => hc n) hRpos hlate hclock h1
+    Filter.Eventually.of_forall (threshold_le_slabTime_sub_oneHundredthSq (fun n => hc n) hRpos hlate hclock h1
       hroom hT₀X)
   obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) hC2
     hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale (c n) (hc n)) hδ hphi
@@ -496,7 +496,7 @@ theorem timeDerivativeDriverResidualEstimate_of_thresholdDriverResidualEstimate
       (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
   have hhalf := ObservedHistory.hhalf_of_room_one σ Tn R L hRpos hroom
   have hT₀X' : ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2 :=
-    Filter.Eventually.of_forall (hT0X_of_contract (fun n => hc n) hRpos hlate hclock h1
+    Filter.Eventually.of_forall (threshold_le_slabTime_sub_oneHundredthSq (fun n => hc n) hRpos hlate hclock h1
       hroom hT₀X)
   obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) hC2
     hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale (c n) (hc n)) hδ hphi

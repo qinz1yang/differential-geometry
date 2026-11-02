@@ -139,7 +139,7 @@ theorem exists_compactApproximation_of_cellDiagram (hK : K.faces.Finite)
 
 end Extension
 
-def Moise341OnNeighborhood : Prop :=
+def plHomeomorphApproximationOnNeighborhood : Prop :=
   ∀ (C V : Set (EuclideanSpace ℝ (Fin 3))), IsPLBall 3 C → IsOpen V → C ⊆ V →
     ∀ h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
       Topology.IsEmbedding (V.domRestrict h) →
@@ -147,8 +147,8 @@ def Moise341OnNeighborhood : Prop :=
       ∃ f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
         IsPLHomeomorphOn f C (f '' C) ∧ ∀ x ∈ C, dist (f x) (h x) < ε
 
-theorem moise341OnNeighborhood (h331 : Moise331OnTube) :
-    Moise341OnNeighborhood := by
+theorem moise341OnNeighborhood (h331 : PLTubeApproximationExtension) :
+    plHomeomorphApproximationOnNeighborhood := by
   classical
   intro C V hC hV hCV h hh ε hε
   obtain ⟨K, K', src, srcBd, H, f₁, hcut, hcar, hgraph⟩ :=
@@ -276,7 +276,7 @@ theorem moise341OnNeighborhood (h331 : Moise331OnTube) :
   exact ⟨F, isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hC.isPolyhedron hpl
     (hF.injOn.mono hCsub).bijOn_image, hdist⟩
 
-theorem moise341_of_onNeighborhood (h331 : Moise331OnTube) : Moise341 := by
+theorem moise341_of_onNeighborhood (h331 : PLTubeApproximationExtension) : PLBallEmbeddingApproximation := by
   intro C hC h hcont hinj ε hε
   obtain ⟨p, hp, hpC, hpdist⟩ := exists_isPLBall_subset_interior_dist_lt hC hcont (half_pos hε)
   have hpball : IsPLBall 3 (p '' C) := hC.of_isPLHomeomorphOn hp

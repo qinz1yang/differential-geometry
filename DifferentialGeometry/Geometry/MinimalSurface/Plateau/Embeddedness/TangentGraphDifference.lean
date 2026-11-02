@@ -10,7 +10,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold Interval
 
-theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_elliptic_height_difference
+theorem CuspIncompressibility.morrey_regular_collision_elliptic_height_difference
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

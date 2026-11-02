@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesStaged
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
+import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
+import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEarlyCollarTolerances
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
 
 set_option autoImplicit false
@@ -33,9 +33,9 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 theorem exists_c14z_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
-    (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
-    (Rq : C14StagedRequestsSTG) :
-    ∃ P : C14Pre, P.toC14Tol = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
+    (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : LocalChartFamilyTolerances)
+    (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
+    ∃ P : LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
       ∀ (X : ℕ → Type) [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
         [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (X i)] [∀ i, CompactSpace (X i)]
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
@@ -51,20 +51,20 @@ theorem exists_c14z_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       ∀ hor : ∀ i, ManifoldOrientation (𝓡 3) (X i) 3,
       ∃ V : ℝ, P.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < P.δ' ∧
         400 * V < c14Lmax Rq.toStagedRequests P V ∧ Rq.Lmax P V ≤ c14Lmax Rq.toStagedRequests P V ∧
-        ∀ᶠ i in atTop, Lpa02Witness (g i) K P.Λ P.w P.εr P.e P.T V δ ∧
+        ∀ᶠ i in atTop, radialConeWitness (g i) K P.Λ P.w P.εr P.e P.T V δ ∧
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         (∀ p, firstVolumeScale (g i) p P.w / 2 < ρ p ∧
           ρ p < 2 * firstVolumeScale (g i) p (P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3))) ∧
-        ∃ F : ChartPacketsWithZeroSublevelTypes (X i) (g i) (hmetric i) ρ hρpos P.Λ P.β P.Δ P.σs K
+        ∃ F : LocalChartFamilyWithZeroSublevelTypes (X i) (g i) (hmetric i) ρ hρpos P.Λ P.β P.Δ P.σs K
           P.σc P.μ P.b P.s P.b' P.s' P.ε P.γc P.βc (c14Lmax Rq.toStagedRequests P V) P.τ P.γ δ P.εr
           P.e P.T V P.vs P.ζ P.Λz (hor i),
           ∀ c (hc : c ∈ F.zero.centres), ∃ t ∈ Icc P.T V, ∃ ht : 0 < t,
             (F.zero.zero c hc).radius = t * ρ c ∧
-              Lpa02WitnessAt (g i) K P.εr P.e δ c (ρ c) t (hρpos c) ht := by
+              radialConeWitnessAt (g i) K P.εr P.e δ c (ρ c) t (hρpos c) ht := by
   obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_chartPackets_withZeroSublevelTypes K hK A hA
   obtain ⟨p1, rfl, rfl, h1γ, h⟩ := c14_stage_circ t ha₂ (Rq.γ_pos t) h
   obtain ⟨p2, rfl, h2βc, h2γc, h⟩ := exists_collar_parameter_refinement p1
-    (fun g => min (Rq.βc g.toC14PreCirc) (c14β₂Value Rq g / 3))
+    (fun g => min (Rq.βc g.toLocalChartFamilyCircleParameters) (c14β₂Value Rq g / 3))
     (fun g => lt_min (Rq.βc_pos _) (div_pos (c14β₂Value_pos Rq g) zero_lt_three))
     (Rq.γc_pos p1) h
   have h2 : p2.βc ≤ min p2.β₀ (min (Rq.β₂ p2.toGc) (min (1 / 10000000) (p2.γT / 20))) / 3 :=

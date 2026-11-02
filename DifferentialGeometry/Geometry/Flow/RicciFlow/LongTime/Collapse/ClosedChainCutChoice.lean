@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFdcFacts74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecomposition
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoiceFacts
 
 set_option autoImplicit false
@@ -27,8 +27,8 @@ theorem exists_closed_chain_with_cut_choice_facts (K : ℕ) (hK : 10 ≤ K) (A :
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∃ n : ℕ, ∀ m, n ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
-          ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ D : ClosedCutChoice74 S S.bases74, ClosedFdcFacts74 D := by
+          ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
+            ∃ D : ClosedCutChoice S S.bases74, ClosedCutDecompositionFacts D := by
   obtain ⟨T, hTU, -, -, h⟩ := register_yields_fdcFacts K hK A hA Wseq gseq hf hg
   refine ⟨T, hTU, fun R => ?_⟩
   obtain ⟨εr, δ, Λz, -, -, n, hn⟩ := h R

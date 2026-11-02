@@ -1,0 +1,63 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+universe u
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+def PieceEmbedding.ofModel {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
+    (M : ClosedModel W g) (Q : Type u) [TopologicalSpace Q] [ChartedSpace (EuclideanHalfSpace 3) Q]
+    [IsManifold (𝓡∂ 3) ∞ Q] [CompactSpace Q] [T2Space Q] [SecondCountableTopology Q]
+    [ConnectedSpace Q] (j : Q → M.X) (hj : ContMDiff (𝓡∂ 3) 𝓘(ℝ, E3) ∞ j)
+    (hjb : ∀ q, Bijective (mfderiv (𝓡∂ 3) 𝓘(ℝ, E3) j q)) (hji : Injective j) :
+    PieceEmbedding W :=
+  GraphManifold.PieceEmbedding.ofComp Q j hj hjb hji M.ψ
+
+theorem PieceEmbedding.ofModel_range {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (Q : Type u)
+    [TopologicalSpace Q] [ChartedSpace (EuclideanHalfSpace 3) Q] [IsManifold (𝓡∂ 3) ∞ Q]
+    [CompactSpace Q] [T2Space Q] [SecondCountableTopology Q] [ConnectedSpace Q] (j : Q → M.X)
+    (hj : ContMDiff (𝓡∂ 3) 𝓘(ℝ, E3) ∞ j) (hjb : ∀ q, Bijective (mfderiv (𝓡∂ 3) 𝓘(ℝ, E3) j q))
+    (hji : Injective j) :
+    range (Collapse.PieceEmbedding.ofModel M Q j hj hjb hji).map = M.ψ '' range j ∧
+      pieceBoundary (Collapse.PieceEmbedding.ofModel M Q j hj hjb hji) =
+        M.ψ '' (j '' (𝓡∂ 3).boundary Q) :=
+  GraphManifold.PieceEmbedding.ofComp_range Q j hj hjb hji M.ψ
+
+theorem ClosedCutChoice.transport {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
+    (D : ClosedCutChoice S B) :
+    M.ψ '' D.M₃ = M.ψ '' D.M₂ \ relInt (M.ψ '' D.M₂) (M.ψ '' D.edgeSet) ∧
+      M.ψ '' frontier D.slimSet = frontier (M.ψ '' D.slimSet) ∧
+      (∀ j (T : Set (BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+          S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => EuclideanSpace ℝ (Fin 2)))),
+        (S.chain.toStageChainWithPlanes.cutQ j ∘ M.ψ.symm) ⁻¹' T =
+          M.ψ '' (S.chain.toStageChainWithPlanes.cutQ j ⁻¹' T)) ∧
+      M.ψ '' D.edgeSource = (S.chain.toStageChainWithPlanes.cutQ 1 ∘ M.ψ.symm) ⁻¹' D.edgeBaseOpen ∧
+      M.ψ '' D.circleSource =
+        (S.chain.toStageChainWithPlanes.cutQ 0 ∘ M.ψ.symm) ⁻¹' D.circleBaseOpen := by
+  refine ⟨?_, ?_, fun j T => preimage_symm M.ψ _ T, ?_, ?_⟩
+  · rw [relInt_image, ← image_sdiff (f := M.ψ) M.ψ.injective]
+    rfl
+  · exact image_frontier M.ψ D.slimSet
+  · exact (preimage_symm M.ψ _ D.edgeBaseOpen).symm
+  · exact (preimage_symm M.ψ _ D.circleBaseOpen).symm
+
+end DifferentialGeometry.Geometry.Collapse

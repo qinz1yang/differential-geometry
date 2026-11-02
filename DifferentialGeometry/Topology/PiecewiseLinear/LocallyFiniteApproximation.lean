@@ -3,7 +3,7 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Transition361
+import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
 
 open Set Topology
 
@@ -317,7 +317,7 @@ section Reduction
 
 universe u
 
-def Moise352Stages (n : ℕ) : Prop :=
+def plApproximationTower (n : ℕ) : Prop :=
   ∀ {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [SecondCountableTopology M₁]
     [MetricSpace M₂] [SecondCountableTopology M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M₁]
@@ -331,7 +331,7 @@ def Moise352Stages (n : ℕ) : Prop :=
       (∀ i, IsPLHomeomorphInto n (f i) (T.coreSpace i)) ∧
       ∀ i, ∀ x ∈ T.coreSpace i, dist (f i x) (h x) < ε i
 
-theorem moise352_of_stages {n : ℕ} (H : Moise352Stages.{u} n) : Moise352.{u} n := by
+theorem moise352_of_stages {n : ℕ} (H : plApproximationTower.{u} n) : PLApproximationOfPolyhedralManifold.{u} n := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ K hK h hh φ hφ hpos
   obtain ⟨T, hT⟩ := hK
   exact T.exists_isPLHomeomorphInto_dist_lt_of_stages hh hφ hpos (H T hT hh)

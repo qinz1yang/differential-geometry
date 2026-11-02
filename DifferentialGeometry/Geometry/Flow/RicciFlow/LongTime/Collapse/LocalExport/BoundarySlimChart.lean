@@ -36,19 +36,19 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem slim_chart_of_embedding (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     {EF HF : Type} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
     [TopologicalSpace HF] (IF : ModelWithCorners ℝ EF HF) [IF.Boundaryless]
     {P : Type} [TopologicalSpace P] [ChartedSpace HF P] [IsManifold IF ∞ P]
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hy : y ∈ C.baseSet 2) (j : S.SlimIdx)
     (hyj : y ∈ ratioPiece (S.slimKappa j) (S.slimMarker j) (S.rho j.1)
       (10 ^ 5 * Δ))
@@ -78,7 +78,7 @@ theorem slim_chart_of_embedding (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     (C.slim_submersion_interior j q₀ hq₀piece)
   obtain ⟨σ₀, Mk, Dset, hMk, hDo, hyMk, -, hσs, hσb, hσc⟩ :=
     exists_localRecord (N := W.pieceInterior ⊤) continuous_subtype_val
-      C.isOpen_slim_source_interior (C.continuous_native 2) (Zs := O.Z)
+      C.isOpen_slim_source_interior (C.continuous_native 2) (Zs := O.zeroSet)
       (fun p hp => C.toChain.native_scope 2 O hO p (C.baseSource_plateau 2 hp))
       (S.slimKappa1 j) (fun _ => rfl)
       (fun p _ => C.toChain.later_contDiffAt 2 p)
@@ -111,7 +111,7 @@ theorem slim_chart_of_embedding (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     (hψr.trans hfib.symm)
 
 theorem slim_chart (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hy : y ∈ C.baseSet 2) :
     SmoothProductChartAt W.model (𝓡 2) (F := ClosureSphere.{0}) 1 (C.toChain.stageMap 2)
         (C.baseSource 2) (C.baseSet 2) y ∨
@@ -131,6 +131,6 @@ theorem slim_chart (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
   · obtain ⟨ψ, hψ, hψr⟩ := h _ ha
     exact Or.inr (C.slim_chart_of_embedding hc hK torusModel hy j hyj ψ hψ hψr)
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

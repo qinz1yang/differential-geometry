@@ -86,7 +86,7 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-def gafStageQ (st : Fin 3) : Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)) :=
+def gafStageQ (st : Fin 3) : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :=
   (blockRestrict (gafStageTags L Z st)).range
 
 open Classical in
@@ -103,18 +103,18 @@ theorem gafStageQ_starProjection_globalMap (st : Fin 3) (p : X) :
 
 variable {L Z} in
 open Classical in
-theorem mem_gafStageQ_iff {st : Fin 3} {v : BlockSpace (fun _ : CGPTag L Z => ℝ²)} :
+theorem mem_gafStageQ_iff {st : Fin 3} {v : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)} :
     v ∈ gafStageQ L Z st ↔ blockRestrict (gafStageTags L Z st) v = v :=
   mem_range_blockRestrict_iff
 
 theorem gafCloudEnlarged_subset_gafStageQ (st : Fin 3) :
-    gafCloudEnlarged L Z st ⊆ (gafStageQ L Z st : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) := by
+    gafCloudEnlarged L Z st ⊆ (gafStageQ L Z st : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) := by
   classical
   rintro _ ⟨p, -, rfl⟩
   exact ⟨cgpGlobalMap L Z p, rfl⟩
 
 theorem gafCloud_subset_gafStageQ (st : Fin 3) :
-    gafCloud L Z st ⊆ (gafStageQ L Z st : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) := by
+    gafCloud L Z st ⊆ (gafStageQ L Z st : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) := by
   classical
   rintro _ ⟨p, -, rfl⟩
   exact ⟨cgpGlobalMap L Z p, rfl⟩

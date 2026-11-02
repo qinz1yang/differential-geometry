@@ -76,13 +76,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem tcpModelGraph_marker_fderiv
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (j : L.circle.finite_centres.toFinset)
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (j : L.circle.finite_centres.toFinset)
     (a : ℝ²)
-    (hplat : (.inl j : CGPTag L Z) ∈ S → j.1 ≠ i →
+    (hplat : (.inl j : GlobalBlockIndex L Z) ∈ S → j.1 ≠ i →
       ‖(ρ j.1 / ρ i)⁻¹ • (Ac (.inl j) a + cc (.inl j))‖ < 8) (h : ℝ²) :
-    blockMarkerCLM (.inl j : CGPTag L Z) (fderiv ℝ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) a h)
+    blockMarkerCLM (.inl j : GlobalBlockIndex L Z) (fderiv ℝ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) a h)
       = 0 := by
   classical
   have hΦ : DifferentiableAt ℝ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) a :=
@@ -95,7 +95,7 @@ theorem tcpModelGraph_marker_fderiv
     rw [hval]
     simp only [tcpModelComponent, hji, ite_true]
     rfl
-  · by_cases hS : (.inl j : CGPTag L Z) ∈ S
+  · by_cases hS : (.inl j : GlobalBlockIndex L Z) ∈ S
     · refine blockMarkerCLM_fderiv_eq_zero (c := ρ j.1 / ρ i) _ hΦ ?_ h
       have hev := scaledCutoffBlock_snd_eventually (s := ρ j.1 / ρ i) (r := 8)
         (φ := (circleCutoffBump : ℝ² → ℝ))
@@ -116,9 +116,9 @@ theorem tcpModelGraph_marker_fderiv
 theorem tcpModelGraph_scale_fderiv
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (S : Finset (CGPTag L Z)) (Se : Finset L.edge.finite_centres.toFinset)
-    (Ac : CGPTag L Z → ℝ² →L[ℝ] ℝ²) (cc : CGPTag L Z → ℝ²) (A1 : CGPTag L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a h : ℝ²) :
+    (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
+    (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a h : ℝ²) :
     fderiv ℝ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) a h (cgpScaleTag L Z) = 0 := by
   have hd : ∀ t, Differentiable ℝ (tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t) := fun t =>
     (contDiff_tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)
@@ -134,7 +134,7 @@ theorem sgpFullGraph_slim_marker_fderiv_eq_zero
     (j : L.slim.finite_centres.toFinset) (a : ℝ)
     (hplat : j ≠ i → j.1 ∈ sgpSlimList L.slim i.1 →
       |(ρ j.1 / ρ i.1)⁻¹ * (sgn j.1 * a + c j.1)| < 8 * (10 ^ 5 * Δ)) (h : ℝ) :
-    blockMarkerCLM (.inr (.inl j) : CGPTag L Z) (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a h)
+    blockMarkerCLM (.inr (.inl j) : GlobalBlockIndex L Z) (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a h)
       = 0 := by
   classical
   have hΦ : DifferentiableAt ℝ (sgpFullGraph L Z i sgn c zsgn zc) a :=
@@ -169,11 +169,11 @@ theorem sgpFullGraph_slim_marker_fderiv_eq_zero
 theorem egpModelGraph_marker_fderiv
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ) (i : X)
-    (sgn c : CGPTag L Z → ℝ) (j : L.edge.finite_centres.toFinset) (a : ℝ)
+    (sgn c : GlobalBlockIndex L Z → ℝ) (j : L.edge.finite_centres.toFinset) (a : ℝ)
     (hplat : j.1 ≠ i → j.1 ∈ egpEdgeList L i →
       |(ρ j.1 / ρ i)⁻¹ * (sgn (.inr (.inr (.inl j))) * a + c (.inr (.inr (.inl j))))| < 8 * Δ)
     (h : ℝ) :
-    blockMarkerCLM (.inr (.inr (.inl j)) : CGPTag L Z) (fderiv ℝ (egpModelGraph L Z i sgn c) a h)
+    blockMarkerCLM (.inr (.inr (.inl j)) : GlobalBlockIndex L Z) (fderiv ℝ (egpModelGraph L Z i sgn c) a h)
       = 0 := by
   classical
   have hΦ : DifferentiableAt ℝ (egpModelGraph L Z i sgn c) a :=

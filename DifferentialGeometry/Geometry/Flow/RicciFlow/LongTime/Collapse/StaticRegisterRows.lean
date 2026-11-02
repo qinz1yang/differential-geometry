@@ -31,7 +31,7 @@ theorem exists_closed_realization_with_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j) :
     ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T (rowsStrategy D) ∧
-      (∀ m, T.H m = (m : ℝ) + 2) ∧ T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} ∧
+      (∀ m, T.H m = (m : ℝ) + 2) ∧ T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0} ∧
       closedFamilyAtRegisters K Wseq gseq T ∧ (∀ R : ClosedStaticRegister D T, closedScaleBudget R) ∧
       ∀ (R : ClosedStaticRegister D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
         20 * Λz ≤ R.later.split.T₀ → ∀ m (M : ClosedModel (Wseq m) (gseq m))

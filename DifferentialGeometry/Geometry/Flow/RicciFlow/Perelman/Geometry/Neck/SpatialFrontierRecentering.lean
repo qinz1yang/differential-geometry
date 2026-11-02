@@ -14,8 +14,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {p : M} {eps alpha a : ℝ}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps alpha a : ℝ}
 
 theorem SpatialNeck.exists_outward_at_coordinate_of_tolerance
     (nk : SpatialNeck g eps p) (hsmall : alpha < 1 / 11)

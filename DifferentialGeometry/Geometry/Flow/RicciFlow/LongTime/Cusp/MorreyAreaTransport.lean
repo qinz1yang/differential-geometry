@@ -1,0 +1,185 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Order.FiniteIntervalCountable
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Function Filter
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+section Events
+
+variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+
+theorem countable_eventTimes (O : ObservationTower P g) : O.eventTimes.Countable :=
+  Set.Countable.of_finite_inter_Icc O.eventTimes_finite_Icc
+
+end Events
+
+section Minimizer
+
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+  {cores : PersistentHyperbolicCores F K}
+
+theorem exists_smooth_minimizer (M : PrescribedCuspMeridianTop cores) (tmin : ℝ) :
+    ∃ T₀ : ℝ, ∃ h₀ : M.exterior.start ≤ T₀, tmin ≤ T₀ ∧ 1 ≤ T₀ ∧
+      ∀ (T : ℝ) (hT : T₀ ≤ T) (t : ℝ) (ht : T ≤ t),
+        ∃ v : C(closedDisk, (postStage F.observation t).Carrier),
+          DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧
+          DiskWeakJordanTrace (M.transported t ((h₀.trans hT).trans ht)) v ∧
+          range v ⊆ M.exterior.region t ∧
+          riemannianDiskArea (postMetric F.observation t) v =
+            morreyAreaS F.observation M.exterior.region T
+              (fun s hs => M.transported s ((h₀.trans hT).trans hs)) t := by
+  obtain ⟨a, ha, T₀, h₀, htmin, h1, hHC⟩ := M.exists_eventual_confined_morrey_disk tmin
+  refine ⟨T₀, h₀, htmin, h1, fun T hT t ht => ?_⟩
+  obtain ⟨ρ, hρ, hreg, -, -, γU, q, hγ, hsm, hMor, hrange, -, -, -, hweak, -⟩ := hHC T hT t ht
+  have hd : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+  obtain ⟨Q, hQ⟩ := hMor.exists_smooth_extension _ hd hsm
+  refine ⟨_,
+    (hQ.comp ⟨Subtype.val, continuous_subtype_val⟩ contMDiff_subtype_val).smoothUpToBoundary,
+    hweak, hrange, ?_⟩
+  exact (morreyAreaS_eq_area F.observation M.exterior.region T
+    (fun s hs => M.transported s ((h₀.trans hT).trans hs)) t ht a ha ρ hρ hreg γU q hγ hsm hMor
+    hrange).symm
+
+end Minimizer
+
+section Transport
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X]
+  {Y : Type*} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℝ, E) ∞ Y]
+
+theorem pullbackMetricCross_trans_inner (h : SmoothRiemannianMetric 𝓘(ℝ, E) Y)
+    (Φ : X ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ X) (ι : X ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ Y) (q : X)
+    (w w' : TangentSpace 𝓘(ℝ, E) q) :
+    (Diffeomorph.pullbackMetricCross h (Φ.trans ι)).inner q w w' =
+      (Diffeomorph.pullbackMetricCross h ι).inner (Φ q)
+        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ q w) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ q w') := by
+  rw [Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner]
+  have hd : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.trans ι) q =
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ι (Φ q)).comp (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ q) := by
+    rw [Diffeomorph.coe_trans]
+    exact mfderiv_comp q (ι.contMDiff.mdifferentiableAt (by simp))
+      (Φ.contMDiff.mdifferentiableAt (by simp))
+  rw [hd]
+  rfl
+
+end Transport
+
+section Window
+
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} (O : ObservationTower P g)
+  (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
+  (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
+
+theorem ht_left_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀)
+    (hmin : ∀ (s : ℝ) (hs : T ≤ s), ∃ v : C(closedDisk, (postStage O s).Carrier),
+      DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧
+      DiskWeakJordanTrace (γ s hs) v ∧ range v ⊆ W s ∧
+      riemannianDiskArea (postMetric O s) v ≤ morreyAreaS O W T γ s)
+    {I : Set ℝ} (hI : IsOpen I) (ht₀I : t₀ ∈ I)
+    {G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage O t₀).Carrier}
+    (hG₀ : G t₀ = postMetric O t₀)
+    {Φ : ℝ → (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t₀).Carrier}
+    (hι : ∀ t ∈ I, ∀ ht : T ≤ t,
+      ∃ ι : (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t).Carrier,
+        G t = Diffeomorph.pullbackMetricCross (postMetric O t) ι ∧
+        (∀ θ, ι (Φ t (γ t₀ ht₀ θ)) = γ t ht θ) ∧
+        (fun p => ι (Φ t p)) '' W t₀ = W t)
+    (hcmp : ∀ ε > (0 : ℝ), ∀ᶠ s in 𝓝 t₀, ∀ (p : (postStage O t₀).Carrier)
+      (w : TangentSpace (𝓡 3) p),
+        (G t₀).inner p w w ≤ Real.exp ε *
+          (G s).inner (Φ s p) (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w)
+            (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w)) :
+    ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
+      ∀ (s : ℝ) (hs : T ≤ s), t₀ - δ < s → s < t₀ →
+        ∃ (v : C(closedDisk, (postStage O s).Carrier)) (K : Set (postStage O s).Carrier)
+          (φ : (postStage O s).Carrier → (postStage O t₀).Carrier),
+          DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧
+          DiskWeakJordanTrace (γ s hs) v ∧ range v ⊆ W s ∧
+          riemannianDiskArea (postMetric O s) v ≤ morreyAreaS O W T γ s ∧ range v ⊆ K ∧
+          IsOpen K ∧ ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ K ∧ MapsTo φ (K ∩ W s) (W t₀) ∧
+          (∀ θ, φ (γ s hs θ) = γ t₀ ht₀ θ) ∧
+          ∀ p ∈ K, ∀ w : TangentSpace (𝓡 3) p,
+            (postMetric O t₀).inner (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p w)
+                (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
+              Real.exp ε * (postMetric O s).inner p w w := by
+  intro ε hε
+  have hIev : ∀ᶠ s in 𝓝 t₀, s ∈ I := hI.mem_nhds ht₀I
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 (hIev.and (hcmp ε hε))
+  refine ⟨δ, hδ, fun s hs hlo hhi => ?_⟩
+  have hd : dist s t₀ < δ := by
+    rw [Real.dist_eq, abs_lt]
+    constructor <;> linarith
+  obtain ⟨hsI, hcs⟩ := hball hd
+  obtain ⟨ι, hGι, hγι, hWι⟩ := hι s hsI hs
+  obtain ⟨v, hvs, hvt, hvW, hvA⟩ := hmin s hs
+  let ψ : (postStage O t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O s).Carrier := (Φ s).trans ι
+  have hψ : ∀ p, ψ p = ι (Φ s p) := fun _ => rfl
+  refine ⟨v, univ, ψ.symm, hvs, hvt, hvW, hvA, subset_univ _, isOpen_univ,
+    ψ.symm.contMDiff.contMDiffOn, ?_, ?_, ?_⟩
+  · rintro x ⟨-, hx⟩
+    rw [← hWι] at hx
+    obtain ⟨p, hp, rfl⟩ := hx
+    change ψ.symm (ψ p) ∈ W t₀
+    rw [ψ.symm_apply_apply]
+    exact hp
+  · intro θ
+    rw [← hγι θ, ← hψ, ψ.symm_apply_apply]
+  · intro p _ w
+    have key := hcs (ψ.symm p) (mfderiv (𝓡 3) (𝓡 3) ψ.symm p w)
+    rw [hG₀, hGι, ← pullbackMetricCross_trans_inner] at key
+    have hgs : Diffeomorph.pullbackMetricCross
+        (Diffeomorph.pullbackMetricCross (postMetric O s) ψ) ψ.symm = postMetric O s :=
+      Diffeomorph.pullbackMetricCross_symm_eq_iff.mp rfl
+    conv_rhs => rw [← hgs, Diffeomorph.pullbackMetricCross_inner]
+    exact key
+
+theorem ht_right_of_transport {t₀ : ℝ} (ht₀ : T ≤ t₀)
+    (hmin₀ : ∃ v : C(closedDisk, (postStage O t₀).Carrier),
+      DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧
+      DiskWeakJordanTrace (γ t₀ ht₀) v ∧ range v ⊆ W t₀ ∧
+      riemannianDiskArea (postMetric O t₀) v ≤ morreyAreaS O W T γ t₀)
+    (htr : ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ (s : ℝ) (hs : T ≤ s), t₀ < s → s < t₀ + δ →
+      ∃ φ : (postStage O t₀).Carrier → (postStage O s).Carrier,
+        ContMDiff (𝓡 3) (𝓡 3) ∞ φ ∧ MapsTo φ (W t₀) (W s) ∧
+        (∀ θ, φ (γ t₀ ht₀ θ) = γ s hs θ) ∧
+        ∀ (p : (postStage O t₀).Carrier) (w : TangentSpace (𝓡 3) p),
+          (postMetric O s).inner (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p w)
+              (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
+            Real.exp ε * (postMetric O t₀).inner p w w) :
+    ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
+      ∀ (s : ℝ) (hs : T ≤ s), t₀ < s → s < t₀ + δ →
+        ∃ (v : C(closedDisk, (postStage O t₀).Carrier)) (K : Set (postStage O t₀).Carrier)
+          (φ : (postStage O t₀).Carrier → (postStage O s).Carrier),
+          DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧
+          DiskWeakJordanTrace (γ t₀ ht₀) v ∧ range v ⊆ W t₀ ∧
+          riemannianDiskArea (postMetric O t₀) v ≤ morreyAreaS O W T γ t₀ ∧ range v ⊆ K ∧
+          IsOpen K ∧ ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ K ∧ MapsTo φ (K ∩ W t₀) (W s) ∧
+          (∀ θ, φ (γ t₀ ht₀ θ) = γ s hs θ) ∧
+          ∀ p ∈ K, ∀ w : TangentSpace (𝓡 3) p,
+            (postMetric O s).inner (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p w)
+                (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
+              Real.exp ε * (postMetric O t₀).inner p w w := by
+  intro ε hε
+  obtain ⟨δ, hδ, hd⟩ := htr ε hε
+  obtain ⟨v, hvs, hvt, hvW, hvA⟩ := hmin₀
+  refine ⟨δ, hδ, fun s hs hlo hhi => ?_⟩
+  obtain ⟨φ, hφ, hW, hγφ, hmet⟩ := hd s hs hlo hhi
+  exact ⟨v, univ, φ, hvs, hvt, hvW, hvA, subset_univ _, isOpen_univ, hφ.contMDiffOn,
+    fun _ hx => hW hx.2, hγφ, fun p _ w => hmet p w⟩
+
+end Window
+
+end DifferentialGeometry.RicciFlow.LongTime

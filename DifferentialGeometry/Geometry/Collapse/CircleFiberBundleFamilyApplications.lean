@@ -56,7 +56,7 @@ theorem exists_circle_cutoff_cover :
             modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)) ∧
         ∀ p ∈ S, ∃ i ∈ J, ∃ ζ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ζ ∧ HasCompactSupport ζ ∧
           (∀ x, ζ x ∈ Icc 0 1) ∧ ζ p = 1 ∧ ∀ x, ζ x ≠ 0 → dist x i < 200 * ρ i := by
-  obtain ⟨a₂, ha₂, hCF2⟩ := exists_circle_packet_family.{uE, uH, u, v, w}
+  obtain ⟨a₂, ha₂, hCF2⟩ := exists_circleFiberBundle_family.{uE, uH, u, v, w}
   refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hfam⟩ := hCF2 γ hγ hγone
   refine ⟨β₀, hβ₀, hβ₀a, ?_⟩

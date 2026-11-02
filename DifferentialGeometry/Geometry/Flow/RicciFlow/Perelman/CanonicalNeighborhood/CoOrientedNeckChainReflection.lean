@@ -14,8 +14,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {eps t : ℝ} {x : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
 
 section MapDistinctness
 
@@ -65,10 +65,10 @@ section ReflectionObstruction
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem not_cylinderCoOriented_of_map_eq_axialReflection (nk : StrongNeck S eps x t)
-    {Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞}
+    {Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
     (h : nk.axialReflection.map = Ψ.trans nk.map) : ¬ CylinderCoOriented Ψ := by
   have hsource : (nk.axialReflection.map).source = (Ψ.trans nk.map).source :=
-    congrArg (fun Φ : PartialDiffeomorph IC I3 Cylinder M ∞ => Φ.source) h
+    congrArg (fun Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞ => Φ.source) h
   have hmap : Ψ.trans nk.map = cylinderAxialReflection.trans nk.map := by
     rw [← h, StrongNeck.axialReflection_map]
   have hfun : ∀ z : Cylinder, nk.map (Ψ z) = nk.map (cylinderAxialReflection z) := by

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14Producer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyZeroCurvatureEdgeSections
 
 set_option autoImplicit false
 
@@ -32,7 +32,7 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedCollapseThresholds D) :
     ∃ T : ClosedCollapseThresholds D, ClosedStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
-      T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} ∧ closedFamilyAt K Wseq gseq T := by
+      T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0} ∧ closedFamilyAt K Wseq gseq T := by
   classical
   have hnum100 : (0 : ℝ) < 1 / 100 := by norm_num
   have hnum1e10pos : (0 : ℝ) < 1 / 10 ^ 10 := by norm_num
@@ -52,15 +52,15 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
   have hnum100000pos : (0 : ℝ) < 100000 := by norm_num
   have hnum1000000pos : (0 : ℝ) < 1000000 := by norm_num
   have hnum1e9pos : (0 : ℝ) < 1000000000 := by norm_num
-  have hβ1eval : ∀ (β₁ : ℝ) (ex : ClosedExclusions), closedβV3 β₁ ex 1 = β₁ := by
+  have hβ1eval : ∀ (β₁ : ℝ) (ex : ClosedExclusions), closedBetaByDimension β₁ ex 1 = β₁ := by
     intro β₁ ex
-    simp [closedβV3]
-  have hβ2eval : ∀ (β₁ : ℝ) (ex : ClosedExclusions), closedβV3 β₁ ex 2 = ex.β₂ := by
+    simp [closedBetaByDimension]
+  have hβ2eval : ∀ (β₁ : ℝ) (ex : ClosedExclusions), closedBetaByDimension β₁ ex 2 = ex.β₂ := by
     intro β₁ ex
-    simp [closedβV3]
-  have hβ3eval : ∀ (β₁ : ℝ) (ex : ClosedExclusions), closedβV3 β₁ ex 3 = ex.β₃ := by
+    simp [closedBetaByDimension]
+  have hβ3eval : ∀ (β₁ : ℝ) (ex : ClosedExclusions), closedBetaByDimension β₁ ex 3 = ex.β₃ := by
     intro β₁ ex
-    simp [closedβV3]
+    simp [closedBetaByDimension]
   have hLeDite : ∀ {p : Prop} [Decidable p] (x : ℝ) (f : p → ℝ),
       (∀ hp, x ≤ f hp) → x ≤ (if hp : p then f hp else x) := by
     intro p inst x f hf
@@ -223,7 +223,7 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
         Classical.choice (hor m))
   choose V hV δ hδ hδδ' hev using hP9
   have hL : ∀ (σ Λ : ℝ) (hc : 0 < σ ∧ σ < 1 ∧ 0 < Λ), _ := fun σ Λ hc =>
-    eventually_lc09Out.{u} hc.1 hc.2.1 hc.2.2
+    eventually_has_two_dimensional_limit_model.{u} hc.1 hc.2.1 hc.2.2
   choose wL hwL hL using hL
   let WL : ℝ → ℝ → ℝ := fun σ Λ => if hc : 0 < σ ∧ σ < 1 ∧ 0 < Λ then wL σ Λ hc else 1
   have WL_pos : ∀ σ Λ : ℝ, 0 < WL σ Λ := fun σ Λ => dite_pos_of_pos_VAL3 (hwL σ Λ)
@@ -267,7 +267,7 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
       (min (posOr ((co.ε ^ 2 / 2800) ^ 2)) (posOr ((ci.γc / 4000) ^ 2 / 3780))))
   let lfr29WT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedCoordErrors →
       ClosedBorder → ℝ := fun st ci ex co bd =>
-    min (U.lfr29W st ci ex co bd) (min (posOr (1 / (1000000 * ex.Δ)))
+    min (U.coarseBorderBound st ci ex co bd) (min (posOr (1 / (1000000 * ex.Δ)))
       (posOr (bd.τ * ex.Δ / 1000000000)))
   let σcolUpT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedCoordErrors →
       ClosedBorder → ClosedWeak → ℝ → ℝ := fun st ci ex co bd wk s =>
@@ -294,21 +294,21 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
       ClosedScales → ℝ → ℝ → ℝ := fun st ci ex er sc b β₁ =>
     max (U.T₀Low st ci ex er sc b β₁) (20 * LZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε
       er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve
-      (closedβV3 β₁ ex) er.co.ζ er.co.ε₀)
+      (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀)
   let lpa02VT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ T₀ =>
     VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
-      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀ T₀ er.co.e₀
+      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀ er.co.e₀
   let tailLowT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ClosedSplittings → ℝ → ℕ := fun st ci ex er sc sp Lmax =>
     max (U.tailLow st ci ex er sc sp Lmax) (TL ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε
       er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w sp.b er.co.qs er.co.ve
-      (closedβV3 sp.β₁ ex) er.co.ζ er.co.ε₀ sp.T₀ er.co.e₀ Lmax)
+      (closedBetaByDimension sp.β₁ ex) er.co.ζ er.co.ε₀ sp.T₀ er.co.e₀ Lmax)
   let T : ClosedCollapseThresholds D := {
     Nb := U.Nb, Nb_nonneg := U.Nb_nonneg, cw := U.cw, cw_nonneg := U.cw_nonneg
     circleUp := circleUpT
     circleUp_pos := fun st θs θe θ₂ => lt_min (U.circleUp_pos st θs θe θ₂) hnum100
-    lc18 := min U.lc18 threeSplittingExclusionThreshold.{0, 0}
+    threeSplittingExclusionBound := min U.threeSplittingExclusionBound threeSplittingExclusionThreshold.{0, 0}
     threeSplittingExclusionBound_pos := lt_min U.threeSplittingExclusionBound_pos hthr
     β₂Up := β₂UpT
     β₂Up_pos := fun st ci β₃ => lt_min (U.β₂Up_pos st ci β₃) (B0_pos ci.γ)
@@ -319,8 +319,8 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
     sectionUp := sectionUpT
     sectionUp_pos := fun st ci ex co => lt_min (U.sectionUp_pos st ci ex co) (lt_min (T0_pos _ _ _ _
         _) (lt_min (posOr_pos _) (posOr_pos _)))
-    lfr29W := lfr29WT
-    lfr29W_pos := fun st ci ex co bd => lt_min (U.lfr29W_pos st ci ex co bd) (lt_min (posOr_pos
+    coarseBorderBound := lfr29WT
+    coarseBorderBound_pos := fun st ci ex co bd => lt_min (U.coarseBorderBound_pos st ci ex co bd) (lt_min (posOr_pos
         _) (posOr_pos _))
     endpointUp := U.endpointUp, endpointUp_pos := U.endpointUp_pos
     σcolUp := σcolUpT
@@ -340,14 +340,14 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
     β₁Up_pos := fun st ci ex er sc b => lt_min (U.β₁Up_pos st ci ex er sc b) (BZ_pos _ _ _ _ _ _ _ _
         _ _ _ _ _ _ _ _ _ _)
     T₀Low := T₀LowT
-    lpa02V := lpa02VT
+    volumeScale := lpa02VT
     T₀_le_lpa02V := fun _ ci ex er sc b β₁ T₀ =>
       hLeDite T₀
         (V ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
-          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀ T₀
+          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀
           er.co.e₀)
         (hV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
-          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀ T₀
+          er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀
           er.co.e₀)
     LmaxLow := U.LmaxLow
     tailLow := tailLowT
@@ -362,21 +362,21 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
       fun _ _ _ _ _ _ => min_le_left _ _, fun _ _ _ _ _ _ _ => le_max_left _ _,
       fun _ _ _ _ _ _ _ => le_max_left _ _⟩
   have hH : ∀ m, T.H m = (m : ℝ) + 2 := fun _ => rfl
-  have hlc18 : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} := min_le_right _ _
+  have hlc18 : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0} := min_le_right _ _
   refine ⟨T, hTU, hH, hlc18, ?_⟩
   unfold closedFamilyAt
   let erF : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ =>
     ER ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
-      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀
+      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀
   let dpF : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ =>
     DP ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
-      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀
+      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀
   let lzF : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ =>
     LZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
-      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀
+      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀
   refine ⟨erF, dpF, lzF, fun R => ?_⟩
   have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos
   have hγc0 : 0 < R.later.circle.γc := R.later.γc_pos
@@ -405,9 +405,9 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
   have hΛγc : R.later.scale.Λ < R.later.circle.γc / (1200000 * R.later.excl.Δ) :=
     (R.later.Λ_lt.trans_le (min_le_right _ _)).trans_eq
       (posOr_eq (div_pos hγc0 (mul_pos hnum1200000pos hΔ0)))
-  have hβ1 : closedβV3 R.later.split.β₁ R.later.excl 1 = R.later.split.β₁ := hβ1eval _ _
-  have hβ2 : closedβV3 R.later.split.β₁ R.later.excl 2 = R.later.excl.β₂ := hβ2eval _ _
-  have hβ3 : closedβV3 R.later.split.β₁ R.later.excl 3 = R.later.excl.β₃ := hβ3eval _ _
+  have hβ1 : closedBetaByDimension R.later.split.β₁ R.later.excl 1 = R.later.split.β₁ := hβ1eval _ _
+  have hβ2 : closedBetaByDimension R.later.split.β₁ R.later.excl 2 = R.later.excl.β₂ := hβ2eval _ _
+  have hβ3 : closedBetaByDimension R.later.split.β₁ R.later.excl 3 = R.later.excl.β₃ := hβ3eval _ _
   have hb100 : R.later.split.b < 1 / (100 * R.later.excl.Δ) :=
     (R.later.b_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
@@ -494,7 +494,7 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
   have h8 : C8 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ := ⟨h7, ⟨hβ2, hβ1 ▸ R.later.β₁_pos,
     hβ1 ▸ R.later.β₁_lt.trans_le ((min_le_left _ _).trans (min_le_right _ _)),
     hβ1 ▸ R.later.β₁_lt_β₂.trans (R.later.β₂_lt_one_millionth.trans hnum1e6_1),
@@ -503,7 +503,7 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
   have h9 : C9 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ := ⟨h8,
       ⟨R.later.T₀_pos,
     (le_max_right _ _).trans ((le_max_right _ _).trans R.later.T₀_ge)⟩,
@@ -511,7 +511,7 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
   have hCT : CT R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax := ⟨h9,
       R.later.Lmax_pos,
     ⟨R.later.σcol_pos, R.later.σcol_lt_one, R.later.Λ_pos⟩, R.later.w_pos,
@@ -527,7 +527,7 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
   have eTL : TL R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax = _ :=
     dite_eq_left hCT
   have hσthr : R.later.err.σcol ≤ threeSplittingExclusionThreshold.{0, 0} := h5.2.1.2.2.1
@@ -542,14 +542,14 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
     δ R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
         R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
         R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
-        R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁
+        R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedBetaByDimension R.later.split.β₁
         R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ h9, hδ _
         _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h9,
     hδδ' _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h9, fun m hm => ?_⟩
   have hmT := (le_of_eq eTL.symm).trans ((le_max_right _ _).trans (R.later.tail_ge.trans hm))
   obtain ⟨⟨ρ, hρ, hwin, ⟨fam⟩⟩, hlc⟩ := hTLd _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hCT m
       hmT
-  refine ⟨M m, ?_, hlc, lc18ExclusionOut_of_lc09Out R (M m) hσthr hβthr hlc⟩
+  refine ⟨M m, ?_, hlc, noThreeSplittingOnCollapseScaleWindow_of_metric_model R (M m) hσthr hβthr hlc⟩
   rw [eLZ]
   exact ⟨⟨ρ, hρ, hwin, by rw [eV]; exact fam⟩⟩
 

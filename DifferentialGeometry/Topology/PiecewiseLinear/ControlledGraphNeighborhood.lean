@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphCutFrame
-import DifferentialGeometry.Topology.PiecewiseLinear.Moise341Producer
+import DifferentialGeometry.Topology.PiecewiseLinear.BallPLHomeomorphApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubeCircleRemoval
 import DifferentialGeometry.Topology.PiecewiseLinear.DeletedBalls
 import DifferentialGeometry.Topology.PiecewiseLinear.EdgeMatchingLeaf
@@ -50,7 +50,7 @@ theorem section34Marker_of_dist_lt
 
 end Leaves
 
-theorem controlledGraphNeighborhood (h341 : Moise341) :
+theorem controlledGraphNeighborhood (h341 : PLBallEmbeddingApproximation) :
     ControlledGraphNeighborhoodStatement.{u} := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ U hU h hh Ea _ _ _ 𝒦 h𝒦 η H hH W hW hΓW hWU ψ hψc hψpos
   obtain ⟨-, hHsub, hHlf, -, -, hHchart⟩ := id hH

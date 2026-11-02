@@ -80,18 +80,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 section Capture
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} (I := I3)}
-variable {Lp : PointedRiemannianManifold.{u, 0, 0} (I := I3)} {phi : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} (I := ThreeSpaceModel)}
+variable {Lp : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)} {phi : ℕ → ℕ}
 
 theorem metricSourceCapture_of_metricComparisonOn
-    (F : PointedRiemannianConvergenceMaps (I := I3) X Lp phi)
-    (hcomplete : RiemannianMetricComplete (I := I3) Lp.metric)
-    (h : ℝ → SmoothRiemannianMetric I3 Lp.M) (hzero : h 0 = Lp.metric)
-    (g : ∀ i : ℕ, ℝ → SmoothRiemannianMetric I3 (X.obj (phi i)).M)
+    (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) X Lp phi)
+    (hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) Lp.metric)
+    (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel Lp.M) (hzero : h 0 = Lp.metric)
+    (g : ∀ i : ℕ, ℝ → SmoothRiemannianMetric ThreeSpaceModel (X.obj (phi i)).M)
     (gzero : ∀ i : ℕ, g i 0 = (X.obj (phi i)).metric)
     (hcmp : ∀ K : Set Lp.M, IsCompact K → ∀ A : ℝ, 0 < A →
       ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
@@ -104,26 +104,26 @@ theorem metricSourceCapture_of_metricComparisonOn
   set R : ℝ := 2 * r + 1 with hRdef
   have hR : 0 < R := by rw [hRdef]; positivity
   have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr two_pos
-  have hK : IsCompact (riemannianClosedBallOf (I := I3) (h 0) Lp.basepoint R) := by
+  have hK : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) Lp.basepoint R) := by
     rw [hzero]
-    exact RiemannianMetricComplete.closedEBall_isCompact (I := I3) hcomplete Lp.basepoint R
-  have hev := hcmp (riemannianClosedBallOf (I := I3) (h 0) Lp.basepoint R) hK 1
+    exact RiemannianMetricComplete.closedEBall_isCompact (I := ThreeSpaceModel) hcomplete Lp.basepoint R
+  have hev := hcmp (riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) Lp.basepoint R) hK 1
     (by norm_num) 0 (1 / 2) (by norm_num)
   filter_upwards [hev] with i hi
   obtain ⟨hsrc, ⟨C⟩⟩ := hi
-  have hlower : ∀ y ∈ riemannianClosedBallOf (I := I3) (h 0) Lp.basepoint R,
-      ∀ v : TangentSpace I3 y,
+  have hlower : ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) Lp.basepoint R,
+      ∀ v : TangentSpace ThreeSpaceModel y,
         (h 0).inner y v v ≤ Real.sqrt 2 ^ 2 *
           (g i 0).inner (F.partialDiffeomorph i y)
-            (mfderiv I3 I3 (F.partialDiffeomorph i) y v)
-            (mfderiv I3 I3 (F.partialDiffeomorph i) y v) := by
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y v) := by
     intro y hy v
     have hh := (C.equivalence 0 ⟨by norm_num, le_rfl⟩ y hy v).1
     rw [C.pullback_eq 0 y hy (fun _ => v)] at hh
     have hh' : (1 - 1 / 2) * (h 0).inner y v v ≤
         (g i 0).inner (F.partialDiffeomorph i y)
-          (mfderiv I3 I3 (F.partialDiffeomorph i) y v)
-          (mfderiv I3 I3 (F.partialDiffeomorph i) y v) := hh
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y v)
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y v) := hh
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
     linarith
   have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (h 0) (g i 0)
@@ -135,7 +135,7 @@ theorem metricSourceCapture_of_metricComparisonOn
       norm_num
     nlinarith [hr.le, h2]
   intro y hy
-  have hy' : y ∈ riemannianBallOf (I := I3) (g i 0)
+  have hy' : y ∈ riemannianBallOf (I := ThreeSpaceModel) (g i 0)
       (F.partialDiffeomorph i Lp.basepoint) (R / Real.sqrt 2) := by
     rw [gzero i, F.basepoint_map i]
     exact DifferentialGeometry.riemannianBallOf_mono _ _ hr' hy
@@ -145,12 +145,12 @@ theorem metricSourceCapture_of_metricComparisonOn
 end Capture
 
 noncomputable def pointedRiemannianConvergenceMapsSelf
-    (P : PointedRiemannianManifold.{u, 0, 0} (I := I3)) :
-    PointedRiemannianConvergenceMaps (I := I3)
-      (⟨fun _ : ℕ => P⟩ : PointedRiemannianSeq.{u, 0, 0} (I := I3)) P id where
-  partialDiffeomorph _ := PartialDiffeomorph.refl (I := I3) P.M
+    (P : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) :
+    PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
+      (⟨fun _ : ℕ => P⟩ : PointedRiemannianSeq.{u, 0, 0} (I := ThreeSpaceModel)) P id where
+  partialDiffeomorph _ := PartialDiffeomorph.refl (I := ThreeSpaceModel) P.M
   source_exhausts := by
-    have hfun : (fun _ : ℕ => (PartialDiffeomorph.refl (I := I3) P.M).source) =
+    have hfun : (fun _ : ℕ => (PartialDiffeomorph.refl (I := ThreeSpaceModel) P.M).source) =
         (fun _ : ℕ => (Set.univ : Set P.M)) := by
       funext _
       rfl
@@ -159,8 +159,8 @@ noncomputable def pointedRiemannianConvergenceMapsSelf
   base_mem _ := Set.mem_univ _
   basepoint_map _ := rfl
 
-theorem metricSourceCapture_self (P : PointedRiemannianManifold.{u, 0, 0} (I := I3))
-    (hcomplete : RiemannianMetricComplete (I := I3) P.metric) :
+theorem metricSourceCapture_self (P : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
+    (hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) P.metric) :
     MetricSourceCapture (pointedRiemannianConvergenceMapsSelf P) := by
   refine metricSourceCapture_of_metricComparisonOn (pointedRiemannianConvergenceMapsSelf P)
     hcomplete (fun _ => P.metric) rfl (fun _ _ => P.metric) (fun _ => rfl) ?_
@@ -169,33 +169,33 @@ theorem metricSourceCapture_self (P : PointedRiemannianManifold.{u, 0, 0} (I := 
   exact ⟨Set.subset_univ K,
     ⟨metricComparisonOnRefl (fun _ => P.metric) K (Set.Icc (-A) 0) order heta⟩⟩
 
-theorem orientedConvergenceMaps_self (P : PointedRiemannianManifold.{u, 0, 0} (I := I3))
+theorem orientedConvergenceMaps_self (P : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
     (o : TangentOrientationSection P.M) :
     ∃ ori : TangentOrientationSection P.M, ∀ i y, y ∈
         ((pointedRiemannianConvergenceMapsSelf P).partialDiffeomorph i).source →
-      ∃ hf : Function.Bijective (mfderiv I3 I3
+      ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel
           ((pointedRiemannianConvergenceMapsSelf P).partialDiffeomorph i) y),
         PreservesTangentOrientationAt ori o
           ((pointedRiemannianConvergenceMapsSelf P).partialDiffeomorph i) y hf := by
   refine ⟨o, fun i y _ => ⟨?_, ?_⟩⟩
-  · have hd : mfderiv I3 I3 ((PartialDiffeomorph.refl (I := I3) P.M) : P.M → P.M) y =
-        ContinuousLinearMap.id ℝ (TangentSpace I3 y) := mfderiv_id
+  · have hd : mfderiv ThreeSpaceModel ThreeSpaceModel ((PartialDiffeomorph.refl (I := ThreeSpaceModel) P.M) : P.M → P.M) y =
+        ContinuousLinearMap.id ℝ (TangentSpace ThreeSpaceModel y) := mfderiv_id
     change Function.Bijective
-      (mfderiv I3 I3 ((PartialDiffeomorph.refl (I := I3) P.M) : P.M → P.M) y)
+      (mfderiv ThreeSpaceModel ThreeSpaceModel ((PartialDiffeomorph.refl (I := ThreeSpaceModel) P.M) : P.M → P.M) y)
     rw [hd]
     exact Function.bijective_id
   · exact preservesTangentOrientationAt_refl o y _
 
 theorem slabSourceBallCapture_of_canonicalMetricComparison {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem0 : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
-    (L : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) (phi : ℕ → ℕ)
-    (F : PointedRiemannianConvergenceMaps (I := I3)
+    (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
+    (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
-      (L.atTime (I := I3) 0) phi)
-    (hcomplete : RiemannianMetricComplete (I := I3) (L.S.base.metric 0))
+      (L.atTime (I := ThreeSpaceModel) 0) phi)
+    (hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (L.S.base.metric 0))
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
       ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
         K ⊆ (F.partialDiffeomorph i).source ∧
@@ -204,14 +204,14 @@ theorem slabSourceBallCapture_of_canonicalMetricComparison {T : ℝ} (hT : 0 < T
             (phi i)).S.base.metric s)
           (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta)) :
     ∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
-      riemannianBallOf (I := I3)
+      riemannianBallOf (I := ThreeSpaceModel)
           (rescaledMetric S (t (phi i)) (S.scalar (t (phi i)) (x (phi i)))
             (hpos (phi i)) 0) (x (phi i)) r ⊆
         (fun a => F.partialDiffeomorph i a) '' (F.partialDiffeomorph i).source := by
   have hmain : MetricSourceCapture F :=
     metricSourceCapture_of_metricComparisonOn
       (X := (highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
-      (Lp := L.atTime (I := I3) 0) F hcomplete (fun s => L.S.base.metric s) rfl
+      (Lp := L.atTime (I := ThreeSpaceModel) 0) F hcomplete (fun s => L.S.base.metric s) rfl
       (fun i s => ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).term
         (phi i)).S.base.metric s) (fun _ => rfl) hcmp
   intro r hr
@@ -219,7 +219,7 @@ theorem slabSourceBallCapture_of_canonicalMetricComparison {T : ℝ} (hT : 0 < T
   exact hi
 
 def MaximalPointSlabLimitSelection {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) (kappa : ℝ) : Prop :=
   ∀ theta : ℝ, 0 < theta →
     ∀ (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
@@ -229,17 +229,17 @@ def MaximalPointSlabLimitSelection {T : ℝ} (hT : 0 < T)
       Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
       (∀ i s, s ∈ Set.Icc 0 (t i) → ∀ y : M,
         S.scalar s y ≤ S.scalar (t i) (x i)) →
-      ∃ (L : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) (phi : ℕ → ℕ)
-        (F : PointedRiemannianConvergenceMaps (I := I3)
+      ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
+        (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
           ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
-          (L.atTime (I := I3) 0) phi),
-        StrictMono phi ∧ IsAncientKappaSolution (I := I3) kappa L ∧
+          (L.atTime (I := ThreeSpaceModel) 0) phi),
+        StrictMono phi ∧ IsAncientKappaSolution (I := ThreeSpaceModel) kappa L ∧
         (∀ t' : ℝ, t' ≤ 0 →
-          ∃ Ft : PointedRiemannianConvergenceMaps (I := I3)
+          ∃ Ft : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
             ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime t')
-            (L.atTime (I := I3) t') phi,
-            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := I3) Ft
-              (CanonicalMetricCompactness.canonicalSourceData (I := I3) Ft) K 2) ∧
+            (L.atTime (I := ThreeSpaceModel) t') phi,
+            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := ThreeSpaceModel) Ft
+              (CanonicalMetricCompactness.canonicalSourceData (I := ThreeSpaceModel) Ft) K 2) ∧
         (∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
           ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
             K ⊆ (F.partialDiffeomorph i).source ∧
@@ -250,12 +250,12 @@ def MaximalPointSlabLimitSelection {T : ℝ} (hT : 0 < T)
               (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta)) ∧
         (∃ ori : TangentOrientationSection L.M, ∀ i y,
           y ∈ (F.partialDiffeomorph i).source →
-          ∃ hf : Function.Bijective (mfderiv I3 I3 (F.partialDiffeomorph i) y),
+          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y),
             PreservesTangentOrientationAt ori o (F.partialDiffeomorph i) y hf)
 
 theorem maximalPointSlabLimitSelection_of_maximalPointSlabCompactnessAtPastMaximum {T : ℝ}
     (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactnessAtPastMaximum.{u} hT S hS o) :
     ∃ kappa : ℝ, 0 < kappa ∧ MaximalPointSlabLimitSelection.{u} hT S hS o kappa := by
@@ -267,7 +267,7 @@ theorem maximalPointSlabLimitSelection_of_maximalPointSlabCompactnessAtPastMaxim
 
 theorem maximalPointSlabCompactnessAtPastMaximum_of_maximalPointSlabLimitSelection {T : ℝ}
     (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) {kappa : ℝ} (hkappa : 0 < kappa)
     (h : MaximalPointSlabLimitSelection.{u} hT S hS o kappa) :
     MaximalPointSlabCompactnessAtPastMaximum.{u} hT S hS o := by
@@ -275,12 +275,12 @@ theorem maximalPointSlabCompactnessAtPastMaximum_of_maximalPointSlabLimitSelecti
   obtain ⟨L, phi, F, hphi, hanc, hconvT, hcmp, ori, hor⟩ :=
     h theta htheta x t htpos htmem0 hpos htlower hscalar hmax
   obtain ⟨F0, hF0⟩ := hconvT 0 le_rfl
-  have hbase : PointedFlowScalarAtBase (I := I3) L 1 :=
+  have hbase : PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 :=
     pointedFlowScalarAtBase_of_metricConvergence_at_zero hT S hS x t htmem0 htpos hpos L phi F0 hF0
   have hzero_mem : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
     rw [ancientTimeInterval_carrier]
     exact Set.mem_Iic.mpr le_rfl
-  have hcomplete : RiemannianMetricComplete (I := I3) (L.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (L.S.base.metric 0) :=
     ⟨MetricComplete.complete _ (hanc.complete 0 hzero_mem)⟩
   have hcap := slabSourceBallCapture_of_canonicalMetricComparison hT S hS x t htmem0 htpos hpos
     L phi F hcomplete hcmp
@@ -288,7 +288,7 @@ theorem maximalPointSlabCompactnessAtPastMaximum_of_maximalPointSlabLimitSelecti
 
 theorem maximalPointSlabCompactnessAtPastMaximum_iff_exists_maximalPointSlabLimitSelection
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) :
     MaximalPointSlabCompactnessAtPastMaximum.{u} hT S hS o ↔
       ∃ kappa : ℝ, 0 < kappa ∧ MaximalPointSlabLimitSelection.{u} hT S hS o kappa := by
@@ -299,7 +299,7 @@ theorem maximalPointSlabCompactnessAtPastMaximum_iff_exists_maximalPointSlabLimi
       hkpos h
 
 theorem maximalPointSlabLimitSelection_of_forall_scalar_eq_zero {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) {kappa : ℝ}
     (hscalar : ∀ (t : ℝ) (x : M), S.scalar t x = 0) :
     MaximalPointSlabLimitSelection.{u} hT S hS o kappa := by
@@ -308,7 +308,7 @@ theorem maximalPointSlabLimitSelection_of_forall_scalar_eq_zero {T : ℝ} (hT : 
 
 theorem maximalPointSlabCompactnessAtPastMaximum_of_forall_scalar_eq_zero {T : ℝ}
     (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     (hscalar : ∀ (t : ℝ) (x : M), S.scalar t x = 0) :
     MaximalPointSlabCompactnessAtPastMaximum.{u} hT S hS o :=

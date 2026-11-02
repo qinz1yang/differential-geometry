@@ -54,31 +54,31 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-theorem stageTags_one_eq_cgpQ2Tags :
+theorem stageTags_one_eq_edgeModelBlockTags :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    edgeModelBlockTags S.family.toLocalPacketsOnB S.family.zero = S.stageTags 1 := by
+    edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero = S.stageTags 1 := by
   ext t
   rw [BoundarySupplyCore.mem_stageTags_one]
   simp only [edgeModelBlockTags, Finset.mem_filter, Finset.mem_univ, true_and]
   rcases t with j | j | j | k | bb <;> rfl
 
-theorem cgpProjMap_Q2_eq (x : W.pieceInterior ⊤) :
+theorem blockProjection_eq_blockRestrict_stageTags_one (x : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    blockProjection S.family.toLocalPacketsOnB S.family.zero
-      (edgeModelBlockTags S.family.toLocalPacketsOnB S.family.zero) x =
+    blockProjection S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
+      (edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x =
       (blockRestrict (S.stageTags 1) (S.interiorMapOn x) :
         BlockSpace (fun _ : S.IntTag => ℝ²)) := by
   unfold blockProjection
   rw [← S.interiorMapOn_eq_cgpGlobalMap]
-  exact DifferentialGeometry.Geometry.Collapse.blockRestrict_congr _ _ (S.stageTags_one_eq_cgpQ2Tags) _
+  exact DifferentialGeometry.Geometry.Collapse.blockRestrict_congr _ _ (S.stageTags_one_eq_edgeModelBlockTags) _
 
 def edgeModelOf (a : S.EdgeIdx) (sgn c : S.IntTag → ℝ) :
     ℝ → BlockSpace (fun _ : S.IntTag => ℝ²) :=
@@ -87,7 +87,7 @@ def edgeModelOf (a : S.EdgeIdx) (sgn c : S.IntTag → ℝ) :
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  edgeModelGraph S.family.toLocalPacketsOnB S.family.zero a.1 sgn c
+  edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c
 
 variable (a : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
 
@@ -102,7 +102,7 @@ theorem edgeModelOf_own (u : ℝ) :
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  edgeModelGraph_own_block S.family.toLocalPacketsOnB S.family.zero a.1 sgn c a rfl u
+  edgeModelGraph_own_block S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c a rfl u
 
 theorem edgeModelOf_blockRestrict (u : ℝ) :
     blockRestrict (S.stageTags 1) (S.edgeModelOf a sgn c u) =
@@ -112,8 +112,8 @@ theorem edgeModelOf_blockRestrict (u : ℝ) :
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have h := blockRestrict_edgeModelGraph S.family.toLocalPacketsOnB S.family.zero a.1 sgn c u
-  rw [← S.stageTags_one_eq_cgpQ2Tags]
+  have h := blockRestrict_edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c u
+  rw [← S.stageTags_one_eq_edgeModelBlockTags]
   exact (DifferentialGeometry.Geometry.Collapse.blockRestrict_congr _ _ rfl _).trans h
 
 theorem contDiff_edgeModelOf : ContDiff ℝ ∞ (S.edgeModelOf a sgn c) :=
@@ -122,7 +122,7 @@ theorem contDiff_edgeModelOf : ContDiff ℝ ∞ (S.edgeModelOf a sgn c) :=
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  contDiff_edgeModelGraph S.family.toLocalPacketsOnB S.family.zero a.1 sgn c
+  contDiff_edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c
 
 theorem edgeModelOf_eq (a : S.EdgeIdx) (sgn c : S.IntTag → ℝ) :
     S.edgeModelOf a sgn c =
@@ -131,7 +131,7 @@ theorem edgeModelOf_eq (a : S.EdgeIdx) (sgn c : S.IntTag → ℝ) :
        letI := S.family.instMetricN
        letI := S.family.instChartedN
        letI := S.family.instMetricC
-       edgeModelGraph S.family.toLocalPacketsOnB S.family.zero a.1 sgn c) :=
+       edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c) :=
   rfl
 
 theorem edgeValue_of_cgp (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
@@ -141,17 +141,17 @@ theorem edgeValue_of_cgp (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
-      ‖(S.rho i.1)⁻¹ • blockProjection S.family.toLocalPacketsOnB S.family.zero
-          (edgeModelBlockTags S.family.toLocalPacketsOnB S.family.zero) x -
-        edgeModelGraph S.family.toLocalPacketsOnB S.family.zero i.1 sgn c
+      ‖(S.rho i.1)⁻¹ • blockProjection S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
+          (edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x -
+        edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i.1 sgn c
           (S.family.edgeB.coord i.1 x)‖ < eg) :
     ‖(S.rho i.1)⁻¹ • blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
       S.edgeModelOf i sgn c (S.edgeEta i.1 x)‖ < eg := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
-  have hpoint := S.cgpProjMap_Q2_eq x
+  have hpoint := S.blockProjection_eq_blockRestrict_stageTags_one x
   have hsmul := congrArg (fun z => (S.rho i.1)⁻¹ • z) hpoint
   have hmodel := congrArg (S.edgeModelOf i sgn c)
-    (congrFun (S.edgeEta_BIF_eq_coord hi) x)
+    (congrFun (S.edgeEta_eq_coord_of_mem hi) x)
   have hsub := congrArg₂ (fun u v => u - v) hsmul hmodel.symm
   exact Eq.mp (congrArg (fun z => ‖z‖ < eg) hsub) h
 
@@ -163,9 +163,9 @@ theorem edgeDerivUnit_of_cgp (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
       letI := S.family.instChartedN
       letI := S.family.instMetricC
       ∀ w : TangentSpace 𝓘(ℝ, E3) x, (S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w = 1 →
-        ‖(S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (blockProjection S.family.toLocalPacketsOnB
-            S.family.zero (edgeModelBlockTags S.family.toLocalPacketsOnB S.family.zero)) x w -
-          fderiv ℝ (edgeModelGraph S.family.toLocalPacketsOnB S.family.zero i.1 sgn c)
+        ‖(S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (blockProjection S.family.toLocalChartFamilyWithEdgeFamilyOn
+            S.family.zero (edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)) x w -
+          fderiv ℝ (edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i.1 sgn c)
             (S.family.edgeB.coord i.1 x)
             (mvfderiv 𝓘(ℝ, E3) (S.family.edgeB.coord i.1) x w)‖ < eg) :
     ∀ w : TangentSpace 𝓘(ℝ, E3) x, (S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w = 1 →
@@ -174,8 +174,8 @@ theorem edgeDerivUnit_of_cgp (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
         fderiv ℝ (S.edgeModelOf i sgn c) (S.edgeEta i.1 x)
           (mvfderiv 𝓘(ℝ, E3) (S.edgeEta i.1) x w)‖ < eg := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
-  have hfun := funext S.cgpProjMap_Q2_eq
-  rw [S.edgeEta_BIF_eq_coord hi, ← hfun]
+  have hfun := funext S.blockProjection_eq_blockRestrict_stageTags_one
+  rw [S.edgeEta_eq_coord_of_mem hi, ← hfun]
   exact h
 
 theorem edgeDeriv_homog (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
@@ -226,10 +226,10 @@ theorem edgeModel_props_of_cgp (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
-      ContDiff ℝ ∞ (edgeModelGraph S.family.toLocalPacketsOnB S.family.zero i.1 sgn c) ∧
-        ∀ u, ‖fderiv ℝ (edgeModelGraph S.family.toLocalPacketsOnB S.family.zero i.1 sgn c) u‖ ≤
+      ContDiff ℝ ∞ (edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i.1 sgn c) ∧
+        ∀ u, ‖fderiv ℝ (edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i.1 sgn c) u‖ ≤
             egpGraphConst ∧
-          ‖fderiv ℝ (fderiv ℝ (edgeModelGraph S.family.toLocalPacketsOnB S.family.zero i.1 sgn
+          ‖fderiv ℝ (fderiv ℝ (edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i.1 sgn
             c)) u‖ ≤ egpGraphConst) :
     ContDiff ℝ ∞ (S.edgeModelOf i sgn c) ∧
       ∀ u, ‖fderiv ℝ (S.edgeModelOf i sgn c) u‖ ≤ egpGraphConst ∧
@@ -265,23 +265,23 @@ theorem full_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (h
         letI := S.family.instChartedN
         letI := S.family.instMetricC
         ∀ i ∈ S.family.edgeB.centres,
-          ∃ sgn c : BlockTag S.family.toLocalPacketsOnB S.family.zero → ℝ,
+          ∃ sgn c : BlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero → ℝ,
             (∀ t, |sgn t| ≤ 1) ∧
-            (ContDiff ℝ ∞ (edgeModelGraph S.family.toLocalPacketsOnB S.family.zero i sgn c) ∧
-              ∀ u, ‖fderiv ℝ (edgeModelGraph S.family.toLocalPacketsOnB S.family.zero i sgn c)
+            (ContDiff ℝ ∞ (edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i sgn c) ∧
+              ∀ u, ‖fderiv ℝ (edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i sgn c)
                   u‖ ≤ egpGraphConst ∧
-                ‖fderiv ℝ (fderiv ℝ (edgeModelGraph S.family.toLocalPacketsOnB S.family.zero i
+                ‖fderiv ℝ (fderiv ℝ (edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i
                   sgn c)) u‖ ≤ egpGraphConst) ∧
             ∀ x : W.pieceInterior ⊤, dist x i < 100 * Δ * S.rho i →
               |S.family.edgeB.coord i x| ≤ 8 * Δ → S.edgeHeightRaw x ≤ 8 * Δ →
-              ‖(S.rho i)⁻¹ • blockProjection S.family.toLocalPacketsOnB S.family.zero
-                  (edgeModelBlockTags S.family.toLocalPacketsOnB S.family.zero) x -
-                edgeModelGraph S.family.toLocalPacketsOnB S.family.zero i sgn c
+              ‖(S.rho i)⁻¹ • blockProjection S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
+                  (edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x -
+                edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i sgn c
                   (S.family.edgeB.coord i x)‖ < eg ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x, (S.rho i)⁻¹ ^ 2 * S.completion.metric.inner x w w = 1 →
-                ‖(S.rho i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (blockProjection S.family.toLocalPacketsOnB
-                    S.family.zero (edgeModelBlockTags S.family.toLocalPacketsOnB S.family.zero)) x w -
-                  fderiv ℝ (edgeModelGraph S.family.toLocalPacketsOnB S.family.zero i sgn c)
+                ‖(S.rho i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (blockProjection S.family.toLocalChartFamilyWithEdgeFamilyOn
+                    S.family.zero (edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)) x w -
+                  fderiv ℝ (edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i sgn c)
                     (S.family.edgeB.coord i x)
                     (mvfderiv 𝓘(ℝ, E3) (S.family.edgeB.coord i) x w)‖ < eg := by
   refine (edge_graph_model hΔ hβ₂ hβ₂1 heg heg1).elim fun Lc h1 => h1.elim fun η₀ h2 =>
@@ -294,7 +294,7 @@ theorem full_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (h
     (fun x => S.rho x) (fun x => S.rho_pos x) Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
     vs ζ Λz _ _ _ _ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
-      S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF) hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0
+      S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn) hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0
     hσs hvs he hT hTz hζ0 hζθ hζL hεr i hi
   refine h.elim fun sgn h1 => h1.elim fun c h2 => ⟨sgn, c, h2.1, ⟨h2.2.1, h2.2.2.1⟩,
     fun x hx hη ht => ?_⟩
@@ -346,7 +346,7 @@ theorem edge_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
         let hprops := S.edgeModel_props_of_cgp i sgn c h4.2.1
         ⟨sgn, c, h4.1, hprops.1, hprops.2, fun x hx hη ht =>
           let hcomp := h4.2.2 x hx (by
-            rwa [S.edgeEta_BIF_eq_coord ((Set.Finite.mem_toFinset _).mp i.2)] at hη) ht
+            rwa [S.edgeEta_eq_coord_of_mem ((Set.Finite.mem_toFinset _).mp i.2)] at hη) ht
           ⟨S.edgeValue_of_cgp i sgn c hcomp.1,
             S.edgeDeriv_homog i sgn c
               (S.edgeDerivUnit_of_cgp i sgn c hcomp.2)⟩⟩⟩

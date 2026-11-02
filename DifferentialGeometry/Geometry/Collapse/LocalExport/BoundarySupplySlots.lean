@@ -36,14 +36,14 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-def inQ2 : S.IntTag → Bool
+def isSlimEdgeOrZero : S.IntTag → Bool
   | .inl _ => false
   | .inr (.inl _) => true
   | .inr (.inr (.inl _)) => true
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-def inQ3 : S.IntTag → Bool
+def isSlimOrZero : S.IntTag → Bool
   | .inl _ => false
   | .inr (.inl _) => true
   | .inr (.inr (.inl _)) => false
@@ -51,18 +51,18 @@ def inQ3 : S.IntTag → Bool
   | .inr (.inr (.inr (.inr _))) => false
 
 def stageTags : Fin 3 → Finset S.IntTag :=
-  ![Finset.univ, Finset.univ.filter fun t => S.inQ2 t = true,
-    Finset.univ.filter fun t => S.inQ3 t = true]
+  ![Finset.univ, Finset.univ.filter fun t => S.isSlimEdgeOrZero t = true,
+    Finset.univ.filter fun t => S.isSlimOrZero t = true]
 
 variable {S} in
 theorem mem_stageTags_one {t : S.IntTag} :
-    t ∈ S.stageTags 1 ↔ S.inQ2 t = true := by
+    t ∈ S.stageTags 1 ↔ S.isSlimEdgeOrZero t = true := by
   change t ∈ Finset.univ.filter _ ↔ _
   simp
 
 variable {S} in
 theorem mem_stageTags_two {t : S.IntTag} :
-    t ∈ S.stageTags 2 ↔ S.inQ3 t = true := by
+    t ∈ S.stageTags 2 ↔ S.isSlimOrZero t = true := by
   change t ∈ Finset.univ.filter _ ↔ _
   simp
 
@@ -70,32 +70,32 @@ theorem stageTags_two_subset_one : S.stageTags 2 ⊆ S.stageTags 1 := by
   intro t ht
   have ht' := mem_stageTags_two.mp ht
   refine mem_stageTags_one.mpr ?_
-  rcases t with t | t | t | t | t <;> simp_all [inQ2, inQ3]
+  rcases t with t | t | t | t | t <;> simp_all [isSlimEdgeOrZero, isSlimOrZero]
 
 theorem scaleTag_notMem_stageTags {st : Fin 3} (hst : st ≠ 0) :
     S.scaleTag ∉ S.stageTags st := by
   fin_cases st
   · exact absurd rfl hst
-  · exact fun h => absurd (mem_stageTags_one.mp h) (by simp [inQ2])
-  · exact fun h => absurd (mem_stageTags_two.mp h) (by simp [inQ3])
+  · exact fun h => absurd (mem_stageTags_one.mp h) (by simp [isSlimEdgeOrZero])
+  · exact fun h => absurd (mem_stageTags_two.mp h) (by simp [isSlimOrZero])
 
 theorem edgeTag_notMem_stageTags {st : Fin 3} (hst : st ≠ 0) :
     S.edgeTag ∉ S.stageTags st := by
   fin_cases st
   · exact absurd rfl hst
-  · exact fun h => absurd (mem_stageTags_one.mp h) (by simp [inQ2])
-  · exact fun h => absurd (mem_stageTags_two.mp h) (by simp [inQ3])
+  · exact fun h => absurd (mem_stageTags_one.mp h) (by simp [isSlimEdgeOrZero])
+  · exact fun h => absurd (mem_stageTags_two.mp h) (by simp [isSlimOrZero])
 
 theorem circleTag_notMem_stageTags {st : Fin 3} (hst : st ≠ 0)
     (j : S.CircleIdx) : (.inl j : S.IntTag) ∉ S.stageTags st := by
   fin_cases st
   · exact absurd rfl hst
-  · exact fun h => absurd (mem_stageTags_one.mp h) (by simp [inQ2])
-  · exact fun h => absurd (mem_stageTags_two.mp h) (by simp [inQ3])
+  · exact fun h => absurd (mem_stageTags_one.mp h) (by simp [isSlimEdgeOrZero])
+  · exact fun h => absurd (mem_stageTags_two.mp h) (by simp [isSlimOrZero])
 
 theorem edgeBTag_notMem_stageTags_two (j : S.EdgeIdx) :
     (.inr (.inr (.inl j)) : S.IntTag) ∉ S.stageTags 2 :=
-  fun h => absurd (mem_stageTags_two.mp h) (by simp [inQ3])
+  fun h => absurd (mem_stageTags_two.mp h) (by simp [isSlimOrZero])
 
 theorem slimTag_mem_stageTags (st : Fin 3) (j : S.SlimIdx) :
     (.inr (.inl j) : S.IntTag) ∈ S.stageTags st := by
@@ -190,24 +190,24 @@ def actualSlots_inactiveSlot {D : BoundaryAugmentedData S (actualSlots S)}
     (actualSlots_eq_empty_of_stageCentres S h).2
 
 theorem slimVector_stageProj (st : Fin 3) (j : S.SlimIdx)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.slimVector j ((actualSlots S).stageProj st y) = S.slimVector j y := by
-  have hmem : (Sum.inl (.inr (.inl j)) : S.IntTag ⊕ Fin S.packet.cusp.count) ∈
+  have hmem : (Sum.inl (.inr (.inl j)) : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∈
       (actualSlots S).stageTagsAug st :=
     Finset.inl_mem_disjSum.mpr (S.slimTag_mem_stageTags st j)
   simp only [BoundarySupplyCore.slimVector, blockVectorCLM_apply,
     BoundaryInteriorSlots.stageProj, blockRestrict_apply, hmem, ite_true]
 
 theorem slimMarker_stageProj (st : Fin 3) (j : S.SlimIdx)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.slimMarker j ((actualSlots S).stageProj st y) = S.slimMarker j y := by
-  have hmem : (Sum.inl (.inr (.inl j)) : S.IntTag ⊕ Fin S.packet.cusp.count) ∈
+  have hmem : (Sum.inl (.inr (.inl j)) : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∈
       (actualSlots S).stageTagsAug st :=
     Finset.inl_mem_disjSum.mpr (S.slimTag_mem_stageTags st j)
   exact blockMarkerCLM_blockRestrict _ hmem y
 
 theorem cutoffTwo_stageProj (st : Fin 3)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.cutoffTwo ((actualSlots S).stageProj st y) = S.cutoffTwo y := by
   simp only [BoundarySupplyCore.cutoffTwo, cfsUniformAxisCutoff, cfsAxisGate,
     slimVector_stageProj, slimMarker_stageProj]

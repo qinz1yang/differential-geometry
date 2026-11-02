@@ -26,7 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 omit [T2Space M] in
 private theorem edist_embedding_le_of_lt_modelRadius {eps kappa : ℝ} {x : M} {t : ℝ}
@@ -41,9 +41,9 @@ private theorem edist_embedding_le_of_lt_modelRadius {eps kappa : ℝ} {x : M} {
       (modelRadius eps) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith)).trans W.buffered_ball
   have hupper : ∀ z ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps), ∀ v : TangentSpace I3 z,
+      (modelRadius eps), ∀ v : TangentSpace ThreeSpaceModel z,
       (rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner (W.embedding z)
-        (mfderiv I3 I3 W.embedding z v) (mfderiv I3 I3 W.embedding z v) ≤
+        (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding z v) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding z v) ≤
         Real.sqrt (1 + eps) ^ 2 * (W.model.S.base.metric 0).inner z v v := by
     intro z hz v
     have h0 : (0 : ℝ) ∈ Icc (-modelDepth eps) 0 :=
@@ -322,7 +322,7 @@ theorem StandardSolution.exists_strict_oriented_witness
           ∃ oN : TangentOrientationSection W.model.M,
             ∀ y ∈ (W.toRestrictOpen (x := x) hU).embedding.source,
               ∃ hf : Function.Bijective
-                  (mfderiv I3 I3 (W.toRestrictOpen (x := x) hU).embedding y),
+                  (mfderiv ThreeSpaceModel ThreeSpaceModel (W.toRestrictOpen (x := x) hU).embedding y),
                 PreservesTangentOrientationAt oN o
                   (W.toRestrictOpen (x := x) hU).embedding y hf) ∧
         4 * (δ * (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0 x.val)⁻¹ ≤

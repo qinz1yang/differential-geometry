@@ -18,8 +18,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps C1 C2 t : ℝ}
 
 variable {epsc : ℝ} {x : M}
@@ -100,8 +100,8 @@ theorem CanonicalWitness.spatial_cap_or_whole_of_not_spatial_neck
 theorem exists_compact_canonical_neck_cap_cover_alternatives_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
-        {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D) (C1 C2 t : ℝ)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
+        {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (C1 C2 t : ℝ)
         (W : ∀ x : M, CanonicalWitness S eps C1 C2 x t),
         (∀ x, (W x).capTubeHasNeckChart eps) →
         (∀ x : M, Nonempty (SpatialNeck (S.base.metric t) eps x)) ∨
@@ -125,7 +125,7 @@ theorem exists_compact_canonical_neck_cap_cover_alternatives_tolerance :
   · exact Or.inl hn
   · exact Or.inr (Or.inr (Or.inr hc))
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private theorem positive_component_restrictOpen
     {U : TopologicalSpace.Opens M} (c : PositiveComponent (M := M) (U : Set M)) :
     Nonempty (PositiveComponent (M := U) Set.univ) := by
@@ -147,7 +147,7 @@ private theorem positive_component_restrictOpen
       change F (pr.quotient z) ∈ (U : Set M)
       rw [← htgt]
       exact F.map_source (hsrc.symm ▸ mem_univ _)
-  let e := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U hU
+  let e := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U hU
   have hetarget : e.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target hU
   have hesource : e.source = Set.univ := rfl
   have himage : e.symm '' (U : Set M) = (Set.univ : Set U) := by
@@ -195,7 +195,7 @@ private def roundComponentRestrictOpen
   letI := R.t2
   letI := R.compact
   letI := R.connected
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U ⟨x⟩
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨x⟩
   have hmap (z : R.Z) : R.map z ∈ U := by
     change (R.map z : M) ∈ (U : Set M)
@@ -218,13 +218,13 @@ private def roundComponentRestrictOpen
     apply i.right_inv'
     rw [hitarget]
     exact hmap z
-  have hdf (z : R.Z) : mfderiv I3 I3 F z = mfderiv I3 I3 R.map z := by
+  have hdf (z : R.Z) : mfderiv ThreeSpaceModel ThreeSpaceModel F z = mfderiv ThreeSpaceModel ThreeSpaceModel R.map z := by
     have heq : (fun y => (F y : M)) = (R.map : R.Z → M) := funext hval
     rw [← DifferentialGeometry.mfderiv_subtypeVal_comp, heq]
   have hscalar : (solutionOnRestrictOpen S U).scalar t x = S.scalar t (x : M) :=
     scalar_restrictOpen S U t x
   have hQ : 0 < (solutionOnRestrictOpen S U).scalar t x := hscalar.symm ▸ R.Q_pos
-  have hinner (z : R.Z) (v w : TangentSpace I3 (F z)) :
+  have hinner (z : R.Z) (v w : TangentSpace ThreeSpaceModel (F z)) :
       ((solutionOnRestrictOpen S U).base.metric t).inner (F z) v w =
         (S.base.metric t).inner (R.map z) v w := by
     change ((S.base.metric t).restrictOpen U).inner (F z) v w = _

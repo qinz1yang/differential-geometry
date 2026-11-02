@@ -17,17 +17,17 @@ universe u v
 
 variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ M] [IsManifold I3 ∞ N] [T2Space M] [T2Space N]
+  [IsManifold ThreeSpaceModel ∞ M] [IsManifold ThreeSpaceModel ∞ N] [T2Space M] [T2Space N]
 
 omit [T2Space M] [T2Space N] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem image_ball_subset_ball_of_metric_upper
-    (h : SmoothRiemannianMetric I3 N) (g : SmoothRiemannianMetric I3 M)
-    (F : PartialDiffeomorph I3 I3 N M ∞) (p : N) {R L : ℝ} (hL : 0 < L)
+    (h : SmoothRiemannianMetric ThreeSpaceModel N) (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) (p : N) {R L : ℝ} (hL : 0 < L)
     (hsource : riemannianBallOf h p R ⊆ F.source)
-    (hupper : ∀ y ∈ riemannianBallOf h p R, ∀ v : TangentSpace I3 y,
-      g.inner (F y) (mfderiv I3 I3 F y v) (mfderiv I3 I3 F y v) ≤
+    (hupper : ∀ y ∈ riemannianBallOf h p R, ∀ v : TangentSpace ThreeSpaceModel y,
+      g.inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) ≤
         L ^ 2 * h.inner y v v) :
     F '' riemannianBallOf h p R ⊆ riemannianBallOf g (F p) (L * R) := by
   rintro _ ⟨y, hy, rfl⟩
@@ -38,7 +38,7 @@ theorem image_ball_subset_ball_of_metric_upper
       (hgamma.mono (Icc_subset_Icc le_rfl hs.2))
     rw [hstart] at hd
     exact (hd.trans (metricPathELength_mono h gamma le_rfl hs.2)).trans_lt hlen
-  have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) I3 1 (F ∘ gamma) (Icc 0 1) :=
+  have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 (F ∘ gamma) (Icc 0 1) :=
     (F.contMDiffOn_toFun.of_le (by simp)).comp hgamma
       (fun s hs => hsource (hstay s hs))
   have hlength := metricPathELength_map_le h g (F : N → M) hL.le hgamma
@@ -57,18 +57,18 @@ theorem image_ball_subset_ball_of_metric_upper
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem CompactDomain.map_strict_ball_sandwich
-    (U : CompactDomain N) (h : SmoothRiemannianMetric I3 N)
-    (g : SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph I3 I3 N M ∞)
+    (U : CompactDomain N) (h : SmoothRiemannianMetric ThreeSpaceModel N)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (p : N) (hU : U.carrier ⊆ F.source) {a b A L : ℝ}
     (ha : 0 < a) (hA : 0 < A) (hL : 0 < L)
     (hinner : riemannianClosedBallOf h p a ⊆ U.carrier)
     (houter : U.carrier ⊆ riemannianBallOf h p b)
     (hsource : riemannianBallOf h p b ⊆ F.source)
-    (hlower : ∀ y ∈ riemannianClosedBallOf h p a, ∀ v : TangentSpace I3 y,
+    (hlower : ∀ y ∈ riemannianClosedBallOf h p a, ∀ v : TangentSpace ThreeSpaceModel y,
       h.inner y v v ≤ A ^ 2 *
-        g.inner (F y) (mfderiv I3 I3 F y v) (mfderiv I3 I3 F y v))
-    (hupper : ∀ y ∈ riemannianBallOf h p b, ∀ v : TangentSpace I3 y,
-      g.inner (F y) (mfderiv I3 I3 F y v) (mfderiv I3 I3 F y v) ≤
+        g.inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v))
+    (hupper : ∀ y ∈ riemannianBallOf h p b, ∀ v : TangentSpace ThreeSpaceModel y,
+      g.inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) ≤
         L ^ 2 * h.inner y v v)
     (hreserve : L * b < 2 * (a / A)) :
     ∃ margin : ℝ, 0 < margin ∧ L * b < (2 - margin) * (a / A) ∧
@@ -92,8 +92,8 @@ theorem CompactDomain.map_strict_ball_sandwich
 
 theorem MetricComparisonOn.map_strict_ball_sandwich
     [SigmaCompactSpace N]
-    {h : ℝ → SmoothRiemannianMetric I3 N} {g : ℝ → SmoothRiemannianMetric I3 M}
-    {F : PartialDiffeomorph I3 I3 N M ∞} {V : Set N} {times : Set ℝ}
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {V : Set N} {times : Set ℝ}
     {order : ℕ} {eps s : ℝ} (cmp : MetricComparisonOn h g F V times order eps)
     (hs : s ∈ times) (U : CompactDomain N) (p : N) {a b A L : ℝ}
     (ha : 0 < a) (hA : 0 < A) (hL : 0 < L)
@@ -106,9 +106,9 @@ theorem MetricComparisonOn.map_strict_ball_sandwich
     ∃ margin : ℝ, 0 < margin ∧ L * b < (2 - margin) * (a / A) ∧
       riemannianBallOf (g s) (F p) (a / A) ⊆ F '' U.carrier ∧
       F '' U.carrier ⊆ riemannianBallOf (g s) (F p) (L * b) := by
-  have hlow : ∀ y ∈ riemannianClosedBallOf (h s) p a, ∀ v : TangentSpace I3 y,
+  have hlow : ∀ y ∈ riemannianClosedBallOf (h s) p a, ∀ v : TangentSpace ThreeSpaceModel y,
       (h s).inner y v v ≤ A ^ 2 *
-        (g s).inner (F y) (mfderiv I3 I3 F y v) (mfderiv I3 I3 F y v) := by
+        (g s).inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) := by
     intro y hy v
     have hmem := hcompare (houter (hinner hy))
     have he := (cmp.equivalence s hs y hmem v).1
@@ -119,8 +119,8 @@ theorem MetricComparisonOn.map_strict_ball_sandwich
         mul_le_mul_of_nonneg_right hAcomp (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (h s) y v)
       _ = A ^ 2 * ((1 - eps) * (h s).inner y v v) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left he (sq_nonneg A)
-  have hupp : ∀ y ∈ riemannianBallOf (h s) p b, ∀ v : TangentSpace I3 y,
-      (g s).inner (F y) (mfderiv I3 I3 F y v) (mfderiv I3 I3 F y v) ≤
+  have hupp : ∀ y ∈ riemannianBallOf (h s) p b, ∀ v : TangentSpace ThreeSpaceModel y,
+      (g s).inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) ≤
         L ^ 2 * (h s).inner y v v := by
     intro y hy v
     have he := (cmp.equivalence s hs y (hcompare hy) v).2

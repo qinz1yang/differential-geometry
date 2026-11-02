@@ -61,7 +61,7 @@ theorem exists_isSubdivision_diam_image_closedStars_lt {E Z : Type*} [NormedAddC
       _ < δ := by rw [dist_comm (z : E) y']; linarith
   exact hdiam.trans_lt (lt_of_lt_of_le (by linarith) (hcle x (hsub hx)))
 
-def Moise352InwardPush (n : ℕ) : Prop :=
+def PLInwardPush (n : ℕ) : Prop :=
   ∀ {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [SecondCountableTopology M₁]
     [MetricSpace M₂] [SecondCountableTopology M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M₁]
@@ -84,7 +84,7 @@ theorem exists_isPLOn_injOn_leftInvOn_of_isOpen {n : ℕ} {M₁ M₂ : Type*} [T
   ⟨id, id, K, hK, hK.interior_eq.ge, mapsTo_id K, isPLOn_id_of_isOpen hK, injOn_id K,
     isPLOn_id_of_isOpen hK, mapsTo_id K, fun _ _ => rfl, fun x hx => by simpa using hψ x hx⟩
 
-def Moise352SkeletonExtension (n : ℕ) : Prop :=
+def PLApproximationFromGraphs (n : ℕ) : Prop :=
   ∀ {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [SecondCountableTopology M₁]
     [MetricSpace M₂] [SecondCountableTopology M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M₁]
@@ -105,15 +105,15 @@ def Moise352SkeletonExtension (n : ℕ) : Prop :=
             ∀ x ∈ N, dist (f x) (h x) < ψ x) →
     ∃ f : M₁ → M₂, IsPLHomeomorphInto n f K ∧ ∀ x ∈ K, dist (f x) (h x) < φ x
 
-theorem moise352_of_inwardPush_of_skeletonExtension (hpush : Moise352InwardPush.{u} 3)
-    (h351 : Moise351.{u}) (hext : Moise352SkeletonExtension.{u} 3) : Moise352.{u} 3 := by
+theorem moise352_of_inwardPush_of_skeletonExtension (hpush : PLInwardPush.{u} 3)
+    (h351 : RegularNeighborhoodPLApproximation.{u}) (hext : PLApproximationFromGraphs.{u} 3) : PLApproximationOfPolyhedralManifold.{u} 3 := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ K hK h hh φ hφ hpos
   refine hext hK hh φ hφ hpos (fun ψ hψ hψpos => hpush hK hh ψ hψ hψpos) ?_
   intro U hU hUK G hGU hGclosed hGgraph ψ hψ hψpos
   exact h351 hU hGU hGclosed hGgraph (isEmbedding_domRestrict_of_subset hh hUK) ψ hψ hψpos
 
-theorem exists_isPLHomeomorphInto_dist_lt_of_skeletonExtension_of_isOpen (h351 : Moise351.{u})
-    (hext : Moise352SkeletonExtension.{u} 3) {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁]
+theorem exists_isPLHomeomorphInto_dist_lt_of_skeletonExtension_of_isOpen (h351 : RegularNeighborhoodPLApproximation.{u})
+    (hext : PLApproximationFromGraphs.{u} 3) {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁]
     [SecondCountableTopology M₁] [Nonempty M₁] [MetricSpace M₂] [SecondCountableTopology M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
     [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)] {K : Set M₁}

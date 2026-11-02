@@ -124,7 +124,7 @@ theorem splittingProductDiffeomorph_metric
   rw [hmap]
   exact splittingProductMap_metric g hr hnorm e
 
-local instance realProductFinalDimension : NeZero (Module.finrank ℝ ℝ) :=
+local instance realProductRegularityDimension : NeZero (Module.finrank ℝ ℝ) :=
   ⟨by rw [Module.finrank_self]; decide⟩
 
 def realProductDiffeomorph :=

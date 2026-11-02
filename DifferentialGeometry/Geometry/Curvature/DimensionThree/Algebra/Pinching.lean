@@ -106,7 +106,7 @@ theorem curvatureReactionPolynomial3_eq_zero_iff
   rw [curvatureReactionPolynomial3_eq_sum_squares]
   exact curvatureReactionSumSquares3_eq_zero_iff lambda mu nu hlambda hnu
 
-def hamiltonCubicQ3 [CommRing R] (l1 l2 l3 : R) : R :=
+def hamiltonCubicQ [CommRing R] (l1 l2 l3 : R) : R :=
   2 * ricciEigenNormSq3 l1 l2 l3 ^ 2 +
     ricciEigenScalar3 l1 l2 l3 ^ 4 -
     5 * ricciEigenScalar3 l1 l2 l3 ^ 2 * ricciEigenNormSq3 l1 l2 l3 +
@@ -117,16 +117,16 @@ def hamiltonCubicQFactorized3 [CommRing R] (l1 l2 l3 : R) : R :=
     (l1 - l3) ^ 2 * (ricciEigenScalar3 l1 l2 l3 - 2 * l2) ^ 2 +
     (l2 - l3) ^ 2 * (ricciEigenScalar3 l1 l2 l3 - 2 * l1) ^ 2
 
-theorem hamiltonCubicQ3_factorized [CommRing R] (l1 l2 l3 : R) :
-    hamiltonCubicQ3 l1 l2 l3 = hamiltonCubicQFactorized3 l1 l2 l3 := by
-  unfold hamiltonCubicQ3 hamiltonCubicQFactorized3 ricciEigenScalar3 ricciEigenNormSq3
+theorem hamiltonCubicQ_factorized [CommRing R] (l1 l2 l3 : R) :
+    hamiltonCubicQ l1 l2 l3 = hamiltonCubicQFactorized3 l1 l2 l3 := by
+  unfold hamiltonCubicQ hamiltonCubicQFactorized3 ricciEigenScalar3 ricciEigenNormSq3
     ricciEigenTraceCube3
   ring
 
-theorem hamiltonCubicQ3_nonneg
+theorem hamiltonCubicQ_nonneg
     [Field R] [LinearOrder R] [IsStrictOrderedRing R] (l1 l2 l3 : R) :
-    0 <= hamiltonCubicQ3 l1 l2 l3 := by
-  rw [hamiltonCubicQ3_factorized]
+    0 <= hamiltonCubicQ l1 l2 l3 := by
+  rw [hamiltonCubicQ_factorized]
   unfold hamiltonCubicQFactorized3
   positivity
 
@@ -178,10 +178,10 @@ def hamiltonCubicQOrderedGaps3 [CommRing R] (a b z : R) : R :=
 def orderedEigenPairwiseGapSq3 [CommRing R] (a b : R) : R :=
   a ^ 2 + (a + b) ^ 2 + b ^ 2
 
-theorem hamiltonCubicQ3_ordered_gaps [CommRing R] (a b z : R) :
-    hamiltonCubicQ3 (z + b + a) (z + b) z =
+theorem hamiltonCubicQ_ordered_gaps [CommRing R] (a b z : R) :
+    hamiltonCubicQ (z + b + a) (z + b) z =
       hamiltonCubicQOrderedGaps3 a b z := by
-  rw [hamiltonCubicQ3_factorized]
+  rw [hamiltonCubicQ_factorized]
   unfold hamiltonCubicQFactorized3 hamiltonCubicQOrderedGaps3 ricciEigenScalar3
   ring
 
@@ -241,7 +241,7 @@ theorem hamiltonCubicQOrderedGaps3_lower_bound
   rw [hthree] at hscaled
   exact le_trans hscaled hgap_ge
 
-theorem hamiltonCubicQ3_lower_bound_ordered_eigenvalues
+theorem hamiltonCubicQ_lower_bound_ordered_eigenvalues
     [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     (l1 l2 l3 delta : R)
     (h12 : l2 <= l1) (h23 : l3 <= l2)
@@ -251,7 +251,7 @@ theorem hamiltonCubicQ3_lower_bound_ordered_eigenvalues
     (hnorm : ricciEigenNormSq3 l1 l2 l3 <= ricciEigenScalar3 l1 l2 l3 ^ 2) :
     2 * delta ^ 2 * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 <=
-      hamiltonCubicQ3 l1 l2 l3 := by
+      hamiltonCubicQ l1 l2 l3 := by
   let a := l1 - l2
   let b := l2 - l3
   let z := l3
@@ -273,9 +273,9 @@ theorem hamiltonCubicQ3_lower_bound_ordered_eigenvalues
     hamiltonCubicQOrderedGaps3_lower_bound a b z delta
       (ricciEigenScalar3 l1 l2 l3) (ricciEigenNormSq3 l1 l2 l3)
       ha hb hz hdelta hscalar hpinch hnorm
-  have hQ_gap : hamiltonCubicQ3 l1 l2 l3 = hamiltonCubicQOrderedGaps3 a b z := by
+  have hQ_gap : hamiltonCubicQ l1 l2 l3 = hamiltonCubicQOrderedGaps3 a b z := by
     dsimp [a, b, z]
-    unfold hamiltonCubicQ3 hamiltonCubicQOrderedGaps3 ricciEigenScalar3 ricciEigenNormSq3
+    unfold hamiltonCubicQ hamiltonCubicQOrderedGaps3 ricciEigenScalar3 ricciEigenNormSq3
       ricciEigenTraceCube3
     ring
   have htf_gap :
@@ -286,7 +286,7 @@ theorem hamiltonCubicQ3_lower_bound_ordered_eigenvalues
   rw [htf_gap, hQ_gap]
   exact hgap_lower
 
-theorem hamiltonCubicQ3_lower_bound_ordered_nonnegative_eigenvalues
+theorem hamiltonCubicQ_lower_bound_ordered_nonnegative_eigenvalues
     [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     (l1 l2 l3 delta : R)
     (h12 : l2 <= l1) (h23 : l3 <= l2)
@@ -295,15 +295,15 @@ theorem hamiltonCubicQ3_lower_bound_ordered_nonnegative_eigenvalues
     (hpinch : delta * ricciEigenScalar3 l1 l2 l3 <= l3) :
     2 * delta ^ 2 * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 <=
-      hamiltonCubicQ3 l1 l2 l3 := by
-  exact hamiltonCubicQ3_lower_bound_ordered_eigenvalues l1 l2 l3 delta h12 h23 hdelta
+      hamiltonCubicQ l1 l2 l3 := by
+  exact hamiltonCubicQ_lower_bound_ordered_eigenvalues l1 l2 l3 delta h12 h23 hdelta
     (by
       unfold ricciEigenScalar3
       nlinarith)
     hpinch
     (ricciEigenNormSq3_le_scalar_sq_of_nonnegative l1 l2 l3 h1 h2 h3)
 
-theorem hamQ3_sub_nonneg
+theorem hamiltonCubicQ_sub_nonneg
     (l1 l2 l3 delta epsilon : Real)
     (h12 : l2 <= l1) (h23 : l3 <= l2)
     (hdelta : 0 <= delta)
@@ -311,14 +311,14 @@ theorem hamQ3_sub_nonneg
     (hscalar : 0 <= ricciEigenScalar3 l1 l2 l3)
     (hpinch : delta * ricciEigenScalar3 l1 l2 l3 <= l3)
     (hnorm : ricciEigenNormSq3 l1 l2 l3 <= ricciEigenScalar3 l1 l2 l3 ^ 2) :
-    0 <= hamiltonCubicQ3 l1 l2 l3 -
+    0 <= hamiltonCubicQ l1 l2 l3 -
       epsilon * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 := by
   have hq :
       2 * delta ^ 2 * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 <=
-        hamiltonCubicQ3 l1 l2 l3 :=
-    hamiltonCubicQ3_lower_bound_ordered_eigenvalues
+        hamiltonCubicQ l1 l2 l3 :=
+    hamiltonCubicQ_lower_bound_ordered_eigenvalues
       l1 l2 l3 delta h12 h23 hdelta hscalar hpinch hnorm
   have hprod :
       0 <= ricciEigenNormSq3 l1 l2 l3 *
@@ -351,8 +351,8 @@ theorem hamQ3_sub_nonneg
   nlinarith
 
 structure PinchEigen3 (l1 l2 l3 delta : Real) : Prop where
-  ord12 : l2 <= l1
-  ord23 : l3 <= l2
+  l2_le_l1 : l2 <= l1
+  l3_le_l2 : l3 <= l2
   nonneg1 : 0 <= l1
   nonneg2 : 0 <= l2
   nonneg3 : 0 <= l3
@@ -377,18 +377,18 @@ theorem q_lower {l1 l2 l3 delta : Real}
     (h : PinchEigen3 l1 l2 l3 delta) :
     2 * delta ^ 2 * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 <=
-      hamiltonCubicQ3 l1 l2 l3 :=
-  hamiltonCubicQ3_lower_bound_ordered_nonnegative_eigenvalues
-    l1 l2 l3 delta h.ord12 h.ord23 h.nonneg1 h.nonneg2 h.nonneg3
+      hamiltonCubicQ l1 l2 l3 :=
+  hamiltonCubicQ_lower_bound_ordered_nonnegative_eigenvalues
+    l1 l2 l3 delta h.l2_le_l1 h.l3_le_l2 h.nonneg1 h.nonneg2 h.nonneg3
     h.delta_nonneg h.lower
 
 theorem q_sub_nonneg {l1 l2 l3 delta epsilon : Real}
     (h : PinchEigen3 l1 l2 l3 delta)
     (hepsilon : epsilon <= 2 * delta ^ 2) :
-    0 <= hamiltonCubicQ3 l1 l2 l3 -
+    0 <= hamiltonCubicQ l1 l2 l3 -
       epsilon * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 :=
-  hamQ3_sub_nonneg l1 l2 l3 delta epsilon h.ord12 h.ord23
+  hamiltonCubicQ_sub_nonneg l1 l2 l3 delta epsilon h.l2_le_l1 h.l3_le_l2
     h.delta_nonneg hepsilon h.scalar_nonneg h.lower h.norm_le_scalar_sq
 
 end PinchEigen3
@@ -412,19 +412,19 @@ private theorem q_sub_nonneg_ordered_perm
     (ha : 0 <= a) (hb : 0 <= b) (hc : 0 <= c)
     (hlower : delta * ricciEigenScalar3 a b c <= c)
     (hperm :
-      hamiltonCubicQ3 l1 l2 l3 -
+      hamiltonCubicQ l1 l2 l3 -
           epsilon * ricciEigenNormSq3 l1 l2 l3 *
             tracefreeRicciEigenNormSq3 l1 l2 l3 =
-        hamiltonCubicQ3 a b c -
+        hamiltonCubicQ a b c -
           epsilon * ricciEigenNormSq3 a b c *
             tracefreeRicciEigenNormSq3 a b c) :
-    0 <= hamiltonCubicQ3 l1 l2 l3 -
+    0 <= hamiltonCubicQ l1 l2 l3 -
       epsilon * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 := by
   rw [hperm]
   exact PinchEigen3.q_sub_nonneg
-    ({ ord12 := hba
-       ord23 := hcb
+    ({ l2_le_l1 := hba
+       l3_le_l2 := hcb
        nonneg1 := ha
        nonneg2 := hb
        nonneg3 := hc
@@ -434,68 +434,68 @@ private theorem q_sub_nonneg_ordered_perm
 
 private theorem q_expr_perm_123_132
     (l1 l2 l3 epsilon : Real) :
-    hamiltonCubicQ3 l1 l2 l3 -
+    hamiltonCubicQ l1 l2 l3 -
         epsilon * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 =
-      hamiltonCubicQ3 l1 l3 l2 -
+      hamiltonCubicQ l1 l3 l2 -
         epsilon * ricciEigenNormSq3 l1 l3 l2 *
           tracefreeRicciEigenNormSq3 l1 l3 l2 := by
-  unfold hamiltonCubicQ3 ricciEigenNormSq3 tracefreeRicciEigenNormSq3
+  unfold hamiltonCubicQ ricciEigenNormSq3 tracefreeRicciEigenNormSq3
     ricciEigenPairwiseGapSq3 ricciEigenScalar3 ricciEigenTraceCube3
   ring
 
 private theorem q_expr_perm_123_312
     (l1 l2 l3 epsilon : Real) :
-    hamiltonCubicQ3 l1 l2 l3 -
+    hamiltonCubicQ l1 l2 l3 -
         epsilon * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 =
-      hamiltonCubicQ3 l3 l1 l2 -
+      hamiltonCubicQ l3 l1 l2 -
         epsilon * ricciEigenNormSq3 l3 l1 l2 *
           tracefreeRicciEigenNormSq3 l3 l1 l2 := by
-  unfold hamiltonCubicQ3 ricciEigenNormSq3 tracefreeRicciEigenNormSq3
+  unfold hamiltonCubicQ ricciEigenNormSq3 tracefreeRicciEigenNormSq3
     ricciEigenPairwiseGapSq3 ricciEigenScalar3 ricciEigenTraceCube3
   ring
 
 private theorem q_expr_perm_123_213
     (l1 l2 l3 epsilon : Real) :
-    hamiltonCubicQ3 l1 l2 l3 -
+    hamiltonCubicQ l1 l2 l3 -
         epsilon * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 =
-      hamiltonCubicQ3 l2 l1 l3 -
+      hamiltonCubicQ l2 l1 l3 -
         epsilon * ricciEigenNormSq3 l2 l1 l3 *
           tracefreeRicciEigenNormSq3 l2 l1 l3 := by
-  unfold hamiltonCubicQ3 ricciEigenNormSq3 tracefreeRicciEigenNormSq3
+  unfold hamiltonCubicQ ricciEigenNormSq3 tracefreeRicciEigenNormSq3
     ricciEigenPairwiseGapSq3 ricciEigenScalar3 ricciEigenTraceCube3
   ring
 
 private theorem q_expr_perm_123_231
     (l1 l2 l3 epsilon : Real) :
-    hamiltonCubicQ3 l1 l2 l3 -
+    hamiltonCubicQ l1 l2 l3 -
         epsilon * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 =
-      hamiltonCubicQ3 l2 l3 l1 -
+      hamiltonCubicQ l2 l3 l1 -
         epsilon * ricciEigenNormSq3 l2 l3 l1 *
           tracefreeRicciEigenNormSq3 l2 l3 l1 := by
-  unfold hamiltonCubicQ3 ricciEigenNormSq3 tracefreeRicciEigenNormSq3
+  unfold hamiltonCubicQ ricciEigenNormSq3 tracefreeRicciEigenNormSq3
     ricciEigenPairwiseGapSq3 ricciEigenScalar3 ricciEigenTraceCube3
   ring
 
 private theorem q_expr_perm_123_321
     (l1 l2 l3 epsilon : Real) :
-    hamiltonCubicQ3 l1 l2 l3 -
+    hamiltonCubicQ l1 l2 l3 -
         epsilon * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 =
-      hamiltonCubicQ3 l3 l2 l1 -
+      hamiltonCubicQ l3 l2 l1 -
         epsilon * ricciEigenNormSq3 l3 l2 l1 *
           tracefreeRicciEigenNormSq3 l3 l2 l1 := by
-  unfold hamiltonCubicQ3 ricciEigenNormSq3 tracefreeRicciEigenNormSq3
+  unfold hamiltonCubicQ ricciEigenNormSq3 tracefreeRicciEigenNormSq3
     ricciEigenPairwiseGapSq3 ricciEigenScalar3 ricciEigenTraceCube3
   ring
 
 theorem q_sub_nonneg {l1 l2 l3 delta epsilon : Real}
     (h : PinchEigen3Unordered l1 l2 l3 delta)
     (hepsilon : epsilon <= 2 * delta ^ 2) :
-    0 <= hamiltonCubicQ3 l1 l2 l3 -
+    0 <= hamiltonCubicQ l1 l2 l3 -
       epsilon * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 := by
   by_cases h12 : l2 <= l1

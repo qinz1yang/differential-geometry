@@ -192,7 +192,7 @@ private lemma scalarGalerkinPert_continuousOn_of_parts
     (T : D.RegularTime) {tau : Real}
     (h2 : ContinuousOn (fun t => lapDiff (I := I) (M := M) S.family.metric T t)
       (Icc (0 : Real) tau))
-    (h1 : ContinuousOn (fun t => conjA1 (I := I) (M := M) S T t)
+    (h1 : ContinuousOn (fun t => conjugateHeatPotentialOperator (I := I) (M := M) S T t)
       (Icc (0 : Real) tau)) :
     ContinuousOn (fun t => scalarGalerkinPert (I := I) (M := M) S T t)
       (Icc (0 : Real) tau) := by
@@ -393,10 +393,10 @@ theorem scalar_galerkin_subseq
   obtain ⟨tauE, htauE, htauE_one, hsolve⟩ := hgal
   obtain ⟨tau2, htau2, _htau2_one, hcont2, _hmeas2, _hbound2,
       _hboundAE2⟩ :=
-    lapDiffA20_short (I := I) (M := M) S.family.metric hS.smoothMetric T
+    lapDiff_short_time_continuous_bound (I := I) (M := M) S.family.metric hS.smoothMetric T
       (epsilon := (1 : Real)) zero_lt_one
   obtain ⟨tau1, htau1, _htau1_one, _C1, hcont1, _hmeas1, _hbound1,
-      _hboundAE1⟩ := conjA1_short (I := I) (M := M) S hS T
+      _hboundAE1⟩ := exists_conjugateHeatPotentialOperator_bound_on_small_interval (I := I) (M := M) S hS T
   let tau : Real := min tauE (min tau2 tau1)
   have htau : 0 < tau := by
     dsimp only [tau]
@@ -427,7 +427,7 @@ theorem scalar_galerkin_subseq
     have hfun :
         (fun t : Real ↦ scalarGalerkinPert (I := I) (M := M) S T t) =
           ((fun t : Real ↦ lapDiff (I := I) (M := M) S.family.metric T t) +
-            fun t : Real ↦ (conjA1 (I := I) (M := M) S T t).comp Inc) := by
+            fun t : Real ↦ (conjugateHeatPotentialOperator (I := I) (M := M) S T t).comp Inc) := by
       funext t
       with_unfolding_all
         rfl

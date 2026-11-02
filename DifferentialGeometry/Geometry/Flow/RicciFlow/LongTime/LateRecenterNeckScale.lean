@@ -58,7 +58,7 @@ theorem j6_eventually_of_accuracy_delta
     have hh := late_of_Ldomain (hc n) (hTn n) (h2 n) (hR1 n) (hL n)
       (le_max_right (T₀ n) (c n * (σ n - L n / R n)))
     linarith
-  apply hpastJ6_of_accuracy (recordsK n) hanti hTno0 (Nat.cast_add_one_pos n)
+  apply neck_scale_lower_bound_of_accuracy (recordsK n) hanti hTno0 (Nat.cast_add_one_pos n)
     (hc n) (hρc n) hlate (hNT n) hacc ?_ i hi b
   intro j hj
   exact hn ((Ho n).time j.succ) (by linarith)

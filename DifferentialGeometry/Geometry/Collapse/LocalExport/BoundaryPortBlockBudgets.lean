@@ -44,14 +44,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
   {τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def circleCoord (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def circleCoord (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) (hj : j ∈ L.circle.centres) : X → ℝ² :=
   let c := L.circle.chart j hj
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   c.coord
 
 theorem circleCoord_lipschitz
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) :
     ∀ y ∈ ball j (200 * ρ j), ∀ z ∈ ball j (200 * ρ j),
       ‖circleCoord L j hj y - circleCoord L j hj z‖ ≤ 2 / ρ j * dist y z := by
@@ -82,7 +82,7 @@ theorem circleCoord_lipschitz
   linarith
 
 theorem circleCoord_contMDiffOn
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (circleCoord L j hj) (ball j (200 * ρ j)) := by
   have hc := L.circle.chart_center j hj
@@ -97,7 +97,7 @@ theorem circleCoord_contMDiffOn
   exact hd
 
 theorem circleFamilyOn_cutoff_eventuallyEq
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j)) :
     L.circle.cutoff j =ᶠ[𝓝 x]
       fun y => circleCutoffBump (circleCoord L j hj y) := by
@@ -115,7 +115,7 @@ theorem slimCentreOn_coord_lipschitz {β₁ : ℝ} {j : X}
       (1 + σs) / ρ j * dist y z := by
     rw [Real.coe_toNNReal _ hσs]
     field_simp
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -134,7 +134,7 @@ theorem slimCentreOn_coord_lipschitz {β₁ : ℝ} {j : X}
 theorem slimCentreOn_abs_coord_lt_of_cutoff_ne_zero {β₁ : ℝ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {y : X} (hy : c.cutoff y ≠ 0) :
     |c.coord y| < 89 * 10 ^ 4 * Δ := by
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -147,13 +147,13 @@ theorem slimCentreOn_abs_coord_lt_of_cutoff_ne_zero {β₁ : ℝ} {j : X}
   exact (P.cutoff_ne_zero y hy).2
 
 theorem slimFamilyOn_cutoff_eq
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.slim.centres) : L.slim.cutoff j = (L.slim.centre j hj).cutoff := by
   unfold SlimFamilyOn.cutoff
   rw [dite_eq_left hj]
 
 theorem slimFamilyOn_cutoff_eventuallyEq
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
     L.slim.cutoff j =ᶠ[𝓝 x]
       fun y => slimCutoffProfile ((L.slim.centre j hj).coord y / (10 ^ 5 * Δ)) := by
@@ -170,7 +170,7 @@ theorem EdgeFamilyOn.coord_lipschitz_of_nonneg {β : ℕ → ℝ}
       (1 + σc) / ρ j * dist y z := by
     rw [Real.coe_toNNReal _ hσc]
     field_simp
-  rw [F.coord_BAUGA_of_mem hj]
+  rw [F.coord_eq_coordOfMem_of_mem hj]
   unfold Collapse.EdgeFamilyOn.coordOfMem
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -210,7 +210,7 @@ theorem EdgeFamilyOn.height_lipschitz_of_collar {β : ℕ → ℝ}
   have hlipeq : ∀ y z : X, (1 + γc) * ((ρ j)⁻¹ * dist y z / (ρ x / ρ j)) =
       (1 + γc) / ρ x * dist y z := fun y z => by
     field_simp
-  rw [F.coord_BAUGA_of_mem hj] at hcoord
+  rw [F.coord_eq_coordOfMem_of_mem hj] at hcoord
   unfold Collapse.EdgeFamilyOn.coordOfMem at hcoord
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›

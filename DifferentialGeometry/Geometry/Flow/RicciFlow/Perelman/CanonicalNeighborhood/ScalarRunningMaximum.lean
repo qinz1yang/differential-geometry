@@ -14,12 +14,12 @@ open scoped _root_.Manifold ContDiff
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem exists_scalar_running_maximum_sequence [CompactSpace M]
     {T theta : ℝ} (hT : 0 < T) (hθ : 0 < theta) (hθT : theta < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S)
     (hunbdd : ∀ A : ℝ, ∃ t : ℝ, ∃ x : M,
       t ∈ Set.Ico 0 T ∧ A < S.scalar t x) :
@@ -35,7 +35,7 @@ theorem exists_scalar_running_maximum_sequence [CompactSpace M]
 omit [SigmaCompactSpace M] in
 theorem exists_scalar_running_maximum_sequence_with_time_exhaustion [CompactSpace M]
     {T theta : ℝ} (hT : 0 < T) (hθ : 0 < theta) (hθT : theta < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S)
     (hunbdd : ∀ A : ℝ, ∃ t : ℝ, ∃ x : M,
       t ∈ Set.Ico 0 T ∧ A < S.scalar t x) :

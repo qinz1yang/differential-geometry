@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaRescaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LimitIdentificationR7A
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricLimitIdentification
 
 set_option autoImplicit false
 
@@ -20,7 +20,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hfpL_hPN_of_depthExt {Kh : ℕ → ObservedHistory.{u}}
+theorem far_past_distance_bound_of_depth_extendable {Kh : ℕ → ObservedHistory.{u}}
     {Tn aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon} {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier}
     (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
@@ -89,7 +89,7 @@ theorem hfpL_hPN_of_depthExt {Kh : ℕ → ObservedHistory.{u}}
 
 end ObservedHistory
 
-theorem hJ11_of_fresh_fpL {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
+theorem exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
     (hc : ∀ k, 0 < c k)
     {Tn aSeed : ∀ k, Icc (0 : ℝ) ((Ho k).rescale (c k) (hc k)).toHistory.horizon}
     {haT : ∀ k, aSeed k ≤ Tn k}

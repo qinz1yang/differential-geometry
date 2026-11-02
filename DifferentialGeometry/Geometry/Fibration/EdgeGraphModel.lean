@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
-import DifferentialGeometry.Geometry.Fibration.CloudPackets
+import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
 import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
 import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
@@ -220,7 +220,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 open Classical in
 def egpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (sgn c : CGPTag L Z → ℝ) : (t : CGPTag L Z) → ℝ → WithLp 2 (ℝ² × ℝ)
+    (sgn c : GlobalBlockIndex L Z → ℝ) : (t : GlobalBlockIndex L Z) → ℝ → WithLp 2 (ℝ² × ℝ)
   | .inl _ => 0
   | .inr (.inl j) =>
       if j.1 ∈ egpSlimList L i then
@@ -243,11 +243,11 @@ def egpModelComponent (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σ
 
 def egpModelGraph (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (sgn c : CGPTag L Z → ℝ) : ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
+    (sgn c : GlobalBlockIndex L Z → ℝ) : ℝ → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
   blockGraph (egpModelComponent L Z i sgn c)
 
 def egpModelListed (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
-    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : CGPTag L Z → Prop
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : GlobalBlockIndex L Z → Prop
   | .inl _ => False
   | .inr (.inl j) => j.1 ∈ egpSlimList L i
   | .inr (.inr (.inl j)) => j.1 = i ∨ j.1 ∈ egpEdgeList L i
@@ -256,7 +256,7 @@ def egpModelListed (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
 
 def egpProfileConst : ℝ := max edgeProfileDerivativeBound (max sgpProfileBound zeroProfileBound)
 
-def egpGraphConst : ℝ := 1000 * (egp02ListBound + 2) * (egpProfileConst + 1)
+def egpGraphConst : ℝ := 1000 * (edgeSlimListCountBound + 2) * (egpProfileConst + 1)
 
 theorem one_le_egpProfileConst : 1 ≤ egpProfileConst :=
   edgeProfileDerivativeBound_ge_one.trans (le_max_left _ _)
@@ -295,7 +295,7 @@ open Classical in
 theorem egpModelComponent_eq_zero
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (sgn c : CGPTag L Z → ℝ) (t : CGPTag L Z) (ht : ¬ egpModelListed L Z i t) :
+    (sgn c : GlobalBlockIndex L Z → ℝ) (t : GlobalBlockIndex L Z) (ht : ¬ egpModelListed L Z i t) :
     egpModelComponent L Z i sgn c t = 0 := by
   rcases t with j | j | j | k | q
   · rfl
@@ -311,7 +311,7 @@ open Classical in
 theorem contDiff_egpModelComponent
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (sgn c : CGPTag L Z → ℝ) (t : CGPTag L Z) :
+    (sgn c : GlobalBlockIndex L Z → ℝ) (t : GlobalBlockIndex L Z) :
     ContDiff ℝ ∞ (egpModelComponent L Z i sgn c t) := by
   have haff : ∀ (σ c' : ℝ), ContDiff ℝ ∞ (fun a : ℝ => σ * a + c') :=
     fun σ c' => (contDiff_const.mul contDiff_id).add contDiff_const
@@ -335,13 +335,13 @@ theorem contDiff_egpModelComponent
 theorem contDiff_egpModelGraph
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (sgn c : CGPTag L Z → ℝ) : ContDiff ℝ ∞ (egpModelGraph L Z i sgn c) :=
+    (sgn c : GlobalBlockIndex L Z → ℝ) : ContDiff ℝ ∞ (egpModelGraph L Z i sgn c) :=
   contDiff_blockGraph (contDiff_egpModelComponent L Z i sgn c)
 
 theorem egpModelGraph_own
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (sgn c : CGPTag L Z → ℝ) (j : L.edge.finite_centres.toFinset) (hj : j.1 = i) (a : ℝ) :
+    (sgn c : GlobalBlockIndex L Z → ℝ) (j : L.edge.finite_centres.toFinset) (hj : j.1 = i) (a : ℝ) :
     egpModelGraph L Z i sgn c a (.inr (.inr (.inl j))) = WithLp.toLp 2 (planeAxis a, 1) := by
   change egpModelComponent L Z i sgn c (.inr (.inr (.inl j))) a = _
   simp only [egpModelComponent, hj, ite_true]
@@ -351,8 +351,8 @@ open Classical in
 theorem blockRestrict_egpModelGraph
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (sgn c : CGPTag L Z → ℝ) (a : ℝ) :
-    blockRestrict (cgpQ2Tags L Z) (egpModelGraph L Z i sgn c a) = egpModelGraph L Z i sgn c a := by
+    (sgn c : GlobalBlockIndex L Z → ℝ) (a : ℝ) :
+    blockRestrict (cgpEdgeProjectionTags L Z) (egpModelGraph L Z i sgn c a) = egpModelGraph L Z i sgn c a := by
   refine PiLp.ext fun t => ?_
   rw [blockRestrict_apply]
   split_ifs with ht
@@ -373,12 +373,12 @@ open Classical in
 theorem model_kernel
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {i : X} (hi : i ∈ L.edge.centres)
-    (sgn c : CGPTag L Z → ℝ) (hΔ : 1 ≤ Δ) (hsgn : ∀ t, |sgn t| ≤ 1)
+    (sgn c : GlobalBlockIndex L Z → ℝ) (hΔ : 1 ≤ Δ) (hsgn : ∀ t, |sgn t| ≤ 1)
     (hS : ∀ j ∈ egpSlimList L i, 99 / 100 ≤ ρ j / ρ i)
     (hE : ∀ j ∈ egpEdgeList L i, 99 / 100 ≤ ρ j / ρ i)
     (hZ : ∀ k (hk : k ∈ Z.centres), k ∈ zeroMeetingList Z i (20 * Δ) →
       1 ≤ (Z.zero k hk).radius / ρ i)
-    (hcount : ((Finset.univ.filter (egpModelListed L Z i)).card : ℝ) ≤ egp02ListBound + 2)
+    (hcount : ((Finset.univ.filter (egpModelListed L Z i)).card : ℝ) ≤ edgeSlimListCountBound + 2)
     (a : ℝ) :
     ‖fderiv ℝ (egpModelGraph L Z i sgn c) a‖ ≤ egpGraphConst ∧
       ‖fderiv ℝ (fderiv ℝ (egpModelGraph L Z i sgn c)) a‖ ≤ egpGraphConst := by
@@ -429,7 +429,7 @@ theorem model_kernel
   have hmain := blockGraph_bounds
     (fun t => (contDiff_egpModelComponent L Z i sgn c t).of_le (by simp)) S hB hz
     (fun t ht a => (hblock t ht a).1) (fun t ht a => (hblock t ht a).2) a
-  have hown : (.inr (.inr (.inl ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩)) : CGPTag L Z) ∈ S :=
+  have hown : (.inr (.inr (.inl ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩)) : GlobalBlockIndex L Z) ∈ S :=
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl rfl⟩
   have hS1 : (1 : ℝ) ≤ S.card := by
     exact_mod_cast Finset.card_pos.mpr ⟨_, hown⟩
@@ -437,11 +437,11 @@ theorem model_kernel
     rw [Real.sqrt_le_left (by linarith only [hS1])]
     nlinarith only [hS1]
   have hfin : Real.sqrt (S.card : ℝ) * B ≤ egpGraphConst := by
-    have h1 : Real.sqrt (S.card : ℝ) * B ≤ (egp02ListBound + 2) * B :=
+    have h1 : Real.sqrt (S.card : ℝ) * B ≤ (edgeSlimListCountBound + 2) * B :=
       mul_le_mul_of_nonneg_right (hsqrt.trans hcount) hB
-    have h2 : (egp02ListBound + 2) * B ≤ egpGraphConst := by
+    have h2 : (edgeSlimListCountBound + 2) * B ≤ egpGraphConst := by
       rw [hBdef, egpGraphConst]
-      have hN : 0 ≤ egp02ListBound + 2 := zero_le_one.trans (hS1.trans hcount)
+      have hN : 0 ≤ edgeSlimListCountBound + 2 := zero_le_one.trans (hS1.trans hcount)
       nlinarith only [hN, hP]
     exact h1.trans h2
   exact ⟨hmain.1.trans hfin, hmain.2.trans hfin⟩
@@ -459,27 +459,27 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_KC3
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_KC3
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_KC3
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
 theorem egpModelListed_card_le
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (i : X) :
     ((Finset.univ.filter (egpModelListed P.toLocalChartFamily P.zero i)).card : ℝ) ≤
-      egp02ListBound + 2 := by
+      edgeSlimListCountBound + 2 := by
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   let L := P.toLocalChartFamily
   let SS := Finset.univ.filter fun j : L.slim.finite_centres.toFinset => j.1 ∈ egpSlimList L i
@@ -487,11 +487,11 @@ theorem egpModelListed_card_le
     j.1 = i ∨ j.1 ∈ egpEdgeList L i
   let SZ := Finset.univ.filter fun k : P.zero.finite_centres.toFinset =>
     k.1 ∈ zeroMeetingList P.zero i (20 * Δ)
-  let eS : L.slim.finite_centres.toFinset ↪ CGPTag L P.zero :=
+  let eS : L.slim.finite_centres.toFinset ↪ GlobalBlockIndex L P.zero :=
     ⟨fun j => .inr (.inl j), fun _ _ h => by simpa using h⟩
-  let eE : L.edge.finite_centres.toFinset ↪ CGPTag L P.zero :=
+  let eE : L.edge.finite_centres.toFinset ↪ GlobalBlockIndex L P.zero :=
     ⟨fun j => .inr (.inr (.inl j)), fun _ _ h => by simpa using h⟩
-  let eZ : P.zero.finite_centres.toFinset ↪ CGPTag L P.zero :=
+  let eZ : P.zero.finite_centres.toFinset ↪ GlobalBlockIndex L P.zero :=
     ⟨fun k => .inr (.inr (.inr (.inl k))), fun _ _ h => by simpa using h⟩
   have hsub : Finset.univ.filter (egpModelListed L P.zero i) ⊆
       (SS.map eS ∪ SE.map eE) ∪ SZ.map eZ := by
@@ -561,16 +561,16 @@ theorem egpModelListed_card_le
 
 open Classical in
 theorem edgeGraph_model
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) {i : X}
-    (hi : i ∈ P.edge.centres) (sgn c : CGPTag P.toLocalChartFamily P.zero → ℝ)
+    (hi : i ∈ P.edge.centres) (sgn c : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ)
     (hsgn : ∀ t, |sgn t| ≤ 1) :
     ContDiff ℝ ∞ (egpModelGraph P.toLocalChartFamily P.zero i sgn c) ∧
       (∀ (j : P.edge.finite_centres.toFinset), j.1 = i → ∀ a,
         egpModelGraph P.toLocalChartFamily P.zero i sgn c a (.inr (.inr (.inl j))) =
           WithLp.toLp 2 (planeAxis a, 1)) ∧
-      (∀ a, blockRestrict (cgpQ2Tags P.toLocalChartFamily P.zero)
+      (∀ a, blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
         (egpModelGraph P.toLocalChartFamily P.zero i sgn c a) =
           egpModelGraph P.toLocalChartFamily P.zero i sgn c a) ∧
       ∀ a, ‖fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c) a‖ ≤ egpGraphConst ∧

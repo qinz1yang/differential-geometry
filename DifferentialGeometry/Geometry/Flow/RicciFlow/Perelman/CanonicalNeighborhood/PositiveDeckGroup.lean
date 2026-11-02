@@ -84,7 +84,7 @@ noncomputable def trivialRoundSphereQuotientSphereThree :
     (Diffeomorph.refl (𝓡 3) (Sphere 3) ∞).isLocalDiffeomorph x
 
 noncomputable def sphericalSpaceFormQuotientModelSphereThree :
-    SphericalSpaceFormQuotientModel I3 (Sphere 3) where
+    SphericalSpaceFormQuotientModel ThreeSpaceModel (Sphere 3) where
   quotient := trivialRoundSphereQuotientSphereThree
   equiv := Diffeomorph.refl (𝓡 3) (Sphere 3) ∞
 
@@ -93,13 +93,13 @@ instance instSubsingletonSphericalSpaceFormQuotientModelSphereThreeDeckGroup :
   inferInstanceAs (Subsingleton PUnit)
 
 theorem exists_subsingleton_deckGroup_sphericalSpaceFormQuotientModel_sphereThree :
-    ∃ P : SphericalSpaceFormQuotientModel I3 (Sphere 3), Subsingleton P.quotient.Γ :=
+    ∃ P : SphericalSpaceFormQuotientModel ThreeSpaceModel (Sphere 3), Subsingleton P.quotient.Γ :=
   ⟨sphericalSpaceFormQuotientModelSphereThree,
     instSubsingletonSphericalSpaceFormQuotientModelSphereThreeDeckGroup⟩
 
 theorem exists_subsingleton_deckGroup_iff_exists_injective_proj :
-    (∃ P : SphericalSpaceFormQuotientModel I3 M, Subsingleton P.quotient.Γ) ↔
-      (∃ P : SphericalSpaceFormQuotientModel I3 M, Function.Injective P.quotient.proj) := by
+    (∃ P : SphericalSpaceFormQuotientModel ThreeSpaceModel M, Subsingleton P.quotient.Γ) ↔
+      (∃ P : SphericalSpaceFormQuotientModel ThreeSpaceModel M, Function.Injective P.quotient.proj) := by
   constructor
   · rintro ⟨P, hP⟩
     exact ⟨P, (RoundSphereQuotient.subsingleton_deckGroup_iff_injective_proj P.quotient).mp hP⟩
@@ -107,7 +107,7 @@ theorem exists_subsingleton_deckGroup_iff_exists_injective_proj :
     exact ⟨P, (RoundSphereQuotient.subsingleton_deckGroup_iff_injective_proj P.quotient).mpr hP⟩
 
 theorem nonempty_diffeomorph_sphereThree_sphereThree :
-    Nonempty (Diffeomorph (𝓡 3) I3 (Sphere 3) (Sphere 3) ∞) :=
+    Nonempty (Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) (Sphere 3) ∞) :=
   exists_diffeomorph_sphereThree_of_sphericalSpaceFormQuotientModel
     sphericalSpaceFormQuotientModelSphereThree
 

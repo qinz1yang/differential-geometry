@@ -84,7 +84,7 @@ end ObservedHistory
 
 open ObservedHistory
 
-theorem hJ11_loc_of_depthExt :
+theorem local_spatial_canonical_time_control_of_depth_extension :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
       {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -329,7 +329,7 @@ theorem hJ11_loc_of_depthExt :
   have hstayK := fun (T r' : ℝ) (hT : 0 < T) (hr' : 0 < r') =>
     hST hC2 hDm hacc hm hδlim hfamT T r' hT hr' ind c hc Tn pT hTc aSeed haT hclock h1 hsm
       seedTrace σ y R hsT has L hRdef hRpos hRr' hL hsel hgood hwin hwin' hRt hradii hσH
-  have hfpL := ObservedHistory.hfpL_hPN_of_depthExt (haT := haT) seedTrace σ y R hsT has L
+  have hfpL := ObservedHistory.far_past_distance_bound_of_depth_extendable (haT := haT) seedTrace σ y R hsT has L
     hRpos hL
       hstayK hDext hdistσ
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
@@ -347,7 +347,7 @@ theorem hJ11_loc_of_depthExt :
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
     exact (freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
-  exact hJ11_of_fresh_fpL (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
+  exact exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
     hsupK hTf (fun k => (hprep0 k).2.1) hsm (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2) hclock hwin hwin' hradii hfpL

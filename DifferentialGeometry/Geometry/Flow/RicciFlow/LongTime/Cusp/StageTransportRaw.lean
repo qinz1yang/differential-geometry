@@ -18,15 +18,15 @@ section Survivor
 
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
 
-def survivorCM (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) :
+def backwardSurvivorContinuousMap (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) :
     C(H.backwardSurvivorDomain first last hle, (H.stage j).Carrier) :=
   ⟨H.backwardSurvivorMap first last hle j hj hl,
     continuous_iff_continuousAt.mpr fun x =>
       ((H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hj hl) x).contMDiffAt.continuousAt⟩
 
-@[simp] theorem survivorCM_apply (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last)
+@[simp] theorem backwardSurvivorContinuousMap_apply (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last)
     (x : H.backwardSurvivorDomain first last hle) :
-    survivorCM H first last hle j hj hl x = H.backwardSurvivorMap first last hle j hj hl x := rfl
+    backwardSurvivorContinuousMap H first last hle j hj hl x = H.backwardSurvivorMap first last hle j hj hl x := rfl
 
 end Survivor
 
@@ -89,9 +89,9 @@ theorem patch_kernel_const (p : PersistentModelPatch F H T₀ α domain f t₀ x
     (ι : C(X, H.Carrier)) (hι : ∀ y, ι y ∈ p.neighborhood)
     (j : Fin ((F.tower.history p.n).eventCount + 1)) (hj : p.first ≤ j) (hl : j ≤ p.last)
     {s t : ℝ} (hs : s ∈ Ioo p.a p.b) (ht : t ∈ Ioo p.a p.b) (x : X) :
-    (FundamentalGroup.map ((survivorCM (F.tower.history p.n).toHistory p.first p.last p.ordered
+    (FundamentalGroup.map ((backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first p.last p.ordered
         j hj hl).comp (patchTorusMap p ι hι s)) x).ker =
-    (FundamentalGroup.map ((survivorCM (F.tower.history p.n).toHistory p.first p.last p.ordered
+    (FundamentalGroup.map ((backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first p.last p.ordered
         j hj hl).comp (patchTorusMap p ι hι t)) x).ker :=
   kernel_const_of_family ordConnected_Ioo (patchTorusMap p ι hι)
     (patchTorusMap_continuousOn p ι hι) _ hs ht x
@@ -110,18 +110,18 @@ theorem patch_kernel_const_surgeryFree (p : PersistentModelPatch F H T₀ α dom
     (s t : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hst : (s : ℝ) ≤ t)
     (hs : (s : ℝ) ∈ Ioo p.a p.b) (ht : (t : ℝ) ∈ Ioo p.a p.b)
     (hno : ∀ i, (F.tower.history p.n).toHistory.time i ∉ Ioc (s : ℝ) t) (x : X) :
-    (FundamentalGroup.map ((survivorCM (F.tower.history p.n).toHistory p.first p.last p.ordered
+    (FundamentalGroup.map ((backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first p.last p.ordered
         ((F.tower.history p.n).toHistory.activeStage s) (p.stages s hs).1 (p.stages s hs).2).comp
         (patchTorusMap p ι hι s)) x).ker =
-    (FundamentalGroup.map ((survivorCM (F.tower.history p.n).toHistory p.first p.last p.ordered
+    (FundamentalGroup.map ((backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first p.last p.ordered
         ((F.tower.history p.n).toHistory.activeStage t) (p.stages t ht).1 (p.stages t ht).2).comp
         (patchTorusMap p ι hι t)) x).ker := by
   have heq := activeStage_eq_of_no_event (F.tower.history p.n).toHistory s t hst hno
   have aux : ∀ (j j' : Fin ((F.tower.history p.n).eventCount + 1)) (hjj : j = j')
       (hj : p.first ≤ j) (hl : j ≤ p.last) (hj' : p.first ≤ j') (hl' : j' ≤ p.last),
-      (FundamentalGroup.map ((survivorCM (F.tower.history p.n).toHistory p.first p.last
+      (FundamentalGroup.map ((backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first p.last
         p.ordered j hj hl).comp (patchTorusMap p ι hι s)) x).ker =
-      (FundamentalGroup.map ((survivorCM (F.tower.history p.n).toHistory p.first p.last
+      (FundamentalGroup.map ((backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first p.last
         p.ordered j' hj' hl').comp (patchTorusMap p ι hι t)) x).ker := by
     intro j j' hjj hj hl hj' hl'
     subst hjj
@@ -135,16 +135,16 @@ theorem patch_kernel_const_transported (p : PersistentModelPatch F H T₀ α dom
     (M : ℝ → Type*) [∀ t, TopologicalSpace (M t)]
     (E : ∀ t, C(((F.tower.history p.n).toHistory.stage j).Carrier, M t))
     (m : ∀ t, C(X, M t))
-    (hm : ∀ t ∈ J, m t = (E t).comp ((survivorCM (F.tower.history p.n).toHistory p.first
+    (hm : ∀ t ∈ J, m t = (E t).comp ((backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first
       p.last p.ordered j hj hl).comp (patchTorusMap p ι hι t))) (x : X)
     (hE : ∀ t ∈ J, Function.Injective (FundamentalGroup.map (E t)
-      (survivorCM (F.tower.history p.n).toHistory p.first p.last p.ordered j hj hl
+      (backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first p.last p.ordered j hj hl
         (patchTorusMap p ι hι t x))))
     {s t : ℝ} (hs : s ∈ J) (ht : t ∈ J) :
     (FundamentalGroup.map (m s) x).ker = (FundamentalGroup.map (m t) x).ker :=
   kernel_const_of_transported hJ (patchTorusMap p ι hι)
     ((patchTorusMap_continuousOn p ι hι).mono (prod_mono hJab subset_rfl))
-    (survivorCM (F.tower.history p.n).toHistory p.first p.last p.ordered j hj hl) M E m hm x
+    (backwardSurvivorContinuousMap (F.tower.history p.n).toHistory p.first p.last p.ordered j hj hl) M E m hm x
     hE hs ht
 
 end Patch

@@ -223,7 +223,7 @@ theorem exists_branch_deck_analytic_inverse_gauge
       (volume.comap ((↑) : closedBall (0 : ℂ) R → ℂ)) :=
     (hAmeas.comp measurable_subtype_coe).aestronglyMeasurable
   obtain ⟨P, _hfixed, hnear, hunit, hPrep, hPunit, hPweak⟩ :=
-    DiskRegularity.ConsumerAudit.bounded_measurable_unit_gauge_with_weak_equation
+    DiskRegularity.bounded_measurable_unit_gauge_with_weak_equation
       0 R hR (fun z : closedBall (0 : ℂ) R => A z) hAR C hC.le
       (Eventually.of_forall (fun z => hAbound z)) hk
   let P₀ : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) := fun z =>

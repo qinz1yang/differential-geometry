@@ -55,7 +55,7 @@ theorem r4HnotC_core (Ctime : ℝ≥0) :
         (pF n).delta ((K n).time i.succ) ≤ δ₀ n) →
       (∀ (n : ℕ) i hi b, Nf n * Q n ≤ ((recordsK n i hi).static b).neck.scale) →
       (∀ (n : ℕ) i hi b, 1 ≤ a₀K n * ((recordsK n i hi).static b).neck.scale) →
-      J10ResE3 K t y' qK T₀K recordsK := by
+      pointwiseCapWindowAvoidanceResidual K t y' qK T₀K recordsK := by
   have h1 := fun n : ℕ => capWindow_trace_localDt_theta.{u} (1 - 1 / ((n : ℝ) + 2))
     (by linarith [half_le_thetaCap n]) (thetaCap_lt_one n)
   choose c C' hc hC' hall using h1

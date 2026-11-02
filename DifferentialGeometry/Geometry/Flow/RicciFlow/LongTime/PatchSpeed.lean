@@ -45,7 +45,7 @@ def track (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x
   (F.tower.history p.n).toHistory.backwardSurvivorMap p.first p.last p.ordered
     ((F.tower.history p.n).toHistory.activeStage τ) (p.stages τ hτ).1 (p.stages τ hτ).2 ∘ p.map
 
-theorem trackS145_contMDiffAt (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
+theorem track_contMDiffAt (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b)
     {σ : ℝ} {x : Hold.Carrier} (hσ : σ ∈ Ioo p.a p.b) (hx : x ∈ p.neighborhood) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ (track p τ hτ) (σ, x) :=
@@ -120,7 +120,7 @@ theorem patch_speed (p : PersistentModelPatch F Hold start α (sourceSlice Ω) m
       α τ ^ 2 / (τ : ℝ) ^ 2 := by
   have hτ0 : 0 < (τ : ℝ) := lt_of_le_of_lt p.a_nonneg hτ.1
   have hD : MDifferentiableAt (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) (track p τ hτ) ((τ : ℝ), c τ) :=
-    (trackS145_contMDiffAt p τ hτ hτ hcN).mdifferentiableAt (by simp)
+    (track_contMDiffAt p τ hτ hτ hcN).mdifferentiableAt (by simp)
   have hpair : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod (𝓡 3)) (fun σ : ℝ => (σ, c σ)) (τ : ℝ) :=
     mdifferentiableAt_id.prodMk hc
   have hG : (fun σ : ℝ => track p τ hτ (σ, c σ)) =ᶠ[nhds (τ : ℝ)]

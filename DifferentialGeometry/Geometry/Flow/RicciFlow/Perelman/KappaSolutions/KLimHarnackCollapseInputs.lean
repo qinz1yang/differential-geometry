@@ -280,20 +280,20 @@ theorem not_kLim_roundShrinkingSphereFlow_of_euclideanUnitBallVolume_three_lt {k
 
 theorem not_pointedFlowNoncollapsedAllScales_euclideanFlatFlow_of_lt {kappa : ℝ}
     (hvol : euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
-    ¬ PointedFlowNoncollapsedAllScales (I := I3) euclideanFlatFlow kappa := by
+    ¬ PointedFlowNoncollapsedAllScales (I := ThreeSpaceModel) euclideanFlatFlow kappa := by
   intro hnc
   have hzero : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
     simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
-  let B : FlowMetricBall (I := I3) (M := ThreeSpace) euclideanFlatFlow.S
+  let B : FlowMetricBall (I := ThreeSpaceModel) (M := ThreeSpace) euclideanFlatFlow.S
       ⟨0, hzero⟩ := ⟨0, 1, zero_lt_one⟩
   have hctrl : B.IsSpatiallyRmControlled := by
     intro x _hx
-    have hrm : FlowMetricBall.rmNormSq (I := I3) euclideanFlatFlow.S (0 : ℝ) x = 0 := by
-      have hflat : euclideanFlatFlow.rmNormSq (I := I3) (0 : ℝ) x = 0 :=
+    have hrm : FlowMetricBall.rmNormSq (I := ThreeSpaceModel) euclideanFlatFlow.S (0 : ℝ) x = 0 := by
+      have hflat : euclideanFlatFlow.rmNormSq (I := ThreeSpaceModel) (0 : ℝ) x = 0 :=
         euclideanFlatFlow_rmNormSq (0 : ℝ) x
       simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq, SolutionOn.family_metric]
         using hflat
-    change (1 : ℝ) ^ 4 * FlowMetricBall.rmNormSq (I := I3) euclideanFlatFlow.S (0 : ℝ) x ≤ 1
+    change (1 : ℝ) ^ 4 * FlowMetricBall.rmNormSq (I := ThreeSpaceModel) euclideanFlatFlow.S (0 : ℝ) x ≤ 1
     rw [hrm]
     norm_num
   have hle := (hnc ⟨0, hzero⟩ B hctrl).2

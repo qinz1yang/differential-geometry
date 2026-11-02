@@ -49,7 +49,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
   [T3Space M] [ConnectedSpace M] [CompactSpace M]
 
-theorem exists_fin_packet_family_curvatureScale
+theorem exists_fin_subcover_curvatureScale
     (g : SmoothRiemannianMetric I M) (hfin : ∀ p : M, curvatureRadius g p ≠ ⊤) (S : Set M)
     {c a C : ℝ} (hc : 0 < c) (ha : 0 < a) (hC : 0 ≤ C)
     (hsel : c * a ≤ 1 / 100) (hover : c * C ≤ 1 / 4)
@@ -82,7 +82,7 @@ theorem exists_fin_packet_family_curvatureScale
     intro p hp
     simp only [inducedMetricSpace_ball g]
     exact hpacket p hp
-  have h := exists_fin_packet_family_of_ricci_bound g hEnorm S hLip
+  have h := exists_fin_bounded_multiplicity_cover_of_ricci_bound g hEnorm S hLip
     (fun p => mul_pos hc (toReal_curvatureRadius_pos g (hfin p))) ha hC (inv_nonneg.mpr hD.le)
     (show c * a ≤ 1 / 2 by linarith only [hsel]) hover (fun p _ => by
       rw [inducedMetricSpace_ball g]
@@ -93,7 +93,7 @@ theorem exists_fin_packet_family_curvatureScale
 
 end Inner
 
-theorem closedThreeManifold_fin_packet_family
+theorem closedThreeManifold_fin_subcover
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)
     (hneg : ¬ SectionalBoundedBelow g 0) (S : Set M.Carrier)
@@ -119,7 +119,7 @@ theorem closedThreeManifold_fin_packet_family
       (curvatureRadius g p).toReal / 75 := by ring
   have h3 (p : M.Carrier) : 1 * (1 / 100 * (curvatureRadius g p).toReal) =
       (curvatureRadius g p).toReal / 100 := by ring
-  have h := exists_fin_packet_family_curvatureScale g hfin S
+  have h := exists_fin_subcover_curvatureScale g hfin S
     (c := 1 / 100) (a := 1 / 3) (C := 1) (by norm_num) (by norm_num) zero_le_one
     (by norm_num) (by norm_num) center plateau domain (by
       intro p hp

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
 import DifferentialGeometry.Topology.Embedding.InverseLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.S7Embed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
 import DifferentialGeometry.Geometry.Metric.CkCloseness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 import DifferentialGeometry.Topology.Embedding.Diffeomorph

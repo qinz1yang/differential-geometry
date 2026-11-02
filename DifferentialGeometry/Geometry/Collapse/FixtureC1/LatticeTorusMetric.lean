@@ -50,11 +50,11 @@ theorem torMetric_localPull (Λ : TorusPeriods) :
       euclideanMetric (E := E3) :=
   (exists_torMetric Λ).exists.choose_spec
 
-@[reducible] def torMS (Λ : TorusPeriods) : MetricSpace (Tor Λ) :=
+@[reducible] def torusMetricSpace (Λ : TorusPeriods) : MetricSpace (Tor Λ) :=
   inducedMetricSpace (torMetric Λ)
 
-theorem torMS_hmetric (Λ : TorusPeriods) :
-    letI := torMS Λ
+theorem torusMetricSpace_riemannianEDist_eq_dist (Λ : TorusPeriods) :
+    letI := torusMetricSpace Λ
     ∀ a b : Tor Λ,
       riemannianEDistOf (torMetric Λ) a b = ENNReal.ofReal (dist a b) :=
   inducedMetricSpace_hmetric (torMetric Λ)

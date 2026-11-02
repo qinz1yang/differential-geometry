@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem buffer_lt_of_bcp04a {d ρ n C : ℝ} (hd : 5 < d) (hρ : 0 < ρ)
+theorem buffer_lt_of_distance_ratio {d ρ n C : ℝ} (hd : 5 < d) (hρ : 0 < ρ)
     (hn : 24 * C ≤ n) (hbcp : n * d / (d + 3) < d / ρ) : 3 * C * ρ + 4 < d := by
   have hd0 : 0 < d := by linarith
   have hd3 : 0 < d + 3 := by linarith
@@ -42,7 +42,7 @@ theorem ofReal_buffer_lt_distanceToBoundary (ρ : W.Carrier → ℝ) (hρ : ∀ 
     (ENNReal.ofReal_lt_iff_lt_toReal (by norm_num) htop).mp hp
   rw [← ENNReal.ofReal_toReal htop]
   exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by nlinarith [hρ p])).mpr
-    (buffer_lt_of_bcp04a hd (hρ p) hn h)
+    (buffer_lt_of_distance_ratio hd (hρ p) hn h)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

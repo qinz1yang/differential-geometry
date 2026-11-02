@@ -15,12 +15,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps epsc t : ℝ} {p y : M} {U : Set M}
 
 theorem SpatialNeck.exists_cap_filling_or_containment_of_sphere_subset
-    {g : SmoothRiemannianMetric I3 M} (nk : SpatialNeck g eps p)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} (nk : SpatialNeck g eps p)
     {level : ℝ} (hlevel : |level| ≤ 4) (cap : CapCore U)
     (hinside : range (fun z : Sphere 2 => nk.map (z, level)) ⊆ interior U)
     {W R : Set M} (hW : closure (interior W) = W)

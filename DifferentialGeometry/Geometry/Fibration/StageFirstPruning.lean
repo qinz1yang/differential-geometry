@@ -76,13 +76,13 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-def firstKeepTags (r : ℝ) : Finset (CGPTag L Z) :=
-  Finset.univ.filter fun t => ∀ a : CGPMarkerIndex L, cgpMarkerTag L Z a = t →
+def firstKeepTags (r : ℝ) : Finset (GlobalBlockIndex L Z) :=
+  Finset.univ.filter fun t => ∀ a : RetainedMarkerIndex L, cgpMarkerTag L Z a = t →
     r / 2 < ρ (cgpMarkerCentre L a)
 
 open Classical in
 theorem firstKeep_own (j : L.circle.finite_centres.toFinset) :
-    (.inl j : CGPTag L Z) ∈ firstKeepTags L Z (ρ j.1) := by
+    (.inl j : GlobalBlockIndex L Z) ∈ firstKeepTags L Z (ρ j.1) := by
   rw [firstKeepTags, Finset.mem_filter]
   refine ⟨Finset.mem_univ _, fun a ha => ?_⟩
   have hr := hρ j.1
@@ -95,15 +95,15 @@ theorem firstKeep_own (j : L.circle.finite_centres.toFinset) :
   · exact absurd ha (by simp [cgpMarkerTag])
 
 open Classical in
-theorem firstKeep_marker {r : ℝ} (a : CGPMarkerIndex L)
+theorem firstKeep_marker {r : ℝ} (a : RetainedMarkerIndex L)
     (ha : ρ (cgpMarkerCentre L a) ≤ r / 2) : cgpMarkerTag L Z a ∉ firstKeepTags L Z r := by
   rw [firstKeepTags, Finset.mem_filter]
   rintro ⟨-, h⟩
   exact absurd (h a rfl) (not_lt.mpr ha)
 
 open Classical in
-theorem firstPrune_marker {r : ℝ} (a : CGPMarkerIndex L)
-    (ha : ρ (cgpMarkerCentre L a) ≤ r / 2) (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
+theorem firstPrune_marker {r : ℝ} (a : RetainedMarkerIndex L)
+    (ha : ρ (cgpMarkerCentre L a) ≤ r / 2) (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
     blockMarkerCLM (cgpMarkerTag L Z a) (blockRestrict (firstKeepTags L Z r) y) = 0 := by
   rw [blockMarkerCLM_apply, blockRestrict_apply, ite_eq_right (firstKeep_marker L Z a ha)]
   rfl
@@ -155,26 +155,26 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_GAF5p
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_GAF5p
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_GAF5p
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem pruned
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4)
     {eg : ℝ}
     (hTCP : ∀ i (hi : i ∈ P.circle.centres),
-      ∃ Φ : ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+      ∃ Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         ContDiff ℝ ∞ Φ ∧
         (∀ j : P.circle.finite_centres.toFinset, j.1 = i → ∀ a,
           Φ a (.inl j) = WithLp.toLp 2 (a, 1)) ∧
@@ -188,7 +188,7 @@ theorem pruned
                   (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
               eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) :
     ∀ i (hi : i ∈ P.circle.centres),
-      ∃ Φ : ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+      ∃ Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         ContDiff ℝ ∞ Φ ∧
         (∀ j : P.circle.finite_centres.toFinset, j.1 = i → ∀ a,
           Φ a (.inl j) = WithLp.toLp 2 (a, 1)) ∧
@@ -201,7 +201,7 @@ theorem pruned
                 fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi x)
                   (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
               eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) ∧
-        ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+        ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
           ρ (cgpMarkerCentre P.toLocalChartFamily a) ≤ ρ i / 2 → ∀ u v,
           blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) (fderiv ℝ Φ u v) = 0 := by
   classical
@@ -210,7 +210,7 @@ theorem pruned
   have hsm : ContDiff ℝ ∞ Φ := hΦ.1
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
   have hd : Differentiable ℝ Φ := hsm.differentiable (by simp)
-  let Kp := blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+  let Kp := blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
     (firstKeepTags P.toLocalChartFamily P.zero (ρ i))
   have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) :=
     fun u => (Kp.hasFDerivAt.comp u (hd u).hasFDerivAt).fderiv
@@ -218,7 +218,7 @@ theorem pruned
     fun a => clm_comp_bounds Kp (norm_blockRestrict_le _) hsm2 (fun y => (hΦ.2.2.1 y).1)
       (fun y => (hΦ.2.2.1 y).2) a, fun x hx hx8 => ⟨?_, fun w => ?_⟩, fun a ha u v => ?_⟩
   · change blockRestrict (firstKeepTags P.toLocalChartFamily P.zero (ρ i)) (Φ a) (.inl j) = _
-    have hk : (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈
+    have hk : (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈
         firstKeepTags P.toLocalChartFamily P.zero (ρ i) := by
       rw [← hj]
       exact firstKeep_own P.toLocalChartFamily P.zero j

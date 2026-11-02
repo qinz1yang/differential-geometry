@@ -21,7 +21,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hsliceR_lateHI_core_localG
+theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_finalSlab
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -463,7 +463,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_localG
       (Fin.le_def.mpr (Fin.le_def.mp hf)) (Fin.lt_def.mpr i.isLt) z hz
       ((K n).backwardPointTraceOfPrefix j'.castSucc Btr) v' hv' hBv' hg hR⟩
 
-theorem ObservedHistory.hbcadC_lateHI_of_slice_data_cond_localG
+theorem ObservedHistory.boundedCurvatureAtDistance_of_lateHamiltonIvey_sliceData_finalSlab
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -734,7 +734,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_cond_localG
   refine hB K σ y R hRpos hR1 ?_
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
-    Topology.ObservedHistory.hsliceR_lateHI_core_localG hεle hκ hphi hCg hη₃ hLc hG recordsF
+    Topology.ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_finalSlab hεle hκ hphi hCg hη₃ hLc hG recordsF
       hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos hRn1
       hT₀
       Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV A Dd hA hDd

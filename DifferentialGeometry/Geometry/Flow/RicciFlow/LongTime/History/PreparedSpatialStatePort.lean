@@ -54,23 +54,23 @@ structure ClosedBirthPreparedClass (pBase : CutoffParameters) (C : ClosedBirthCo
           C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y,
           W.capTubeHasNeckChart C.epsilon
   epsilon_strong : C.epsilon ≤ εStrong.{u}
-  (C1strong C2strong qStrong : ℝ)
-  C1strong_ge_one : 1 ≤ C1strong
-  C2strong_ge_one : 1 ≤ C2strong
-  C1strong_le : C1strong ≤ strongC1.{u} C.epsilon C.C1
-  C2strong_le : C2strong ≤ strongC2.{u} C.epsilon C.C2 C.Cgrad
+  (eventSlabRadiusCoefficient eventSlabScalarComparison qStrong : ℝ)
+  eventSlabRadiusCoefficient_ge_one : 1 ≤ eventSlabRadiusCoefficient
+  eventSlabScalarComparison_ge_one : 1 ≤ eventSlabScalarComparison
+  eventSlabRadiusCoefficient_le : eventSlabRadiusCoefficient ≤ strongC1.{u} C.epsilon C.C1
+  eventSlabScalarComparison_le : eventSlabScalarComparison ≤ strongC2.{u} C.epsilon C.C2 C.Cgrad
   qs_le_qStrong : qs ≤ qStrong
   strongControl : ∀ (V : RetainedCoreHistory.{u}) (_IV : InitialIdentification P g V.toHistory)
     (pV : CutoffParameters)
     (records : ∀ i : Fin V.eventCount, GeometricCutoffRecord V.toHistory i pV),
     V.horizon ≤ B → V.IsCanonicalCutoffRecordFamily parameters deltaBound radiusBound records →
     RecordHypFar (5 / 4) V records →
-    V.EventSlabsStronglyCanonicalFull C.epsilon C.epsilon C1strong C2strong qStrong
+    V.EventSlabsStronglyCanonicalFull C.epsilon C.epsilon eventSlabRadiusCoefficient eventSlabScalarComparison qStrong
       (Fin.last V.eventCount) ∧
     ∀ hfinal : V.time (Fin.last V.eventCount) < V.horizon,
       V.StronglyCanonicalBeforeFull (Fin.last V.eventCount)
         ((V.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl)
-        C.epsilon C.epsilon C1strong C2strong qStrong V.horizon
+        C.epsilon C.epsilon eventSlabRadiusCoefficient eventSlabScalarComparison qStrong V.horizon
 
 structure PreparedSpatialState (pBase : CutoffParameters) (C : ClosedBirthConstants)
     (P : OrientedThreeStage.{u}) (g : P.Metric) (E B : ℝ) where
@@ -125,11 +125,11 @@ structure PreparedSpatialState (pBase : CutoffParameters) (C : ClosedBirthConsta
         (history.toHistory.stageMetric (history.toHistory.activeStage t) t)
         C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
         W.capTubeHasNeckChart C.epsilon
-  (C1S C2S : ℝ)
-  C1S_ge_one : 1 ≤ C1S
-  C2S_ge_one : 1 ≤ C2S
-  C1S_le : C1S ≤ strongC1.{u} C.epsilon C.C1
-  C2S_le : C2S ≤ strongC2.{u} C.epsilon C.C2 C.Cgrad
+  (spatialRadiusCoefficient spatialScalarComparison : ℝ)
+  spatialRadiusCoefficient_ge_one : 1 ≤ spatialRadiusCoefficient
+  spatialScalarComparison_ge_one : 1 ≤ spatialScalarComparison
+  spatialRadiusCoefficient_le : spatialRadiusCoefficient ≤ strongC1.{u} C.epsilon C.C1
+  spatialScalarComparison_le : spatialScalarComparison ≤ strongC2.{u} C.epsilon C.C2 C.Cgrad
   strong_threshold_le : prepared.qStrong ≤ (radius ^ 2)⁻¹
   strong : ∀ t : Icc (0 : ℝ) history.toHistory.horizon, (t : ℝ) < E →
     history.time (history.toHistory.activeStage t) < (t : ℝ) →
@@ -138,7 +138,7 @@ structure PreparedSpatialState (pBase : CutoffParameters) (C : ClosedBirthConsta
         (history.toHistory.stageMetric (history.toHistory.activeStage t) t) x →
       ∃ W : SpatialCanonicalWitness
           (history.toHistory.stageMetric (history.toHistory.activeStage t) t)
-          C.epsilon C1S C2S x,
+          C.epsilon spatialRadiusCoefficient spatialScalarComparison x,
         W.capTubeHasNeckChart C.epsilon ∧
         ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
           ∃ (s' : ℝ) (G : (history.stage (history.toHistory.activeStage t)).IncomingSlab

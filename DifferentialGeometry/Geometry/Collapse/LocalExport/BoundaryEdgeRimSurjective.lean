@@ -60,18 +60,18 @@ theorem inner_dval (q : W.pieceInterior ⊤)
     (fun x hx => S.completion.inner_eq_on_agree x (S.completion.far_subset_agree hx)) q hD u u
 
 def heightFun :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
   (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).comp
-    (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl S.edgeTag))
 
 theorem heightFun_apply
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.heightFun z = S.heightCoord z :=
   rfl
 
 theorem abs_heightFun_le
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     |S.heightFun z| ≤ ‖z‖ :=
   DifferentialGeometry.Geometry.Collapse.abs_proj_blockVector_le (Sum.inl S.edgeTag) z
 
@@ -182,7 +182,7 @@ theorem abs_rho_sub_le_of_dist_lt (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hV : 0 ≤
   let _ := S.completion.complete
   have hΔ : 0 < Δ := by linarith
   have htr := (S.transport_spec.2.1 j hj).2
-  have hK0 := consumerConstant_ge hΔ hV hβ1 hb
+  have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hrj := S.rho_pos j
   have hqK : q ∈ ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * S.rho j) := by
     rw [mem_ball]
@@ -228,9 +228,9 @@ variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM)
 
 theorem edgeRatio_stageProj_one (j : S.EdgeIdx)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.edgeRatio j ((actualSlots S).stageProj 1 x) = S.edgeRatio j x := by
-  have hmem : (Sum.inl (.inr (.inr (.inl j))) : S.IntTag ⊕ Fin S.packet.cusp.count) ∈
+  have hmem : (Sum.inl (.inr (.inr (.inl j))) : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∈
       (actualSlots S).stageTagsAug 1 := by
     unfold BoundaryInteriorSlots.stageTagsAug
     rw [Finset.mem_disjSum]
@@ -244,13 +244,13 @@ theorem edgeRatio_stageProj_one (j : S.EdgeIdx)
 
 end BoundarySupply
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem abs_dheight_sub_dsmoothing (hΔ : 0 < Δ) {Hd : ℝ}
@@ -263,7 +263,7 @@ theorem abs_dheight_sub_dsmoothing (hΔ : 0 < Δ) {Hd : ℝ}
         mvfderiv (𝓡 3) S.edgeSmoothing q u| ≤
       Hd * Real.sqrt (S.completion.metric.inner q u u) := by
   have hE : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) C.toChain.E q.val :=
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) C.toChain.E q.val :=
     ((C.stage_smooth 3) _).mdifferentiableAt (by simp)
   have hF := C.mdifferentiableAt_boundaryOriginalMap q.val
   have hev : (fun z : W.pieceInterior ⊤ => S.heightFun (S.boundaryOriginalMap z.val)) =ᶠ[𝓝 q]
@@ -291,7 +291,7 @@ theorem abs_dedge_sub_deta (hΔ : 0 < Δ) {Hd : ℝ}
         mvfderiv (𝓡 3) (S.edgeEta j.1) q u| ≤
       (S.rho j.1)⁻¹ * (Hd * Real.sqrt (S.completion.metric.inner q u u)) := by
   have hE : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) C.toChain.E q.val :=
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) C.toChain.E q.val :=
     ((C.stage_smooth 3) _).mdifferentiableAt (by simp)
   have hF := C.mdifferentiableAt_boundaryOriginalMap q.val
   have hev : (fun z : W.pieceInterior ⊤ =>
@@ -333,9 +333,9 @@ theorem rim_region (hc : c 2 < 1 / 100000)
     have h1 := (abs_le.mp h).1
     rw [lt_div_iff₀ hrj]
     nlinarith [mul_pos hΔ0 hrj, mul_nonneg hΛ (mul_pos hΔ0 hrj).le]
-  have hs := (C.scale_edp01.2 q.val).2.1
+  have hs := (C.scaleBlend_bounds.2 q.val).2.1
   have hκ : 0 ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ :=
-    mul_nonneg (by linarith [C.scale_edp01.1]) hΛ
+    mul_nonneg (by linarith [C.scaleBlend_bounds.1]) hΛ
   have hAF := C.stage_error_lt 2 q.val
   have hAerr : |C.toChain.height q.val - S.heightCoord (S.boundaryOriginalMap q.val)| <
       c 2 * S.rho q.val := by
@@ -360,7 +360,7 @@ include C in
 theorem mdifferentiableAt_height (q : W.pieceInterior ⊤) :
     MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) (fun z : W.pieceInterior ⊤ => C.toChain.height z.val) q := by
   have hE : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) C.toChain.E q.val :=
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) C.toChain.E q.val :=
     ((C.stage_smooth 3) _).mdifferentiableAt (by simp)
   have h : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.height q.val :=
     S.heightFun.differentiableAt.mdifferentiableAt.comp q.val hE
@@ -369,7 +369,7 @@ theorem mdifferentiableAt_height (q : W.pieceInterior ⊤) :
 include C in
 theorem mdifferentiableAt_scale (q : W.pieceInterior ⊤) :
     MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) (fun z : W.pieceInterior ⊤ => C.toChain.scale z.val) q :=
-  ((C.scale_edp01.2 q.val).1).comp q (mdifferentiableAt_val W q)
+  ((C.scaleBlend_bounds.2 q.val).1).comp q (mdifferentiableAt_val W q)
 
 omit C in
 theorem mdifferentiableAt_rho (q : W.pieceInterior ⊤) :
@@ -395,8 +395,8 @@ theorem abs_dscale_le (q : W.pieceInterior ⊤) (u : TangentSpace (𝓡 3) q) :
       100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ *
         Real.sqrt (g.inner q.val (mfderiv (𝓡 3) W.model Subtype.val q u)
           (mfderiv (𝓡 3) W.model Subtype.val q u)) := by
-  rw [mvfderiv_comp_val W C.toChain.scale q (C.scale_edp01.2 q.val).1 u]
-  exact (C.scale_edp01.2 q.val).2.2.1 _
+  rw [mvfderiv_comp_val W C.toChain.scale q (C.scaleBlend_bounds.2 q.val).1 u]
+  exact (C.scaleBlend_bounds.2 q.val).2.2.1 _
 
 omit C in
 theorem abs_drho_le (hΛ : 0 ≤ Λ) (q : W.pieceInterior ⊤) (u : TangentSpace (𝓡 3) q) :
@@ -430,9 +430,9 @@ theorem rim_surjective_wdeg (hc : c 2 < 1 / 100000)
   have hrj := S.rho_pos j.1
   have hρq := S.rho_pos q.val
   have hκ : 0 ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ :=
-    mul_nonneg (by linarith only [C.scale_edp01.1]) hΛ
+    mul_nonneg (by linarith only [C.scaleBlend_bounds.1]) hΛ
   have hΛκ : Λ ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ := by
-    have := mul_le_mul_of_nonneg_right (C.scale_edp01.1) hΛ
+    have := mul_le_mul_of_nonneg_right (C.scaleBlend_bounds.1) hΛ
     linarith only [this, hΛ]
   have hηle : |S.edgeEta j.1 q| ≤ 10 * Δ := by linarith only [hη, hΔ0]
   have h1' : Δ / 10 ≤ S.edgeHeightRaw q := by linarith only [h39, hΔ0]
@@ -444,7 +444,7 @@ theorem rim_surjective_wdeg (hc : c 2 < 1 / 100000)
       Real.sqrt (g.inner q.val (mfderiv (𝓡 3) W.model Subtype.val q u)
         (mfderiv (𝓡 3) W.model Subtype.val q u)) = S.rho j.1 := fun u hu =>
     (congrArg Real.sqrt (S.inner_dval q hD4 u)).trans (hsph u hu)
-  have hs := (C.scale_edp01.2 q.val).2.1
+  have hs := (C.scaleBlend_bounds.2 q.val).2.1
   have hS : |C.toChain.scale q.val / S.rho j.1 - S.rho q.val / S.rho j.1| ≤
       100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * (S.rho q.val / S.rho j.1) := by
     rw [← sub_div, abs_div, abs_of_pos hrj, ← mul_div_assoc]
@@ -514,13 +514,13 @@ theorem rim_surjective (hc : c 2 < 1 / 100000)
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta j.1 q| < 401 / 100 * Δ) (ht : S.edgeHeightRaw q < 401 / 100 * Δ)
     (hT : C.toChain.heightRatio q.val = 4 * Δ) :
-    ∃ ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ,
+    ∃ ℓ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ,
       Function.Surjective (fun v : TangentSpace W.model q.val =>
         (mvfderiv W.model (fun z => ℓ (C.toChain.stageMap 1 z)) q.val v,
           mvfderiv W.model C.toChain.heightRatio q.val v)) := by
   refine ⟨S.edgeRatio j, ?_⟩
   have hE : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) C.toChain.E q.val :=
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) C.toChain.E q.val :=
     ((C.stage_smooth 3) _).mdifferentiableAt (by simp)
   have hTd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio q.val :=
     (C.heightRatio_contMDiff q.val).mdifferentiableAt (by simp)
@@ -541,6 +541,6 @@ theorem rim_surjective (hc : c 2 < 1 / 100000)
   rw [← e1, ← e2]
   exact hu
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

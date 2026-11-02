@@ -15,17 +15,17 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 
-variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold I3 ∞ Z]
+variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold ThreeSpaceModel ∞ Z]
 
 theorem ProjectivePresentation.not_simplyConnectedSpace_ball_complement
     (pr : ProjectivePresentation Z)
-    (ball : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
+    (ball : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
     (hball : Metric.closedBall (0 : ThreeSpace) 2 ⊆ ball.source) :
     ¬ SimplyConnectedSpace ((ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ : Set Z) := by
   intro h
   obtain ⟨d, _⟩ := pr.exists_realProjectiveThree_diffeomorph
   let _ : T2Space Z := d.toHomeomorph.t2Space
-  let c : BallChart 3 I3 Z := ⟨ball, hball⟩
+  let c : BallChart 3 ThreeSpaceModel Z := ⟨ball, hball⟩
   let _ : SimplyConnectedSpace Z := c.simplyConnectedSpace_iff_punctured.mpr h
   let _ : SimplyConnectedSpace RealProjectiveThreeSpace :=
     d.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace
@@ -34,10 +34,10 @@ theorem ProjectivePresentation.not_simplyConnectedSpace_ball_complement
     (n := 3) (by decide) inferInstance
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
-  [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 theorem exists_ball_of_simplyConnected_capCore [SimplyConnectedSpace M] {K : Set M} (cap : CapCore K) :
-    ∃ F : PartialDiffeomorph I3 I3 ThreeSpace M ∞,
+    ∃ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source ∧
       F '' Metric.closedBall (0 : ThreeSpace) 1 = K := by
   cases cap with
@@ -53,7 +53,7 @@ theorem exists_ball_of_simplyConnected_capCore [SimplyConnectedSpace M] {K : Set
 theorem CapCore.exists_ball_of_componentwiseSimplyConnected
     (hsc : ∀ x : M, SimplyConnectedSpace (connectedComponent x))
     {K : Set M} (cap : CapCore K) :
-    ∃ F : PartialDiffeomorph I3 I3 ThreeSpace M ∞,
+    ∃ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source ∧
       F '' Metric.closedBall (0 : ThreeSpace) 1 = K := by
   let : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace ThreeSpace M
@@ -64,7 +64,7 @@ theorem CapCore.exists_ball_of_componentwiseSimplyConnected
     cap.isConnected_carrier.isPreconnected.subset_connectedComponent hx
   obtain ⟨capU⟩ := cap.nonempty_preimage_open U hKU
   obtain ⟨F, hF, hFK⟩ := exists_ball_of_simplyConnected_capCore capU
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U
     ⟨⟨x, hKU hx⟩⟩
   refine ⟨F.trans inc, (fun z hz => ⟨hF hz, mem_univ _⟩), ?_⟩
   change (inc ∘ F) '' Metric.closedBall (0 : ThreeSpace) 1 = K

@@ -27,31 +27,31 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_GAF7z
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_GAF7z
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_GAF7z
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem gafMarker_data
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) :
-    (∀ (a : CGPMarkerIndex P.toLocalChartFamily) p, 0 ≤ cgpMarkerCutoff P.toLocalChartFamily a p) ∧
-      (∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
-        blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p, 0 ≤ cgpMarkerCutoff P.toLocalChartFamily a p) ∧
+      (∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
+        blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a)
           (cgpGlobalMap P.toLocalChartFamily P.zero p) =
           ρ (cgpMarkerCentre P.toLocalChartFamily a) * cgpMarkerCutoff P.toLocalChartFamily a p) ∧
-      ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p, 0 < cgpMarkerCutoff P.toLocalChartFamily a p →
+      ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p, 0 < cgpMarkerCutoff P.toLocalChartFamily a p →
         3 / 4 * ρ (cgpMarkerCentre P.toLocalChartFamily a) ≤ ρ p ∧
           ρ p ≤ 5 / 4 * ρ (cgpMarkerCentre P.toLocalChartFamily a) := by
   have hΔ0 : 0 < Δ := by linarith
@@ -65,39 +65,39 @@ theorem gafMarker_data
   constructor <;> linarith [h.1, h.2]
 
 theorem stageOne_zeroMarker
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
-    (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
         (sel x) = x)
-    (Pst : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (Pst : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hPstQ : ∀ z, Pst z ∈ gafStageQ P.toLocalChartFamily P.zero 0) {sg : ℝ} (hsg : 0 < sg)
     (hnear : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg * ρ (sel x)), ∀ q,
       (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
           (cgpGlobalMap P.toLocalChartFamily P.zero q) = x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
         blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) (Pst z) = 0)
     {c : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ 1 / 512)
     (hcum : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) Pst
-        (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+        (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero q) -
         cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ c * ρ q) :
-    (∀ q (a : CGPMarkerIndex P.toLocalChartFamily),
+    (∀ q (a : RetainedMarkerIndex P.toLocalChartFamily),
       ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) Pst
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero q)) = 0) ∧
-    ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+    ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p)
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) Pst
-          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
             (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p)),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
@@ -105,13 +105,13 @@ theorem stageOne_zeroMarker
   have hin := gafStage_marker_inputs P hΔ hΛ hLΛ 0 sel hsel
   have hloc0 := stageOne_loc P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
   have key := stage_markers_one
-    (fun a => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (fun a => blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero a))
     (fun _ => norm_blockMarkerCLM_le _) (fun a => ρ (cgpMarkerCentre P.toLocalChartFamily a))
     (fun _ => hρ _) ρ (cgpMarkerCutoff P.toLocalChartFamily) hdat.1
     (cgpGlobalMap P.toLocalChartFamily P.zero) hdat.2.1 hdat.2.2
     (gafStageQ P.toLocalChartFamily P.zero 0) Pst hPstQ
-    (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+    (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
       (gafCircleMarker P)) hin.1 (gafCloud P.toLocalChartFamily P.zero 0) sel hin.2.1
     hin.2.2.1 hin.2.2.2 hsg (fun q hq => hloc0 q (subset_tsupport _
       (Function.mem_support.mpr (by convert hq using 2)))) hnear hc0 hc
@@ -120,10 +120,10 @@ theorem stageOne_zeroMarker
   · convert key.1 q a ha using 2
   · convert key.2 a p hp z hz using 2
 
-theorem familyZM
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-    (hZM : ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
+theorem edge_slim_marker_bound_of_cutoff_eq_zero
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (hZM : ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
       cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) (f p)| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32) :

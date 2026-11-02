@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderSaturated
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVertical
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongCertificateHeadOBDg
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCertificate
 
 set_option autoImplicit false
 
@@ -36,12 +36,12 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
-variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem pieces {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     (Kc : CompactSlimChoice Bs) (er : RelativeEdgeRestriction Kc)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hγ34 : γ ≤ 3 / 4) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) :
@@ -62,7 +62,7 @@ theorem rim3 {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hθ : θ < 1 / 100) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hγ34 : γ ≤ 3 / 4)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) :
-    ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆
@@ -76,6 +76,6 @@ theorem rim3 {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     Kc.remainder_saturated WF Z
       (Kc.remainder_subset_source Z hΔ hΛ hμ hσc hσs hσs1 hγ34 hLΛ)⟩
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

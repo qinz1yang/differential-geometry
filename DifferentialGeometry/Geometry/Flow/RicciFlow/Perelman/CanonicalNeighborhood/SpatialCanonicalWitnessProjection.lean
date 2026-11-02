@@ -15,8 +15,8 @@ open scoped ContDiff
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {eps C C1 C2 alpha t : ℝ} {x : M} {U : Set M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps C C1 C2 alpha t : ℝ} {x : M} {U : Set M}
 
 def OrderedNeckChain.toSpatial (c : OrderedNeckChain S eps t U) :
     SpatialOrderedNeckChain (S.base.metric t) eps U where

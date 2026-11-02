@@ -24,8 +24,8 @@ theorem exists_windowed_spatial_neck_transfer_threshold_of_strongNeck
     (hC1 : 0 ≤ C1) (hC2 : 1 ≤ C2) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (delta kappa eps : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta₀ →

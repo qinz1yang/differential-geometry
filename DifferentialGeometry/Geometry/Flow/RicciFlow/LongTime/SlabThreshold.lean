@@ -67,7 +67,7 @@ theorem hsepLoc_of_hsep {pBase : CutoffParameters} {C : ClosedBirthConstants}
     ∀ n, qcanSup S ((Ho n).time (Fin.last (Ho n).eventCount)) < x n :=
   fun n => (qcanSup_time_last_le S (Ho n)).trans_lt (hsep n)
 
-theorem hJ9J10_of_slabLocal {pBase : CutoffParameters}
+theorem eventSlabsDerivative_and_scalarScaleSeparation_at_lastEvent {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
@@ -98,7 +98,7 @@ theorem hJ9J10_of_slabLocal {pBase : CutoffParameters}
       qcanSup S (F.tower.history (ind n)).horizon) :=
   ⟨fun n => eventSlabsDerivative_qcanSup_upto S εcut Dcut mcut W hshift hoffset F hTower
       (ind n) (Fin.last _),
-    (hJ10_iff_origSep (fun n => F.tower.history (ind n)) hc σ y R hRdef).2 hsepLoc,
+    (rescaled_scalar_lt_iff_original_scalar_lt (fun n => F.tower.history (ind n)) hc σ y R hRdef).2 hsepLoc,
     fun n => qcanSup_time_last_le S (F.tower.history (ind n))⟩
 
 theorem exists_Qs_slabLocal {pBase : CutoffParameters}

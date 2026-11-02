@@ -434,7 +434,7 @@ lemma covDerivConnectionDifference_expand (g₁ g₀ : SmoothRiemannianMetric I 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma covDerivConnectionDifference_symm23 (g₁ g₀ : SmoothRiemannianMetric I M)
+lemma covDerivConnectionDifference_symm_second_third (g₁ g₀ : SmoothRiemannianMetric I M)
     (Xf Yf Zf : Cₛ^(⊤ : ℕ∞)⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     covDerivConnectionDifference (I := I) g₀ g₁ (fun y => Xf y) (fun y => Zf y) (fun y => Yf y) x =
       covDerivConnectionDifference (I := I) g₀ g₁ (fun y => Xf y) (fun y => Yf y) (fun y => Zf y) x := by
@@ -746,7 +746,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma connContr21_insert (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
+lemma connectionContraction_two_one_insert (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SBundle.Tensor0SSpace 3 I x) (u : Fin 4 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (connContrCLM (I := I) 2 1 x
@@ -794,7 +794,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma connContr11_insert (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
+lemma connectionContraction_one_one_insert (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SBundle.Tensor0SSpace 2 I x) (u : Fin 3 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (connContrCLM (I := I) 1 1 x
@@ -826,7 +826,7 @@ lemma connContr11_insert (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
     ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 1 : E)) ((u 2 : E)) : TangentSpace I x) : E)]
   rfl
 
-def rs13ContrVec (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
+def tensorRSContractFirstSlot (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
     (q : Fin 3 → E) : E :=
   ∑ i : Fin (Module.finrank ℝ E),
     ((Tensor0SBundle.TensorRSSpace.toModel B
@@ -835,11 +835,11 @@ def rs13ContrVec (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma connContr12_insert (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
+lemma connectionContraction_one_two_insert (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
     (D : Tensor0SBundle.Tensor0SSpace 2 I x) (u : Fin 4 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel (connContrCLM (I := I) 1 2 x B D) u =
       Tensor0SBundle.Tensor0SSpace.toModel D
-        ![rs13ContrVec (I := I) (M := M) x B ![u 1, u 2, u 3], u 0] := by
+        ![tensorRSContractFirstSlot (I := I) (M := M) x B ![u 1, u 2, u 3], u 0] := by
   classical
   rw [connContrCLM_toModel_apply (I := I) (M := M) 1 2 x B D u]
   have hterm : ∀ i : Fin (Module.finrank ℝ E),
@@ -868,9 +868,9 @@ lemma connContr12_insert (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma rs13ContrVec_covGrad_eq (g₁ g₀ : SmoothRiemannianMetric I M)
+lemma tensorRSContractFirstSlot_covGrad_eq (g₁ g₀ : SmoothRiemannianMetric I M)
     (Xf Yf Zf : Cₛ^(⊤ : ℕ∞)⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    rs13ContrVec (I := I) (M := M) x
+    tensorRSContractFirstSlot (I := I) (M := M) x
         (show Tensor0SBundle.TensorRSSpace 1 3 I x from
           (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
         ![((Xf x : TangentSpace I x) : E), ((Yf x : TangentSpace I x) : E),
@@ -941,7 +941,7 @@ lemma rs13ContrVec_covGrad_eq (g₁ g₀ : SmoothRiemannianMetric I M)
         ((Module.finBasis ℝ E).cDualBasis i))
         (fun _ : Fin 1 => zE) = ((Module.finBasis ℝ E).cDualBasis i) zE
     rw [Tensor0SBundle.model_covectorOfCLM_apply]
-  rw [rs13ContrVec]
+  rw [tensorRSContractFirstSlot]
   rw [Finset.sum_congr rfl (fun i _ => by rw [hcoeff i])]
   have hci : ∀ i : Fin (Module.finrank ℝ E),
       ((Module.finBasis ℝ E).cDualBasis i)
@@ -1111,35 +1111,35 @@ private lemma slotPerm2_10_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 2 I
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma connContr21_insert_apply (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
+lemma connectionContraction_two_one_insert_apply (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SBundle.Tensor0SSpace 3 I x) (p q r s : TangentSpace I x) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (connContrCLM (I := I) 2 1 x
           ((connectionDifferenceSection (I := I) g₁ g₀).toSection x) D) ![p, q, r, s] =
       Tensor0SBundle.Tensor0SSpace.toModel D
         ![RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x r s, p, q] :=
-  connContr21_insert (I := I) (M := M) g₁ g₀ x D ![p, q, r, s]
+  connectionContraction_two_one_insert (I := I) (M := M) g₁ g₀ x D ![p, q, r, s]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma connContr11_insert_apply (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
+lemma connectionContraction_one_one_insert_apply (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SBundle.Tensor0SSpace 2 I x) (p q r : TangentSpace I x) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (connContrCLM (I := I) 1 1 x
           ((connectionDifferenceSection (I := I) g₁ g₀).toSection x) D) ![p, q, r] =
       Tensor0SBundle.Tensor0SSpace.toModel D
         ![RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q r, p] :=
-  connContr11_insert (I := I) (M := M) g₁ g₀ x D ![p, q, r]
+  connectionContraction_one_one_insert (I := I) (M := M) g₁ g₀ x D ![p, q, r]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma connContr12_insert_apply (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
+lemma connectionContraction_one_two_insert_apply (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
     (D : Tensor0SBundle.Tensor0SSpace 2 I x) (p q r s : TangentSpace I x) :
     Tensor0SBundle.Tensor0SSpace.toModel (connContrCLM (I := I) 1 2 x B D) ![p, q, r, s] =
       Tensor0SBundle.Tensor0SSpace.toModel D
-        ![rs13ContrVec (I := I) (M := M) x B ![q, r, s], p] :=
-  connContr12_insert (I := I) (M := M) x B D ![p, q, r, s]
+        ![tensorRSContractFirstSlot (I := I) (M := M) x B ![q, r, s], p] :=
+  connectionContraction_one_two_insert (I := I) (M := M) x B D ![p, q, r, s]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1174,8 +1174,8 @@ private lemma order1CLM_toModel_eval (g₁ g₀ : SmoothRiemannianMetric I M) (x
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
   rw [slotPerm4_0312_toModel, slotPerm4_0213_toModel, slotPerm4_2301_toModel,
     slotPerm4_1302_toModel, slotPerm4_1203_toModel]
-  rw [connContr21_insert_apply, connContr21_insert_apply, connContr21_insert_apply,
-    connContr21_insert_apply, connContr21_insert_apply]
+  rw [connectionContraction_two_one_insert_apply, connectionContraction_two_one_insert_apply, connectionContraction_two_one_insert_apply,
+    connectionContraction_two_one_insert_apply, connectionContraction_two_one_insert_apply]
   rw [slotPerm3_102_toModel, slotPerm3_120_toModel, slotPerm3_102_toModel,
     slotPerm3_120_toModel]
 
@@ -1207,11 +1207,11 @@ private lemma order0CLM_toModel_eval (g₁ g₀ : SmoothRiemannianMetric I M) (x
             ![c, RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x b
               (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a d)])
       - Tensor0SBundle.Tensor0SSpace.toModel hT
-          ![rs13ContrVec (I := I) (M := M) x
+          ![tensorRSContractFirstSlot (I := I) (M := M) x
             ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
             ![a, b, c], d]
       - Tensor0SBundle.Tensor0SSpace.toModel hT
-          ![c, rs13ContrVec (I := I) (M := M) x
+          ![c, tensorRSContractFirstSlot (I := I) (M := M) x
             ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
             (![a, b, d])] := by
   rw [linearizedRicciConnectionDifferenceOrder0CLM]
@@ -1223,13 +1223,13 @@ private lemma order0CLM_toModel_eval (g₁ g₀ : SmoothRiemannianMetric I M) (x
   rw [slotPerm4_3201_toModel, slotPerm4_2301_toModel, slotPerm4_3102_toModel,
     slotPerm4_1302_toModel, slotPerm4_1203_toModel, slotPerm4_2103_toModel,
     slotPerm4_3012_toModel, slotPerm4_2013_toModel]
-  rw [connContr21_insert_apply, connContr21_insert_apply, connContr21_insert_apply,
-    connContr21_insert_apply, connContr21_insert_apply, connContr21_insert_apply]
-  rw [connContr12_insert_apply, connContr12_insert_apply]
+  rw [connectionContraction_two_one_insert_apply, connectionContraction_two_one_insert_apply, connectionContraction_two_one_insert_apply,
+    connectionContraction_two_one_insert_apply, connectionContraction_two_one_insert_apply, connectionContraction_two_one_insert_apply]
+  rw [connectionContraction_one_two_insert_apply, connectionContraction_one_two_insert_apply]
   rw [slotPerm3_102_toModel, slotPerm3_102_toModel, slotPerm3_120_toModel,
     slotPerm3_120_toModel]
-  rw [connContr11_insert_apply, connContr11_insert_apply, connContr11_insert_apply,
-    connContr11_insert_apply, connContr11_insert_apply, connContr11_insert_apply]
+  rw [connectionContraction_one_one_insert_apply, connectionContraction_one_one_insert_apply, connectionContraction_one_one_insert_apply,
+    connectionContraction_one_one_insert_apply, connectionContraction_one_one_insert_apply, connectionContraction_one_one_insert_apply]
   rw [slotPerm2_10_toModel, slotPerm2_10_toModel, slotPerm2_10_toModel]
   congr 1
   exact slotPerm2_10_toModel (I := I) (M := M) x hT _ _
@@ -1706,9 +1706,9 @@ private theorem kOneSec_deriv_eq_covariantJet_kernel (g₀ : SmoothRiemannianMet
   rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
     (RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
       (Af x) (Df x)) (Bf x)] at hL
-  rw [covDerivConnectionDifference_symm23 (I := I) (M := M)
+  rw [covDerivConnectionDifference_symm_second_third (I := I) (M := M)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Af Cf Bf x] at hexpC1
-  rw [covDerivConnectionDifference_symm23 (I := I) (M := M)
+  rw [covDerivConnectionDifference_symm_second_third (I := I) (M := M)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Af Df Bf x] at hexpC2
   have hscal : ∀ y : M,
       Tensor0SNabla.scalarFn I M
@@ -1862,9 +1862,9 @@ private theorem kOneSec_deriv_eq_covariantJet_kernel (g₀ : SmoothRiemannianMet
   have hE0 := order0CLM_toModel_eval (I := I) (M := M)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
     (symmVelocityDiffSec (I := I) (M := M) g₀ T T' x) (Af x) (Bf x) (Cf x) (Df x)
-  rw [rs13ContrVec_covGrad_eq (I := I) (M := M)
+  rw [tensorRSContractFirstSlot_covGrad_eq (I := I) (M := M)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Af Bf Cf x,
-    rs13ContrVec_covGrad_eq (I := I) (M := M)
+    tensorRSContractFirstSlot_covGrad_eq (I := I) (M := M)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Af Bf Df x] at hE0
   linear_combination (norm := abel) hL - hR + hExt + hexpC1 + hexpC2 - hE1 - hE0
 

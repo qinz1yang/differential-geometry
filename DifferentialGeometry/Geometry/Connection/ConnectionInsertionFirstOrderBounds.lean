@@ -400,7 +400,7 @@ theorem insert_h1
       ‖iteratedCovGrad (I := I) g₀ 0 3 i KD‖ ^ 2) ≤ (BK R) ^ 2 := by
     simpa only [KD] using hk g₁ P htie R hR hP
   have hT_pure : T =
-      lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1 := by
+      lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1 := by
     rfl
   have hVD : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 1 i VD‖ ^ 2) ≤ (BV R) ^ 2 := by

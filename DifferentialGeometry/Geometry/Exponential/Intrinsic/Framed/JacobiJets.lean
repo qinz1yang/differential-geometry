@@ -714,7 +714,7 @@ theorem intrinsicLaunchJet_time0
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem intrinsicLaunchDJ_time0
+theorem intrinsic_varSnd_initial_covariant_derivative
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -801,7 +801,7 @@ theorem intrinsicLaunchJ_zero
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem intrinsicLaunchDA_zero
+theorem intrinsic_varFst_covariant_derivative_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -838,7 +838,7 @@ theorem intrinsicLaunchDA_zero
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem intrinsicLaunchDJ_zero
+theorem intrinsic_varSnd_covariant_derivative_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -1060,7 +1060,7 @@ theorem intrinsicLaunch_dmix0
     exact intrinsicGeodesic_zero (I := I) g hEnorm p _
   have hA0 : ∀ᶠ r in 𝓝 (0 : Real), (A r : E) = b := by
     filter_upwards with r
-    exact intrinsicLaunchDJ_time0 (I := I) g hEnorm p u a b r
+    exact intrinsic_varSnd_initial_covariant_derivative (I := I) g hEnorm p u a b r
   have hleftCongr :=
     covDerivAlong_congr_curve (I := I) g A
       (fun _ : Real => (show TangentSpace I p from b)) hf0 hA0

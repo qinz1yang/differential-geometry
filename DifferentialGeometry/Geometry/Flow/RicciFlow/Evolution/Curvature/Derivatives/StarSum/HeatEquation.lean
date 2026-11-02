@@ -25,7 +25,7 @@ open DifferentialGeometry.Dim3Reaction in
 omit [I.Boundaryless] in
 omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
-theorem resStarBoundLF
+theorem residualStarSum_bound_of_localFrame
     [Module.Finite ℝ E]
     (S : SolutionOn (I := I) (M := M) D)
     (k : ℕ) (t : RealTimeInterval.RegularTime D)
@@ -102,7 +102,7 @@ theorem resStarBoundLF
               Real.sqrt (stNormSq (I := I) S (t : Real) j y (hframe.toBasisAt hy)) *
                 Real.sqrt (stNormSq (I := I) S (t : Real) (k - j) y (hframe.toBasisAt hy))) := by
   obtain ⟨T, hTcost, hcomp⟩ :=
-    resStarLFU (I := I) S k t frame hframe hu hdim horthU hbase baseDt chrDt hrm hchr hchrId
+    exists_residualStarSum_with_cost_of_localFrame (I := I) S k t frame hframe hu hdim horthU hbase baseDt chrDt hrm hchr hchrId
       hswap
   have hT := hTcost.mem
   have hC0 := hTcost.nonneg

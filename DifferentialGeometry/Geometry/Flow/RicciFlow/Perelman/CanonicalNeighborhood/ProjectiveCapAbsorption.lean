@@ -17,20 +17,20 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_ball_complement_chart_of_core_ball_complement_chart
     (cap : LocalCap S eps x t U)
     {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [T2Space Z] [CompactSpace Z]
-    (b : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (P : PartialDiffeomorph I3 I3 Z M ∞)
+    (b : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+    (P : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
     (hb : closedBall (0 : ThreeSpace) 1 ⊆ b.source)
     (hP : (b '' ball (0 : ThreeSpace) 1)ᶜ ⊆ P.source)
     (hcore : P '' (b '' ball (0 : ThreeSpace) 1)ᶜ = cap.core.carrier) :
-    ∃ (B : PartialDiffeomorph I3 I3 Z M ∞)
-      (F : ThreeSpace ≃ₘ⟮I3, I3⟯ ThreeSpace),
+    ∃ (B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
+      (F : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace),
       F '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1 ∧
       ((b ∘ F) '' ball (0 : ThreeSpace) (1 / 2))ᶜ ⊆ B.source ∧
       B '' ((b ∘ F) '' ball (0 : ThreeSpace) (1 / 2))ᶜ = U ∧
@@ -63,18 +63,18 @@ theorem LocalCap.exists_ball_complement_chart_of_core_ball_complement_chart
 theorem LocalCap.exists_projective_model_of_core_projective_chart
     (cap : LocalCap S eps x t U)
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
+    [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
     (pr : ProjectivePresentation Z)
-    (b : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (P : PartialDiffeomorph I3 I3 Z M ∞)
+    (b : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+    (P : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
     (hb : closedBall (0 : ThreeSpace) 1 ⊆ b.source)
     (hP : (b '' ball (0 : ThreeSpace) 1)ᶜ ⊆ P.source)
     (hcore : P '' (b '' ball (0 : ThreeSpace) 1)ᶜ = cap.core.carrier) :
-    ∃ (e : RealProjectiveThreeSpace ≃ₘ⟮I3, I3⟯ Z),
+    ∃ (e : RealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ Z),
       (∀ a : Sphere 3, e (realProjectiveSpaceQuotientMap a) = pr.quotient a) ∧
-      ∃ (b' : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-      (B : PartialDiffeomorph I3 I3 Z M ∞)
-      (F : ThreeSpace ≃ₘ⟮I3, I3⟯ ThreeSpace),
+      ∃ (b' : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+      (B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
+      (F : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace),
       (∀ z, b' z = b (F ((1 / 2 : ℝ) • z))) ∧
       F '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1 ∧
       closedBall (0 : ThreeSpace) 2 ⊆ b'.source ∧

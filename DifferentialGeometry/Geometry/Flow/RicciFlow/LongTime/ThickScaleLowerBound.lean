@@ -47,7 +47,7 @@ import DifferentialGeometry.Analysis.Calculus.CalculusBackground
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AllBranches
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedReduce
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleHI
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleScalarLowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaModelCurvatureWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarLaplacianJet

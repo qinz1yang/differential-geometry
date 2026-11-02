@@ -46,7 +46,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
     (hRm13 : rm13RealizesConnection (I := I) cov Rm13)
     (halpha : alphaSec x = alpha)
     (hnablaAlpha : nablaAlphaSec x = nablaAlpha)
-    (hnabla2 : Nabla20SRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
+    (hnabla2 : SecondNablaRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
       nabla2Alpha) :
     let X : TangentSpace I x := Xsec x
     let Y : TangentSpace I x := Ysec x
@@ -79,7 +79,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
               (Function.update
                 (fun b : Fin (s + 1) => WY b x) a
                 ((cov (fun p : M => WY a p) x) (Xsec x))) := by
-    have h := Nabla20SRealizesAt.eval_smooth_slots
+    have h := SecondNablaRealizesAt.eval_smooth_slots
       (I := I) hnabla2 Xsec WY
     simpa using h
   have hYX :
@@ -92,7 +92,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
               (Function.update
                 (fun b : Fin (s + 1) => WX b x) a
                 ((cov (fun p : M => WX a p) x) (Ysec x))) := by
-    have h := Nabla20SRealizesAt.eval_smooth_slots
+    have h := SecondNablaRealizesAt.eval_smooth_slots
       (I := I) hnabla2 Ysec WX
     simpa using h
   have hFY (p : M) :
@@ -919,7 +919,7 @@ theorem tensor0S_ricciIdentity_with_torsion
     (hRm13 : rm13RealizesConnection (I := I) cov Rm13)
     (halpha : alphaSec x = alpha)
     (hnablaAlpha : nablaAlphaSec x = nablaAlpha)
-    (hnabla2 : Nabla20SRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
+    (hnabla2 : SecondNablaRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
       nabla2Alpha) :
     Tensor0SRicciIdentityWithTorsionAt (I := I) Rm13 alpha nablaAlpha
       nabla2Alpha (fun X Y => cov.torsion x X Y) := by
@@ -970,7 +970,7 @@ theorem tensor0S_ricciIdentity_of_torsionFree
     (hRm13 : rm13RealizesConnection (I := I) cov Rm13)
     (halpha : alphaSec x = alpha)
     (hnablaAlpha : nablaAlphaSec x = nablaAlpha)
-    (hnabla2 : Nabla20SRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
+    (hnabla2 : SecondNablaRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
       nabla2Alpha)
     (htor : cov.torsion x = 0) :
     Tensor0SRicciIdentityAt (I := I) Rm13 alpha nabla2Alpha := by

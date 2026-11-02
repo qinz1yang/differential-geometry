@@ -9,7 +9,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.SingularPair
 
-abbrev EU (n : ℕ) : Type u := ULift.{u} (EuclideanSpace ℝ (Fin n))
+abbrev EuclideanSpaceULift (n : ℕ) : Type u := ULift.{u} (EuclideanSpace ℝ (Fin n))
 
 namespace Radial
 
@@ -214,8 +214,8 @@ def homotopyEquivComplSingletonSphere (x : E) : ({x}ᶜ : Set E) ≃ₕ sphere (
       rw [retr_add_of_norm_eq_one x (mem_sphere_zero_iff_norm.1 u.2), add_sub_cancel_left]
     rw [this]
 
-lemma image_ulift_compl_singleton {n : ℕ} (x : EU.{u} n) :
-    (Homeomorph.ulift.{u} (X := EuclideanSpace ℝ (Fin n))) '' ({x}ᶜ : Set (EU n)) =
+lemma image_ulift_compl_singleton {n : ℕ} (x : EuclideanSpaceULift.{u} n) :
+    (Homeomorph.ulift.{u} (X := EuclideanSpace ℝ (Fin n))) '' ({x}ᶜ : Set (EuclideanSpaceULift n)) =
       ({x.down}ᶜ : Set (EuclideanSpace ℝ (Fin n))) := by
   ext y
   constructor
@@ -224,9 +224,9 @@ lemma image_ulift_compl_singleton {n : ℕ} (x : EU.{u} n) :
   · intro h
     exact ⟨⟨y⟩, fun h' => h (congrArg ULift.down h'), rfl⟩
 
-def puncturedEUHomotopyEquivSph (n : ℕ) (x : EU.{u} (n + 1)) :
-    ({x}ᶜ : Set (EU (n + 1))) ≃ₕ unitSphere n :=
-  ((Homeomorph.ulift.{u}.image ({x}ᶜ : Set (EU (n + 1)))).trans
+def puncturedEuclideanSpaceHomotopyEquivUnitSphere (n : ℕ) (x : EuclideanSpaceULift.{u} (n + 1)) :
+    ({x}ᶜ : Set (EuclideanSpaceULift (n + 1))) ≃ₕ unitSphere n :=
+  ((Homeomorph.ulift.{u}.image ({x}ᶜ : Set (EuclideanSpaceULift (n + 1)))).trans
     (Homeomorph.setCongr (image_ulift_compl_singleton x))).toHomotopyEquiv.trans
     (homotopyEquivComplSingletonSphere x.down)
 

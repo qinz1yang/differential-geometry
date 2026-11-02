@@ -51,7 +51,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior
           gamma (fun q ↦ lVelocity (I := I) gamma q) s =
         lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
   classical
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   intro i s hs
   have hpos : t i.castSucc < t i.succ := ht Fin.castSucc_lt_succ
   have hL : 0 < partitionIntervalLength t i := by
@@ -192,7 +192,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior_of_
           gamma (fun q ↦ lVelocity (I := I) gamma q) s =
         lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
   classical
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hpos : t i.castSucc < t i.succ :=
     ht Fin.castSucc_lt_succ
   have hL : 0 < partitionIntervalLength t i := by

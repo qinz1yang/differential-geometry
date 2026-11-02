@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
 
 set_option autoImplicit false
 
@@ -20,9 +20,9 @@ private theorem mem_ball_self_P6M (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H
   rw [riemannianEDistOf_self]
   exact ENNReal.ofReal_pos.mpr hr
 
-theorem hseed_of_pre841 {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
+theorem eventually_riemannianBall_volume_ge_of_parabolic_rm_control {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
     {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n}
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data H t y R hR) {r₀ : ℝ} (hr₀ : 0 < r₀)
+    (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses H t y R hR) {r₀ : ℝ} (hr₀ : 0 < r₀)
     (hctrl : ∀ᶠ n in atTop,
       (H n).isParabolicallyRmControlledBall (t n) (y n) (r₀ / Real.sqrt (R n))) :
     ∀ᶠ n in atTop,

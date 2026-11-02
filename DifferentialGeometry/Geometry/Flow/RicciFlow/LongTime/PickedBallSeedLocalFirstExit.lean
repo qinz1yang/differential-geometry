@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGoodCg
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
 import DifferentialGeometry.Analysis.Order.FirstExitWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedFirstExit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal

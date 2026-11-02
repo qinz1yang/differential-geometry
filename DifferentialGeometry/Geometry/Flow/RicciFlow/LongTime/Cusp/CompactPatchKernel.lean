@@ -56,7 +56,7 @@ theorem LocalDatum.map_eq {N : ℕ} {J : Set ℝ}
         ((T.history N).stage ((T.history N).activeStage
           ⟨t, (D.hJ t ht).2.1, (D.hJ t ht).2.2⟩)).Carrier ≃ₜ (postStage T t).Carrier) :
         C(_, (postStage T t).Carrier)).comp
-      ((survivorCM (T.history N) F L hFL ((T.history N).activeStage
+      ((backwardSurvivorContinuousMap (T.history N) F L hFL ((T.history N).activeStage
           ⟨t, (D.hJ t ht).2.1, (D.hJ t ht).2.2⟩) (D.stages t ht).1 (D.stages t ht).2).comp
         (D.family ht₁ t)) := by
   ext y
@@ -75,7 +75,7 @@ theorem LocalDatum.kernel_const {N : ℕ} {J : Set ℝ}
       (FundamentalGroup.map (mc t (D.hJ t ht).1) x).ker := by
   have hker : ∀ τ (hτ : τ ∈ J),
       (FundamentalGroup.map (mc τ (D.hJ τ hτ).1) x).ker =
-      (FundamentalGroup.map ((survivorCM (T.history N) F L hFL ((T.history N).activeStage
+      (FundamentalGroup.map ((backwardSurvivorContinuousMap (T.history N) F L hFL ((T.history N).activeStage
           ⟨τ, (D.hJ τ hτ).2.1, (D.hJ τ hτ).2.2⟩) (D.stages τ hτ).1 (D.stages τ hτ).2).comp
         (D.family hs τ)) x).ker := by
     intro τ hτ
@@ -83,7 +83,7 @@ theorem LocalDatum.kernel_const {N : ℕ} {J : Set ℝ}
     exact composite_kernel _ _ x (fundamentalGroup_map_homeomorph_injective _ _)
   rw [hker s hs, hker t ht]
   have h1 := kernel_const_of_family hJ (D.family hs) (D.family_continuousOn hs)
-    (survivorCM (T.history N) F L hFL ((T.history N).activeStage
+    (backwardSurvivorContinuousMap (T.history N) F L hFL ((T.history N).activeStage
           ⟨s, (D.hJ s hs).2.1, (D.hJ s hs).2.2⟩) (D.stages s hs).1 (D.stages s hs).2) hs ht x
   refine h1.trans ?_
   exact kernel_survivor_indep (T.history N) F L hFL (D.family hs t) x _ _

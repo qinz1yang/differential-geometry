@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorProducer
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
 
 set_option autoImplicit false
 

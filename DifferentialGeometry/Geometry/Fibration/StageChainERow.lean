@@ -71,14 +71,14 @@ theorem chainE_mk {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         Ξ 2 * (gafDerivativeBound + c 1) + eg 2 + 2 * c 1) < c 2)
     (x₀ : X) (A₀ : FirstStagePlanes P (Γ 0) (S 0) (eg 0))
     (A₁ : EdgeStagePlanes P (Γ 1) (S 1) (eg 1)) (A₂ : SlimStagePlanes P (Γ 2) (S 2) (eg 2))
-    (O₀ : Cfs15StageOutput (gafStageDim 0) Kj (Ξ 0) (cw 0) (gafCloud P.toLocalChartFamily P.zero 0)
+    (O₀ : CloudManifold (gafStageDim 0) Kj (Ξ 0) (cw 0) (gafCloud P.toLocalChartFamily P.zero 0)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 0) (fun x => S 0 * ρ (A₀.rsel x₀ x)) A₀.plane)
-    (O₁ : Cfs15StageOutput (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
+    (O₁ : CloudManifold (gafStageDim 1) Kj (Ξ 1) (cw 1) (gafCloud P.toLocalChartFamily P.zero 1)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 1) (fun x => S 1 * ρ (A₁.rsel x₀ x)) A₁.plane)
-    (O₂ : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
+    (O₂ : CloudManifold (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) (fun x => S 2 * ρ (A₂.rsel x₀ x)) A₂.plane)
-    (hT05 : Tcp05Out P (eg 0)) (hE06 : Egp06Out P.toLocalChartPacketsRVZ (eg 1))
-    (hS04 : Sgp04Out P.toLocalChartPacketsRVZ (eg 2))
+    (hT05 : circleGraphApproximation P (eg 0)) (hE06 : edgeGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (eg 1))
+    (hS04 : slimGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (eg 2))
     (hos : ∀ j, Ξ j < 1 / (1000 * (gafGraphOmega + 1)) ∧ eg j < S j / 1000 ∧
       2 * eg j < 1 / (48 * gafGraphOmega))
     (hone : ∀ j (Rr rx : ℝ), 0 < Rr → 9 / 20 * S j * Rr ≤ rx →
@@ -86,11 +86,11 @@ theorem chainE_mk {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         S j * Rr / 100 < rx / 4 ∧ Ξ j < 1 / (2 * gafGraphOmega))
     (hrank : ∀ j (ν : ℝ), ν ≤ eg j → ν + eg j ≤ 1 / (48 * gafGraphOmega))
     (hsig : ∀ j, S j < Ξ j / 10000) (hcw : ∀ j, 0 ≤ cw j) :
-    ∃ C : Gaf02ChainE P Kj Ξ Γ S eg c cw, C.x₀ = x₀ := by
-  let sel : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X :=
+    ∃ C : StageChainWithPlanes P Kj Ξ Γ S eg c cw, C.x₀ = x₀ := by
+  let sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X :=
     ![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀]
-  let plane : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+  let plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
     ![A₀.plane, A₁.plane, A₂.plane]
   have hsel : ∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
@@ -100,7 +100,7 @@ theorem chainE_mk {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     · exact (A₀.stage_plane_inputs x₀).1
     · exact (A₁.stage_plane_inputs x₀).1
     · exact (A₂.stage_plane_inputs x₀).1
-  let O : ∀ st, Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
+  let O : ∀ st, CloudManifold (gafStageDim st) Kj (Ξ st) (cw st)
       (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st)
       (fun x => S st * ρ (sel st x)) (plane st) :=
@@ -160,7 +160,7 @@ theorem chainE_mk {X : Type} [MetricSpace X] [ChartedSpace E3 X]
 theorem chainE_row (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ 0 < Ξ j (Γ j) ∧
-        Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧ 0 < S j ∧
+        smoothingModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧ 0 < S j ∧
         S j < Ξ j (Γ j) / 10000 ∧ 0 < eg j ∧ eg j < Γ j * S j / 100 ∧ 0 < c j ∧ 0 ≤ cw j) ∧
       c 0 ≤ c 1 ∧ c 1 ≤ c 2 ∧ c 2 < cadj ∧
       ∃ σ η₂ γ₀ ηc θt : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ 0 < η₂ ∧ 0 < γ₀ ∧ γ₀ ≤ 1 ∧ 0 < ηc ∧
@@ -189,7 +189,7 @@ theorem chainE_row (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hc
         εr < eg 1 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) → β 2 = β₂ → β 1 ≤ η₀₂ →
         Lc₂ ≤ Lmax → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 → ζ < θs ^ 2 / 10 ^ 6 →
         ζ < 1 / (100 * (1000000 * Δ)) → εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
-        ∀ x₀ : X, ∃ C : Gaf02ChainE P Kj (fun j => Ξ j (Γ j)) Γ S eg c cw, C.x₀ = x₀ := by
+        ∀ x₀ : X, ∃ C : StageChainWithPlanes P Kj (fun j => Ξ j (Γ j)) Γ S eg c cw, C.x₀ = x₀ := by
   obtain ⟨θ, Ξ, c, Γ, S, eg, hchoice⟩ :=
     chain_choice_full Kj hcadj
   have hj := hchoice.1
@@ -308,7 +308,7 @@ theorem chainE_row (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hc
         f2
     f3 d5 d6 f23 d7 d8 f6 f7 f29 f26 d9 d10 d11
   have hE06 := hrowG X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P.toLocalChartPacketsRVZ (d1.trans (min_le_right _ _)) d2 (d3.trans (min_le_right _ _))
+    P.toLocalChartAtlasWithSlimValueAndZeroShell (d1.trans (min_le_right _ _)) d2 (d3.trans (min_le_right _ _))
     ((le_max_right _ _).trans d4) f1 f4 f2 f3 d5 d6 f23 d7 d8 f6 f7 f29 f26 d9 d10 d11
   obtain ⟨A₂⟩ := hrowS X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
       P
@@ -316,7 +316,7 @@ theorem chainE_row (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hc
     (m4.trans_le (div_le_div_of_nonneg_right hθS2 (by norm_num))) (m5.trans_le (div_le_div_of_nonneg_right hθSl (by norm_num))) f26 (m6.trans_le (div_le_div_of_nonneg_right hθS2 (by norm_num))) m7
     (m8.trans_le (div_le_div_of_nonneg_right hθSl hD))
   have hS04 := hrowR X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P.toLocalChartPacketsRVZ m1 (m2.trans (min_le_right _ _)) ((le_max_right _ _).trans m3) f1 f4 f6
+    P.toLocalChartAtlasWithSlimValueAndZeroShell m1 (m2.trans (min_le_right _ _)) ((le_max_right _ _).trans m3) f1 f4 f6
     f7 f29 f23 (m4.trans_le (div_le_div_of_nonneg_right hθR2 (by norm_num))) (m5.trans_le (div_le_div_of_nonneg_right hθRl (by norm_num))) f26
     (m6.trans_le (div_le_div_of_nonneg_right hθR2 (by norm_num))) m7 (m8.trans_le (div_le_div_of_nonneg_right hθRl hD))
   have he8 : e ≤ 1 / 8 := f6.le.trans (by norm_num)

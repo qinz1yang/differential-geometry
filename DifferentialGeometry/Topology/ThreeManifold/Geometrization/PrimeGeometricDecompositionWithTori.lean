@@ -2,7 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometric
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriTerminal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.HyperbolicPieceGroupFI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.PrimeGeometricDecompositionWithToriTerminal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.TorusMappingClassConsumers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.GoodBlockUnionGeometry
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
@@ -39,7 +39,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem exists_prime_geometric_decomposition_mixed_of_inputs
-    (hMX : MX.{u}) (hMS : MixedSplit.{u}) (hOS : OrientedSingleSphere.{u})
+    (hMX : MixedMergeAbsorbExpansion.{u}) (hMS : MixedSplit.{u}) (hOS : OrientedSingleSphere.{u})
     (hRT : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (σ : MixedStage Q), σ.IsTerminal →
       σ.prot.Nonempty →
       (∀ k : σ.ProtSeam, ∀ t₀,
@@ -84,7 +84,7 @@ theorem exists_prime_geometric_decomposition_mixed_of_inputs
       (stagePred_of_collarLedger P.presentation hseam σ e hL))
 
 theorem geometrizes_mixed_of_inputs
-    (hMX : MX.{u}) (hMS : MixedSplit.{u}) (hOS : OrientedSingleSphere.{u})
+    (hMX : MixedMergeAbsorbExpansion.{u}) (hMS : MixedSplit.{u}) (hOS : OrientedSingleSphere.{u})
     (hRT : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (σ : MixedStage Q), σ.IsTerminal →
       σ.prot.Nonempty →
       (∀ k : σ.ProtSeam, ∀ t₀,

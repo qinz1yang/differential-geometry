@@ -290,7 +290,7 @@ theorem third_iterated_covariant_derivative_le_comparison_constant
     · split
       · exact hC2accnn
       · exact le_refl 0
-  refine le_trans (iterCovG1_le (I := I) g₁ g₂ r T x
+  refine le_trans (sqrt_normSq_iterCov_le_of_metricUniformEquivalent (I := I) g₁ g₂ r T x
     (fun m => if m = 1 then
       (r : ℝ) * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ (r + 2)) *
         (3 / 2 * Λ ^ 4 * (Λ'' + Λ * Λ' ^ 2) + (3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ'))

@@ -64,12 +64,12 @@ theorem boundedAtDistanceShell_of_smallScale_of_coneLimitEscapeShell
     BoundedAtDistanceShell.{u} kappa sigma Phi :=
   (boundedAtDistanceShell_iff_coneLimitEscapeShell_of_smallScale hsmall).mpr h
 
-theorem boundedAtDistanceShell_of_smallScale_of_finiteHornRealization_of_coneLimitProducer
+theorem boundedAtDistanceShell_of_smallScale_of_finiteHornRealization_of_coneLimit
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hsmall : ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, CurvatureBoundedWithin X r)
     (hhorn : FiniteControlledRadiusFiniteHornRealization.{u} kappa sigma Phi)
-    (hcone : FiniteHornConeLimitProducer.{u} kappa sigma Phi) :
+    (hcone : FiniteHornConeLimitShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi := by
   obtain ⟨e₁, r, he₁, hr, hs⟩ := hsmall
   obtain ⟨e₂, he₂, h₂⟩ := hhorn
@@ -86,30 +86,30 @@ theorem boundedAtDistanceShell_of_smallScale_of_finiteHornRealization_of_coneLim
   exact coneFlowLimit_not_nonempty (X := (X.reindex k hk).toFlowSequence)
     (h₃ eps hp hle₃ (X.reindex k hk) ⟨H⟩)
 
-theorem boundedAtDistanceShell_of_smallScale_of_escapeFiniteHornRealization_of_coneLimitProducer
+theorem boundedAtDistanceShell_of_smallScale_of_escapeFiniteHornRealization_of_coneLimit
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hsmall : ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, CurvatureBoundedWithin X r)
     (hhorn : EscapeFiniteHornRealization.{u} kappa sigma Phi)
-    (hcone : FiniteHornConeLimitProducer.{u} kappa sigma Phi) :
+    (hcone : FiniteHornConeLimitShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi :=
-  boundedAtDistanceShell_of_smallScale_of_finiteHornRealization_of_coneLimitProducer hsmall
+  boundedAtDistanceShell_of_smallScale_of_finiteHornRealization_of_coneLimit hsmall
     (escapeFiniteHornRealization_iff_finiteControlledRadiusFiniteHornRealization.mp hhorn) hcone
 
-theorem curvatureEscapeRealization_of_smallScale_of_finiteHornRealization_of_coneLimitProducer
+theorem curvatureEscapeRealization_of_smallScale_of_finiteHornRealization_of_coneLimit
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hsmall : ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, CurvatureBoundedWithin X r)
     (hhorn : FiniteControlledRadiusFiniteHornRealization.{u} kappa sigma Phi)
-    (hcone : FiniteHornConeLimitProducer.{u} kappa sigma Phi) :
+    (hcone : FiniteHornConeLimitShell.{u} kappa sigma Phi) :
     CurvatureEscapeRealization.{u} kappa sigma Phi :=
   curvatureEscapeRealization_of_boundedAtDistance
-    (boundedAtDistanceShell_of_smallScale_of_finiteHornRealization_of_coneLimitProducer
+    (boundedAtDistanceShell_of_smallScale_of_finiteHornRealization_of_coneLimit
       hsmall hhorn hcone)
 
-theorem finiteHornConeLimitProducer_iff_not_nonempty_realizedFiniteHorn
+theorem finiteHornConeLimitShell_iff_not_nonempty_realizedFiniteHorn
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
-    FiniteHornConeLimitProducer.{u} kappa sigma Phi ↔
+    FiniteHornConeLimitShell.{u} kappa sigma Phi ↔
       ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ¬ Nonempty (RealizedFiniteHorn X.toFlowSequence) := by

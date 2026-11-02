@@ -210,7 +210,7 @@ private lemma omega_eIdx_eq_sum_gram_compCLM
       ((dualCoordinateProductMultilinearMap (E := E) r Idx').compContinuousLinearMap
         (fun _ : Fin r => cLMA)) v
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
-    dualCovariantCMM_apply, smul_eq_mul]
+    dualCoordinateProductMultilinearMap_apply, smul_eq_mul]
   rw [← Finset.prod_mul_distrib]
 
 omit [NeZero (Module.finrank ℝ E)] in

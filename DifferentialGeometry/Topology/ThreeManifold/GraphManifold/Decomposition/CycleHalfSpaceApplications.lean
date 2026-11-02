@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrantProducer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
 
 set_option autoImplicit false
 

@@ -83,7 +83,7 @@ theorem hspineTwoLevelTime_SupFn (P : OrientedThreeStage.{u}) (g : P.Metric)
           2 ≤ pBase.modelOrder → (Rn Γf ≤ pBase.modelRadius ∧ mn Γf ≤ pBase.modelOrder) →
           CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -130,8 +130,8 @@ theorem hspineTwoLevelTime_SupFn (P : OrientedThreeStage.{u}) (g : P.Metric)
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
-          (C2P6.{u} p6X2std.{u} Γ) (p6Ctime.{u} Γ) →
+        CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+          (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) (p6Ctime.{u} Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A := by
   obtain ⟨ε₀g, hε₀g, hg⟩ := hguard
   obtain ⟨ε₀n, hε₀n, hn⟩ := hnative
@@ -140,9 +140,9 @@ theorem hspineTwoLevelTime_SupFn (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hA0 : 0 < A := zero_lt_one.trans hA
   have haccg : pB.modelAccuracy ≤ ε₀g := hacc.trans (min_le_left _ _)
   have haccn : pB.modelAccuracy ≤ ε₀n Γf := hacc.trans (min_le_right _ _)
-  have hC1 : C1ceil.{u} Γf ≤ C1P6.{u} p6X1std.{u} Γ :=
+  have hC1 : surgeryFirstCeiling.{u} Γf ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ :=
     hFine.2.1.trans (first_ceiling_le_first_closed_term_ceiling _ Γ)
-  have hC2 : C2ceil.{u} Γf ≤ C2P6.{u} p6X2std.{u} Γ :=
+  have hC2 : surgerySecondCeiling.{u} Γf ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
     hFine.2.2.1.trans (second_ceiling_le_second_closed_term_ceiling _ Γ)
   by_contra hnot
   obtain ⟨idx, t, p, x, r, h2r, hsmall, hvol, hx, htime, hesc, hreg, hratio⟩ :=

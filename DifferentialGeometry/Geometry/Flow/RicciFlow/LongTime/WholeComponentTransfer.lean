@@ -20,29 +20,29 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
+  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 omit [T2Space P] [SigmaCompactSpace P] in
-theorem riemannianBallOf_subset_connectedComponent (g : SmoothRiemannianMetric I3 P)
-    (x : P) (ρ : ℝ) : riemannianBallOf (I := I3) g x ρ ⊆ connectedComponent x := by
+theorem riemannianBallOf_subset_connectedComponent (g : SmoothRiemannianMetric ThreeSpaceModel P)
+    (x : P) (ρ : ℝ) : riemannianBallOf (I := ThreeSpaceModel) g x ρ ⊆ connectedComponent x := by
   exact DifferentialGeometry.riemannianBallOf_subset_connectedComponent g x ρ
 
 omit [T2Space P] [SigmaCompactSpace P] in
 theorem riemannianClosedBallOf_subset_connectedComponent
-    (g : SmoothRiemannianMetric I3 P) (x : P) (R : ℝ) :
-    riemannianClosedBallOf (I := I3) g x R ⊆ connectedComponent x := by
+    (g : SmoothRiemannianMetric ThreeSpaceModel P) (x : P) (R : ℝ) :
+    riemannianClosedBallOf (I := ThreeSpaceModel) g x R ⊆ connectedComponent x := by
   intro y hy
   refine riemannianBallOf_subset_connectedComponent g x (max R 0 + 1) ?_
-  change riemannianEDistOf (I := I3) g x y < ENNReal.ofReal (max R 0 + 1)
+  change riemannianEDistOf (I := ThreeSpaceModel) g x y < ENNReal.ofReal (max R 0 + 1)
   exact lt_of_le_of_lt (hy.trans (ENNReal.ofReal_le_ofReal (le_max_left R 0)))
     ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))
 
-omit [IsManifold I3 ∞ P] [T2Space P] [SigmaCompactSpace P] [IsManifold I3 ∞ N]
+omit [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P] [IsManifold ThreeSpaceModel ∞ N]
   [SigmaCompactSpace N] in
-theorem image_connectedComponent (F : PartialDiffeomorph I3 I3 P N ∞) {x : P}
+theorem image_connectedComponent (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞) {x : P}
     (hK : IsCompact (connectedComponent x)) (hsrc : connectedComponent x ⊆ F.source) :
     (F : P → N) '' connectedComponent x = connectedComponent (F x) := by
   have : LocallyConnectedSpace P := ChartedSpace.locallyConnectedSpace ThreeSpace P
@@ -130,16 +130,16 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
     (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1 / 10)
     (hδθ : δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2)) (hδK : 40 * δ ≤ C2 * Rlow)
     (hδsec : δ ≤ C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2)))
-    (g : SmoothRiemannianMetric I3 P) (x : P) {eps : ℝ}
+    (g : SmoothRiemannianMetric ThreeSpaceModel P) (x : P) {eps : ℝ}
     (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hpos : ∃ wh d sc, W.alternative = .positive wh d sc) (hRx : Rlow ≤ metricScalarAt g x)
-    (g' : SmoothRiemannianMetric I3 N) (F : PartialDiffeomorph I3 I3 P N ∞) {order : ℕ}
+    (g' : SmoothRiemannianMetric ThreeSpaceModel N) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞) {order : ℕ}
     (horder : 2 ≤ order) (hsrc : connectedComponent x ⊆ F.source)
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F (connectedComponent x) {0} order δ)
     {eps' C1' C2' : ℝ} (heps0 : 0 < eps') (heps1 : eps' < 1) (hC1' : 2 * C1 ≤ C1')
     (hC2' : 1000 * C2 ≤ C2')
-    (hgrad : ∀ v : TangentSpace I3 (F x),
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
+    (hgrad : ∀ v : TangentSpace ThreeSpaceModel (F x),
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
         C2' * metricScalarAt g' (F x) * Real.sqrt (metricScalarAt g' (F x)) *
           Real.sqrt (g'.inner (F x) v v)) :
     ∃ W' : SpatialCanonicalWitness g' eps' C1' C2' (F x), W'.capTubeHasNeckChart eps' ∧
@@ -158,12 +158,12 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
   have hdomF : W.domain.carrier ⊆ F.source := whole ▸ hsrc
   have hxc : x ∈ connectedComponent x := mem_connectedComponent
   have hrmW : ∀ y ∈ connectedComponent x,
-      Real.sqrt (normSq0S (I := I3) g y 4 (metricRm04At g y)) ≤ C2 * Q := by
+      Real.sqrt (normSq0S (I := ThreeSpaceModel) g y 4 (metricRm04At g y)) ≤ C2 * Q := by
     intro y hy
     have h := W.rm_bound y (whole ▸ hy)
     rwa [metricRm04_apply] at h
   have hrmW' : ∀ y ∈ (U : Set P),
-      Real.sqrt (normSq0S (I := I3) g y 4 (metricRm04 g y)) ≤ C2 * Q :=
+      Real.sqrt (normSq0S (I := ThreeSpaceModel) g y 4 (metricRm04 g y)) ≤ C2 * Q :=
     fun y hy => W.rm_bound y (whole ▸ hy)
   have hscal : ∀ y ∈ connectedComponent x,
       |metricScalarAt g' (F y) - metricScalarAt g y| ≤ 1 / (2 * C2) * Q := by
@@ -201,14 +201,14 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
     exact image_connectedComponent F hcK hsrc
-  have hin : riemannianBallOf (I := I3) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
+  have hin : riemannianBallOf (I := ThreeSpaceModel) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
     exact riemannianBallOf_subset_connectedComponent g' (F x) r'
-  have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := I3) g' (F x) (2 * r') := by
+  have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) g' (F x) (2 * r') := by
     have hRb : 0 < 8 * W.radius := by positivity
-    have hball : riemannianClosedBallOf (I := I3) g x (8 * W.radius) ⊆ connectedComponent x :=
+    have hball : riemannianClosedBallOf (I := ThreeSpaceModel) g x (8 * W.radius) ⊆ connectedComponent x :=
       riemannianClosedBallOf_subset_connectedComponent g x _
-    have hcpt : IsCompact (riemannianClosedBallOf (I := I3) g x (8 * W.radius)) :=
+    have hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x (8 * W.radius)) :=
       hcK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x _) hball
     have hsp : Real.sqrt (1 + δ) ≤ 1 + δ := by
       rw [Real.sqrt_le_left (by linarith only [hδ0])]
@@ -229,9 +229,9 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
     rintro _ ⟨y, hy, rfl⟩
     have hyb := W.inside_ball hy
     change riemannianEDistOf g x y < ENNReal.ofReal (2 * W.radius) at hyb
-    have hy2 : y ∈ riemannianClosedBallOf (I := I3) g x (2 * W.radius) := hyb.le
-    have hx2 : x ∈ riemannianClosedBallOf (I := I3) g x (2 * W.radius) := by
-      change riemannianEDistOf (I := I3) g x x ≤ _
+    have hy2 : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * W.radius) := hyb.le
+    have hx2 : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * W.radius) := by
+      change riemannianEDistOf (I := ThreeSpaceModel) g x x ≤ _
       rw [riemannianEDistOf_self]
       exact zero_le
     have hfin : riemannianEDistOf g x y ≠ ⊤ := ne_top_of_lt hyb
@@ -257,7 +257,7 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
     exact scalar_bounds_real hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
       (W.scalar_bounds y hy).2 (hscal y (whole ▸ hy)) hQ'2 hQ'4
   have hrm : ∀ y ∈ (F : P → N) '' W.domain.carrier,
-      Real.sqrt (normSq0S (I := I3) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
+      Real.sqrt (normSq0S (I := ThreeSpaceModel) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
     rintro _ ⟨y, hy, rfl⟩
     have hyc : y ∈ connectedComponent x := whole ▸ hy
     have hK : 40 * δ ≤ C2 * Q := hδK.trans (mul_le_mul_of_nonneg_left hRx hC2p.le)
@@ -279,9 +279,9 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
       _ ≤ (36 * C2) * Q' := mul_le_mul_of_nonneg_left hQ'2 (by positivity)
       _ ≤ C2' * Q' := mul_le_mul_of_nonneg_right (by linarith only [hC2', hC2]) hQ'.le
   have hvol : ENNReal.ofReal (C2'⁻¹ / (Q' * Real.sqrt Q')) ≤
-      riemannianVolumeMeasure I3 N g' ((F : P → N) '' W.domain.carrier) := by
+      riemannianVolumeMeasure ThreeSpaceModel N g' ((F : P → N) '' W.domain.carrier) := by
     have hvolW : ENNReal.ofReal (C2⁻¹ / (Q * Real.sqrt Q)) ≤
-        riemannianVolumeMeasure I3 P g W.domain.carrier :=
+        riemannianVolumeMeasure ThreeSpaceModel P g W.domain.carrier :=
       W.volume (by rw [hA]; trivial)
     have hV := MetricComparisonOn.volume_image_ge F C rfl hδ0 hδlt U.isOpen subset_rfl
       hsrc W.domain.compact (le_of_eq whole)
@@ -292,7 +292,7 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
           ENNReal.ofReal_le_ofReal (volume_lower_real hδ1 hQ hQ'2 hC2 hC2')
       _ = ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * ENNReal.ofReal (C2⁻¹ / (Q * Real.sqrt Q)) :=
           ENNReal.ofReal_mul (Real.sqrt_nonneg _)
-      _ ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * riemannianVolumeMeasure I3 P g
+      _ ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * riemannianVolumeMeasure ThreeSpaceModel P g
             W.domain.carrier := mul_le_mul' le_rfl hvolW
       _ ≤ _ := hV
   have hsec' : SecLower g' (C2'⁻¹ * Q') ((F : P → N) '' W.domain.carrier) := by
@@ -378,14 +378,14 @@ theorem wholeComponent_positive_transfer (E : MetricCutCapEvent P Q a s) {p : P.
   obtain ⟨δ, hδ, hδ1, hδθ, hδK, hδsec⟩ := exists_positiveDelta hC2 (half_pos hQ)
   have hsc := E.scalar_tendsto_of_regularCrossing hcross hv hvt
   have hC : C2 ≤ C2out := by linarith
-  have hgrad : ∀ w : TangentSpace I3 q,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
+  have hgrad : ∀ w : TangentSpace ThreeSpaceModel q,
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
         C2out * metricScalarAt E.outputMetric q * Real.sqrt (metricScalarAt E.outputMetric q) *
           Real.sqrt (E.outputMetric.inner q w w) := by
     intro w
     obtain ⟨u, hu1, hu2⟩ := E.gradient_tendsto_of_regularCrossing hcross hv hvt w
     have hev : ∀ᶠ n in atTop,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ)
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ)
             (metricScalarAt (E.incoming.flow.base.metric (v n))) p u)| ≤
           C2 * metricScalarAt (E.incoming.flow.base.metric (v n)) p *
             Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (v n)) p) *

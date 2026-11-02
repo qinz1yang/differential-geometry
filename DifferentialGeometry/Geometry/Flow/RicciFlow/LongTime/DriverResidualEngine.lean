@@ -54,14 +54,14 @@ theorem hgwResE4_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) :
     HgwResE4 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
   have hE4 : DrvResE4 F q records ε C1 C2 Ctime T₀ Qt a₀ :=
-    drvResE4_DT_of_Th hε hε' hC1 hC2' hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT
-    (drvResE4_DT_Th_of_engine (Qt := Qt) hanti hrcs hδq hTr hΛ)
+    extendedDriverResidualEstimate_of_eventTimeNeckSeparation hε hε' hC1 hC2' hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT
+    (extendedTimeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation_of_recentCutoffSupply (Qt := Qt) hanti hrcs hδq hTr hΛ)
   exact ⟨hpc, hDrvJ_of_drvRes3 hε hεX hεN hεle hC2 hanti hder hfresh records hfine ha₀
       hHI0 hT₀δ (driver_residual_of_core hE4),
     hDext_of_drvRes3 hε hεX hεN hεle hC2 hanti hder hfresh records hfine ha₀ hHI0 hT₀δ
       (driver_residual_of_core hE4)⟩
 
-theorem hgwResJ8H_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling_of_recentCutoffSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ} {a₀ : ℝ}
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -96,14 +96,14 @@ theorem hgwResJ8H_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) :
     localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
-  have hE4 : DrvResE4_DT_Cg F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
+  have hE4 : truncatedDriverResidualWithScalarLowerBoundAndRescaledHighScalarCapWindow F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt a₀ :=
-    drvResE4_DT_Cg_of_Th hη hη' hC1 hC1 hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT
-    (drvResE4_DT_Cg_Th_of_engine (Qt := Qt) hanti hrcs hδq hTr hΛ)
-  exact ⟨hpc, hDrvJ_of_drvRes3_DT_Cg (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
+    timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_eventTimeNeckSeparation hη hη' hC1 hC1 hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT
+    (extendedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndEventTimeNeckSeparation_of_recentCutoffSupply (Qt := Qt) hanti hrcs hδq hTr hΛ)
+  exact ⟨hpc, exists_cutoff_records_and_depth_extendable_of_truncated_driver_residual_without_terminal_slab (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
       hfresh records hfine ha₀ hHI0 hT₀δ (refinedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_extendedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBound hE4),
-    hDext_of_drvRes3_DT_Cg (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
+    depth_extendable_of_truncated_driver_residual_without_terminal_slab (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
       hfresh records hfine ha₀ hHI0 hT₀δ (refinedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_extendedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBound hE4)⟩
 
 end ObservedHistory

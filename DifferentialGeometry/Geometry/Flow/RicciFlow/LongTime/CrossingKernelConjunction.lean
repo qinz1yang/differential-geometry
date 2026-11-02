@@ -27,7 +27,7 @@ namespace ObservedHistory
 
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-def HgwResJFE
+def crossingKernelResidual
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   (∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
@@ -126,7 +126,7 @@ theorem crossing_kernel_residual_of_driver_crossing_residual_with_recent_cutoff_
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (h : driverCrossingResidualWithRecentCutoffSupply F q ε C1 C2 Ctime T₀ Qt a₀) :
-    HgwResJFE F q ε C1 C2 Ctime T₀ Qt a₀ :=
+    crossingKernelResidual F q ε C1 C2 Ctime T₀ Qt a₀ :=
   h.2
 
 def crossingKernelResidualWithNeckCeiling
@@ -234,13 +234,13 @@ theorem crossing_kernel_residual_with_neck_ceiling_of_driver_crossing_residual_w
     crossingKernelResidualWithNeckCeiling F q ε C1 C2 Ctime T₀ Qt a₀ :=
   h.2
 
-theorem hgwResJFD_J6W_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem depthCrossingResidualAtHorizonWithRecentCutoffSupply_of_crossingKernelResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hε' : ε < 1 / 11) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
     (hεN : ε ≤ crossingNeckAccuracy.{u}) (hεle : ε ≤ coneAccuracy)
-    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C2)
-    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C2)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
@@ -263,9 +263,9 @@ theorem hgwResJFD_J6W_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hT : ∀ n, thetaF.{u} records hrcs hanti hδq hfine ha₀ hHI0 hε hε' Ctime n ≤ T₀ n)
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n)
-    (h2 : HgwResJFE F q ε C1 C2 Ctime T₀ Qt a₀) :
+    (h2 : crossingKernelResidual F q ε C1 C2 Ctime T₀ Qt a₀) :
     depthCrossingResidualAtHorizonWithRecentCutoffSupply F q ε C1 C2 Ctime T₀ Qt a₀ := by
-  have hb := hDextJF_of_engine (Qt := Qt) hε hε' hεX hεN hεle hC1 hC2' hCt hC2 hanti hder
+  have hb := forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlab (Qt := Qt) hε hε' hεX hεN hεle hC1 hC2' hCt hC2 hanti hder
     hfresh hrcs hδq hfine ha₀ hHI0 hT₀δ hT hTr hΛ
   refine ⟨hb, ?_⟩
   intro rec2 hrcs2 hTr2 A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT
@@ -278,15 +278,15 @@ theorem hgwResJFD_J6W_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hevF hlt⟩
 
-theorem hgwResJF8D_J6W_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem depthCrossingResidualAtHorizonWithNeckCeilingAndRecentCutoffSupply_of_crossingKernelResidualWithNeckCeiling {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
     (hεN : ε ≤ crossingNeckAccuracy.{u}) (hεle : ε ≤ coneAccuracy)
     (hη : 0 < LongTime.p6FineEta ε) (hη' : LongTime.p6FineEta ε < 1 / 11)
-    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} (LongTime.p6FineEta ε) ≤
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} (LongTime.p6FineEta ε) ≤
       LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
-    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} (LongTime.p6FineEta ε) ≤
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} (LongTime.p6FineEta ε) ≤
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
@@ -312,7 +312,7 @@ theorem hgwResJF8D_J6W_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n)
     (h2 : crossingKernelResidualWithNeckCeiling F q ε C1 C2 Ctime T₀ Qt a₀) :
     depthCrossingResidualAtHorizonWithNeckCeilingAndRecentCutoffSupply F q ε C1 C2 Ctime T₀ Qt a₀ := by
-  have hb := hDextJF8_of_engine (Cg := 8) (by norm_num) (Qt := Qt) (C1 := C1) (C2 := C2)
+  have hb := forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlabWithCurvatureLowerBound (Cg := 8) (by norm_num) (Qt := Qt) (C1 := C1) (C2 := C2)
     (εb := LongTime.p6FineEta ε) (C1b := LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
     (C2b := LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
     (Ctimeb := (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal) hε hεX hεN hεle hη hη' hC1

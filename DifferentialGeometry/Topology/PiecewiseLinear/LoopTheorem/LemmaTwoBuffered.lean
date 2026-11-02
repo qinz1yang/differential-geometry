@@ -85,11 +85,11 @@ theorem exists_embeddedDisk_of_stallings_induction_general_buffered
   exact NormalSystem.nonempty_embeddedDisk_of_atBoundaryLoop
     (normalised S.atBoundaryLoop hproper rfl)
 
-theorem moise252_of_lemmaTwoBuffered (lemmaTwo : LemmaTwoBufferedStatement) : Moise252 :=
+theorem moise252_of_lemmaTwoBuffered (lemmaTwo : LemmaTwoBufferedStatement) : OrientableLoopTheorem :=
   moise252_of_normalSystemDiskOfProper fun S hproper =>
     exists_embeddedDisk_of_stallings_induction_general_buffered lemmaTwo S hproper
 
-theorem moise304_of_lemmaTwoBuffered (lemmaTwo : LemmaTwoBufferedStatement) : Moise304 :=
+theorem moise304_of_lemmaTwoBuffered (lemmaTwo : LemmaTwoBufferedStatement) : SphericalShellContainsSeparatingPLSphere :=
   moise304_of_moise252 (moise252_of_lemmaTwoBuffered lemmaTwo)
 
 open Classical in

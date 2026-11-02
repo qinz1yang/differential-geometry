@@ -23,7 +23,7 @@ import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirection
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimension
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
 import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local

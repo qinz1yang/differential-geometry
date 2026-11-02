@@ -23,25 +23,25 @@ theorem mem_relInt_iff_exists_open {X : Type*} [TopologicalSpace X] {A S : Set X
     x ∈ relInt A S ↔ x ∈ A ∧ ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ O ∩ A ⊆ S :=
   DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff
 
-theorem isClosed_M₂ {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A) :
+theorem isClosed_M₂ {A : SmoothDecompositionGeometry W E} (D : CutChoice A) :
     IsClosed D.M₂ :=
-  isClosed_diff_relInt (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_regionM1 A.zero A.cusp) _
+  isClosed_diff_relInt (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_zeroCuspComplement A.zero A.cusp) _
 
-theorem isClosed_slimSet {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
-    (R : StageCutRows74 A D) : IsClosed D.slimSet := by
+theorem isClosed_slimSet {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+    (R : CutRows A D) : IsClosed D.slimSet := by
   rw [← R.slim.union_eq]
   exact isClosed_iUnion_of_finite fun j => (R.slimPieces.piece j).isClosed_range
 
 theorem regionM1_eq_of_isEmpty [IsEmpty (Fin n)] (Z : ZeroDomains W) (C : CuspCores W E) :
-    regionM1 Z C = (interior (⋃ i, range (Z.piece i).map))ᶜ := by
+    zeroCuspComplement Z C = (interior (⋃ i, range (Z.piece i).map))ᶜ := by
   have h : (⋃ b, range (C.piece b).map) = ∅ := iUnion_of_empty _
-  unfold regionM1
+  unfold zeroCuspComplement
   rw [h, union_empty]
 
-theorem faceModel_zero [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
-    {D : StageCutChoice74 A} (R : StageCutRows74 A D)
+theorem faceModel_zero [IsEmpty (Fin n)] {A : SmoothDecompositionGeometry W E}
+    {D : CutChoice A} (R : CutRows A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet)
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (i : Fin A.zero.count) (Fm : ModelBoundaryFace (A.zero.piece i)) {x₀ : W.Carrier}
     (hx₀ : x₀ ∈ (A.zero.piece i).map '' Fm.1) (hM : x₀ ∈ D.M₂) :
     ∃ O : Set W.Carrier, IsOpen O ∧ x₀ ∈ O ∧ O ⊆ A.zero.near i ∧
@@ -58,7 +58,7 @@ theorem faceModel_zero [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     have h := A.zero.boundary_eq i
     rw [h] at hbd
     exact hbd
-  have hM' : x₀ ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet := hM
+  have hM' : x₀ ∈ zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet := hM
   have hnosl : x₀ ∉ D.slimSet := fun hs => hM'.2 (hKR i ⟨hbd, hs⟩)
   let Zo : Set W.Carrier := ⋃ j ∈ {j : Fin A.zero.count | j ≠ i}, range (A.zero.piece j).map
   have hZo : IsClosed Zo :=
@@ -80,10 +80,10 @@ theorem faceModel_zero [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     have hxint : x ∈ W.interior := A.zero.near_interior i hxn
     have hrd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (A.zero.ratio i) x :=
       ((A.zero.ratio_smooth i) x).mdifferentiableAt (by simp)
-    have hxrel : x ∉ relInt (regionM1 A.zero A.cusp) D.slimSet := fun h =>
+    have hxrel : x ∉ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet := fun h =>
       hxsl (relInt_subset_right h)
-    have hM2 : x ∈ D.M₂ ↔ x ∈ regionM1 A.zero A.cusp := by
-      change x ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet ↔ _
+    have hM2 : x ∈ D.M₂ ↔ x ∈ zeroCuspComplement A.zero A.cusp := by
+      change x ∈ zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet ↔ _
       exact ⟨fun h => h.1, fun h => ⟨h, hxrel⟩⟩
     rw [hM2, regionM1_eq_of_isEmpty]
     have hint : x ∈ interior (⋃ j, range (A.zero.piece j).map) ↔ A.zero.ratio i x < 0 := by
@@ -116,10 +116,10 @@ theorem faceModel_zero [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
       exact hr
     exact (Set.ext_iff.1 hOfeq x).1 ⟨hxOf, hxb⟩
 
-theorem faceModel_newEnd [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
-    {D : StageCutChoice74 A} (R : StageCutRows74 A D)
+theorem faceModel_newEnd [IsEmpty (Fin n)] {A : SmoothDecompositionGeometry W E}
+    {D : CutChoice A} (R : CutRows A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet)
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (e : R.slimPieces.NewEnd) {x₀ : W.Carrier} (hx₀ : x₀ ∈ R.slimPieces.endSet e.1)
     (hM : x₀ ∈ D.M₂) :
     ∃ O : Set W.Carrier, IsOpen O ∧ x₀ ∈ O ∧ O ⊆ (R.slimPieces.endNear e : Set W.Carrier) ∧
@@ -139,7 +139,7 @@ theorem faceModel_newEnd [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
   have hx₀sl : x₀ ∈ D.slimSet := by
     rw [← hunion]
     exact mem_iUnion.2 ⟨e.1.1.1, hx₀r⟩
-  have hM' : x₀ ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet := hM
+  have hM' : x₀ ∈ zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet := hM
   have hM1 := regionM1_eq_of_isEmpty A.zero A.cusp
   have hnoZ : x₀ ∉ ⋃ i, range (A.zero.piece i).map := by
     intro h
@@ -174,11 +174,11 @@ theorem faceModel_newEnd [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
   · intro x hx
     obtain ⟨⟨hxZ, hxSj⟩, hxn'⟩ := hx
     have hxint : x ∈ W.interior := R.slimPieces.endNear_interior e hxn'
-    have hxM1 : x ∈ regionM1 A.zero A.cusp := by
+    have hxM1 : x ∈ zeroCuspComplement A.zero A.cusp := by
       rw [hM1]
       intro hc
       exact hxZ (interior_subset hc)
-    have hrel : x ∈ relInt (regionM1 A.zero A.cusp) D.slimSet ↔ R.slimPieces.endFn e x < 0 := by
+    have hrel : x ∈ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet ↔ R.slimPieces.endFn e x < 0 := by
       constructor
       · intro h
         obtain ⟨-, O', hO', hxO', hO'S⟩ := mem_relInt_iff_exists_open.1 h
@@ -191,7 +191,7 @@ theorem faceModel_newEnd [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
           hO'.inter ((hZc.isOpen_compl.inter hSj.isOpen_compl).inter
             (R.slimPieces.endNear e).isOpen), ⟨hxO', ⟨hxZ, hxSj⟩, hxn'⟩⟩
         rintro y ⟨hyO', ⟨hyZ, hySj⟩, hyn⟩
-        have hyM1 : y ∈ regionM1 A.zero A.cusp := by
+        have hyM1 : y ∈ zeroCuspComplement A.zero A.cusp := by
           rw [hM1]
           intro hc
           exact hyZ (interior_subset hc)
@@ -214,8 +214,8 @@ theorem faceModel_newEnd [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
             ⟨hy2, le_of_lt (show R.slimPieces.endFn e y < 0 from hy1)⟩
           rw [← hunion]
           exact mem_iUnion.2 ⟨e.1.1.1, this.1⟩
-    have hM2 : x ∈ D.M₂ ↔ x ∉ relInt (regionM1 A.zero A.cusp) D.slimSet := by
-      change x ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet ↔ _
+    have hM2 : x ∈ D.M₂ ↔ x ∉ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet := by
+      change x ∈ zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet ↔ _
       exact ⟨fun h => h.2, fun h => ⟨hxM1, h⟩⟩
     rw [hM2, hrel, not_lt]
   · intro x hx h0
@@ -256,10 +256,10 @@ theorem residualFn_mfderiv_ne_zero (Fl : S.ResidualFace) {x : W.Carrier}
 
 end SlimPieces
 
-theorem exists_faceModel [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
-    {D : StageCutChoice74 A} (R : StageCutRows74 A D) (F : JunctionFaceFacts74 A D R)
+theorem exists_faceModel [IsEmpty (Fin n)] {A : SmoothDecompositionGeometry W E}
+    {D : CutChoice A} (R : CutRows A D) (F : JunctionFaceFacts A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet)
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (Fl : R.slimPieces.ResidualFace) {x₀ : W.Carrier} (hx₀ : x₀ ∈ R.slimPieces.residualSet Fl) :
     ∃ O : Set W.Carrier, IsOpen O ∧ x₀ ∈ O ∧ O ⊆ (R.slimPieces.residualNear Fl : Set W.Carrier) ∧
       (∀ x ∈ O, x ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn Fl x) ∧

@@ -39,7 +39,7 @@ def slimA (K : ℕ) (R : ℝ) : ℝ → ℝ := fun _ => R ^ (K + 2) * slimCurvA 
 
 end Data
 
-theorem ballVolume_nCM (ℓ : LoopLen) {R : ℝ} (hR : 0 < R) (j : LoopC ℓ) :
+theorem ballVolume_normalizedCenterMetric (ℓ : LoopLen) {R : ℝ} (hR : 0 < R) (j : LoopC ℓ) :
     ballVolume (normalizedCenterMetric (loopMetric3 ℓ) R hR) j 1 =
       ENNReal.ofReal R⁻¹ ^ 3 *
         Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ)

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedPositiveWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ShortSLTTerminalWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ShortTimeTerminalWindow
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
@@ -35,7 +35,7 @@ theorem scalar_bound_on_ball_of_top_slice_estimates {β : ℝ} (hβ : 0 < β)
       ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n) :=
-  scalar_bound_on_ball_of_short_slt_top_slice (shortSLT hβ) hend hGi hat hts hin
+  scalar_bound_on_ball_of_short_slt_top_slice (short_time_scalar_bound hβ) hend hGi hat hts hin
 
 theorem hanchor0_event_of_topInputs {β : ℝ} (hβ : 0 < β)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -51,7 +51,7 @@ theorem hanchor0_event_of_topInputs {β : ℝ} (hβ : 0 < β)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  hanchor0_event_of_shortSLT_top (shortSLT hβ) hjt htj hin
+  event_scalar_comparison_of_shortScalarWindow (short_time_scalar_bound hβ) hjt htj hin
 
 theorem hanchor0_of_topInputs {β : ℝ} (hβ : 0 < β)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
@@ -61,7 +61,7 @@ theorem hanchor0_of_topInputs {β : ℝ} (hβ : 0 < β)
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
       (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl)
-      (fun n => (K n).final_initial ((htl n).trans (htK n))) t yG) :
+      (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) t yG) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
       ∀ z ∈ riemannianBallOf ((((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
           ((htl n).trans (htK n)) le_rfl).flow.base.metric (t n)) (yG n)
@@ -71,7 +71,7 @@ theorem hanchor0_of_topInputs {β : ℝ} (hβ : 0 < β)
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) z ≤
           Q * (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) (yG n) :=
-  hanchor0_of_shortSLT_top (shortSLT hβ) htl htK hin
+  horizon_scalar_comparison_of_shortScalarWindow (short_time_scalar_bound hβ) htl htK hin
 
 theorem hanchor0_of_local {β : ℝ} (hβ : 0 < β) {s t : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
@@ -306,8 +306,8 @@ theorem hscalW_eventSlab_of_topInputs :
   intro Ctime phi ε hε hεX hεN hphi K j t hjt htj D θcap qcan T₀ p pF δb records recordsF yG a₀ ha₀
     hHI hcan hδF hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt β hβ hin Kh hKh σ y R
     hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC
-  exact hscalW_eventSlab_of_shortSLT_top hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF
-    hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt (shortSLT hβ) hin Kh hKh σ y
+  exact eventSlab_scalarBound_of_shortScalarWindow hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF
+    hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt (short_time_scalar_bound hβ) hin Kh hKh σ y
     R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC
 
 theorem hscalW_finalSlab_of_topInputs :
@@ -378,7 +378,7 @@ theorem hscalW_finalSlab_of_topInputs :
         (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
         (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
           ((htl n).trans (htK n)) le_rfl)
-        (fun n => (K n).final_initial ((htl n).trans (htK n))) t yG) →
+        (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) t yG) →
       (Kh : ℕ → ObservedHistory.{u}) → (hKh : Kh = fun n => (K n).toHistory) →
       (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) →
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
@@ -450,8 +450,8 @@ theorem hscalW_finalSlab_of_topInputs :
   intro Ctime phi ε hε hεX hεN hphi K t htl htK G hG D θcap qcan T₀ p pF δb records recordsF yG a₀
     hHI hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt β hβ hin Kh hKh
     σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC
-  exact hscalW_finalSlab_of_shortSLT_top hε hεX hεN hphi htl htK hG recordsF hHI hcan
-    hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt (shortSLT hβ) hin
+  exact horizonSlab_scalarBound_of_shortScalarWindow hε hεX hεN hphi htl htK hG recordsF hHI hcan
+    hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt (short_time_scalar_bound hβ) hin
     Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC
 
 end ObservedHistory

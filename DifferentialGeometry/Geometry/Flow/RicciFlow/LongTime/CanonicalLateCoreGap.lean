@@ -27,7 +27,7 @@ theorem one_le_of_sq_le {S : ℝ} (n : ℕ) (h : ((n : ℝ) + 1) * ((n : ℝ) + 
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   nlinarith
 
-theorem hgapP_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localGap_of_prepared_spatial_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
@@ -126,7 +126,7 @@ theorem hgapP_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (c n * ((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ n) (y n))) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -290,7 +290,7 @@ theorem hgapP_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (c n * ((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -372,9 +372,9 @@ theorem hgapP_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
   let hO := hOpen A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed
     haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin'
     hRt hradii hRρ hroom hball hdistσ hev hlt
-  let a₀ := Classical.choose (exists_initialHI F)
-  let ha₀ := (Classical.choose_spec (exists_initialHI F)).1
-  let hHI := (Classical.choose_spec (exists_initialHI F)).2
+  let a₀ := Classical.choose (exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F)
+  let ha₀ := (Classical.choose_spec (exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F)).1
+  let hHI := (Classical.choose_spec (exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F)).2
   let hK :=
     Classical.choose_spec (exists_lateThr_free Sc (fun n => one_le_of_sq_le n (hSc n))
       hP5L hδq hanti) T₀ hT₀ ind

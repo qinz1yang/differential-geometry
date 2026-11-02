@@ -17,8 +17,8 @@ universe u
 theorem exists_scalar_crossing_time_lower_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D},
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D},
         IsSolutionOn S → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
         Icc a b ⊆ D.carrier → ∀ x : M,
         S.scalar a x ≤ A → B ≤ S.scalar b x →
@@ -48,8 +48,8 @@ theorem exists_scalar_crossing_time_lower_bound :
 theorem exists_scalar_first_crossing_time_lower_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D},
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D},
         IsSolutionOn S → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
         Icc a b ⊆ D.carrier →
         (∀ x : M, S.scalar a x ≤ A) → (∃ x : M, B ≤ S.scalar b x) →

@@ -41,13 +41,13 @@ variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem slim_level_isPreconnected (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx)
     {a : ℝ} (ha : |a| < 4 * (10 ^ 5 * Δ)) :
@@ -62,7 +62,7 @@ theorem slim_level_isPreconnected (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.Sl
     exact isPreconnected_range hψ.contMDiff.continuous
 
 theorem slim_native_const (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
-    (O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2)
+    (O : CloudManifold (gafStageDim 2) Kj (Ξ 2) (cw 2)
       ((actualSlots S).stageCloud 2) ((actualSlots S).stageCloudEnlarged 2)
       (DP.stageRadius 2 (Sg 2)) (DP.stagePlane 2))
     (hO : C.toChain.slot 2 = .active O) (j : S.SlimIdx) {a : ℝ}
@@ -77,7 +77,7 @@ theorem slim_native_const (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     ((C.continuous_native 2).comp continuous_subtype_val).continuousOn
   have h56 : ∀ y ∈ S.slimY j, |S.slimEta j.1 y| < 6 * (10 ^ 5 * Δ) := fun y hy => by
     linarith only [hy.2, hΔ]
-  refine eqOn_of_isPreconnected_of_locInjOn hL hh (Zs := O.Z) ?_ (S.slimKappa1 j)
+  refine eqOn_of_isPreconnected_of_locInjOn hL hh (Zs := O.zeroSet) ?_ (S.slimKappa1 j)
     (c := realToFin1 a) ?_ ?_
   · rintro q ⟨hq, -⟩
     exact C.toChain.native_scope 2 O hO q.val
@@ -90,7 +90,7 @@ theorem slim_native_const (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
       (hl w hw).2.symm.trans ((congrArg ζ heq).trans (hl w' hw').2)⟩
 
 theorem slim_fibre_eq_level (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx)
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hy : y ∈ C.baseSet 2)
     (hyj : y ∈ ratioPiece (S.slimKappa j) (S.slimMarker j) (S.rho j.1)
       (10 ^ 5 * Δ)) :
@@ -130,6 +130,6 @@ theorem slim_fibre_eq_level (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx)
     refine ⟨⟨?_, fun h => absurd h (by decide)⟩, hxy⟩
     exact (hfp₀.trans hxy.symm) ▸ hp₀.1
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

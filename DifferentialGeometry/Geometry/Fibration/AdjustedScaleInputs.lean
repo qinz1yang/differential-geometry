@@ -10,24 +10,24 @@ import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroLimitStructure
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyEdgeKernels
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyQuantitativeBounds
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyExhaustion
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroCoresWithCircleCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualApplications
+import DifferentialGeometry.Geometry.Collapse.ScaleComparisonBounds
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciLower
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimension
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrier
 import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
@@ -72,14 +72,14 @@ import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCoverFixedDerivativeBounds
 import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
 import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidual
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
 import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
-import DifferentialGeometry.Geometry.Fibration.CloudPackets
+import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
 import DifferentialGeometry.Geometry.Metric.Basic
@@ -112,42 +112,42 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricNAS
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNAS
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCAS
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 local instance instMetricNRAS
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNRAS
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCRAS
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem source_cutoff_derivative_bound
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1) :
-    let χ : X → ℝ := fun p => markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
+    let χ : X → ℝ := fun p => markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
       (gafCircleVector P) (gafCircleMarker P) (cgpGlobalMap P.toLocalChartFamily P.zero p)
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ χ ∧ (∀ p, χ p ∈ Icc (0 : ℝ) 1) ∧
       (∀ p, (∃ j : P.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
@@ -163,7 +163,7 @@ theorem source_cutoff_derivative_bound
   obtain ⟨hF, hFd⟩ := derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT
     ⟨hσs, by linarith⟩ hσc hγc hεr
   set F := cgpGlobalMap P.toLocalChartFamily P.zero with hFdef
-  set ψ := markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+  set ψ := markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
     (gafCircleMarker P) with hψdef
   have hχ : χ = ψ ∘ F := rfl
   refine ⟨?_, fun p => hψ01 (F p), fun p hp => hψ1 p hp, fun p hp => ?_, fun p v => ?_⟩
@@ -186,31 +186,31 @@ theorem source_cutoff_derivative_bound
       _ = gafCutoffConstant * gafDerivativeBound / ρ p * Real.sqrt (g.inner p v v) := by ring
 
 theorem abs_scale_sub_le
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (q i : X) : |ρ q - ρ i| ≤ Λ * dist q i := by
   have h := P.lipschitz_scale.dist_le_mul q i
   rwa [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h
 
 theorem abs_scale_sub_le_of_coord
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (i : P.circle.finite_centres.toFinset) {q : X}
     (hq : q ∈ ball i.1 (200 * ρ i.1))
     (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) q‖ ≤ 8) :
     |ρ q - ρ i.1| ≤ 10 * Λ * ρ i.1 := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hd : dist q i.1 < 10 * ρ i.1 :=
-    LocalChartPacketsR.dist_lt_of_norm_coord_le P hi (mem_ball.mp hq) hη
+    LocalChartAtlasWithResidual.dist_lt_of_norm_coord_le P hi (mem_ball.mp hq) hη
   calc |ρ q - ρ i.1| ≤ Λ * dist q i.1 := abs_scale_sub_le P hΛ q i.1
     _ ≤ Λ * (10 * ρ i.1) := mul_le_mul_of_nonneg_left hd.le hΛ
     _ = 10 * Λ * ρ i.1 := by ring
 
 theorem contributor_scale
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (i : P.circle.finite_centres.toFinset) {px pu : X}
     (hpxi : px ∈ ball i.1 (200 * ρ i.1))
     (hηx : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) px‖ ≤ 7)
-    (hpu : pu ∈ fc04Set P.toLocalChartFamily P.zero 8)
+    (hpu : pu ∈ circleCloudSet P.toLocalChartFamily P.zero 8)
     (hmeet : (closedBall (cgpGlobalMap P.toLocalChartFamily P.zero pu) (80 * εc⁻¹ * (σ * ρ pu)) ∩
       ball (cgpGlobalMap P.toLocalChartFamily P.zero px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty) :
     |ρ pu - ρ i.1| ≤ 10 * Λ * ρ i.1 ∧ |ρ px - ρ i.1| ≤ 10 * Λ * ρ i.1 := by
@@ -228,13 +228,13 @@ theorem contributor_scale
     abs_scale_sub_le_of_coord P hΛ i hpxi (by linarith)⟩
 
 theorem mean_value
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (i : P.circle.finite_centres.toFinset) {px : X}
     (hpxi : px ∈ ball i.1 (200 * ρ i.1))
     (hηx : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) px‖ ≤ 7)
     {ι : Type*} (J : Finset ι) (q : ι → X)
-    (hq : ∀ y ∈ J, q y ∈ fc04Set P.toLocalChartFamily P.zero 8 ∧
+    (hq : ∀ y ∈ J, q y ∈ circleCloudSet P.toLocalChartFamily P.zero 8 ∧
       (closedBall (cgpGlobalMap P.toLocalChartFamily P.zero (q y)) (80 * εc⁻¹ * (σ * ρ (q y))) ∩
         ball (cgpGlobalMap P.toLocalChartFamily P.zero px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty)
     (w : ι → ℝ) (hw0 : ∀ y ∈ J, 0 ≤ w y) (hw1 : ∑ y ∈ J, w y = 1) :
@@ -263,18 +263,18 @@ theorem mean_value
     _ = 80 / 3 * Λ * ρ px := by ring
 
 theorem mean_deriv
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 < σ) (hσε : σ ≤ εc / 10000) (i : P.circle.finite_centres.toFinset) {px : X}
     (hpxi : px ∈ ball i.1 (200 * ρ i.1))
     (hηx : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) px‖ ≤ 7)
     {ι : Type*} (J : Finset ι) (q : ι → X)
-    (hq : ∀ y ∈ J, q y ∈ fc04Set P.toLocalChartFamily P.zero 8 ∧
+    (hq : ∀ y ∈ J, q y ∈ circleCloudSet P.toLocalChartFamily P.zero 8 ∧
       (closedBall (cgpGlobalMap P.toLocalChartFamily P.zero (q y)) (80 * εc⁻¹ * (σ * ρ (q y))) ∩
         ball (cgpGlobalMap P.toLocalChartFamily P.zero px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty)
-    (w : ι → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ)
-    (w' : ι → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
-    {z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+    (w : ι → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ)
+    (w' : ι → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
+    {z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : ∀ y ∈ J, HasFDerivAt (w y) (w' y) z) (hpart : ∀ᶠ z' in 𝓝 z, ∑ y ∈ J, w y z' = 1)
     {cw : ℝ} (hw' : ∀ y ∈ J, ‖w' y‖ ≤ cw / (σ * ρ px)) :
     HasFDerivAt (fun z' => ∑ y ∈ J, w y z' * ρ (q y)) (∑ y ∈ J, ρ (q y) • w' y) z ∧

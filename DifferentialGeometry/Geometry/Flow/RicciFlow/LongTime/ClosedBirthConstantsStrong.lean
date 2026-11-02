@@ -73,10 +73,10 @@ theorem exists_closedBirthConstants_strong
         (∀ t : ℝ, S.parameters.neckRadius t = S.radius) := by
   obtain ⟨Cdist, hCdist, fixed, recenter, hrecenter, prepareClass⟩ :=
     exists_common_prepared_geometric_observation_extension_before_quality_with_distance_scalars.{u}
-  obtain ⟨εbar, hεbar, uniform⟩ := exists_uniform_closed_birth_observation_estimate_packet.{u}
+  obtain ⟨εbar, hεbar, uniform⟩ := exists_uniform_closed_birth_observation_estimate.{u}
   let ε : ℝ := min (min (min (εbar / 2) (1 / 200)) coneAccuracy) εStrong.{u}
   have hε : 0 < ε :=
-    lt_min (lt_min (lt_min (by positivity) (by norm_num)) coneAccuracy_pos) εStrong_C12X_pos
+    lt_min (lt_min (lt_min (by positivity) (by norm_num)) coneAccuracy_pos) fullNeckAccuracy_pos
   have hε100 : ε < 1 / 100 :=
     ((min_le_left _ _).trans ((min_le_left _ _).trans (min_le_right _ _))).trans_lt
       (by norm_num)
@@ -156,13 +156,13 @@ theorem exists_closedBirthConstants_strong
     extension := extension.forget
     control := control
     epsilon_strong := hstrong
-    C1strong := C1h
-    C2strong := C2h
+    eventSlabRadiusCoefficient := C1h
+    eventSlabScalarComparison := C2h
     qStrong := qh
-    C1strong_ge_one := hC1h
-    C2strong_ge_one := hC2h
-    C1strong_le := hC1hb
-    C2strong_le := hC2hb
+    eventSlabRadiusCoefficient_ge_one := hC1h
+    eventSlabScalarComparison_ge_one := hC2h
+    eventSlabRadiusCoefficient_le := hC1hb
+    eventSlabScalarComparison_le := hC2hb
     qs_le_qStrong := hqh
     strongControl := hStrongV }
   have hquality : prepared.HasReserveQuality Dstar εReserve :=

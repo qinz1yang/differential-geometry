@@ -25,7 +25,7 @@ structure ClosedChainERowsSource (K : ℕ) {T : ClosedStaticThresholds (earlyDat
     (R : ClosedStaticRegister (earlyDataShared K) T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
   F : ClosedFamilyInstanceDensity K R M δ εr Λz
-  chain : Gaf02ChainEJA F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections K
+  chain : StageChainWithAdjustmentBound F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections K
     (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig R.stage.e R.stage.c
     (stageCwAt R.stage) (registerCadj K)
 
@@ -134,7 +134,7 @@ theorem height_fun (S : ClosedChainERowsSource K R M δ εr Λz) :
         S.chain.toChain.scale z :=
   by
     unfold ClosedChainRowsSource.height ClosedChainERowsSource.toRowsSource
-      Gaf02Chain.rowsHeight Gaf02Chain.rowsAxis
+      StageChain.rowsHeight StageChain.rowsAxis
     simp only [gafHeightVector, blockVectorCLM_apply, cgpEdgeTag]
     all_goals rfl
 

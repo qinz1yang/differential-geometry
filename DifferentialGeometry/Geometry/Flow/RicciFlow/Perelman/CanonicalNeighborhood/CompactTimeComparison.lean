@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
   {M : ℕ → Type*} [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
-  [∀ n, IsManifold I3 ∞ (M n)]
+  [∀ n, IsManifold ThreeSpaceModel ∞ (M n)]
 
 theorem eventually_metricComparisonOn_of_local_flow_convergence
     (U : TopologicalSpace.Opens N) {D : RealTimeInterval}
@@ -32,10 +32,10 @@ theorem eventually_metricComparisonOn_of_local_flow_convergence
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c b,
         metricDerivNormSupOn K r ((S n).base.metric t)
           ((G.base.metric t).restrictOpen U) R < epsilon)
-    (g : ∀ n, ℝ → SmoothRiemannianMetric I3 (M n)) (F : ∀ n, N → M n)
+    (g : ∀ n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (M n)) (F : ∀ n, N → M n)
     (hpair : ∀ n t, ∀ x : U, ∀ v w : TangentSpace I x,
       ((S n).base.metric t).inner x v w =
-        (g n t).inner (F n x) (mfderiv I I3 (F n) (x : N) v) (mfderiv I I3 (F n) (x : N) w))
+        (g n t).inner (F n x) (mfderiv I ThreeSpaceModel (F n) (x : N) v) (mfderiv I ThreeSpaceModel (F n) (x : N) w))
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hJsub : J ⊆ Icc c b)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U)
     (order : ℕ) {epsilon : ℝ} (hepsilon : 0 < epsilon) :

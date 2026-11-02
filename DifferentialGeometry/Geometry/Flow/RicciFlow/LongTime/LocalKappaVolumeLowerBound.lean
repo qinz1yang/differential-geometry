@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 namespace ObservedHistory
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem local_volume_lower_bound_of_fresh_kappa_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -56,9 +56,9 @@ theorem local_volume_lower_bound_of_fresh_kappa_seed {P : OrientedThreeStage.{u}
           (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,
@@ -200,9 +200,9 @@ theorem local_volume_lower_bound_including_horizon_of_fresh_kappa_seed {P : Orie
           (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,

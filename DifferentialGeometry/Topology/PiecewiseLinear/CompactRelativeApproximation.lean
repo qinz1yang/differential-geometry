@@ -29,7 +29,7 @@ end Chain
 
 section Defect
 
-theorem Moise352Stages.exists_isPLHomeomorphInto_eqOn {n : ℕ} (H : Moise352Stages.{u} n)
+theorem plApproximationTower.exists_isPLHomeomorphInto_eqOn {n : ℕ} (H : plApproximationTower.{u} n)
     {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [SecondCountableTopology M₁]
     [MetricSpace M₂] [SecondCountableTopology M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M₁]
@@ -69,7 +69,7 @@ private noncomputable def quarterRunningMin (d : ℕ → ℝ) : ℕ → ℝ
 
 section Obligation
 
-def Moise352StageStep (n : ℕ) : Prop :=
+def plApproximationTowerStep (n : ℕ) : Prop :=
   ∀ {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [SecondCountableTopology M₁]
     [MetricSpace M₂] [SecondCountableTopology M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M₁]
@@ -91,7 +91,7 @@ end Obligation
 
 section Reduction
 
-theorem moise352_of_stageStep {n : ℕ} (H : Moise352StageStep.{u} n) : Moise352.{u} n := by
+theorem moise352_of_stageStep {n : ℕ} (H : plApproximationTowerStep.{u} n) : PLApproximationOfPolyhedralManifold.{u} n := by
   classical
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ K hK h hh φ hφ hpos
   obtain ⟨T, hT⟩ := hK

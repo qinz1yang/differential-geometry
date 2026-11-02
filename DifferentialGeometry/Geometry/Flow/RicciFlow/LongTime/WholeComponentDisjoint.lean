@@ -16,8 +16,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-  {g : SmoothRiemannianMetric I3 M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M}
 
 theorem slab_subset_component {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) {p w : M}
     (hw : w ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) (hwp : w ∈ connectedComponent p) :

@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
 
-theorem A04a_postMetric_pinching (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem _root_.DifferentialGeometry.RicciFlow.LongTime.exists_postMetric_fixed_hamilton_ivey_region (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
       ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters),
         (∀ n (i : Fin (F.tower.history n).eventCount),

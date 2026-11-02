@@ -20,10 +20,10 @@ open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 noncomputable def MinimizingArm.scaleMetric
-    {g : SmoothRiemannianMetric I3 M} {x : M} (a : MinimizingArm g x)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} (a : MinimizingArm g x)
     (Q : ℝ) (hQ : 0 < Q) : MinimizingArm (DifferentialGeometry.scaleMetric Q hQ g) x where
   length := Real.sqrt Q * a.length
   length_pos := mul_pos (Real.sqrt_pos.mpr hQ) a.length_pos
@@ -42,7 +42,7 @@ noncomputable def MinimizingArm.scaleMetric
       ← sub_div, abs_div, abs_of_pos hq, mul_div_cancel₀ _ hq.ne']
 
 theorem MinimizingArm.mem_closedBall_of_distance_add
-    {g : SmoothRiemannianMetric I3 M} {x : M} (a b : MinimizingArm g x)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} (a b : MinimizingArm g x)
     {s t A : ℝ} (hs : s ∈ Icc 0 a.length) (ht : t ∈ Icc 0 b.length)
     (hsA : s ≤ A) (htA : t ≤ A) {y : M}
     (hlens : riemannianEDistOf g (a.point s) y + riemannianEDistOf g y (b.point t) =
@@ -70,7 +70,7 @@ theorem MinimizingArm.mem_closedBall_of_distance_add
     _ ≤ _ := ENNReal.ofReal_le_ofReal (by linarith)
 
 theorem SecLower.sectionalBoundedBelowAt_of_minimizingArm_distance_add
-    {g : SmoothRiemannianMetric I3 M} {x : M} {c A : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {c A : ℝ}
     (hsec : SecLower g c (riemannianClosedBallOf g x (3 * A)))
     (a b : MinimizingArm g x) {s t : ℝ}
     (hs : s ∈ Icc 0 a.length) (ht : t ∈ Icc 0 b.length) (hsA : s ≤ A) (htA : t ≤ A)
@@ -145,9 +145,9 @@ universe u
 theorem exists_windowed_tolerances_for_original_arm_lenses :
     ∃ delta : ℕ → ℝ, (∀ i, 0 < delta i) ∧ Tendsto delta atTop (𝓝 0) ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold I3 ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)] (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)) (kappa : ℝ)
+        (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)) (kappa : ℝ)
         (x : ∀ i, M i) (t eps : ℕ → ℝ)
         (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (x i) (t i)),
         (∀ i, eps i ≤ delta i) →
@@ -230,9 +230,9 @@ universe u
 theorem exists_windowed_tolerances_for_original_arm_comparisonAngles :
     ∃ delta : ℕ → ℝ, (∀ i, 0 < delta i) ∧ Tendsto delta atTop (𝓝 0) ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold I3 ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)] (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)) (kappa : ℝ)
+        (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)) (kappa : ℝ)
         (x : ∀ i, M i) (t eps : ℕ → ℝ)
         (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (x i) (t i)),
         (∀ i, eps i ≤ delta i) →
@@ -289,7 +289,7 @@ theorem exists_windowed_tolerances_for_original_arm_comparisonAngles :
     rw [comparisonAngle_scale _ _ _ (Real.sqrt_pos.mpr (W i).scalar_pos)]
     exact hi
   have hh := eventually_comparisonAngle_ge_half_of_sectional_lower_bound_on_minimizing_lenses
-    (I := I3) g x (fun i j => (normalized i j).point) L
+    (I := ThreeSpaceModel) g x (fun i j => (normalized i j).point) L
     (fun i : ℕ => ((i : ℝ) + 1)⁻¹ ^ 2) (fun i => by positivity) hLpos
     (fun i j => (normalized i j).start) hmetric hcompact hsec hlong hsmall htheta hangleNorm
   intro r hr

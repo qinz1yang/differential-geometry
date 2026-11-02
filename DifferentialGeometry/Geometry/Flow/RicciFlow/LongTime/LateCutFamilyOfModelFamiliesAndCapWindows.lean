@@ -1,15 +1,15 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowZCMain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoresBranchPersist
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcapPt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862KappaCert
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfBufferedCores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84GlueKappa
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Pinch
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromTracedRegion
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -57,7 +57,7 @@ theorem exists_lateCutFamily_of_model_families_and_cap_windows {P : OrientedThre
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max (K + 4) ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x)) ∧
@@ -230,7 +230,7 @@ theorem exists_lateCutFamily_of_model_families_and_cap_windows {P : OrientedThre
               (C / (a * ρ) ^ 2))
     : Nonempty (LateCutFamily F K slices) := by
   classical
-  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (hG2c_kappa_of_cert Hp hG2c)
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
   have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
   obtain ⟨Dcap, hD, hKL⟩ := hKL70
   have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (kcapPt Hp hKcap Dcap hD) hStrong hKL
@@ -239,7 +239,7 @@ theorem exists_lateCutFamily_of_model_families_and_cap_windows {P : OrientedThre
   have hZ0 := micro_zero_order_doubled Hp (micro_low_scalar_point Hp) hKcan
   have hpt := pointwise_curvature_derivative_bound_of_cap_or_trace Hp hP5 Ctime hP2 hZ0
     (fun Ctime' hP2' => by
-      obtain ⟨θ, hθ, h⟩ := hZC Hp hdec hP3 hcompat Ctime' hP2'
+      obtain ⟨θ, hθ, h⟩ := pointwise_curvature_derivative_bound_of_capWindow_scalar_bound Hp hdec hP3 hcompat Ctime' hP2'
       refine ⟨θ, hθ, fun Dcap C0 hD hC0 K' => ?_⟩
       obtain ⟨B, T, hBT⟩ := h Dcap C0 hD hC0 K'
       exact ⟨B, T, fun s hs T₀ h1 h2 pp rec h3 h4 h5 h6 h7 h8 y ρ hρ hZ0' hcap k hk =>

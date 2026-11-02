@@ -55,11 +55,11 @@ theorem KdataRescaleT :
         (((Ko n).rescale (c n) (hc n)).toHistory.event j).incoming.DerivativeBoundBefore
           Ctime₀ (c n * Q n)
           (min (((Ko n).rescale (c n) (hc n)).time j.succ) (tK n / c n))) := by
-  obtain ⟨Phi, hPhi, hpinch⟩ := hpinchK0_rescale.{u}
+  obtain ⟨Phi, hPhi, hpinch⟩ := exists_admissible_pinching_function_rescale.{u}
   refine ⟨Phi, hPhi, ?_⟩
   intro Ko c hc Ctime₀ Q T₀ tK p pF recordsK a₀ recordsF ha₀ hHI hcanK hδF hscaleK hbirthA
     hslabK
-  refine ⟨fun n => (Ko n).hHI_rescale (hc n) (hHI n),
+  refine ⟨fun n => (Ko n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI n),
     fun n => (Ko n).hcanK_rescale (hc n) (recordsK n) (hcanK n),
     fun n => (Ko n).hδF_rescale (hc n) (hδF n),
     fun n => (Ko n).hscaleK_rescale (hc n) (recordsK n) (hscaleK n),

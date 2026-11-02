@@ -64,7 +64,7 @@ theorem nr_le_one {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0
   rw [hρ] at hceil
   exact DifferentialGeometry.Analysis.div_sqrt_le_one_of_antitone hanti hc hT hw1 hR1 hceil
 
-theorem hanchor0_hPN_frame {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_metricScalarAt_le_mul_on_ball_of_localCanonicalWindows {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεcone : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -212,7 +212,7 @@ theorem hanchor0_hPN_frame {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hA0 : 0 < A := by linarith
     have h7 : (A + 7)⁻¹ ≤ A⁻¹ := inv_anti₀ hA0 (by linarith)
     exact mul_le_mul_of_nonneg_right h7 (by positivity)
-  have hS := ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq_ev
+  have hS := ObservedHistory.incoming_ball_scalar_comparison_of_fresh_kappa_seed_and_separation_eventually
     (K := K) (j := j)
     (t := fun n => (σ n : ℝ)) (T₀ := fun n => (Tn n : ℝ) - 1 ^ 2 / 2) (p := p)
     (recordsK := recordsK) (yG := yG) (hεcone := hεcone) (hC20 := hC2) (hphi := hphi)
@@ -227,9 +227,9 @@ theorem hanchor0_hPN_frame {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hsmall := hsmallK) (hclock := hclock) (a₀ := fun _ => 0) (ha₀ := fun _ => le_rfl)
     (hpin := fun n s x =>
       ObservedHistory.hpin_rescaled_of_records F records ind c hc n s x)
-    (hRa := hRa_of_hPN R (fun n => (aSeed n : ℝ)) hRle ha1)
+    (hRa := one_le_mul_of_natCast_add_one_le_of_one_le R (fun n => (aSeed n : ℝ)) hRle ha1)
     (T₀X := fun n => T₀o n / c n)
-    (hT₀X := hT₀X_of_hPN T₀o c (fun n => (aSeed n : ℝ)) hc hT₀o)
+    (hT₀X := div_le_of_le_mul_of_pos T₀o c (fun n => (aSeed n : ℝ)) hc hT₀o)
     (hOldX := fun _ _ _ => rfl) (hdσ := fun n => ne_top_of_lt (hyball n)) (hκ := hκ)
     (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
     (Tκ := fun n => Tf / c n) (Aκ := A + 7) (hWK := fun n => hsup ind c hc n) (hTκ := hTκ)

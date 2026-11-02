@@ -150,9 +150,9 @@ omit [SigmaCompactSpace M] in
 theorem hamilton_scalar_space_time_continuous
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0) :
-    DifferentialGeometry.RicciFlow.ScalarSTContOn
+    DifferentialGeometry.RicciFlow.ScalarContinuousOn
       (I := I) (M := M) (hamiltonSolution (I := I) (M := M) P) := by
-  exact P.isSmooth.scalarSTCont
+  exact P.isSmooth.scalarContinuousOn
 
 def hamiltonRiemannNormSq
     {g0 : SmoothRiemannianMetric I M}

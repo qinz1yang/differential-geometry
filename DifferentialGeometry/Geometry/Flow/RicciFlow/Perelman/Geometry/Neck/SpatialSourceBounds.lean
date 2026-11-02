@@ -15,14 +15,14 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {eps δ : ℝ} {x : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps δ : ℝ} {x : M}
 
 theorem SpatialNeck.scalar_upper_bound_neckBuffer (nk : SpatialNeck g eps x)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (z : neckBuffer δ) :
     metricScalarAt g (nk.map z.val) ≤ (1 + 4323 * eps) * metricScalarAt g x := by
   obtain ⟨V, Φ, hmap, hbound⟩ := nk.exists_neckBuffer_pullback_bound hfit
-  let C : Geometry.Neck.cylindricalChart I3 (M := M) :=
+  let C : Geometry.Neck.cylindricalChart ThreeSpaceModel (M := M) :=
     { domain := neckBuffer δ
       target := V
       chart := Φ

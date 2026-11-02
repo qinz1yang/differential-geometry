@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskApplications
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFibre
 
 set_option autoImplicit false
 

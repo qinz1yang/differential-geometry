@@ -106,15 +106,15 @@ theorem TerminalLimitMetric.exists_neck_spherical_barrier_of_incoming_spatialNec
         range (fun y : Sphere 2 => nk.map (y, 3)) ∧
       Disjoint (range (fun y : Sphere 2 => nk.map (y, -3)))
         (range (fun y : Sphere 2 => nk.map (y, 3))) ∧
-      (∀ t ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding I2 I3 ∞ (fun y : Sphere 2 => nk.map (y, t))) ∧
+      (∀ t ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y, t))) ∧
       (∀ y ∈ K.carrier, 2 * A < metricScalarAt L.metric y ∧ metricScalarAt L.metric y ≤ 8 * C2 ^ 2 * A) ∧
       (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
         2 * A < metricScalarAt L.metric (nk.map z) ∧ metricScalarAt L.metric (nk.map z) ≤ 8 * C2 ^ 2 * A) ∧
       nk.cylindricalChart.metricCloseOn L.metric δ
         {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ y t, t ∈ Icc (-101 : ℝ) 101 → (y, t) ∈ nk.cylindricalChart.domain) ∧
-      ∃ (cneg : DifferentialGeometry.Topology.SmoothTwoSidedCollar I2 I3 (fun y : Sphere 2 => nk.map (y, -3)))
-        (cpos : DifferentialGeometry.Topology.SmoothTwoSidedCollar I2 I3 (fun y : Sphere 2 => nk.map (y, 3))),
+      ∃ (cneg : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, -3)))
+        (cpos : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, 3))),
         cneg.radius < 1 ∧ cpos.radius < 1 ∧
         (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
           (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
@@ -141,15 +141,15 @@ theorem TerminalLimitMetric.exists_neck_spherical_barrier_of_incoming_strongNeck
         range (fun y : Sphere 2 => nk.map (y, 3)) ∧
       Disjoint (range (fun y : Sphere 2 => nk.map (y, -3)))
         (range (fun y : Sphere 2 => nk.map (y, 3))) ∧
-      (∀ t ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding I2 I3 ∞ (fun y : Sphere 2 => nk.map (y, t))) ∧
+      (∀ t ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y, t))) ∧
       (∀ y ∈ K.carrier, 2 * A < metricScalarAt L.metric y ∧ metricScalarAt L.metric y ≤ 8 * C2 ^ 2 * A) ∧
       (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
         2 * A < metricScalarAt L.metric (nk.map z) ∧ metricScalarAt L.metric (nk.map z) ≤ 8 * C2 ^ 2 * A) ∧
       nk.cylindricalChart.metricCloseOn L.metric δ
         {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ y t, t ∈ Icc (-101 : ℝ) 101 → (y, t) ∈ nk.cylindricalChart.domain) ∧
-      ∃ (cneg : DifferentialGeometry.Topology.SmoothTwoSidedCollar I2 I3 (fun y : Sphere 2 => nk.map (y, -3)))
-        (cpos : DifferentialGeometry.Topology.SmoothTwoSidedCollar I2 I3 (fun y : Sphere 2 => nk.map (y, 3))),
+      ∃ (cneg : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, -3)))
+        (cpos : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, 3))),
         cneg.radius < 1 ∧ cpos.radius < 1 ∧
         (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
           (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
@@ -215,11 +215,11 @@ theorem TerminalLimitMetric.eventually_cap_spherical_barrier
         metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric (nk.map z) ∧
           metricScalarAt L.metric (nk.map z) < 2 * C2 * metricScalarAt L.metric x) ∧
       frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-      IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+      IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
       nk.cylindricalChart.metricCloseOn L.metric δ
         {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ nk.cylindricalChart.domain) ∧
-      ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar I2 I3
+      ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel
         (fun q : Sphere 2 => nk.map (q, 1 / 2)),
         c.radius < 1 / 4 ∧ ∀ q,
           c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
@@ -450,8 +450,8 @@ theorem TerminalLimitMetric.spatial_neck_or_cap_of_canonical_neighborhoods
           metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric (nk.map z) ∧
             metricScalarAt L.metric (nk.map z) < 2 * C2 * metricScalarAt L.metric x) ∧
         frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, 1 / 2)) ∧
-        IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => nk.map (z, 1 / 2)) ∧
-        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar I2 I3
+        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => nk.map (z, 1 / 2)) ∧
+        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel
           (fun z : Sphere 2 => nk.map (z, 1 / 2)),
           c.radius < 1 / 4 ∧ ∀ z,
             c.toFun z = nk.map (z.1, 1 / 2 + (z.2 : ℝ)) ∧
@@ -532,11 +532,11 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
           range (fun q : Sphere 2 => nk.map (q, 3)) ∧
         Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
           (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-        (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding I2 I3 ∞
+        (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
           (fun q : Sphere 2 => nk.map (q, b))) ∧
-        ∃ (cneg : SmoothTwoSidedCollar I2 I3
+        ∃ (cneg : SmoothTwoSidedCollar SphereModel ThreeSpaceModel
             (fun q : Sphere 2 => nk.map (q, -3)))
-          (cpos : SmoothTwoSidedCollar I2 I3
+          (cpos : SmoothTwoSidedCollar SphereModel ThreeSpaceModel
             (fun q : Sphere 2 => nk.map (q, 3))),
           cneg.radius < 1 ∧ cpos.radius < 1 ∧
           (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
@@ -544,8 +544,8 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
           (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
             (cpos.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
       (frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-        IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-        ∃ c : SmoothTwoSidedCollar I2 I3
+        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+        ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel
             (fun q : Sphere 2 => nk.map (q, 1 / 2)),
           c.radius < 1 / 4 ∧ ∀ q,
             c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
@@ -623,17 +623,17 @@ theorem exists_uniform_spherical_barrier_at_level
               range (fun q : Sphere 2 => nk.map (q, 3)) ∧
             Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
               (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
-            ∃ (cneg : SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, -3)))
-              (cpos : SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, 3))),
+            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
+            ∃ (cneg : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
+              (cpos : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
               cneg.radius < 1 ∧ cpos.radius < 1 ∧
               (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
                 (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
               (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
                 (cpos.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
           (frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            ∃ c : SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, 1 / 2)),
+            IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+            ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
               c.radius < 1 / 4 ∧ ∀ q,
                 c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
                   (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) := by
@@ -669,17 +669,17 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level
               range (fun q : Sphere 2 => nk.map (q, 3)) ∧
             Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
               (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
-            ∃ (cneg : SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, -3)))
-              (cpos : SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, 3))),
+            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
+            ∃ (cneg : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
+              (cpos : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
               cneg.radius < 1 ∧ cpos.radius < 1 ∧
               (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
                 (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
               (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
                 (cpos.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
           (frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            ∃ c : SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, 1 / 2)),
+            IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+            ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
               c.radius < 1 / 4 ∧ ∀ q,
                 c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
                   (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) := by

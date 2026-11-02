@@ -66,7 +66,7 @@ private theorem curvatureQuadraticCombination_coord
 private theorem ricciDrift04_coord
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (t : ℝ) (x : M) (m : Fin 4 → CoordinateIdx (𝕜 := ℝ) E) :
-    ricciDrift04 (S.family.metric t) x
+    ricciDrift (S.family.metric t) x
         (fun q => coordBasisAt (I := I) x (m q)) =
       rmDrift (ricciOneUpCompInFrame S (coordInv S x)
         (coordinateFrameAt (I := I) x) t x) (rmComp S x t x)
@@ -86,7 +86,7 @@ private theorem ricciDrift04_coord
   have hc := ricciDrift_comp (S.family.metric t) basis gInv hinv
     (m 0) (m 1) (m 2) (m 3)
   rw [hv] at hc
-  change ricciDrift04 (S.family.metric t) x _ = _ at hc
+  change ricciDrift (S.family.metric t) x _ = _ at hc
   rw [hc]
   simp only [rmDrift, ricciOneUpCompInFrame, ricciCompInFrame, SolutionOn.ricciAt,
     SolutionFamily.ricciAt, rmComp, SolutionFamily.rm04, metricRm04_apply,
@@ -98,11 +98,11 @@ theorem riemann_tensor_hasDerivAt_of_solution
     HasDerivAt (fun s => S.base.rm04 s x)
       (roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-        ricciDrift04 (S.family.metric t) x) (t : ℝ) := by
+        ricciDrift (S.family.metric t) x) (t : ℝ) := by
   let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x
   let rhs := roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
     (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-    ricciDrift04 (S.family.metric t) x
+    ricciDrift (S.family.metric t) x
   have h : HasDerivAt (fun s => e (S.base.rm04 s x)) (e rhs) (t : ℝ) := by
     apply ContinuousMultilinearMap.hasDerivAt_of_basis_eval (coordBasisAt (I := I) x)
     intro m
@@ -137,7 +137,7 @@ theorem riemann_hasDerivAt_of_solution
     HasDerivAt (fun s => S.base.rm04 s x v)
       (roughLap0SField (S.family.metric t) (S.base.rm04 t) x v -
         2 * curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x v -
-        ricciDrift04 (S.family.metric t) x v) (t : ℝ) := by
+        ricciDrift (S.family.metric t) x v) (t : ℝ) := by
   let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x
   let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ v
   have h := (ev.comp e.toContinuousLinearMap).hasFDerivAt.comp_hasDerivAt
@@ -145,7 +145,7 @@ theorem riemann_hasDerivAt_of_solution
   change HasDerivAt (fun s => S.base.rm04 s x v)
     ((roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
       (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-      ricciDrift04 (S.family.metric t) x) v) (t : ℝ) at h
+      ricciDrift (S.family.metric t) x) v) (t : ℝ) at h
   simpa only [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using h
 
 theorem riemann_differentiableAt_of_solution

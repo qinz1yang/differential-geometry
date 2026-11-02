@@ -32,22 +32,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricNZ_TCP03Z_KA5_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNZ_TCP03Z_KA5_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCZ_TCP03Z_KA5_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem exists_unit_vector_zero_radial_deriv_and_circle_coord_lower_bound
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈ P.zero.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius)
@@ -56,14 +56,14 @@ theorem exists_unit_vector_zero_radial_deriv_and_circle_coord_lower_bound
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
       ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k z - dist k i)) -
-        A (circleRawCoord P.toLocalPacketsOnB i z)‖ <
+        A (circleRawCoord P.toLocalChartFamilyWithEdgeFamilyOn i z)‖ <
         E₀) :
     ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧
       1 - (γ + ζ + E₀ + β 2) ≤
         (P.zero.zero k hk).radius * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w₀ ∧
       1 - (γ + ζ + E₀ + β 2) ≤
-        A (ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w₀) 0 := by
-  let P' := P.toLocalPacketsOnB
+        A (ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi) x w₀) 0 := by
+  let P' := P.toLocalChartFamilyWithEdgeFamilyOn
   have hri := hρ i
   have hγ0 := circle_adaptation_error_nonneg P' hi
   have hE0 : 0 ≤ E₀ := by
@@ -92,7 +92,7 @@ theorem exists_unit_vector_zero_radial_deriv_and_circle_coord_lower_bound
     linarith
   obtain ⟨r₁, hr₁, hc₁⟩ := reference_component_vector hξ1 hlift hT
   have href : 1 - (γ + 0 + β 2) ≤
-      A (ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w₀) 0 := by
+      A (ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi) x w₀) 0 := by
     rw [hin]
     exact saturation_scalar hq hβ0 hβ le_rfl zero_le_one (by linarith) hc₁
   have hown0 := zero_adapted_physical P hk h1 h2 hri hΛi hζ (by linarith)
@@ -108,7 +108,7 @@ theorem exists_unit_vector_zero_radial_deriv_and_circle_coord_lower_bound
   exact ⟨w₀, hw₀, by linarith, by linarith⟩
 
 theorem norm_zero_radial_deriv_sub_circleCoord_deriv_le
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈ P.zero.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius)
@@ -117,15 +117,15 @@ theorem norm_zero_radial_deriv_sub_circleCoord_deriv_le
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
       ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k z - dist k i)) -
-        A (circleRawCoord P.toLocalPacketsOnB i z)‖ <
+        A (circleRawCoord P.toLocalChartFamilyWithEdgeFamilyOn i z)‖ <
         E₀)
     (w : TangentSpace 𝓘(ℝ, E3) x) :
     ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
           mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w) -
-        A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w)‖ ≤
+        A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi) x w)‖ ≤
       2 * Real.sqrt (4 * (γ + ζ + E₀ + β 2) + (γ + ζ + E₀ + β 2) ^ 2) *
         Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  let P' := P.toLocalPacketsOnB
+  let P' := P.toLocalChartFamilyWithEdgeFamilyOn
   have hri := hρ i
   have hR := (P.zero.zero k hk).radius_pos
   let _ := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
@@ -151,7 +151,7 @@ theorem norm_zero_radial_deriv_sub_circleCoord_deriv_le
     (mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x).smulRight
       (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) with hfdef
   set gg : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
-    mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x with hgdef
+    mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi) x with hgdef
   have hfv : ∀ v, f v = EuclideanSpace.single 0
       (s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) := fun v => by
     rw [hfdef, smul_apply, smulRight_single_apply]
@@ -222,7 +222,7 @@ theorem norm_zero_radial_deriv_sub_circleCoord_deriv_le
       rw [he]
       exact ho
     · have hge : gg (ρ i • w₀) =
-          ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w₀ := map_smul
+          ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi) x w₀ := map_smul
               _ _ _
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0
       rw [hge]
@@ -234,14 +234,14 @@ theorem norm_zero_radial_deriv_sub_circleCoord_deriv_le
   simp only [Nat.cast_one, one_mul] at hRz
   have hfw : (f - A.comp gg) w = EuclideanSpace.single 0
       (s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w) -
-        A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w) := by
+        A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi) x w) := by
     rw [sub_apply, hfv]
     rfl
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hRz (Real.sqrt_nonneg _))
 
 theorem zero_comparison_value
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {r : ℝ} (hr : 0 < r) (x y : X) :
     |(P.zero.zero k hk).radius / r *
         ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial y) -
@@ -279,43 +279,43 @@ theorem zero_comparison_value
     _ = εr * (r⁻¹ * dist x y) := by field_simp
 
 theorem norm_zero_radial_value_sub_circleCoord_lt
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (hγ : 0 ≤ γ) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈
             P.zero.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
-        A (circleRawCoord P.toLocalPacketsOnB i x)‖ <
+        A (circleRawCoord P.toLocalChartFamilyWithEdgeFamilyOn i x)‖ <
         E₀) :
     ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
           ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial i)) -
-        A (circleCoord P.toLocalPacketsOnB i hi x)‖ <
+        A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x)‖ <
       εr * ((ρ i)⁻¹ * dist x i) + E₀ + γ := by
-  let P' := P.toLocalPacketsOnB
+  let P' := P.toLocalChartFamilyWithEdgeFamilyOn
   have hri := hρ i
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]; linarith only [mem_ball.mp hx, hri]
-  have hvi : ‖circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i x‖ <
+  have hvi : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x‖ <
       γ := by
     have h := (coord_sub_split_lt_and_lipschitz P' hγ hi).1 x hxi
     rw [circleRawCoord_eq_of_mem_centres P' hi]
     exact h
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
-  have h3 : ‖A (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i x)‖ <
+  have h3 : ‖A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x)‖ <
       γ := by
     refine lt_of_le_of_lt ?_ hvi
-    have := A.le_opNorm (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i
+    have := A.le_opNorm (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i
         x)
-    nlinarith only [hAn, this, norm_nonneg (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord
+    nlinarith only [hAn, this, norm_nonneg (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord
         P' i x)]
   have h1 := zero_comparison_value P hk hri x i
   set a := (P.zero.zero k hk).radius / ρ i *
     ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial i) with ha
   set c := (ρ i)⁻¹ * (dist k x - dist k i) with hcdef
-  have hdec : EuclideanSpace.single 0 a - A (circleCoord P.toLocalPacketsOnB i hi x) =
+  have hdec : EuclideanSpace.single 0 a - A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x) =
       EuclideanSpace.single 0 (a - c) + (EuclideanSpace.single 0 c - A (circleRawCoord P' i
           x)) -
-        A (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i x) := by
+        A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x) := by
     have hsub : (EuclideanSpace.single 0 (a - c) : ℝ¹) =
         EuclideanSpace.single 0 a - EuclideanSpace.single 0 c := PiLp.single_sub 2 (0 : Fin 1)
     rw [map_sub, hsub]
@@ -326,11 +326,11 @@ theorem norm_zero_radial_value_sub_circleCoord_lt
     exact h1
   calc _ ≤ ‖(EuclideanSpace.single 0 (a - c) : ℝ¹) +
         (EuclideanSpace.single 0 c - A (circleRawCoord P' i x))‖ +
-        ‖A (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i x)‖ :=
+        ‖A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x)‖ :=
             norm_sub_le _ _
     _ ≤ (‖(EuclideanSpace.single 0 (a - c) : ℝ¹)‖ +
         ‖EuclideanSpace.single 0 c - A (circleRawCoord P' i x)‖) +
-        ‖A (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i x)‖ := by
+        ‖A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x)‖ := by
         gcongr; exact norm_add_le _ _
     _ < εr * ((ρ i)⁻¹ * dist x i) + E₀ + γ := by linarith only [hn1, hTR, h3]
 
@@ -341,7 +341,7 @@ theorem exists_zero_block_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ} {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-      (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
           vs ζ Λz U₁ U₂ Ue₁ Ue₂),
       0 ≤ Λ → 1 ≤ Δ → 1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ → γ ≤ γ₀ → β 1 ≤ η₁ → 0 < ζ →
@@ -353,16 +353,16 @@ theorem exists_zero_block_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
           A₀.comp (ContinuousLinearMap.adjoint A₀) = ContinuousLinearMap.id ℝ _ ∧
           (∀ x, dist x i < 1000 * ρ i →
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
-              A₀ (circleRawCoord P.toLocalPacketsOnB
+              A₀ (circleRawCoord P.toLocalChartFamilyWithEdgeFamilyOn
                 i x)‖ < θ ^ 2 / 2000) ∧
           ∀ x ∈ ball i (10 * ρ i),
             ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
                   ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial i)) -
-                A₀ (circleCoord P.toLocalPacketsOnB i hi x)‖ ≤ θ / 2 ∧
+                A₀ (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x)‖ ≤ θ / 2 ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
                     mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w) -
-                  A₀ (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w)‖ ≤
+                  A₀ (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi) x w)‖ ≤
                 θ / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hE₀ : (0 : ℝ) < θ ^ 2 / 2000 := by positivity
   obtain ⟨σz, hσz, hσz1, ηz, hηz, hzero⟩ := zero_raw_supplier hE₀ hν hν1
@@ -370,7 +370,7 @@ theorem exists_zero_block_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz vs
       U₁ U₂ Ue₁ Ue₂ P hΛ
     hΔ hLΛ he hT hν3 hβ3 hβ2σ hβ2 hγ hβ1 hζ hζθ hεr hΛz hσL i hi k hk hmeet
-  let P' := P.toLocalPacketsOnB
+  let P' := P.toLocalChartFamilyWithEdgeFamilyOn
   have hri := hρ i
   have hγ0 := circle_adaptation_error_nonneg P' hi
   have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]

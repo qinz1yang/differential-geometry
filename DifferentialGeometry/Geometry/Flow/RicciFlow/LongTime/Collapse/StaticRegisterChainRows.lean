@@ -22,17 +22,17 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace Gaf02Chain
+namespace StageChain
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-  {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
+  {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-end Gaf02Chain
+end StageChain
 
 namespace ClosedChainRowsSource
 
@@ -65,7 +65,7 @@ theorem exists_closedChainRowsSource (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have : ConnectedSpace (Wseq m).Carrier := (hf m).connected
   have : Nonempty M.X := ⟨M.ψ.symm (Classical.arbitrary (Wseq m).Carrier)⟩
   obtain ⟨sel, hsel⟩ := exists_gafSelection (X := M.X) (g := M.gX)
-    (hmetric := M.hmetric) (ρ := F.ρ) (hρ := F.ρ_pos) F.family.toLocalChartPackets
+    (hmetric := M.hmetric) (ρ := F.ρ) (hρ := F.ρ_pos) F.family.toLocalChartAtlas
   obtain ⟨C, hchain_sel, -⟩ := hchain sel hsel
   refine ⟨M, ?_⟩
   exact ⟨{ F := F, sel := sel, hsel := hsel, chain := C, chain_sel := hchain_sel }⟩

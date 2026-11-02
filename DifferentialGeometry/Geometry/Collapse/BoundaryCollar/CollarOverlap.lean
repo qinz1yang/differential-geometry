@@ -30,7 +30,7 @@ theorem NearlyCuspidalBoundary.not_mem_image_of_mem_component
     rw [← cusp_eq_halfZero_of_height_eq_zero hz]
   exact (Set.disjoint_left.mp (B.disjoint hij)) hpi hy
 
-theorem NearlyCuspidalBoundary.bcp03b_heights (B : NearlyCuspidalBoundary W g K δ)
+theorem NearlyCuspidalBoundary.one_le_edist_of_disjoint_collar_images (B : NearlyCuspidalBoundary W g K δ)
     (hδ : δ ≤ 1 / 2) {i j : Fin B.count}
     (hdisj : Disjoint ((B.collar i).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92})
       ((B.collar j).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92}))
@@ -49,7 +49,7 @@ theorem NearlyCuspidalBoundary.bcp03b_heights (B : NearlyCuspidalBoundary W g K 
     exact Real.sqrt_le_sqrt (by linarith)
   nlinarith
 
-theorem NearlyCuspidalBoundary.bcp03b (B : NearlyCuspidalBoundary W g K δ) (hδ : δ ≤ 1 / 2)
+theorem NearlyCuspidalBoundary.disjoint_sublevels_and_one_le_edist_of_disjoint_collar_images (B : NearlyCuspidalBoundary W g K δ) (hδ : δ ≤ 1 / 2)
     {i j : Fin B.count}
     (hdisj : Disjoint ((B.collar i).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92})
       ((B.collar j).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92}))
@@ -62,7 +62,7 @@ theorem NearlyCuspidalBoundary.bcp03b (B : NearlyCuspidalBoundary W g K δ) (hδ
     intro x y hx hy
     obtain ⟨q, hq, rfl⟩ := hFj y hy
     have hq' : q.2.val 0 ≤ 181 / 2 := hq
-    exact B.bcp03b_heights hδ hdisj (hFi x hx) ⟨q, (by linarith : q.2.val 0 < 92), rfl⟩
+    exact B.one_le_edist_of_disjoint_collar_images hδ hdisj (hFi x hx) ⟨q, (by linarith : q.2.val 0 < 92), rfl⟩
   refine ⟨Set.disjoint_left.mpr fun x hx hx' => ?_, hsep⟩
   have h := hsep x x hx hx'
   rw [riemannianEDistOf_self] at h
@@ -85,7 +85,7 @@ theorem CuspEmbedding.sublevel_subset {X : Set W.Carrier} (e : CuspEmbedding W g
             {x : W.Carrier // F x ≤ 90} ∞,
           (∀ p, F (D p).1 = p.2.1) ∧ ∀ p, (D p).1 ∈ X ↔ p.2.1 = a := by
   obtain ⟨η, F, a, har, hη, hF, hb, -, hchar, cs, hman, -, hbd, D, hD⟩ :=
-    e.bcp01 hK hδ0 hδ hε hε1
+    e.exists_smooth_height_and_sublevel_diffeomorph_with_c2_bounds hK hδ0 hδ hε hε1
   refine ⟨η, F, a, har, hη, hF, fun p hp h2 h98 => (hb p hp h2 h98).1, ?_, cs, hman, hbd, D, hD⟩
   intro y hy
   obtain ⟨p, hp, rfl, hcase⟩ := (hchar y).mp hy

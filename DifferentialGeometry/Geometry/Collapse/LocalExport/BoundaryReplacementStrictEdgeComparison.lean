@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBValueBEC
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBValue
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
 
 set_option autoImplicit false
@@ -45,7 +45,7 @@ theorem ec_value_edgeB {Δ : ℝ} (hΔ : 1 ≤ Δ) :
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
       {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-      (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+      (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
         T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM),
       σ⁻¹ ≤ Lmax → b ≤ η → 3 * b ≤ σ → b * (2 * (20 * Δ + 1)) ≤ 1 → b < 1 / 1000000 →
       s < 1 / 1000000 → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
@@ -55,7 +55,7 @@ theorem ec_value_edgeB {Δ : ℝ} (hΔ : 1 ≤ Δ) :
         ∃ a c : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
           |ρ j / ρ i * F.edgeB.coord j x - (a * F.edgeB.coord i x + c)| < 1 / 100 := by
   obtain ⟨σ, hσ, hσ1, η, hη, hEC⟩ :=
-    edgeB_value_of_localPacketsWithZeroCore (θ := 1 / 100) (ν := 1 / 10 ^ 7) (by norm_num) (by norm_num)
+    edgeB_value_of_localChartsWithZeroCores (θ := 1 / 100) (ν := 1 / 10 ^ 7) (by norm_num) (by norm_num)
       (by norm_num) hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -67,7 +67,7 @@ theorem ec_value_edgeB {Δ : ℝ} (hΔ : 1 ≤ Δ) :
   obtain ⟨a, ha, hlin⟩ := hEC F hσL hbη h3b hbH hb hs hΛ hLΛ hμ hτ
     (by linarith only [hμΔ]) i hi j hj hsupp
   refine ⟨a, ρ j / ρ i * F.edgeB.coordOfMem j hj i, ha, fun x hx => ?_⟩
-  rw [F.edgeB.coord_BAUGA_of_mem hj, F.edgeB.coord_BAUGA_of_mem hi]
+  rw [F.edgeB.coord_eq_coordOfMem_of_mem hj, F.edgeB.coord_eq_coordOfMem_of_mem hi]
   exact hlin x hx
 
 section Carrier
@@ -75,7 +75,7 @@ section Carrier
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem LocalPacketsOnBFRZ.strict_replacement {Δ : ℝ} (hΔ : 2 ≤ Δ) :
+theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -96,7 +96,7 @@ theorem LocalPacketsOnBFRZ.strict_replacement {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∀ (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3),
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]
-      (F : LocalPacketsOnBFRZ (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+      (F : BoundaryLocalChartFamilyWithZeroSublevelTypes (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
         (fun x => ρ x) (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
         {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}

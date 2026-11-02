@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDeriv
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZClosed
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelClosed
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDerivativeTolerances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryPacketsBFRZClosed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsLocalChartFamilyClosed
 
 set_option autoImplicit false
 
@@ -25,7 +25,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 theorem exists_edge_comparison_derivative_bound (θ : ℝ) (hθ : 0 < θ) (hθ1 : θ < 1)
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
-    ∃ (P : C14Pre) (Lc η₀ : ℝ), 0 < Lc ∧ 0 < η₀ ∧
+    ∃ (P : LocalChartFamilyParameters) (Lc η₀ : ℝ), 0 < Lc ∧ 0 < η₀ ∧
       P.b ≤ η₀ ∧ P.β 1 ≤ η₀ ∧ P.σc ≤ θ ^ 2 / 10 ^ 8 ∧ P.μ * P.Δ < θ / 100 ∧
       ∀ (X : ℕ → Type) [_mX : ∀ i, MetricSpace (X i)] [_cX : ∀ i, ChartedSpace E3 (X i)]
         [_iX : ∀ i, IsManifold 𝓘(ℝ, E3) ∞ (X i)] [_kX : ∀ i, CompactSpace (X i)]
@@ -44,17 +44,17 @@ theorem exists_edge_comparison_derivative_bound (θ : ℝ) (hθ : 0 < θ) (hθ1 
         ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         (∀ p, firstVolumeScale (g i) p P.w / 2 < ρ p ∧
           ρ p < 2 * firstVolumeScale (g i) p (P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3))) ∧
-        ∃ F : LocalPacketsOnBFRZ (X i) (g i) (hmetric i) ρ hρpos P.Λ P.β P.Δ P.σs K
+        ∃ F : BoundaryLocalChartFamilyWithZeroSublevelTypes (X i) (g i) (hmetric i) ρ hρpos P.Λ P.β P.Δ P.σs K
           P.σc P.μ P.b P.s P.b' P.s' P.ε P.γc P.βc Lmax P.τ P.γ δ P.εr P.e P.T V
           P.vs P.ζ P.Λz univ univ univ univ (hor i),
-        let L := F.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB
+        let L := F.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn
         ∀ i₀, i₀ ∈ L.edgeB.centres → ∀ j, j ∈ edgeComparisonList L i₀ →
           ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i₀ (20 * P.Δ * ρ i₀), ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               (ρ i₀)⁻¹ ^ 2 * (g i).inner x w w = 1 →
                 |ρ j / ρ i₀ * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord j) x w -
                   a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i₀) x w| < θ := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localPacketsOnBFRZ_closed K hK A hA
+  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_zeroModelRankTwoZeroSublevelsLocalChartFamily_closed K hK A hA
   obtain ⟨p1, -, rfl, -, h⟩ :=
     c14_stage_circ edgeComparisonTolerances ha₂ (r := 1) one_pos h
   obtain ⟨p2, rfl, -, -, h⟩ :=
@@ -91,7 +91,7 @@ theorem exists_edge_comparison_derivative_bound (θ : ℝ) (hθ : 0 < θ) (hθ1 
   filter_upwards [hV Lmax hLmax] with i hi
   obtain ⟨ρ, hρpos, hρb, ⟨F⟩⟩ := hi
   have hμ1 : P.μ ≤ 1 / 100 := P.μ_le.trans (by norm_num)
-  have hτ1 : P.τ ≤ 1 / 100 := P.τ_le30.trans (by norm_num)
+  have hτ1 : P.τ ≤ 1 / 100 := P.tau_le_one_over_ten_pow_thirty.trans (by norm_num)
   have hs6 : P.s < 1 / 1000000 := by
     simpa only [show (10 : ℝ) ^ 6 = 1000000 by norm_num] using P.s_lt6
   exact ⟨ρ, hρpos, hρb, F,

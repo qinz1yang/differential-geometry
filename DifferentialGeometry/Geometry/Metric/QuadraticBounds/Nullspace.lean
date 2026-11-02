@@ -157,7 +157,7 @@ theorem mem_twoTensorLeftKernel_iff
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (v : TangentSpace I x) :
     v ∈ twoTensorLeftKernel (I := I) (M := M) A ↔
-      ∀ w : TangentSpace I x, eval02 (I := I) (M := M) A v w = 0 := by
+      ∀ w : TangentSpace I x, tensorBilinearEval (I := I) (M := M) A v w = 0 := by
   rw [twoTensorLeftKernel_eq_ker_tensor02BilinForm, LinearMap.mem_ker]
   constructor
   · intro hv w
@@ -178,9 +178,9 @@ theorem eq_zero_iff_mem_twoTensorLeftKernel
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     {v : TangentSpace I x}
     (hsym : ∀ u w : TangentSpace I x,
-      eval02 (I := I) (M := M) A u w = eval02 (I := I) (M := M) A w u)
-    (hpsd : ∀ u : TangentSpace I x, 0 ≤ quad02 (I := I) (M := M) A u) :
-    quad02 (I := I) (M := M) A v = 0 ↔
+      tensorBilinearEval (I := I) (M := M) A u w = tensorBilinearEval (I := I) (M := M) A w u)
+    (hpsd : ∀ u : TangentSpace I x, 0 ≤ tensorQuadraticForm (I := I) (M := M) A u) :
+    tensorQuadraticForm (I := I) (M := M) A v = 0 ↔
       v ∈ twoTensorLeftKernel (I := I) (M := M) A := by
   let B : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
     tensor02BilinForm (I := I) (M := M) A
@@ -209,10 +209,10 @@ theorem twoTensorLeftKernel_eq_bot_iff_positive_definite
     {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hsym : ∀ u w : TangentSpace I x,
-      eval02 (I := I) (M := M) A u w = eval02 (I := I) (M := M) A w u)
-    (hpsd : ∀ u : TangentSpace I x, 0 ≤ quad02 (I := I) (M := M) A u) :
+      tensorBilinearEval (I := I) (M := M) A u w = tensorBilinearEval (I := I) (M := M) A w u)
+    (hpsd : ∀ u : TangentSpace I x, 0 ≤ tensorQuadraticForm (I := I) (M := M) A u) :
     twoTensorLeftKernel (I := I) (M := M) A = ⊥ ↔
-      ∀ v : TangentSpace I x, v ≠ 0 → 0 < quad02 (I := I) (M := M) A v := by
+      ∀ v : TangentSpace I x, v ≠ 0 → 0 < tensorQuadraticForm (I := I) (M := M) A v := by
   let B : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
     tensor02BilinForm (I := I) (M := M) A
   have hsymB : ∀ u w, B u w = B w u := by
@@ -261,10 +261,10 @@ theorem twoTensorLeftKernel_map_linearEquiv
   rw [mem_twoTensorLeftKernel_iff, mem_twoTensorLeftKernel_iff]
   constructor
   · intro hw z
-    have heval : eval02 (I := I) (M := M)
+    have heval : tensorBilinearEval (I := I) (M := M)
         (tensor02PullbackCLE (I := I) (M := M) e.symm A)
           w (e (e.symm z)) =
-        eval02 (I := I) (M := M) A (e.symm w) (e.symm z) := by
+        tensorBilinearEval (I := I) (M := M) A (e.symm w) (e.symm z) := by
       rw [← e.apply_symm_apply w]
       rw [tensor02PullbackCLE_apply, tensor02PullbackCLM_eval]
       simp
@@ -272,9 +272,9 @@ theorem twoTensorLeftKernel_map_linearEquiv
     exact hw (e.symm z)
   · intro hw z
     have h := hw (e z)
-    have heval : eval02 (I := I) (M := M)
+    have heval : tensorBilinearEval (I := I) (M := M)
         (tensor02PullbackCLE (I := I) (M := M) e.symm A) w (e z) =
-        eval02 (I := I) (M := M) A (e.symm w) z := by
+        tensorBilinearEval (I := I) (M := M) A (e.symm w) z := by
       rw [← e.apply_symm_apply w]
       rw [tensor02PullbackCLE_apply, tensor02PullbackCLM_eval]
       simp

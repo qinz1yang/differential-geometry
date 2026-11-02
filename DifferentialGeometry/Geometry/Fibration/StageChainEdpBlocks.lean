@@ -90,22 +90,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_EDPE
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_EDPE
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_EDPE
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem globalMap_heightAxis
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (p : X) :
     EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
         (cgpGlobalMap P.toLocalChartFamily P.zero p)) =
@@ -117,7 +117,7 @@ theorem globalMap_heightAxis
   field_simp
 
 theorem globalMap_edgeAxis
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset) (p : X) :
     EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector P.toLocalChartFamily P.zero j
         (cgpGlobalMap P.toLocalChartFamily P.zero p)) =
@@ -126,19 +126,19 @@ theorem globalMap_edgeAxis
     smul_eq_mul]
 
 theorem edge_cutoff_eq_one
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.edge.centres) {p : X} (hp : p ∈ ball j (100 * Δ * ρ j))
     (hη : |P.edge.coord j p| < 8 * Δ) (ht : P.edge.smoothing p / ρ p ≤ 8 * Δ) :
     P.edge.cutoff j p = 1 := by
   rw [edge_identity P.toLocalChartFamily hj hp hη hΔ]
-  have h0 : cfsRamp lc87EdgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ) = 0 := by
-    refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
+  have h0 : cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ) = 0 := by
+    refine cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) ?_
     rw [cgpHeight, div_le_iff₀ hΔ]
     linarith
   rw [h0, sub_zero]
 
 theorem edgeMarker_eq_one
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.edge.centres) {p : X} (hp : p ∈ ball j (100 * Δ * ρ j))
     (hη : |P.edge.coord j p| < 8 * Δ) (ht3 : 3 / 10 * Δ ≤ P.edge.smoothing p / ρ p)
     (ht : P.edge.smoothing p / ρ p ≤ 8 * Δ) :
@@ -158,16 +158,16 @@ theorem edgeMarker_eq_one
       rw [cgpHeight, le_div_iff₀ hΔ]
       linarith
     rw [cgpEdgeH_eq_of_le h3]
-    have h0 : cfsRamp lc87EdgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ) = 0 := by
-      refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
+    have h0 : cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ) = 0 := by
+      refine cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) ?_
       rw [cgpHeight, div_le_iff₀ hΔ]
       linarith
     rw [h0, sub_zero]
   rw [cgpEdgeMarker, hH, one_mul]
-  exact cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hsum
+  exact cfsRamp_eq_one (fun y hy => edgeTransition_eq_one hy) (by norm_num) hsum
 
 theorem isOpen_edgeBand
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {j : X} (hj : j ∈ P.edge.centres) (a a' c' : ℝ) :
     IsOpen {p | p ∈ ball j (100 * Δ * ρ j) ∧ |P.edge.coord j p| < a ∧
       a' < P.edge.smoothing p / ρ p ∧ P.edge.smoothing p / ρ p < c'} := by
@@ -181,7 +181,7 @@ theorem isOpen_edgeBand
   tauto
 
 theorem scale_ratio_ball
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) {j p : X} (hp : p ∈ ball j (100 * Δ * ρ j)) :
     |ρ p / ρ j - 1| ≤ 100 * Δ * Λ := by
   exact Metric.abs_div_sub_one_le_of_dist_lt hρ hΛ (fun x y => by
@@ -191,32 +191,32 @@ theorem scale_ratio_ball
 
 end Family
 
-namespace Gaf02Chain
+namespace StageChain
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-  {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
+  {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 local instance instMetricN_EDPE'
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_EDPE'
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_EDPE'
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem accuracy_order (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem accuracy_order (C : StageChain P Kj Ξ Γ S eg c cw) :
     0 < c 0 ∧ c 0 < c 1 ∧ c 1 < c 2 := by
   obtain ⟨hnum, hv₁, -, -, -, -, hv₂, -, -, -, -, hv₃, -, -⟩ := C.numbers
   obtain ⟨hΞ₀, hS₀, -, -⟩ := hnum 0
@@ -235,7 +235,7 @@ theorem accuracy_order (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     linarith
   exact ⟨h0, h1, h2⟩
 
-theorem contMDiff_height_scale_and_normalized_coordinates (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem contMDiff_height_scale_and_normalized_coordinates (C : StageChain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun p => EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector P.toLocalChartFamily P.zero (C.E p))) ∧
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.scale ∧ (∀ p, 0 < C.scale p) ∧
@@ -256,7 +256,7 @@ theorem contMDiff_height_scale_and_normalized_coordinates (C : Gaf02Chain P Kj �
   exact (((EuclideanSpace.proj (0 : Fin 2)).comp
     (gafEdgeVector P.toLocalChartFamily P.zero j)).contDiff.contMDiff.comp hE).div_const _
 
-theorem heightAxis_value (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
+theorem heightAxis_value (C : StageChain P Kj Ξ Γ S eg c cw) (p : X) :
     |EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) -
         cgpEdgeMarker P.toLocalChartFamily p * P.edge.smoothing p| < c 2 * ρ p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) <
@@ -276,7 +276,7 @@ theorem heightAxis_value (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
   have := (abs_lt.mp h1).2
   linarith
 
-theorem edgeAxis_value (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem edgeAxis_value (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) (p : X) :
     |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector P.toLocalChartFamily P.zero j (C.E p)) -
         ρ j.1 * P.edge.cutoff j.1 p * P.edge.coord j.1 p| < c 2 * ρ p ∧
@@ -320,14 +320,14 @@ theorem edgeAxis_value (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have := mul_le_mul_of_nonneg_left hq1 hc2
   linarith
 
-theorem globalMap_smooth (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+theorem globalMap_smooth (C : StageChain P Kj Ξ Γ S eg c cw) :
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (cgpGlobalMap P.toLocalChartFamily P.zero) := by
   obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, -, he, -⟩ := C.std
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Δ) hΛ]
   exact rowE P.toLocalChartFamilyE P.zero hΛ (by linarith) hμ hτ hΔΛ (by linarith)
 
-theorem derivative (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
     ∃ Hd : ℝ, Hd < c 2 ∧
       (∀ p (W : TangentSpace 𝓘(ℝ, E3) p),
         |mvfderiv 𝓘(ℝ, E3) (fun y => EuclideanSpace.proj (0 : Fin 2)
@@ -422,7 +422,7 @@ theorem derivative (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     exact abs_inv_mul_sub_le_EDPE (hρ j.1) (by
       simpa only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] using h1)
 
-theorem low_branch (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000) :
+theorem low_branch (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000) :
     (∀ p, P.edge.smoothing p / ρ p ≤ 7 / 2 * Δ →
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p < 4 * Δ) ∧
@@ -466,6 +466,6 @@ theorem low_branch (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000)
   · intro h
     exact Or.inr ⟨(C.scale_pos p).2, h⟩
 
-end Gaf02Chain
+end StageChain
 
 end DifferentialGeometry.Geometry.Collapse

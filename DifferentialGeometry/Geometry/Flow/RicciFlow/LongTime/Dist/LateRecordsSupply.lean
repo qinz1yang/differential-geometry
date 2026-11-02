@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -40,8 +40,8 @@ theorem exists_late_cutoff_records_of_linked_supply {P : OrientedThreeStage.{u}}
     fun n => ?_, fun n => ⟨(hq n).1, (hq n).2.1, (hq n).2.2.2.1⟩⟩
   linarith [(hq n).2.2.2.2.1]
 
-theorem lateRecords_of_pre841 {Hs : ℕ → ObservedHistory.{u}}
-    (N : Pre841NativeData Hs) (T₀ : ℕ → ℝ) :
+theorem lateCutoffRecords_of_native {Hs : ℕ → ObservedHistory.{u}}
+    (N : CanonicalCurvatureHypotheses Hs) (T₀ : ℕ → ℝ) :
     ∃ records : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
         GeometricCutoffRecord (Hs n) e N.params,
       (∀ n e (he : T₀ n ≤ (Hs n).time e.succ) b,

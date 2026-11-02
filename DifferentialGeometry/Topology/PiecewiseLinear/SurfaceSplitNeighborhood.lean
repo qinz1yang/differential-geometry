@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 open Classical in
 omit [FiniteDimensional ℝ E] in
-theorem boundary_prism_sdiff_endpoint_disks
+theorem boundary_prism_sdiff_ends
     (K : Geometry.SimplicialComplex ℝ E) {a b : ℝ} (hab : a < b) :
     (K.space ×ˢ {a, b} ∪ (boundaryComplex 2 K).space ×ˢ Icc a b) \
         ((K.space ×ˢ {a}) ∪ (K.space ×ˢ {b})) =
@@ -163,7 +163,7 @@ theorem PLPieceIn.exists_prism_cut_cell_with_boundary_disks
   have hsafe : frontier (T.map '' P) \ ((T.map '' Q₀) ∪ (T.map '' Q₁)) = T.map '' A := by
     rw [hfront, ← image_union]
     rw [← (T.bijOn.injOn.mono hBT).image_sdiff_subset (union_subset hQ₀B hQ₁B)]
-    rw [boundary_prism_sdiff_endpoint_disks K hab]
+    rw [boundary_prism_sdiff_ends K hab]
   have hApath : IsPathConnected A := by
     obtain ⟨R, hRfin, hRspace⟩ := hP.isPolyhedron.exists_simplicialComplex
     let _ : Finite R.faces := hRfin.to_subtype
@@ -174,7 +174,7 @@ theorem PLPieceIn.exists_prism_cut_cell_with_boundary_disks
       hRB ▸ isPLSphere_boundaryComplex_space_of_isPLBall R hR
     have hBpath := hB.isPathConnected_sdiff_union_of_disjoint_isPLBall_two
       hQ₀ hQ₀B hQ₁ hQ₁B hQdis
-    rw [boundary_prism_sdiff_endpoint_disks K hab] at hBpath
+    rw [boundary_prism_sdiff_ends K hab] at hBpath
     exact hBpath
   have hsafePath : IsPathConnected (frontier (T.map '' P) \
       ((T.map '' Q₀) ∪ (T.map '' Q₁))) := by

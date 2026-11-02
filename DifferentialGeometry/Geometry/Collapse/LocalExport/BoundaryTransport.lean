@@ -58,7 +58,7 @@ theorem scaledSplittingRank_eq_of_eqOn_complement
   rw [he] at hb
   exact scaledSplittingRank_cut_eq W g ĝ (by norm_num) heq ρ hρ β hRpos hβR x hb.le
 
-theorem consumer_domain_completion
+theorem subtype_image_ball_eq_riemannianBall_and_edist_eq
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n C : ℝ} (hC : 0 ≤ C)

@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter Metric MeasureTheory DifferentialGeometry.Analysis
 open scoped Topology ContDiff
 
-namespace DiskRegularity.ConsumerAudit
+namespace DiskRegularity
 
 private theorem integrable_and_integral_realTestDbar_eq_zero
     {φ : ℂ → ℝ} (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ) :
@@ -92,4 +92,4 @@ theorem bounded_measurable_unit_gauge_with_weak_equation
       rw [integral_add hconst hCi, integral_smul_const, hDzero, zero_smul, zero_add]
       exact hC
 
-end DiskRegularity.ConsumerAudit
+end DiskRegularity

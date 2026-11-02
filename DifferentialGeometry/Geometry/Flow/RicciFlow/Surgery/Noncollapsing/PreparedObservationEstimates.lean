@@ -13,7 +13,7 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-theorem exists_prepared_extension_with_two_estimate_packets :
+theorem exists_prepared_extension_with_old_and_tail_nativeEstimates :
     ∃ εbar : ℝ, 0 < εbar ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
     ∃ (C1 C2 C1s C2s Cs τmin : ℝ) (Ctime Cgrad : ℝ≥0),
@@ -71,7 +71,7 @@ theorem exists_prepared_extension_with_two_estimate_packets :
         HEq (records (A.eventIndex i)).delta (native i).delta ∧
         HEq (records (A.eventIndex i)).order (native i).order ∧
         HEq (records (A.eventIndex i)).neck (native i).neck := by
-  obtain ⟨εbar, hεbar, analytic⟩ := exists_uniform_observation_estimate_packet.{u}
+  obtain ⟨εbar, hεbar, analytic⟩ := exists_uniform_observation_estimates.{u}
   refine ⟨εbar, hεbar, ?_⟩
   intro ε hε hε11 hεbar'
   obtain ⟨C1, C2, C1s, C2s, Cs, τmin, Ctime, Cgrad,
@@ -234,7 +234,7 @@ theorem exists_prepared_extension_with_reserved_later_class :
             hDNew hmNew haccNew) := by
   obtain ⟨fixed, recenter, hrecenter, prepareClass⟩ :=
     exists_common_prepared_geometric_observation_extension_before_quality.{u}
-  obtain ⟨εbar, hεbar, analytic⟩ := exists_uniform_observation_estimate_packet.{u}
+  obtain ⟨εbar, hεbar, analytic⟩ := exists_uniform_observation_estimates.{u}
   refine ⟨fixed, recenter, εbar, hrecenter, hεbar, ?_⟩
   intro ε hε hε11 hεbar'
   obtain ⟨C1, C2, C1s, C2s, Cs, τmin, Ctime, Cgrad,

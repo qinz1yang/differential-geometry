@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly :
+theorem false_of_selection_event_slab_late_hamilton_ivey_closed_conditional_kappa_only :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -202,7 +202,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_lateHI_prefix_cond.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_event_slab_selection_late_hamilton_ivey_prefix_depth_extension.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -221,11 +221,11 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly :
       exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2' Kh Tn
+  have hUVC := ObservedHistory.local_canonical_scalar_control_of_selection_with_variable_threshold (Ctime' := Ctime') (Cg := Cg) hC2' Kh Tn
     aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR
     (fun Rad B σ₁ σ₂ h12 h2 φ hφ Dw Dd _ _ hDw hDd _ _ _ =>
       (hclosG Rad B σ₁ σ₂ h12 h2 Dw Dd hDw hDd).filter_mono hφ.tendsto_atTop)
-  have hbcadC := ObservedHistory.hbcadC_lateHI_of_slice_data hεcone hκ hphi (by linarith) htj
+  have hbcadC := ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_uniform_slice_data hεcone hκ hphi (by linarith) htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos
     hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistC hUVC
   have hRt := tendsto_scalar_mul_time_of_window hσ hRn hRpos hwin
@@ -301,7 +301,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly :
       (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) :=
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => hslab' n i (Fin.castSucc_lt_last i))
-  have hHI' := fun n => (K n).hHI_prefixAt (j n).castSucc (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (j n).castSucc (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (j n).castSucc (recordsK n) (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (j n).castSucc).eventCount),
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
@@ -338,7 +338,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly :
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hcan hqcan hpar
     hθcap hpinch hslab hjt htj hderG hqR' hnot' hT₀' hRt (Cq := Cg) (fun n => Cg * R n) hq2 hqC hW
     hgrad hnc hρ
-  obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI
+  obtain ⟨r₀, hr₀, hctrl⟩ := exists_parabolic_curvature_control_late_hamilton_ivey
     (records := fun n => (K n).prefixLateRecords (j n).castSucc (recordsK n)) hphi hjt htj
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) hHI' hcan hδF' hqcan hpar
     hscale hbirthA' hθcap hpinch hslab hderG hqR' hnot' hT₀' hRt hanchor0 (fun n => (K
@@ -355,7 +355,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly :
     (qd := fun n => Cg * R n)
     (fun _ => le_rfl) (fun _ => le_rfl) hwitC hderivKC hbcadC hsel
 
-theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly :
+theorem false_of_selected_event_interior_late_hamilton_ivey_conditional_kappa_only :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -538,7 +538,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_event_slab_late_hamilton_ivey_closed_conditional_kappa_only.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩

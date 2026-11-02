@@ -42,7 +42,7 @@ theorem eventually_footprint_of_terminalBall (E : MetricCutCapEvent P Q a s)
     {c R : ℝ} (hc : 0 < c) (hQ : 0 < metricScalarAt E.outputMetric q)
     (hR : 17 / 16 * (c / Real.sqrt (metricScalarAt E.outputMetric q)) < R)
     (hcpt : IsCompact (riemannianClosedBallOf E.terminal.metric p R)) :
-    ∀ᶠ t in 𝓝[<] s, riemannianClosedBallOf (I := I3) (E.incoming.flow.base.metric t) p.val
+    ∀ᶠ t in 𝓝[<] s, riemannianClosedBallOf (I := ThreeSpaceModel) (E.incoming.flow.base.metric t) p.val
         (c / Real.sqrt (metricScalarAt (E.incoming.flow.base.metric t) p.val)) ⊆
       Subtype.val '' riemannianBallOf E.terminal.metric p R := by
   have : SigmaCompactSpace E.incoming.terminalRegularOpen :=

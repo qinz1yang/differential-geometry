@@ -1,11 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
 import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Fibration.StageEdgeTestPP
+import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
 import DifferentialGeometry.Geometry.Fibration.StageFirstScale
 import DifferentialGeometry.Geometry.Fibration.StageNearApplications
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Fibration.StageChainEdp01
+import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainInstance
 
 set_option autoImplicit false
@@ -34,8 +34,8 @@ theorem exists_gafSelection {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) :
-    ∃ sel : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) :
+    ∃ sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
       ∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
         cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
           (sel st x) = x := by

@@ -32,7 +32,7 @@ variable {D : RealTimeInterval}
 theorem exists_chartH1_weakly_convergent_subsequence_of_compact_range_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) {m : ℕ} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
     (p : Fin m → M) (alpha : ℕ → Real → M)

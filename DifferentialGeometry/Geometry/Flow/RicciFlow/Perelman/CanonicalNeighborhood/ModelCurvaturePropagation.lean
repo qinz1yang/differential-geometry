@@ -23,7 +23,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 private local instance propagationC1 {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] : IsManifold I3 1 M :=
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem NormalizedSequence.carrier_mem_nhdsLE
@@ -41,7 +41,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
     (hdepth : 2 * localPropagationRadius CStar ≤ X.depth i)
     (hbound : ∀ (w : (X.term i).M) (t : ℝ), t ∈ Icc (-X.depth i) 0 →
       2 ≤ (X.term i).S.scalar t w →
-      (∀ a : TangentSpace I3 w, |scalarDifferential (X.term i).S t w a| ≤
+      (∀ a : TangentSpace ThreeSpaceModel w, |scalarDifferential (X.term i).S t w a| ≤
         2 * CStar * ((X.term i).S.scalar t w * Real.sqrt ((X.term i).S.scalar t w)) *
           Real.sqrt (((X.term i).S.base.metric t).inner w a a)) ∧
       |derivWithin (fun rho : ℝ => (X.term i).S.scalar rho w) (Iic t) t| ≤
@@ -73,7 +73,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
   intro y v hmem
   have hv : v ∈ (X.interval i).carrier := hJ (hwin hmem.2)
   have hscalar : S.scalar v y ≤ 4 * L := by
-    have hh := scalar_le_of_left_derivative_bounds (I := I3) (X.term i).isSolution
+    have hh := scalar_le_of_left_derivative_bounds (I := ThreeSpaceModel) (X.term i).isSolution
       (Q := 1) (Hd := X.depth i) (t0 := 0) (L := L) (s := s) (v := v) (z := z) (y := y)
       hCStar zero_lt_one hL1 hdepth
       (by simpa only [div_one, zero_sub] using hJ)
@@ -93,7 +93,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
   have hbridge : RmNormBoundOn S (2 * Real.sqrt 3) :=
     fun t w basis horth a ha =>
       sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le S t w basis horth ha
-  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := I3)
+  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel)
     (by positivity : 0 ≤ 2 * Real.sqrt 3) hbridge hPhi' hpinch hdim hv y hL hscalar
   have hrhs : 2 * (2 * Real.sqrt 3) *
       (L + rescalePinchingFunction (X.scale i) Phi (4 * L) +
@@ -107,7 +107,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
   simpa only [rescalePinchingFunction, mul_zero, mul_assoc] using hlower
 
 theorem local_propagation_of_modelBound
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
@@ -133,7 +133,7 @@ theorem local_propagation_of_modelBound
       (Subset.rfl : Ioo (-(2 * X.depth i)) 0 ⊆ Ioo (-(2 * X.depth i)) 0)
   have hbnd : ∀ (w : (X.term i).M) (t : ℝ), t ∈ Icc (-X.depth i) 0 →
       2 ≤ (X.term i).S.scalar t w →
-      (∀ a : TangentSpace I3 w, |scalarDifferential (X.term i).S t w a| ≤
+      (∀ a : TangentSpace ThreeSpaceModel w, |scalarDifferential (X.term i).S t w a| ≤
         2 * CStar * ((X.term i).S.scalar t w * Real.sqrt ((X.term i).S.scalar t w)) *
           Real.sqrt (((X.term i).S.base.metric t).inner w a a)) ∧
       |derivWithin (fun rho : ℝ => (X.term i).S.scalar rho w) (Iic t) t| ≤
@@ -160,7 +160,7 @@ theorem canonical_neighborhood_local_propagation {kappa : ℝ} (hkappa : 0 < kap
                     C * (L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i) := by
   exact local_propagation_of_modelBound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
-      (I := I3) (by simp [ThreeSpace]) hkappa)
+      (I := ThreeSpaceModel) (by simp [ThreeSpace]) hkappa)
 
 theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
@@ -292,7 +292,7 @@ private theorem pinching_term_le_of_scale_ge_one
   nlinarith
 
 theorem exists_local_curvature_cylinder_at_scale
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
@@ -338,7 +338,7 @@ theorem exists_local_curvature_cylinder_at_scale
   exact ⟨by linarith, hrm.trans hcurv⟩
 
 theorem exists_rescaled_local_curvature_cylinder
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →

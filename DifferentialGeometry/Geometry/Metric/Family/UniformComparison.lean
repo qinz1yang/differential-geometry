@@ -75,7 +75,7 @@ theorem eventually_uniform_pullback_comparison [CompactSpace M]
   have hQ : Continuous (fun q : {t : ℝ // t ∈ D.carrier} × TangentBundle I M =>
       (G q.1.1).inner q.2.proj q.2.2 q.2.2) := by
     have hq := tensor0SFamily_quadCont (I := I) (M := M) hG.metricTensor_cont
-    simpa only [quad02, Tensor0SBundle.metricTensorField_apply] using hq
+    simpa only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply] using hq
   have hTF := DifferentialGeometry.RicciFlow.LongTime.continuousOn_tangentMap_family f hJ hf
   let U := MetricUnitTangent (I := I) (M := M) (G t₀)
   have hS : IsCompact {p : U | MetricUnitTangent.base (I := I) (M := M) p ∈ (univ : Set M)} :=

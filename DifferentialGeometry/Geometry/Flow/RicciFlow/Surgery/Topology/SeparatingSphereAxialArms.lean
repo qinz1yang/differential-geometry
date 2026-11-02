@@ -20,11 +20,11 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (e
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 private theorem exists_arm_mem_connectedComponentIn_compl_centralSphere
-    {g : SmoothRiemannianMetric I3 M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x y : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x y : M}
     (nk : SpatialNeck g eps x) {D : ℝ} (hD : 7 < D)
     (hy : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x y) :
     ∃ a : MinimizingArm g x, D / Real.sqrt (metricScalarAt g x) ≤ a.length ∧
@@ -78,7 +78,7 @@ private def separationTriple {M : Type u} (p x q : M) : ℕ → M
   | _ => q
 
 private theorem exists_minimizingArms_of_separating_centralSphere_of_le
-    {g : SmoothRiemannianMetric I3 M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {D : ℝ} (hD : 28 ≤ D) {y z : M}
     (hy : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x y)
     (hz : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x z)
@@ -197,7 +197,7 @@ private theorem exists_minimizingArms_of_separating_centralSphere_of_le
     linarith
 
 theorem SpatialNeck.exists_minimizingArms_of_separating_centralSphere
-    {g : SmoothRiemannianMetric I3 M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (heps : eps ≤ 1 / 252) {D : ℝ} (hD : 0 < D) {y z : M}
     (hy : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x y)
     (hz : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x z)

@@ -28,11 +28,11 @@ section Output
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-namespace Cfs15StageOutput
+namespace CloudManifold
 
-theorem graph_tangent (O : Cfs15StageOutput k K ε cw S T r P) (x : S) {t₀ : P x}
+theorem graph_tangent (O : CloudManifold k K ε cw S T r P) (x : S) {t₀ : P x}
     (ht₀ : t₀ ∈ ball (0 : P x) (4 * ε⁻¹ * r x))
-    (hw : (x : H) + orthogonalCoordinateSum (P x) (t₀, O.g x t₀) ∈ cfs15Omega S r)
+    (hw : (x : H) + orthogonalCoordinateSum (P x) (t₀, O.g x t₀) ∈ cloudDomain S r)
     (u : P x) :
     (u : H) + (fderiv ℝ (O.g x) t₀ u : H) ∈ LinearMap.range
       (fderiv ℝ O.ambient ((x : H) + orthogonalCoordinateSum (P x) (t₀, O.g x t₀))).toLinearMap := by
@@ -45,11 +45,11 @@ theorem graph_tangent (O : Cfs15StageOutput k K ε cw S T r P) (x : S) {t₀ : P
     (((orthogonalCoordinateSum (P x)).hasFDerivAt.comp t₀
       ((hasFDerivAt_id t₀).prodMk hgd.hasFDerivAt)).const_add (x : H))
   have hev : (fun t => O.ambient (γ t)) =ᶠ[𝓝 t₀] γ := by
-    have h1 : ∀ᶠ t in 𝓝 t₀, γ t ∈ cfs15Omega S r :=
-      hγd.continuousAt.preimage_mem_nhds ((cfs15Omega S r).isOpen.mem_nhds hw)
+    have h1 : ∀ᶠ t in 𝓝 t₀, γ t ∈ cloudDomain S r :=
+      hγd.continuousAt.preimage_mem_nhds ((cloudDomain S r).isOpen.mem_nhds hw)
     have h2 : ∀ᶠ t in 𝓝 t₀, t ∈ ball (0 : P x) (4 * ε⁻¹ * r x) := isOpen_ball.mem_nhds ht₀
     filter_upwards [h1, h2] with t hΩt hbt
-    have hZ : γ t ∈ O.Z := (O.graph_mem x t hbt).2
+    have hZ : γ t ∈ O.zeroSet := (O.graph_mem x t hbt).2
     rw [O.ambient_eq (γ t) hΩt, O.retraction ⟨γ t, hZ⟩ hΩt]
   have hDa : DifferentiableAt ℝ O.ambient (γ t₀) := (O.ambient_contDiffAt hw).differentiableAt (by simp)
   have huniq := (hDa.hasFDerivAt.comp t₀ hγd).unique (hγd.congr_of_eventuallyEq hev)
@@ -60,21 +60,21 @@ theorem graph_tangent (O : Cfs15StageOutput k K ε cw S T r P) (x : S) {t₀ : P
   rw [h]
   rfl
 
-theorem normal_projector_bound (O : Cfs15StageOutput k K ε cw S T r P)
-    (hdim : ∀ x ∈ S, Module.finrank ℝ (P x) = k) (x : S) (z : O.Z)
+theorem normal_projector_bound (O : CloudManifold k K ε cw S T r P)
+    (hdim : ∀ x ∈ S, Module.finrank ℝ (P x) = k) (x : S) (z : O.zeroSet)
     (hz : (z : H) ∈ ball (x : H) (r x)) :
     let _ := O.cs
-    ‖actualZeroSetNormalProjector k O.Z z - (P x)ᗮ.starProjection‖ ≤ 2 * (ε / 3) := by
+    ‖actualZeroSetNormalProjector k O.zeroSet z - (P x)ᗮ.starProjection‖ ≤ 2 * (ε / 3) := by
   let _ := O.cs
   have hrx := O.radius_pos x x.2
   have hε := O.eps_pos
   have hε1 : ε ≤ 1 := O.eps_le.trans (by norm_num)
   have hinv : 1 ≤ ε⁻¹ := one_le_inv₀ hε |>.mpr hε1
-  have hz3 : (z : H) ∈ O.Z ∩ ball (x : H) (3 * ε⁻¹ * r x) :=
+  have hz3 : (z : H) ∈ O.zeroSet ∩ ball (x : H) (3 * ε⁻¹ * r x) :=
     ⟨z.2, _root_.Metric.ball_subset_ball (by nlinarith) hz⟩
   rw [O.graph_eq x] at hz3
   obtain ⟨⟨t₀, ht₀, hzt⟩, -⟩ := hz3
-  have hzΩ : (z : H) ∈ cfs15Omega S r := mem_cfs15Omega_of_mem x.2 hz
+  have hzΩ : (z : H) ∈ cloudDomain S r := mem_cloudDomain_of_mem x.2 hz
   have hpz : O.p ⟨z, hzΩ⟩ = z := O.retraction z hzΩ
   obtain ⟨hTS, hfin⟩ := O.range_fderiv_ambient hzΩ
   rw [hpz] at hTS hfin
@@ -84,19 +84,19 @@ theorem normal_projector_bound (O : Cfs15StageOutput k K ε cw S T r P)
     have he : ε / 3 * r x * (r x)⁻¹ ^ 1 = ε / 3 := by field_simp
     linarith
   have hmem : ∀ u : P x, (u : H) + (fderiv ℝ (O.g x) t₀ u : H) ∈
-      actualZeroSetTangentSpace k O.Z z := by
+      actualZeroSetTangentSpace k O.zeroSet z := by
     intro u
     have h := O.graph_tangent x ht₀ (hzt ▸ hzΩ) u
     rw [← hzt, hTS] at h
     exact h
   have ha : 0 ≤ ε / 3 := by positivity
-  have hL : ∀ u ∈ P x, ‖u - (actualZeroSetTangentSpace k O.Z z).starProjection u‖ ≤
+  have hL : ∀ u ∈ P x, ‖u - (actualZeroSetTangentSpace k O.zeroSet z).starProjection u‖ ≤
       ε / 3 * ‖u‖ := by
     intro u hu
-    calc ‖u - (actualZeroSetTangentSpace k O.Z z).starProjection u‖ =
-          Metric.infDist u (actualZeroSetTangentSpace k O.Z z : Set H) := by
+    calc ‖u - (actualZeroSetTangentSpace k O.zeroSet z).starProjection u‖ =
+          Metric.infDist u (actualZeroSetTangentSpace k O.zeroSet z : Set H) := by
           simpa only [dist_eq_norm] using
-            (actualZeroSetTangentSpace k O.Z z).dist_starProjection_eq_infDist u
+            (actualZeroSetTangentSpace k O.zeroSet z).dist_starProjection_eq_infDist u
       _ ≤ dist u (u + (fderiv ℝ (O.g x) t₀ ⟨u, hu⟩ : H)) :=
           Metric.infDist_le_dist_of_mem (hmem ⟨u, hu⟩)
       _ = ‖fderiv ℝ (O.g x) t₀ ⟨u, hu⟩‖ := by
@@ -114,13 +114,13 @@ theorem normal_projector_bound (O : Cfs15StageOutput k K ε cw S T r P)
         (Submodule.starProjection_apply_eq_zero_iff (P x)).mpr (fderiv ℝ (O.g x) t₀ u).2, add_zero]
     rw [hu, map_zero] at h0
     exact Subtype.ext h0.symm
-  have hle : LinearMap.range Gr ≤ actualZeroSetTangentSpace k O.Z z := by
+  have hle : LinearMap.range Gr ≤ actualZeroSetTangentSpace k O.zeroSet z := by
     rintro _ ⟨u, rfl⟩
     exact hmem u
-  have hGreq : LinearMap.range Gr = actualZeroSetTangentSpace k O.Z z :=
+  have hGreq : LinearMap.range Gr = actualZeroSetTangentSpace k O.zeroSet z :=
     Submodule.eq_of_le_of_finrank_le hle
       (by rw [hfin, LinearMap.finrank_range_of_inj hGrinj, hdim x x.2])
-  have hR : ∀ v ∈ actualZeroSetTangentSpace k O.Z z, ‖v - (P x).starProjection v‖ ≤
+  have hR : ∀ v ∈ actualZeroSetTangentSpace k O.zeroSet z, ‖v - (P x).starProjection v‖ ≤
       ε / 3 * ‖v‖ := by
     intro v hv
     rw [← hGreq] at hv
@@ -135,33 +135,33 @@ theorem normal_projector_bound (O : Cfs15StageOutput k K ε cw S T r P)
       _ ≤ ε / 3 * ‖(u : H) + (fderiv ℝ (O.g x) t₀ u : H)‖ :=
           mul_le_mul_of_nonneg_left (norm_le_norm_add_orthogonal (P x) u.2
             (fderiv ℝ (O.g x) t₀ u).2) ha
-  have hgap := Submodule.norm_starProjection_sub_le_two_mul (P x) (actualZeroSetTangentSpace k O.Z z)
+  have hgap := Submodule.norm_starProjection_sub_le_two_mul (P x) (actualZeroSetTangentSpace k O.zeroSet z)
     ha hR hL
-  change ‖(actualZeroSetTangentSpace k O.Z z)ᗮ.starProjection - (P x)ᗮ.starProjection‖ ≤ _
+  change ‖(actualZeroSetTangentSpace k O.zeroSet z)ᗮ.starProjection - (P x)ᗮ.starProjection‖ ≤ _
   rw [Submodule.starProjection_orthogonal, Submodule.starProjection_orthogonal]
-  have heq : (ContinuousLinearMap.id ℝ H - (actualZeroSetTangentSpace k O.Z z).starProjection) -
+  have heq : (ContinuousLinearMap.id ℝ H - (actualZeroSetTangentSpace k O.zeroSet z).starProjection) -
       (ContinuousLinearMap.id ℝ H - (P x).starProjection) =
-      -((actualZeroSetTangentSpace k O.Z z).starProjection - (P x).starProjection) := by abel
+      -((actualZeroSetTangentSpace k O.zeroSet z).starProjection - (P x).starProjection) := by abel
   rw [heq, norm_neg]
   exact hgap
 
-theorem graph_certificate (O : Cfs15StageOutput k K ε cw S T r P)
+theorem graph_properties (O : CloudManifold k K ε cw S T r P)
     (hdim : ∀ x ∈ S, Module.finrank ℝ (P x) = k) :
     (∀ x : S,
       ContDiffOn ℝ ∞ (O.g x) (ball 0 (4 * r x)) ∧
       (∀ q ≤ K + 1, ∀ t ∈ ball (0 : P x) (4 * r x),
         ‖iteratedFDeriv ℝ q (O.g x) t‖ ≤ (ε / 3) * r x * ((r x)⁻¹) ^ q) ∧
-      (∀ t ∈ ball (0 : P x) (4 * r x), (x : H) + orthogonalCoordinateSum (P x) (t, O.g x t) ∈ O.Z) ∧
-      O.Z ∩ ball (x : H) (3 * r x) =
+      (∀ t ∈ ball (0 : P x) (4 * r x), (x : H) + orthogonalCoordinateSum (P x) (t, O.g x t) ∈ O.zeroSet) ∧
+      O.zeroSet ∩ ball (x : H) (3 * r x) =
         {z : H | ∃ t ∈ ball (0 : P x) (4 * r x),
           z = (x : H) + orthogonalCoordinateSum (P x) (t, O.g x t)} ∩ ball (x : H) (3 * r x)) ∧
     IsProperMap (Subtype.val :
-      {z : (⋃ x ∈ S, ball x (r x) : Set H) | (z : H) ∈ O.Z} → (⋃ x ∈ S, ball x (r x) : Set H)) ∧
+      {z : (⋃ x ∈ S, ball x (r x) : Set H) | (z : H) ∈ O.zeroSet} → (⋃ x ∈ S, ball x (r x) : Set H)) ∧
     (let _ := O.cs
      _root_.Manifold.IsSubmersion 𝓘(ℝ, H) 𝓘(ℝ, Fin k → ℝ) ∞ O.p ∧
-      (∀ z : cfs15Omega S r,
-        IsMinOn (fun y => dist (z : H) y) O.Z (O.p z : H) ∧
-          (∀ y ∈ O.Z, IsMinOn (fun w => dist (z : H) w) O.Z y → y = (O.p z : H))) ∧
+      (∀ z : cloudDomain S r,
+        IsMinOn (fun y => dist (z : H) y) O.zeroSet (O.p z : H) ∧
+          (∀ y ∈ O.zeroSet, IsMinOn (fun w => dist (z : H) w) O.zeroSet y → y = (O.p z : H))) ∧
       ∀ x ∈ S, ∀ z ∈ ball x (r x),
         ‖O.ambient z - (x + (P x).starProjection (z - x))‖ ≤ 3 * (ε / 3) * r x ∧
         ‖fderiv ℝ O.ambient z - (P x).starProjection‖ ≤ 8 * (ε / 3) ∧
@@ -169,8 +169,8 @@ theorem graph_certificate (O : Cfs15StageOutput k K ε cw S T r P)
           ‖iteratedFDeriv ℝ q (fun y => O.ambient y - (x + (P x).starProjection (y - x))) z‖ ≤
             1 * (ε / 3) * r x * ((r x)⁻¹) ^ q) ∧
     (let _ := O.cs
-     ∀ x : S, ∀ z : O.Z, (z : H) ∈ ball (x : H) (r x) →
-      ‖actualZeroSetNormalProjector k O.Z z - (P x)ᗮ.starProjection‖ ≤ 2 * (ε / 3)) := by
+     ∀ x : S, ∀ z : O.zeroSet, (z : H) ∈ ball (x : H) (r x) →
+      ‖actualZeroSetNormalProjector k O.zeroSet z - (P x)ᗮ.starProjection‖ ≤ 2 * (ε / 3)) := by
   have hε := O.eps_pos
   have hε1 : ε ≤ 1 := O.eps_le.trans (by norm_num)
   have hinv : 1 ≤ ε⁻¹ := one_le_inv₀ hε |>.mpr hε1
@@ -185,7 +185,7 @@ theorem graph_certificate (O : Cfs15StageOutput k K ε cw S T r P)
     ext z
     constructor
     · rintro ⟨hzZ, hzb⟩
-      have hz3 : z ∈ O.Z ∩ ball (x : H) (3 * ε⁻¹ * r x) := ⟨hzZ, h3 hzb⟩
+      have hz3 : z ∈ O.zeroSet ∩ ball (x : H) (3 * ε⁻¹ * r x) := ⟨hzZ, h3 hzb⟩
       rw [O.graph_eq x] at hz3
       obtain ⟨⟨t, -, rfl⟩, -⟩ := hz3
       refine ⟨⟨t, ?_, rfl⟩, hzb⟩
@@ -204,7 +204,7 @@ theorem graph_certificate (O : Cfs15StageOutput k K ε cw S T r P)
     rw [one_mul]
     exact O.ambient_jets ⟨x, hx⟩ z hz q hqK
 
-end Cfs15StageOutput
+end CloudManifold
 
 end Output
 
@@ -265,15 +265,15 @@ theorem firstStagePlanes_normal {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg) (x₀ : X) {Kj : ℕ}
     {εa cw : ℝ}
-    (O : Cfs15StageOutput (gafStageDim 0) Kj εa cw (gafCloud P.toLocalChartFamily P.zero 0)
+    (O : CloudManifold (gafStageDim 0) Kj εa cw (gafCloud P.toLocalChartFamily P.zero 0)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 0) (fun x => sg * ρ (A.rsel x₀ x)) A.plane) :
     let _ := O.cs
-    ∀ x : gafCloud P.toLocalChartFamily P.zero 0, ∀ z : O.Z,
-      (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∈
-        ball (x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    ∀ x : gafCloud P.toLocalChartFamily P.zero 0, ∀ z : O.zeroSet,
+      (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈
+        ball (x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
           (sg * ρ (A.rsel x₀ x)) →
-      ‖actualZeroSetNormalProjector (gafStageDim 0) O.Z z - (A.plane x)ᗮ.starProjection‖ ≤
+      ‖actualZeroSetNormalProjector (gafStageDim 0) O.zeroSet z - (A.plane x)ᗮ.starProjection‖ ≤
         2 * (εa / 3) :=
-  (O.graph_certificate fun x hx => (A.dimension x hx).1).2.2.2
+  (O.graph_properties fun x hx => (A.dimension x hx).1).2.2.2
 
 end DifferentialGeometry.Geometry.Collapse

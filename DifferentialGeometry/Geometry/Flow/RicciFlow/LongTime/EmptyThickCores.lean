@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeBranch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleQ1
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleCurvatureRadiusLowerBound
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

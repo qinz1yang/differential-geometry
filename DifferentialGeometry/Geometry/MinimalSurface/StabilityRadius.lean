@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.DiskDistance
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.StabilityRadiusSphereGM
+import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.SphereStabilityRadius
 
 set_option autoImplicit false
 noncomputable section

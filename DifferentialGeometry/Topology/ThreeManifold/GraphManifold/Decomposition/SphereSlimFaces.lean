@@ -259,9 +259,9 @@ theorem residualOwner_sphereResidual_true :
   rfl
 
 theorem sphere_boundaryM2 :
-    sphereSlimPieces.boundaryM2 = {x | sphereHeight x = -3 / 5} ∪ {x | sphereHeight x = 3 / 5} := by
+    sphereSlimPieces.residualBoundary = {x | sphereHeight x = -3 / 5} ∪ {x | sphereHeight x = 3 / 5} := by
   ext x
-  simp only [SlimPieces.boundaryM2, mem_iUnion, mem_union]
+  simp only [SlimPieces.residualBoundary, mem_iUnion, mem_union]
   constructor
   · rintro ⟨F, hF⟩
     obtain ⟨b, rfl⟩ := sphereResidual_surjective F

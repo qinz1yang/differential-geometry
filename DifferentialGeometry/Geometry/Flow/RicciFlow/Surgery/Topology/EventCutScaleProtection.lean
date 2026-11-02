@@ -751,7 +751,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance_of_
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (f : Sphere 2 → (H.event i).incoming.terminalRegularOpen),
-        IsSmoothEmbedding I2 ThreeModel ∞ f →
+        IsSmoothEmbedding SphereModel ThreeModel ∞ f →
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L →
           IsPreconnected K → (interior L).Nonempty → frontier L = range f →
           ∀ (q : ℝ) (hq : 0 < q),
@@ -759,16 +759,16 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance_of_
             (∀ x ∈ K, ∀ y ∈ K,
               riemannianEDistOf (scaleMetric q hq (H.event i).terminal.metric) x y ≤
                 ENNReal.ofReal D) →
-            (∀ (z : Sphere 2) (u v : TangentSpace I2 z),
+            (∀ (z : Sphere 2) (u v : TangentSpace SphereModel z),
               (c * q) * ((H.event i).terminal.metric.inner (f z)
-                (mfderiv I2 ThreeModel f z u) (mfderiv I2 ThreeModel f z u) *
+                (mfderiv SphereModel ThreeModel f z u) (mfderiv SphereModel ThreeModel f z u) *
                 (H.event i).terminal.metric.inner (f z)
-                  (mfderiv I2 ThreeModel f z v) (mfderiv I2 ThreeModel f z v) -
+                  (mfderiv SphereModel ThreeModel f z v) (mfderiv SphereModel ThreeModel f z v) -
                 ((H.event i).terminal.metric.inner (f z)
-                  (mfderiv I2 ThreeModel f z u) (mfderiv I2 ThreeModel f z v)) ^ 2) ≤
+                  (mfderiv SphereModel ThreeModel f z u) (mfderiv SphereModel ThreeModel f z v)) ^ 2) ≤
               metricRm04StandardAt (H.event i).terminal.metric (f z)
-                (mfderiv I2 ThreeModel f z u) (mfderiv I2 ThreeModel f z v)
-                (mfderiv I2 ThreeModel f z v) (mfderiv I2 ThreeModel f z u)) →
+                (mfderiv SphereModel ThreeModel f z u) (mfderiv SphereModel ThreeModel f z v)
+                (mfderiv SphereModel ThreeModel f z v) (mfderiv SphereModel ThreeModel f z u)) →
             (∃ F : PartialDiffeomorph ThreeModel ThreeModel
                 (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
               K ⊆ F.source ∧

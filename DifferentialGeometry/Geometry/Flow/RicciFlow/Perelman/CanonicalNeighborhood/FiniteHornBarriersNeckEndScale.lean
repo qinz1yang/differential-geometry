@@ -18,10 +18,10 @@ attribute [local instance] FiniteHorn.ambientMetric
 attribute [local instance] EndAngles.metric
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem not_unrestricted_neckEndScale {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+theorem not_unrestricted_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, 0 < d i)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
     ¬ (∀ a b : ℝ, -1 < a → a < b → b < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
@@ -55,7 +55,7 @@ theorem not_unrestricted_neckEndScale {g : SmoothRiemannianMetric I3 W} (H : Fin
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_of_neckEndScaleWindow
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)

@@ -178,7 +178,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinc
       (K.prefixAt_time_last _)
     exact hmain (K.prefixAt (Fin.last K.eventCount)) (K.prefixAt_time_last _) ((K.finalSlab
       hfin).restrictIncoming le_rfl hfin le_rfl)
-      (K.final_initial hfin) hv1 hv2 w q ρ hq hqC hΛR hΛt
+      (K.horizon_slab_initial_metric hfin) hv1 hv2 w q ρ hq hqC hΛR hΛt
       T₀ hT₀ (fun i hT => K.geometricCutoffRecordOfPrefix (Fin.last K.eventCount)
         (records (Fin.castLE (Nat.le_of_lt_succ (Fin.last K.eventCount).isLt) i) hT))
       (fun i hT b => hcan (Fin.castLE (Nat.le_of_lt_succ (Fin.last K.eventCount).isLt) i) hT b) hR
@@ -288,7 +288,7 @@ theorem RetainedCoreHistory.capWindow_branch_late_both (C : ℝ≥0) :
     subst hGF
     have h := hP' K records hcan hR hm hζ recordsF δb hdelta hδ qcan a₀ hq hHI hlow hbirth
       (Fin.last K.eventCount) K.horizon ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
-        (K.final_initial hfin) hslab
+        (K.horizon_slab_initial_metric hfin) hslab
       v hv1 hv2 hder w hcw
     obtain ⟨Ξ, hΞ, z₀, hinj, hz₀, hn, i, hi, b, Q, τw, hτw, hcl⟩ := h
     rw [K.stageMetric_last_restrict hfin]

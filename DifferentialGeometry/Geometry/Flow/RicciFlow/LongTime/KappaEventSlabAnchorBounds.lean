@@ -113,7 +113,7 @@ theorem hanchor0_body {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hεcone : ε 
   have htK : ∀ n, t n ≤ tK n := fun n => by
     have h1 : (σ n : ℝ) ≤ Tn n := hsT n
     linarith [hσ n, hTnK n]
-  refine sliceBCBD_kernel_body_sep_alignedG_ev (θ₀ := 1) hεcone hC20 hphi one_pos hjt htj
+  refine incoming_slab_scalar_comparison_of_separated_body (θ₀ := 1) hεcone hC20 hphi one_pos hjt htj
     hcanK (Eventually.of_forall hacc) (Eventually.of_forall hrad) (Eventually.of_forall hord)
     hpinchK0 (fun n => (K n).toHistory) rfl σ hσ y hyG R hRpos hRn (fun n => (hRlt n).le) hT₀
     Tn aSeed haT hsT has pT seedTrace L hL hCg hgood hwin one_pos hsmall hclock a₀

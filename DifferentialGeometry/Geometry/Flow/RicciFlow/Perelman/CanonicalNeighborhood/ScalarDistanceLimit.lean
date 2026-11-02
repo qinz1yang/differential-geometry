@@ -22,7 +22,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem exists_scalar_mul_sq_distance_limit_lower_bound
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
@@ -47,11 +47,11 @@ theorem exists_scalar_mul_sq_distance_limit_lower_bound
   let _ : ConnectedSpace (X.term i).M := X.connected i
   have hpos : 0 < (X.term i).S.scalar 0 (centers i) := by linarith
   by_contra hnot
-  have hdist : riemannianEDistOf (I := I3) ((X.term i).S.base.metric 0)
+  have hdist : riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
       (centers i) (points i) ≤
         ENNReal.ofReal (1 / Real.sqrt ((X.term i).S.scalar 0 (centers i))) :=
     (ENNReal.le_ofReal_iff_toReal_le
-      (riemannianEDistOf_ne_top (I := I3) ((X.term i).S.base.metric 0)
+      (riemannianEDistOf_ne_top (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
         (centers i) (points i)) (by positivity)).mpr
       (by simpa only [metricDistance] using le_of_not_gt hnot)
   have htime : (0 : ℝ) ∈ Set.Icc (-X.depth i) 0 :=

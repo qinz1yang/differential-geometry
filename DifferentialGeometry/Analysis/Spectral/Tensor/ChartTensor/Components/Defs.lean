@@ -85,7 +85,7 @@ noncomputable def dualCoordinateProductMultilinearMap (r : ℕ)
       LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k)))
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma dualCovariantCMM_apply (r : ℕ)
+@[simp] lemma dualCoordinateProductMultilinearMap_apply (r : ℕ)
     (Idx : Fin r → Fin (Module.finrank ℝ E)) (v : Fin r → E) :
     dualCoordinateProductMultilinearMap (E := E) r Idx v =
       ∏ k : Fin r, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k)) (v k) := by
@@ -96,13 +96,13 @@ omit [NeZero (Module.finrank ℝ E)] in
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma dualCovariantCMM_apply_basis_tuple (r : ℕ)
+lemma dualCoordinateProductMultilinearMap_apply_basis_tuple (r : ℕ)
     (Idx Jdx : Fin r → Fin (Module.finrank ℝ E)) :
     dualCoordinateProductMultilinearMap (E := E) r Idx
         (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) =
       if Idx = Jdx then (1 : ℝ) else 0 := by
   classical
-  rw [dualCovariantCMM_apply]
+  rw [dualCoordinateProductMultilinearMap_apply]
   by_cases hEq : Idx = Jdx
   · subst hEq
     rw [ite_eq_left rfl]
@@ -176,8 +176,8 @@ lemma tensorChartComponentProjection_basisElement (r s : ℕ)
   classical
   rw [tensorChartComponentProjection_apply, tensorChartBasisElement_apply]
   rw [smul_apply,
-    dualCovariantCMM_apply_basis_tuple (E := E) s Jdx₂ Jdx₁,
-    dualCovariantCMM_apply_basis_tuple (E := E) r Idx₁ Idx₂,
+    dualCoordinateProductMultilinearMap_apply_basis_tuple (E := E) s Jdx₂ Jdx₁,
+    dualCoordinateProductMultilinearMap_apply_basis_tuple (E := E) r Idx₁ Idx₂,
     smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -244,7 +244,7 @@ private lemma cmm_eq_sum_basis_coeffs (s : ℕ)
     refine Finset.sum_congr rfl ?_
     intro Jdx _
     rw [smul_apply,
-      dualCovariantCMM_apply (E := E) s Jdx v]
+      dualCoordinateProductMultilinearMap_apply (E := E) s Jdx v]
     rfl
   rw [h_rhs_eq]
   refine Finset.sum_congr rfl ?_

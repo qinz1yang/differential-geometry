@@ -90,7 +90,7 @@ theorem boundary_support_lists_counterexample_sequence
               (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
             letI := inducedMetricSpace ĝ
             ∃ _ : CompleteSpace ((W n).pieceInterior ⊤),
-            ∃ F : LocalPacketsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+            ∃ F : LocalChartFamilyWithZeroModelsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},

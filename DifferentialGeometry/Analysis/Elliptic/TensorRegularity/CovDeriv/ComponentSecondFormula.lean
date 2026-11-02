@@ -288,7 +288,7 @@ lemma covDerivLowerOrderTerm_eq_sum_lowerOrderSummand
   rw [covDerivLowerOrderTerm_def]
   rfl
 
-noncomputable def secondCovDerivLOGradCoeff
+noncomputable def secondCovDerivLowerOrderGradCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (m : Fin (Module.finrank ℝ E))
     (Idx Idx' : Fin r → Fin (Module.finrank ℝ E))
@@ -296,7 +296,7 @@ noncomputable def secondCovDerivLOGradCoeff
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
   covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx'
 
-noncomputable def secondCovDerivLOValueCoeff
+noncomputable def secondCovDerivLowerOrderValueCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (m n : Fin (Module.finrank ℝ E))
     (Idx Idx' : Fin r → Fin (Module.finrank ℝ E))
@@ -307,25 +307,25 @@ noncomputable def secondCovDerivLOValueCoeff
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem secondCovDerivLO_gradCoeff_contDiffOn
+theorem secondCovDerivLowerOrderGradCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (m : Fin (Module.finrank ℝ E))
     (Idx Idx' : Fin r → Fin (Module.finrank ℝ E))
     (Jdx Jdx' : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (secondCovDerivLOGradCoeff (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx')
+      (secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx')
       (chartTargetEuclid (I := I) (M := M) α) :=
   covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx'
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem secondCovDerivLO_valueCoeff_contDiffOn
+theorem secondCovDerivLowerOrderValueCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (m n : Fin (Module.finrank ℝ E))
     (Idx Idx' : Fin r → Fin (Module.finrank ℝ E))
     (Jdx Jdx' : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (secondCovDerivLOValueCoeff (I := I) (M := M) g r s α m n Idx Idx' Jdx Jdx')
+      (secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α m n Idx Idx' Jdx Jdx')
       (chartTargetEuclid (I := I) (M := M) α) :=
   euclidPartial_contDiffOn_chartTarget' (I := I) (M := M) α n
     (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx')
@@ -345,10 +345,10 @@ lemma euclidPartial_lowerOrderSummand_apply
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     euclidPartial (E := E) n
         (lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p) y =
-      secondCovDerivLOValueCoeff (I := I) (M := M) g r s α m n
+      secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α m n
           Idx p.1 Jdx p.2 y *
         rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2 y +
-      secondCovDerivLOGradCoeff (I := I) (M := M) g r s α m
+      secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α m
           Idx p.1 Jdx p.2 y *
         euclidPartial (E := E) n
           (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2) y := by
@@ -383,7 +383,7 @@ lemma euclidPartial_lowerOrderSummand_apply
         covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 z *
           rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2 z) from rfl]
   rw [hleib]
-  unfold secondCovDerivLOValueCoeff secondCovDerivLOGradCoeff
+  unfold secondCovDerivLowerOrderValueCoeff secondCovDerivLowerOrderGradCoeff
   ring
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
@@ -567,12 +567,12 @@ theorem covDerivComponent_second_eq_iteratedFDeriv_add_lowerOrder
               (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))) y
         + (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
                 (Fin s → Fin (Module.finrank ℝ E)),
-            secondCovDerivLOValueCoeff (I := I) (M := M) g r s α m n
+            secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α m n
                 Idx p.1 Jdx p.2 y *
               rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2 y)
         + (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
                 (Fin s → Fin (Module.finrank ℝ E)),
-            secondCovDerivLOGradCoeff (I := I) (M := M) g r s α m
+            secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α m
                 Idx p.1 Jdx p.2 y *
               euclidPartial (E := E) n
                 (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2) y) := by
@@ -589,10 +589,10 @@ theorem covDerivComponent_second_eq_iteratedFDeriv_add_lowerOrder
             (lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p) y) =
       (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-          (secondCovDerivLOValueCoeff (I := I) (M := M) g r s α m n
+          (secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α m n
                 Idx p.1 Jdx p.2 y *
               rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2 y +
-            secondCovDerivLOGradCoeff (I := I) (M := M) g r s α m
+            secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α m
                 Idx p.1 Jdx p.2 y *
               euclidPartial (E := E) n
                 (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2) y)) by
@@ -636,15 +636,15 @@ theorem covDerivComponent_second_existential
                     euclidPartial (E := E) n
                       (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2) y)) := by
   classical
-  refine ⟨fun p => secondCovDerivLOValueCoeff (I := I) (M := M)
+  refine ⟨fun p => secondCovDerivLowerOrderValueCoeff (I := I) (M := M)
             g r s α m n Idx p.1 Jdx p.2,
-          fun p => secondCovDerivLOGradCoeff (I := I) (M := M)
+          fun p => secondCovDerivLowerOrderGradCoeff (I := I) (M := M)
             g r s α m Idx p.1 Jdx p.2, ?_, ?_, ?_⟩
   · intro p
-    exact secondCovDerivLO_valueCoeff_contDiffOn (I := I) (M := M)
+    exact secondCovDerivLowerOrderValueCoeff_contDiffOn (I := I) (M := M)
       g r s α m n Idx p.1 Jdx p.2
   · intro p
-    exact secondCovDerivLO_gradCoeff_contDiffOn (I := I) (M := M)
+    exact secondCovDerivLowerOrderGradCoeff_contDiffOn (I := I) (M := M)
       g r s α m Idx p.1 Jdx p.2
   · intro y hy
     exact covDerivComponent_second_eq_iteratedFDeriv_add_lowerOrder

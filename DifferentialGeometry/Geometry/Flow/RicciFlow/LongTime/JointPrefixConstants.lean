@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlotsWithoutTransition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixKappaOnlyContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
@@ -946,7 +946,7 @@ theorem hrestP_of_jointPrefix_bad :
   exact false_of_joint_prefix_slots (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-      (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hL1 hL2)
+      (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
@@ -957,8 +957,8 @@ theorem hrestP_of_jointPrefix_bad :
 
 theorem hrestP_bad_numerics (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) {C1 C2 : ℝ}
     {Ctime : ℝ≥0}
-    (h1 : DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ ≤ C1)
-    (h2 : DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ ≤ C2)
+    (h1 : DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ ≤ C1)
+    (h2 : DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ ≤ C2)
     (ht : DifferentialGeometry.RicciFlow.LongTime.p6Ctime.{u} Γ ≤ Ctime) :
     LongTime.p6CoarseC.{u} (LongTime.p6FineEta Γ.epsilon) ≤ DifferentialGeometry.RicciFlow.LongTime.p6BadC.{u} Γ ∧
       2 * (max (DifferentialGeometry.RicciFlow.LongTime.p6BadC.{u} Γ) 9 +

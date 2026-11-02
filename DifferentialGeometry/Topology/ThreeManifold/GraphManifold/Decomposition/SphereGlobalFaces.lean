@@ -23,10 +23,10 @@ def sphereGlobalFaceFunctions : GlobalFaceFunctionsWithLocalCorners (sphereRowsW
 def spherePreparedGraphManifoldRows : PreparedGraphManifoldRows sphereW (BoundaryTori.empty sphereW) :=
   (spherePreparedW J).toGraphManifoldRows
 
-theorem spherePrepared_GGFF_rows : (spherePreparedGraphManifoldRows J).rows = sphereRowsW J :=
+theorem spherePreparedGraphManifoldRows_rows : (spherePreparedGraphManifoldRows J).rows = sphereRowsW J :=
   rfl
 
-theorem spherePrepared_GGFF_globalFaces :
+theorem spherePreparedGraphManifoldRows_globalFaces :
     (spherePreparedGraphManifoldRows J).globalFaces = sphereGlobalFaceFunctions J :=
   rfl
 
@@ -39,11 +39,11 @@ def spherePreparedAdaptedEdgeRimData :
     AdaptedEdgeRimWithLocalCorners (spherePreparedGraphManifoldRows J) (sphereSafe J) :=
   (sphereAdaptedEdgeRimData J).toAdaptedEdgeRim
 
-theorem sphereAdaptedEdgeRimData_GGFF_labelled :
+theorem spherePreparedAdaptedEdgeRimData_labelled :
     (spherePreparedAdaptedEdgeRimData J).labelled = sphereLabelledCornerCompatibility J :=
   rfl
 
-theorem sphereGlobalFaces_GGFF_canonical (e : sphereEdgeBundle.EdgeEnd) :
+theorem sphereGlobalFaces_canonicalWitness (e : sphereEdgeBundle.EdgeEnd) :
     ∃ V : TopologicalSpace.Opens sphereCircleBaseOpens,
       (V : Set sphereCircleBaseOpens) = circTubeBaseW e ∧ J.rimBase e.1 ∈ V ∧
       ∀ c ∈ V,
@@ -71,7 +71,7 @@ theorem nonempty_adaptedEdgeRimData_sphere :
       (sphereSafe sphereJunctions)) :=
   ⟨sphereJointPreparedAdaptedEdgeRimData⟩
 
-theorem sphereJointAdaptedEdgeRimData_GGFF_handleCount :
+theorem sphereJointPreparedAdaptedEdgeRimData_handleCount :
     sphereJointPreparedAdaptedEdgeRimData.edges.handleCount = 2 :=
   rfl
 

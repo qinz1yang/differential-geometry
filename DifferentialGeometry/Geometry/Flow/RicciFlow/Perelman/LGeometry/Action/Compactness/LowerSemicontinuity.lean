@@ -129,7 +129,7 @@ theorem lRegularizedAction_lim_compact
     [I.Boundaryless]
     (S : SolutionOn (I := I) (M := N) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := N) S)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S)
     (T a b : Real) (hab : a ≤ b)
     (p : N) (alpha : ℕ → Real → N)
     (u : ℕ → timeH1 E (b - a))
@@ -235,7 +235,7 @@ theorem lRegularizedAction_liminf
     [I.Boundaryless]
     (S : SolutionOn (I := I) (M := N) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := N) S)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S)
     (T a b : Real) (hab : a ≤ b)
     (p : N) (alpha : ℕ → Real → N)
     (u : ℕ → timeH1 E (b - a))
@@ -274,7 +274,7 @@ theorem lRegularizedAction_chart
     [I.Boundaryless]
     (S : SolutionOn (I := I) (M := N) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := N) S)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -393,7 +393,7 @@ theorem lRegularizedAction_fin_compact
     [I.Boundaryless]
     (S : SolutionOn (I := I) (M := N) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := N) S)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -616,7 +616,7 @@ theorem lRegularizedAction_fin_lsc
     [I.Boundaryless]
     (S : SolutionOn (I := I) (M := N) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := N) S)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)

@@ -14,7 +14,7 @@ theorem row_nearest_shared_abstract (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
         ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
-          Cfs15ModulusAt (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
+          smoothingModulusAt (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
           Γ * ((80 * (5 / 3) + 31) * (Ξ st Γ)⁻¹ + 2) < 1 ∧ ∃ cw : ℝ, 0 ≤ cw ∧
           ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
             (S T : Set H), S ⊆ T → TotallyBounded S →

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KLProduct
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingProductCoordinates
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequestIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesIdx
@@ -31,7 +31,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem boundary_collapse_packet_cusp
+theorem eventually_exists_cusp_adapted_boundary_collar
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -158,7 +158,7 @@ theorem boundary_collapse_packet_cusp
               (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
             letI := inducedMetricSpace ĝ
             ∃ _ : CompleteSpace ((W n).pieceInterior ⊤),
-            ∃ F : LocalPacketsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+            ∃ F : LocalChartFamilyWithZeroModelsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
@@ -193,7 +193,7 @@ theorem boundary_collapse_packet_cusp
                 (⋃ i, tsupport (P.toBoundaryCollar.block i))))) := by
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
   refine Exists.imp (fun δS => And.imp_right (fun hR => ?_))
-    (boundaryCollapse_packet_request_succ hσs hσs1 K hK A hA)
+    (eventually_exists_boundaryCollar_with_cuspTolerance_successor hσs hσs1 K hK A hA)
   refine Exists.imp (fun a₂ => And.imp_right (fun hR γ hγ hγ1 => ?_)) hR
   refine Exists.imp (fun β₀ => And.imp_right (And.imp_right
     (fun hR βc γc hβc hβγ hγc hγc1 => ?_))) (hR γ hγ hγ1)
@@ -279,7 +279,7 @@ theorem boundary_collapse_packet_cusp
     have h3 : 20 * c₃ * ρ ((P.cusp.collar i).toFun q) ≤
         20 * c₃ * cuspPhysicalScale βd L H ϑ c₃ :=
       mul_le_mul_of_nonneg_left h.le (by linarith only [hc₃])
-    exact ⟨h, h.le.trans (cuspPhysicalScale_le_bcp02 hβd hL hH hϑ hc₃),
+    exact ⟨h, h.le.trans (cuspPhysicalScale_le_betaDeriv_cube hβd hL hH hϑ hc₃),
       by linarith only [h1, hrH], by linarith only [h2, hrT], by linarith only [h3, hrE]⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -31,9 +31,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_windowed_tolerances_for_original_arm_cylinder_limit :
     ∃ delta : ℕ → ℝ, (∀ i, 0 < delta i) ∧ Tendsto delta atTop (𝓝 0) ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold I3 ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)),
+        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)),
         (∀ i, IsSolutionOn (S i)) →
         (∀ i, TangentOrientationSection (M i)) → ∀ (kappa : ℝ)
           (x : ∀ i, M i) (t eps : ℕ → ℝ)
@@ -49,14 +49,14 @@ theorem exists_windowed_tolerances_for_original_arm_cylinder_limit :
               (∀ᶠ i in atTop, theta ≤ comparisonAngle (ell i 0) (ell i 1)
                 (metricDistance ((S i).base.metric (t i))
                   ((arms i 0).point (ell i 0)) ((arms i 1).point (ell i 1)))) →
-              ∃ (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) (phi : ℕ → ℕ),
+              ∃ (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) (phi : ℕ → ℕ),
                 StrictMono phi ∧ IsAncientKappaSolution kappa L ∧ PointedFlowScalarAtBase L 1 ∧
                 ∃ F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩ (L.atTime 0) phi,
                   (∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
                     ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
                       Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
                         (F.map i) K (Icc (-A) 0) order eta)) ∧
-                  ∃ (p : Sphere 2) (e : Diffeomorph IC I3 Cylinder L.M ∞),
+                  ∃ (p : Sphere 2) (e : Diffeomorph CylinderModel ThreeSpaceModel Cylinder L.M ∞),
                     e (p, 0) = L.basepoint ∧
                     (∀ s : ℝ, s ≤ 0 → Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
                       cylinderReferenceMetric s) ∧

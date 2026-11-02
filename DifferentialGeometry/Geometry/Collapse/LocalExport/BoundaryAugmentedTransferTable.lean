@@ -109,7 +109,7 @@ section Table
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots S) (st : Fin 3) {E : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-  (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ)
+  (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ)
   (Ψ : W.pieceInterior ⊤ → E → BlockSpace (fun _ : S.IntTag => ℝ²))
   (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
     BlockSpace (fun _ : S.IntTag => ℝ²))
@@ -117,9 +117,9 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (pre ref : Φ.stageCloud st → W.pieceInterior ⊤)
 
 def portModel (a : W.pieceInterior ⊤) :
-    E → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
+    E → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
   augmentedModel (Ψ a) (S.boundaryList st a)
-    (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a))
+    (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a))
 
 def portTable (href : ∀ x, ref x ∈ S.stageCentres st)
     (hrpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (rpre x).val) = x.1)
@@ -154,20 +154,20 @@ variable (href : ∀ x, ref x ∈ S.stageCentres st)
 
 theorem portModel_blocks_differentiableAt (a : W.pieceInterior ⊤) (z : E) :
     ∀ i ∈ S.boundaryList st a, DifferentiableAt ℝ
-      (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a) i) z :=
+      (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a) i) z :=
   fun i _ => differentiableAt_bmBlocks _ (S.rho_pos a).ne' _ _ z i
 
-theorem portTable_plane {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+theorem portTable_plane {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hx : x ∈ Φ.stageCloud st) :
     (portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x =
       LinearMap.range (fderiv ℝ (augmentedPrune (Kint (ref ⟨x, hx⟩)) ∘
         portModel st eta row Ψ (ref ⟨x, hx⟩)) (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) :
-          E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+          E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   StagePlaneData.plane_of_mem _ hx
 
 theorem portTable_prune_slot (a : W.pieceInterior ⊤)
-    (v : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
-    (i : Fin S.packet.cusp.count) :
+    (v : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+    (i : Fin S.boundaryCollar.cusp.count) :
     (portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.prune a v (Sum.inr i) =
       v (Sum.inr i) :=
   augmentedPrune_apply_inr (Kint a) v i
@@ -188,14 +188,14 @@ theorem portTable_dimension (hdim : Module.finrank ℝ E = gafStageDim st)
   have ha := href ⟨x, hx⟩
   have h := augmented_plane_dimension_range (Kint (ref ⟨x, hx⟩)) (Ψ (ref ⟨x, hx⟩))
     (S.boundaryList st (ref ⟨x, hx⟩))
-    (bmBlocks (fun i => S.packet.height i (ref ⟨x, hx⟩)) (S.rho (ref ⟨x, hx⟩))
+    (bmBlocks (fun i => S.boundaryCollar.height i (ref ⟨x, hx⟩)) (S.rho (ref ⟨x, hx⟩))
       (row (ref ⟨x, hx⟩)) (eta (ref ⟨x, hx⟩) (ref ⟨x, hx⟩)))
     (z := eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) (Pc (ref ⟨x, hx⟩)) (hOWN _ ha) (Φ.stageTags st)
     (hQ _ ha) ((hM _ ha).differentiable (by norm_num) _)
     (portModel_blocks_differentiableAt st eta row _ _)
   have hplane := portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx
   exact ⟨(congrArg (fun P : Submodule ℝ
-      (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) => Module.finrank ℝ P)
+      (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) => Module.finrank ℝ P)
       hplane).trans (h.1.trans hdim), hplane.le.trans h.2⟩
 
 theorem portTable_small_pp (hM : ∀ a ∈ S.stageCentres st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
@@ -209,7 +209,7 @@ theorem portTable_small_pp (hM : ∀ a ∈ S.stageCentres st, ContDiff ℝ 2 (Ki
       ∀ m : S.MarkerIdx, S.rho (S.markerCentre m) < S.rho q / 5 →
         (portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x ≤
           LinearMap.ker ((S.markerCLM m :
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) := by
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)) := by
   intro x hx q hq m hm
   have ha := href ⟨x, hx⟩
   rw [portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
@@ -224,7 +224,7 @@ theorem portTable_scale_zero
     st = 0 → ∀ x ∈ Φ.stageCloud st,
       (portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x ≤
         LinearMap.ker ((S.scaleCLM :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) := by
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)) := by
   intro hst x hx
   have ha := href ⟨x, hx⟩
   rw [portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
@@ -244,7 +244,7 @@ theorem portTable_small_block
             ⟨x, hx⟩) →
         (portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x ≤
           LinearMap.ker ((S.markerBlockCLM m :
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ]
               WithLp 2 (ℝ² × ℝ))) := by
   intro x hx m hm
   have ha := href ⟨x, hx⟩
@@ -256,7 +256,7 @@ theorem portTable_small_block
 
 open Classical in
 theorem portTable_radius (x₀ : W.pieceInterior ⊤) (σ : ℝ)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     (portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.radius x₀ σ
         (fun q : W.pieceInterior ⊤ => S.rho q) y =
       σ * S.rho (if hyT : y ∈ Φ.stageCloudEnlarged st then rpre ⟨y, hyT⟩ else x₀) := by
@@ -293,7 +293,7 @@ theorem portTable_full_marker
         S.markerCLM m y = S.rho (S.markerCentre m) ∧
           (portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane y ≤
             LinearMap.ker ((S.markerCLM m :
-              BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) := by
+              BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)) := by
   intro εc σ hε hσ hσε x₀ m hm p hp y hy hmeet
   rw [portTable_radius, portTable_radius] at hmeet
   have hF := hFM εc σ hε hσ hσε x₀ m hm p hp y hy hmeet
@@ -336,7 +336,7 @@ theorem portTable_zero_block
         S.zeroBlockCLM k y = 0 ∧
           (portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane y ≤
             LinearMap.ker ((S.zeroBlockCLM k :
-              BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
+              BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ]
                 WithLp 2 (ℝ² × ℝ))) := by
   intro εc σ hε hσε x₀ k p hpx hρp y hy hmeet
   rw [portTable_radius, portTable_radius] at hmeet
@@ -357,7 +357,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 
 theorem radius_mcb_of_scale_kept {st : Fin 3} (hsc : S.scaleTag ∈ Φ.stageTags st)
     {sg : ℝ} (hsg : 0 < sg) :
-    ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+    ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
       (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
       ∀ L' : ℝ, 0 ≤ L' → L' * sg ≤ 1 / 5 →
       ∀ x ∈ Φ.stageCloudEnlarged st, ∀ y ∈ Φ.stageCloudEnlarged st,
@@ -371,7 +371,7 @@ theorem radius_mcb_of_scale_kept {st : Fin 3} (hsc : S.scaleTag ∈ Φ.stageTags
     rw [← scaleMarker_stageProj hsc (sel y).val, hsel y hy]
   refine radius_ratio_of_scale (S.rho_pos _) (S.rho_pos _) hsg hL ?_
   have hlip : |S.scaleMarker x - S.scaleMarker y| ≤ dist y x := by
-    rw [← map_sub, dist_comm, dist_eq_norm, ← S.scaleCLM_BAUGC_eq_scaleMarker]
+    rw [← map_sub, dist_comm, dist_eq_norm, ← S.scaleCLM_eq_scaleMarker]
     exact abs_blockMarkerCLM_le _ _
   rw [hrx, hry]
   rw [hrx, hry] at hd
@@ -390,7 +390,7 @@ theorem preimage_comparable_of_scale_kept {st : Fin 3}
   linarith only [hp]
 
 theorem radius_mcb_of_port {st : Fin 3} {sg : ℝ}
-    (hMCb : ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
+    (hMCb : ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
         W.pieceInterior ⊤,
       (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
       ∀ L' : ℝ, 0 ≤ L' → L' * (5 / 4 * sg) ≤ 1 / 5 →
@@ -398,7 +398,7 @@ theorem radius_mcb_of_port {st : Fin 3} {sg : ℝ}
         dist y x ≤ L' * max (5 / 4 * sg * S.rho (sel y)) (5 / 4 * sg * S.rho (sel x)) →
         5 / 4 * sg * S.rho (sel x) / (5 / 3) ≤ 5 / 4 * sg * S.rho (sel y) ∧
           5 / 4 * sg * S.rho (sel y) ≤ 5 / 3 * (5 / 4 * sg * S.rho (sel x))) :
-    ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+    ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
       (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
       ∀ L' : ℝ, 0 ≤ L' → L' * sg ≤ 1 / 5 →
       ∀ x ∈ Φ.stageCloudEnlarged st, ∀ y ∈ Φ.stageCloudEnlarged st,
@@ -455,7 +455,7 @@ theorem portTable_circle_fields (hΔ : 0 ≤ Δ) {sg : ℝ} (hsg : 0 < sg)
           S.circleRow Ψ Kint rpre pre ref href hrpre hpre).planes.plane x) = gafStageDim 0 ∧
         (portTable (actualSlots S) 0 S.circleEta S.circleRow Ψ Kint
           rpre pre ref href hrpre hpre).planes.plane x ≤ (actualSlots S).stageQ 0) ∧
-    (∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+    (∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
       (∀ x ∈ (actualSlots S).stageCloudEnlarged 0,
         (actualSlots S).stageProj 0 (S.boundaryOriginalMap (sel x).val) = x) →
       ∀ L' : ℝ, 0 ≤ L' → L' * sg ≤ 1 / 5 →

@@ -110,11 +110,11 @@ def actualComponent (s : Fin M.intervalCount ⊕ Fin M.circleCount) : P.EdgeComp
     (P.connectedComponentIn_edgePiece_eq (M.wholeComponent_nonempty s).some_mem
       (M.wholeComponent_isPreconnected s)).symm⟩
 
-theorem actualComponent_G1_val (s : Fin M.intervalCount ⊕ Fin M.circleCount) :
+theorem actualComponent_val (s : Fin M.intervalCount ⊕ Fin M.circleCount) :
     (M.actualComponent s).1 = P.wholeComponent (M.componentEquiv s) :=
   rfl
 
-theorem actualComponent_G1_injective : Injective M.actualComponent := by
+theorem actualComponent_injective : Injective M.actualComponent := by
   intro s s' hss'
   have hval : P.wholeComponent (M.componentEquiv s) = P.wholeComponent (M.componentEquiv s') :=
     congrArg Subtype.val hss'
@@ -124,7 +124,7 @@ theorem actualComponent_G1_injective : Injective M.actualComponent := by
   obtain ⟨x, hx⟩ := M.wholeComponent_nonempty s'
   exact Set.disjoint_left.1 hdisj hx hx
 
-theorem actualComponent_G1_surjective : Surjective M.actualComponent := by
+theorem actualComponent_surjective : Surjective M.actualComponent := by
   rintro ⟨K, x, hx, rfl⟩
   obtain ⟨y, ⟨hy, hl⟩, rfl⟩ := hx
   refine ⟨M.componentEquiv.symm (Component.of hy), Subtype.ext ?_⟩
@@ -137,7 +137,7 @@ theorem actualComponent_G1_surjective : Surjective M.actualComponent := by
 def totalComponentEquivOf :
     (Fin M.intervalCount ⊕ Fin M.circleCount) ≃ P.EdgeComponent :=
   Equiv.ofBijective M.actualComponent
-    ⟨M.actualComponent_G1_injective, M.actualComponent_G1_surjective⟩
+    ⟨M.actualComponent_injective, M.actualComponent_surjective⟩
 
 end EdgeComponentModels
 

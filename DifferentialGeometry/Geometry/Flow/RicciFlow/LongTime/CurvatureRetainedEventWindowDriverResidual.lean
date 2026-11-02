@@ -605,7 +605,7 @@ theorem scaled_driver_residual_of_scaled_residual
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
     K j tR hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_sepT
+  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (t := fun n => (σ n : ℝ)) (y := yG)
@@ -637,7 +637,7 @@ theorem scaled_derivative_driver_residual_of_scaled_residual
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ}
     (h : TimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventWindow F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    DrvResE_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    timeDerivativeDriverResidualEstimateWithCurvatureLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -688,7 +688,7 @@ theorem scaled_derivative_driver_residual_of_scaled_residual
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
     K j tR hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_sepT
+  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (t := fun n => (σ n : ℝ)) (y := yG)
@@ -988,7 +988,7 @@ theorem driverResidualData_of_timeDerivativeDriverResidualEstimateWithCurvatureL
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_DT_Cg (Cg := Cg) (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1)
+  exists_cutoffRecords_and_forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound (Cg := Cg) (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1)
     (C2 := C2) (Ctime := Ctime) (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb)
     (T₀ := T₀) (Qt := Qt) hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
     (scaled_derivative_driver_residual_of_scaled_residual hres)
@@ -1072,7 +1072,7 @@ theorem depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowe
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  hDext_of_drvRes_DT_Cg (Cg := Cg) (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1)
+  forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound (Cg := Cg) (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1)
     (C2 := C2) (Ctime := Ctime) (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb)
     (T₀ := T₀) (Qt := Qt) hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
     (scaled_derivative_driver_residual_of_scaled_residual hres)

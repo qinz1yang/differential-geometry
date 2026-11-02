@@ -18,21 +18,21 @@ universe u v
 
 variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ M] [IsManifold I3 ∞ N]
+  [IsManifold ThreeSpaceModel ∞ M] [IsManifold ThreeSpaceModel ∞ N]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem crossModel_metricDistance_transfer [T2Space M] [T2Space N]
-    (h : SmoothRiemannianMetric I3 N) (g : SmoothRiemannianMetric I3 M)
-    (F : PartialDiffeomorph I3 I3 N M ∞) (p : N) {R eps rho : ℝ}
+    (h : SmoothRiemannianMetric ThreeSpaceModel N) (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) (p : N) {R eps rho : ℝ}
     (hR : 0 < R) (heps0 : 0 ≤ eps) (heps1 : eps < 1) (hrho : 0 ≤ rho)
     (hcpt : IsCompact (riemannianClosedBallOf h p R))
     (hsource : riemannianClosedBallOf h p R ⊆ F.source)
-    (hequiv : ∀ y ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace I3 y,
+    (hequiv : ∀ y ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace ThreeSpaceModel y,
       (1 - eps) * h.inner y v v ≤
-          g.inner (F y) (mfderiv I3 I3 (F : N → M) y v) (mfderiv I3 I3 (F : N → M) y v) ∧
-        g.inner (F y) (mfderiv I3 I3 (F : N → M) y v)
-            (mfderiv I3 I3 (F : N → M) y v) ≤
+          g.inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : N → M) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : N → M) y v) ∧
+        g.inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : N → M) y v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F : N → M) y v) ≤
           (1 + eps) * h.inner y v v)
     (hroom : Real.sqrt (1 + eps) * (3 * rho) < Real.sqrt (1 - eps) * R) :
     ∀ a ∈ riemannianClosedBallOf h p rho, ∀ b ∈ riemannianClosedBallOf h p rho,
@@ -44,8 +44,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem crossModel_edist_transfer_of_comparison [T2Space M] [T2Space N]
     [SigmaCompactSpace N]
-    (h : SmoothRiemannianMetric I3 N) (g : SmoothRiemannianMetric I3 M)
-    (F : PartialDiffeomorph I3 I3 N M ∞) {U : Set N} {order : ℕ} {eps : ℝ}
+    (h : SmoothRiemannianMetric ThreeSpaceModel N) (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {U : Set N} {order : ℕ} {eps : ℝ}
     (cmp : MetricComparisonOn (fun _ => h) (fun _ => g) (F : N → M) U {0} order eps)
     (p : N) {R rho : ℝ}
     (hR : 0 < R) (heps0 : 0 ≤ eps) (heps1 : eps < 1) (hrho : 0 ≤ rho)
@@ -54,16 +54,16 @@ theorem crossModel_edist_transfer_of_comparison [T2Space M] [T2Space N]
     (hsource : riemannianClosedBallOf h p R ⊆ F.source)
     (hroom : Real.sqrt (1 + eps) * (3 * rho) < Real.sqrt (1 - eps) * R) :
     ∀ a ∈ riemannianClosedBallOf h p rho, ∀ b ∈ riemannianClosedBallOf h p rho,
-      ENNReal.ofReal (Real.sqrt (1 - eps)) * riemannianEDistOf (I := I3) h a b ≤
-          riemannianEDistOf (I := I3) g (F a) (F b) ∧
-        riemannianEDistOf (I := I3) g (F a) (F b) ≤
-          ENNReal.ofReal (Real.sqrt (1 + eps)) * riemannianEDistOf (I := I3) h a b := by
-  have hequiv : ∀ y ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace I3 y,
+      ENNReal.ofReal (Real.sqrt (1 - eps)) * riemannianEDistOf (I := ThreeSpaceModel) h a b ≤
+          riemannianEDistOf (I := ThreeSpaceModel) g (F a) (F b) ∧
+        riemannianEDistOf (I := ThreeSpaceModel) g (F a) (F b) ≤
+          ENNReal.ofReal (Real.sqrt (1 + eps)) * riemannianEDistOf (I := ThreeSpaceModel) h a b := by
+  have hequiv : ∀ y ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace ThreeSpaceModel y,
       (1 - eps) * h.inner y v v ≤
-          g.inner (F y) (mfderiv I3 I3 (F : N → M) y v)
-            (mfderiv I3 I3 (F : N → M) y v) ∧
-        g.inner (F y) (mfderiv I3 I3 (F : N → M) y v)
-            (mfderiv I3 I3 (F : N → M) y v) ≤
+          g.inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : N → M) y v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F : N → M) y v) ∧
+        g.inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : N → M) y v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F : N → M) y v) ≤
           (1 + eps) * h.inner y v v := by
     intro y hy v
     have hyU : y ∈ U := hball hy

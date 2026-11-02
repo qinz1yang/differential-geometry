@@ -180,7 +180,7 @@ theorem curvatureReaction_quadraticForm_eq
     refine Finset.sum_congr rfl fun d _ => ?_
     refine Finset.sum_congr rfl fun e _ => ?_
     refine Finset.sum_congr rfl fun f _ => ?_
-    rw [hRm.swap34 a e c f, hRm.swap34 b e d f]
+    rw [hRm.antisymm34 a e c f, hRm.antisymm34 b e d f]
     ring
   have hC (e f : ι) :
       (∑ a, ∑ b, R a e b f * U a b) = (1 / 2 : ℝ) * C e f := by
@@ -203,7 +203,7 @@ theorem curvatureReaction_quadraticForm_eq
         _ = ∑ a, ∑ b, R a e b f * U a b := by
           refine Finset.sum_congr rfl fun a _ => ?_
           refine Finset.sum_congr rfl fun b _ => ?_
-          rw [hU b a, hRm.swap12 e a b f]
+          rw [hU b a, hRm.antisymm12 e a b f]
           ring
     have hlast :
         (∑ a, ∑ b, R b a e f * U a b) = -C e f := by
@@ -213,7 +213,7 @@ theorem curvatureReaction_quadraticForm_eq
             ∑ a, ∑ b, -(R a b e f * U a b) := by
           refine Finset.sum_congr rfl fun a _ => ?_
           refine Finset.sum_congr rfl fun b _ => ?_
-          rw [hRm.swap12 b a e f]
+          rw [hRm.antisymm12 b a e f]
           ring
         _ = -∑ a, ∑ b, R a b e f * U a b := by
           simp only [Finset.sum_neg_distrib]
@@ -258,7 +258,7 @@ theorem curvatureReaction_quadraticForm_eq
       rw [← sumTwo_neg (fun c d => R c d e f * U c d)]
       refine Finset.sum_congr rfl fun c _ => ?_
       refine Finset.sum_congr rfl fun d _ => ?_
-      rw [hRm.swap34 e f d c, hRm.pair e f c d]
+      rw [hRm.antisymm34 e f d c, hRm.pair e f c d]
       ring
     rw [hinner]
     ring
@@ -371,7 +371,7 @@ private theorem triangular_curvature_contraction
     refine Finset.sum_congr rfl fun c _ => ?_
     refine Finset.sum_congr rfl fun d _ => ?_
     refine Finset.sum_congr rfl fun e _ => ?_
-    rw [hRm.swap12 d a e b]
+    rw [hRm.antisymm12 d a e b]
     ring
   have hT3 : T3 = -T := by
     unfold T3 T
@@ -383,7 +383,7 @@ private theorem triangular_curvature_contraction
     refine Finset.sum_congr rfl fun c _ => ?_
     refine Finset.sum_congr rfl fun d _ => ?_
     refine Finset.sum_congr rfl fun e _ => ?_
-    rw [hRm.swap34 a d b e]
+    rw [hRm.antisymm34 a d b e]
     ring
   have hT4 : T4 = T := by
     unfold T4 T

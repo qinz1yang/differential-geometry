@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBallInWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapInitScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCompat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarJet0
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowZC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowScalarEstimate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LapRJet
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedCapWindowUniform

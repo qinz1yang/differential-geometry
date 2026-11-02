@@ -84,7 +84,7 @@ theorem hamiltonCurvatureCommutator_contraction
         refine Finset.sum_congr rfl fun d _ => ?_
         refine Finset.sum_congr rfl fun e _ => ?_
         refine Finset.sum_congr rfl fun p _ => ?_
-        rw [hRm.swap12 p a e b]
+        rw [hRm.antisymm12 p a e b]
         ring_nf
       _ = -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
           Ric c d * Ric c e * R a d e b) := by
@@ -109,7 +109,7 @@ theorem hamiltonCurvatureCommutator_contraction
       have hBianchi (u v : Idx) :
           R b u e v - R e u b v = -R e b u v := by
         have h := hRm.bianchi b u e v
-        rw [hRm.swap12 e u b v]
+        rw [hRm.antisymm12 e u b v]
         linarith
       calc
         (∑ c : Idx, ∑ p : Idx, R c d p a * R c p e b) =
@@ -117,9 +117,9 @@ theorem hamiltonCurvatureCommutator_contraction
               -(R a p d c * R e b p c) := by
           refine Finset.sum_congr rfl fun c _ => ?_
           refine Finset.sum_congr rfl fun p _ => ?_
-          rw [hRm.pair c d p a, hRm.swap12 p a c d,
-            hRm.swap34 a p c d, hRm.pair c p e b,
-            hRm.swap34 e b c p]
+          rw [hRm.pair c d p a, hRm.antisymm12 p a c d,
+            hRm.antisymm34 a p c d, hRm.pair c p e b,
+            hRm.antisymm34 e b c p]
           ring_nf
         _ = -(∑ u : Idx, ∑ v : Idx,
             R a u d v * R e b u v) := by
@@ -177,8 +177,8 @@ theorem hamiltonCurvatureCommutator_contraction
           ∑ u : Idx, ∑ v : Idx, R a u b v * R d u e v := by
       refine Finset.sum_congr rfl fun c _ => ?_
       refine Finset.sum_congr rfl fun p _ => ?_
-      rw [hRm.swap12 c d p e, hRm.swap34 d c p e,
-        hRm.swap12 c a p b, hRm.swap34 a c p b]
+      rw [hRm.antisymm12 c d p e, hRm.antisymm34 d c p e,
+        hRm.antisymm12 c a p b, hRm.antisymm34 a c p b]
       ring_nf
     calc
       (∑ c : Idx, ∑ d : Idx, ∑ e : Idx, ∑ p : Idx,
@@ -227,8 +227,8 @@ theorem hamiltonCurvatureCommutator_contraction
               -(R a c e p * R d c b p) := by
           refine Finset.sum_congr rfl fun c _ => ?_
           refine Finset.sum_congr rfl fun p _ => ?_
-          rw [hRm.swap12 c d p b, hRm.swap34 d c p b,
-            hRm.swap12 c a e p]
+          rw [hRm.antisymm12 c d p b, hRm.antisymm34 d c p b,
+            hRm.antisymm12 c a e p]
           ring_nf
         _ = _ := by simp only [Finset.sum_neg_distrib]
     calc
@@ -319,7 +319,7 @@ theorem hamilton_contracted_nabla2_curvature
       (fun slots : Fin 4 -> Idx => R (slots 0) (slots 1) (slots 2) (slots 3))
       (fun c d (slots : Fin 4 -> Idx) =>
         nabla2R c d (slots 0) (slots 1) (slots 2) (slots 3))
-      hComm hRm.swap34 c d
+      hComm hRm.antisymm34 c d
       (fun q : Fin 4 =>
         if q = 0 then i else if q = 1 then j else if q = 2 then k else l)
     simpa [Fin.sum_univ_four, hamiltonCurvatureCommutatorComponent,
@@ -630,7 +630,7 @@ theorem hamilton_divP_nablaP_reaction_regroup
           refine Finset.sum_congr rfl fun e _ => ?_
           refine Finset.sum_congr rfl fun c _ => ?_
           refine Finset.sum_congr rfl fun d _ => ?_
-          rw [hRm.swap12 e c d a]
+          rw [hRm.antisymm12 e c d a]
           ring_nf
         _ = -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
             R c d e a * nablaP c d e b) := by
@@ -657,7 +657,7 @@ theorem hamilton_divP_nablaP_reaction_regroup
           refine Finset.sum_congr rfl fun e _ => ?_
           refine Finset.sum_congr rfl fun c _ => ?_
           refine Finset.sum_congr rfl fun d _ => ?_
-          rw [hRm.swap12 e c d b]
+          rw [hRm.antisymm12 e c d b]
           ring_nf
         _ = -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
             R c d e b * nablaP c d a e) := by
@@ -932,7 +932,7 @@ theorem hamiltonDivP_evolution
         nablaDtP e (slots 0) (slots 1) (slots 2))
       (fun e f d (slots : Fin 3 -> Idx) =>
         nabla3P e f d (slots 0) (slots 1) (slots 2))
-      hdiff hgrad hcontract hRm.swap12 hRm.swap34 hTrace c
+      hdiff hgrad hcontract hRm.antisymm12 hRm.antisymm34 hTrace c
       (fun q : Fin 3 => if q = 0 then c else if q = 1 then a else b)
     change
       uhlenbeckHeatNablaPComponent Ric nablaRic nablaP nablaDtP nabla3P c c a b -

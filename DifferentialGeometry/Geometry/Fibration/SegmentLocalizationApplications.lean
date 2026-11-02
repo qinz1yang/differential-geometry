@@ -47,18 +47,18 @@ theorem circle_cutoff_eq_one_of_segment_marker
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (E : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) {c₃ : ℝ}
+    (E : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) {c₃ : ℝ}
     (hc₃ : c₃ < 1 / 1000) (j : P.circle.finite_centres.toFinset)
     (hAM0 : ∀ p, ∀ t ∈ Icc (0 : ℝ) 1, P.circle.cutoff j.1 p = 0 →
-      |gafCircleMarker P.toLocalChartPackets j
+      |gafCircleMarker P.toLocalChartAtlas j
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • E p)| ≤ ρ j.1 / 32)
     (hAE : ∀ p, ‖E p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c₃ * ρ p) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
-      9 / 10 * ρ j.1 < gafCircleMarker P.toLocalChartPackets j
+      9 / 10 * ρ j.1 < gafCircleMarker P.toLocalChartAtlas j
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • E p) →
-      ‖gafCircleVector P.toLocalChartPackets j
+      ‖gafCircleVector P.toLocalChartAtlas j
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • E p)‖ ≤
-        4 * gafCircleMarker P.toLocalChartPackets j
+        4 * gafCircleMarker P.toLocalChartAtlas j
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • E p) →
       P.circle.cutoff j.1 p = 1 := by
   intro p t ht hmark hratio
@@ -74,18 +74,18 @@ theorem slim_cutoff_eq_one_of_segment_marker
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (E : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) {c₃ : ℝ}
+    (E : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) {c₃ : ℝ}
     (hc₃ : c₃ < 1 / 1000) (j : P.slim.finite_centres.toFinset)
     (hAM0 : ∀ p, ∀ t ∈ Icc (0 : ℝ) 1, P.slim.cutoff j.1 p = 0 →
-      |blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl j))
+      |blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl j))
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • E p)| ≤ ρ j.1 / 32)
     (hAE : ∀ p, ‖E p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c₃ * ρ p) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
-      9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inl j)) ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • E p) →
-      ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl j))
+      ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl j))
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • E p)‖ ≤
-        4 * (10 ^ 5 * Δ) * blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        4 * (10 ^ 5 * Δ) * blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inl j)) ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • E p) →
       P.slim.cutoff j.1 p = 1 := by
   intro p t ht hmark hratio
@@ -107,7 +107,7 @@ theorem slim_cutoff_eq_one_of_segment_marker
 theorem zero_domain_localization
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (k : P.zero.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) {δ₀ : ℝ}
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) {δ₀ : ℝ}
     (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl k))))‖ <

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HNCB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearlyCuspidalBoundary
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfNearlyCuspidalComponents
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -29,6 +29,6 @@ theorem exists_lateCutFamily_of_bufferedCores {P : OrientedThreeStage.{u}} {g : 
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) :
     Nonempty (LateCutFamily F K slices) :=
   exists_lateCutFamily_of_bufferedPersistentCores_and_nearlyCuspidalBoundary F K hK δ hadm hdec slices htimes hnonempty B base
-    (hNCB slices htimes B base)
+    (eventually_nearlyCuspidalBoundary_of_bufferedPersistentCores slices htimes B base)
 
 end DifferentialGeometry.RicciFlow.LongTime

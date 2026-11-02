@@ -30,7 +30,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 private theorem contDiff_linear_sub_BG4 {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (ℓ : E →L[ℝ] ℝ) (y : E) :
@@ -186,15 +186,15 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem isOpen_slimArc_preimage {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (j : Fin Kc.arcCount) {ta tb : ℝ} (hta : 0 ≤ ta) (htb : tb ≤ 1) :
     IsOpen {q : W.Carrier | C.toChain.stageMap 2 q ∈ Kc.arc j '' Ioo ta tb} := by
   classical
   have hdat : ∀ t : ↥(Ioo ta tb), ∃ V : Set (BoundaryAmbient S.IntTag
-      (Fin S.packet.cusp.count)), IsOpen V ∧ Kc.arc j t ∈ V ∧
+      (Fin S.boundaryCollar.cusp.count)), IsOpen V ∧ Kc.arc j t ∈ V ∧
       ∀ z ∈ Bs.base 2 ∩ V, z ∈ Kc.arc j '' Ioo ta tb := by
     rintro ⟨t, ht⟩
     obtain ⟨ℓ, V, δ, hV, hy, hδ, hδ₀, hiso, hcls, hend, -⟩ := C.slim_point_datum WF Kc j
@@ -235,10 +235,10 @@ theorem isOpen_slimArc_preimage {Bs : Bases C.toChain}
   exact (hN.preimage hf₃).inter (Bs.isOpen_source 2 (by decide))
 
 theorem slim_interval_data {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (j : Fin Kc.arcCount) {ta tb : ℝ} (hta : 0 ≤ ta) (hab : ta < tb) (htb : tb ≤ 1) :
-    ∃ (a₀ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ)
-      (Ω₀ : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))),
+    ∃ (a₀ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ)
+      (Ω₀ : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))),
       IsOpen Ω₀ ∧ Kc.arc j ta ∈ Ω₀ ∧ Kc.arc j tb ∈ Ω₀ ∧
       (∀ q : W.Carrier, C.toChain.stageMap 2 q ∈ Ω₀ → C.toChain.stageMap 2 q ∈ Bs.base 2) ∧
       ContDiffOn ℝ ∞ a₀ Ω₀ ∧
@@ -278,7 +278,7 @@ theorem slim_interval_data {Bs : Bases C.toChain}
     have hlt : dist (Kc.arc j ta) (Kc.arc j tb) < r + r :=
       lt_of_le_of_lt (dist_triangle_left (Kc.arc j ta) (Kc.arc j tb) z) (add_lt_add h1 h2)
     exact (lt_irrefl _) (by simpa only [hrdef, add_halves] using hlt)
-  let a₀ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ := fun z =>
+  let a₀ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ := fun z =>
     if z ∈ Va' then -(ℓa (z - Kc.arc j ta)) else if z ∈ Vb' then ℓb (z - Kc.arc j tb) else 0
   have ha₀a : ∀ z ∈ Va', a₀ z = -(ℓa (z - Kc.arc j ta)) := fun z hz => by
     change (if z ∈ Va' then -(ℓa (z - Kc.arc j ta))
@@ -341,9 +341,9 @@ theorem slim_interval_data {Bs : Bases C.toChain}
       exact hregb p hpX hpb 1 one_ne_zero
 
 theorem exists_slimIntervalFun {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (j : Fin Kc.arcCount) {ta tb : ℝ} (hta : 0 ≤ ta) (hab : ta < tb) (htb : tb ≤ 1) :
-    ∃ h : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ,
+    ∃ h : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ,
       ContinuousOn h (Bs.base 1) ∧
       (∀ y ∈ Bs.base 1,
         (h y < 0 ↔ (actualSlots S).stageProj 2 y ∈ Kc.arc j '' Ioo ta tb) ∧
@@ -351,7 +351,7 @@ theorem exists_slimIntervalFun {Bs : Bases C.toChain}
           (actualSlots S).stageProj 2 y = Kc.arc j tb) ∧
         (0 < h y ↔ (actualSlots S).stageProj 2 y ∉ Kc.arc j '' Icc ta tb)) ∧
       (∀ y ∈ Bs.base 1, h y = 0 → ∃ O : Set (BoundaryAmbient S.IntTag
-        (Fin S.packet.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
+        (Fin S.boundaryCollar.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
       (∀ p ∈ Bs.source 1, h (C.toChain.stageMap 1 p) = 0 →
         ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ (fun q => h (C.toChain.stageMap 1 q)) p ∧
         mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0 ∧
@@ -412,7 +412,7 @@ theorem exists_slimIntervalFun {Bs : Bases C.toChain}
     obtain ⟨p, hp, rfl⟩ := hy
     exact ⟨p, hp, rfl⟩
   have hFT : ∀ y ∈ Bs.base 1, ∀ T : Set (BoundaryAmbient S.IntTag
-      (Fin S.packet.cusp.count)), Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆
+      (Fin S.boundaryCollar.cusp.count)), Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆
         C.toChain.stageMap 2 ⁻¹' T ↔ (actualSlots S).stageProj 2 y ∈ T := by
     intro y hy T
     constructor
@@ -516,6 +516,6 @@ theorem exists_slimIntervalFun {Bs : Bases C.toChain}
         (Filter.mem_of_superset (hVo.mem_nhds hyV) fun z hz => hVeq z hz)
     exact C.surjective_comp_height (Bs.source_one_subset_edgeParent hp) hT hhd hreg3
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

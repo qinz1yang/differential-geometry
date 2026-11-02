@@ -1,21 +1,21 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InnerParabolicRmBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowZCMain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthReduce
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFEGlue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFEVol
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionGluing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolumeBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceScalarRatioBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HScaleExact
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScaleShift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionFromSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862HSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862KappaCert
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerParabolicSeed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84GlueKappa
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ZTAssembly
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionPinchedSeed
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -280,19 +280,19 @@ theorem hasEventualDerivativeBounds_of_canonical_neighborhoods_and_front_slices 
   have hKL82 := quarter_ball_scalar_and_volume_bound.{u}
   have hG2c := exists_traced_regions_of_seed_and_surgery_scale Hp hdec hP2 hscale (hSeed Hp) hU
   have hbirth := hbirth_of_hsurv Hp Ctime hP2 hsurv
-  have hFE := hFE_of_core Hp (hFEcore_of_trace Hp hFront (capBirthScaleBound_rescaled Hp hbirth) (hTrace Hp hP2 hCapWin (rm_bound_on_inner_parabolic_ball_of_scalar Hp)))
-  have hTS := LongTime.hTS Hp hFront (hshift_of_hbirth Hp hbirth)
-  have hZT := hZT_of_kl82 Hp hdec Ctime hP2 hKL82 hFE hTS
-  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (hG2c_kappa_of_cert Hp hG2c)
+  have hFE := exists_tracedRegion_and_ballVolume_lower_of_core Hp (hFEcore_of_trace Hp hFront (capBirthScaleBound_rescaled Hp hbirth) (hTrace Hp hP2 hCapWin (rm_bound_on_inner_parabolic_ball_of_scalar Hp)))
+  have hTS := LongTime.isTracedRegion_of_seed_and_barrier Hp hFront (hshift_of_hbirth Hp hbirth)
+  have hZT := isTracedRegion_of_pinched_seed Hp hdec Ctime hP2 hKL82 hFE hTS
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
   have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
-  have hKL70 := hKL70_direct Hp hKcap Ctime hP2 hP5 heps hloc
+  have hKL70 := false_of_scalarRatio_tendsto_atTop Hp hKcap Ctime hP2 hP5 heps hloc
   have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (capPtU Hp hKcap) hStrong hKL70
   have hcap := hcap_U Hp hKcap
   have hKcan := hKcan_of_branchesA Hp (capPtU Hp hKcap) hcore hcap
   have hZ0 := micro_zero_order_doubled Hp (micro_low_scalar_point Hp) hKcan
   have hpt := pointwise_curvature_derivative_bound_of_cap_or_trace Hp hP5 Ctime hP2 hZ0
     (fun Ctime' hP2' => by
-      obtain ⟨θ, hθ, h⟩ := hZC Hp hdec hP3 hcompat Ctime' hP2'
+      obtain ⟨θ, hθ, h⟩ := pointwise_curvature_derivative_bound_of_capWindow_scalar_bound Hp hdec hP3 hcompat Ctime' hP2'
       refine ⟨θ, hθ, fun Dcap C0 hD hC0 K' => ?_⟩
       obtain ⟨B, T, hBT⟩ := h Dcap C0 hD hC0 K'
       exact ⟨B, T, fun s hs T₀ h1 h2 pp rec h3 h4 h5 h6 h7 h8 y ρ hρ hZ0' hcap k hk =>

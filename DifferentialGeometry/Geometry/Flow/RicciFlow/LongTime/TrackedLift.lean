@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFirstLoss
 import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSmoothOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
 
 set_option autoImplicit false
 

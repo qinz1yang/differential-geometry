@@ -14,14 +14,14 @@ open scoped _root_.Manifold ContDiff
 universe u
 
 variable {M N : Type u}
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 def MetricComparisonOn.ofMapMetricApproximation
     {K : Set N} {eps : ℝ} {order : ℕ} {F : N → M}
-    {g : SmoothRiemannianMetric I3 N} {h : SmoothRiemannianMetric I3 M}
-    (D : MapMetricApproximationOn (I := I3) K eps order F g h) (times : Set ℝ) :
+    {g : SmoothRiemannianMetric ThreeSpaceModel N} {h : SmoothRiemannianMetric ThreeSpaceModel M}
+    (D : MapMetricApproximationOn (I := ThreeSpaceModel) K eps order F g h) (times : Set ℝ) :
     MetricComparisonOn (fun _ => g) (fun _ => h) F K times order eps := by
   let A := D.pullback - metricTensorField g
   have hbound (a : ℕ) (ha : a ≤ order) (y : N) (hy : y ∈ K) :

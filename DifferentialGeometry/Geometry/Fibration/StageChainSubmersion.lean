@@ -33,20 +33,20 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-namespace Gaf02Chain
+namespace StageChain
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem circle_kappa_eq (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem circle_kappa_eq (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    (fun q => ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
+    (fun q => ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j)
         ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E q))) =
-      fun q => ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) (C.stageMap 0 q) := by
+      fun q => ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j) (C.stageMap 0 q) := by
   funext q
   rw [C.factor 0 q, smul_apply, smul_apply, (C.theta_retains_circle j _).1]
 
-theorem edge_kappa_eq (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem edge_kappa_eq (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
     (fun q => ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E q))) =
@@ -57,7 +57,7 @@ theorem edge_kappa_eq (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     (C.theta_retains_edge j _).1]
 
-theorem slim_kappa_eq (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem slim_kappa_eq (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset) :
     (fun q => ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
         ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E q))) =
@@ -67,15 +67,15 @@ theorem slim_kappa_eq (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
   rw [C.factor 2 q]
   rfl
 
-theorem submersion_circle (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
+theorem submersion_circle (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 5) :
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E p) ∈
-        C.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartPackets j)
-          (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1 ∧
+        C.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartAtlas j)
+          (gafCircleMarker P.toLocalChartAtlas j) (ρ j.1) 1 ∧
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun q =>
-        ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
+        ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j)
           ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E q))) p) := by
   refine ⟨?_, ?_⟩
   · rw [C.finalBase_inter_circle j, C.factor 0 p]
@@ -83,8 +83,8 @@ theorem submersion_circle (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c 
   · exact surjective_mfderiv_congr (C.circle_kappa_eq j)
       (C.stage_submersion_circle R j hp (hη.trans (by norm_num)))
 
-theorem submersion_edge (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset) {p : X}
+theorem submersion_edge (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 p| < 5 * Δ)
     (ht : cgpHeight P.toLocalChartFamily p < 5 * Δ) :
     (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E p) ∈
@@ -104,8 +104,8 @@ theorem submersion_edge (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw
     ⟨C.stageMap 1 p, C.edge_mem_patch_of_domain5 j hp hη ht,
       (C.factor 1 p).symm⟩
 
-theorem submersion_slim (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.slim.finite_centres.toFinset) {p : X}
+theorem submersion_slim (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (1000000 * Δ * ρ j.1))
     (hη : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 5 * (10 ^ 5 * Δ)) :
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈
@@ -124,9 +124,9 @@ theorem submersion_slim (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw
         (hη.trans (mul_lt_mul_of_pos_right (by norm_num)
           (mul_pos (by norm_num) (lt_of_lt_of_le zero_lt_one hΔ)))))
 
-theorem mem_finalBase (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (st : Fin 3) {p : X}
-    (hp : p ∈ gafStageDomain5 P.toLocalChartPackets st) :
+theorem mem_finalBase (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (st : Fin 3) {p : X}
+    (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) ∈ C.finalBase st := by
   revert hp
   refine Fin.cases ?_ (fun i => Fin.cases ?_ (fun k => Fin.cases ?_ (fun m => Fin.elim0 m) k) i) st
@@ -137,6 +137,6 @@ theorem mem_finalBase (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
   · intro hp
     exact hp.elim fun j hj => (C.submersion_slim R j hj.1 hj.2).1.1
 
-end Gaf02Chain
+end StageChain
 
 end DifferentialGeometry.Geometry.Collapse

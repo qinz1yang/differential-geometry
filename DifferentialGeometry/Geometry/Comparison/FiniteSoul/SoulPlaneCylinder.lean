@@ -45,7 +45,7 @@ import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric

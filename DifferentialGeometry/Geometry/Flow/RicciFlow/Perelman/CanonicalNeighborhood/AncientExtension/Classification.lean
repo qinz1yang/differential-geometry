@@ -42,8 +42,8 @@ theorem BackwardExtension.isAncientKappaSolution
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     (B : BackwardExtension L ancientTimeInterval) (hkappa : 0 < kappa) :
     IsAncientKappaSolution kappa B.pointed := by
-  haveI : IsManifold I3 1 L.space.M :=
-    IsManifold.of_le (I := I3) (M := L.space.M) (n := ∞) (by decide)
+  haveI : IsManifold ThreeSpaceModel 1 L.space.M :=
+    IsManifold.of_le (I := ThreeSpaceModel) (M := L.space.M) (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hop : ∀ t ≤ 0, ∀ x : L.space.M,
       metricAlgebraicCurvatureTensorAt (B.solution.base.metric t) x ∈
@@ -52,7 +52,7 @@ theorem BackwardExtension.isAncientKappaSolution
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
       (B.solution.base.metric t) x (by simp [ThreeSpace])).mpr
     intro v w
-    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> simp [vec4]
     simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using

@@ -44,31 +44,31 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-theorem stageTags_two_eq_cgpQ3Tags :
+theorem stageTags_two_eq_slimOrZeroTags :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    slimOrZeroTags S.family.toLocalPacketsOnB S.family.zero = S.stageTags 2 := by
+    slimOrZeroTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero = S.stageTags 2 := by
   ext t
   rw [BoundarySupplyCore.mem_stageTags_two]
   simp only [slimOrZeroTags, Finset.mem_filter, Finset.mem_univ, true_and]
   rcases t with j | j | j | k | bb <;> rfl
 
-theorem cgpProjMap_Q3_eq (x : W.pieceInterior ⊤) :
+theorem blockProjection_eq_blockRestrict_stageTags_two (x : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    blockProjection S.family.toLocalPacketsOnB S.family.zero
-      (slimOrZeroTags S.family.toLocalPacketsOnB S.family.zero) x =
+    blockProjection S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
+      (slimOrZeroTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x =
       (blockRestrict (S.stageTags 2) (S.interiorMapOn x) :
         BlockSpace (fun _ : S.IntTag => ℝ²)) := by
   unfold blockProjection
   rw [← S.interiorMapOn_eq_cgpGlobalMap]
-  exact blockRestrict_congr _ _ (S.stageTags_two_eq_cgpQ3Tags) _
+  exact blockRestrict_congr _ _ (S.stageTags_two_eq_slimOrZeroTags) _
 
 def slimModelOf (a : S.SlimIdx) (sgn c zsgn zc : W.pieceInterior ⊤ → ℝ) :
     ℝ → BlockSpace (fun _ : S.IntTag => ℝ²) :=
@@ -77,7 +77,7 @@ def slimModelOf (a : S.SlimIdx) (sgn c zsgn zc : W.pieceInterior ⊤ → ℝ) :
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  fullGraph S.family.toLocalPacketsOnB S.family.zero a sgn c zsgn zc
+  fullGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a sgn c zsgn zc
 
 variable (a : S.SlimIdx) (sgn c zsgn zc : W.pieceInterior ⊤ → ℝ)
 
@@ -93,7 +93,7 @@ theorem slimModelOf_slim (j : S.SlimIdx) (u : ℝ) :
     S.slimModelOf a sgn c zsgn zc u (.inr (.inl j)) =
       (letI := inducedMetricSpace S.completion.metric
        letI := S.completion.complete
-       slimModelBlock S.family.toLocalPacketsOnB a sgn c j u) :=
+       slimModelBlock S.family.toLocalChartFamilyWithEdgeFamilyOn a sgn c j u) :=
   rfl
 
 theorem slimModelOf_zero (k : S.ZeroIdx) (u : ℝ) :
@@ -103,7 +103,7 @@ theorem slimModelOf_zero (k : S.ZeroIdx) (u : ℝ) :
        letI := S.family.instMetricN
        letI := S.family.instChartedN
        letI := S.family.instMetricC
-       slimZeroModelBlock S.family.toLocalPacketsOnB S.family.zero a zsgn zc k u) :=
+       slimZeroModelBlock S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a zsgn zc k u) :=
   rfl
 
 theorem slimModelOf_own (u : ℝ) :
@@ -131,7 +131,7 @@ theorem contDiff_slimModelOf : ContDiff ℝ ∞ (S.slimModelOf a sgn c zsgn zc) 
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  cont_diff_slim_full_graph S.family.toLocalPacketsOnB S.family.zero a sgn c zsgn zc
+  cont_diff_slim_full_graph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a sgn c zsgn zc
 
 theorem slimModelOf_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
@@ -143,9 +143,9 @@ theorem slimModelOf_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * �
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  have hs01 := zero_meeting_comparison S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hΛ hΔ hLΛ he hT hσs
+  have hs01 := zero_meeting_comparison S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hΛ hΔ hLΛ he hT hσs
     hσs1 ((Set.Finite.mem_toFinset _).mp a.2)
-  have h := fullGraph_derivative_bounds S.family.toLocalPacketsOnB S.family.zero hΔ hΛ hLΛ a sgn
+  have h := fullGraph_derivative_bounds S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero hΔ hΛ hLΛ a sgn
     c zsgn zc hsgn hzsgn
     (fun k hk hmt => (one_le_div_twenty hΔ hT).trans (hs01.2.2.2.2.1 k hk hmt).1)
     (fun k₁ hk₁ k₂ hk₂ h₁ h₂ => hs01.2.2.2.1 k₁ hk₁ k₂ hk₂ h₁ h₂) u
@@ -158,7 +158,7 @@ private theorem slimModelOf_eq_BPS :
        letI := S.family.instMetricN
        letI := S.family.instChartedN
        letI := S.family.instMetricC
-       fullGraph S.family.toLocalPacketsOnB S.family.zero a sgn c zsgn zc) :=
+       fullGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a sgn c zsgn zc) :=
   rfl
 
 end BoundarySupply
@@ -203,7 +203,7 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  let P := S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF
+  let P := S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn
   have h := @hrow (W.pieceInterior ⊤) (inducedMetricSpace S.completion.metric) _ _
     S.completion.complete _ S.completion.metric (inducedMetricSpace_hmetric S.completion.metric)
       (fun x => S.rho x) (fun x => S.rho_pos x) Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
@@ -221,42 +221,42 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   have hη' : |(letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       (S.family.slim.centre i.1 hi).coord x)| ≤ 8 * 10 ^ 5 * Δ := by
-    rw [← congrFun (S.slimEta_BIF_of_mem hi) x]
+    rw [← congrFun (S.slimEta_eq_coord_of_mem hi) x]
     linarith only [hη]
   have h5 := hrest x hx' hη'
-  have hfun : blockProjection P.toLocalPacketsOnB P.zero
-      (slimOrZeroTags P.toLocalPacketsOnB P.zero) =
+  have hfun : blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+      (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) =
       (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) := by
     funext y
-    exact S.cgpProjMap_Q3_eq y
+    exact S.blockProjection_eq_blockRestrict_stageTags_two y
   have heta : (P.slim.centre i.1 hi).coord = S.slimEta i.1 :=
-    (S.slimEta_BIF_of_mem hi).symm
-  have hmodel : fullGraph P.toLocalPacketsOnB P.zero i sgn c zsgn zc =
+    (S.slimEta_eq_coord_of_mem hi).symm
+  have hmodel : fullGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c zsgn zc =
       S.slimModelOf i sgn c zsgn zc :=
     (S.slimModelOf_eq_BPS i sgn c zsgn zc).symm
   refine ⟨?_, ?_⟩
-  · have hvalA : (S.rho i.1)⁻¹ • blockProjection P.toLocalPacketsOnB P.zero
-        (slimOrZeroTags P.toLocalPacketsOnB P.zero) x =
+  · have hvalA : (S.rho i.1)⁻¹ • blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+        (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x =
         (S.rho i.1)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) := by
       rw [hfun]
-    have hvalB : fullGraph P.toLocalPacketsOnB P.zero i sgn c zsgn zc
+    have hvalB : fullGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c zsgn zc
         ((P.slim.centre i.1 hi).coord x) =
         S.slimModelOf i sgn c zsgn zc (S.slimEta i.1 x) := by
       rw [hmodel, congrFun heta x]
     exact (congrArg (fun t : ℝ => t < eg) (by rw [hvalA, hvalB])).mp h5.1
   · intro w
     have hA : (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-        (blockProjection P.toLocalPacketsOnB P.zero
-          (slimOrZeroTags P.toLocalPacketsOnB P.zero)) x w =
+        (blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+          (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)) x w =
         (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
           (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w :=
       congrArg (fun F => (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) F x w) hfun
-    have hGH : (fullGraph P.toLocalPacketsOnB P.zero i sgn c zsgn zc,
+    have hGH : (fullGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c zsgn zc,
         (P.slim.centre i.1 hi).coord) =
         (S.slimModelOf i sgn c zsgn zc, S.slimEta i.1) :=
       Prod.ext hmodel heta
     have hB : fderiv ℝ
-        (fullGraph P.toLocalPacketsOnB P.zero i sgn c zsgn zc)
+        (fullGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c zsgn zc)
         ((P.slim.centre i.1 hi).coord x)
         (mvfderiv 𝓘(ℝ, E3) ((P.slim.centre i.1 hi).coord) x w) =
         fderiv ℝ (S.slimModelOf i sgn c zsgn zc) (S.slimEta i.1 x)

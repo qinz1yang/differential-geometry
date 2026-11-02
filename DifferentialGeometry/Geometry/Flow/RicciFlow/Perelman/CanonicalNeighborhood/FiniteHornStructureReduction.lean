@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarBallProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndChartTipSideDiameter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndChartTipSideDiameterRefutation
@@ -136,9 +136,9 @@ theorem noSubsequenceCurvatureEscapeShell_iff_boundedAtDistanceShell_of_smallSca
     noSubsequenceCurvatureEscapeShell_of_boundedAtDistanceShell⟩
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-def EndChartSectionSubendCapture (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+def EndChartSectionSubendCapture (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
     H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i} ∧
@@ -147,7 +147,7 @@ def EndChartSectionSubendCapture (g : SmoothRiemannianMetric I3 W) (H : FiniteHo
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_of_endChartSectionSubendCapture
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (h : EndChartSectionSubendCapture g H ray d) :
     HornRadialExitPositionAtEndChart g H ray d := by
@@ -166,7 +166,7 @@ theorem hornRadialExitPositionAtEndChart_of_endChartSectionSubendCapture
   linarith
 
 theorem finite_horn_barriers_of_endChartSectionSubendCapture
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (endData : EndGeometry H)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (endData : EndGeometry H)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -175,7 +175,7 @@ theorem finite_horn_barriers_of_endChartSectionSubendCapture
   finite_horn_barriers_of_hornRadialExitPositionAtEndChart H endData ray d hd hzero hlarge
     (hornRadialExitPositionAtEndChart_of_endChartSectionSubendCapture H ray d hd h)
 
-theorem not_endChartTipSide_le_transverseScale {g : SmoothRiemannianMetric I3 W}
+theorem not_endChartTipSide_le_transverseScale {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -227,7 +227,7 @@ theorem not_endChartTipSide_le_transverseScale {g : SmoothRiemannianMetric I3 W}
 
 omit [SigmaCompactSpace W] in
 theorem endChartSectionSubendCapture_of_subendRadialNesting
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)

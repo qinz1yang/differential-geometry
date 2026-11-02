@@ -103,7 +103,7 @@ private theorem halfRiem_decomposition
     (1 / 2 : Real) •
         (ricciOrderZeroRiemannCoeff (I := I) (M := M) g g1 -
           ricciOrderZeroRiemannCoeff (I := I) (M := M) g g) =
-      ricciOrderZeroAACommCoeffField (I := I) (M := M) g g1 +
+      ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g g1 +
         backgroundRicciCommutatorDiffDecompositionRemainderField (I := I) (M := M) g g1 +
         decompositionKernelContractionField (I := I) (M := M) g g1
           (iteratedCovGrad (I := I) g 0 2 2 P)

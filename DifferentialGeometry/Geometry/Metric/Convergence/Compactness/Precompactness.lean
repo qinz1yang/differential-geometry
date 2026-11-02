@@ -71,10 +71,10 @@ theorem opNorm_le_sum_coord {n : ℕ}
         rw [norm_smul, Real.norm_eq_abs, mul_comm]
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [IsManifold I 2 M] in
-theorem exists_ON_tangentBasis (gRef : SmoothRiemannianMetric I M) (y : M) :
+theorem exists_orthonormalBasis (gRef : SmoothRiemannianMetric I M) (y : M) :
     ∃ b : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I y),
       ∀ i j, gRef.inner y (b i) (b j) = if i = j then (1 : Real) else 0 := by
-  obtain ⟨basisE, hON⟩ := exists_trivONBasis (I := I) gRef y
+  obtain ⟨basisE, hON⟩ := exists_trivialization_orthonormalBasis (I := I) gRef y
   set e := trivializationAt E (TangentSpace I : M → Type _) y with he
   have hy : y ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' y
   refine ⟨(e.isLocalFrameOn_localFrame_baseSet I 1 basisE).toBasisAt hy, fun i j => ?_⟩
@@ -239,7 +239,7 @@ theorem fderiv_comp_le_tower
     with hf
   have hCpnn : 0 ≤ Cp := le_trans (Real.sqrt_nonneg _) (hCp y hy)
   have hCp1nn : 0 ≤ Cp1 := le_trans (Real.sqrt_nonneg _) (hCp1 y hy)
-  obtain ⟨bON, hbON⟩ := exists_ON_tangentBasis (I := I) gRef y
+  obtain ⟨bON, hbON⟩ := exists_orthonormalBasis (I := I) gRef y
   have hfmd : MDifferentiableAt I 𝓘(Real, Real) f y :=
     covDerivOfField_eval_mdiffAt (I := I) gRef A0 p V y
   have hychart : y ∈ (chartAt H x₀).source := hKchart hy
@@ -560,7 +560,7 @@ theorem iterFDeriv_tower_le
           = (covDerivOfField (I := I) gRef A0 p) y (fun a => V a y) := by
         rw [writtenInExtChartAt_real_apply, hsymm]
       rw [hFz, Real.norm_eq_abs]
-      obtain ⟨bON, hbON⟩ := exists_ON_tangentBasis (I := I) gRef y
+      obtain ⟨bON, hbON⟩ := exists_orthonormalBasis (I := I) gRef y
       have hCS := abs_apply_le_sqrt_normSq0S (I := I) gRef y (p + 2) bON hbON
         (covDerivOfField (I := I) gRef A0 p y) (fun a => V a y)
       have hprod : (∏ a : Fin (p + 2), Real.sqrt (gRef.inner y (V a y) (V a y)))

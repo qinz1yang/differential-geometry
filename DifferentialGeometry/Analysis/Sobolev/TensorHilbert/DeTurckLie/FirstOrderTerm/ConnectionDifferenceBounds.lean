@@ -367,7 +367,7 @@ theorem lieFirstOrder_norm_isEmpty (hM : IsEmpty M) (g : SmoothRiemannianMetric 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq (g₀ g₁ : SmoothRiemannianMetric I M)
+theorem lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ' : Equiv.Perm (Fin 4)) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         ((deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ').toSection x) =
@@ -382,7 +382,7 @@ theorem lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq (g₀ g₁ : Smoot
       (traceHessianCoeff (I := I) (M := M) g₀ g₁).toSection x)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq (g₀ g₁ : SmoothRiemannianMetric I M)
+theorem lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ' : Equiv.Perm (Fin 4)) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 4 2 i (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ')‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g₀ 4 2 i (traceHessianCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2 := by

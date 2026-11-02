@@ -34,7 +34,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
             ¬ BoundedAtDistance X → ∃ f : ℕ → ℕ, ∃ hf : StrictMono f,
               ∃ F : FiniteControlledRadius (X.reindex f hf), ∃ r : ℕ → ℝ,
                 (∀ k, 0 < r k ∧ r k < F.radius) ∧ Tendsto r atTop (nhds F.radius) ∧
-                ∃ L : PointedRiemannianManifold.{u, 0, 0} (I := I3),
+                ∃ L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel),
                 ∃ hL : PathConnectedSpace L.M,
                 let _ : PathConnectedSpace L.M := hL
                 ∃ maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
@@ -43,19 +43,19 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
                   (∀ k, maps.target k = riemannianBallOf ((X.term (f k)).S.base.metric 0)
                     (X.term (f k)).basepoint (r k)) ∧
                   (∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ k : ℕ, N ≤ k →
-                    ∀ x ∈ maps.source k, ∀ v : TangentSpace I3 x,
+                    ∀ x ∈ maps.source k, ∀ v : TangentSpace ThreeSpaceModel x,
                       (1 - eta) * L.metric.inner x v v ≤
                         ((X.term (f k)).S.base.metric 0).inner (maps.partialDiffeomorph k x)
-                          (mfderiv I3 I3 (maps.partialDiffeomorph k) x v)
-                          (mfderiv I3 I3 (maps.partialDiffeomorph k) x v) ∧
+                          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph k) x v)
+                          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph k) x v) ∧
                       ((X.term (f k)).S.base.metric 0).inner (maps.partialDiffeomorph k x)
-                          (mfderiv I3 I3 (maps.partialDiffeomorph k) x v)
-                          (mfderiv I3 I3 (maps.partialDiffeomorph k) x v) ≤
+                          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph k) x v)
+                          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph k) x v) ≤
                         (1 + eta) * L.metric.inner x v v) ∧
                   (∀ R : ℝ, 0 ≤ R → R < F.radius →
                     IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) ∧
                   metricScalarAt L.metric L.basepoint = 1 ∧
-                  (∀ (x : L.M) (v w : TangentSpace I3 x),
+                  (∀ (x : L.M) (v w : TangentSpace ThreeSpaceModel x),
                     0 ≤ metricRm04StandardAt L.metric x v w w v) ∧
                     let _ : EMetricSpace L.M := L.emetricSpace
                     let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
@@ -67,11 +67,11 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
                         let ell := metricDistance ((X.term (f (phi n))).S.base.metric 0)
                           (X.term (f (phi n))).basepoint (F.points (phi n))
                         s n ∈ Ico 0 ell ∧ γ n 0 = (X.term (f (phi n))).basepoint ∧
-                          γ n ell = F.points (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) I3 ∞ (γ n) ∧
+                          γ n ell = F.points (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (γ n) ∧
                           (∀ t, IsGeodesicAt ((X.term (f (phi n))).S.base.metric 0) (γ n) t) ∧
                           (∀ t, ((X.term (f (phi n))).S.base.metric 0).inner (γ n t)
-                            (mfderiv 𝓘(ℝ, ℝ) I3 (γ n) t 1)
-                            (mfderiv 𝓘(ℝ, ℝ) I3 (γ n) t 1) = 1) ∧
+                            (mfderiv 𝓘(ℝ, ℝ) ThreeSpaceModel (γ n) t 1)
+                            (mfderiv 𝓘(ℝ, ℝ) ThreeSpaceModel (γ n) t 1) = 1) ∧
                           (∀ t ∈ Icc 0 ell, ∀ v ∈ Icc 0 ell,
                             metricDistance ((X.term (f (phi n))).S.base.metric 0)
                               (γ n t) (γ n v) = |t - v|) ∧
@@ -104,8 +104,8 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
                             (∀ n, (t (n + 1) : ℝ) - t n =
                               ((2 * alpha)⁻¹ / 40) /
                                 Real.sqrt (metricScalarAt L.metric (g (t n)))) ∧
-                            (∀ n, ∃ (eta : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
-                              (height : Sphere 2 → ℝ), ContMDiff I2 𝓘(ℝ, ℝ) ∞ height ∧
+                            (∀ n, ∃ (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
+                              (height : Sphere 2 → ℝ), ContMDiff SphereModel 𝓘(ℝ, ℝ) ∞ height ∧
                               (∀ p, height p ∈ Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹) ∧
                               ∀ p, (nk n).map (p, height p) = (nk (n + 1)).map (eta p, 0)) ∧
                             Pairwise (fun i j =>
@@ -113,8 +113,8 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
                                 ((nk j).map '' (univ ×ˢ ({0} : Set ℝ)))) ∧
                             LocallyFinite (fun n =>
                               (nk n).map '' (univ ×ˢ Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹)) ∧
-                            ∃ eta : ℕ → Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
-                              ∃ Ψ : ℕ → PartialDiffeomorph IC I3 Cylinder L.M ∞,
+                            ∃ eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
+                              ∃ Ψ : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder L.M ∞,
                                 (∀ n, (univ ×ˢ Icc (0 : ℝ) 1 ⊆ (Ψ n).source) ∧
                                   (∀ p, Ψ n (p, 0) = (nk n).map (p, 0)) ∧
                                   (∀ p, Ψ n (p, 1) = (nk (n + 1)).map (eta n p, 0)) ∧
@@ -176,7 +176,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
                                         add_nonneg (Nat.cast_nonneg n) s.property.1⟩) : L.M) =
                                           Ψ (n + 1) (theta n p, s)) ∧
                                     (∀ s : Ici (0 : ℝ), Nonempty
-                                      (DifferentialGeometry.Topology.SmoothTwoSidedCollar I2 I3
+                                      (DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel
                                         (fun p : Sphere 2 => (E (p, s) : L.M)))) ∧
                                     ∃ D : Sphere 2 × Ioi (0 : ℝ) ≃ₜ
                                       interior (⋃ n, Ψ (n + 1) '' (univ ×ˢ Icc (0 : ℝ) 1)),

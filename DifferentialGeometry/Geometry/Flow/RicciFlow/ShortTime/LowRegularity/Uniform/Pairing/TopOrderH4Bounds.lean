@@ -1022,7 +1022,7 @@ theorem ricciDeTurck_remainder_pairing_h4_uniform_bound
               let HLT := iteratedCovGrad (I := I) g 0 2 2 LT
               let Q : SmoothCcTensor g 0 2 → SmoothCcTensor g 2 2 := fun U =>
                 ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-                  ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+                  ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
               let Z := operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
               let Cross :=
                 operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T +
@@ -1177,7 +1177,7 @@ theorem ricciDeTurck_remainder_path_pairing_h4_uniform_bound
     let R0s := rhsDecomposition0 (I := I) (M := M) g gBase T hdelta hdeltaZ s
     let Qs := fun U : SmoothCcTensor g 0 2 =>
       ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-        ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+        ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
     let Zs := operatorFieldApply (I := I) (M := M) g 2 2 (Qs T) T
     let PairComms := oneMinusConnLapSmooth (I := I) g 0 2 Zs -
       operatorFieldApply (I := I) (M := M) g 2 2 (Qs LT) T -
@@ -1193,7 +1193,7 @@ theorem ricciDeTurck_remainder_path_pairing_h4_uniform_bound
   let Crosss := fun s : ℝ =>
     let Qs := fun U : SmoothCcTensor g 0 2 =>
       ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-        ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+        ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
     operatorFieldApply (I := I) (M := M) g 2 2 (Qs LT) T +
       operatorFieldApply (I := I) (M := M) g 2 2 (Qs T) LT
   let f : ℝ → ℝ := fun s => Inner.inner ℝ V (Js s + Crosss s)

@@ -33,7 +33,7 @@ theorem isCompact_slab (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {a
     (ha : a < 905 * 10 ^ 3 * Δ) :
     IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord x| ≤ a} := by
   have hr := hρ j
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)

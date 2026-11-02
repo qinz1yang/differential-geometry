@@ -24,10 +24,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 def MetricComparisonOn.restrictTimes {h : ℝ → SmoothRiemannianMetric J N}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : N → M} {U : Set N} {times times' : Set ℝ}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {U : Set N} {times times' : Set ℝ}
     {order : ℕ} {eps : ℝ} (C : MetricComparisonOn h g F U times order eps)
     (hsub : times' ⊆ times) (huniq : UniqueDiffOn ℝ times')
     (hdiff : ∀ b, ∀ s ∈ times', ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
@@ -44,11 +44,11 @@ def MetricComparisonOn.restrictTimes {h : ℝ → SmoothRiemannianMetric J N}
 
 end Restriction
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
 theorem LocalCap.exists_transport_tolerance_of_metricComparisonOn
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := P) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
     {alpha eps a b t : ℝ} {x : P} {W : Set P} (L : LocalCap S eps x t W)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (heps : eps ≤ neckModelTolerance alpha)
     (hab : a < b) (hwindow : ∀ i, b ≤ t - 2 * (S.scalar t (L.chain.centers i))⁻¹)
@@ -58,10 +58,10 @@ theorem LocalCap.exists_transport_tolerance_of_metricComparisonOn
     (houter : ∀ i, ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, (L.chain.necks i).map y ∈ K) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-        [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N],
-      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := I3) (M := N) D'), IsSolutionOn S' →
+        [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
+      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
       Icc a t ⊆ D'.carrier → Ioo a t ⊆ D'.regular →
-      ∀ F : PartialDiffeomorph I3 I3 P N ∞, (V : Set P) ⊆ F.source →
+      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞, (V : Set P) ⊆ F.source →
       MetricComparisonOn S.base.metric S'.base.metric F V (Icc b t) ⌈(2 * alpha)⁻¹⌉₊ delta →
       ∃ L' : LocalCap S' (2 * alpha) (F x) t (F '' W),
         L'.tubeMap = L.tubeMap.trans F ∧ L'.tube = F '' L.tube ∧
@@ -86,7 +86,7 @@ theorem LocalCap.exists_transport_tolerance_of_metricComparisonOn
     have h0 := hwindow ⟨0, L.chain.count_pos⟩
     have := inv_pos.mpr hQ
     linarith
-  have hjet : ∀ q, ∀ y ∈ (V : Set P), ∀ v : Fin 2 → TangentSpace I3 y,
+  have hjet : ∀ q, ∀ y ∈ (V : Set P), ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
       ContDiffOn ℝ ∞ (fun s => C.jet q s y v) (Icc b t) := fun q y hy v =>
     C.jet_contDiffOn_of_solutions S hS S' hS' hab hab hbt hslab hreg hslab' hreg' q y hy v
   have hneck : ∀ i, ∃ nk' : StrongNeck S' (2 * alpha) (F (L.chain.centers i)) t,
@@ -110,20 +110,20 @@ theorem LocalCap.exists_transport_tolerance_of_metricComparisonOn
     rfl, rfl, rfl⟩
 
 theorem exists_tolerance_depth_image_of_metricComparisonOn
-    (h : ℝ → SmoothRiemannianMetric I3 P) (s : ℝ) (x : P) {A : Set P}
+    (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P) (s : ℝ) (x : P) {A : Set P}
     {rho R margin : ℝ} (hmargin : 0 < margin) (hQ : 0 < metricScalarAt (h s) x)
     (hrho : 0 ≤ rho) (hroom : 3 * rho < R)
-    (hcpt : IsCompact (riemannianClosedBallOf (I := I3) (h s) x R))
-    (hA : A ⊆ riemannianClosedBallOf (I := I3) (h s) x rho)
+    (hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) (h s) x R))
+    (hA : A ⊆ riemannianClosedBallOf (I := ThreeSpaceModel) (h s) x rho)
     (hdeep : ∀ y ∈ A,
       10000 / Real.sqrt (metricScalarAt (h s) x) + margin ≤ metricDistance (h s) x y) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-        [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N]
-        {g : ℝ → SmoothRiemannianMetric I3 N} {F : PartialDiffeomorph I3 I3 P N ∞}
+        [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+        {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞}
         {U : TopologicalSpace.Opens P} {times : Set ℝ} {order : ℕ},
         MetricComparisonOn h g F U times order delta →
-        riemannianClosedBallOf (I := I3) (h s) x R ⊆ U → (U : Set P) ⊆ F.source →
+        riemannianClosedBallOf (I := ThreeSpaceModel) (h s) x R ⊆ U → (U : Set P) ⊆ F.source →
         s ∈ times → 2 ≤ order →
         ∀ y ∈ F '' A,
           10000 / Real.sqrt (metricScalarAt (g s) (F x)) ≤ metricDistance (g s) (F x) y := by
@@ -177,8 +177,8 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
   have hd0 : 0 ≤ d := (lt_min hdelta₁ hepos).le
   have hde : d ≤ e := min_le_right _ _
   have hd1 : d < 1 := hde.trans_lt hone
-  have hxball : x ∈ riemannianClosedBallOf (I := I3) (h s) x R := by
-    change riemannianEDistOf (I := I3) (h s) x x ≤ ENNReal.ofReal R
+  have hxball : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (h s) x R := by
+    change riemannianEDistOf (I := ThreeSpaceModel) (h s) x x ≤ ENNReal.ofReal R
     rw [riemannianEDistOf_self]
     exact zero_le
   have hclose := hscalar N (C.mono (subset_refl _) le_rfl (min_le_left _ _)) U hsource
@@ -204,18 +204,18 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
           mul_le_mul_of_nonneg_right hsqrt_le' h3r
       _ < Real.sqrt (1 - e) * R := sub_pos.mp he₁
       _ ≤ Real.sqrt (1 - d) * R := mul_le_mul_of_nonneg_right hsqrt_le hRpos.le
-  have hequiv : ∀ w ∈ riemannianClosedBallOf (I := I3) (h s) x R, ∀ v : TangentSpace I3 w,
+  have hequiv : ∀ w ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (h s) x R, ∀ v : TangentSpace ThreeSpaceModel w,
       (1 - d) * (h s).inner w v v ≤
-          (g s).inner (F w) (mfderiv I3 I3 (F : P → N) w v) (mfderiv I3 I3 (F : P → N) w v) ∧
-        (g s).inner (F w) (mfderiv I3 I3 (F : P → N) w v) (mfderiv I3 I3 (F : P → N) w v) ≤
+          (g s).inner (F w) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : P → N) w v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : P → N) w v) ∧
+        (g s).inner (F w) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : P → N) w v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F : P → N) w v) ≤
           (1 + d) * (h s).inner w v v := by
     intro w hw v
     have hmem := hball hw
     have hh := C.equivalence s hs w hmem v
     have hp := C.pullback_eq s w hmem (fun _ => v)
     exact ⟨hh.1.trans_eq hp, hp.symm.trans_le hh.2⟩
-  have hxrho : x ∈ riemannianClosedBallOf (I := I3) (h s) x rho := by
-    change riemannianEDistOf (I := I3) (h s) x x ≤ ENNReal.ofReal rho
+  have hxrho : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (h s) x rho := by
+    change riemannianEDistOf (I := ThreeSpaceModel) (h s) x x ≤ ENNReal.ofReal rho
     rw [riemannianEDistOf_self]
     exact zero_le
   have htransfer := (crossModel_metricDistance_transfer (h s) (g s) F x hRpos hd0 hd1 hrho hcpt
@@ -229,7 +229,7 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
   exact hleft.le.trans (hmid.trans (hfin.trans htransfer))
 
 theorem LocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := P) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
     {alpha eps a b t rho R margin : ℝ} {x : P} {W : Set P} (L : LocalCap S eps x t W)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (heps : eps ≤ neckModelTolerance alpha)
     (hab : a < b) (hwindow : ∀ i, b ≤ t - 2 * (S.scalar t (L.chain.centers i))⁻¹)
@@ -238,16 +238,16 @@ theorem LocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
     {K : Set P} (hK : IsCompact K) (hKV : K ⊆ V) (hWK : W ⊆ K)
     (houter : ∀ i, ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, (L.chain.necks i).map y ∈ K)
     (hQ : 0 < S.scalar t x) (hmargin : 0 < margin) (hrho : 0 ≤ rho) (hroom : 3 * rho < R)
-    (hball : riemannianClosedBallOf (I := I3) (S.base.metric t) x R ⊆ K)
-    (htube : L.tube ⊆ riemannianClosedBallOf (I := I3) (S.base.metric t) x rho)
+    (hball : riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x R ⊆ K)
+    (htube : L.tube ⊆ riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x rho)
     (hdeep : ∀ y ∈ L.tube,
       10000 / Real.sqrt (S.scalar t x) + margin ≤ metricDistance (S.base.metric t) x y) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-        [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N],
-      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := I3) (M := N) D'), IsSolutionOn S' →
+        [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
+      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
       Icc a t ⊆ D'.carrier → Ioo a t ⊆ D'.regular →
-      ∀ F : PartialDiffeomorph I3 I3 P N ∞, (V : Set P) ⊆ F.source →
+      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞, (V : Set P) ⊆ F.source →
       MetricComparisonOn S.base.metric S'.base.metric F V (Icc b t) ⌈(2 * alpha)⁻¹⌉₊ delta →
       ∃ L' : LocalCap S' (2 * alpha) (F x) t (F '' W),
         L'.tubeMap = L.tubeMap.trans F ∧ L'.tube = F '' L.tube ∧
@@ -256,7 +256,7 @@ theorem LocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
             10000 / Real.sqrt (S'.scalar t (F x)) ≤ metricDistance (S'.base.metric t) (F x) y := by
   obtain ⟨delta₁, hdelta₁, hcap⟩ := L.exists_transport_tolerance_of_metricComparisonOn hS ha
     hsmall heps hab hwindow hslab hreg V hVcompact hK hKV hWK houter
-  have hcpt : IsCompact (riemannianClosedBallOf (I := I3) (S.base.metric t) x R) :=
+  have hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x R) :=
     hK.of_isClosed_subset
       (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hball
   obtain ⟨delta₂, hdelta₂, hdepth⟩ := exists_tolerance_depth_image_of_metricComparisonOn

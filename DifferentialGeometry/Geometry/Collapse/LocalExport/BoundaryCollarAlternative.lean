@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapBCP03Unit
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Contract
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapUnitInterval
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
 
 set_option autoImplicit false
@@ -56,7 +56,7 @@ theorem product_or_retained_disjoint [ConnectedSpace W.Carrier]
       intro k y hy
       obtain ⟨p, -, rfl, hp⟩ := P.exists_of_level_le_add k hy
       exact ⟨p, show p.2.val 0 ≤ 181 / 2 by linarith, rfl⟩
-    exact P.cusp.bcp03b (by linarith [P.threshold]) (hdisj i j hij).1 (hsub i) (hsub j)
+    exact P.cusp.disjoint_sublevels_and_one_le_edist_of_disjoint_collar_images (by linarith [P.threshold]) (hdisj i j hij).1 (hsub i) (hsub j)
 
 theorem adapted_coordinate [ConnectedSpace W.Carrier] (P : BoundaryCollar W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000) (i : Fin P.cusp.count) :

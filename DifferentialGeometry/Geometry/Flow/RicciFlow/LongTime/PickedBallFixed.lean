@@ -55,7 +55,7 @@ theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_fixed
           (A / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w :=
-  Topology.RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall (shortSLT hθ) hθβ
+  Topology.RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall (short_time_scalar_bound hθ) hθβ
     hεle κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
 
 theorem ksw_pickedBall_fixed {θ₀ β : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) (hθβ : θ₀ ≤ β) :
@@ -125,7 +125,7 @@ theorem ksw_pickedBall_fixed {θ₀ β : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) :=
   ksw_of_pickedBall hθβ (ksw hθ₀ hθ₀2)
 
-theorem ObservedHistory.shallowSliceRC_of_pickedBall
+theorem ObservedHistory.shallow_slice_of_picked_ball
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -244,8 +244,8 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallKappa θ₀ Rad (ρV n) κ (K n) j' v w) :
-    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R := by
-  refine Topology.ObservedHistory.shallowSliceRC_of_ksw_short (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+    Topology.ObservedHistory.shallowSliceCurvatureDichotomy η₃ Lc (fun n => (K n).toHistory) σ y R := by
+  refine Topology.ObservedHistory.shallow_slice_rc_of_kappa_scalar_window (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
     (ksw hθ₀ hθ₀2) hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord hscaleK
     hbirthA hpinchK0 hslabK
     (fun n => (K n).toHistory) rfl σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL

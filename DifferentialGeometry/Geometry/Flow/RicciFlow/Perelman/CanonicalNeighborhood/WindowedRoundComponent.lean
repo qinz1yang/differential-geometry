@@ -22,8 +22,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 omit [SigmaCompactSpace M] in
 private theorem WindowedModelWitness.round_component_of_round_model
@@ -40,20 +40,20 @@ private theorem WindowedModelWitness.round_component_of_round_model
     Nonempty (RoundComponent S eps x t (connectedComponent x)) := by
   let _ : TopologicalSpace R.Z := R.topology
   let _ : ChartedSpace ThreeSpace R.Z := R.charted
-  let _ : IsManifold I3 ∞ R.Z := R.smooth
+  let _ : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
   let _ : T2Space R.Z := R.t2
   let _ : CompactSpace R.Z := R.compact
   let _ : ConnectedSpace R.Z := R.connected
-  let Phi : R.Z ≃ₘ⟮I3, I3⟯ W.model.M := {
+  let Phi : R.Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ W.model.M := {
     toFun := R.map
     invFun := R.map.symm
     left_inv := fun z => R.map.left_inv' (by rw [R.source_eq]; trivial)
     right_inv := fun y => R.map.right_inv' (by rw [R.target_eq]; trivial)
     contMDiff_toFun := by
-      change ContMDiff I3 I3 ∞ (R.map : R.Z → W.model.M)
+      change ContMDiff ThreeSpaceModel ThreeSpaceModel ∞ (R.map : R.Z → W.model.M)
       exact contMDiffOn_univ.mp (R.source_eq ▸ R.map.contMDiffOn_toFun)
     contMDiff_invFun := by
-      change ContMDiff I3 I3 ∞ (R.map.symm : W.model.M → R.Z)
+      change ContMDiff ThreeSpaceModel ThreeSpaceModel ∞ (R.map.symm : W.model.M → R.Z)
       apply contMDiffOn_univ.mp
       have hh := R.map.contMDiffOn_invFun
       rw [R.target_eq] at hh
@@ -121,8 +121,8 @@ theorem exists_windowedModelWitness_round_component_of_model_round_component {ep
     (heps : 0 < eps) (hepshalf : eps ≤ 1 / 2) :
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 ∧ ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
         {delta kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness delta kappa S x t), delta ≤ delta0 →
         RoundComponent W.model.S eta W.model.basepoint 0 univ →
@@ -161,11 +161,11 @@ theorem exists_windowedModelWitness_round_component {eps : ℝ}
     (heps : 0 < eps) (hepshalf : eps ≤ 1 / 2) :
     ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
         {delta kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness delta kappa S x t), delta ≤ delta0 →
-        KappaSolutions.IsShrinkingSphericalSpaceFormFlow (I := I3) W.model →
+        KappaSolutions.IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) W.model →
         Nonempty (RoundComponent S eps x t (connectedComponent x)) := by
   obtain ⟨eta, heta, _, delta0, hdelta0, htransfer⟩ :=
     exists_windowedModelWitness_round_component_of_model_round_component.{u} heps hepshalf

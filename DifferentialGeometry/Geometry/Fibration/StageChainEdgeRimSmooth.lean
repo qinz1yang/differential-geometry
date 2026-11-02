@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimEFE
+import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
 import DifferentialGeometry.Topology.Maps.Proper
 
 set_option autoImplicit false
@@ -24,8 +24,8 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -34,54 +34,54 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
 variable {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-theorem exists_edge_functional (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
-    (A : SmoothStageBasesOn74 Ĉ.toChain) (cc : Ĉ.edgeBaseOpens) :
+theorem exists_edge_functional (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
+    (A : SmoothStageBasis Ĉ.toChain) (cc : Ĉ.edgeBaseOpens) :
     let _ := A.edgeChartedSpace1
-    ∃ ℓ : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²) →L[ℝ] ℝ,
+    ∃ ℓ : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) →L[ℝ] ℝ,
       mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun c' => ℓ (Ĉ.edgeValB c')) cc ≠ 0 := by
   intro _
   have hA := A.edge_isManifold1
   have hinj := hA.2.2 cc.1
-  have hmd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L.toLocalChartFamily
+  have hmd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily
       L.zero => ℝ²)) (Subtype.val : Ĉ.toChain.finalBase 1 → _) cc.1 :=
     (hA.2.1.mdifferentiable (by simp)) cc.1
-  have hval : mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))
-      Ĉ.edgeValB cc = mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L.toLocalChartFamily
+  have hval : mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
+      Ĉ.edgeValB cc = mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily
         L.zero => ℝ²)) (Subtype.val : Ĉ.toChain.finalBase 1 → _) cc.1 :=
     mfderiv_comp_subtype_val (I := 𝓡 1) Ĉ.edgeBaseOpens (f := Subtype.val)
       (g := Ĉ.edgeValB) (fun _ => rfl) cc hmd
   have hinj' : Function.Injective (mfderiv (𝓡 1)
-      𝓘(ℝ, BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)) Ĉ.edgeValB cc) := by
+      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)) Ĉ.edgeValB cc) := by
     rw [hval]
     exact hinj
   obtain ⟨v', hv'⟩ : ∃ v : EuclideanSpace ℝ (Fin 1), v ≠ 0 :=
     ⟨EuclideanSpace.single 0 1, by simp⟩
   let v : TangentSpace (𝓡 1) cc := v'
   have hv : v ≠ 0 := hv'
-  let w : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²) :=
-    mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))
+  let w : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) :=
+    mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
       Ĉ.edgeValB cc v
   have hw' : w ≠ 0 := fun h0 => hv (hinj' (h0.trans (map_zero _).symm))
   obtain ⟨ℓ, -, hℓ⟩ := exists_dual_vector ℝ w (norm_ne_zero_iff.mpr hw')
   refine ⟨ℓ, fun h0 => ?_⟩
   have hcomp : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (fun c' => ℓ (Ĉ.edgeValB c')) cc =
-      ℓ.comp (mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))
+      ℓ.comp (mfderiv (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
         Ĉ.edgeValB cc) := by
-    have h2 : mfderiv 𝓘(ℝ, BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))
+    have h2 : mfderiv 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
         𝓘(ℝ, ℝ) ℓ (Ĉ.edgeValB cc) = ℓ := by
       rw [mfderiv_eq_fderiv]
       exact ℓ.fderiv
     have h1 := mfderiv_comp (I := 𝓡 1) cc (ℓ.mdifferentiableAt (x := Ĉ.edgeValB cc))
       (((Ĉ.contMDiff_edgeValB A) cc).mdifferentiableAt (by simp))
     refine h1.trans ?_
-    exact congrArg (fun M' : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²) →L[ℝ]
+    exact congrArg (fun M' : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) →L[ℝ]
       ℝ => M'.comp (mfderiv (𝓡 1)
-        𝓘(ℝ, BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))
+        𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))
         Ĉ.edgeValB cc)) h2
   have h6 := hcomp.symm.trans h0
   have h5 : ℓ w = 0 := by
@@ -91,19 +91,19 @@ theorem exists_edge_functional (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   rw [hℓ] at h5
   exact hw' (norm_eq_zero.mp (by exact_mod_cast h5))
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 section RimChart
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem rim_chart
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (A : SmoothStageBasesOn74 C.toChain)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (A : SmoothStageBasis C.toChain)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -114,7 +114,7 @@ theorem rim_chart
     (hX₁ : (x₀ : X) ∈ C.circleDomain) :
     let _ := A.edgeChartedSpace1
     let _ := A.circleChartedSpace
-    ∃ (ℓ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
+    ∃ (ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
       (Φ : PartialDiffeomorph 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ × ℝ) C.circleBaseOpens (ℝ × ℝ) ∞),
       C.circleProj ⟨x₀.1, hX₁⟩ ∈ Φ.source ∧
       ∀ y : C.circleDomain, C.circleProj y ∈ Φ.source →
@@ -122,16 +122,16 @@ theorem rim_chart
         Φ (C.circleProj y) = (C.edgeHeightGlobal y.1 - 4 * Δ,
           ℓ (C.edgeBlockProj y.1)) := by
   intro _ _
-  obtain ⟨ℓ, hℓ⟩ := C.toGaf02ChainE.exists_edge_functional A (C.edgeProj x₀)
-  have hN : IsOpen (Set.univ : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero =>
+  obtain ⟨ℓ, hℓ⟩ := C.toStageChainWithPlanes.exists_edge_functional A (C.edgeProj x₀)
+  have hN : IsOpen (Set.univ : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
     ℝ²))) := isOpen_univ
-  have hhN : ContDiffOn ℝ ∞ ℓ (Set.univ : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily
+  have hhN : ContDiffOn ℝ ∞ ℓ (Set.univ : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
     P.zero => ℝ²))) := ℓ.contDiff.contDiffOn
   have hfib := C.edge_rim_fibre_in_source hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
     x₀ hT hX₁
   obtain ⟨V, hxV, Tb, hb', hTb, hhb, hdes, hTc, hbc⟩ := C.circle_descent A hN hhN ⟨x₀.1, hX₁⟩
     (mem_univ _) hfib
-  have hrank := C.toGaf02ChainE.edge_corner_rank_raw A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 hN hhN
+  have hrank := C.toStageChainWithPlanes.edge_corner_rank_raw A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 hN hhN
     x₀ (mem_univ _) hT hℓ
   obtain ⟨Φ, hΦx, hΦV, hΦ⟩ := C.base_chart A hN hhN ⟨x₀.1, hX₁⟩ (mem_univ _) V hxV Tb
     hb' hTb hhb hdes hrank
@@ -142,8 +142,8 @@ theorem rim_chart
   exact Prod.ext h1.symm h2.symm
 
 theorem rim_local_chart
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (A : SmoothStageBasesOn74 C.toChain)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (A : SmoothStageBasis C.toChain)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -154,7 +154,7 @@ theorem rim_local_chart
     (hX₁ : (x₀ : X) ∈ C.circleDomain) :
     let _ := A.edgeChartedSpace1
     let _ := A.circleChartedSpace
-    ∃ (ℓ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
+    ∃ (ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
       (Φ : PartialDiffeomorph 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ × ℝ) C.circleBaseOpens (ℝ × ℝ) ∞)
       (U₀ : Set C.edgeBaseOpens), IsOpen U₀ ∧ C.edgeProj x₀ ∈ U₀ ∧
       C.circleProj ⟨x₀.1, hX₁⟩ ∈ Φ.source ∧
@@ -172,14 +172,14 @@ theorem rim_local_chart
       C.toChain.circleBase :=
     (Set.ext_iff.mp (C.circleDomain_eq hβ hd) x₀.1).mp hX₁
   have hrim := C.rim_at_height_eq_whole_circle_fibre hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
-    (q₀ := x₀.1) (C.toGaf02ChainE.edgeSource_mem x₀.2).2 hT hX₁'
+    (q₀ := x₀.1) (C.toStageChainWithPlanes.edgeSource_mem x₀.2).2 hT hX₁'
   have hfibre : ∀ y : C.edgeSource, C.edgeProj y = C.edgeProj x₀ →
       C.edgeHeight y = 4 * Δ → (y : X) ∈ O₁ := by
     intro y hy1 hy2
     have hq1 : (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E y.1) =
         (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E x₀.1) :=
       congrArg (fun v : C.edgeBaseOpens =>
-        ((v : C.toChain.finalBase 1) : BlockSpace (fun _ : CGPTag P.toLocalChartFamily
+        ((v : C.toChain.finalBase 1) : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
           P.zero => ℝ²))) hy1
     have hy0 : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E y.1) =
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x₀.1) :=
@@ -198,9 +198,9 @@ theorem rim_local_chart
   obtain ⟨U₀, hU₀, hx₀U, hlocalO⟩ := exists_open_neighborhood_of_isProperOn_level
     (C.edgeSource : Set X) C.edgeProj C.edgeValB C.edgeBlockProj
     C.edgeHeightGlobal (4 * Δ) O₁ hO₁ (C.contMDiff_edgeValB A).continuous
-    C.toGaf02ChainE.continuous_edgeBlockProj
-    C.toGaf02ChainE.continuous_edgeHeightGlobal C.edgeValB_edgeProj hinj
-    (C.toGaf02ChainE.edge_proper hΔ2 A) x₀ hfibre
+    C.toStageChainWithPlanes.continuous_edgeBlockProj
+    C.toStageChainWithPlanes.continuous_edgeHeightGlobal C.edgeValB_edgeProj hinj
+    (C.toStageChainWithPlanes.edge_proper hΔ2 A) x₀ hfibre
   refine ⟨ℓ, Φ, U₀, hU₀, hx₀U, hΦx, ?_⟩
   intro y hyU hyT
   have hyO := hlocalO y hyU hyT
@@ -214,8 +214,8 @@ theorem rim_local_chart
     (congrArg ℓ (C.edgeValB_edgeProj y).symm)
 
 theorem rimBase_contMDiffOn
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (A : SmoothStageBasesOn74 C.toChain)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (A : SmoothStageBasis C.toChain)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -269,6 +269,6 @@ theorem rimBase_contMDiffOn
 
 end RimChart
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

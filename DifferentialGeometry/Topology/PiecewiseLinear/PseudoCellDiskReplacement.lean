@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem IsPseudoCell.exists_plDisk_agreeing_off_ball (h324 : Moise324)
+theorem IsPseudoCell.exists_plDisk_agreeing_off_ball (h324 : PseudoCellLocalDisk)
     {Ec Eint Ebd : Set E3} {P : E3} (hpc : IsPseudoCell Ec Eint Ebd P) {DJ DJint : Set E3}
     (hDJ : IsTopologicalCellWithInterior 2 DJ DJint) (hDJE : DJ ⊆ Eint)
     (hJ : IsPLSphere 1 (DJ \ DJint)) (hPDJ : P ∈ DJint) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :

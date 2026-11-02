@@ -59,7 +59,7 @@ theorem false_of_depthExtendable_of_bad {Hs : ℕ → ObservedHistory.{u}}
     (fun n {K K'} hK hKK' hP => hP.mono_bound hK hKK') hR hσ
     ⟨K₀, hK₀, hev⟩ hbad
 
-theorem exists_R4_center_family_of_notTR :
+theorem false_of_forall_not_isTracedRegion :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters}

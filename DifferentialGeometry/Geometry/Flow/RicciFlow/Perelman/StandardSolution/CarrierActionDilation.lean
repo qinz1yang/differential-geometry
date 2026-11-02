@@ -113,7 +113,7 @@ private theorem lRegAction_dilate_eq_unit
 theorem lRegAction_dilation_tendsto_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T B : ℝ) (hB : 0 < B)
     (hslab : Icc (T - B ^ 2) T ⊆ D.carrier)
     (alpha : ℝ → M)

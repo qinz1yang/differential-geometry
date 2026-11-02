@@ -20,19 +20,19 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-def εKL70 : ℝ :=
+def profileConeTolerance : ℝ :=
   min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) / (13000 * 13000)
 
-theorem εKL70_pos : 0 < εKL70 := by
+theorem profile_cone_tolerance_pos : 0 < profileConeTolerance := by
   have hmin : 0 < min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
     lt_min (neckModelTolerance_pos (by norm_num)) (by norm_num)
-  unfold εKL70
+  unfold profileConeTolerance
   positivity
 
-theorem εKL70_lt : εKL70 < 1 / 100 := by
+theorem profile_cone_tolerance_lt_one_hundredth : profileConeTolerance < 1 / 100 := by
   have hmin : min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) ≤
       1 / 4000000 / 26000 / 64 := min_le_right _ _
-  unfold εKL70
+  unfold profileConeTolerance
   rw [div_lt_iff₀ (by norm_num)]
   linarith
 
@@ -119,7 +119,7 @@ def CollarWindowSupply.{v} (q : CutoffParameters) : Prop :=
     capWindowRadius + 1 ≤ q.modelRadius
 
 def ConeEpsilonSupply (ε : ℝ) : Prop :=
-  ε ≤ εKL70
+  ε ≤ profileConeTolerance
 
 def LateLinkedRecordsSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) : Prop :=
@@ -328,22 +328,22 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 def linkedWindows (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   LinkedWindowsSupply Hp.records
 
-def P2_C11E (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) : Prop :=
+def profileTimeDerivativeSupply (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) : Prop :=
   TimeDerivativeSupply F Hp.parameters.neckRadius Ctime
 
-def P3_C11E (Hp : AnalyticSurgeryProfile F δ) : Prop :=
+def profileCollarWindowSupply (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   CollarWindowSupply.{u} Hp.parameters
 
-def P4_C11E (Hp : AnalyticSurgeryProfile F δ) : Prop :=
+def profileConeEpsilonSupply (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   ConeEpsilonSupply Hp.epsilon
 
-def P5Linked_C11E (Hp : AnalyticSurgeryProfile F δ) : Prop :=
+def profileLateLinkedRecordsSupply (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   LateLinkedRecordsSupply F Hp.parameters
 
-def P6_C11E (Hp : AnalyticSurgeryProfile F δ) : Prop :=
+def profileLargerBallCanonicalLateSupply (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   LargerBallCanonicalLateSupply F Hp.epsilon Hp.C1 Hp.C2
 
-def StrongCanonicalSupply_C11E (Hp : AnalyticSurgeryProfile F δ) : Prop :=
+def profileStrongCanonicalSupply (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   strongCanonicalSupply F Hp.parameters.neckRadius Hp.epsilon Hp.C1 Hp.C2
 
 def CompatibleUpgradedCapRecords (Hp : AnalyticSurgeryProfile F δ) : Prop :=
@@ -356,8 +356,8 @@ def RFCa (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   FrontierCollarSupply F Hp.parameters
 
 def EnhancedFields (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) : Prop :=
-  linkedWindows Hp ∧ P2_C11E Hp Ctime ∧ P3_C11E Hp ∧ P4_C11E Hp ∧ P5Linked_C11E Hp ∧ P6_C11E Hp ∧
-    StrongCanonicalSupply_C11E Hp ∧ CompatibleUpgradedCapRecords Hp ∧
+  linkedWindows Hp ∧ profileTimeDerivativeSupply Hp Ctime ∧ profileCollarWindowSupply Hp ∧ profileConeEpsilonSupply Hp ∧ profileLateLinkedRecordsSupply Hp ∧ profileLargerBallCanonicalLateSupply Hp ∧
+    profileStrongCanonicalSupply Hp ∧ CompatibleUpgradedCapRecords Hp ∧
     hprof Hp εProf.{u} ∧ RFCa Hp
 
 end Wrappers
@@ -367,12 +367,12 @@ structure EnhancedSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
   toAnalyticSurgeryProfile : AnalyticSurgeryProfile F δ
   Ctime : ℝ≥0
   linked_windows : linkedWindows toAnalyticSurgeryProfile
-  time_derivative : P2_C11E toAnalyticSurgeryProfile Ctime
-  collar_window : P3_C11E toAnalyticSurgeryProfile
-  epsilon_cone : P4_C11E toAnalyticSurgeryProfile
-  late_linked_records : P5Linked_C11E toAnalyticSurgeryProfile
-  larger_ball_canonical : P6_C11E toAnalyticSurgeryProfile
-  strong_canonical : StrongCanonicalSupply_C11E toAnalyticSurgeryProfile
+  time_derivative : profileTimeDerivativeSupply toAnalyticSurgeryProfile Ctime
+  collar_window : profileCollarWindowSupply toAnalyticSurgeryProfile
+  epsilon_cone : profileConeEpsilonSupply toAnalyticSurgeryProfile
+  late_linked_records : profileLateLinkedRecordsSupply toAnalyticSurgeryProfile
+  larger_ball_canonical : profileLargerBallCanonicalLateSupply toAnalyticSurgeryProfile
+  strong_canonical : profileStrongCanonicalSupply toAnalyticSurgeryProfile
   compatible_cap_records : CompatibleUpgradedCapRecords toAnalyticSurgeryProfile
   model_constraints : hprof toAnalyticSurgeryProfile εProf.{u}
   frontier_collar : RFCa toAnalyticSurgeryProfile
@@ -418,7 +418,7 @@ theorem EnhancedSurgeryProfile.hscale (E : EnhancedSurgeryProfile F δ) :
 
 theorem EnhancedSurgeryProfile.epsilon_lt (E : EnhancedSurgeryProfile F δ) :
     E.toAnalyticSurgeryProfile.epsilon < 1 / 100 :=
-  lt_of_le_of_lt E.epsilon_cone εKL70_lt
+  lt_of_le_of_lt E.epsilon_cone profile_cone_tolerance_lt_one_hundredth
 
 theorem EnhancedSurgeryProfile.canonical_windows_of_linked
     (E : EnhancedSurgeryProfile F δ) (n : ℕ) (i : Fin (F.tower.history n).eventCount)

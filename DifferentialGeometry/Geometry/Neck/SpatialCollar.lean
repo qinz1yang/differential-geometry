@@ -23,13 +23,13 @@ theorem exists_spatial_neck_shared_collar_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
           ∀ t : ℝ, t ∈ Ioo (-1 : ℝ) 1 →
-          ∃ c : SmoothTwoSidedCollar I2 I3 (fun p : Sphere 2 => nk₀.map (p, t)),
+          ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun p : Sphere 2 => nk₀.map (p, t)),
             c.radius < min (t + 1) (1 - t) ∧
             (∀ x : Sphere 2 × symmetricOpenInterval c.radius,
               c.toFun x = nk₀.map (x.1, t + (x.2 : ℝ))) ∧
@@ -67,8 +67,8 @@ theorem exists_spatial_neck_shared_collar_tolerance :
     constructor <;> linarith [x.2.property.1, x.2.property.2]
 
 theorem SpatialNeck.unit_slab_local_sides
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) :
     let L := nk.map '' (univ ×ˢ Ioo (-1 : ℝ) t)
     let U := nk.map '' (univ ×ˢ Ioo t 1)

@@ -376,7 +376,7 @@ theorem RetainedCoreHistory.traceDt_finalCenter {eps C1' C2' : ℝ} {Ctime' : �
   have hg2 := (hgood vI hvIa (hvIJ.trans hvJσ) hLτ _ hd hRm).2 htv hvh
   exact K.toHistory.deriv_of_stage_of_real_bound i hactI v' _ _ hpt hg2
 
-theorem ObservedHistory.hUVCF_of_selection_Cg_sepRho {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.finalSlab_uniformVolumeComparison_of_selection_separation {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -659,7 +659,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_sepRho {eps C1' C2' : ℝ} {Ctime'
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
   · intro x hx v' hv' hBv' hRx
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (K n).deriv_of_hgood_final_P6SD (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (K n).abs_deriv_within_scalar_le_of_good_terminal_slab (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hBv' hv'.2.le hv'.1) hRx.le
   · intro i first hf z hz Btr v' hv' hBv' hg hRx
@@ -963,15 +963,15 @@ theorem ObservedHistory.hbcadC_of_hclosC_sepRhoF
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   subst hKh
-  refine Topology.ObservedHistory.hbcadC_lateHI_of_slice_data_cond_local
+  refine Topology.ObservedHistory.backward_scalar_comparison_of_slice_data
     (C1 := C1) (C2 := C2) (Cgrad := C2.toNNReal) hεle hκ hphi hCg hfin hG
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
     hRn1 hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC ?_ ?_
-  · exact Topology.ObservedHistory.hUVC_of_selection_Cg_sepRho (Ctime' := Ctime') (Cg := Cg) hC2
+  · exact Topology.ObservedHistory.uniformVolumeComparison_of_selection_separation (Ctime' := Ctime') (Cg := Cg) hC2
       (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
       hroom hdistσ hκR hclosC rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hT₀ hrX hsmall hclock
       aP haP hpin hRa T₀X hT₀X hOldX hdfin
-  · exact Topology.ObservedHistory.hUVCF_of_selection_Cg_sepRho (Ctime' := Ctime') (Cg := Cg) hC2
+  · exact Topology.ObservedHistory.finalSlab_uniformVolumeComparison_of_selection_separation (Ctime' := Ctime') (Cg := Cg) hC2
       hfin hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF
       hclosCF hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hderF hT₀ hrX hsmall hclock aP haP hpin
       hRa T₀X hT₀X hOldX hdfin

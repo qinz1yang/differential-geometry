@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducer
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyExistence
 import DifferentialGeometry.Topology.MetricSpace.RescaledBalls
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudget
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalCutoffSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedLocalCanonicalCutoffSupplyFromDiagonalProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedLocalCanonicalCutoffSupplyFromDiagonal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -25,7 +25,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
 namespace ObservedHistory
 
-theorem hgapJ_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonical_cutoff_gap_of_late_linked_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -448,7 +448,7 @@ theorem hgapJ_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n => DifferentialGeometry.RicciFlow.LongTime.eventSlabsDerivative_qcanSup S εcut Dcut mcut W hshift hoffset F
       hTower (ind n), hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
 
-theorem hgapJ8_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem fine_canonical_cutoff_gap_of_late_linked_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -484,7 +484,7 @@ theorem hgapJ8_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJ8 (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
+    (hT₀ : ∀ n, fineLateThreshold (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
       (fun n => ζ Ctime₀ n) (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) a₀ records hP5L hδq
       hanti n ≤ T₀ n)
     (hJ11 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -825,7 +825,7 @@ theorem hgapJ8_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w)) :
-    hgapJ8_no F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+    canonicalCutoffEightfoldGapWithCutoffConstants F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime
       Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
@@ -839,7 +839,7 @@ theorem hgapJ8_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
       (fun _ => 0) hP5L hδq hanti
   have hT₀' : ∀ n, Classical.choose dp n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    unfold lateThrJ8 at h
+    unfold fineLateThreshold at h
     simp only [eq_true hpos, dite_true] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
@@ -1175,7 +1175,7 @@ theorem hOpen8J_of_capBirthBudget {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨hJ6, hbud⟩ := hK p recordsK hcan hδ hacc hrad hord hJ7b hJ8
   exact ⟨hJ6, hbirth_of_records hbud hJ7b⟩
 
-theorem hgapJ8_noJ10_of_capBirthBudget {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem fine_canonical_cutoff_gap_of_cap_birth_budget {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -1211,7 +1211,7 @@ theorem hgapJ8_noJ10_of_capBirthBudget {P : OrientedThreeStage.{u}} {g : P.Metri
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJ8 (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
+    (hT₀ : ∀ n, fineLateThreshold (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
       (fun n => ζ Ctime₀ n) (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) a₀ records hP5L hδq
       hanti n ≤ T₀ n)
     (hJ11 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -1553,11 +1553,11 @@ theorem hgapJ8_noJ10_of_capBirthBudget {P : OrientedThreeStage.{u}} {g : P.Metri
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w)) :
-    hgapJ8_no F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+    canonicalCutoffEightfoldGapWithCutoffConstants F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime
       Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
-  hgapJ8_noJ10_of_producers Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs S εcut Dcut
+  fine_canonical_cutoff_gap_of_late_linked_records Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs S εcut Dcut
     mcut W hshift hoffset hTower hC₀ ha₀ hHI hT₀ hJ11 hJ15
     (hOpen8J_of_capBirthBudget Cb Rn ζ δ₀ m₀ S hOpen8BJ)
 

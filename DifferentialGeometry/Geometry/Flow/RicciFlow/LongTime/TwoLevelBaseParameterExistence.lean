@@ -77,13 +77,13 @@ theorem exists_blockSteps_request (cMax : ℝ) (hcMax : 0 < cMax) (εcap : ℝ)
     extension := extension.forget
     control := control
     epsilon_strong := hεs
-    C1strong := C1h
-    C2strong := C2h
+    eventSlabRadiusCoefficient := C1h
+    eventSlabScalarComparison := C2h
     qStrong := qh
-    C1strong_ge_one := hC1h
-    C2strong_ge_one := hC2h
-    C1strong_le := hC1hb
-    C2strong_le := hC2hb
+    eventSlabRadiusCoefficient_ge_one := hC1h
+    eventSlabScalarComparison_ge_one := hC2h
+    eventSlabRadiusCoefficient_le := hC1hb
+    eventSlabScalarComparison_le := hC2hb
     qs_le_qStrong := hqh
     strongControl := hStrongV }
   have hprep : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist := by
@@ -133,7 +133,7 @@ theorem hpbaseTwoLevel_of_pos (P : OrientedThreeStage.{u}) (g : P.Metric) (εW :
 
 theorem exists_twoLevelBaseParameters_of_positiveRadius (P : OrientedThreeStage.{u}) (g : P.Metric) (Dstar : ℝ)
     (hDstar : 0 < Dstar) : hasTwoLevelBaseParameters.{u} epsW.{u} Dstar P g :=
-  hpbaseTwoLevel_of_pos P g epsW.{u} epsW_CXOU2_pos.{u} Dstar hDstar
+  hpbaseTwoLevel_of_pos P g epsW.{u} epsW_pos.{u} Dstar hDstar
 
 theorem capWindowRadius_add_one_pos : 0 < capWindowRadius + 1 := by
   have hte := StandardCap.transitionEnd_pos

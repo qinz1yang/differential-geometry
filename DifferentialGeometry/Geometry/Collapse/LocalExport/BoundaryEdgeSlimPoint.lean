@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
 import DifferentialGeometry.Topology.Ehresmann.ArcPointDatum
 
 set_option autoImplicit false
@@ -69,7 +69,7 @@ theorem mfderiv_ne_zero_of_comp_fst {φ : EuclideanSpace ℝ (Fin k) × F → M}
 
 end Rank
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -80,10 +80,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem exists_slim_good_nbhd {Bs : Bases C.toChain} :
-    ∃ G : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)), IsOpen G ∧
+    ∃ G : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)), IsOpen G ∧
       Bs.base 2 ⊆ G ∧ ∀ q : W.Carrier, C.toChain.stageMap 2 q ∈ G →
         C.toChain.stageMap 2 q ∈ Bs.base 2 := by
   have hf : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
@@ -106,18 +106,18 @@ theorem exists_slim_good_nbhd {Bs : Bases C.toChain} :
 theorem slim_chart_regular {EF HF F : Type*} [NormedAddCommGroup EF]
     [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F]
     [ChartedSpace HF F]
-    {σ : EuclideanSpace ℝ (Fin 1) → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {σ : EuclideanSpace ℝ (Fin 1) → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hσdiff : Differentiable ℝ σ) (e : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1))
-    {w : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {w : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hsd : HasDerivAt (σ ∘ e) w 0)
-    (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ) (hℓw : ℓ w ≠ 0)
+    (ℓ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ) (hℓw : ℓ w ≠ 0)
     {κ' : ℝ} (hκ' : κ' ≠ 0) {φ : EuclideanSpace ℝ (Fin 1) × F → W.Carrier}
     (hf : ∀ x z, C.toChain.stageMap 2 (φ (x, z)) = σ x)
     {x₀ : EuclideanSpace ℝ (Fin 1) × F}
     (hφd : MDifferentiableAt ((𝓡 1).prod IF) W.model φ x₀) (hx0 : x₀.1 = 0) :
     mfderiv W.model 𝓘(ℝ, ℝ) (fun q => κ' * ℓ (C.toChain.stageMap 2 q - σ 0)) (φ x₀) ≠ 0 := by
   have hR : ContDiff ℝ ∞ fun r : BoundaryAmbient S.IntTag
-      (Fin S.packet.cusp.count) => κ' * ℓ (r - σ 0) :=
+      (Fin S.boundaryCollar.cusp.count) => κ' * ℓ (r - σ 0) :=
     contDiff_const.mul (ℓ.contDiff.comp (contDiff_id.sub contDiff_const))
   have hGd : MDifferentiableAt W.model 𝓘(ℝ, ℝ)
       (fun q => κ' * ℓ (C.toChain.stageMap 2 q - σ 0)) (φ x₀) :=
@@ -154,8 +154,8 @@ theorem slim_point_datum_of_chart {EF HF F : Type*} [NormedAddCommGroup EF]
     (ht₀ : t₀ ∈ Icc (0 : ℝ) 1) {δ₀ : ℝ} (hδ₀ : 0 < δ₀)
     (hch : SmoothProductChartAt W.model IF (F := F) 1 (C.toChain.stageMap 2) (Bs.source 2)
       (Bs.base 2) (Kc.arc j t₀)) :
-    ∃ (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)
-      (V : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) (δ : ℝ),
+    ∃ (ℓ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)
+      (V : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) (δ : ℝ),
       IsOpen V ∧ Kc.arc j t₀ ∈ V ∧ 0 < δ ∧ δ ≤ δ₀ ∧
       (∀ t ∈ Icc (0 : ℝ) 1, Kc.arc j t ∈ V → |t - t₀| < δ) ∧
       (∀ z ∈ Bs.base 2 ∩ V, z = Kc.arc j t₀ ∨
@@ -164,7 +164,7 @@ theorem slim_point_datum_of_chart {EF HF F : Type*} [NormedAddCommGroup EF]
         (z ∉ Kc.arc j '' Icc 0 1 ∧ ((t₀ = 0 ∧ ℓ (z - Kc.arc j t₀) < 0) ∨
           (t₀ = 1 ∧ 0 < ℓ (z - Kc.arc j t₀))))) ∧
       ((t₀ = 0 ∨ t₀ = 1) → ∀ N : Set (BoundaryAmbient S.IntTag
-        (Fin S.packet.cusp.count)), IsOpen N → Kc.arc j t₀ ∈ N →
+        (Fin S.boundaryCollar.cusp.count)), IsOpen N → Kc.arc j t₀ ∈ N →
           ∃ z ∈ Bs.base 2 ∩ N, z ∉ Kc.arc j '' Icc 0 1) ∧
       (∀ p ∈ Bs.source 2, C.toChain.stageMap 2 p = Kc.arc j t₀ → ∀ κ' : ℝ, κ' ≠ 0 →
         mfderiv W.model 𝓘(ℝ, ℝ)
@@ -208,10 +208,10 @@ theorem slim_point_datum_of_chart {EF HF F : Type*} [NormedAddCommGroup EF]
   exact this
 
 theorem slim_point_datum {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (j : Fin Kc.arcCount) {t₀ : ℝ} (ht₀ : t₀ ∈ Icc (0 : ℝ) 1) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :
-    ∃ (ℓ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)
-      (V : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) (δ : ℝ),
+    ∃ (ℓ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)
+      (V : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) (δ : ℝ),
       IsOpen V ∧ Kc.arc j t₀ ∈ V ∧ 0 < δ ∧ δ ≤ δ₀ ∧
       (∀ t ∈ Icc (0 : ℝ) 1, Kc.arc j t ∈ V → |t - t₀| < δ) ∧
       (∀ z ∈ Bs.base 2 ∩ V, z = Kc.arc j t₀ ∨
@@ -220,7 +220,7 @@ theorem slim_point_datum {Bs : Bases C.toChain}
         (z ∉ Kc.arc j '' Icc 0 1 ∧ ((t₀ = 0 ∧ ℓ (z - Kc.arc j t₀) < 0) ∨
           (t₀ = 1 ∧ 0 < ℓ (z - Kc.arc j t₀))))) ∧
       ((t₀ = 0 ∨ t₀ = 1) → ∀ N : Set (BoundaryAmbient S.IntTag
-        (Fin S.packet.cusp.count)), IsOpen N → Kc.arc j t₀ ∈ N →
+        (Fin S.boundaryCollar.cusp.count)), IsOpen N → Kc.arc j t₀ ∈ N →
           ∃ z ∈ Bs.base 2 ∩ N, z ∉ Kc.arc j '' Icc 0 1) ∧
       (∀ p ∈ Bs.source 2, C.toChain.stageMap 2 p = Kc.arc j t₀ → ∀ κ' : ℝ, κ' ≠ 0 →
         mfderiv W.model 𝓘(ℝ, ℝ)
@@ -230,6 +230,6 @@ theorem slim_point_datum {Bs : Bases C.toChain}
   · exact C.slim_point_datum_of_chart Kc j ht₀ hδ₀ hch
   · exact C.slim_point_datum_of_chart Kc j ht₀ hδ₀ hch
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

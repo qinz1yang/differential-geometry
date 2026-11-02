@@ -22,7 +22,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_fresh_sep_noProtC_alignedG_ev
+theorem incoming_slab_scalar_comparison_of_fresh_separation_without_protected_core
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -146,7 +146,7 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_alignedG_ev
     rw [hρinv]
     exact max_eq_right ((hcast0 m).trans (le_max_left _ _))
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := sliceBCBD_kernel_fresh_sep_noProtC_alignedG
+  obtain ⟨Q, hQ, hev⟩ := incomingSlab_scalar_ball_bound_of_separation
     (K := fun m => K (m + N)) (j := fun m => j (m + N)) (t := fun m => t (m + N))
     (T₀ := fun m => T₀ (m + N)) (p := fun m => p (m + N))
     (recordsK := fun m => recordsK (m + N)) (yG := fun m => yG (m + N))

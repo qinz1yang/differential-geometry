@@ -38,7 +38,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-noncomputable def conjA2MR
+noncomputable def conjugateHeatLaplacianDifferenceCoefficient
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) (t : Real) :
     TensorHs (I := I) (M := M) (S.family.metric (T : Real))
@@ -49,13 +49,13 @@ noncomputable def conjA2MR
       (g := S.family.metric (T : Real)) (r := 0) (s := 0)
       (show (2 : Real) ≤ 0 + 2 by norm_num))
 
-noncomputable def conjA1MR
+noncomputable def conjugateHeatPotentialCoefficient
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) (t : Real) :
     TensorHs (I := I) (M := M) (S.family.metric (T : Real))
         0 0 ((0 : Real) + 1) →L[Real]
       TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0 :=
-  (conjA1 (I := I) (M := M) S T t).comp
+  (conjugateHeatPotentialOperator (I := I) (M := M) S T t).comp
     (tensorHsInclusion (I := I) (M := M)
       (g := S.family.metric (T : Real)) (r := 0) (s := 0)
       (show (1 : Real) ≤ 0 + 1 by norm_num))
@@ -92,15 +92,15 @@ theorem exists_conjugate_heat_coefficient_control
     ∃ (tau : Real) (C2 C1 : NNReal),
       0 < tau ∧ tau ≤ 1 ∧
       AEStronglyMeasurable
-        (fun s : Real => conjA2MR (I := I) (M := M) S T s)
+        (fun s : Real => conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T s)
         (timeMeasure tau) ∧
       (∀ᵐ s ∂timeMeasure tau,
-        ‖conjA2MR (I := I) (M := M) S T s‖ ≤ (C2 : Real)) ∧
+        ‖conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T s‖ ≤ (C2 : Real)) ∧
       AEStronglyMeasurable
-        (fun s : Real => conjA1MR (I := I) (M := M) S T s)
+        (fun s : Real => conjugateHeatPotentialCoefficient (I := I) (M := M) S T s)
         (timeMeasure tau) ∧
       (∀ᵐ s ∂timeMeasure tau,
-        ‖conjA1MR (I := I) (M := M) S T s‖ ≤ (C1 : Real)) ∧
+        ‖conjugateHeatPotentialCoefficient (I := I) (M := M) S T s‖ ≤ (C1 : Real)) ∧
       (C2 : Real) * (1 + tau) +
           (C1 : Real) * (2 * Real.sqrt tau) < 1 ∧
       ∀ᵐ s ∂timeMeasure tau,
@@ -135,10 +135,10 @@ theorem exists_conjugate_heat_coefficient_control
     change 0 < (1 / 4 : Real)
     norm_num
   obtain ⟨tau2, htau2, htau2one, hcont2, _hmeas2, hbound2, _hboundAE2⟩ :=
-    lapDiffA20_short (I := I) (M := M) S.family.metric hS.smoothMetric T
+    lapDiff_short_time_continuous_bound (I := I) (M := M) S.family.metric hS.smoothMetric T
       (epsilon := (C2 : Real)) hC2pos
   obtain ⟨tau1, htau1, htau1one, C1, hcont1, _hmeas1, hbound1, _hboundAE1⟩ :=
-    conjA1_short (I := I) (M := M) S hS T
+    exists_conjugateHeatPotentialOperator_bound_on_small_interval (I := I) (M := M) S hS T
   let f : Real → Real := fun t =>
     (C2 : Real) * (1 + t) + (C1 : Real) * (2 * Real.sqrt t)
   have hfcont : ContinuousAt f 0 := by
@@ -150,7 +150,7 @@ theorem exists_conjugate_heat_coefficient_control
   have hfsmall : {t : Real | f t < 1} ∈ 𝓝 0 := by
     exact hfcont.eventually_lt_const hfzero
   have hsafe := inter_mem hfsmall
-    (lapDiffA20_graph (I := I) (M := M) S.family.metric hS.smoothMetric T)
+    (lapDiff_graph_mem_closure (I := I) (M := M) S.family.metric hS.smoothMetric T)
   obtain ⟨delta, hdelta, hball⟩ := Metric.mem_nhds_iff.mp hsafe
   let tau : Real := min (min tau1 tau2) (delta / 2)
   have htau : 0 < tau := by
@@ -204,10 +204,10 @@ theorem exists_strong_conjugate_heat_solution
     let q := S.family.metric (T : Real)
     let A2 : Real → TensorHs (I := I) (M := M) q 0 0 (0 + 2) →L[Real]
         TensorHs (I := I) (M := M) q 0 0 0 :=
-      fun t => conjA2MR (I := I) (M := M) S T t
+      fun t => conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T t
     let A1 : Real → TensorHs (I := I) (M := M) q 0 0 (0 + 1) →L[Real]
         TensorHs (I := I) (M := M) q 0 0 0 :=
-      fun t => conjA1MR (I := I) (M := M) S T t
+      fun t => conjugateHeatPotentialCoefficient (I := I) (M := M) S T t
     ∃ (tau : Real) (htau : 0 < tau) (_htau1 : tau ≤ 1)
       (C2 C1 : NNReal)
       (hA2 : AEStronglyMeasurable A2 (timeMeasure tau))
@@ -272,12 +272,12 @@ theorem exists_strong_conjugate_heat_solution
       (S.family.metric (T : Real)) 0 0 (0 + 2) →L[Real]
         TensorHs (I := I) (M := M)
           (S.family.metric (T : Real)) 0 0 0 :=
-    fun t => conjA2MR (I := I) (M := M) S T t
+    fun t => conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T t
   let A1 : Real → TensorHs (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 (0 + 1) →L[Real]
         TensorHs (I := I) (M := M)
           (S.family.metric (T : Real)) 0 0 0 :=
-    fun t => conjA1MR (I := I) (M := M) S T t
+    fun t => conjugateHeatPotentialCoefficient (I := I) (M := M) S T t
   have hA2' : AEStronglyMeasurable A2 (timeMeasure tau) := by
     simpa only [A2] using hA2
   have hC2' : ∀ᵐ t ∂timeMeasure tau, ‖A2 t‖ ≤ (C2 : Real) := by
@@ -370,7 +370,7 @@ theorem conj_weak_ae
               inner Real
                 (J (u.deriv t -
                   tensorScaleLaplacian (I := I) (M := M) 0 U2 -
-                  conjA1MR (I := I) (M := M) S T t U1))
+                  conjugateHeatPotentialCoefficient (I := I) (M := M) S T t U1))
                 (SmoothCcTensor.toL2
                   (tensorHsSmoothRepr (I := I) (M := M) w.1 w.2))) ∈
             closure
@@ -383,7 +383,7 @@ theorem conj_weak_ae
                       reprScalar0 (I := I) (M := M) w.1 w.2 x
                     ∂(riemannianVolumeMeasure (I := I) (M := M) q)))) ∧
         (∀ v : ScalarH1Core (I := I) (M := M) q,
-          inner Real (J (conjA1MR (I := I) (M := M) S T t U1))
+          inner Real (J (conjugateHeatPotentialCoefficient (I := I) (M := M) S T t U1))
               (tensorHsToL2 (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator
                   (I := I) (M := M) q 0 0)
@@ -412,25 +412,25 @@ theorem conj_weak_ae
     timeScaleLaplacian (I := I) (M := M) 0 U2
   let rhs2 : timeL2 (TensorHs (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 0) tau :=
-    timeOp (fun t => conjA2MR (I := I) (M := M) S T t)
+    timeOp (fun t => conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T t)
       hA2 C2 hC2 U2
   let rhs1 : timeL2 (TensorHs (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 0) tau :=
-    timeOp (fun t => conjA1MR (I := I) (M := M) S T t)
+    timeOp (fun t => conjugateHeatPotentialCoefficient (I := I) (M := M) S T t)
       hA1 C1 hC1 U1
   have hderiv' : u.deriv = base + (rhs2 + rhs1) := by
     simpa only [timeH1.timeDeriv_apply, base, rhs2, rhs1, U2, U1] using hderiv
   have hdu : u.deriv =ᵐ[timeMeasure tau] fun t =>
       tensorScaleLaplacian (I := I) (M := M) 0 (U2 t) +
-        (conjA2MR (I := I) (M := M) S T t (U2 t) +
-          conjA1MR (I := I) (M := M) S T t (U1 t)) := by
+        (conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T t (U2 t) +
+          conjugateHeatPotentialCoefficient (I := I) (M := M) S T t (U1 t)) := by
     rw [hderiv']
     filter_upwards [Lp.coeFn_add base (rhs2 + rhs1),
       Lp.coeFn_add rhs2 rhs1,
       timeScaleLaplacian_coeFn (I := I) (M := M) (τ := 0) U2,
-      timeOp_apply_ae (fun t => conjA2MR (I := I) (M := M) S T t)
+      timeOp_apply_ae (fun t => conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T t)
         hA2 C2 hC2 U2,
-      timeOp_apply_ae (fun t => conjA1MR (I := I) (M := M) S T t)
+      timeOp_apply_ae (fun t => conjugateHeatPotentialCoefficient (I := I) (M := M) S T t)
         hA1 C1 hC1 U1] with t houter hinner hbase h2 h1
     change (base t : _) = _ at hbase
     change (rhs2 t : _) = _ at h2
@@ -473,7 +473,7 @@ theorem conj_weak_ae
       simpa only [hL_apply, J, test] using hsder
     · have hres :
           u.deriv t - tensorScaleLaplacian (I := I) (M := M) 0 (U2 t) -
-              conjA1MR (I := I) (M := M) S T t (U1 t) =
+              conjugateHeatPotentialCoefficient (I := I) (M := M) S T t (U1 t) =
             lapDiff (I := I) (M := M) S.family.metric T t V2 := by
         rw [htdu]
         change _ + (lapDiff (I := I) (M := M) S.family.metric T t V2 + _) -
@@ -481,7 +481,7 @@ theorem conj_weak_ae
         abel
       rw [hres]
       simpa only [V2, U2] using
-        (lapDiffA20_pairing_mem_closure (I := I) (M := M) S.family.metric T t V2 w
+        (lapDiff_pairing_mem_closure (I := I) (M := M) S.family.metric T t V2 w
           (htgraph V2))
   · intro v
     let V1 : TensorHs (I := I) (M := M)
@@ -489,7 +489,7 @@ theorem conj_weak_ae
       tensorHsInclusion (I := I) (M := M)
         (g := S.family.metric (T : Real)) (r := 0) (s := 0)
         (show (1 : Real) ≤ 0 + 1 by norm_num) (U1 t)
-    simpa only [conjA1MR, conjA1, ContinuousLinearMap.comp_apply, V1, U1] using
+    simpa only [conjugateHeatPotentialCoefficient, conjugateHeatPotentialOperator, ContinuousLinearMap.comp_apply, V1, U1] using
       (scalarPotH0_inner_eq_smoothCore (I := I) (M := M)
         (S.family.metric (T : Real))
         (conjCoeff (I := I) (M := M) S ((T : Real) - t)) V1 v)

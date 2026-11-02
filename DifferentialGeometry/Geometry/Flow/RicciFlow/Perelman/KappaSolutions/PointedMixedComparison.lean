@@ -23,29 +23,29 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 private local instance mixedComparisonC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 F.M :=
-  IsManifold.of_le (I := I3) (M := F.M) (n := ∞) (by decide)
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
+  IsManifold.of_le (I := ThreeSpaceModel) (M := F.M) (n := ∞) (by decide)
 
 private theorem tensor02_covariant_norm_zero
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric I3 M) (a : ℕ) (x : M) :
-    tensor02CovDerivNormWith (I := I3) a 0 g g x = 0 := by
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (a : ℕ) (x : M) :
+    tensor02CovDerivNormWith (I := ThreeSpaceModel) a 0 g g x = 0 := by
   rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_zero_tensor]
   simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
     MetricFiberData.inner, map_zero, Real.sqrt_zero]
 
 theorem eventually_pointed_mixed_comparison
-    {X : PointedFlowSeq.{u, 0, 0} (I := I3)}
-    {L : PointedFlowData.{u, 0, 0} (I := I3) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := I3) X (L.atTime (I := I3) 0) phi)
-    {κ : ℝ} (hsource : ∀ i, KLim (I := I3) κ (X.term i))
+    {X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := ThreeSpaceModel) X (L.atTime (I := ThreeSpaceModel) 0) phi)
+    {κ : ℝ} (hsource : ∀ i, KLim (I := ThreeSpaceModel) κ (X.term i))
     (hnormalized : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
-    (hlimit : KLim (I := I3) κ L)
+    (hlimit : KLim (I := ThreeSpaceModel) κ L)
     (hconv : ∀ t : ℝ, t ≤ 0 →
-      ∃ C : MetricConvergenceData (I := I3) (Phi.atTime (L := L) t),
+      ∃ C : MetricConvergenceData (I := ThreeSpaceModel) (Phi.atTime (L := L) t),
         ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-          (I := I3) (Phi.atTime (L := L) t) k)
+          (I := ThreeSpaceModel) (Phi.atTime (L := L) t) k)
     {a b : ℝ} (hab : a ≤ b) (hb : b ≤ 0) (K : Set L.M) (hK : IsCompact K)
     (order : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ i in atTop, Nonempty (MetricComparisonOn
@@ -60,7 +60,7 @@ theorem eventually_pointed_mixed_comparison
   have htimes : Icc a b ⊆ Icc c 0 := fun _ ht =>
     ⟨(min_le_left _ _).trans ht.1, ht.2.trans hb⟩
   have hclose : ∀ᶠ i in atTop, ∀ p q : Fin (order + 1), ∀ t ∈ Icc c 0, ∀ x ∈ K,
-      tensor02CovDerivNormWith (I := I3) (p : ℕ) (J i (q : ℕ) t)
+      tensor02CovDerivNormWith (I := ThreeSpaceModel) (p : ℕ) (J i (q : ℕ) t)
         (L.S.base.metric t) (L.S.base.metric t) x ≤ ε := by
     rw [Filter.eventually_all]
     intro p
@@ -71,13 +71,13 @@ theorem eventually_pointed_mixed_comparison
     (hab.trans hb) K hK (fun t ht => hconv t ht.2) ε hε, hG K hK] with i hi hmetric hGi
   obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
   have hquadratic (t : ℝ) (ht : t ∈ Icc a b) (x : L.M) (hx : x ∈ K)
-      (v : TangentSpace I3 x) :
+      (v : TangentSpace ThreeSpaceModel x) :
       |(G i t).inner x v v - (L.S.base.metric t).inner x v v| ≤
         ε * (L.S.base.metric t).inner x v v := by
     rw [hpair t x (hKU hx) v v]
     exact (hmetric.2 t ⟨ht.1, ht.2.trans hb⟩ x hx v).trans
       (mul_le_mul_of_nonneg_left (hlimit.metric_inner_le (ht.2.trans hb) le_rfl x v) hε.le)
-  let jet : ℕ → ℝ → Tensor0SField (I := I3) (M := L.M) (n := ∞) 2 :=
+  let jet : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2 :=
     fun q t => if a = b ∧ q ≠ 0 then 0 else J i q t
   have hjzero (t : ℝ) : jet 0 t = J i 0 t := by
     simp only [jet, ne_eq, not_true_eq_false, and_false, ↓reduceIte]

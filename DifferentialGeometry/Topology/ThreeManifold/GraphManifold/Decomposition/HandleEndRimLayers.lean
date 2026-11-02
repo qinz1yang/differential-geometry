@@ -18,7 +18,7 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 section HandleEnd
 
-variable {Pr : PreparedGraphManifoldRows W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
+variable {Pr : PreparedGraphManifoldRows W E} {safe : SafeNeighbourhoods Pr.rows}
   {V : VertexLayer W} {O : PortLayer W E V} {circ' : CircleRegion W} {S : SeamLayer W V circ'}
   {F : FaceLayer W E V S O}
 
@@ -47,20 +47,20 @@ def AdaptedEdgeRimWithLocalCorners.handleEndLayer (A : AdaptedEdgeRimWithLocalCo
     exact A.labelled.endDisk_subset_residualSet h b
   endDisk_disjoint _ _ _ _ hne := A.labelled.edgeLink.endDisks_disjoint_of_components hne
 
-theorem AdaptedEdgeRimWithLocalCorners.handleEndLayer_GHR_handleEnd (A : AdaptedEdgeRimWithLocalCorners Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.handleEndLayer_handleEnd (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (A.handleEndLayer vlink sf).handleEnd h b =
       vlink.index.symm (A.labelled.handleEndOwner h b) :=
   rfl
 
-theorem AdaptedEdgeRimWithLocalCorners.handleEndLayer_GHR_index (A : AdaptedEdgeRimWithLocalCorners Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.handleEndLayer_index_eq_handleEndOwner (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
     (h : Fin A.edges.handleCount) (b : Bool) :
     vlink.index ((A.handleEndLayer vlink sf).handleEnd h b) = A.labelled.handleEndOwner h b :=
   vlink.index.apply_symm_apply _
 
-theorem AdaptedEdgeRimWithLocalCorners.handleEndLayer_GHR_face (A : AdaptedEdgeRimWithLocalCorners Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.handleEndLayer_face_eq_residualSet (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (vlink : VertexModelLink Pr.rows V) (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
     (h : Fin A.edges.handleCount) (b : Bool) :
     F.face ((A.handleEndLayer vlink sf).handleFace h b) = Pr.rows.slim.residualSet
@@ -70,7 +70,7 @@ theorem AdaptedEdgeRimWithLocalCorners.handleEndLayer_GHR_face (A : AdaptedEdgeR
 end HandleEnd
 
 theorem AdaptedEdgeRimData.to_handleEndLayer {Pr : Prepared W E}
-    {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
+    {safe : SafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
     {V : VertexLayer W} {O : PortLayer W E V} {circ' : CircleRegion W} {S : SeamLayer W V circ'}
     {F : FaceLayer W E V S O} (vlink : VertexModelLink Pr.rows V)
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared) :
@@ -78,13 +78,13 @@ theorem AdaptedEdgeRimData.to_handleEndLayer {Pr : Prepared W E}
   rfl
 
 theorem handleEndLayer_of_adaptedEdgeRim (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared) :
     ∃ HE : HandleEndLayer W V A.edges F,
       ∀ h b, vlink.index (HE.handleEnd h b) = A.labelled.handleEndOwner h b :=
-  ⟨A.handleEndLayer vlink sf, A.handleEndLayer_GHR_index vlink sf⟩
+  ⟨A.handleEndLayer vlink sf, A.handleEndLayer_index_eq_handleEndOwner vlink sf⟩
 
 section Rim
 
@@ -113,7 +113,7 @@ theorem CornerCompatibility.exists_tube_point
 end Rim
 
 theorem rimRegionLayer_of_adaptedEdgeRim (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     {O : PortLayer W E V} {S : SeamLayer W V A.circ} {F : FaceLayer W E V S O}
     (HE : HandleEndLayer W V A.edges F)
@@ -157,7 +157,7 @@ theorem rimRegionLayer_of_adaptedEdgeRim (Pr : PreparedGraphManifoldRows W E)
       constructor <;> nlinarith
 
 theorem exists_handleEndLayer_rimRegionLayer (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared) :

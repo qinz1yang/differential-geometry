@@ -239,7 +239,7 @@ end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Analysis
 
-theorem affine_adjustment_consumer {ε : ℝ} (hε : 0 ≤ ε) (hεsmall : ε ≤ 1 / 32) :
+theorem affine_adjustment_deriv_lt_one {ε : ℝ} (hε : 0 ≤ ε) (hεsmall : ε ≤ 1 / 32) :
     let P : ℝ → ℝ := fun y => (1 + ε) * y
     let g : ℝ → ℝ := fun y => y + (1 / 2 : ℝ) * (P y - y)
     ‖fderiv ℝ g 0 - ContinuousLinearMap.id ℝ ℝ‖ < 1 ∧

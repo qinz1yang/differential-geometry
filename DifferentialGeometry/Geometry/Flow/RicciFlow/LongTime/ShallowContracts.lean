@@ -201,7 +201,7 @@ section SliceSlot
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
-def ShallowSliceRC (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistory.{u})
+def shallowSliceCurvatureDichotomy (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) : Prop :=
   ∀ A Dd : ℝ, 1 ≤ A → 0 < Dd → ∃ QB Dcap D₂ : ℝ, 0 ≤ QB ∧
@@ -242,13 +242,13 @@ def ShallowSliceRC (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistory.{u})
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
-theorem shallowBcadC_of_sliceRC :
+theorem boundedCurvatureAtDistance_of_shallowSliceCurvatureDichotomy :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∀ (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
       (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
       (∀ᶠ n in atTop, 1 ≤ R n) →
       (∀ n, (σ n : ℝ) < (Kh n).time (Fin.last (Kh n).eventCount)) →
-      ShallowSliceRC η₃ Lc Kh σ y R → ShallowBcadC Kh σ y R :=
+      shallowSliceCurvatureDichotomy η₃ Lc Kh σ y R → ShallowBcadC Kh σ y R :=
   hbcadC_of_slice_dichotomy_open.{u}
 
 end SliceSlot

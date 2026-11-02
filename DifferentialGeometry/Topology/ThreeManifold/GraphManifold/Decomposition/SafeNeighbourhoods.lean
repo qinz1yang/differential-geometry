@@ -40,7 +40,7 @@ theorem exists_sharedSafe (Rw : Rows W E) :
         ((subset_iUnion (fun i => closure (E.collar i).target) i).trans subset_union_right)) }
 
 theorem exists_safeNeighbourhoods (Rw : Rows W E) :
-    Nonempty (ProducerSafeNeighbourhoods Rw) := by
+    Nonempty (SafeNeighbourhoods Rw) := by
   obtain ⟨N, hN⟩ := exists_sharedSafe Rw
   have := Rw.finite_edgeEnd
   have := Rw.finite_sharedFace

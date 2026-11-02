@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEJAInhabitant
+import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomainsSupported
 
 set_option autoImplicit false
@@ -22,22 +22,22 @@ attribute [local instance] dihedralTinyMetricSpace
 
 theorem supported_isotopy_dihedralTiny (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainEJA (dihedralTinyRowPackets β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw
+      (C : StageChainWithAdjustmentBound (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw
         (1 / 100000))
-      (k : (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero.finite_centres.toFinset)
+      (k : (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.finite_centres.toFinset)
       (Φ : ℝ → dihedralZeroSource ≃ₘ⟮𝓘(ℝ, E3), 𝓘(ℝ, E3)⟯ dihedralZeroSource),
       (∀ x, Φ 0 x = x) ∧
-      Φ 1 '' {z | ((dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero.zero k.1
+      Φ 1 '' {z | ((dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.zero k.1
           ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 2 / 5} =
-        zspDomain (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).toLocalChartFamily
-          (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero k C.toChain.E := by
+        zspDomain (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartFamily
+          (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero k C.toChain.E := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
     exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
   have hk : dihedralTinyBase ∈
-      (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero.finite_centres.toFinset :=
+      (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.finite_centres.toFinset :=
     (Set.Finite.mem_toFinset _).mpr rfl
   obtain ⟨-, Φ, -, -, -, hΦ0, -, -, h1, -⟩ :=
-    C.toGaf02ChainE.supported_isotopy (by norm_num) ⟨dihedralTinyBase, hk⟩
+    C.toStageChainWithPlanes.supported_isotopy (by norm_num) ⟨dihedralTinyBase, hk⟩
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨dihedralTinyBase, hk⟩, Φ, hΦ0, h1⟩
 
 end DifferentialGeometry.Geometry.Collapse

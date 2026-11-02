@@ -48,31 +48,31 @@ def zeroRadial (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' 
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
-def zeroMarker (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) (k : S.ZeroIdx)
+def zeroMarker (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ) (k : S.ZeroIdx)
     (p : W.Carrier) : ℝ :=
   (C.E p (Sum.inl (S.zeroTag k))).snd
 
-def zeroCoord (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) (k : S.ZeroIdx)
+def zeroCoord (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ) (k : S.ZeroIdx)
     (p : W.Carrier) : ℝ :=
   ((C.E p (Sum.inl (S.zeroTag k))).fst : ℝ²) 0
 
-def actualZeroDomain (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+def actualZeroDomain (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
     (k : S.ZeroIdx) : Set W.Carrier :=
   (letI := inducedMetricSpace S.completion.metric
    Subtype.val '' ball k.1 (35 / 100 * S.zeroRadius k)) ∪
   {p | 9 / 10 * S.zeroRadius k ≤ C.zeroMarker k p ∧
     C.zeroCoord k p ≤ 2 / 5 * C.zeroMarker k p}
 
-def actualZeroFace (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+def actualZeroFace (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
     (k : S.ZeroIdx) : Set W.Carrier :=
   {p | 9 / 10 * S.zeroRadius k ≤ C.zeroMarker k p ∧
     C.zeroCoord k p = 2 / 5 * C.zeroMarker k p}
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
-structure BoundaryZeroDefining (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) :
+structure BoundaryZeroDefining (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ) :
     Type where
   defFn : S.ZeroIdx → W.Carrier → ℝ
   defFn_smooth : ∀ k, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (defFn k)
@@ -87,7 +87,7 @@ structure BoundaryZeroDefining (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut b
     Ψ '' (Subtype.val '' {q | S.zeroRadial k q ≤ 2 / 5}) = C.actualZeroDomain k ∧
       Ψ '' (Subtype.val '' {q | S.zeroRadial k q = 2 / 5}) = C.actualZeroFace k
 
-structure BoundaryZeroDomains (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+structure BoundaryZeroDomains (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
     (Bs : Bases C) : Type extends BoundaryZeroDefining C where
   domain_subset_ball : ∀ k, C.actualZeroDomain k ⊆
     riemannianBallOf g k.1.val (S.zeroRadius k)
@@ -108,7 +108,7 @@ structure BoundaryZeroDomains (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bd
 
 namespace BoundaryZeroDomains
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
   (Z : Collapse.BoundaryZeroDomains C Bs)
 
 include Z in
@@ -143,7 +143,7 @@ theorem toInitialCoresSpec_union :
     (⋃ i, Z.toInitialCoresSpec.core i) = ⋃ k, C.actualZeroDomain k :=
   (Fintype.equivFin S.ZeroIdx).symm.surjective.iUnion_comp C.actualZeroDomain
 
-def toSat (Bs₁ : BoundaryGaf02Bases C) (hs : ∀ st, st ≠ 1 → Bs₁.source st = Bs.source st) :
+def toSat (Bs₁ : BoundaryStageBases C) (hs : ∀ st, st ≠ 1 → Bs₁.source st = Bs.source st) :
     BoundaryInitialCoresSpecSat C Bs₁ where
   toBoundaryInitialCoresSpec := Z.toInitialCoresSpec
   face_saturated := fun st hst p hp q hq hpq hpM => by
@@ -152,10 +152,10 @@ def toSat (Bs₁ : BoundaryGaf02Bases C) (hs : ∀ st, st ≠ 1 → Bs₁.source
 
 end BoundaryZeroDomains
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S S.emptySlots}
-  (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
 
 theorem isEmpty_zeroIdx (hz0 : letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -191,6 +191,6 @@ def emptyZeroDomains (hc : ∀ st, S.stageCentres st = ∅)
     face_param := fun k => isEmptyElim k
     face_saturated := fun _ _ p hp => (notMem_empty p hp).elim }
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 end DifferentialGeometry.Geometry.Collapse

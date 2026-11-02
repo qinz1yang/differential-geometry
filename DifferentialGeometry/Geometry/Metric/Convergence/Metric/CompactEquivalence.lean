@@ -72,10 +72,10 @@ theorem exists_metric_uniform_equivalent_on_compact
   have hu0 := hupper t ht x hx v
   have hl0 := hlower t ht x hx v
   have huAbs : |(G t).inner x v v| ≤ C₁ * R.inner x v v := by
-    simpa only [quad02, Tensor0SBundle.metricTensorField_apply, GRef,
+    simpa only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply, GRef,
       stationaryMetricFamily] using hu0
   have hlAbs : |R.inner x v v| ≤ C₂ * (G t).inner x v v := by
-    simpa only [quad02, Tensor0SBundle.metricTensorField_apply, GRef,
+    simpa only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply, GRef,
       stationaryMetricFamily] using hl0
   have hu : (G t).inner x v v ≤ C₁ * R.inner x v v :=
     (le_abs_self _).trans huAbs

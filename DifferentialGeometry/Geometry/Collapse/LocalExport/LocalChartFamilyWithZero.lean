@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyProducer
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyThresholdEstimates
 
 set_option autoImplicit false
 

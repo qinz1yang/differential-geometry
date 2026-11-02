@@ -267,7 +267,7 @@ theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E =
       ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
       hTs).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p') {r : ℝ}
@@ -277,35 +277,35 @@ theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
   obtain ⟨hr, a', hat', ha', htr⟩ := h
   have hTH : T ≤ K.horizon := hTs.le
   have haH : (a' : ℝ) ≤ ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
       hTs).toHistory.horizon := by
     have h0 : (a' : ℝ) ≤ τ' := hat'
     have h1 : (τ' : ℝ) ≤ ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-        ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+        ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
         hTs).toHistory.horizon := by
       rw [← hττ]
       exact τ.2.2
     exact h0.trans h1
   let a : Icc (0 : ℝ) ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
       hTs).toHistory.horizon := ⟨a', a'.2.1, haH⟩
   have hat : a ≤ τ := show (a' : ℝ) ≤ τ from by rw [hττ]; exact hat'
   have hva : (K.toHistory.activeStage a').val =
       (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
           hTs).toHistory.activeStage a).val :=
     (K.activeStage_val hfin hT hTs a a' rfl).symm
   have hvt : (K.toHistory.activeStage τ').val =
       (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
           hTs).toHistory.activeStage τ).val :=
     (K.activeStage_val hfin hT hTs τ τ' hττ).symm
   have hidxτ := K.activeStage hfin hT hTs τ τ' hττ
   have hfL : ∀ m : Fin (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
       hTs).toHistory.eventCount + 1),
       ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
           hTs).toHistory.activeStage a ≤ m →
       K.toHistory.activeStage a' ≤
         m :=
@@ -313,10 +313,10 @@ theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
       have := Fin.le_iff_val_le_val.mp hf
       omega)
   have hlL : ∀ m : Fin (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
       hTs).toHistory.eventCount + 1),
       m ≤ ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
           hTs).toHistory.activeStage τ →
       m ≤
         K.toHistory.activeStage τ' :=
@@ -330,16 +330,16 @@ theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
   have hx' := K.mem_riemannianBall_of_heq hfin hT hTs τ τ' hττ p x p' x' hp hxx r hx
   obtain ⟨A', hA'⟩ := htr x' hx'
   let A : BackwardPointTrace ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
       hTs).toHistory
       (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
           hTs).toHistory.activeStage a)
       (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
           hTs).toHistory.activeStage τ)
       (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
           hTs).toHistory.activeStage_mono hat) x :=
     { point := fun m hf hl =>
         A'.point (m)
@@ -347,7 +347,7 @@ theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
       endpoint_eq := by
         have e1 := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq A' hidxτ
           (hfL _ (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-              ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+              ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
               hTs).toHistory.activeStage_mono hat)) (hlL _ le_rfl)
           (K.toHistory.activeStage_mono hat') le_rfl
         exact eq_of_heq (e1.trans ((heq_of_eq A'.endpoint_eq).trans hxx.symm))
@@ -372,16 +372,16 @@ theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
         (metricRm04At (K.toHistory.stageMetric m s) pt) ≤ 1) hidx
       (DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq A' hidx
         (hfL _ (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-            ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+            ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
             hTs).toHistory.activeStage_mono has))
         (hlL _ (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-            ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+            ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
             hTs).toHistory.activeStage_mono hst))
         (K.toHistory.activeStage_mono has') (K.toHistory.activeStage_mono hst'))
       (hA'.1 s' has' hst')
     have hmet := K.stageMetric hfin hT hTs
       (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+          ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
           hTs).toHistory.activeStage s) s
     rw [hmet]
     exact hP
@@ -400,7 +400,7 @@ theorem exists_seed_hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
     (E : ObservedHistory.{u}) (hE : E =
       ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
       hTs).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (TnK aK : Icc (0 : ℝ) K.toHistory.horizon) (haTK : aK ≤ TnK) (hsTK : τ' ≤ TnK)
@@ -484,7 +484,7 @@ theorem exists_seedSeq_hsmall {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ →
     {Hs : ℕ → ObservedHistory.{u}}
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory)
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     (hσ : ∀ n, (ts n : ℝ) = σ n)

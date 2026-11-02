@@ -43,7 +43,7 @@ theorem exists_closedChainERowsSource (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
           ∃ S : ClosedChainERowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
-  obtain ⟨T, hv, hTU, -, hNb, hcw, hR⟩ := register_yields_chainEJA K hK A hA Wseq gseq hf hg
+  obtain ⟨T, hv, hTU, -, hNb, hcw, hR⟩ := exists_stage_chain_with_scale_bounds_of_density K hK A hA Wseq gseq hf hg
   refine ⟨T, hTU, hv, hNb, hcw, fun R => ?_⟩
   obtain ⟨-, εr, -, Λz, δc, -, -, ht⟩ := hR R
   refine ⟨εr, δc, Λz, fun m hm => ?_⟩

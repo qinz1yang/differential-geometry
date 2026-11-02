@@ -138,7 +138,7 @@ structure BumpFamily where
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (chi k)
-  chi01 : forall (k : Nat) (x : P.M), chi k x ∈ Set.Icc (0 : Real) 1
+  chi_mem_Icc : forall (k : Nat) (x : P.M), chi k x ∈ Set.Icc (0 : Real) 1
   chi_support : forall k : Nat,
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -159,7 +159,7 @@ def BumpFamily.compSubseq (bf : BumpFamily (I := I) Φ)
     exact ⟨k0, fun k hk => hk0 (ρ k) (hk.trans (hρ.id_le k))⟩
   chi k := bf.chi (ρ k)
   chi_smooth k := bf.chi_smooth (ρ k)
-  chi01 k x := bf.chi01 (ρ k) x
+  chi_mem_Icc k x := bf.chi_mem_Icc (ρ k) x
   chi_support k := bf.chi_support (ρ k)
   chi_one k := bf.chi_one (ρ k)
 
@@ -191,7 +191,7 @@ noncomputable def gSeqExt (R : letI : TopologicalSpace P.M := P.topology;
   @SmoothRiemannianMetric.bumpExtendOpen E _ _ _ H _ I P.M _ _ _ R
     (sourceOpen (I := I) Φ k) sourceSigma sourceT2
     (sourceMetric (I := I) Φ hsrc htgt k t)
-    (bf.chi k) (bf.chi_smooth k) (bf.chi01 k) (bf.chi_support k)
+    (bf.chi k) (bf.chi_smooth k) (bf.chi_mem_Icc k) (bf.chi_support k)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] theorem gSeqExt_compSubseq
@@ -232,7 +232,7 @@ theorem nonempty_bumpFamily : Nonempty (BumpFamily (I := I) Φ) := by
     grow_cover := hKcover
     chi := chi
     chi_smooth := hchi_smooth
-    chi01 := hchi01
+    chi_mem_Icc := hchi01
     chi_support := hchi_support
     chi_one := hchi_one }⟩
 
@@ -276,7 +276,7 @@ theorem gSeqExt_inner_of_mem (k : Nat) (t : Real)
     change T2Space (SourceDomain (I := I) Φ k); exact sourceDomT2 (I := I) Φ k
   exact @bumpExtendOpen_inner_of_mem E _ _ _ H _ I P.M _ _ _ R
     (sourceOpen (I := I) Φ k) sourceSigma sourceT2
-    (sourceMetric (I := I) Φ hsrc htgt k t) (bf.chi k) (bf.chi_smooth k) (bf.chi01 k)
+    (sourceMetric (I := I) Φ hsrc htgt k t) (bf.chi k) (bf.chi_smooth k) (bf.chi_mem_Icc k)
     (bf.chi_support k) x hx v w
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -303,7 +303,7 @@ theorem gSeqExt_inner_of_notMem (k : Nat) (t : Real)
     change T2Space (SourceDomain (I := I) Φ k); exact sourceDomT2 (I := I) Φ k
   exact @bumpExtendOpen_inner_of_notMem_tsupport E _ _ _ H _ I P.M _ _ _ R
     (sourceOpen (I := I) Φ k) sourceSigma sourceT2
-    (sourceMetric (I := I) Φ hsrc htgt k t) (bf.chi k) (bf.chi_smooth k) (bf.chi01 k)
+    (sourceMetric (I := I) Φ hsrc htgt k t) (bf.chi k) (bf.chi_smooth k) (bf.chi_mem_Icc k)
     (bf.chi_support k) x hx v w
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -575,7 +575,7 @@ theorem gSeqExt_lower
       (c := cLow) (χ := bf.chi k x)
       (fun a => metric_inner_self_nonneg R x a)
       (fun a => hbound k t ht ⟨x, hx⟩ a)
-      (bf.chi01 k x).1 (bf.chi01 k x).2 v
+      (bf.chi_mem_Icc k x).1 (bf.chi_mem_Icc k x).2 v
     simpa only [smul_eq_mul] using h
   · have hxsupp : x ∉ tsupport (bf.chi k) := fun h => hx (bf.chi_support k h)
     rw [gSeqExt_inner_of_notMem (I := I) Φ R bf hsrc htgt k t x hxsupp v v]

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualApplications
+import DifferentialGeometry.Geometry.Collapse.ScaleComparisonBounds
 import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 
@@ -46,22 +46,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricNT
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNT
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCT
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 def circleSplitFst
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : X) (hj : j ∈ P.circle.centres) : X → ℝ² :=
   let A := P.circleAdapted j hj
   let sp := A.split
@@ -70,7 +70,7 @@ def circleSplitFst
   fun x => (sp.toFun x).fst
 
 theorem circleAdapted_physical
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {j : X} (hj : j ∈ P.circle.centres) :
     (∀ x ∈ ball j (200 * ρ j), ‖cgpCircleCoord P.toLocalChartFamily j hj x -
         circleSplitFst P j hj x‖ < γ) ∧
@@ -122,7 +122,7 @@ theorem circle_enclosure_physical
   exact h
 
 theorem exists_comparison_list_of_circle_centre
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hγ : 0 ≤ γ) {i : X}
@@ -133,7 +133,7 @@ theorem exists_comparison_list_of_circle_centre
           (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         {j | j ∈ P.edge.centres ∧
           (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
-        (zeroMeetingList P.zero i 10).ncard ≤ fc07ActiveBound) ∧
+        (zeroMeetingList P.zero i 10).ncard ≤ activeSupportBound) ∧
     (∀ j (hj : j ∈ P.circle.centres), (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (cgpCircleCoord P.toLocalChartFamily j hj)
@@ -159,7 +159,7 @@ theorem exists_comparison_list_of_circle_centre
         (1 + γ) / ρ i * dist y z) ∧
     (∀ q ∈ ball i (200 * ρ i), ‖cgpCircleCoord P.toLocalChartFamily i hi q‖ ≤ 8 →
       q ∈ ball i (102 * ρ i)) := by
-  obtain ⟨hcount, hC, hS, hE, hZ1, hZ2⟩ := input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  obtain ⟨hcount, hC, hS, hE, hZ1, hZ2⟩ := localChartFamily_support_bounds P hΛ hΔ hμ hτ hLΛ hLmax he hT i
   have hri := hρ i
   have hΛ1 : Λ < 1 / 100000000000 := by nlinarith
   have hΔΛ : Δ * Λ < 1 / 100000000000 := by nlinarith
@@ -178,17 +178,17 @@ theorem exists_comparison_list_of_circle_centre
       (P.edge.contMDiffOn_coord hj).mono (hsub.trans hsub')⟩
 
 local instance instMetricNR
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNR
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCR
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -207,7 +207,7 @@ theorem zeroModelBall_tsupport_annularCutoff_subset_ball {N' C' : X → Type} [�
   nlinarith
 
 theorem rowR
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hγ : 0 ≤ γ) (hεr : 0 ≤ εr) {i : X}
@@ -224,16 +224,16 @@ theorem rowR
           (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         {j | j ∈ P.edge.centres ∧
           (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
-        (zeroMeetingList P.zero i 10).ncard ≤ fc07ActiveBound) ∧
+        (zeroMeetingList P.zero i 10).ncard ≤ activeSupportBound) ∧
     (∀ k ∈ zeroMeetingList P.zero i 10, ∀ k' ∈ zeroMeetingList P.zero i 10, k = k') := by
-  have hrow := exists_comparison_list_of_circle_centre P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hγ
+  have hrow := exists_comparison_list_of_circle_centre P.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas hΛ hΔ hμ hτ hLΛ hLmax he hT hγ
     hi
   have hΔΛ : Δ * Λ < 1 / 100000000000 := by nlinarith
   refine ⟨fun q hq h8 => ?_, fun k hk hmeet => ?_, hrow.1, hrow.2.2.2.2.1⟩
-  · exact mem_ball.mpr (LocalChartPacketsR.dist_lt_of_norm_coord_le P hi (mem_ball.mp hq) h8)
+  · exact mem_ball.mpr (LocalChartAtlasWithResidual.dist_lt_of_norm_coord_le P hi (mem_ball.mp hq) h8)
   · obtain ⟨y, hy1, hy2⟩ := hmeet
     have hyb := zeroModelBall_tsupport_annularCutoff_subset_ball (P.zero.zero k hk) (by linarith) (by linarith) hy1
     rw [P.zero.zero_center k hk] at hyb
-    exact LocalChartPacketsR.zero_ratio_of_meets P (by nlinarith) (by nlinarith) hk ⟨y, hyb, hy2⟩
+    exact LocalChartAtlasWithResidual.zero_ratio_of_meets P (by nlinarith) (by nlinarith) hk ⟨y, hyb, hy2⟩
 
 end DifferentialGeometry.Geometry.Collapse

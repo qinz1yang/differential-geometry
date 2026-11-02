@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Analytic.ChristoffelF3A
+import DifferentialGeometry.Geometry.Analytic.Christoffel
 
 set_option autoImplicit false
 

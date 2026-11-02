@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 import DifferentialGeometry.Geometry.Fibration.StageCutoffs
 
 set_option autoImplicit false
@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -31,30 +31,30 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
 theorem markerCutoff_locality_and_perturbation_stability
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) :
-    (ContDiff ℝ ∞ (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
-        (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)) ∧
-      (∀ z, markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
-        (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets) z ∈
+    (ContDiff ℝ ∞ (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+        (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)) ∧
+      (∀ z, markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+        (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas) z ∈
           Icc (0 : ℝ) 1) ∧
       (∀ p, (∃ j : P.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
           ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 6) →
-        markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
-          (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)
+        markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+          (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
           (cgpGlobalMap P.toLocalChartFamily P.zero p) = 1) ∧
       (∀ p, cgpGlobalMap P.toLocalChartFamily P.zero p ∈
-          tsupport (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
-            (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)) →
+          tsupport (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+            (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)) →
         ∃ j : P.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
           ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 7) ∧
-      ∀ p, ‖fderiv ℝ (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
-          (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets))
+      ∀ p, ‖fderiv ℝ (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+          (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas))
           (cgpGlobalMap P.toLocalChartFamily P.zero p)‖ ≤ gafCutoffConstant / ρ p) ∧
-    (∀ f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+    (∀ f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       (∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ 4 * gafKappa / 5 * ρ p) →
       (∀ (j : P.edge.finite_centres.toFinset) p, P.edge.cutoff j.1 p = 0 →
         |gafEdgeMarker P.toLocalChartFamily P.zero j (f p)| ≤ ρ j.1 / 32) →
@@ -75,7 +75,7 @@ theorem markerCutoff_locality_and_perturbation_stability
         ‖fderiv ℝ (gafStageTwoCutoff P.toLocalChartFamily P.zero)
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • f p)‖ ≤
             gafCutoffConstant / ρ p) ∧
-    (∀ f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+    (∀ f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       (∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ 4 * gafKappa / 5 * ρ p) →
       (∀ (j : P.slim.finite_centres.toFinset) p, P.slim.cutoff j.1 p = 0 →
         |gafSlimMarker P.toLocalChartFamily P.zero j (f p)| ≤ ρ j.1 / 32) →
@@ -93,18 +93,18 @@ theorem markerCutoff_locality_and_perturbation_stability
         ‖fderiv ℝ (gafStageThreeCutoff P.toLocalChartFamily P.zero)
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • f p)‖ ≤
             gafCutoffConstant / ρ p) := by
-  obtain ⟨h1, h2, h3, h4, h5⟩ := stageOne_sourceCutoff P.toLocalChartPackets hΛ hΔ hμ hτ
+  obtain ⟨h1, h2, h3, h4, h5⟩ := stageOne_sourceCutoff P.toLocalChartAtlas hΛ hΔ hμ hτ
     hLΛ hLmax he hT hσs hσs1
   refine ⟨⟨h1, h2, h3, fun p hp => ?_, h5⟩, fun f hpert hZM => ?_, fun f hpert hZM => ?_⟩
   · obtain ⟨j, hj, hη⟩ := h4 p hp
     exact ⟨j, hj, hη.trans_lt (by norm_num)⟩
-  · obtain ⟨k1, k2, k3, k4, k5⟩ := stageTwo_cutoff P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ
+  · obtain ⟨k1, k2, k3, k4, k5⟩ := stageTwo_cutoff P.toLocalChartAtlas hΛ hΔ hμ hτ hLΛ
       hLmax he hT hσs hσs1 f hpert hZM
     refine ⟨isOpen_lt continuous_const (gafScaleMarker P.toLocalChartFamily P.zero).continuous,
       k1, fun p => ?_, k2, k3, k4, k5⟩
     have h := (k5 p 1 ⟨zero_le_one, le_rfl⟩).1
     simpa using h
-  · exact stageThree_cutoff P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f
+  · exact stageThree_cutoff P.toLocalChartAtlas hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f
       hpert hZM
 
 end DifferentialGeometry.Geometry.Collapse

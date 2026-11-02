@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.hbcadC_of_HU_sepRho
+theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissions
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -242,10 +242,10 @@ theorem ObservedHistory.hbcadC_of_HU_sepRho
     (hsT := hsT) (has := has) (pT := pT) (seedTrace := seedTrace) (L := L) (hL := hL)
     (hwin := hwin) (ρV := ρV) (hρV := hρV) (hdistQC := hdistQC) (hC2 := hC2) (r := r)
     (hgood := hgood) (hroom := hroom) (hdistσ := hdistσ) (hκR := hκR)
-    (hclosC := Topology.ObservedHistory.hclosC_of_HU_kernel Kh Tn aSeed σ haT hsT has pT seedTrace y
+    (hclosC := Topology.ObservedHistory.event_slab_distance_control_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y
       R L hRpos hRn1 hL hrX hsmall hclock hwin hRa ha₀P hpin hU)
     (hκRF := hκRF)
-    (hclosCF := Topology.ObservedHistory.hclosCF_of_HU_kernel Kh Tn aSeed σ haT hsT has pT
+    (hclosCF := Topology.ObservedHistory.terminal_slab_distance_control_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT
       seedTrace y R L hRpos hRn1 hL hrX hsmall hclock hwin hRa ha₀P hpin hUF)
     (hstaySlCF := hstaySlCF) (hrX := hrX) (hsmall := hsmall) (hclock := hclock)
     (aP := fun _ => a₀P) (haP := fun _ => ha₀P) (hpin := hpin) (hRa := hRa) (T₀X := T₀X)

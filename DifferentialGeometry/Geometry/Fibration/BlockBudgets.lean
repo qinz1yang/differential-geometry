@@ -32,7 +32,7 @@ theorem exists_cgpProfileBound : ∃ P : ℝ, 1 ≤ P ∧
     (∀ t, |deriv edgeHeightProfile t| ≤ P) ∧
     (∀ t, |deriv (Calculus.annularCutoff Calculus.cutoffProfile) t| ≤ P) ∧
     (∀ t, |deriv cgpEdgeH t| ≤ P) ∧
-    (∀ t, |deriv (cfsRamp lc87EdgeTransition (1 / 2) 1) t| ≤ P) := by
+    (∀ t, |deriv (cfsRamp edgeTransition (1 / 2) 1) t| ≤ P) := by
   obtain ⟨A1, B1, hA1, hB1, h1⟩ := circleCutoffBump_budget
   have tails : ∀ f : ℝ → ℝ, ContDiff ℝ ∞ f → ∀ a b cl cr : ℝ, (∀ x ≤ a, f x = cl) →
       (∀ x, b ≤ x → f x = cr) → ∃ P : ℝ, 1 ≤ P ∧ ∀ t, |deriv f t| ≤ P := by
@@ -53,10 +53,10 @@ theorem exists_cgpProfileBound : ∃ P : ℝ, 1 ≤ P ∧
     fun _ ht => Calculus.cutoffProfile_eq_zero ht
   obtain ⟨P6, -, h6⟩ := tails cgpEdgeH cgpEdgeH_contDiff (1 / 5) 9 0 0
     (fun _ hx => cgpEdgeH_eq_zero_of_le hx) (fun _ hx => cgpEdgeH_eq_zero_of_ge hx)
-  obtain ⟨P7, -, h7⟩ := tails (cfsRamp lc87EdgeTransition (1 / 2) 1)
-    (contDiff_cfsRamp lc87EdgeTransition_contDiff _ _) (1 / 2) 1 0 1
-    (fun _ hx => cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) hx)
-    (fun _ hx => cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hx)
+  obtain ⟨P7, -, h7⟩ := tails (cfsRamp edgeTransition (1 / 2) 1)
+    (contDiff_cfsRamp edgeTransition_contDiff _ _) (1 / 2) 1 0 1
+    (fun _ hx => cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) hx)
+    (fun _ hx => cfsRamp_eq_one (fun y hy => edgeTransition_eq_one hy) (by norm_num) hx)
   refine ⟨max 1 (max A1 (max P2 (max P3 (max P4 (max P5 (max P6 P7)))))), le_max_left _ _,
     fun v => (h1 v).1.trans ?_, fun t => (h2 t).trans ?_, fun t => (h3 t).trans ?_,
     fun t => (h4 t).trans ?_, fun t => (h5 t).trans ?_, fun t => (h6 t).trans ?_,
@@ -71,7 +71,7 @@ theorem cgpProfileBound_spec : 1 ≤ cgpProfileBound ∧
     (∀ t, |deriv edgeHeightProfile t| ≤ cgpProfileBound) ∧
     (∀ t, |deriv (Calculus.annularCutoff Calculus.cutoffProfile) t| ≤ cgpProfileBound) ∧
     (∀ t, |deriv cgpEdgeH t| ≤ cgpProfileBound) ∧
-    (∀ t, |deriv (cfsRamp lc87EdgeTransition (1 / 2) 1) t| ≤ cgpProfileBound) :=
+    (∀ t, |deriv (cfsRamp edgeTransition (1 / 2) 1) t| ≤ cgpProfileBound) :=
   Classical.choose_spec exists_cgpProfileBound
 
 end Profiles
@@ -273,7 +273,7 @@ theorem slimCentre_coord_lipschitz {β₁ : ℝ} {j : X}
       (1 + σs) / ρ j * dist y z := by
     rw [Real.coe_toNNReal _ hσs]
     field_simp
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -292,7 +292,7 @@ theorem slimCentre_coord_lipschitz {β₁ : ℝ} {j : X}
 theorem slimCentre_abs_coord_lt_of_cutoff_ne_zero {β₁ : ℝ} {j : X}
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) {y : X} (hy : c.cutoff y ≠ 0) :
     |c.coord y| < 89 * 10 ^ 4 * Δ := by
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -868,44 +868,44 @@ theorem edgeMarker_block_budget
           rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
   obtain ⟨hAd, hA⟩ := abs_mvfderiv_profile_div_le (cgpEdgeH_contDiff.differentiable (by simp))
     hH hΔ htd v
-  have hRd : HasDerivAt (cfsRamp lc87EdgeTransition (1 / 2) 1)
-      (deriv (cfsRamp lc87EdgeTransition (1 / 2) 1) (cgpEdgeSum L x)) (cgpEdgeSum L x) :=
-    (((contDiff_cfsRamp lc87EdgeTransition_contDiff (1 / 2) 1).differentiable (by simp))
+  have hRd : HasDerivAt (cfsRamp edgeTransition (1 / 2) 1)
+      (deriv (cfsRamp edgeTransition (1 / 2) 1) (cgpEdgeSum L x)) (cgpEdgeSum L x) :=
+    (((contDiff_cfsRamp edgeTransition_contDiff (1 / 2) 1).differentiable (by simp))
       (cgpEdgeSum L x)).hasDerivAt
   have hBd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
-      (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L y)) x :=
+      (fun y => cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L y)) x :=
     hRd.differentiableAt.comp_mdifferentiableAt hSd
-  have hB : |mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L y))
+  have hB : |mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L y))
       x v| ≤ cgpProfileBound * |mvfderiv 𝓘(ℝ, E3) (cgpEdgeSum L) x v| := by
     rw [mvfderiv_comp_hasDerivAt hSd hRd v, abs_mul]
     exact mul_le_mul_of_nonneg_right (hRmp _) (abs_nonneg _)
   have hzv : mvfderiv 𝓘(ℝ, E3) (cgpEdgeMarker L) x v =
       cgpEdgeH (cgpHeight L x / Δ) *
-          mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L y)) x v +
-        cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L x) *
+          mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L y)) x v +
+        cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L x) *
           mvfderiv 𝓘(ℝ, E3) (fun y => cgpEdgeH (cgpHeight L y / Δ)) x v :=
     Connection.mvfderiv_mul_apply hAd hBd v
   have hHx := cgpEdgeH_mem_Icc (cgpHeight L x / Δ)
-  have hRx := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 2) 1 (cgpEdgeSum L x)
+  have hRx := cfsRamp_mem_Icc edgeTransition_mem_Icc (1 / 2) 1 (cgpEdgeSum L x)
   have hzd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (cgpEdgeMarker L) x :=
     (contMDiff_cgpEdgeMarker L hΔ hmargin x).mdifferentiableAt (by simp)
   have hb : ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpEdgeMarker L) x v| ≤
       (cgpProfileBound * (1 + γc) / Δ + cgpProfileBound * n * ((1 + 100 * Δ * Λ) * Kb)) * ν := by
     rw [hzv]
     have hT1 : |cgpEdgeH (cgpHeight L x / Δ) *
-        mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L y)) x v| ≤
+        mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L y)) x v| ≤
         cgpProfileBound * |mvfderiv 𝓘(ℝ, E3) (cgpEdgeSum L) x v| := by
       rw [abs_mul, abs_of_nonneg hHx.1]
       calc cgpEdgeH (cgpHeight L x / Δ) *
-            |mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L y))
+            |mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L y))
               x v| ≤ 1 * (cgpProfileBound * |mvfderiv 𝓘(ℝ, E3) (cgpEdgeSum L) x v|) :=
             mul_le_mul hHx.2 hB (abs_nonneg _) zero_le_one
         _ = cgpProfileBound * |mvfderiv 𝓘(ℝ, E3) (cgpEdgeSum L) x v| := one_mul _
-    have hT2 : |cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L x) *
+    have hT2 : |cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L x) *
         mvfderiv 𝓘(ℝ, E3) (fun y => cgpEdgeH (cgpHeight L y / Δ)) x v| ≤
         cgpProfileBound / Δ * |mvfderiv 𝓘(ℝ, E3) (cgpHeight L) x v| := by
       rw [abs_mul, abs_of_nonneg hRx.1]
-      calc cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L x) *
+      calc cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L x) *
             |mvfderiv 𝓘(ℝ, E3) (fun y => cgpEdgeH (cgpHeight L y / Δ)) x v|
           ≤ 1 * (cgpProfileBound / Δ * |mvfderiv 𝓘(ℝ, E3) (cgpHeight L) x v|) :=
             mul_le_mul hRx.2 hA (abs_nonneg _) zero_le_one
@@ -917,9 +917,9 @@ theorem edgeMarker_block_budget
         _ = (1 + γc) * ν := by field_simp
     have hP0 : 0 ≤ cgpProfileBound := by linarith
     calc ρ x * |cgpEdgeH (cgpHeight L x / Δ) *
-            mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L y))
+            mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L y))
               x v +
-          cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L x) *
+          cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L x) *
             mvfderiv 𝓘(ℝ, E3) (fun y => cgpEdgeH (cgpHeight L y / Δ)) x v|
         ≤ ρ x * (cgpProfileBound * |mvfderiv 𝓘(ℝ, E3) (cgpEdgeSum L) x v| +
             cgpProfileBound / Δ * |mvfderiv 𝓘(ℝ, E3) (cgpHeight L) x v|) :=

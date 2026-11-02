@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainConsumersAtDRFCW
+import DifferentialGeometry.Geometry.Collapse.ClosedRowsConsequences
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGate
 
 set_option autoImplicit false
@@ -35,13 +35,13 @@ theorem exists_closed_threshold_and_static_data (hK : 10 ≤ K) (A : ℝ → ℝ
         ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m),
             M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
-            (∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀) ∧
+            (∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀) ∧
             ∃ Dc : ClosedDecompositionCertificate (Wseq m), Dc.cert.RimProduct ∧
               (Nonempty (RawGraphPresentation (Wseq m)) ∨
                 ((Wseq m).model.boundary (Wseq m).Carrier = ∅ ∧
                   ∃ g' : SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier,
                     SectionalBoundedBelow g' 0)) :=
-  certificate_atDR K hK A hA Wseq gseq hf hg
+  closed_register_with_eventual_decomposition_certificate_of_rows K hK A hA Wseq gseq hf hg
     (closed_rowsAt_all K (Nat.le_trans (by decide : 5 ≤ 10) hK))
 
 theorem closedSeq (hK : 10 ≤ K) (A : ℝ → ℝ)
@@ -51,7 +51,7 @@ theorem closedSeq (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hseq : ∀ m, (∀ p, curvatureRadius (g m) p ≠ ⊤) ∧
       closedCollapseHypotheses (W m) (g m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ N : ℕ, ∀ m : ℕ, N ≤ m → ∃ Dc : ClosedDecompositionCertificate (W m), Dc.cert.RimProduct :=
-  closedSeq_atDR K hK A hA (closed_rowsAt_all K (Nat.le_trans (by decide : 5 ≤ 10) hK)) W g hseq
+  eventually_closed_decomposition_certificate K hK A hA (closed_rowsAt_all K (Nat.le_trans (by decide : 5 ≤ 10) hK)) W g hseq
 
 theorem exists_closed_graph_threshold (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) :
@@ -62,7 +62,7 @@ theorem exists_closed_graph_threshold (hK : 10 ≤ K) (A : ℝ → ℝ)
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             SectionalBoundedBelow g' 0) :=
-  threshold_atDR K hK A hA (closed_rowsAt_all K (Nat.le_trans (by decide : 5 ≤ 10) hK))
+  closed_graph_threshold_of_rows K hK A hA (closed_rowsAt_all K (Nat.le_trans (by decide : 5 ≤ 10) hK))
 
 theorem exists_rim_product_decomposition (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
@@ -111,12 +111,12 @@ theorem exists_rim_product_decomposition (hK : 10 ≤ K) (A : ℝ → ℝ)
         ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
           ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
             M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
-            ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-              ∃ N : ClosedRowsNumericsAt74 S, ∃ B : ClosedBases74 S,
-                ClosedFdcFacts74 (S.goodCut B N.strategy_below N.eps_lt) ∧
+            ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
+              ∃ N : ClosedRowsNumerics S, ∃ B : ClosedStageBases S,
+                ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) ∧
                 ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
                   ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw :=
-  closed_binding_atDR K hK A hA Wseq gseq hf hg
+  closed_static_binding_of_rows K hK A hA Wseq gseq hf hg
     (closed_rowsAt_all K (Nat.le_trans (by decide : 5 ≤ 10) hK))
 
 end Gate

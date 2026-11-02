@@ -57,7 +57,7 @@ theorem exists_secondary_jets_of_traced_region
   have htr : H.isTracedRegion t y (2 * s) ((4 * θ) * s ^ 2)
       ((K0 / 4) / s ^ 2) := by
     rwa [hradius, hdepth, hcurvature]
-  have hb := FILL910.A11b_shi_whole_ball_of_isTracedRegion H t y
+  have hb := ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion H t y
     (by positivity : 0 < 4 * θ) hs (by positivity : 0 < K0 / 4) htr m z hz
   change curvDerivNorm m (H.stageMetric (H.activeStage t) t) z ≤
     D m / s ^ (m + 2) at hb

@@ -33,7 +33,7 @@ private theorem scalar_eq_final_P6FCD (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
+      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
       hTs).toHistory
     ∀ (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon), (τ : ℝ) = τ' →
     ∀ (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier), HEq p p' →
@@ -47,7 +47,7 @@ private theorem scalar_eq_final_P6FCD (K : RetainedCoreHistory.{u})
   rw [hττ]
   exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
-theorem false_of_selection_finalSlab_lateHI_prefix_cond_dec {η₁ : ℝ}
+theorem false_of_selection_last_slab_late_hamilton_ivey_prefix_conditional_decoupled {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -227,11 +227,11 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_dec {η₁ : ℝ}
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
     ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun n => (hσ n).symm
   have hidx : ∀ n, @Eq (Fin ((K n).toHistory.eventCount + 1)) ((Hs n).activeStage (ts n))
       ((K n).toHistory.activeStage (σ n)) := fun n =>
@@ -242,14 +242,14 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_dec {η₁ : ℝ}
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_cond
+  obtain ⟨ψ, hψ, hall⟩ := exists_subsequence_traced_extension_late_hamilton_ivey
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) hphi recordsF hHI
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab htl htK hderG hqR hnot hT₀ hRt hanchor0 Hs ts ys
     R rfl HEq.rfl hys hRn hr₀ hw (hseed_seq hHs' hσ' hysK hseed) hκ ρnc hradii
@@ -270,7 +270,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_dec {η₁ : ℝ}
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) (fun n => (K n).prefixAt_time_last _)
-    (fun n => (K n).final_initial ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
+    (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
     (scalar_eq_final_P6FCD (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
@@ -554,10 +554,10 @@ theorem hcloseF_plus_kappaOnly_cond_dec {η₁ : ℝ}
     fun n => (htl n).trans (htK n)
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
-  have hUVG := ObservedHistory.hUVG_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2'
+  have hUVG := ObservedHistory.global_canonical_scalar_control_of_selection_with_variable_threshold (Ctime' := Ctime') (Cg := Cg) hC2'
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR hclosG
-  have hUVGF := ObservedHistory.hUVGF_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2' hfin
+  have hUVGF := ObservedHistory.terminal_slab_canonical_control_of_selection_with_variable_threshold (Ctime' := Ctime') (Cg := Cg) hC2' hfin
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF hclosGF
   have hbcadC := ObservedHistory.backward_scalar_le_of_late_comparison_data
     (K := K) (G := G) (Q := Q) (T₀ := T₀) (p := p) (pF := pF) (recordsK := recordsK)
@@ -633,7 +633,7 @@ theorem hcloseF_plus_kappaOnly_cond_dec {η₁ : ℝ}
       (qcan n) (Fin.last ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) :=
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => hslab' n i (Fin.castSucc_lt_last i))
-  have hHI' := fun n => (K n).hHI_prefixAt (Fin.last (K n).eventCount) (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (Fin.last (K n).eventCount) (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n)
     (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount),
@@ -660,7 +660,7 @@ theorem hcloseF_plus_kappaOnly_cond_dec {η₁ : ℝ}
   have hGi : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n => by
     rw [hG n]
-    exact (K n).final_initial ((htl n).trans (htK n))
+    exact (K n).horizon_slab_initial_metric ((htl n).trans (htK n))
   have hanchor0 := RetainedCoreHistory.hanchor0_lateW
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount)) (G := G)
     (s := fun n => (K n).horizon) (y := yG) (ρ := ρnc) hεcone hκd hphi
@@ -679,7 +679,7 @@ theorem hcloseF_plus_kappaOnly_cond_dec {η₁ : ℝ}
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
       exact div_le_div_of_nonneg_right (div_le_self hL0 (by norm_num)) (Real.sqrt_nonneg _))
-  exact false_of_selection_finalSlab_lateHI_prefix_cond_dec
+  exact false_of_selection_last_slab_late_hamilton_ivey_prefix_conditional_decoupled
     (Ctime := Ctime) (phi := phi) (K := K) (t := t) (G := G)
     (D := D) (θcap := θcap) (qcan := qcan) (T₀ := T₀) (p := p) (pF := pF)
     (δb := fun n => 1 / ((n : ℝ) + 1)) (yG := yG) (a₀ := a₀)

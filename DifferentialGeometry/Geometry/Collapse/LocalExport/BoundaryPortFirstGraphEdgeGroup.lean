@@ -41,32 +41,32 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def edgeInput (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def edgeInput (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (y : X) :
     EuclideanSpace ℝ (Option Se) :=
   WithLp.toLp 2 (fun o => Option.elim o (τ y) fun k => L.edgeB.coord k.1.1 y)
 
-theorem edgeInput_some (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε
+theorem edgeInput_some (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (y : X) (k : Se) :
     edgeInput L Se τ y (some k) = L.edgeB.coord k.1.1 y :=
   rfl
 
-theorem edgeInput_none (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε
+theorem edgeInput_none (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (y : X) :
     edgeInput L Se τ y none = τ y :=
   rfl
 
-def edgeLinear (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def edgeLinear (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
     (Bτ : ℝ² →L[ℝ] ℝ) : ℝ² →L[ℝ] EuclideanSpace ℝ (Option Se) :=
   tcpEdgeRows (fun q : Option Se => Option.elim q Bτ fun j : Se => A1 (.inr (.inr (.inl j.1))))
 
-def edgeOffset (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def edgeOffset (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (c1 : BlockTag L Z → ℝ) (cτ : ℝ) :
@@ -74,7 +74,7 @@ def edgeOffset (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s
   WithLp.toLp 2 (fun q : Option Se => Option.elim q cτ fun j : Se => c1 (.inr (.inr (.inl j.1))))
 
 theorem globalBlockMap_edgeBlock_eq_network
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {i y : X}
@@ -99,7 +99,7 @@ theorem globalBlockMap_edgeBlock_eq_network
   rw [mul_comm (ρ j.1 / ρ i) φ]
 
 theorem edgeCutoffSum_eq_network
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {y : X}
     (hcut : ∀ k ∈ Se, L.edgeB.cutoff k.1 y =
@@ -117,7 +117,7 @@ theorem edgeCutoffSum_eq_network
       div_eq_inv_mul]
 
 theorem globalBlockMap_edgeMarker_eq_network
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {i y : X}
@@ -157,7 +157,7 @@ theorem globalBlockMap_edgeMarker_eq_network
     rw [hm, hz0, mul_zero, zero_smul, zero_smul]
 
 theorem mvfderiv_edgeInput_apply
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {x : X}
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (edgeInput L Se
@@ -170,7 +170,7 @@ theorem mvfderiv_edgeInput_apply
   exact h.symm
 
 theorem contMDiffAt_edgeInput
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) {x : X}
     (hτ : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ τ x)
@@ -238,7 +238,7 @@ private theorem tcp_edge_compare_of_coordinate_bounds_KA7_BAUGP
       _ = 4 * Real.sqrt n * ν w := by ring
 
 theorem edgeInput_close_edgeLinear_add_edgeOffset
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
@@ -286,7 +286,7 @@ theorem edgeInput_close_edgeLinear_add_edgeOffset
     | some k => exact hrows k
 
 theorem scale_ratio_derivative_bounds
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) (hΛ : 0 ≤ Λ)
     {i x : X} (hx : x ∈ ball i (10 * ρ i)) :
     MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => ρ y / ρ i) x ∧ |ρ x / ρ i - 1| ≤ 10 * Λ ∧
@@ -324,7 +324,7 @@ theorem scale_ratio_derivative_bounds
       _ = Λ * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) * ρ i := by field_simp
 
 theorem globalBlockMap_edgeBlock_close_networkBlock
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
@@ -333,7 +333,7 @@ theorem globalBlockMap_edgeBlock_close_networkBlock
     (hcut : ∀ y ∈ ball i (10 * ρ i), ∀ k ∈ Se, L.edgeB.cutoff k.1 y =
       edgeCoordinateProfile (L.edgeB.coord k.1 y / Δ) * edgeHeightProfile (τ y / Δ))
     (hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hcard : (Se.card : ℝ) ≤ fc07ActiveBound) (j : L.edgeB.finite_centres.toFinset) (hj : j ∈ Se)
+    (hcard : (Se.card : ℝ) ≤ activeSupportBound) (j : L.edgeB.finite_centres.toFinset) (hj : j ∈ Se)
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (edgeInput L Se
         τ) x)
     (η : X → ℝ²) (ν : TangentSpace 𝓘(ℝ, E3) x → ℝ) {ε₀ Lc : ℝ}
@@ -354,7 +354,7 @@ theorem globalBlockMap_edgeBlock_close_networkBlock
         (tcpBlockBound + tcpBlockBound * Lc) * ε₀ * ν w := by
   have hri := hρ i
   have hsI : ∀ k : Se, (fun k : Se => ρ k.1.1 / ρ i) k ∈ Icc (1 / 2 : ℝ) 2 := hs
-  have hcardT : (Fintype.card Se : ℝ) ≤ fc07ActiveBound := by
+  have hcardT : (Fintype.card Se : ℝ) ≤ activeSupportBound := by
     rw [Fintype.card_coe]
     exact hcard
   have hb := tcp_networkBlock_bounds hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI hcardT
@@ -369,7 +369,7 @@ theorem globalBlockMap_edgeBlock_close_networkBlock
     (fun y => (hb y).2) hri.ne' hf hV η _ _ ν hval hder hbd
 
 theorem globalBlockMap_edgeMarker_close_networkBlock
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (τ : X → ℝ) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
@@ -381,7 +381,7 @@ theorem globalBlockMap_edgeMarker_close_networkBlock
     (hτ : ∀ y ∈ ball i (10 * ρ i), τ y = edgeHeight L y ∨ (τ y = 0 ∧ edgeMarker L y =
         0))
     (hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hcard : (Se.card : ℝ) ≤ fc07ActiveBound)
+    (hcard : (Se.card : ℝ) ≤ activeSupportBound)
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se)) (edgeInput L Se
         τ) x)
     (η : X → ℝ²) {ε₀ Lc : ℝ}
@@ -403,7 +403,7 @@ theorem globalBlockMap_edgeMarker_close_networkBlock
           (tcpBlockBound + tcpBlockBound * Lc) * ε₀) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
   have hsI : ∀ k : Se, (fun k : Se => ρ k.1.1 / ρ i) k ∈ Icc (1 / 2 : ℝ) 2 := hs
-  have hcardT : (Fintype.card Se : ℝ) ≤ fc07ActiveBound := by
+  have hcardT : (Fintype.card Se : ℝ) ≤ activeSupportBound := by
     rw [Fintype.card_coe]
     exact hcard
   have hb := tcp_networkBlock_bounds hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI hcardT none

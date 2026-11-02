@@ -100,7 +100,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
   obtain ⟨z, hzK, hzmax⟩ :=
     hKcompact.exists_isMaxOn ⟨p, hpK⟩ B.contMDiff.continuous.continuousOn
   have hRicQuad : ∀ (x : M), x ∈ K → ∀ (v : TangentSpace I x), v ≠ 0 →
-      0 < quad02 (I := I) (M := M)
+      0 < tensorQuadraticForm (I := I) (M := M)
         (metricRicci (I := I) (M := M) g x) v := by
     intro x _hx v hv
     have hslots : (fun _ : Fin 2 => v) = vec2 (I := I) v v := by
@@ -180,7 +180,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
       (n := (∞ : WithTop ℕ∞)) 2 :=
     metricRicci (I := I) (M := M) g - U
   have hTquad (x : M) (v : TangentSpace I x) :
-      quad02 (I := I) (M := M) (T x) v =
+      tensorQuadraticForm (I := I) (M := M) (T x) v =
         ricciTensor (I := I) g x v v - c * B x * g.inner x v v := by
     have hslots : (fun _ : Fin 2 => v) = vec2 (I := I) v v := by
       funext i
@@ -206,19 +206,19 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
     linarith only [hrr]
   have hru : r • u = w := by
     simp [u, hrne]
-  have hyTneg : quad02 (I := I) (M := M) (T y) u < 0 := by
-    have hywT : quad02 (I := I) (M := M) (T y) w < 0 := by
+  have hyTneg : tensorQuadraticForm (I := I) (M := M) (T y) u < 0 := by
+    have hywT : tensorQuadraticForm (I := I) (M := M) (T y) w < 0 := by
       rw [hTquad]
       exact sub_neg.mpr hyw
-    have hscale : quad02 (I := I) (M := M) (T y) w =
-        r * r * quad02 (I := I) (M := M) (T y) u := by
+    have hscale : tensorQuadraticForm (I := I) (M := M) (T y) w =
+        r * r * tensorQuadraticForm (I := I) (M := M) (T y) u := by
       rw [← hru, tensor02_smul2]
     rw [hscale] at hywT
     nlinarith only [hywT, mul_pos hrpos' hrpos']
   let p₀ : MetricUnitTangent (I := I) (M := M) g :=
     ⟨(⟨y, u⟩ : TangentBundle I M), huunit⟩
   let q : MetricUnitTangent (I := I) (M := M) g → Real := fun z =>
-    quad02 (I := I) (M := M)
+    tensorQuadraticForm (I := I) (M := M)
       (T (MetricUnitTangent.base (I := I) (M := M) z))
       (MetricUnitTangent.vec (I := I) (M := M) z)
   have hp₀neg : q p₀ < 0 := by
@@ -296,7 +296,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
     have hcB : c * B x ≤ c *
         (R ^ (-1 : Real) + n * R ^ (-2 : Real)) :=
       mul_le_mul_of_nonneg_left hBx hc.le
-    change q p₀ < quad02 (I := I) (M := M) (T x) v
+    change q p₀ < tensorQuadraticForm (I := I) (M := M) (T x) v
     rw [hTquad, hunit, mul_one]
     linarith only [hRsmall, hRicnonneg, hcB, hp₀neg]
   have hz₀global : ∀ z : MetricUnitTangent (I := I) (M := M) g,
@@ -326,23 +326,23 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
     rw [ricciTensor_symm (I := I) g x v w, g.symm x v w]
   have hminimum : ∀ (x : M) (v : TangentSpace I x),
       g.inner x v v = 1 →
-        quad02 (I := I) (M := M) (T x₀) v₀ ≤
-          quad02 (I := I) (M := M) (T x) v := by
+        tensorQuadraticForm (I := I) (M := M) (T x₀) v₀ ≤
+          tensorQuadraticForm (I := I) (M := M) (T x) v := by
     intro x v hv
     let z : MetricUnitTangent (I := I) (M := M) g :=
       ⟨(⟨x, v⟩ : TangentBundle I M), hv⟩
     exact hz₀global z
-  have hweightedT : 0 ≤ quad02 (I := I) (M := M)
+  have hweightedT : 0 ≤ tensorQuadraticForm (I := I) (M := M)
       (weightedRoughLaplacian0S (I := I) g f T x₀) v₀ :=
     weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
       (I := I) g f T x₀ v₀ hv₀unit hTsym hminimum
   have hx₀notK : ¬ f x₀ ≤ F := by
     intro hxK
     have hlower := hcK x₀ hxK v₀
-    have hTnonneg : 0 ≤ quad02 (I := I) (M := M) (T x₀) v₀ := by
+    have hTnonneg : 0 ≤ tensorQuadraticForm (I := I) (M := M) (T x₀) v₀ := by
       rw [hTquad]
       exact sub_nonneg.mpr hlower
-    change quad02 (I := I) (M := M) (T x₀) v₀ < 0 at hz₀neg
+    change tensorQuadraticForm (I := I) (M := M) (T x₀) v₀ < 0 at hz₀neg
     exact (not_lt_of_ge hTnonneg) hz₀neg
   have hx₀large : 2 * (Module.finrank Real E : Real) ≤ f x₀ := by
     have hFx₀ : F < f x₀ := lt_of_not_ge hx₀notK
@@ -392,7 +392,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
         g.inner x₀ v₀ v₀ at hweightedT
   rw [hv₀unit, mul_one] at hweightedT
   have hTneg : ricciTensor (I := I) g x₀ v₀ v₀ - c * B x₀ < 0 := by
-    change quad02 (I := I) (M := M) (T x₀) v₀ < 0 at hz₀neg
+    change tensorQuadraticForm (I := I) (M := M) (T x₀) v₀ < 0 at hz₀neg
     rw [hTquad, hv₀unit, mul_one] at hz₀neg
     exact hz₀neg
   have htwo :

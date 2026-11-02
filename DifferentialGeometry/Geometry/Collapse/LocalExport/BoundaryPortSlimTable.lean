@@ -283,7 +283,7 @@ theorem slim_preimage_core (hΔ0 : 0 < Δ)
 
 theorem slim_metric_comparability {sg : ℝ} (hsg : 0 ≤ sg) (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
-    ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+    ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
       (∀ x ∈ (actualSlots S).stageCloudEnlarged 2,
         (actualSlots S).stageProj 2 (S.boundaryOriginalMap (sel x).val) = x) →
       ∀ L' : ℝ, 0 ≤ L' → L' * sg ≤ 1 / 5 →

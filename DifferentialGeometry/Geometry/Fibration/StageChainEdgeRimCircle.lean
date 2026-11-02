@@ -27,21 +27,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
 theorem rim_localization
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz} (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) {p : X}
+      T V vs ζ Λz} (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) {p : X}
     (hp : p ∈ {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
         Ĉ.toChain.finalBase 1 ∧
         ∃ k : L.edge.finite_centres.toFinset,
-          9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x)) ∧
-          ‖blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))‖ <
-          4 * Δ * blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+          4 * Δ * blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
             (.inr (.inr (.inl k)))
             ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x))} ∩
       ({x | L.edge.smoothing x / ρ x ≤ 7 / 20 * Δ} ∪ {x | 0 < Ĉ.toChain.scale x ∧
@@ -60,30 +60,30 @@ theorem rim_localization
         (Ĉ.toChain.E x)) / Ĉ.toChain.scale x ≤ 4 * Δ} :=
     Or.inr ⟨(Ĉ.toChain.scale_pos p).2, le_of_eq hT4⟩
   obtain ⟨hball, hη, ht, -⟩ := Ĉ.toChain.ratio_localization hΔ k hv hu hV
-  have hmk : blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
+  have hmk : blockMarkerCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
       (.inr (.inr (.inl k))) (Ĉ.toChain.E p) = ρ k.1 :=
     Ĉ.edge_plateau k hball (by linarith)
       (by change L.edge.smoothing p / ρ p < 6 * Δ; linarith)
   have hrk := hρ k.1
   refine ⟨k, hball, by linarith, by linarith, ?_⟩
   rw [abs_div, abs_of_pos hrk, div_lt_iff₀ hrk]
-  have h1 := abs_proj_zero_le_norm (blockVectorCLM (V := fun _ : CGPTag
+  have h1 := abs_proj_zero_le_norm (blockVectorCLM (V := fun _ : GlobalBlockIndex
     L.toLocalChartFamily L.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E p))
   rw [hmk] at hu
   exact lt_of_le_of_lt h1 hu
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 theorem rim_mem_X₁_of_circle_ball {cadj : ℝ}
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz} (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4)
+      T V vs ζ Λz} (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4)
     {p a : X} (ha : a ∈ P.circle.centres) (hpa : dist p a < 2 * ρ a) :
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) ∈
-      C.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets :=
+      C.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas :=
   C.circle_ball_mem_X₁ hγ hγ1 ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩ (mem_ball.mpr hpa)
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

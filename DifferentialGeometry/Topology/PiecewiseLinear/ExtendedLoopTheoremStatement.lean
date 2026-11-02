@@ -13,7 +13,7 @@ open Set
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 open Classical in
-def Moise264Orientable : Prop :=
+def orientableLoopTheorem : Prop :=
   ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) (_ : Finite K.faces),
     IsCombinatorialManifoldWithBoundary 3 K → IsOrientable 3 K →

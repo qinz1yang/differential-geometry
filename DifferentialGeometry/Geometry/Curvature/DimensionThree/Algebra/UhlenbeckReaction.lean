@@ -38,11 +38,11 @@ def normSq : ℝ := ∑ i, ∑ j, R i j * R i j
 
 def QRic (i j : Fin 3) : ℝ := -2 * Cc R i j - 2 * Rsq R i j
 
-def QS : ℝ := 2 * normSq R
+def quadraticRicciScalar : ℝ := 2 * normSq R
 
-def KNQ (a b c d : Fin 3) : ℝ :=
+def kulkarniNomizuQuadratic (a b c d : Fin 3) : ℝ :=
   -QRic R a c * kd b d + QRic R b c * kd a d + QRic R a d * kd b c - QRic R b d * kd a c
-    + (QS R / 2) * (kd a c * kd b d - kd b c * kd a d)
+    + (quadraticRicciScalar R / 2) * (kd a c * kd b d - kd b c * kd a d)
 
 def Gg (a b c d : Fin 3) : ℝ :=
   4 * R a c * R b d - 4 * R a d * R b c
@@ -212,10 +212,10 @@ theorem bsharp_eq_knC (hR : ∀ i j, R i j = R j i) (a b c d : Fin 3) :
     - kd b c * hc3 + kd a c * hc4 + hm
 
 theorem reaction_match (hR : ∀ i j, R i j = R j i) (a b c d : Fin 3) :
-    KNQ R a b c d + Gg R a b c d = -2 * Bsharp R a b c d - drift R a b c d := by
+    kulkarniNomizuQuadratic R a b c d + Gg R a b c d = -2 * Bsharp R a b c d - drift R a b c d := by
   have hd1 := bsharp_eq_knC hR a b c d
   have hd2 := driftG_eq_knRsq hR a b c d
-  simp only [KNQ, QRic, QS, knC, knRsq] at hd1 hd2 ⊢
+  simp only [kulkarniNomizuQuadratic, QRic, quadraticRicciScalar, knC, knRsq] at hd1 hd2 ⊢
   linear_combination 2 * hd1 + hd2
 
 end

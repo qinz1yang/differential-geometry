@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 include hT2 hCompact hConnected hBoundary
 
 omit [SigmaCompactSpace Q] in
-theorem rfs_ramp_uniform_bounds_of_ramp_producers
+theorem ramp_uniform_bounds_of_extinction_frontiers
     (B : RicciBackground (I := I) (M := Q) D a b)
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀) (hAinit : 0 ≤ Ainit)
     (hev : RampLengthEvolution (I := I) (Q := Q) (D := D) (a := a) (b := b) B)
@@ -57,7 +57,7 @@ theorem rfs_ramp_uniform_bounds_of_ramp_producers
     (rampUniformBoundsInput_of_extinction_frontiers B Ainit hAinit hev hcurv hslope)
 
 omit [SigmaCompactSpace Q] in
-theorem rfs_uniform_ramp_alternative_of_ramp_producers
+theorem uniform_ramp_alternative_of_extinction_frontiers
     (B : RicciBackground (I := I) (M := Q) D a b)
     (hdim : Module.finrank ℝ E = 3)
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀) (hAinit : 0 ≤ Ainit)
@@ -194,7 +194,7 @@ theorem rfs_flat_polygon_bounds_of_frontier (g : SmoothRiemannianMetric I Q)
     refine ⟨?_, ?_, hramp_len lambda hlambda hlambda_one, hramp_curv lambda hlambda hlambda_one⟩
     · exact initialRamp_smoothOn (I := I) hcd
     · exact initialRamp_isRampOn (I := I) g hlambda (flatPolygonLoop g P N γ hcd)
-theorem rfs_prepared_family_flow_of_ramp_producers (B : RicciBackground (I := I) (M := Q) D a b)
+theorem prepared_family_flow_of_extinction_frontiers (B : RicciBackground (I := I) (M := Q) D a b)
     {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (hsmooth : HasContinuousSmoothLoopJets e prepared)
@@ -251,7 +251,7 @@ theorem preparedFamilyInitialBoundsFront_of_length_curvatureFront
     (h lambda hlambda hlambda_one prepared hsmooth p).1,
     (h lambda hlambda hlambda_one prepared hsmooth p).2⟩
 
-theorem rfs_family_deformation_of_ramp_producers (B : RicciBackground (I := I) (M := Q) D a b)
+theorem ramp_family_deformation_of_extinction_frontiers (B : RicciBackground (I := I) (M := Q) D a b)
     {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (epsilon ell : ℝ) (hepsilon : 0 < epsilon)

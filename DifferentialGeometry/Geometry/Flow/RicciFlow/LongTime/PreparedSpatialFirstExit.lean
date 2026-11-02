@@ -30,8 +30,8 @@ theorem exists_prepared_spatial_firstExit (P : OrientedThreeStage.{u}) (g : P.Me
         2 ≤ pBase.modelOrder →
       ∀ L : ℝ, ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ n : ℕ,
         let H := (F.tower.history n).toHistory
-        let C1 := C1P6.{u} p6X1std.{u} Γ
-        let C2 := C2P6.{u} p6X2std.{u} Γ
+        let C1 := firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ
+        let C2 := secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ
         ∀ {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) {r M : ℝ},
         T₀ ≤ (t : ℝ) → (t : ℝ) / 2 ≤ a → 0 < r → q.neckRadius t ≤ r →
         M * r ^ 2 ≤ L →

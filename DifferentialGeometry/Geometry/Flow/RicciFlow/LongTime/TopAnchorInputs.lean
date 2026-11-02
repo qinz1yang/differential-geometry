@@ -107,7 +107,7 @@ def TopAnchorInputs (β : ℝ) (H : ℕ → RetainedCoreHistory.{u})
             (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
           (G n).flow.scalar (t n) z ≤ Qcap * (G n).flow.scalar (t n) (y n))
 
-theorem scalar_bound_on_ball_of_short_slt_top_slice {β : ℝ} (hX : ShortSLT.{u} β)
+theorem scalar_bound_on_ball_of_short_slt_top_slice {β : ℝ} (hX : ShortTimeScalarBound.{u} β)
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -144,7 +144,7 @@ theorem scalar_bound_on_ball_of_short_slt_top_slice {β : ℝ} (hX : ShortSLT.{u
     hz).trans (mul_le_mul_of_nonneg_right ((le_max_left Q Qcap).trans (le_max_left _ 2)) hR0)
   exact (Classical.em _).elim hb1 hb2
 
-theorem notCWP_of_hnot {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem not_exists_standardCapWindowPoint_of_le {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {T₀ t Dsel θsel Dcap β : ℝ}
     {records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H.toHistory i p}
     {y : (H.stage (Fin.last H.eventCount)).Carrier}
@@ -166,7 +166,7 @@ theorem notCWP_of_hnot {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
   exact hnot ⟨j, hT, hl, B, b, x, h1, by linarith,
     h3.trans (mul_le_mul_of_nonneg_right hβ (inv_nonneg.mpr (hscale j hT b).le))⟩
 
-theorem hanchor0_of_shortSLT_top {β : ℝ} (hX : ShortSLT.{u} β)
+theorem horizon_scalar_comparison_of_shortScalarWindow {β : ℝ} (hX : ShortTimeScalarBound.{u} β)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htK : ∀ n, t n < (K n).horizon)
     {yG : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).Carrier}
@@ -174,7 +174,7 @@ theorem hanchor0_of_shortSLT_top {β : ℝ} (hX : ShortSLT.{u} β)
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
       (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl)
-      (fun n => (K n).final_initial ((htl n).trans (htK n))) t yG) :
+      (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) t yG) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
       ∀ z ∈ riemannianBallOf ((((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
           ((htl n).trans (htK n)) le_rfl).flow.base.metric (t n)) (yG n)
@@ -189,9 +189,9 @@ theorem hanchor0_of_shortSLT_top {β : ℝ} (hX : ShortSLT.{u} β)
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) (fun n => (K n).prefixAt_time_last _)
-    (fun n => (K n).final_initial ((htl n).trans (htK n))) htl htK hin
+    (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) htl htK hin
 
-theorem hanchor0_event_of_shortSLT_top {β : ℝ} (hX : ShortSLT.{u} β)
+theorem event_scalar_comparison_of_shortScalarWindow {β : ℝ} (hX : ShortTimeScalarBound.{u} β)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
@@ -305,7 +305,7 @@ theorem topAnchorInputs_of_local {β : ℝ} {s t : ℕ → ℝ} {H : ℕ → Ret
   refine ⟨q, ρ, hq, hqC, hR1, hR2, ?_⟩
   refine ⟨p n, T₀ n, hT, records n, hcan n, hD.trans (hDrad n), hord n, hac, ?_⟩
   exact ⟨U, hU, hwit, hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ,
-    fun hc => absurd hc (notCWP_of_hnot (hscale n) (hD2.trans hD) hθn (hnot n))⟩
+    fun hc => absurd hc (not_exists_standardCapWindowPoint_of_le (hscale n) (hD2.trans hD) hθn (hnot n))⟩
 
 theorem selectionSchedule {β : ℝ} (hβ : β ≤ 1 / 2) {p : ℕ → CutoffParameters}
     {D θcap qcan R : ℕ → ℝ} {δb : ℕ → ℝ}
@@ -1031,7 +1031,7 @@ theorem hscalW_eventSlab_of_supplies :
       hδF hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt hanchor0 Kh hKh σ y R hσ hyG
       hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC φ hφ)
 
-theorem hscalW_eventSlab_of_shortSLT_top :
+theorem eventSlab_scalarBound_of_shortScalarWindow :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -1080,7 +1080,7 @@ theorem hscalW_eventSlab_of_shortSLT_top :
         t n - B / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRt : Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) *
         t n) atTop atTop) →
-      {β : ℝ} → (hX : ShortSLT.{u} β) →
+      {β : ℝ} → (hX : ShortTimeScalarBound.{u} β) →
       (hin : TopAnchorInputs β (fun n => (K n).prefixAt (j n).castSucc)
         (fun n => (K n).prefixAt_time_last _) (fun n => (K n).time (j n).succ)
         (fun n => ((K n).toHistory.event (j n)).incoming) (fun n => (K n).event_initial (j n)) t
@@ -1172,7 +1172,7 @@ theorem hscalW_eventSlab_of_shortSLT_top :
     hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC
   exact hscalW_eventSlab_of_supplies hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
     hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt
-    (hanchor0_event_of_shortSLT_top hX hjt htj hin) Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ
+    (event_scalar_comparison_of_shortScalarWindow hX hjt htj hin) Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ
     ρnc hradii hkappa hqs hwitC hbcadC
 
 theorem exists_subseq_depth_toHistory_finalSlab :
@@ -1316,11 +1316,11 @@ theorem exists_subseq_depth_toHistory_finalSlab :
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
     ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
-        le_rfl) ((K n).final_initial ((htl n).trans (htK n))) (htl n) (htK n)
+        le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n))) (htl n) (htK n)
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun n => (hσ n).symm
   have hidx : ∀ n, @Eq (Fin ((K n).toHistory.eventCount + 1)) ((Hs n).activeStage (ts n))
       ((K n).toHistory.activeStage (σ n)) := fun n =>
@@ -1331,14 +1331,14 @@ theorem exists_subseq_depth_toHistory_finalSlab :
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
-        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
+        le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_cond
+  obtain ⟨ψ, hψ, hall⟩ := exists_subsequence_traced_extension_late_hamilton_ivey
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) hphi recordsF hHI
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial ((htl n).trans (htK n)))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
       hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab htl htK hderG hqR hnot hT₀ hRt hanchor0 Hs ts ys
     R rfl HEq.rfl hys hRn hr₀ hw (hseed_seq hHs' hσ' hysK hseed) hκ ρnc hradii
@@ -1676,7 +1676,7 @@ theorem hscalW_finalSlab_of_supplies :
       hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt hanchor0 Kh hKh σ y R
       hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC φ hφ)
 
-theorem hscalW_finalSlab_of_shortSLT_top :
+theorem horizonSlab_scalarBound_of_shortScalarWindow :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -1739,12 +1739,12 @@ theorem hscalW_finalSlab_of_shortSLT_top :
         t n - B / (G n).flow.scalar (t n) (yG n)) →
       (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (yG n) *
         t n) atTop atTop) →
-      {β : ℝ} → (hX : ShortSLT.{u} β) →
+      {β : ℝ} → (hX : ShortTimeScalarBound.{u} β) →
       (hin : TopAnchorInputs β (fun n => (K n).prefixAt (Fin.last (K n).eventCount))
         (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
         (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
           ((htl n).trans (htK n)) le_rfl)
-        (fun n => (K n).final_initial ((htl n).trans (htK n))) t yG) →
+        (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) t yG) →
       (Kh : ℕ → ObservedHistory.{u}) → (hKh : Kh = fun n => (K n).toHistory) →
       (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) →
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
@@ -1820,7 +1820,7 @@ theorem hscalW_finalSlab_of_shortSLT_top :
       ((htl n).trans (htK n)) le_rfl := funext hG
   exact hscalW_finalSlab_of_supplies hε hεX hεN hphi htl htK hG recordsF hHI hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt
-    (hanchor0_of_shortSLT_top hX htl htK hin) Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ
+    (horizon_scalar_comparison_of_shortScalarWindow hX htl htK hin) Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ
     ρnc hradii hkappa hqs hwitC hbcadC
 
 end ObservedHistory

@@ -87,7 +87,7 @@ theorem exists_bounded_fixedData_gate_support_tolerance
   exact hproduce f (fun p => (hclose p).trans
     (mul_le_mul_of_nonneg_right (min_le_left _ _) (hρnonneg p)))
 
-theorem fixedData_zero_gate_consumer :
+theorem exists_uniform_ball_of_norm_bound :
     ∃ κ : ℝ, 0 < κ ∧ ∀ f : Unit → ℝ,
       (∀ p, ‖f p‖ ≤ κ) → ∀ p, f p ∈ Metric.ball 0 2 := by
   have hh := exists_fixedData_gate_support_tolerance

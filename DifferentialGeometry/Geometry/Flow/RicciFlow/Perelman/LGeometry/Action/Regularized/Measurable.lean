@@ -18,7 +18,7 @@ variable {D : RealTimeInterval}
 
 theorem aestronglyMeasurable_lRegularizedLagrangian
     (S : SolutionOn (I := I) (M := M) D) (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S) {μ : Measure ℝ} {Ω : Set ℝ}
+    (hSc : ScalarContinuousOn (I := I) (M := M) S) {μ : Measure ℝ} {Ω : Set ℝ}
     (hΩ : IsOpen Ω) (T : ℝ) (γ : ℝ → M) (hγ : ContinuousOn γ Ω)
     (hd : ∀ᵐ t ∂μ.restrict Ω, MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
     (hclock : ∀ t ∈ Ω, T - t ^ 2 ∈ D.carrier) :
@@ -56,7 +56,7 @@ theorem aestronglyMeasurable_lRegularizedLagrangian
 
 theorem aestronglyMeasurable_lRegularizedLagrangian_of_absolutelyContinuousOnInterval
     (S : SolutionOn (I := I) (M := M) D) (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S) (T : ℝ) (γ : ℝ → M) {a b : ℝ}
+    (hSc : ScalarContinuousOn (I := I) (M := M) S) (T : ℝ) (γ : ℝ → M) {a b : ℝ}
     (hγ : Manifold.absolutelyContinuousOnInterval I γ a b)
     (hclock : ∀ t ∈ Ioo a b, T - t ^ 2 ∈ D.carrier) :
     AEStronglyMeasurable (lRegularizedLagrangian S T γ) (volume.restrict (Ioo a b)) := by

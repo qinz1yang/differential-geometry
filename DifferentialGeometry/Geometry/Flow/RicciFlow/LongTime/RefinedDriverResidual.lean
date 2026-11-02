@@ -356,7 +356,7 @@ private theorem drvSlots_K_of_J10_resE_V11
   clear hJ
   have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
     K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-  exact ObservedHistory.drvSlots_K_of_J10_sepT
+  exact ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (t := fun n => (σ n : ℝ)) (y := yG)
@@ -404,7 +404,7 @@ theorem timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_refinedTi
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (h : RefinedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvResE2_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
+    truncatedDriverResidualWithScalarLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt

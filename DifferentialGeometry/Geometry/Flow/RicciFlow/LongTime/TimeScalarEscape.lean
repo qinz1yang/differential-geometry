@@ -46,14 +46,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolumeBase
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointedCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeBoundedBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Wire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
 import DifferentialGeometry.Geometry.Hyperbolic.ThickPointDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
 import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchPieces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU
@@ -66,8 +66,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.RegularMinimizerBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialAtClosedTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylNK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11XPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylinderComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlOfPositiveMaximum
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix

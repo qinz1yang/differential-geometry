@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.S8Wire
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.SmallVolumeLargerBallScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySliceScalarBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -37,7 +37,7 @@ theorem history_curvatureLower_of_records {P : OrientedThreeStage.{u}} {g : P.Me
     intro y
     simpa only [show 2 * (a / 2) = a by ring] using hzero.2 y
   exact ⟨(hpinching.1 (H.activeStage t) t (H.activeStage_mem t) x).1,
-    FILL910.A03a_stageMetric_scalar_lower H (records n) (half_pos ha) hscalarZero
+    LongTime.stageMetric_scalar_lower_bound H (records n) (half_pos ha) hscalarZero
       (H.activeStage t) t (H.activeStage_mem t) x⟩
 
 def curvatureShift {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -54,7 +54,7 @@ def nativeDataOfSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
     (hP2 : TimeDerivativeSupply F q.neckRadius Ctime)
     (hrecent : RecentCutoffSupply records) :
-    Pre841NativeData (fun n => (F.tower.history n).toHistory) where
+    CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory) where
   params := q
   records := records
   canonical_windows := hwin
@@ -141,7 +141,7 @@ theorem hsmallScale_of_wideSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) 
   have hD : 4 * StandardCap.transitionEnd + 6 ≤ q.modelRadius :=
     four_transitionEnd_le_modelRadius hP3
   have hS7 := largerBallAccuracySupply_diagonal q hδanti
-  obtain ⟨c, c', hc, hc', hHI, hlow⟩ := history_HI_and_lower_of_records records
+  obtain ⟨c, c', hc, hc', hHI, hlow⟩ := history_hamiltonIvey_and_scalar_lower_bound_of_records records
   have hcomp := invSq_le_scalar_of_hamiltonIvey (nr := q.neckRadius) (M := q.neckRadius 0)
     (q.neckRadius_pos 0 le_rfl) (fun s hs => hρanti (Set.mem_Ici.mpr le_rfl) hs hs) hc hc' hHI hlow
   obtain ⟨T₀, hcan⟩ := hcan_late_of_canonicalSupply hρanti hcanon hcomp

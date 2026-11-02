@@ -19,13 +19,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N M : Type*}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 private local instance staticRescaleComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance staticRescaleOne : IsManifold I 1 N := IsManifold.of_le (n := ∞) (by decide)
 
 def MetricComparisonOn.rescaleStatic
-    {h : SmoothRiemannianMetric I N} {g : SmoothRiemannianMetric I3 M}
+    {h : SmoothRiemannianMetric I N} {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {K : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn (fun _ => h) (fun _ => g) F K times order eps)
     {t : ℝ} (ht : t ∈ times) (heps : 0 ≤ eps)

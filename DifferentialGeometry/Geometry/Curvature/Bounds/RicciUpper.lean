@@ -237,7 +237,7 @@ theorem metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
         funext i
         fin_cases i <;> rfl
       rw [hru, hu']
-      simpa [quad02] using hricScale
+      simpa [tensorQuadraticForm] using hricScale
     rw [hricScale']
     have hinnerScale : g.inner x (r • u) (r • u) = r ^ 2 := by
       rw [(g.inner x).map_smul]
@@ -293,7 +293,7 @@ theorem metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
         funext i
         fin_cases i <;> rfl
       rw [hru, hu']
-      simpa [quad02] using hscale
+      simpa [tensorQuadraticForm] using hscale
     rw [hscale']
     exact mul_nonneg (mul_nonneg hr.le hr.le) hunit
 

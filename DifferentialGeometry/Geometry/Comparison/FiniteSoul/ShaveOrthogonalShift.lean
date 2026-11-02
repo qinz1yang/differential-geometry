@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalLipschitz
 
 set_option autoImplicit false
 

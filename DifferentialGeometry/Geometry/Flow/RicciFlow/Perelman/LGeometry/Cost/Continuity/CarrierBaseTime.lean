@@ -67,7 +67,7 @@ theorem lRegularizedLagrangian_continuousOn_carrier
       rfl
     rw [heq] at hkin0
     exact hkin0
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hlag : Continuous (fun q : P ↦
       (1 / 2 : ℝ) *

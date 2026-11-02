@@ -38,7 +38,7 @@ theorem no_three_splitting_on_scale_window_of_metric_model {D : ClosedEarlyData}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g)
     (hσ : R.later.err.σcol ≤ threeSplittingExclusionThreshold.{0, 0})
     (hβ : R.later.excl.β₃ ≤ threeSplittingExclusionThreshold.{0, 0})
-    (h : Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M) :
+    (h : hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M) :
     noThreeSplittingOnScaleWindow R M := by
   intro p ρ hρ h1 h2
   obtain ⟨Y, mY, q, hc, -, hdim, hcomp, hseg, ⟨f⟩⟩ := h p ρ hρ h1 h2
@@ -57,11 +57,11 @@ structure ClosedFamilyInstanceAtRegister (K : ℕ) {D : ClosedEarlyData} {T : Cl
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
     R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz
-  witness : Lpa02Witness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
+  witness : radialConeWitness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
     R.later.split.T₀ R.later.split.V δ
   selected : ∀ c (hc : c ∈ family.zero.centres), ∃ s ∈ Icc R.later.split.T₀ R.later.split.V,
     ∃ hs : 0 < s, (family.zero.zero c hc).radius = s * ρ c ∧
-      Lpa02WitnessAt M.gX K εr R.later.err.co.e₀ δ c (ρ c) s (ρ_pos c) hs
+      radialConeWitnessAt M.gX K εr R.later.err.co.e₀ δ c (ρ c) s (ρ_pos c) hs
 
 def closedFamilyOnTail (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
@@ -71,7 +71,7 @@ def closedFamilyOnTail (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
       R.later.split.b R.later.split.β₁ ∧
     ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
       Nonempty (ClosedFamilyInstanceAtRegister K R M δ εr Λz) ∧
-        Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnScaleWindow R M
+        hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnScaleWindow R M
 
 def closedFamilyAtRegisters (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
@@ -95,9 +95,9 @@ structure PartialClosedStaticThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq
   P_ge_sgp : sgpProfileBound ≤ D.P
   P_ge_zero : zeroProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
-  Ξ_cfs15 : ∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) (D.Ξ j)
-  Ξ_range : ∀ (st : ClosedStage D) j, Cfs15ModulusAt (gafStageDim j) K (5 / 3) (D.Ξ j) (st.Γ j)
-  threshold_le_threeSplittingExclusionThreshold : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
+  Ξ_cfs15 : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
+  Ξ_range : ∀ (st : ClosedStage D) j, smoothingModulusAt (gafStageDim j) K (5 / 3) (D.Ξ j) (st.Γ j)
+  threshold_le_threeSplittingExclusionThreshold : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : T.I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
   standing : ∀ m (p : (Wseq m).Carrier),
     ENNReal.ofReal (T.H m * firstVolumeScale (gseq m) p (T.H m)⁻¹) ≤ curvatureRadius (gseq m) p ∧

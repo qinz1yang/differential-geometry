@@ -96,19 +96,19 @@ theorem row_reordered {Δ ν : ℝ} (hΔ : 1200 ≤ Δ) (hν : 0 < ν) (hν1 : �
         vs < eg 1 / (20 * egpGraphConst) / 100 →
         ζ ≤ (eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg 1 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        ∀ sel : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+        ∀ sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
         (∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
             (sel st x) = x) →
-        ∃ plane : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+        ∃ plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           ∀ st, ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
             Module.finrank ℝ (plane st x) = gafStageDim st ∧
             plane st x ≤ gafStageQ P.toLocalChartFamily P.zero st ∧
             hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
                 ball x (sg st * ρ (sel st x) / Γ st))
               ((AffineSubspace.mk' x (plane st x) :
-                  Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                 ball x (sg st * ρ (sel st x) / Γ st)) ≤
               ENNReal.ofReal (Γ st * (sg st * ρ (sel st x))) := by
   have hΔ1 : (1 : ℝ) ≤ Δ := by linarith
@@ -146,15 +146,15 @@ theorem row_reordered {Δ ν : ℝ} (hΔ : 1200 ≤ Δ) (hν : 0 < ν) (hν1 : �
     e1 e2 e3 e4 t1 t4 t2 t3 e5 e6 t23 e7 e8 t6 t7 t29 t26 e9 e10 e11
   have T2 := h2 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     s1 s2 s3 t1 t4 t6 t7 t29 t23 s4 s5 t26 s6 s7 s8
-  have hall : ∀ st : Fin 3, ∃ W : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+  have hall : ∀ st : Fin 3, ∃ W : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
       ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
         Module.finrank ℝ (W x) = gafStageDim st ∧
         W x ≤ gafStageQ P.toLocalChartFamily P.zero st ∧
         hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
             ball x (sg st * ρ (sel st x) / Γ st))
           ((AffineSubspace.mk' x (W x) :
-              Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+              Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
             ball x (sg st * ρ (sel st x) / Γ st)) ≤
           ENNReal.ofReal (Γ st * (sg st * ρ (sel st x))) := by
     intro st

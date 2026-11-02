@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSaturation
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimExitAt3OCL
+import DifferentialGeometry.Geometry.Collapse.SlimExitChoiceWithFreeEnds
 
 set_option autoImplicit false
 
@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -24,36 +24,36 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2)
-  (A : SmoothStageBases74 S) (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
+  (A : SmoothStageBases S) (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
 
 theorem closed_rows_gate6d (hK : 5 ≤ K)
     (faces : JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
-      (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr)
+      (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
         (S.slimExitAt3 B hT hεr A hK))
       (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
       (S.finalExitAtZ B hT hNb hcw hεr A Htail
-        (S.cut_M₃_eq_circleRegion B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw)))
-    (rims : JunctionRimFacts74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
+        (S.cut_M₃_eq_circleRegion B hT hεr A (S.zeroDomainExit hεr) hNb hcw)))
+    (rims : JunctionRimFacts (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
       ((S.stagesAtZ B hT hεr A).rows
-        (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr)
+        (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
           (S.slimExitAt3 B hT hεr A hK))
         (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
         (S.finalExitAtZ B hT hNb hcw hεr A Htail
-          (S.cut_M₃_eq_circleRegion B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw))))
-    (hdesc : ∀ e, CornerDescent74 faces.facts rims e)
-    (hrank : ∀ e, ∃ K : CornerRank74 faces.facts rims e, Nonempty (CornerDescended74 K)) :
+          (S.cut_M₃_eq_circleRegion B hT hεr A (S.zeroDomainExit hεr) hNb hcw))))
+    (hdesc : ∀ e, CornerDescent faces.facts rims e)
+    (hrank : ∀ e, ∃ K : CornerRank faces.facts rims e, Nonempty (CornerDescended K)) :
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
   S.closed_rows_gate4 B hT hNb hcw hεr A Htail (S.slimExitAt3 B hT hεr A hK)
-    (S.cut_M₃_eq_circleRegion B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw) faces rims
+    (S.cut_M₃_eq_circleRegion B hT hεr A (S.zeroDomainExit hεr) hNb hcw) faces rims
     hdesc hrank
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

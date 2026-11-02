@@ -3,7 +3,7 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Transition361
+import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
 
 open Set
 
@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-theorem plApproximationManifold_three_of_moise352 (h352 : Moise352.{u} 3) :
+theorem plApproximationManifold_three_of_moise352 (h352 : PLApproximationOfPolyhedralManifold.{u} 3) :
     PLApproximationManifold.{u} 3 := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ h φ hφ hpos
   have hh : Topology.IsEmbedding (univ.domRestrict (h : M₁ → M₂)) :=

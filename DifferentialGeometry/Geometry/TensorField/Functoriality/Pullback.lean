@@ -88,9 +88,9 @@ noncomputable def tensor02PullbackCLM {x y : M}
 theorem tensor02PullbackCLM_eval {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
     (A : Tensor0SSpace 2 I y) (v w : TangentSpace I x) :
-    eval02 (I := I) (M := M) (tensor02PullbackCLM (I := I) (M := M) e A) v w =
-      eval02 (I := I) (M := M) A (e v) (e w) := by
-  unfold tensor02PullbackCLM eval02
+    tensorBilinearEval (I := I) (M := M) (tensor02PullbackCLM (I := I) (M := M) e A) v w =
+      tensorBilinearEval (I := I) (M := M) A (e v) (e w) := by
+  unfold tensor02PullbackCLM tensorBilinearEval
   rw [tensor0SPullbackCLM_apply]
   change A (fun i : Fin 2 ↦ e (if i = 0 then v else w)) = _
   congr 1
@@ -101,8 +101,8 @@ theorem tensor02PullbackCLM_eval {x y : M}
 theorem tensor02PullbackCLM_quad {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
     (A : Tensor0SSpace 2 I y) (v : TangentSpace I x) :
-    quad02 (I := I) (M := M) (tensor02PullbackCLM (I := I) (M := M) e A) v =
-      quad02 (I := I) (M := M) A (e v) := by
+    tensorQuadraticForm (I := I) (M := M) (tensor02PullbackCLM (I := I) (M := M) e A) v =
+      tensorQuadraticForm (I := I) (M := M) A (e v) := by
   rw [← self, tensor02PullbackCLM_eval, self]
 
 noncomputable def tensor02PullbackCLE {x y : M}

@@ -272,7 +272,7 @@ theorem hsurvive_no
   subst hHs
   obtain rfl := eq_of_heq hts'
   obtain ⟨K₀, hK₀, hev⟩ :=
-    RetainedCoreHistory.crossingTracedHI_no hphi recordsF hHI
+    RetainedCoreHistory.isTracedRegion_of_scalar_bound_and_no_capWindowPoint hphi recordsF hHI
       hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hR1 hnot hT₀
       (A := A) (T := T) (Q := Qb) hA hT hQ1
   refine ⟨K₀, hK₀, ?_⟩
@@ -289,7 +289,7 @@ theorem hsurvive_no
         ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)).2.2⟩
   exact hn (ys n) (hys n) uu rfl (hcn uu rfl)
 
-theorem hsurvive_noJ10_sameSlab
+theorem isTracedRegion_of_sameSlabCeiling_and_no_capWindowPoint
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}

@@ -90,8 +90,8 @@ theorem traced_region_and_depth_extendable_of_center_scalar {K : ℕ → Retaine
         2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) < ((recordsK n j hj).static b).neck.scale)
     (hT₀K : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - T / R n)
     (ha₀ : ∀ n, 0 < a₀K n) (hT₀X : ∀ᶠ n in atTop, T₀K n ≤ (t n : ℝ) - (1 / 100 : ℝ) ^ 2)
-    (h3 : J10ResE3 K t y' qK T₀K recordsK) :
-    J10Blk K t y' (centerScalar K t y') := by
+    (h3 : pointwiseCapWindowAvoidanceResidual K t y' qK T₀K recordsK) :
+    depthExtensionBlock K t y' (centerScalar K t y') := by
   have hRcpos : ∀ n, 0 < centerScalar K t y' n := fun n =>
     lt_trans (half_pos (hRpos n)) (hcmpL n)
   have hRlim : Tendsto R atTop atTop :=
@@ -198,8 +198,8 @@ theorem driver_block_of_center_scalar {K : ℕ → RetainedCoreHistory.{u}}
     (t : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y' : ∀ n, ((K n).toHistory.stageAt (t n)).Carrier) {R : ℕ → ℝ}
     (hReq : ∀ n, R n = centerScalar K t y' n)
-    (h : J10Blk K t y' (centerScalar K t y')) :
-    J10Blk K t y' R := by
+    (h : depthExtensionBlock K t y' (centerScalar K t y')) :
+    depthExtensionBlock K t y' R := by
   have hfun : R = centerScalar K t y' := funext hReq
   rw [hfun]
   exact h

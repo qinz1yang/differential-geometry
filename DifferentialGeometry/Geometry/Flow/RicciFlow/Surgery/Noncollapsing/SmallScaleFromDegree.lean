@@ -47,7 +47,7 @@ private theorem ball_volume_of_spatialCanonicalWitness {κW ε C1 C2 : ℝ} (hκ
       StageFiniteDegreeBound P N → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κW * r ^ 3) ≤
-        riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r))
+        riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x r))
     (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ)
     (hsc : StageFiniteDegreeBound (H.toHistory.stageAt t) N)
     (hwit : ∃ W : SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
@@ -103,7 +103,7 @@ private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
       StageFiniteDegreeBound P N → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κW * r ^ 3) ≤
-        riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r))
+        riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x r))
     (hdegree : ∀ t : Icc (0 : ℝ) H.toHistory.horizon,
       StageFiniteDegreeBound (H.toHistory.stageAt t) N)
     (habove : H.NoncollapsedAboveBefore κ₁ r₀ ε t₀)
@@ -171,7 +171,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
   intro B ε C1 C2 C1s C2s τmin Ctime Cgrad phi κ₁ hB hε hε' hC1 hC2 hC1s hC2s hτ hphi hκ₁
   obtain ⟨cBG, hcBG, hBG⟩ := exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
   obtain ⟨κW, hκW, hW⟩ :=
-    canonicalBallConsumer_of_stage_degree.{u} ε C1s C2s N hN
+    exists_uniform_ball_volume_lower_of_canonicalWitness_stageDegreeBound.{u} ε C1s C2s N hN
   obtain ⟨κ₀, η, hκ₀, hη, hinit⟩ :=
     exists_initial_layer_noncollapsed_of_initialIdentification P₀ g₀
   obtain ⟨cT, hcT, -, hS0⟩ := exists_noncollapsedBefore_of_regularTimes.{u}

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroFaces
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelFace
 import DifferentialGeometry.Geometry.Fibration.StageChainZeroBlock
 import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
 
@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 theorem zero_base_function_smooth {κ : Type} [Fintype κ] (t : κ)
     (w : BlockSpace (fun _ : κ => ℝ²)) (hw : (w t).snd ≠ 0) :
@@ -96,9 +96,9 @@ theorem zero_face_original
 
 variable {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem Gaf02Chain.zero_face_saturated
+theorem StageChain.zero_face_saturated
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (st : Fin 3)
+      V vs ζ Λz} (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) (st : Fin 3)
     (k : P.zero.finite_centres.toFinset) {p q : X}
     (hpq : (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E q)) :
@@ -120,16 +120,16 @@ theorem Gaf02Chain.zero_face_saturated
         ((C.E q (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 ≤
           2 / 5 * (C.E q (.inr (.inr (.inr (.inl k))))).snd)) := by
   have hk : C.E p (.inr (.inr (.inr (.inl k)))) = C.E q (.inr (.inr (.inr (.inl k)))) := by
-    have := congrArg (fun z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) =>
+    have := congrArg (fun z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) =>
       z (.inr (.inr (.inr (.inl k))))) hpq
     simp only [gafStageQ_starProjection_zeroTag P st k] at this
     exact this
   rw [hk]
   exact ⟨rfl, Iff.rfl, Iff.rfl⟩
 
-theorem Gaf02Chain.zero_base_function
+theorem StageChain.zero_base_function
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (st : Fin 3)
+      V vs ζ Λz} (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) (st : Fin 3)
     (k : P.zero.finite_centres.toFinset) :
     (∀ p, (((gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p)
           (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
@@ -145,11 +145,11 @@ theorem Gaf02Chain.zero_base_function
   have hu : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
       (fun q => ((C.E q (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0) p :=
     (((EuclideanSpace.proj (0 : Fin 2)).comp (blockVectorCLM
-      (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inr (.inl k)))))).contDiff.comp_contMDiff hE).contMDiffAt
   have hv : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
       (fun q => (C.E q (.inr (.inr (.inr (.inl k))))).snd) p :=
-    ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    ((blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inr (.inl k))))).contDiff.comp_contMDiff hE).contMDiffAt
   exact (hu.div₀ hv hp).sub contMDiffAt_const
 
@@ -165,8 +165,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 theorem zero_face_inactive
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz oM} (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+      T V vs ζ Λz oM} (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (h0 : P.circle.centres = ∅) (h1 : P.edge.centres = ∅) (h2 : P.slim.centres = ∅)
     (k : P.zero.finite_centres.toFinset) :
     {p | 9 / 10 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius ≤
@@ -197,7 +197,7 @@ theorem zero_face_inactive
   obtain ⟨k0, k1, k2⟩ := C.empty_family_stage_id
   have hE : C.E = cgpGlobalMap P.toLocalChartFamily P.zero := by
     funext p
-    simp only [Gaf02Chain.E, Gaf02Chain.g₂, Gaf02Chain.g₁, Function.comp_apply, k0 h0, k1 h1,
+    simp only [StageChain.E, StageChain.g₂, StageChain.g₁, Function.comp_apply, k0 h0, k1 h1,
       k2 h2, id]
   have ha : (2 / 5 : ℝ) ∈ Icc (1 / 5 : ℝ) 2 := ⟨by norm_num, by norm_num⟩
   have hc := (Set.Finite.mem_toFinset _).mp k.2

@@ -583,7 +583,7 @@ theorem resStarNext_spec
       rw [show iteratedRmComp (I := I) frame (lfChr (I := I) S frame hframe)
             (lfBase (I := I) S frame) (k + 1) s y I0
           = nablaKRm04Field (I := I) S s (k + 1) y (frameTuple (I := I) frame y I0) from
-        iterRmLF_eq_nabla (I := I) S s frame hframe hu (k + 1) hy I0]
+        iteratedRmComp_eq_nablaKRm04Field_of_isLocalFrameOn (I := I) S s frame hframe hu (k + 1) hy I0]
       rfl
     have hderiv :=
       iteratedRmComp_hasDerivWithinAt (I := I) frame (lfChr (I := I) S frame hframe) chrDt
@@ -619,7 +619,7 @@ theorem resStarNext_spec
           rw [show iteratedRmComp (I := I) frame (lfChr (I := I) S frame hframe)
                 (lfBase (I := I) S frame) k s z m
               = nablaKRm04Field (I := I) S s k z (frameTuple (I := I) frame z m) from
-            iterRmLF_eq_nabla (I := I) S s frame hframe hu k hz m]
+            iteratedRmComp_eq_nablaKRm04Field_of_isLocalFrameOn (I := I) S s frame hframe hu k hz m]
           rfl
         have hd1 := iteratedRmComp_hasDerivWithinAt (I := I) frame
           (lfChr (I := I) S frame hframe) chrDt (lfBase (I := I) S frame) baseDt z
@@ -652,7 +652,7 @@ theorem resStarNext_spec
             = (fun m : Fin (4 + k) → Idx =>
                 nablaKRm04Field (I := I) S (t : Real) k y (fun q => frame (m q) y)) := by
           funext m
-          exact iterRmLF_eq_nabla (I := I) S (t : Real) frame hframe hu k hy m
+          exact iteratedRmComp_eq_nablaKRm04Field_of_isLocalFrameOn (I := I) S (t : Real) frame hframe hu k hy m
         rw [hiter]
         exact hgamma y hy I0
       have hExtEq : (fun z : M =>
@@ -851,7 +851,7 @@ open DifferentialGeometry.Dim3Reaction in
 omit [I.Boundaryless] in
 omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
-theorem resStarLFU
+theorem exists_residualStarSum_with_cost_of_localFrame
     [Module.Finite ℝ E]
     (S : SolutionOn (I := I) (M := M) D)
     (k : ℕ) (t : RealTimeInterval.RegularTime D)

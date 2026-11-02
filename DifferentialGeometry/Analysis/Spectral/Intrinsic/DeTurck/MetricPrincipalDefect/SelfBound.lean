@@ -281,7 +281,7 @@ theorem phiSelf_grid
   let ρA : Equiv.Perm (Fin 4) :=
     traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
   let ρB : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
+    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
   set A := (iteratedCovGrad (I := I) g 4 2 i
     (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
       (traceHessianCoeff (I := I) (M := M) g g) ρA)).toSection x with hA

@@ -42,7 +42,7 @@ theorem cuspFront_chain_eq (P : BoundaryCollar W g K A w₀ ε) {ι : Type*}
         (augmentedBoundaryCoord b (E x)).1 = 40 * (augmentedBoundaryCoord b (E x)).2} :=
   rfl
 
-theorem chain_BI_of_original (P : BoundaryCollar W g K A w₀ ε) {ι : Type*}
+theorem chainBoundary_coord_close_of_original (P : BoundaryCollar W g K A w₀ ε) {ι : Type*}
     (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²))
     (E : W.Carrier → BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) (b : Fin P.cusp.count)
     {εd : ℝ} {x : W.Carrier}
@@ -128,7 +128,7 @@ theorem cuspCore_subset_collar {u v : Fin P.cusp.count → W.Carrier → ℝ} {�
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd) :
     P.cuspCore b u v ⊆ (P.cusp.collar b).toFun '' {q : CuspHalfSpace | q.2.val 0 < 42} := by
   rintro x (hN | ⟨h9, hle⟩)
-  · obtain ⟨q, -, hqx, hqz⟩ := P.exists_height_lt_of_mem_cuspNbhd35 b hN
+  · obtain ⟨q, -, hqx, hqz⟩ := P.exists_height_lt_of_mem_cuspNeighborhood b hN
     exact ⟨q, by change q.2.val 0 < 42; linarith, hqx⟩
   · obtain ⟨-, hband, -, -⟩ := P.mem_collarBand_of_marker b (by linarith) (hBI x).2 h9
     have hlt := P.height_lt_of_marked b (by linarith) (hBI x).1 (hBI x).2 h9 hle
@@ -220,7 +220,7 @@ structure BoundaryCuspCoreSpec (u v : Fin P.cusp.count → W.Carrier → ℝ) {�
   disjoint_original_zero_balls : ∀ b j, Disjoint (P.cuspCore b u v) (Zb j)
   strict_marker_equivalence : ∀ b,
     P.cuspCore b u v =
-        P.cuspNbhd35 b ∪ {x | (9 / 10 : ℝ) < v b x ∧ u b x ≤ 40 * v b x} ∧
+        P.cuspNeighborhood b ∪ {x | (9 / 10 : ℝ) < v b x ∧ u b x ≤ 40 * v b x} ∧
       P.cuspFront b u v = {x | (9 / 10 : ℝ) < v b x ∧ u b x = 40 * v b x}
 
 theorem boundaryCuspCoreSpec (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 1000)

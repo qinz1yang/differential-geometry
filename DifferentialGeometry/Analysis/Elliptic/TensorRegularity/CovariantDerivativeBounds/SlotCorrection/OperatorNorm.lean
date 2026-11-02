@@ -38,7 +38,7 @@ lemma tensorSlotSubstCLM_apply_norm_le (n : ℕ) (b : M)
     change ((tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b).symm
           : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ →L[ℝ]
               Tensor0SSpace n I b).comp
-        ((tangentCompCLMLE (I := I) (M := M) n b Φ).comp
+        ((tangentSlotCompositionContinuousLinearMap (I := I) (M := M) n b Φ).comp
           ((tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b)
             : Tensor0SSpace n I b →L[ℝ]
               ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ)) x =
@@ -108,17 +108,17 @@ lemma tangentSlotCLM_prod_norm_le (n : ℕ) (b : M)
   · intro i _; exact norm_nonneg _
   · intro i _; exact tangentSlotCLM_factor_norm_le (I := I) n b k Φ i
 
-def tensorSlotSubstCLMRS (n : ℕ) (b : M)
+def tensorSlotSubstTensor (n : ℕ) (b : M)
     (Φ : Fin n → (TangentSpace I b →L[ℝ] TangentSpace I b)) :
     TensorRSSpace n n I b :=
   tensorSlotSubstCLM (I := I) n b Φ
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-@[simp] lemma tensorSlotSubstCLMRS_apply (n : ℕ) (b : M)
+@[simp] lemma tensorSlotSubstTensor_apply (n : ℕ) (b : M)
     (Φ : Fin n → (TangentSpace I b →L[ℝ] TangentSpace I b))
     (x : Tensor0SSpace n I b) :
     (show Tensor0SSpace n I b →L[ℝ] Tensor0SSpace n I b from
-      tensorSlotSubstCLMRS (I := I) n b Φ) x =
+      tensorSlotSubstTensor (I := I) n b Φ) x =
       tensorSlotSubstCLM (I := I) n b Φ x := rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
@@ -131,9 +131,9 @@ private lemma slotSubstCLM_factor_prod_nonneg (n : ℕ) {b : M}
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensorSlotSubstCLM_opNorm_le (n : ℕ) (b : M)
     (Φ : Fin n → (TangentSpace I b →L[ℝ] TangentSpace I b)) :
-    ‖tensorSlotSubstCLMRS (I := I) n b Φ‖ ≤ ∏ i : Fin n, ‖Φ i‖ := by
+    ‖tensorSlotSubstTensor (I := I) n b Φ‖ ≤ ∏ i : Fin n, ‖Φ i‖ := by
   refine tensorRSSpace_opNorm_le_bound (𝕜 := ℝ) (E := E) (I := I) (M := M)
-    (tensorSlotSubstCLMRS (I := I) n b Φ)
+    (tensorSlotSubstTensor (I := I) n b Φ)
     (slotSubstCLM_factor_prod_nonneg (I := I) (M := M) n Φ) ?_
   intro x
   exact tensorSlotSubstCLM_apply_norm_le (I := I) n b Φ x
@@ -141,7 +141,7 @@ theorem tensorSlotSubstCLM_opNorm_le (n : ℕ) (b : M)
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensorSlotSubstCLM_tangentSlotCLM_opNorm_le (n : ℕ) (b : M)
     (k : Fin n) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) :
-    ‖tensorSlotSubstCLMRS (I := I) n b
+    ‖tensorSlotSubstTensor (I := I) n b
         (tangentSlotCLM (I := I) n k Φ)‖ ≤ (max ‖Φ‖ 1) ^ n :=
   (tensorSlotSubstCLM_opNorm_le (I := I) n b
       (tangentSlotCLM (I := I) n k Φ)).trans
@@ -151,7 +151,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensorSlotSubstCLM_inputSlotChartCLM_opNorm_le (r : ℕ)
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Π b' : M, TangentSpace I b') (b : M) (k : Fin r) :
-    ‖tensorSlotSubstCLMRS (I := I) r b
+    ‖tensorSlotSubstTensor (I := I) r b
         (tangentSlotCLM (I := I) r k
           (chartLeviCivitaParallelCLM (I := I) g α b X))‖ ≤
       (max ‖chartLeviCivitaParallelCLM (I := I) g α b X‖ 1) ^ r :=

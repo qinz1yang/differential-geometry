@@ -132,7 +132,7 @@ theorem hflow {P : OrientedThreeStage.{u}} {g : P.Metric}
                     ENNReal.ofReal (2 * δ + L i' / 8)) := by
   intro L hL
   choose K α Ω hconj using hpatch
-  have hOLD := fun i' : Fin old => OLD_of_drift F (Hold i') (K i') (sold i') (hconj i').1 (mold i') (α i') (Ω i')
+  have hOLD := fun i' : Fin old => near_isometry_at_earlier_time_of_drift F (Hold i') (K i') (sold i') (hconj i').1 (mold i') (α i') (Ω i')
     (hconj i').2.1 (hconj i').2.2.2.1 (hconj i').2.2.2.2.1 (hconj i').2.2.2.2.2.1 (hconj i').2.2.2.2.2.2.1
     (hconj i').2.2.2.2.2.2.2.1 (Rold i')
     (hdrift i' (hconj i').1 (K i') (α i') (Ω i') (hconj i').2) (L i') (hL i')

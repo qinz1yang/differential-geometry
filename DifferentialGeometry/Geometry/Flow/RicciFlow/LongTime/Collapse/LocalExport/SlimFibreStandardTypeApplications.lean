@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardTypeApplications
 
@@ -43,7 +43,7 @@ theorem fibre_standard_type (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j)
         Topology.IsEmbedding ι ∧ (∀ y, Injective (mfderiv 𝓘S 𝓘(ℝ, E3) ι y)) ∧
         range ι = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ c.coord x = a} := by
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
-  let P := c.packet
+  let P := c.zeroLevelChart
   let PM := c.model
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
@@ -85,8 +85,8 @@ variable {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem ChartPacketsWithZeroSublevelTypes.slim_fibre_standard_type
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem LocalChartFamilyWithZeroSublevelTypes.slim_fibre_standard_type
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hK : 5 ≤ K) (hΔ : 1 ≤ Δ) {j : X} (hj : j ∈ P.slim.centres) :
     ∃ (F : Type) (_ : TopologicalSpace F) (_ : ChartedSpace (Fin (Module.finrank ℝ E3 -
         Module.finrank ℝ ℝ) → ℝ) F),
@@ -97,8 +97,8 @@ theorem ChartPacketsWithZeroSublevelTypes.slim_fibre_standard_type
         range ι = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ (P.slim.centre j hj).coord x = a} :=
   (P.slim.centre j hj).fibre_standard_type hK hΔ oM
 
-theorem ChartPacketsWithZeroSublevelTypes.slim_level_standard_embedding
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem LocalChartFamilyWithZeroSublevelTypes.slim_level_standard_embedding
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hK : 5 ≤ K) (hΔ : 1 ≤ Δ) {j : X} (hj : j ∈ P.slim.centres) :
     (∀ a : ℝ, |a| < 905 * 10 ^ 3 * Δ → ∃ f : ClosureSphere.{0} → X,
       IsSmoothEmbedding (𝓡 2) 𝓘(ℝ, E3) ∞ f ∧

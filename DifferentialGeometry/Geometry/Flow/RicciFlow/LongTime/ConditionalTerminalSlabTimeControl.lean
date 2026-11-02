@@ -22,7 +22,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
+theorem ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
     : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
@@ -386,7 +386,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2 {eps C1' C2' : ℝ} {Ctim
         hτv' hτ1') τ le_rfl hτv hτ1 hτ2 z ⟨hz, hg⟩
   · intro x hx v' hv' hBv' hRx hg
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (K n).deriv_of_hgood_final_P6SD hfL (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (K n).abs_deriv_within_scalar_le_of_good_terminal_slab hfL (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hg hv'.2.le hv'.1) hRx.le
   · intro i first hf z hz Btr v' hv' hBv' hg hRx
@@ -610,12 +610,12 @@ theorem ObservedHistory.hbcadC_of_guarded2
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hT₀ hrX hsmall hclock
     aP haP hpin hRa T₀X hT₀X hOldX hdfin
-  have hUVCF := Topology.ObservedHistory.hUVCF_of_selection_Cg_guarded2 (Ctime' := Ctime') (Cg := Cg)
+  have hUVCF := Topology.ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selection (Ctime' := Ctime') (Cg := Cg)
       hC2
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF
     hCg hRn1 hrX hsmall hclock aP haP hpin hRa hcanK hacc hrad hord hscaleK hslabK hderF hT₀ T₀X
     hT₀X hOldX hdfin
-  exact Topology.ObservedHistory.hbcadC_lateHI_of_slice_data_cond_localG hεle hκ hphi hCg hG
+  exact Topology.ObservedHistory.boundedCurvatureAtDistance_of_lateHamiltonIvey_sliceData_finalSlab hεle hκ hphi hCg hG
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
     hRn1 hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
 end DifferentialGeometry.RicciFlow.Surgery.Topology

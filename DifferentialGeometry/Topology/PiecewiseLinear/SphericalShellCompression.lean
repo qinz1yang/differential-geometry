@@ -62,7 +62,7 @@ theorem IsSphericalShell.exists_compression_of_essential_disk
 
 open Classical in
 theorem IsSphericalShell.exists_separating_component_bettiOne_lt_of_loop_theorem
-    (h252 : Moise252) {X B₀ B₁ : Set (EuclideanSpace ℝ (Fin 3))}
+    (h252 : OrientableLoopTheorem) {X B₀ B₁ : Set (EuclideanSpace ℝ (Fin 3))}
     (hX : IsSphericalShell X B₀ B₁)
     (S : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite S.faces]
     (hS : IsCombinatorialManifold 2 S) (hconn : IsConnected S.space)
@@ -83,7 +83,7 @@ theorem IsSphericalShell.exists_separating_component_bettiOne_lt_of_loop_theorem
       isOpen_interior hDX
   exact ⟨P, hPfin, hP, hPc, hPo, hPt, hPX, hPsep, hβ⟩
 
-theorem moise304_of_moise252 (h252 : Moise252) : Moise304 := by
+theorem moise304_of_moise252 (h252 : OrientableLoopTheorem) : SphericalShellContainsSeparatingPLSphere := by
   intro X B₀ B₁ hX
   obtain ⟨S, hSfin, hS, hSc, _, _, hSX, hsep, hmin⟩ :=
     hX.exists_connected_separating_surface_bettiOne_min

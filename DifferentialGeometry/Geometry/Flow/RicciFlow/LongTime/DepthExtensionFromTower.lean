@@ -19,7 +19,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem exists_subseq_forall_depthExtendable_of_hPN_full
+theorem exists_subseq_forall_depthExtendable_of_tower
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
     (K : ℕ → RetainedCoreHistory.{u})
@@ -157,7 +157,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_full
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ((∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T) := by
   subst hKF
-  exact exists_subseq_forall_depthExtendable_of_hPN_anyPos _ Hs ts ys R hR hRlim hsurvive
+  exact exists_subseq_forall_depthExtendable_of_anyTime _ Hs ts ys R hR hRlim hsurvive
     hanchor0 hextend hr₀ hw hseed hκ ρnc hradii hkappaC hPhi hpinch hε hεX hεN hbcadC Tn aSeed haT
     hsT has p seedTrace L hL hgood hwin hKh r hhalf htime hsmall hclock hRr le_rfl
     (Filter.Eventually.of_forall fun n => hpin_rescaled_of_records F records ind c hc n) q T₀

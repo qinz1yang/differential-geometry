@@ -168,12 +168,12 @@ theorem fourTrAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {�
         (n : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + n) x
             ((iteratedCovGrad (I := I) g₀ 4 2 n
-              (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤
+              (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)).toSection x) ≤
           Kft n * Combinatorics.antidiagonalTupleGridWindow
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + 1) := by
   classical
   obtain ⟨C, hC_nn, hC⟩ :=
-    riemannianFiberNormSq_iteratedCovGrad_ricciCometricFourTraceCastG0_diagonalProductGrid_le
+    ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGridSum
       (I := I) (M := M) g₀ hδ₀
   refine ⟨C, hC_nn, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ n x
@@ -244,7 +244,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_antidiagon
   have hΦw : ∀ (i' : ℕ) (y : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i') y
           ((iteratedCovGrad (I := I) g₀ 4 2 i'
-            (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)).toSection y) ≤
+            (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)).toSection y) ≤
         Kft i' * Combinatorics.antidiagonalTupleGridWindow
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (i' + 0 + 1) := by
     intro i' y
@@ -264,7 +264,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_antidiagon
     rw [hidx]
     exact h
   have hfold := operatorFieldComposition_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ (p := 3) (a := 4) (b := 2) 0 1
-    (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
+    (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)
     (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁) P
     hKft_nn hKker_nn hΦw hWw n x
   rw [linearizedRicciConnectionDifferenceOrder1CoeffField_eq_ccOperatorFieldComp (I := I) (M := M) g₀ g₁]
@@ -605,7 +605,7 @@ private lemma l1FourGroupBound {α : Type*} [Add α]
   have h := hadd (A + B + C) D
   linarith only [h, hABC, hD]
 
-theorem lieA1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannianMetric I M)
+theorem deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow_of_backgroundMetric (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} :
     ∃ Kl : ℕ → ℝ, (∀ n, 0 ≤ Kl n) ∧
@@ -794,7 +794,7 @@ theorem lieA1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannian
   rw [hbW_def]
   exact le_of_eq (by ring)
 
-theorem lieA1AntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M)
+theorem deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ₀ : ℝ} :
     ∃ Kl : ℕ → ℝ, (∀ n, 0 ≤ Kl n) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -810,7 +810,7 @@ theorem lieA1AntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M)
               (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀ g₁ g₀)).toSection x) ≤
           Kl n * Combinatorics.antidiagonalTupleGridWindow
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + 2) :=
-  lieA1AntidiagonalTupleGridWindowBackground (I := I) (M := M) g₀ g₀ hδ₀
+  deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow_of_backgroundMetric (I := I) (M := M) g₀ g₀ hδ₀
 
 theorem low1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
@@ -832,7 +832,7 @@ theorem low1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannianM
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + 2) := by
   classical
   obtain ⟨Kr, hKr_nn, hr⟩ := exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ hδ₀
-  obtain ⟨Kl, hKl_nn, hl⟩ := lieA1AntidiagonalTupleGridWindowBackground (I := I) (M := M) g₀ g_bg hδ₀
+  obtain ⟨Kl, hKl_nn, hl⟩ := deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow_of_backgroundMetric (I := I) (M := M) g₀ g_bg hδ₀
   refine ⟨fun n => 8 * Kr n + 2 * Kl n,
     fun n => by have := hKr_nn n; have := hKl_nn n; linarith, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hsup n x

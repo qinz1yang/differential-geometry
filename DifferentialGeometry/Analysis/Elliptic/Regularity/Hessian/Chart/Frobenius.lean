@@ -776,13 +776,13 @@ theorem chartFrobeniusInvariance_holds
 
 omit [CompactSpace M] in
 omit [SigmaCompactSpace M] in
-theorem chartFrobeniusSqHSBridge_holds
+theorem chartFrobeniusSqGradVectorBridge_of_contMDiff
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) {x : M}
     (hx : x ∈ (chartAt H α).source) :
     chartFrobeniusSqGradVectorBridge (I := I) (M := M) g α f x := by
   classical
-  rw [chartFrobeniusSqHSBridge_def]
+  rw [chartFrobeniusSqGradVectorBridge_iff]
   have h_inv := chartFrobeniusInvariance_holds (I := I) g α hf hx
   rw [chartFrobeniusInvariance_def] at h_inv
   rw [h_inv]
@@ -811,14 +811,14 @@ theorem smoothTensorPairingChart_eq_hessPairingChart_pullback
       (fun z : M => (φ : M → ℝ) z + v.toFun z) x_y := by
     have hf_add : ContMDiff I 𝓘(ℝ) ∞ (fun z : M => (φ : M → ℝ) z + v.toFun z) :=
       φ.contMDiff.add v.smooth
-    exact chartFrobeniusSqHSBridge_holds (I := I) g α hf_add hx_y_chart
+    exact chartFrobeniusSqGradVectorBridge_of_contMDiff (I := I) g α hf_add hx_y_chart
   have h_HS_sub : chartFrobeniusSqGradVectorBridge (I := I) (M := M) g α
       (fun z : M => (φ : M → ℝ) z - v.toFun z) x_y := by
     have hf_sub : ContMDiff I 𝓘(ℝ) ∞ (fun z : M => (φ : M → ℝ) z - v.toFun z) :=
       φ.contMDiff.sub v.smooth
-    exact chartFrobeniusSqHSBridge_holds (I := I) g α hf_sub hx_y_chart
+    exact chartFrobeniusSqGradVectorBridge_of_contMDiff (I := I) g α hf_sub hx_y_chart
   have h_swap_aux := chartHessian_contraction_comm (I := I) g α (φ : M → ℝ) v.toFun x_y
-  exact smoothTensorPairingChart_eq_hessPairingChart_of_HSBridge
+  exact smoothTensorPairingChart_eq_hessPairingChart_of_gradVectorBridge
     (I := I) (M := M) g α φ v hy h_HS_add h_HS_sub h_swap_aux
 
 end HessianChartAlphaFrobenius

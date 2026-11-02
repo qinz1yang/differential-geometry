@@ -60,7 +60,7 @@ theorem exists_slimCentre_with_formula_threshold_vs {Δ σs vs : ℝ} (hΔ1 : 1 
             ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ j) (hρpos j)) j R,
               curvatureDerivativeNorm (normalizedCenterMetric g (ρ j) (hρpos j)) k y ≤ 𝒜 R) →
         ∃ S : SlimCentre X g hmetric ρ hρpos β₁ Δ σs K j,
-          (let P := S.packet
+          (let P := S.zeroLevelChart
           letI := S.instZ
           let hMc : CompleteSpace X := complete_of_compact
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))

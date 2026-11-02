@@ -20,9 +20,9 @@ attribute [local instance] RealizedFiniteHorn.metricSpace RealizedFiniteHorn.cha
   RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem hornRadialPosition_of_hornRadialOuterPosition {g : SmoothRiemannianMetric I3 W}
+theorem hornRadialPosition_of_hornRadialOuterPosition {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -32,7 +32,7 @@ theorem hornRadialPosition_of_hornRadialOuterPosition {g : SmoothRiemannianMetri
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mpr houter
 
 theorem hornRadialOuterPosition_of_hornRadialExitPositionAtEndChart
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -43,7 +43,7 @@ theorem hornRadialOuterPosition_of_hornRadialExitPositionAtEndChart
     (hornRadialPosition_of_hornRadialExitPositionAtEndChart g H ray d hd hzero hlarge hexit)
 
 theorem hornRadialOuterPosition_of_endChartTipSideDiameterBound
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -52,7 +52,7 @@ theorem hornRadialOuterPosition_of_endChartTipSideDiameterBound
   hornRadialOuterPosition_of_hornRadialExitPositionAtEndChart H ray d hd hzero hlarge
     (hornRadialExitPositionAtEndChart_of_endChartTipSideDiameterBound g H ray d hd hlarge hdiam)
 
-theorem hornRadialOuterPosition_of_neckEndScaleWindow {g : SmoothRiemannianMetric I3 W}
+theorem hornRadialOuterPosition_of_neckEndScaleWindow {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -62,7 +62,7 @@ theorem hornRadialOuterPosition_of_neckEndScaleWindow {g : SmoothRiemannianMetri
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mp
     (hornRadialPosition_of_neckEndScaleWindow g H ray d hd hzero hlarge hscale)
 
-theorem hornRadialOuterPosition_of_neckEndScale {g : SmoothRiemannianMetric I3 W}
+theorem hornRadialOuterPosition_of_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -73,7 +73,7 @@ theorem hornRadialOuterPosition_of_neckEndScale {g : SmoothRiemannianMetric I3 W
     (neckEndScaleWindow_of_neckEndScale g H ray d hscale)
 
 theorem nonempty_hornBarriers_of_hornRadialExitPositionAtEndChart
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -83,7 +83,7 @@ theorem nonempty_hornBarriers_of_hornRadialExitPositionAtEndChart
     (hornRadialPosition_of_hornRadialExitPositionAtEndChart g H ray d hd hzero hlarge hexit)
 
 theorem nonempty_hornBarriers_of_endChartTipSideDiameterBound
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)

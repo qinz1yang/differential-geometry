@@ -53,20 +53,20 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem continuous_native (st : Fin 3) : Continuous (C.toChain.nativeStageMap st) :=
   ((actualSlots S).stageProj st).continuous.comp (C.stage_smooth st.succ).continuous
 
 theorem exists_active_of_source (st : Fin 3) {p : W.Carrier}
     (hp : p ∈ C.baseSource st) :
-    ∃ O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
+    ∃ O : CloudManifold (gafStageDim st) Kj (Ξ st) (cw st)
       ((actualSlots S).stageCloud st) ((actualSlots S).stageCloudEnlarged st)
       (DP.stageRadius st (Sg st)) (DP.stagePlane st), C.toChain.slot st = .active O := by
   obtain ⟨-, hΔ, -⟩ := C.std
@@ -106,7 +106,7 @@ theorem circle_norm_kappa_lt (j : S.CircleIdx) {p : W.Carrier}
   have hζ : 0 < S.markerCutoffW (Sum.inl j) p := C.marker_pos (Sum.inl j) hp'.1
   have herr := C.err_le (Sum.inl j) hζ
   have hv1 : ‖(S.circleMarker j :
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   have h := norm_kappa_lt_four_of_piece (S.rho_pos j.1) zero_le_one hv1 herr
     (S.circleBlock_boundaryOriginalMap j p).2 (S.circleCutoffW_mem_Icc j p).2 hp'
@@ -115,7 +115,7 @@ theorem circle_norm_kappa_lt (j : S.CircleIdx) {p : W.Carrier}
 
 theorem circle_native_const (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10)
-    (O : Cfs15StageOutput (gafStageDim 0) Kj (Ξ 0) (cw 0)
+    (O : CloudManifold (gafStageDim 0) Kj (Ξ 0) (cw 0)
       ((actualSlots S).stageCloud 0) ((actualSlots S).stageCloudEnlarged 0)
       (DP.stageRadius 0 (Sg 0)) (DP.stagePlane 0))
     (hO : C.toChain.slot 0 = .active O) (j : S.CircleIdx) {a : ℝ²} (ha : ‖a‖ < 4) :
@@ -126,7 +126,7 @@ theorem circle_native_const (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
   have hh : ContinuousOn (fun q : W.pieceInterior ⊤ => C.toChain.nativeStageMap 0 q.val)
       {q | q ∈ S.circleY j ∧ S.circleKappa j (C.toChain.stageMap 0 q.val) = a} :=
     ((C.continuous_native 0).comp continuous_subtype_val).continuousOn
-  refine eqOn_of_isPreconnected_of_locInjOn hL hh (Zs := O.Z) ?_ (S.circleKappa j)
+  refine eqOn_of_isPreconnected_of_locInjOn hL hh (Zs := O.zeroSet) ?_ (S.circleKappa j)
     (c := a) ?_ ?_
   · rintro q ⟨hq, -⟩
     exact C.toChain.native_scope 0 O hO q.val
@@ -141,7 +141,7 @@ theorem circle_native_const (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
 
 theorem circle_fibre_eq_level (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx)
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hy : y ∈ C.baseSet 0)
     (hyj : y ∈ ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1) :
     {x : W.pieceInterior ⊤ | x.val ∈ C.baseSource 0 ∧ C.toChain.stageMap 0 x.val = y} =
@@ -180,7 +180,7 @@ theorem circle_fibre_eq_level (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000
 
 theorem isConnected_circle_fibre (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx)
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hy : y ∈ C.baseSet 0)
     (hyj : y ∈ ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1) :
     IsConnected {x : W.pieceInterior ⊤ | x.val ∈ C.baseSource 0 ∧
@@ -226,6 +226,6 @@ theorem circle_later_isEmbedding (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000
     rw [hq, hq'] at h
     exact h
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

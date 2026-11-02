@@ -35,7 +35,7 @@ theorem j6_of_j6c_j7 {n : ℕ} {Cb a Q S : ℝ} (hCb : Cb ≤ 1 / ((n : ℝ) + 1
   · rw [max_eq_left hQa]
     exact h6
 
-theorem hgapJ8_noJ10_of_supplyBand6 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalCutoffEightfoldGapWithParameters_of_supply_band_and_scale_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -71,7 +71,7 @@ theorem hgapJ8_noJ10_of_supplyBand6 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJ8 (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
+    (hT₀ : ∀ n, fineLateThreshold (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
       (fun n => ζ Ctime₀ n) (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) a₀ records hP5L hδq
       hanti n ≤ T₀ n)
     {θ : ℝ} (hpc : SurgeryParamCompat q θ)
@@ -416,7 +416,7 @@ theorem hgapJ8_noJ10_of_supplyBand6 {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w)) :
-    hgapJ8_no F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+    canonicalCutoffEightfoldGapWithCutoffConstants F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime
       Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
@@ -429,7 +429,7 @@ theorem hgapJ8_noJ10_of_supplyBand6 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun _ => 0) hP5L hδq hanti
   have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    rw [lateThrJ8, dite_eq_left hpos] at h
+    rw [fineLateThreshold, dite_eq_left hpos] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
@@ -341,7 +341,7 @@ theorem volume_lower_bound_of_rescaled_history {Ho : ℕ → RetainedCoreHistory
     (σ : ∀ n, Icc (0 : ℝ) ((Ho n).rescale (c n) (hc n)).toHistory.horizon)
     (y : ∀ n, (((Ho n).rescale (c n) (hc n)).toHistory.stageAt (σ n)).Carrier)
     (R : ℕ → ℝ) (hRpos : ∀ n, 0 < R n)
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data (fun n => (Ho n).toHistory)
+    (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses (fun n => (Ho n).toHistory)
       (fun n => (Ho n).unscaleTime (hc n) (σ n))
       (fun n => (Ho n).uncastRescale (hc n) (σ n) (y n)) (fun n => R n / c n)
       (fun n => div_pos (hRpos n) (hc n))) :

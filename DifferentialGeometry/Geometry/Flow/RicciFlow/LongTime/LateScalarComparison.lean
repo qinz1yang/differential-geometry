@@ -21,7 +21,7 @@ universe u
 theorem coe_max_one (C : ℝ≥0) : ((max C 1 : ℝ≥0) : ℝ) = max (C : ℝ) 1 := by
   rw [NNReal.coe_max, NNReal.coe_one]
 
-theorem hWBlocStar_of_shortSLT_guarded :
+theorem local_scalar_comparison_on_terminal_slab :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -209,7 +209,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_sta
         (G n).flow.scalar (t n) z ≤ Q * ((G n).flow.scalar (t n) (y n)) := by
   intro A hA
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, _, _, _, hζ₀, _, hmain⟩ :=
-    hWBlocStar_of_shortSLT_guarded ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ₀ hθ₀
+    local_scalar_comparison_on_terminal_slab ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ₀ hθ₀
   refine ⟨Q, hQ, ?_⟩
   filter_upwards [hradius.eventually_ge_atTop Rrad, haccuracy ζ₀ hζ₀, hR.eventually_ge_atTop Λ,
     hRt.eventually_ge_atTop Λ, hρ.eventually_ge_atTop Λ, hD.eventually_ge_atTop Dcap, hT₀ Bw,

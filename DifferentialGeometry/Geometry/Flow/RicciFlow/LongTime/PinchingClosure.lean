@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabSelectionContradiction
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Pinch
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 
 set_option autoImplicit false
 
@@ -21,9 +21,9 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem exists_tracedPinching_of_pre841 {H : ℕ → ObservedHistory.{u}}
+theorem exists_tracedPinching_of_noncollapsedCanonicalHypotheses {H : ℕ → ObservedHistory.{u}}
     {t : ∀ n, Icc (0 : ℝ) (H n).horizon} {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ}
-    {hR : ∀ n, 0 < R n} (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data H t y R hR) :
+    {hR : ∀ n, 0 < R n} (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses H t y R hR) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
       ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
@@ -86,7 +86,7 @@ theorem false_of_selection_eventSlab_main :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
@@ -167,7 +167,7 @@ theorem false_of_selection_eventSlab_main :
   intro P₀ g₀ Ctime phi hphi K j t hjt htj D θcap qcan p₀ p δb ρb records yG hinit hrec hqcan hpar
     hscale hθcap hpinch hslab hderG hqR hnot hRt Kh hKh σ y R hσ hyG hRn r₀ hr₀ hRpos d hctrl Tn
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice hsel
-  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841 d
+  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_noncollapsedCanonicalHypotheses d
   exact hB' hC1 hC2 hCt hphi hjt htj hinit hrec hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot
     hRt Kh hKh σ y R hσ hyG hRn hr₀ hRpos d hctrl hPhi hpinchK Tn aSeed haT hsT has pT seedTrace L
     hL hgood hwin hdist hslice hsel

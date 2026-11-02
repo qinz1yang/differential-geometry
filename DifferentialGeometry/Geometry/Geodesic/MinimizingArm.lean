@@ -48,28 +48,28 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_minimizingArm_of_complete
-    (g : SmoothRiemannianMetric I3 M) (hcomplete : RiemannianMetricComplete g)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (hcomplete : RiemannianMetricComplete g)
     (x y : M) (hxy : x ≠ y) :
     ∃ a : MinimizingArm g x, a.length = metricDistance g x y ∧ a.point a.length = y := by
-  let : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I3 M
+  let : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace ThreeSpaceModel M
   let : T3Space M := inferInstance
-  let : RiemannianBundle (fun x : M => TangentSpace I3 x) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace I3 x) :=
+  let : RiemannianBundle (fun x : M => TangentSpace ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I3 M
+  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel M
   let : CompleteSpace M := hcomplete.complete
-  let : MetricSpace M := riemMetricSpace (I := I3) (M := M)
-  have hEnorm : IsMetricNorm (I := I3) g :=
+  let : MetricSpace M := riemMetricSpace (I := ThreeSpaceModel) (M := M)
+  have hEnorm : IsMetricNorm (I := ThreeSpaceModel) g :=
     fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
   have hd (p q : M) : metricDistance g p q = dist p q := by
     rw [metricDistance, riemannianEDistOf_eq_riemannianEDist g hEnorm,
-      ← riemMetric_dist_eq (I := I3)]
+      ← riemMetric_dist_eq (I := ThreeSpaceModel)]
   obtain ⟨γ, hγ, hstart, hend, _, _⟩ :=
     exists_unitSpeed_minimizing_riemannian_geodesic g hEnorm x y hxy
   refine ⟨{ length := dist x y

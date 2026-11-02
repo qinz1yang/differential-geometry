@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeAffineComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparisonRV
+import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparison
 
 set_option autoImplicit false
 
@@ -53,7 +53,7 @@ theorem SlimCentreOn.abs_deriv_le {β₁ : ℝ} {i j : X}
         field_simp
 
 theorem slim_edge_saturation_of_meeting_ball
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {E a : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hβL : β 1 ≤ 1 / (1000 * (1000000 * Δ))) (hσs0 : 0 < σs) (hσs12 : σs ≤ 1 / 12)
     {i j : X} (hi : i ∈ L.edgeB.centres) (hjc : j ∈ L.slim.centres)
@@ -256,7 +256,7 @@ theorem slim_edge_saturation_of_meeting_ball
   exact ⟨hx6, hσc0, div_nonneg he0 h200.le, v, hv, hsj', hsi⟩
 
 theorem slim_edge_derivative_close_of_meeting_ball
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {θ E a : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hβθ : β 1 ≤ θ ^ 2 / 10 ^ 8)
     (hβL : β 1 ≤ 1 / (1000 * (1000000 * Δ))) (hE : E ≤ θ ^ 2 / 10 ^ 8)
@@ -325,7 +325,7 @@ theorem slim_block_derivative_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (h
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂),
+        (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → σc ≤ θ ^ 2 / 10 ^ 8 →
         0 < σs → σs ≤ θ ^ 2 / 10 ^ 8 → ∀ i ∈ L.edgeB.centres, ∀ j (hj : j ∈ L.slim.centres),
@@ -360,7 +360,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 theorem slim_centre_meeting_ball_scale_and_subset
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {i j : X}
     (hjc : j ∈ L.slim.centres)
     (hj : (tsupport (L.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty) :
@@ -387,7 +387,7 @@ theorem slim_centre_meeting_ball_scale_and_subset
   exact mul_le_mul_of_nonneg_right (by linarith only [hΔ0]) hrj.le
 
 theorem slim_edge_value_close_of_meeting_ball
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {θ E a : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hE : E ≤ θ ^ 2 / 10 ^ 8) (hμ : μ * Δ < θ / 100)
     (hvs : vs < θ / 100) {i j : X} (hi : i ∈ P.edgeB.centres) (hjc : j ∈ P.slim.centres)
@@ -399,7 +399,7 @@ theorem slim_edge_value_close_of_meeting_ball
       |ρ j / ρ i * (P.slim.centre j hjc).coord x -
         (a * P.edgeB.coord i x + ρ j / ρ i * slimRaw P.slim j i)| < θ := by
   intro x hx
-  obtain ⟨hs2, hsub⟩ := slim_centre_meeting_ball_scale_and_subset P.toLocalPacketsOnB hΔ hΛ hLΛ hjc hj
+  obtain ⟨hs2, hsub⟩ := slim_centre_meeting_ball_scale_and_subset P.toLocalChartFamilyWithEdgeFamilyOn hΔ hΛ hLΛ hjc hj
   have hri := hρ i
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hxi : dist x i < 20 * Δ * ρ i := hx
@@ -422,11 +422,11 @@ theorem exists_signed_edge_slim_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) 
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → σc ≤ θ ^ 2 / 10 ^ 8 →
         μ * Δ < θ / 100 → 0 < σs → σs ≤ θ ^ 2 / 10 ^ 8 → vs < θ / 100 → ∀ i ∈ P.edgeB.centres,
-          (∀ j ∈ edgeComparisonList P.toLocalPacketsOnB i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+          (∀ j ∈ edgeComparisonList P.toLocalChartFamilyWithEdgeFamilyOn i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (20 * Δ * ρ i),
               |ρ j / ρ i * P.edgeB.coord j x -
                   (a * P.edgeB.coord i x + ρ j / ρ i * edgeGraphCoordinate P.edgeB j i)| < θ ∧
@@ -449,16 +449,16 @@ theorem exists_signed_edge_slim_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) 
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hb hs
     hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs i hi
   obtain ⟨he, hsl⟩ := h3 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂
-    P.toLocalPacketsOnB (hb.trans (min_le_left _ _)) hs (hβ1.trans (min_le_left _ _)) hLmax hΛ
+    P.toLocalChartFamilyWithEdgeFamilyOn (hb.trans (min_le_left _ _)) hs (hβ1.trans (min_le_left _ _)) hLmax hΛ
     hLΛ hμ hτ i hi
   refine ⟨fun j hj => ?_, fun j hj hmeet => ?_⟩
   · obtain ⟨a, ha, hER⟩ := he j hj
-    exact ⟨a, ha, edge_affine_comparison_pair P.toLocalPacketsOnB hΔ hθ hθ1 hΛ hLΛ hμ hτ
+    exact ⟨a, ha, edge_affine_comparison_pair P.toLocalChartFamilyWithEdgeFamilyOn hΔ hθ hθ1 hΛ hLΛ hμ hτ
       (hb.trans ((min_le_right _ _).trans (min_le_left _ _)))
       (hb.trans ((min_le_right _ _).trans (min_le_right _ _))) le_rfl hσc hμΔ hi hj ha hER⟩
   · obtain ⟨a, ha, hER⟩ := hsl j ⟨hj, hmeet⟩
     have hval := slim_edge_value_close_of_meeting_ball P hΔ hθ hθ1 hΛ hLΛ le_rfl hμΔ hvs hi hj hmeet ha hER
-    have hder := slim_edge_derivative_close_of_meeting_ball P.toLocalPacketsOnB hΔ hθ hθ1 hΛ hLΛ
+    have hder := slim_edge_derivative_close_of_meeting_ball P.toLocalChartFamilyWithEdgeFamilyOn hΔ hθ hθ1 hΛ hLΛ
       (hβ1.trans ((min_le_right _ _).trans (min_le_left _ _)))
       (hβ1.trans ((min_le_right _ _).trans (min_le_right _ _))) le_rfl hσc hσs0 hσs hi hj hmeet
       ha hER
@@ -474,7 +474,7 @@ theorem slim_edge_value_derivative_close_at_centre {Δ β₂ θ : ℝ} (hΔ : 1 
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → σc ≤ θ ^ 2 / 10 ^ 8 →
         μ * Δ < θ / 100 → 0 < σs → σs ≤ θ ^ 2 / 10 ^ 8 → vs < θ / 100 → ∀ i ∈ P.edgeB.centres,

@@ -263,7 +263,7 @@ lemma riemannLoweredBackgroundDifference_unitModel_apply
 
 namespace CurvatureCoefficientDifferenceJetTower
 
-instance tensor0SModelNormedSpaceCC {s : ℕ} :
+instance tensor0SModelNormedSpaceCurvatureCoefficient {s : ℕ} :
     NormedSpace ℝ (Tensor0SModel s ℝ E) :=
   Tensor0SBundle.tensor0SModelNormedSpace s
 

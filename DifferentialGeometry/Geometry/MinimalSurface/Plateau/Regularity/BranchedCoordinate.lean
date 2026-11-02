@@ -11,7 +11,7 @@ open Set Metric Filter Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold
 
-private theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_gradient_factorization
+private theorem DiskRegularity.morrey_branched_coordinate_gradient_factorization
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -47,7 +47,7 @@ private theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_gradient
       (z - a) ^ m • B z at hfactor
   exact ⟨m, B, hB, hBne, hfactor⟩
 
-private theorem DiskRegularity.ConsumerAudit.branched_coordinate_inverse_smooth
+private theorem DiskRegularity.branched_coordinate_inverse_smooth
     (e : OpenPartialHomeomorph ℂ ℂ) (a : ℂ) (hea : e a = 0)
     (heC1 : ContDiffOn ℝ 1 (e : ℂ → ℂ) e.source)
     (heiC1 : ContDiffOn ℝ 1 (e.symm : ℂ → ℂ) e.target)
@@ -83,7 +83,7 @@ private theorem DiskRegularity.ConsumerAudit.branched_coordinate_inverse_smooth
     hrightInv hleftInv
   exact (e.contDiffAt_symm (f₀' := L) hy.1 hd hCe).contDiffWithinAt
 
-theorem DiskRegularity.ConsumerAudit.morrey_leading_projection_branched_coordinate
+theorem DiskRegularity.morrey_leading_projection_branched_coordinate
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -133,7 +133,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_leading_projection_branched_coordina
           (∀ᶠ z in 𝓝 a,
             (fun k => chartComplexGradient (E := E)
               (diskExtension u a) (diskExtension u) k z) = (z - a) ^ m • B z) :=
-    DiskRegularity.ConsumerAudit.morrey_branched_coordinate_gradient_factorization hu hγ ha
+    _root_.DiskRegularity.morrey_branched_coordinate_gradient_factorization hu hγ ha
   obtain ⟨m, B, hB, hBne, hfactor⟩ := horder
   refine ⟨m, B, hB, hBne, hfactor, ?_⟩
   let p := diskExtension u a
@@ -227,7 +227,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_leading_projection_branched_coordina
     rw [he]
     exact hsmooth.contDiffWithinAt
   have heiSmooth : ContDiffOn ℝ ∞ (e.symm : ℂ → ℂ) (e.target \ {0}) :=
-    DiskRegularity.ConsumerAudit.branched_coordinate_inverse_smooth e a hea heC1 heiC1 heSmooth
+    _root_.DiskRegularity.branched_coordinate_inverse_smooth e a hea heC1 heiC1 heSmooth
   refine ⟨r, δ, hr, hδ, hclosed.trans (hleft.trans hsub₁),
     fun z hz => hchart₁ z (hleft (hclosed hz)),
     fun z hz hza => (hreg z (hleft (hclosed hz)) hza).1,

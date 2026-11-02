@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
 import DifferentialGeometry.Geometry.Fibration.StageChainPieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimBundleEFE
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimFullRow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimLoopCircle
 
@@ -26,8 +26,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -36,16 +36,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 section Slim
 
 variable {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem slim_pieces
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
     (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
@@ -68,7 +68,7 @@ theorem slim_pieces
       IsCompact (C.slimPiece K₃.carrier) ∧
       closure (interior (C.slimPiece K₃.carrier)) = C.slimPiece K₃.carrier ∧
       C.slimMap '' C.slimPiece K₃.carrier = D₃.carrier ∧
-      zsp04SlimSlabs P.toLocalChartPackets ∩ (interior C.zeroUnion)ᶜ ⊆
+      slimSlabCover P.toLocalChartAtlas ∩ (interior C.zeroUnion)ᶜ ⊆
         C.slimPiece K₃.carrier ∧
       C.slimPiece K₃.carrier ∩ frontier (interior C.zeroUnion)ᶜ ⊆
         Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece K₃.carrier :
@@ -91,7 +91,7 @@ theorem slim_pieces
             (D₃.arc k 0),
           Nonempty (WholeSurfaceIntervalProduct C.slimSubmersion (D₃.toRegularEmbeddedArc k) F₀))) ∧
       (∀ k : Fin D₃.m, ∀ y ∈ ({D₃.arc k 0, D₃.arc k 1} :
-          Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))),
+          Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))),
         (y ∈ C.slimFacePoints ∧
             y ∈ Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∧
             C.slimMap ⁻¹' {y} ⊆ C.slimPiece K₃.carrier ∩ frontier C.zeroUnion) ∨
@@ -151,6 +151,6 @@ theorem slim_pieces
 
 end Slim
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

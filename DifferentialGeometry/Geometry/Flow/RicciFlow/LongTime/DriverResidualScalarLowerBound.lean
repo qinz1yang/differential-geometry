@@ -300,7 +300,7 @@ theorem hDrvJ_of_drvRes2_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
       -3 / (a₀ / c n) ≤ metricScalarAt ((K n).initialMetric 0) x :=
-    fun n => (F.tower.history (ind n)).hHI_rescale (hc n) (hHI0 (ind n))
+    fun n => (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (hHI0 (ind n))
   have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale (c n) (hc n)
   have hP1 := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
@@ -349,7 +349,7 @@ theorem hDrvJ_of_drvRes2_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
     intro Aseed hAs
     obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (by linarith only [hAs])
     exact ⟨κ, hκ, Tf, DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup⟩
-  have hanc := hanchor0_hPN_frame_RU_Cg (by linarith only [hCg]) hεle hC2 hanti hder T₀ hsupA hPhi
+  have hanc := eventually_metricScalarAt_le_mul_on_ball_of_fineCanonicalWindows (by linarith only [hCg]) hεle hC2 hanti hder T₀ hsupA hPhi
     hθ₀ records hfine hA ind
     Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hgood hwin hwin' hRρ hball hdistσ hpinchK0' j hjt htj (hsepρ j hjt htj)

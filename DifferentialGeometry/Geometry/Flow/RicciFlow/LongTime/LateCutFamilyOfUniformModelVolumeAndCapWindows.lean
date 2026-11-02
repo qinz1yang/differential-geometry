@@ -1,35 +1,35 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InnerParabolicRmBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowZCMain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoresBranchPersist
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthReduce
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDdPatch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDrift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndSfamSlack
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFEGlue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFEVol
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionGluing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolumeBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFlowFamilyWithEinsteinDefectFromEarlierTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScaleShift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HWAAssemble
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HWBClosed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalHyperbolicPresentationFromWeakNoncollapsing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalHyperbolicStability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ModelFamilyCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HnegDefect
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HvolW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionFromSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862HSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862KappaCert
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerParabolicSeed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHyperbolicOnFixedBalls
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfBufferedCores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84GlueKappa
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickSeedBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ZTAssembly
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionPinchedSeed
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -316,10 +316,10 @@ theorem exists_lateCutFamily_of_uniform_model_volume_and_cap_windows {P : Orient
   have hG2c := exists_traced_regions_of_seed_and_surgery_scale Hp hdec hP2 hscale (hSeed Hp) hU
   have hFront := LongTime.hFront Hp hRFCa
   have hbirth := hbirth_of_hsurv Hp Ctime hP2 hsurv
-  have hFE := hFE_of_core Hp (hFEcore_of_trace Hp hFront (capBirthScaleBound_rescaled Hp hbirth) (hTrace Hp hP2 hCapWin (rm_bound_on_inner_parabolic_ball_of_scalar Hp)))
-  have hTS := LongTime.hTS Hp hFront (hshift_of_hbirth Hp hbirth)
-  have hZT := hZT_of_kl82 Hp hdec Ctime hP2 hKL82 hFE hTS
-  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (hG2c_kappa_of_cert Hp hG2c)
+  have hFE := exists_tracedRegion_and_ballVolume_lower_of_core Hp (hFEcore_of_trace Hp hFront (capBirthScaleBound_rescaled Hp hbirth) (hTrace Hp hP2 hCapWin (rm_bound_on_inner_parabolic_ball_of_scalar Hp)))
+  have hTS := LongTime.isTracedRegion_of_seed_and_barrier Hp hFront (hshift_of_hbirth Hp hbirth)
+  have hZT := isTracedRegion_of_pinched_seed Hp hdec Ctime hP2 hKL82 hFE hTS
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
   have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
   have hKL70 := no_normalized_scalar_blowup_of_not_cap_point Hp hKcap Ctime hP2 hP5 heps
   have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (capPtU Hp hKcap) hStrong hKL70
@@ -328,7 +328,7 @@ theorem exists_lateCutFamily_of_uniform_model_volume_and_cap_windows {P : Orient
   have hZ0 := micro_zero_order_doubled Hp (micro_low_scalar_point Hp) hKcan
   have hpt := pointwise_curvature_derivative_bound_of_cap_or_trace Hp hP5 Ctime hP2 hZ0
     (fun Ctime' hP2' => by
-      obtain ⟨θ, hθ, h⟩ := hZC Hp hdec hP3 hcompat Ctime' hP2'
+      obtain ⟨θ, hθ, h⟩ := pointwise_curvature_derivative_bound_of_capWindow_scalar_bound Hp hdec hP3 hcompat Ctime' hP2'
       refine ⟨θ, hθ, fun Dcap C0 hD hC0 K' => ?_⟩
       obtain ⟨B, T, hBT⟩ := h Dcap C0 hD hC0 K'
       exact ⟨B, T, fun s hs T₀ h1 h2 pp rec h3 h4 h5 h6 h7 h8 y ρ hρ hZ0' hcap k hk =>
@@ -348,10 +348,10 @@ theorem exists_lateCutFamily_of_uniform_model_volume_and_cap_windows {P : Orient
     (fun hn => no_thick_slice_points_of_not_negative Hp K hW1 hn)
     (exists_modelFamilyCover_of_decaying_accuracy F (K + 4) Kth hKth Hp hdec hHG03
       (fun hneg => exists_single_model_patch_of_eventuallyNegativeScalar_with_thickness_multiplier F (K + 4) Kth hKth
-        (hLTF04Ico_strong Hp hdec hneg (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
+        (exists_smooth_flow_family_with_einsteinDefect_from_earlier_time Hp hdec hneg (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
             h3 w hw s hs p r hr hrb hnc hbd hv k (hk.trans (Nat.zero_le K)) q hq⟩
-          (hWA Hp hdec hneg (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
-            h3 w hw s hs p r hr hrb hnc hbd hv k (hk.trans (Nat.zero_le K)) q hq⟩ hprof) hWB)
+          (exists_local_hyperbolic_presentation_of_weak_noncollapsing Hp hdec hneg (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
+            h3 w hw s hs p r hr hrb hnc hbd hv k (hk.trans (Nat.zero_le K)) q hq⟩ hprof) eventually_seed_trace_edist_le_add_drift)
         Hp hscale hdec (LongTime.hneg F)
         (end_family_accuracy_of_slack_thick F Kth hHG03 hHG06 hthickW'F holdF hNewLimF))
       (fun wstar _hw count model start α Ω map hb Rold H S _hW Φ L hL =>
@@ -362,7 +362,7 @@ theorem exists_lateCutFamily_of_uniform_model_volume_and_cap_windows {P : Orient
             fun t ht k hk p hp => hb.2.2.2.2.2.2.2.1 i' t ht k hk p hp,
             fun t ht x hx => hb.2.2.2.2.2.2.2.2 i' t ht x hx⟩)
           (hdrift F count model start map Rold) L hL)
-      hextract (HLOW F (K + 4))
+      hextract (exists_uniform_ballVolume_lower_of_hyperbolic_model_embedding F (K + 4))
       (hvolw F (K + 4) Hp (normalizedVolumeBounded Hp) hMGL))
   exact exists_lateCutFamily_of_bufferedCores F K hK δ hadm hdec slices htimes hnonempty B base
 

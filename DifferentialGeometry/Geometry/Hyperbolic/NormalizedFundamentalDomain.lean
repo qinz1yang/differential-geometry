@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartT
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
 import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 import DifferentialGeometry.Geometry.Exponential.Cartan.Norm
-import DifferentialGeometry.Geometry.Hyperbolic.DeckRepresentationPortHGI
+import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverDeckRepresentation
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
 import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
 import DifferentialGeometry.Geometry.Measure.UniversalCover

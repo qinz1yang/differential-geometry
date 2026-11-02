@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def J10ResE2 (K : ℕ → RetainedCoreHistory.{u})
+def capWindowAvoidanceResidual (K : ℕ → RetainedCoreHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
     (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
@@ -107,7 +107,7 @@ theorem rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance {K : �
         ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
           ((K n).toHistory.activeStage_mono (has n))
           ((K n).toHistory.activeStage_mono (hsT n))) (yK n) ≠ ⊤)
-    (hres : J10ResE2 K σ yK qK T₀K recordsK a₀K) :
+    (hres : capWindowAvoidanceResidual K σ yK qK T₀K recordsK a₀K) :
     rescaledHighScalarCapWindowResidual K σ yK R qK T₀K := by
   obtain ⟨ha₀pos, hDmK, hT₀Kσ, hres'⟩ := hres
   intro j hjt htj yG hyG H s t G yy hend hGi hat hts Hs ts qX T₀X ys hys
@@ -179,7 +179,7 @@ theorem rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance {K : �
     have := hRpos n; have := hσ1 n
     nlinarith
   · intro n τ x
-    exact (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n)
+    exact (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n)
       (ObservedHistory.hpin_kernel K recordsFK ha₀pos hHIK n) τ x
   · intro n
     have h1' : (1 : ℝ) ≤ aE n := (h1 n).trans (haa n)

@@ -1,0 +1,257 @@
+import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarProjection
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLipschitz
+import DifferentialGeometry.Topology.Connected.FlowLine
+
+set_option autoImplicit false
+noncomputable section
+
+open Bundle Manifold Set Filter Metric MeasureTheory
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Operator
+open scoped Manifold ContDiff Topology NNReal ENNReal
+
+namespace DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
+
+section Interior
+
+variable (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Type _)⟯)
+  (hXc : IsCompact (tsupport (X : (x : N) → TangentSpace 𝓘(ℝ, E) x)))
+  {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {β : ℝ → ℝ}
+  (hdρ : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y (X y) = -β (ρ y))
+  (hβ0 : ∀ r, 0 ≤ β r) (hβ1 : ∀ r, β r ≤ 1) {a b : ℝ}
+  (hβeq : ∀ r, a ≤ r → r ≤ b → β r = 1)
+
+include hρ hdρ hβ0 hβ1 hβeq in
+theorem collarProj_mem_interior {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hhib : hi ≤ b)
+    (hKρ : K ⊆ {x | ρ x ≤ hi}) (hfr : frontier K ⊆ {x | ρ x = hi}) {c : ℝ} (hac : a ≤ c)
+    {y : N} (hy : y ∈ interior K) : collarProj X hXc ρ c y ∈ interior K := by
+  rcases le_total (ρ y) c with h | h
+  · rw [collarProj_of_le X hXc h]
+    exact hy
+  · rw [collarProj_of_ge X hXc h]
+    exact flowLine_mem_interior_of_frontier_subset_level
+      (flow := fun s z => collarFlow X hXc s z) (x := y) (T := ρ y - c) (hi := hi)
+      ((continuous_collarFlow_joint X hXc).comp
+        (continuous_id.prodMk continuous_const))
+      (collarFlow_zero X hXc y)
+      (fun s hs => rho_collarFlow X hXc hρ hdρ hβ0 hβ1 hβeq
+        (le_trans (hKρ (interior_subset hy)) hhib) hs.1 (by linarith [hs.2]))
+      (by linarith) hKcl hKρ hfr hy
+
+include hρ hdρ hβ0 hβ1 hβeq in
+theorem collarProj_mem_Ko {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hhib : hi ≤ b)
+    (hKρ : K ⊆ {x | ρ x ≤ hi}) (hfr : frontier K ⊆ {x | ρ x = hi})
+    (Ko : TopologicalSpace.Opens N) (hKo : (Ko : Set N) = interior K) {c : ℝ} (hac : a ≤ c)
+    (y : Ko) : collarProj X hXc ρ c y ∈ Ko := by
+  change collarProj X hXc ρ c y ∈ (Ko : Set N)
+  rw [hKo]
+  exact collarProj_mem_interior X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr hac
+    (by rw [← hKo]; exact y.2)
+
+end Interior
+
+def koProj (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Type _)⟯)
+    (hXc : IsCompact (tsupport (X : (x : N) → TangentSpace 𝓘(ℝ, E) x)))
+    {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {β : ℝ → ℝ}
+    (hdρ : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y (X y) = -β (ρ y))
+    (hβ0 : ∀ r, 0 ≤ β r) (hβ1 : ∀ r, β r ≤ 1) {a b : ℝ}
+    (hβeq : ∀ r, a ≤ r → r ≤ b → β r = 1)
+    {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hhib : hi ≤ b)
+    (hKρ : K ⊆ {x | ρ x ≤ hi}) (hfr : frontier K ⊆ {x | ρ x = hi})
+    (Ko : TopologicalSpace.Opens N) (hKo : (Ko : Set N) = interior K) {c : ℝ} (hac : a ≤ c) :
+    C(Ko, Ko) :=
+  ⟨fun y => ⟨collarProj X hXc ρ c y,
+      collarProj_mem_Ko X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac y⟩,
+    ((continuous_collarProj X hXc hρ.continuous c).comp continuous_subtype_val).subtype_mk _⟩
+
+section KoLayer
+
+variable (X : Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Type _)⟯)
+  (hXc : IsCompact (tsupport (X : (x : N) → TangentSpace 𝓘(ℝ, E) x)))
+  {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {β : ℝ → ℝ}
+  (hdρ : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y (X y) = -β (ρ y))
+  (hβ0 : ∀ r, 0 ≤ β r) (hβ1 : ∀ r, β r ≤ 1) {a b : ℝ}
+  (hβeq : ∀ r, a ≤ r → r ≤ b → β r = 1)
+
+variable {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hhib : hi ≤ b)
+  (hKρ : K ⊆ {x | ρ x ≤ hi}) (hfr : frontier K ⊆ {x | ρ x = hi})
+  (Ko : TopologicalSpace.Opens N) (hKo : (Ko : Set N) = interior K)
+
+theorem koProj_val {c : ℝ} (hac : a ≤ c) (y : Ko) :
+    ((koProj X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac y : Ko) : N) =
+      collarProj X hXc ρ c y := rfl
+
+theorem koProj_of_le {c : ℝ} (hac : a ≤ c) {y : Ko} (hy : ρ y ≤ c) :
+    koProj X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac y = y :=
+  Subtype.ext (collarProj_of_le X hXc hy)
+
+theorem rho_koProj_le {c : ℝ} (hac : a ≤ c) (y : Ko) :
+    ρ (koProj X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac y : N) ≤ c := by
+  have hyK : (y : N) ∈ K := interior_subset (by rw [← hKo]; exact y.2)
+  exact rho_collarProj_le X hXc hρ hdρ hβ0 hβ1 hβeq hac ((hKρ hyK).trans hhib)
+
+omit [T2Space N] in
+include hKρ hKo in
+theorem rho_le_of_mem_Ko (y : Ko) : ρ y ≤ hi :=
+  hKρ (interior_subset (by rw [← hKo]; exact y.2))
+
+theorem area_koProj_le [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+    (hperp : ∀ y (w : TangentSpace 𝓘(ℝ, E) y), mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y w = 0 →
+      G.inner y (X y) w = 0)
+    {lo : ℝ} (hlie : ∀ x, lo ≤ ρ x → ρ x ≤ hi → ∀ w : TangentSpace 𝓘(ℝ, E) x,
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → RicciFlow.DeTurck.lieDerivMetric G X x w w ≤ 0)
+    (hhib' : hi < b) {c : ℝ} (hac : a < c) (hlo : lo ≤ c) {v : C(closedDisk, Ko)} {L : ℝ≥0}
+    (hv : ∀ z w, riemannianEDistOf (G.restrictOpen Ko) (v z) (v w) ≤ (L : ℝ≥0∞) * edist z w)
+    (hnull : volume ({z : ℂ | ρ (diskExtension (Subtype.val ∘ v) z) = c} ∩
+      Metric.closedBall 0 1) = 0) :
+    riemannianDiskArea (G.restrictOpen Ko)
+        ((koProj X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac.le).comp v) ≤
+      riemannianDiskArea (G.restrictOpen Ko) v := by
+  rw [riemannianDiskArea_restrictOpen, riemannianDiskArea_restrictOpen]
+  change riemannianDiskArea G (collarProj X hXc ρ c ∘ (Subtype.val ∘ v)) ≤ _
+  exact riemannianDiskArea_collarProj_le X hXc G hρ hdρ hβ0 hβ1 hβeq hperp hac hlo hhib'
+    hlie (V := Subtype.val ∘ v) (L := L)
+    (fun z w => (riemannianEDistOf_le_restrictOpen G Ko (v z) (v w)).trans (hv z w))
+    (fun z => rho_le_of_mem_Ko hKρ Ko hKo (v z)) hnull
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem lipschitz_koProj_comp [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+    {c : ℝ} (hac : a ≤ c) {v : C(closedDisk, Ko)} {L : ℝ≥0}
+    (hv : ∀ z w, riemannianEDistOf (G.restrictOpen Ko) (v z) (v w) ≤ (L : ℝ≥0∞) * edist z w) :
+    ∃ K' : ℝ≥0, ∀ z w, riemannianEDistOf (G.restrictOpen Ko)
+        ((koProj X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac).comp v z)
+        ((koProj X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac).comp v w) ≤
+      (K' : ℝ≥0∞) * edist z w := by
+  classical
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : Ko → Type _) :=
+    ⟨(G.restrictOpen Ko).toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : Ko → Type _) :=
+    ⟨(G.restrictOpen Ko).inner, (G.restrictOpen Ko).contMDiff.continuous, fun _ _ _ => rfl⟩
+  let : PseudoEMetricSpace Ko := .ofRiemannianMetric 𝓘(ℝ, E) Ko
+  set r := koProj X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac with hr
+  have hvc : Continuous v := v.continuous
+  have hψc : Continuous fun z => ρ (v z : N) :=
+    hρ.continuous.comp (continuous_subtype_val.comp hvc)
+  let R : N → N := fun y => collarFlow X hXc (ρ y - c) y
+  have hRs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ R :=
+    (contMDiff_collarFlow_joint X hXc).comp ((hρ.sub contMDiff_const).prodMk contMDiff_id)
+  let f₂ : Ko → Ko := fun y => if h : R y ∈ Ko then ⟨R y, h⟩ else y
+  have hwR : ∀ y : Ko, c ≤ ρ y → r y = f₂ y := by
+    intro y hy
+    have hmem : R y ∈ Ko := by
+      have h := (r y).2
+      rw [koProj_val, collarProj_of_ge X hXc hy] at h
+      exact h
+    apply Subtype.ext
+    rw [koProj_val, collarProj_of_ge X hXc hy]
+    change R y = ((if h : R y ∈ Ko then ⟨R y, h⟩ else y : Ko) : N)
+    rw [dite_eq_left hmem]
+  obtain ⟨K', hK'⟩ := lipschitz_of_local_closedDisk (r.comp v) (fun z₀ => by
+    by_cases h0 : ρ (v z₀ : N) < c
+    · refine ⟨{z | ρ (v z : N) < c}, (isOpen_lt hψc continuous_const).mem_nhds h0, L,
+        fun x hx y hy => ?_⟩
+      change edist (r (v x)) (r (v y)) ≤ _
+      rw [koProj_of_le X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac (le_of_lt hx),
+        koProj_of_le X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac (le_of_lt hy)]
+      exact hv x y
+    · have hc0 : c ≤ ρ (v z₀ : N) := le_of_not_gt h0
+      have hRmem : R (v z₀) ∈ Ko := by
+        have h := (r (v z₀)).2
+        rw [koProj_val, collarProj_of_ge X hXc hc0] at h
+        exact h
+      have hO : IsOpen {y : Ko | R y ∈ Ko} :=
+        Ko.isOpen.preimage (hRs.continuous.comp continuous_subtype_val)
+      have hf₂ : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) 1 f₂ (v z₀) := by
+        rw [← contMDiffWithinAt_univ,
+          ← DifferentialGeometry.Topology.contMDiffWithinAt_subtypeVal_comp_iff,
+          contMDiffWithinAt_univ]
+        have heq : (Subtype.val ∘ f₂) =ᶠ[𝓝 (v z₀)] R ∘ Subtype.val := by
+          filter_upwards [hO.mem_nhds hRmem] with y hy
+          change ((if h : R y ∈ Ko then ⟨R y, h⟩ else y : Ko) : N) = R y
+          rw [dite_eq_left hy]
+        exact (((hRs.comp contMDiff_subtype_val).of_le (by norm_num)).contMDiffAt
+          ).congr_of_eventuallyEq heq
+      obtain ⟨K₂, s₂, hs₂, hK₂⟩ := hf₂.exists_lipschitzOnWith
+      obtain ⟨ε, hε, hεs⟩ := Metric.mem_nhds_iff.mp (hvc.continuousAt.preimage_mem_nhds hs₂)
+      refine ⟨ball z₀ ε, ball_mem_nhds z₀ hε, max L (K₂ * L), ?_⟩
+      apply lipschitzOn_glue_closedDisk (w := r.comp v) (f₁ := v) (f₂ := f₂ ∘ v) hψc (c := c)
+      · intro x hx
+        exact koProj_of_le X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hac hx
+      · intro x hx
+        exact hwR (v x) hx
+      · intro x _ y _ _ _
+        exact (hv x y).trans (by gcongr; exact le_max_left _ _)
+      · intro x hx y hy _ _
+        refine (hK₂ (hεs hx) (hεs hy)).trans ?_
+        calc (K₂ : ℝ≥0∞) * edist (v x) (v y) ≤ (K₂ : ℝ≥0∞) * ((L : ℝ≥0∞) * edist x y) := by
+              gcongr
+              exact hv x y
+          _ = ((K₂ * L : ℝ≥0) : ℝ≥0∞) * edist x y := by rw [ENNReal.coe_mul, mul_assoc]
+          _ ≤ ((max L (K₂ * L) : ℝ≥0) : ℝ≥0∞) * edist x y := by
+              gcongr
+              exact le_max_right _ _)
+  exact ⟨K', fun z w => hK' z w⟩
+
+end KoLayer
+
+end DifferentialGeometry.Geometry
+
+namespace DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
+
+theorem exists_collar_retraction [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+    {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {b δ η : ℝ} (hδ : 0 < δ) (hη : 0 < η)
+    (hcpt : IsCompact {x | ρ x ≤ -b + η})
+    (hcoll : ∀ x, -b - δ ≤ ρ x → ρ x ≤ -b → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
+      ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun G ρ x v v)
+    {K : Set N} (hKcl : IsClosed K) (hKρ : K ⊆ {x | ρ x ≤ -b})
+    (hfr : frontier K ⊆ {x | ρ x = -b}) (Ko : TopologicalSpace.Opens N)
+    (hKo : (Ko : Set N) = interior K) :
+    ∃ r : ℝ → C(Ko, Ko),
+      (∀ c ∈ Icc (-b - δ) (-b), ∀ x : Ko, ρ x ≤ c → r c x = x) ∧
+      (∀ c ∈ Icc (-b - δ) (-b), ∀ x : Ko, ρ (r c x : N) ≤ c) ∧
+      (∀ c ∈ Icc (-b - δ) (-b), ∀ v : C(closedDisk, Ko),
+        (∃ L : ℝ≥0, ∀ z w, riemannianEDistOf (G.restrictOpen Ko) (v z) (v w) ≤
+          (L : ℝ≥0∞) * edist z w) →
+        ∃ L : ℝ≥0, ∀ z w, riemannianEDistOf (G.restrictOpen Ko) ((r c).comp v z)
+          ((r c).comp v w) ≤ (L : ℝ≥0∞) * edist z w) ∧
+      ∀ v : C(closedDisk, Ko),
+        (∃ L : ℝ≥0, ∀ z w, riemannianEDistOf (G.restrictOpen Ko) (v z) (v w) ≤
+          (L : ℝ≥0∞) * edist z w) →
+        {c | c ∈ Icc (-b - δ) (-b) ∧ ¬ riemannianDiskArea (G.restrictOpen Ko) ((r c).comp v) ≤
+          riemannianDiskArea (G.restrictOpen Ko) v}.Countable := by
+  classical
+  obtain ⟨X, hXc, β, ε, hε, hdρ, hβ0, hβ1, hβeq, hperp, hlie⟩ :=
+    exists_collar_levelField G hρ (lo := -b - δ) (hi := -b) (by linarith) hη hcpt hcoll
+  have hhib : -b ≤ -b + ε := by linarith
+  let r : ℝ → C(Ko, Ko) := fun c => if hc : -b - δ - ε ≤ c then
+    koProj X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hc else ContinuousMap.id Ko
+  have hr : ∀ c (hc : -b - δ - ε ≤ c),
+      r c = koProj X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo hc :=
+    fun c hc => dite_eq_left hc
+  have hcI : ∀ c ∈ Icc (-b - δ) (-b), -b - δ - ε ≤ c := fun c hc => by linarith [hc.1]
+  refine ⟨r, fun c hc x hx => ?_, fun c hc x => ?_, fun c hc v hv => ?_, fun v hv => ?_⟩
+  · rw [hr c (hcI c hc)]
+    exact koProj_of_le X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo _ hx
+  · rw [hr c (hcI c hc)]
+    exact rho_koProj_le X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo _ x
+  · obtain ⟨L, hL⟩ := hv
+    rw [hr c (hcI c hc)]
+    exact lipschitz_koProj_comp X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo G _ hL
+  · obtain ⟨L, hL⟩ := hv
+    refine (countable_not_null_level hρ.continuous (V := Subtype.val ∘ v)
+      (continuous_subtype_val.comp v.continuous)).mono ?_
+    rintro c ⟨hc, hbad⟩ hnull
+    apply hbad
+    rw [hr c (hcI c hc)]
+    exact area_koProj_le X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hhib hKρ hfr Ko hKo G hperp
+      (lo := -b - δ) hlie (by linarith) (by linarith [hc.1]) hc.1 hL hnull
+
+end DifferentialGeometry.Geometry

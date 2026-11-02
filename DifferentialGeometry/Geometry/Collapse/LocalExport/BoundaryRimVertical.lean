@@ -45,12 +45,12 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
-variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem verticalFace_subset_remainder {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (er : RelativeEdgeRestriction Kc) : Kc.verticalFace ⊆ Kc.remainder := by
   rintro p ⟨⟨hpM, hpX⟩, hpT⟩
   have hpT : C.toChain.heightRatio p = 4 * Δ := hpT
@@ -108,7 +108,7 @@ theorem verticalFace_subset_remainder {Bs : Bases C.toChain}
     exact hy
 
 theorem remainder_inter_frontier_subset {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (er : RelativeEdgeRestriction Kc) :
     Kc.remainder ∩ frontier Kc.M₂ ⊆
       frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace := by
@@ -170,6 +170,6 @@ theorem remainder_inter_frontier_subset {Bs : Bases C.toChain}
   change 4 * Δ + ε ≤ 4 * Δ at hle
   linarith
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

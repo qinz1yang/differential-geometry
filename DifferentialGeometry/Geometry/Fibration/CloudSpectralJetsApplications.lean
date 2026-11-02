@@ -58,22 +58,22 @@ theorem exists_circle_cloud_cutoff_deriv_bound (bb : ℝ) (hbb : 1 ≤ bb) :
           εr e T V vs ζ Λz),
         0 ≤ Λ → 0 < Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 100 * Δ * Λ ≤ 1 / 100 → e ≤ 1 / 8 →
         ∀ sg δc : ℝ, 0 < sg → 128 * bb * sg ≤ 1 / 5 →
-        ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-          Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-        (∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7,
+        ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+          Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        (∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7,
           Module.finrank ℝ (plane x) = 2) →
         0 < δc → δc * ((80 * (5 / 3) + 31) * bb + 2) < 1 →
-        (∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7,
+        (∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7,
           hausdorffEDist (cgpGlobalMap P.toLocalChartFamily P.zero ''
-              fc04Set P.toLocalChartFamily P.zero 8 ∩
+              circleCloudSet P.toLocalChartFamily P.zero 8 ∩
               ball x (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x / δc))
             ((AffineSubspace.mk' x (plane x) :
-                Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
               ball x (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x / δc)) ≤
             ENNReal.ofReal (δc * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x)) →
-        ∃ (I : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) (hI : I.Finite),
-          I ⊆ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7 ∧
-          ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7,
+        ∃ (I : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (hI : I.Finite),
+          I ⊆ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7 ∧
+          ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7,
           ∀ z ∈ ball x (8 * bb * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x),
             (∑ i ∈ hI.toFinset, ‖iteratedFDeriv ℝ 1
               (fun y => ballCutoff i
@@ -88,7 +88,7 @@ theorem exists_circle_cloud_cutoff_deriv_bound (bb : ℝ) (hbb : 1 ≤ bb) :
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ hΔΛ he sg δc hsg hbsg plane hdim hδ hδc hcloud
   have h := hC X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-    P.toLocalChartPackets hΛ hΔ hμ hτ hΔΛ he sg δc hsg hbsg plane hdim hδ hδc hcloud
+    P.toLocalChartAtlas hΛ hΔ hμ hτ hΔΛ he sg δc hsg hbsg plane hdim hδ hδc hcloud
   obtain ⟨I, hI, hIS, -, -, -, hw, -⟩ := h
   refine ⟨I, hI, hIS, fun x hx z hz => ?_⟩
   have h1 := hw 1 x hx 1 le_rfl z hz

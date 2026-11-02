@@ -61,23 +61,23 @@ variable {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteD
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.graphMap_contDiffOn
-    (O : Cfs15StageOutput k K ε cw Sc T r P)
+theorem _root_.DifferentialGeometry.MetricGeometry.CloudManifold.graphMap_contDiffOn
+    (O : CloudManifold k K ε cw Sc T r P)
     (x : Sc) :
     ContDiffOn ℝ ∞ (fun s : P x => (x : H) + orthogonalCoordinateSum (P x) (s, O.g x s))
       (ball 0 (4 * ε⁻¹ * r x)) :=
   contDiffOn_const.add ((orthogonalCoordinateSum (P x)).contDiff.comp_contDiffOn
     (contDiffOn_id.prodMk (O.graph_smooth x)))
 
-theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_localInverse
-    (O : Cfs15StageOutput k K ε cw Sc T r P)
+theorem _root_.DifferentialGeometry.MetricGeometry.CloudManifold.exists_localInverse
+    (O : CloudManifold k K ε cw Sc T r P)
     (x : Sc) {z : H} (hz : z ∈ ball (x : H) (r x)) (κ : H →L[ℝ] F)
     (hdim : Module.finrank ℝ F = Module.finrank ℝ (P x))
     (hsurj : ∀ v : F, ∃ u : H, κ (fderiv ℝ O.ambient z u) = v) :
     ∃ (V : Set H) (δ : ℝ) (ζ : F → H), IsOpen V ∧ O.ambient z ∈ V ∧ 0 < δ ∧
       ContDiffOn ℝ ∞ ζ (ball (κ (O.ambient z)) δ) ∧
-      (∀ b ∈ ball (κ (O.ambient z)) δ, ζ b ∈ O.Z ∩ V ∧ κ (ζ b) = b) ∧
-      (∀ w ∈ O.Z ∩ V, κ w ∈ ball (κ (O.ambient z)) δ ∧ ζ (κ w) = w) := by
+      (∀ b ∈ ball (κ (O.ambient z)) δ, ζ b ∈ O.zeroSet ∩ V ∧ κ (ζ b) = b) ∧
+      (∀ w ∈ O.zeroSet ∩ V, κ w ∈ ball (κ (O.ambient z)) δ ∧ ζ (κ w) = w) := by
   have hε := O.eps_pos
   have hε1 := O.eps_le
   have hr := O.radius_pos x x.2
@@ -90,7 +90,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_local
   have hτc : Continuous τ :=
     (L.orthogonalProjectionOnto : H →L[ℝ] L).continuous.comp (continuous_id.sub continuous_const)
   have hav := O.ambient_value_deriv x.2 hz
-  have hgraph : ∀ w ∈ O.Z ∩ ball (x : H) (3 * ε⁻¹ * r x),
+  have hgraph : ∀ w ∈ O.zeroSet ∩ ball (x : H) (3 * ε⁻¹ * r x),
       w = G (τ w) ∧ τ w ∈ ball (0 : L) (4 * ε⁻¹ * r x) := by
     intro w hw
     have hw' := hw
@@ -103,7 +103,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_local
     rw [hτ]
     exact ⟨hwt, ht⟩
   have hτG : ∀ t : L, τ (G t) = t := fun t => orthogonalProjectionOnto_graph L x t (O.g x t)
-  have hzΩ := mem_cfs15Omega_of_mem x.2 hz
+  have hzΩ := mem_cloudDomain_of_mem x.2 hz
   have haz : ‖O.ambient z - x‖ ≤ 2 * r x := by
     have h1 : ‖(P x).starProjection (z - x)‖ ≤ ‖z - x‖ :=
       Submodule.norm_starProjection_apply_le _ _
@@ -128,7 +128,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_local
     have h2 : ∀ᶠ y in 𝓝 z, O.ambient y ∈ ball (x : H) (3 * ε⁻¹ * r x) :=
       hcont.eventually (isOpen_ball.mem_nhds hball)
     filter_upwards [h1, h2] with y hy1 hy2
-    exact (hgraph _ ⟨O.ambient_mem (mem_cfs15Omega_of_mem x.2 hy1), hy2⟩).1
+    exact (hgraph _ ⟨O.ambient_mem (mem_cloudDomain_of_mem x.2 hy1), hy2⟩).1
   have hgz := hgraph _ ⟨O.ambient_mem hzΩ, hball⟩
   set t₀ : L := τ (O.ambient z) with ht₀
   have ht₀U : t₀ ∈ ball (0 : L) (2 * ε⁻¹ * r x) := by
@@ -179,7 +179,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.exists_local
   have hV : IsOpen V :=
     (isOpen_ball.inter (hVL.preimage hτc)).inter (isOpen_ball.preimage κ.continuous)
   have hGball : ∀ t ∈ ball (0 : L) (2 * ε⁻¹ * r x), G t ∈ ball (x : H) (3 * ε⁻¹ * r x) ∧
-      G t ∈ O.Z := by
+      G t ∈ O.zeroSet := by
     intro t ht
     have ht4 := hsub ht
     obtain ⟨hgn, hmem⟩ := O.graph_mem x t ht4

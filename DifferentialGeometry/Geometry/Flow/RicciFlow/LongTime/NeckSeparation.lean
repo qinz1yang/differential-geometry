@@ -61,7 +61,7 @@ theorem recordsK_smallness_of_native {K : ℕ → RetainedCoreHistory.{u}} {T₀
     {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
-    (N : DifferentialGeometry.RicciFlow.LongTime.Pre841NativeData (fun n => (K n).toHistory))
+    (N : DifferentialGeometry.RicciFlow.LongTime.CanonicalCurvatureHypotheses (fun n => (K n).toHistory))
     (hnomId : ∀ n (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) h,
       (recordsK n i hi).nominalRadius h = (N.records n i).nominalRadius h) :
     ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, 0 < T ∧ ∀ τ : ℝ, T ≤ τ → ∀ n (i : Fin (K n).eventCount),
@@ -71,7 +71,7 @@ theorem recordsK_smallness_of_native {K : ℕ → RetainedCoreHistory.{u}} {T₀
   obtain ⟨T, hT, h⟩ := N.recent_cutoff_smallness ε hε
   exact ⟨T, hT, fun τ hτ n i hti hi hh => (hnomId n i hi hh).trans_le (h τ hτ n i hti hh)⟩
 
-theorem sepWK_of_smallness {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
+theorem eventually_neck_scale_gt_of_smallness {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -254,7 +254,7 @@ theorem hdistC_of_native {K : ℕ → RetainedCoreHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (y : ∀ n, ((K n).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data (fun n => (K n).toHistory) σ y R
+    (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses (fun n => (K n).toHistory) σ y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -311,7 +311,7 @@ theorem hdistC_of_native {K : ℕ → RetainedCoreHistory.{u}}
     exact hsT n
   exact hdistC_of_sep hjt htj rfl σ y R hσ hRpos d Tn aSeed haT hsT has pT seedTrace r L hL
     hroom htime hsmall hclock hRr recordsK hcanK hacc hrad hord hT₀
-    (sepWK_of_smallness recordsK (s := fun n => (σ n : ℝ)) hjt htT hhalf htime hRpos hRr hTn
+    (eventually_neck_scale_gt_of_smallness recordsK (s := fun n => (σ n : ℝ)) hjt htT hhalf htime hRpos hRr hTn
       hsel4 hδK (recordsK_smallness_of_native recordsK d.native hnomId))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -141,7 +141,7 @@ variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin
   [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ Y]
 
 theorem PreparedGraphManifoldRows.exists_endRimChart (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (i : Fin Pr.rows.edgeModels.intervalCount)
+    (safe : SafeNeighbourhoods Pr.rows) (i : Fin Pr.rows.edgeModels.intervalCount)
     (b : Bool) {V : Set Pr.rows.edge.Base} (hV : IsOpen V) {φ : Pr.rows.edge.Base → ℝ}
     (hφ : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ V) (hφinj : InjOn φ V)
     (hφβ : ∀ t, φ (Pr.rows.edgeModels.intervalBase i t) = t)
@@ -559,7 +559,7 @@ theorem PreparedGraphManifoldRows.exists_endRimChart (Pr : PreparedGraphManifold
 end PerEnd
 
 theorem PreparedGraphManifoldRows.exists_handleRimCharts (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (i : Fin Pr.rows.edgeModels.intervalCount) :
+    (safe : SafeNeighbourhoods Pr.rows) (i : Fin Pr.rows.edgeModels.intervalCount) :
     ∃ H : EdgeHandle W,
       range H.map =
         Pr.rows.edge.wholeComponent (Pr.rows.edgeModels.componentEquiv (.inl i)) ∧

@@ -102,14 +102,14 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
       ⟨r, hr0.le, hr.2.trans (hv2.le.trans (H.time_le_horizon_at _))⟩
     have hk : H.activeStage τI = j.castSucc :=
       H.activeStage_eq_castSucc j τI (hs0.le.trans hr.1) (lt_of_le_of_lt hr.2 hv2)
-    have hfix := H.inFixedHI_stage hpin τI j.castSucc hk y
+    have hfix := H.inFixedHamiltonIveyRegion_stage hpin τI j.castSucc hk y
     rw [ObservedHistory.stageMetric_castSucc_apply] at hfix ⊢
     have hsc : metricScalarAt ((H.event j).incoming.flow.base.metric r) y ≤ (2 * Λ) * q := by
       have h := hode y hy r hr
       change (H.event j).incoming.flow.scalar r y ≤ (2 * Λ) * q
       simpa only [mul_assoc] using h
     have hqr : 1 ≤ q * r := hqs.trans (mul_le_mul_of_nonneg_left hr.1 hq.le)
-    have h := sqrt_rmNormSq_le_of_HI_scalar _ y ha₀ hr0 hq hqr (by positivity) hfix hsc
+    have h := sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ y ha₀ hr0 hq hqr (by positivity) hfix hsc
     have h' : Real.sqrt (normSq0S ((H.event j).incoming.flow.base.metric r) y 4
         (metricRm04At ((H.event j).incoming.flow.base.metric r) y)) ≤ Kr * q := h
     have hN := Real.sqrt_nonneg (normSq0S ((H.event j).incoming.flow.base.metric r) y 4

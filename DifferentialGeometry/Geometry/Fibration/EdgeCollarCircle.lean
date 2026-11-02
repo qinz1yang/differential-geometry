@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false
@@ -125,8 +125,8 @@ theorem EdgeFamily.collar_two_stratum
 
 variable {Λ : ℝ} {Δ σs : ℝ} {K : ℕ} {Lmax τ γ δ εr e T V : ℝ}
 
-theorem LocalChartPackets.circle_chart_of_two
-    (L : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+theorem LocalChartAtlas.circle_chart_of_two
+    (L : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) {x : X} (hx : x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2) :
     ∃ a, ∃ ha : a ∈ L.circle.centres, dist x a < 2 * ρ a ∧
       (let c := L.circle.chart a ha

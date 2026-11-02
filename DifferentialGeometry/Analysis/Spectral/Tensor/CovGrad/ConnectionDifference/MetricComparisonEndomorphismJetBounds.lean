@@ -1149,9 +1149,9 @@ theorem invDiff_zero_uniform
   obtain ⟨A, B, hA, hB, hrec⟩ :=
     exists_metricComparisonEndomorphismField_jet_recursion
       (I := I) (M := M) hδ₀
-  refine ⟨fun i => (DifferentialGeometry.Combinatorics.recGridCS A B i).1 +
+  refine ⟨fun i => (DifferentialGeometry.Combinatorics.antidiagonalTupleGridCoefficientSum A B i).1 +
       (Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2,
-    fun i => add_nonneg (DifferentialGeometry.Combinatorics.recGridCS_nonneg A B hA hB i).1
+    fun i => add_nonneg (DifferentialGeometry.Combinatorics.antidiagonalTupleGridCoefficientSum_nonneg A B hA hB i).1
       (by positivity), ?_⟩
   intro g₀ g₁ T htie δ hδ_le hδ0 hbound i x
   obtain ⟨hbaseF, hstepF⟩ := hrec g₀ g₁ T htie hδ_le hδ0 hbound x
@@ -1206,8 +1206,8 @@ theorem invDiff_zero_uniform
   · rw [iteratedCovGrad_zero,
       DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_zero, mul_one]
     refine le_trans hE0 ?_
-    have hrc : 0 ≤ (DifferentialGeometry.Combinatorics.recGridCS A B 0).1 :=
-      (DifferentialGeometry.Combinatorics.recGridCS_nonneg A B hA hB 0).1
+    have hrc : 0 ≤ (DifferentialGeometry.Combinatorics.antidiagonalTupleGridCoefficientSum A B 0).1 :=
+      (DifferentialGeometry.Combinatorics.antidiagonalTupleGridCoefficientSum_nonneg A B hA hB 0).1
     exact le_add_of_nonneg_left hrc
   · have hzero_id : iteratedCovGrad (I := I) g₀ 1 1 (i' + 1)
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0

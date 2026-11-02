@@ -46,7 +46,7 @@ theorem deTurckMetricPrincipalDefectTotal_deviation_riemannianFiberNormSq_le
       (8 * CTH + 8 * CR) * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection x) := by
   set ρA : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
-  set ρAT : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
+  set ρAT : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
   set DTHs : SmoothCcTensor g₀ 4 2 :=
     traceHessianCoeff (I := I) (M := M) g₀ g₁
       - traceHessianCoeff (I := I) (M := M) g₀ g₀

@@ -34,7 +34,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local instance nezero_finrank_euclideanThree_F8LPA3 : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-theorem eventually_simultaneous_slim_packets_with_models_reordered
+theorem eventually_simultaneous_slim_cover_with_product_models
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSat
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSignedFunction
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExitOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExit
 import DifferentialGeometry.Topology.Proper.SignedFunction
 import DifferentialGeometry.Topology.Connected.DomainTrichotomy
 
@@ -37,27 +37,27 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem exists_cuspFaceFun {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) :
-    ∃ h : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ,
+    (hθ : θ < 1 / 100) (i : Fin S.boundaryCollar.cusp.count) :
+    ∃ h : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ,
       ContinuousOn h (Bs.base 1) ∧
       (∀ y ∈ Bs.base 1,
         (h y < 0 ↔ Bs.fibre 1 y ⊆ interior (C.toChain.cuspCore i)) ∧
         (h y = 0 ↔ Bs.fibre 1 y ⊆ C.toChain.cuspFront i) ∧
         (0 < h y ↔ Bs.fibre 1 y ⊆ (C.toChain.cuspCore i)ᶜ)) ∧
       (∀ y ∈ Bs.base 1, h y = 0 → ∃ O : Set (BoundaryAmbient S.IntTag
-        (Fin S.packet.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
+        (Fin S.boundaryCollar.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
       (∀ p ∈ Bs.source 1, h (C.toChain.stageMap 1 p) = 0 →
         ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ (fun q => h (C.toChain.stageMap 1 q)) p ∧
         mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0 ∧
@@ -161,6 +161,6 @@ theorem exists_cuspFaceFun {Bs : Bases C.toChain}
         (Filter.mem_of_superset (hVo.mem_nhds hyV) fun z hz => hVeq z hz)
     exact C.surjective_comp_height (Bs.source_one_subset_edgeParent hp) hT hhd hreg2
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

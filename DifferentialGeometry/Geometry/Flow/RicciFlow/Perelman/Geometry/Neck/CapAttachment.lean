@@ -19,9 +19,9 @@ universe u
 
 theorem CompactDomain.exists_union_cylinder_slab
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M]
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     (K : CompactDomain M) {c : ℝ} (hc : 0 < c) {U : Set M}
-    {F : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) I3 (Sphere 2 × ℝ) M ∞}
+    {F : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ThreeSpaceModel (Sphere 2 × ℝ) M ∞}
     (hsrc : Set.univ ×ˢ Set.Icc (0 : ℝ) c ⊆ F.source)
     (hzero : F '' (Set.univ ×ˢ ({0} : Set ℝ)) = frontier K.carrier)
     (hside : ∀ z t, t ∈ Set.Ioo (0 : ℝ) c → F (z, t) ∉ K.carrier)

@@ -33,7 +33,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_eventually_curvature_bound_of_scalar_le {kappa : ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ radius delta C : ℝ, 0 < radius ∧ 0 < delta ∧ 0 < C ∧
@@ -42,8 +42,8 @@ theorem exists_eventually_curvature_bound_of_scalar_le {kappa : ℝ}
               (X.term i).S.scalar s z ≤ A →
               Icc (s - delta) s ⊆ (X.interval i).carrier ∧
               ∀ t ∈ Icc (s - delta) s,
-                ∀ y ∈ riemannianClosedBallOf (I := I3) ((X.term i).S.base.metric s) z radius,
-                  curvDerivNormSq (I := I3) 0 ((X.term i).S.base.metric t) y ≤ C := by
+                ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) ((X.term i).S.base.metric s) z radius,
+                  curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ C := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ := local_propagation_of_modelBound hmod
   refine ⟨epsStar, hepsStar, fun eps heps hle sigma hsigma Phi hPhi A => ?_⟩
   let B : ℝ := 1 + max A (6 * Phi 0)
@@ -104,7 +104,7 @@ theorem exists_eventually_curvature_bound_of_scalar_le {kappa : ℝ}
 
 theorem exists_source_curvature_bound_before_time_of_scalar_le
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ A : ℝ, ∃ radius delta C : ℝ, 0 < radius ∧ 0 < delta ∧ 0 < C ∧
@@ -116,10 +116,10 @@ theorem exists_source_curvature_bound_before_time_of_scalar_le
               Icc (s - delta) s ⊆ (X.interval (L.subseq (B.subseq i))).carrier ∧
               Ioo (s - delta) s ⊆ (X.interval (L.subseq (B.subseq i))).regular ∧
               ∀ t ∈ Icc (s - delta) s, ∀ x ∈ K,
-                ∀ y ∈ riemannianClosedBallOf (I := I3)
+                ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
                   ((X.term (L.subseq (B.subseq i))).S.base.metric s)
                   (L.maps.partialDiffeomorph (B.subseq i) x) radius,
-                  curvDerivNormSq (I := I3) 0
+                  curvDerivNormSq (I := ThreeSpaceModel) 0
                     ((X.term (L.subseq (B.subseq i))).S.base.metric t) y ≤ C := by
   obtain ⟨epsStar, hepsStar, hprop⟩ := exists_eventually_curvature_bound_of_scalar_le hmod
   obtain ⟨epsTransfer, hepsTransfer, htransfer⟩ :=
@@ -161,7 +161,7 @@ theorem exists_source_curvature_bound_before_time_of_scalar_le
 
 theorem exists_source_curvature_bound_before_time_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
@@ -172,10 +172,10 @@ theorem exists_source_curvature_bound_before_time_of_model_curvature_bound
               Icc (s - delta) s ⊆ (X.interval (L.subseq (B.subseq i))).carrier ∧
               Ioo (s - delta) s ⊆ (X.interval (L.subseq (B.subseq i))).regular ∧
               ∀ t ∈ Icc (s - delta) s, ∀ x ∈ K,
-                ∀ y ∈ riemannianClosedBallOf (I := I3)
+                ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
                   ((X.term (L.subseq (B.subseq i))).S.base.metric s)
                   (L.maps.partialDiffeomorph (B.subseq i) x) radius,
-                  curvDerivNormSq (I := I3) 0
+                  curvDerivNormSq (I := ThreeSpaceModel) 0
                     ((X.term (L.subseq (B.subseq i))).S.base.metric t) y ≤ C := by
   obtain ⟨epsStar, hepsStar, hflow⟩ :=
     exists_source_curvature_bound_before_time_of_scalar_le hmod hsigma hPhi
@@ -214,7 +214,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem exists_local_pullback_solutions_before_time_of_scalar_le
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A : ℝ, ∃ delta : ℝ, ∃ hd : 0 < delta,
@@ -224,18 +224,18 @@ theorem exists_local_pullback_solutions_before_time_of_scalar_le
           ∀ p : L.space.M, ∀ radius : ℝ, 0 ≤ radius →
             ∀ U : TopologicalSpace.Opens L.space.M,
               (U : Set L.space.M) ⊆
-                riemannianClosedBallOf (I := I3) (B.solution.base.metric s) p radius →
-              ∃ N : ℕ, ∃ S : ℕ → SolutionOn (I := I3) (M := U)
+                riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) p radius →
+              ∃ N : ℕ, ∃ S : ℕ → SolutionOn (I := ThreeSpaceModel) (M := U)
                 (RealTimeInterval.closed (-delta) 0 (by linarith)),
                 (∀ i, IsSolutionOn (S i)) ∧
                 (∀ i, (U : Set L.space.M) ⊆
                   (L.maps.partialDiffeomorph (B.subseq (i + N))).source) ∧
-                (∀ i t (x : U) (v w : TangentSpace I3 x),
+                (∀ i t (x : U) (v w : TangentSpace ThreeSpaceModel x),
                   ((S i).base.metric t).inner x v w =
                     ((X.term (L.subseq (B.subseq (i + N)))).S.base.metric (t + s)).inner
                       (L.maps.partialDiffeomorph (B.subseq (i + N)) x)
-                      (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq (i + N))) x v)
-                      (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq (i + N))) x w)) ∧
+                      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N))) x v)
+                      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N))) x w)) ∧
                 MetricCInfConvergenceOnCompacts (fun i => (S i).base.metric 0)
                   ((B.solution.base.metric s).restrictOpen U)
                   ((B.solution.base.metric s).restrictOpen U) ∧
@@ -262,14 +262,14 @@ theorem exists_local_pullback_solutions_before_time_of_scalar_le
       (subsequenceMaps L.maps B.subseq B.strictMono) B.solution.base.metric (0 + s)
     convergence := { metrics := C } }
   intro p radius hradius U hU
-  have hcomplete : RiemannianMetricComplete (I := I3) (B.solution.base.metric s) :=
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (B.solution.base.metric s) :=
     ⟨MetricComplete.complete { L.space with metric := B.solution.base.metric s }
       (B.complete s hs)⟩
   have hslab : ∀ᶠ i in atTop,
       Icc (-depth) 0 ⊆ ((X.toFlowSequence.timeShift s).interval (P.subseq i)).carrier ∧
       Ioo (-depth) 0 ⊆ ((X.toFlowSequence.timeShift s).interval (P.subseq i)).regular ∧
       ∀ t ∈ Icc (-depth) 0,
-        ∀ x ∈ riemannianClosedBallOf (I := I3) P.limit.metric p (radius + 1),
+        ∀ x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric p (radius + 1),
           PointedFlowData.rmNormSq ((X.toFlowSequence.timeShift s).term (P.subseq i)) t
             (P.maps.partialDiffeomorph i x) ≤ C₀ := by
     filter_upwards [hbound _ (hcomplete.closedEBall_isCompact p (radius + 1))] with i hi
@@ -279,18 +279,18 @@ theorem exists_local_pullback_solutions_before_time_of_scalar_le
     · intro t ht
       exact hi.2.2.1 ⟨by linarith [ht.1], by linarith [ht.2]⟩
     · intro t ht x hx
-      have hx' : x ∈ riemannianClosedBallOf (I := I3)
+      have hx' : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
           (B.solution.base.metric s) p (radius + 1) := by
         simpa only [P, zero_add] using hx
       have hc := hi.2.2.2 (t + s) ⟨by linarith [ht.1], by linarith [ht.2]⟩ x hx'
         (L.maps.partialDiffeomorph (B.subseq i) x) (by
-          change riemannianEDistOf (I := I3) _ _ _ ≤ _
+          change riemannianEDistOf (I := ThreeSpaceModel) _ _ _ ≤ _
           erw [riemannianEDistOf_self]
           exact bot_le)
       exact (rmNormSq_eq_curvDerivNormSq X (L.subseq (B.subseq i)) (t + s)
         (L.maps.partialDiffeomorph (B.subseq i) x)).le.trans hc
   have hpU : (U : Set P.limit.M) ⊆
-      riemannianClosedBallOf (I := I3) P.limit.metric p radius := by
+      riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric p radius := by
     simpa only [P, zero_add] using hU
   obtain ⟨N, S, hS, hsource, hmetric, hterminal, C', hC', hjets⟩ :=
     exists_local_pullback_solutions_of_slab_curvature_bound P hcanonical
@@ -300,7 +300,7 @@ theorem exists_local_pullback_solutions_before_time_of_scalar_le
 
 theorem exists_local_pullback_solutions_before_time_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
@@ -309,18 +309,18 @@ theorem exists_local_pullback_solutions_before_time_of_model_curvature_bound
           ∀ p : L.space.M, ∀ radius : ℝ, 0 ≤ radius →
             ∀ U : TopologicalSpace.Opens L.space.M,
               (U : Set L.space.M) ⊆
-                riemannianClosedBallOf (I := I3) (B.solution.base.metric s) p radius →
-              ∃ N : ℕ, ∃ S : ℕ → SolutionOn (I := I3) (M := U)
+                riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) p radius →
+              ∃ N : ℕ, ∃ S : ℕ → SolutionOn (I := ThreeSpaceModel) (M := U)
                 (RealTimeInterval.closed (-delta) 0 (by linarith)),
                 (∀ i, IsSolutionOn (S i)) ∧
                 (∀ i, (U : Set L.space.M) ⊆
                   (L.maps.partialDiffeomorph (B.subseq (i + N))).source) ∧
-                (∀ i t (x : U) (v w : TangentSpace I3 x),
+                (∀ i t (x : U) (v w : TangentSpace ThreeSpaceModel x),
                   ((S i).base.metric t).inner x v w =
                     ((X.term (L.subseq (B.subseq (i + N)))).S.base.metric (t + s)).inner
                       (L.maps.partialDiffeomorph (B.subseq (i + N)) x)
-                      (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq (i + N))) x v)
-                      (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq (i + N))) x w)) ∧
+                      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N))) x v)
+                      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N))) x w)) ∧
                 MetricCInfConvergenceOnCompacts (fun i => (S i).base.metric 0)
                   ((B.solution.base.metric s).restrictOpen U)
                   ((B.solution.base.metric s).restrictOpen U) ∧
@@ -364,7 +364,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem NormalizedSequence.secLower_zero_of_slice_convergence
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : AdmissiblePinchingFunction Phi)
-    {t : ℝ} (ht : t ≤ 0) {P : PointedRiemannianManifold.{u, 0, 0} I3}
+    {t : ℝ} (ht : t ≤ 0) {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {f : ℕ → ℕ} (hf : Tendsto f atTop atTop)
     {F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime t) P f}
     (C : MetricConvergenceData F)
@@ -399,7 +399,7 @@ theorem NormalizedSequence.secLower_zero_of_slice_convergence
     (X := X.toFlowSequence.atTime t) (L := P) (F := F) C hcanonical hPhi X.scale
     X.scale_pos (X.scale_tendsto.comp hf) hpinching
   intro x _ v w
-  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
     funext i
     fin_cases i <;> simp [vec4]
   simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hvec] using hmain x v w
@@ -426,7 +426,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_le
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A : ℝ, ∃ delta : ℝ, ∃ hd : 0 < delta,
@@ -434,24 +434,24 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
           (J : RealTimeInterval) (B : BackwardExtension L J) (s : ℝ), s ∈ J.carrier →
           (∀ x : L.space.M, B.solution.scalar s x ≤ A) →
           ∃ U : ℕ → TopologicalSpace.Opens L.space.M,
-            (∀ n, (U n : Set L.space.M) = riemannianBallOf (I := I3)
+            (∀ n, (U n : Set L.space.M) = riemannianBallOf (I := ThreeSpaceModel)
               (B.solution.base.metric s) L.space.basepoint ((n : ℝ) + 1)) ∧
             ExhaustsByOpen (fun n => (U n : Set L.space.M)) ∧
-            ∃ N : ℕ → ℕ, ∃ S : ∀ n, ℕ → SolutionOn (I := I3) (M := U n)
+            ∃ N : ℕ → ℕ, ∃ S : ∀ n, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n)
               (RealTimeInterval.closed (-delta) 0 (by linarith)),
               (∀ n i, IsSolutionOn (S n i)) ∧
               (∀ n i, (U n : Set L.space.M) ⊆
                 (L.maps.partialDiffeomorph (B.subseq (i + N n))).source) ∧
-              (∀ n i t (x : U n) (v w : TangentSpace I3 x),
+              (∀ n i t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
                 ((S n i).base.metric t).inner x v w =
                   ((X.term (L.subseq (B.subseq (i + N n)))).S.base.metric (t + s)).inner
                     (L.maps.partialDiffeomorph (B.subseq (i + N n)) x)
-                    (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq (i + N n))) x v)
-                    (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq (i + N n))) x w)) ∧
+                    (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N n))) x v)
+                    (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N n))) x w)) ∧
               ∃ rho : ℕ → ℕ, StrictMono rho ∧
-                ∃ G : ℝ → SmoothRiemannianMetric I3 L.space.M,
+                ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M,
                   G 0 = B.solution.base.metric s ∧
-                  IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := L.space.M)
+                  IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := L.space.M)
                     (RealTimeInterval.closed (-delta / 2) 0 (by linarith))) ∧
                   (∀ t ∈ Icc (-delta / 2) 0, SecLower (G t) 0 univ) ∧
                   (∀ t ∈ Icc (-delta / 2) 0, RiemannianMetricComplete (G t)) ∧
@@ -474,18 +474,18 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
   let _ : ConnectedSpace L.space.M := L.connected
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let U : ℕ → TopologicalSpace.Opens L.space.M := fun n =>
-    ⟨riemannianBallOf (I := I3) (B.solution.base.metric s) L.space.basepoint ((n : ℝ) + 1),
-      isOpen_riemannianBallOf (I := I3) (B.solution.base.metric s) L.space.basepoint _⟩
+    ⟨riemannianBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) L.space.basepoint ((n : ℝ) + 1),
+      isOpen_riemannianBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) L.space.basepoint _⟩
   have hbase (n : ℕ) : L.space.basepoint ∈ U n := by
-    change riemannianEDistOf (I := I3) (B.solution.base.metric s)
+    change riemannianEDistOf (I := ThreeSpaceModel) (B.solution.base.metric s)
       L.space.basepoint L.space.basepoint < ENNReal.ofReal ((n : ℝ) + 1)
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
   have hbounded (n : ℕ) : (U n : Set L.space.M) ⊆
-      riemannianClosedBallOf (I := I3) (B.solution.base.metric s)
+      riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s)
         L.space.basepoint ((n : ℝ) + 1) := by
     intro x hx
-    exact (show riemannianEDistOf (I := I3) (B.solution.base.metric s)
+    exact (show riemannianEDistOf (I := ThreeSpaceModel) (B.solution.base.metric s)
       L.space.basepoint x < ENNReal.ofReal ((n : ℝ) + 1) from hx).le
   have hmono : Monotone (fun n => (U n : Set L.space.M)) := by
     intro n m hnm
@@ -493,7 +493,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
   have hcover : (⋃ n, (U n : Set L.space.M)) = univ := by
     apply eq_univ_of_forall
     intro x
-    obtain ⟨n, hn⟩ := exists_nat_gt (riemannianEDistOf (I := I3)
+    obtain ⟨n, hn⟩ := exists_nat_gt (riemannianEDistOf (I := ThreeSpaceModel)
       (B.solution.base.metric s) L.space.basepoint x).toReal
     refine mem_iUnion.mpr ⟨n, ?_⟩
     exact (ENNReal.lt_ofReal_iff_toReal_lt
@@ -510,7 +510,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
     have hx : x ∈ ⋃ n, (U n : Set L.space.M) := by rw [hcover]; trivial
     exact mem_iUnion.mp hx
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (U n).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
   have hlocalU (n : ℕ) :=
     hdelta L.space.basepoint ((n : ℝ) + 1) (by positivity) (U n) (hbounded n)
   choose N S hS hsource hmetric hterminal C hC hjet using hlocalU
@@ -550,7 +550,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
     intro x v w
     obtain ⟨n, hxn⟩ := hUcover x
     have heq := (hG n 0 ⟨by linarith only [hd], le_rfl⟩).trans (hg0 n)
-    exact congrArg (fun k : SmoothRiemannianMetric I3 (U n) => k.inner ⟨x, hxn⟩ v w) heq
+    exact congrArg (fun k : SmoothRiemannianMetric ThreeSpaceModel (U n) => k.inner ⟨x, hxn⟩ v w) heq
   have hs0 : s ≤ 0 := by
     obtain ⟨i, hi⟩ := (eventually_mem_backwardWindow B hs).exists
     exact hi.2
@@ -580,7 +580,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
     have hn := X.secLower_zero_of_slice_convergence hPhi
       (show t + s ≤ 0 by linarith only [hs0, ht.2]) hf Ct hcanonicalt
     have hn' := hn (⟨x, hxn⟩ : U n) (mem_univ _) v w
-    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
       funext i
       exact Fin.cases rfl (fun i =>
         Fin.cases rfl (fun i =>
@@ -593,26 +593,26 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
       erw [metricRm04StandardAt_apply]
       rw [hvec] at hn'
       exact hn'
-    rw [metricRm04StandardAt_restrictOpen (I := I3) (G t) (U n)
-      (⟨x, hxn⟩ : U n) v w w v, mfderiv_subtype_val (I := I3) (U n) (⟨x, hxn⟩ : U n)]
+    rw [metricRm04StandardAt_restrictOpen (I := ThreeSpaceModel) (G t) (U n)
+      (⟨x, hxn⟩ : U n) v w w v, mfderiv_subtype_val (I := ThreeSpaceModel) (U n) (⟨x, hxn⟩ : U n)]
       at hcurv
-    change 0 ≤ metricRm04At (G t) x (vec4 (I := I3) v w w v) at hcurv
+    change 0 ≤ metricRm04At (G t) x (vec4 (I := ThreeSpaceModel) v w w v) at hcurv
     simpa only [zero_mul, hvec] using hcurv
   have hcomplete : ∀ t ∈ Icc (-delta / 2) 0, RiemannianMetricComplete (G t) := by
     intro t ht
     apply complete_at_earlier_time_of_ricci_nonnegative
-      ({ base.metric := G } : SolutionOn (I := I3) (M := L.space.M)
+      ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := L.space.M)
         (RealTimeInterval.closed (-delta / 2) 0 (by linarith only [hd]))) hGsol
       (a := -delta / 2) (b := 0) (fun _ h => h) (fun _ h => h)
     · intro r hr y v
       change 0 ≤ metricRicciAt (G r) y (vec2 v v)
-      rw [metricRicciAt_apply_eq_ricciTensor (I := I3) (G r) y v v]
+      rw [metricRicciAt_apply_eq_ricciTensor (I := ThreeSpaceModel) (G r) y v v]
       apply DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec
         (G r) y
       apply (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff (G r) y).mpr
       intro a b
       have hh := hsec r ⟨hr.1.le, hr.2.le⟩ y (mem_univ _) a b
-      have hvec : (fun i => ![a, b, b, a] i) = vec4 (I := I3) a b b a := by
+      have hvec : (fun i => ![a, b, b, a] i) = vec4 (I := ThreeSpaceModel) a b b a := by
         funext i
         exact Fin.cases rfl (fun i =>
           Fin.cases rfl (fun i =>
@@ -649,37 +649,37 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
       exact hh)
     have hinner := tendsto_nhds_unique (hnew.congr' heq) hold
     have hrestrict := congrArg
-      (fun k : SmoothRiemannianMetric I3 (U n) => k.inner (⟨x, hxn⟩ : U n) v w)
+      (fun k : SmoothRiemannianMetric ThreeSpaceModel (U n) => k.inner (⟨x, hxn⟩ : U n) v w)
       (hG n t ht)
     exact hrestrict.trans hinner
 
 theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
         (J : RealTimeInterval) (B : BackwardExtension L J) (s : ℝ), s ∈ J.carrier →
         ∃ delta : ℝ, ∃ hd : 0 < delta,
           ∃ U : ℕ → TopologicalSpace.Opens L.space.M,
-            (∀ n, (U n : Set L.space.M) = riemannianBallOf (I := I3)
+            (∀ n, (U n : Set L.space.M) = riemannianBallOf (I := ThreeSpaceModel)
               (B.solution.base.metric s) L.space.basepoint ((n : ℝ) + 1)) ∧
             ExhaustsByOpen (fun n => (U n : Set L.space.M)) ∧
-            ∃ N : ℕ → ℕ, ∃ S : ∀ n, ℕ → SolutionOn (I := I3) (M := U n)
+            ∃ N : ℕ → ℕ, ∃ S : ∀ n, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n)
               (RealTimeInterval.closed (-delta) 0 (by linarith)),
               (∀ n i, IsSolutionOn (S n i)) ∧
               (∀ n i, (U n : Set L.space.M) ⊆
                 (L.maps.partialDiffeomorph (B.subseq (i + N n))).source) ∧
-              (∀ n i t (x : U n) (v w : TangentSpace I3 x),
+              (∀ n i t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
                 ((S n i).base.metric t).inner x v w =
                   ((X.term (L.subseq (B.subseq (i + N n)))).S.base.metric (t + s)).inner
                     (L.maps.partialDiffeomorph (B.subseq (i + N n)) x)
-                    (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq (i + N n))) x v)
-                    (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq (i + N n))) x w)) ∧
+                    (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N n))) x v)
+                    (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N n))) x w)) ∧
               ∃ rho : ℕ → ℕ, StrictMono rho ∧
-                ∃ G : ℝ → SmoothRiemannianMetric I3 L.space.M,
+                ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M,
                   G 0 = B.solution.base.metric s ∧
-                  IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := L.space.M)
+                  IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := L.space.M)
                     (RealTimeInterval.closed (-delta / 2) 0 (by linarith))) ∧
                   (∀ t ∈ Icc (-delta / 2) 0, SecLower (G t) 0 univ) ∧
                   (∀ t ∈ Icc (-delta / 2) 0, RiemannianMetricComplete (G t)) ∧
@@ -731,7 +731,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem exists_convergent_backward_flow_before_time_of_scalar_le
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A : ℝ, ∃ width : ℝ, ∃ hw : 0 < width,
@@ -739,7 +739,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
           (J : RealTimeInterval) (B : BackwardExtension L J) (s : ℝ), s ∈ J.carrier →
           (∀ x : L.space.M, B.solution.scalar s x ≤ A) →
           ∃ rho : ℕ → ℕ, ∃ hrho : StrictMono rho,
-          ∃ T : SolutionOn (I := I3) (M := L.space.M)
+          ∃ T : SolutionOn (I := ThreeSpaceModel) (M := L.space.M)
             (RealTimeInterval.closed (s - width) s (by linarith)),
             IsSolutionOn T ∧ T.base.metric s = B.solution.base.metric s ∧
             (∀ t ∈ Icc (s - width) s, SecLower (T.base.metric t) 0 univ) ∧
@@ -774,7 +774,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
   have hsourceBound := hsourceBoundA X L J B s hs hscalarA
   let D := RealTimeInterval.closed (s - delta / 2) s
     (by linarith only [hd] : s - delta / 2 ≤ s)
-  let V : SolutionOn (I := I3) (M := L.space.M) D :=
+  let V : SolutionOn (I := ThreeSpaceModel) (M := L.space.M) D :=
     { base.metric := fun t => G (t - s) }
   have hV : IsSolutionOn V := by
     have ht := isSolutionOn_timeShift hG (-s)
@@ -820,13 +820,13 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
       obtain ⟨j, hj⟩ := hconv n K hK p eta heta
       refine ⟨j, fun i hi t ht => ?_⟩
       exact hj i hi (t - s) (hshift t ht)
-    have hpair : ∀ i t (x : U n) (v w : TangentSpace I3 x),
+    have hpair : ∀ i t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
         ((S' i).base.metric t).inner x v w =
           ((X.term (L.subseq (B.subseq (rho i - N n + N n)))).S.base.metric t).inner
             (L.maps.partialDiffeomorph (B.subseq (rho i - N n + N n)) x)
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph
               (B.subseq (rho i - N n + N n))) x v)
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph
               (B.subseq (rho i - N n + N n))) x w) := by
       intro i t x v w
       change (((S n (rho i - N n)).base.metric (t + -s)).inner x v) w = _
@@ -888,7 +888,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
       (hsourceBound {x} isCompact_singleton)] with i hi
     have hrm := hi.2.2.2 t ⟨by linarith only [ht.1, hwb], ht.2⟩ x (mem_singleton x)
       (L.maps.partialDiffeomorph (B.subseq (rho i)) x) (by
-        change riemannianEDistOf (I := I3) _ _ _ ≤ _
+        change riemannianEDistOf (I := ThreeSpaceModel) _ _ _ ≤ _
         erw [riemannianEDistOf_self]
         exact bot_le)
     have hrm' : FlowMetricBall.rmNormSq (X.term (L.subseq (B.subseq (rho i)))).S t
@@ -906,7 +906,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
         (T.base.metric t) x (by simp [ThreeSpace])).mpr
       intro v w
-      have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+      have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
         funext i
         fin_cases i <;> simp [vec4]
       change 0 ≤ metricRm04StandardAt (G (t - s)) x v w w v
@@ -933,13 +933,13 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
 
 theorem exists_convergent_backward_flow_before_time_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
         (J : RealTimeInterval) (B : BackwardExtension L J) (s : ℝ), s ∈ J.carrier →
         ∃ width : ℝ, ∃ hw : 0 < width, ∃ rho : ℕ → ℕ, ∃ hrho : StrictMono rho,
-          ∃ T : SolutionOn (I := I3) (M := L.space.M)
+          ∃ T : SolutionOn (I := ThreeSpaceModel) (M := L.space.M)
             (RealTimeInterval.closed (s - width) s (by linarith)),
             IsSolutionOn T ∧ T.base.metric s = B.solution.base.metric s ∧
             (∀ t ∈ Icc (s - width) s, SecLower (T.base.metric t) 0 univ) ∧

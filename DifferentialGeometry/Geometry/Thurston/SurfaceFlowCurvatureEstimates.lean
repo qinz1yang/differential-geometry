@@ -1,0 +1,21 @@
+import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureRate
+import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureTower
+import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureDecay
+import DifferentialGeometry.Geometry.Thurston.SurfaceUniformization
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow
+open Set
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry
+
+local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
+
+end DifferentialGeometry.Geometry

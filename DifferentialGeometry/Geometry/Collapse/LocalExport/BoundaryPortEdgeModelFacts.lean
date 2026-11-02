@@ -82,10 +82,10 @@ theorem edgeModelOf_slim_eq_zero_of_small (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hS : j.1 ∉ slimComparisonList S.family.toLocalPacketsOnB a.1 := fun hS => by
-    have h1 := slimComparisonList_ratio_gt S.family.toLocalPacketsOnB hΔ hΛ hLΛ hS
+  have hS : j.1 ∉ slimComparisonList S.family.toLocalChartFamilyWithEdgeFamilyOn a.1 := fun hS => by
+    have h1 := slimComparisonList_ratio_gt S.family.toLocalChartFamilyWithEdgeFamilyOn hΔ hΛ hLΛ hS
     linarith only [h1, hj]
-  change edgeModelComponent S.family.toLocalPacketsOnB S.family.zero a.1 sgn c
+  change edgeModelComponent S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c
     (.inr (.inl j)) u = 0
   simp only [edgeModelComponent, hS, ite_false]
   rfl
@@ -104,10 +104,10 @@ theorem edgeModelOf_edge_eq_zero_of_small (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
   have hji : j.1 ≠ a.1 := fun h => by
     rw [h] at hj
     linarith only [hj, hri]
-  have hE : j.1 ∉ edgeComparisonList S.family.toLocalPacketsOnB a.1 := fun hE => by
-    have h1 := edgeComparisonList_ratio_gt S.family.toLocalPacketsOnB hΔ hΛ hLΛ hE
+  have hE : j.1 ∉ edgeComparisonList S.family.toLocalChartFamilyWithEdgeFamilyOn a.1 := fun hE => by
+    have h1 := edgeComparisonList_ratio_gt S.family.toLocalChartFamilyWithEdgeFamilyOn hΔ hΛ hLΛ hE
     linarith only [h1, hj]
-  change edgeModelComponent S.family.toLocalPacketsOnB S.family.zero a.1 sgn c
+  change edgeModelComponent S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c
     (.inr (.inr (.inl j))) u = 0
   simp only [edgeModelComponent, hji, hE, ite_false]
   rfl
@@ -115,7 +115,7 @@ theorem edgeModelOf_edge_eq_zero_of_small (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
 theorem edgeModelOf_edge_listed (j : S.EdgeIdx) (hne : j.1 ≠ a.1)
     (hl : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
-      j.1 ∈ edgeComparisonList S.family.toLocalPacketsOnB a.1) (u : ℝ) :
+      j.1 ∈ edgeComparisonList S.family.toLocalChartFamilyWithEdgeFamilyOn a.1) (u : ℝ) :
     S.edgeModelOf a sgn c u (.inr (.inr (.inl j))) =
       blockLift (scaledModelBlock Δ (S.rho j.1 / S.rho a.1)
         (sgn (.inr (.inr (.inl j))) * u + c (.inr (.inr (.inl j))))) := by
@@ -125,14 +125,14 @@ theorem edgeModelOf_edge_listed (j : S.EdgeIdx) (hne : j.1 ≠ a.1)
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  change edgeModelComponent S.family.toLocalPacketsOnB S.family.zero a.1 sgn c
+  change edgeModelComponent S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c
     (.inr (.inr (.inl j))) u = _
   simp only [edgeModelComponent, hne, hl, ite_true, ite_false]
 
 theorem edgeModelOf_edge_unlisted (j : S.EdgeIdx) (hne : j.1 ≠ a.1)
     (hl : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
-      j.1 ∉ edgeComparisonList S.family.toLocalPacketsOnB a.1) (u : ℝ) :
+      j.1 ∉ edgeComparisonList S.family.toLocalChartFamilyWithEdgeFamilyOn a.1) (u : ℝ) :
     S.edgeModelOf a sgn c u (.inr (.inr (.inl j))) = 0 := by
   classical
   let _ := inducedMetricSpace S.completion.metric
@@ -140,7 +140,7 @@ theorem edgeModelOf_edge_unlisted (j : S.EdgeIdx) (hne : j.1 ≠ a.1)
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  change edgeModelComponent S.family.toLocalPacketsOnB S.family.zero a.1 sgn c
+  change edgeModelComponent S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c
     (.inr (.inr (.inl j))) u = 0
   simp only [edgeModelComponent, hne, hl, ite_false]
   rfl
@@ -159,7 +159,7 @@ theorem edgeModelOf_zero_eq_zero (k : S.ZeroIdx)
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  change edgeModelComponent S.family.toLocalPacketsOnB S.family.zero a.1 sgn c
+  change edgeModelComponent S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c
     (.inr (.inr (.inr (.inl k)))) u = 0
   simp only [edgeModelComponent, hk, ite_false]
   rfl

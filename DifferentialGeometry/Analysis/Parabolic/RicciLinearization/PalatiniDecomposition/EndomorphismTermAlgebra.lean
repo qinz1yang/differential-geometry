@@ -248,7 +248,7 @@ private lemma unitModel_metricLoweredConnectionDifferenceCoefficient_sub_apply (
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) from by
     rw [map_sub, sub_apply]]
-  rw [connectionDifference_endpoint_cocycle (I := I) g₀ g₁ gc x
+  rw [connectionDifference_cocycle (I := I) g₀ g₁ gc x
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))]
 
@@ -368,13 +368,13 @@ def palatiniAlphaA (g₀ g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTenso
   domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
     (covGrad (I := I) (M := M) g₀ 0 1 (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg))
 
-def palatiniCA (g₀ g₁ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 1 2 :=
+def palatiniConnectionDifferenceRaised (g₀ g₁ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 1 2 :=
   cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
     (domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))
 
 def palatiniAlphaB (g₀ g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 2 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2 (palatiniCA (I := I) (M := M) g₀ g₁)
+  ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2 (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)
     (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg)
 
 def palatiniAlpha (g₀ g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 2 :=
@@ -595,7 +595,7 @@ private lemma palatiniAlphaB_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
   rw [unitModel, palatiniAlphaB, operatorFieldComposition_toSection]
   rw [ContinuousLinearMap.comp_apply]
   rw [palatiniOmega_toSection_unit_eq_flat (I := I) (M := M) g₀ g₁ g_bg x]
-  rw [palatiniCA, cometricRaiseSlot0Field_toSection]
+  rw [palatiniConnectionDifferenceRaised, cometricRaiseSlot0Field_toSection]
   set D : Tensor0SSpace 3 I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
       (domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)

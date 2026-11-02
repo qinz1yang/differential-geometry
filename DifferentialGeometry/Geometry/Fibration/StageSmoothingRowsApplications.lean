@@ -60,7 +60,7 @@ theorem exists_firstStageSmoothing_of_tendsto_zero_scale (Kj : ℕ) :
         1000000 * Δ * Λ < 1 / 100000 →
         ∀ sg eg : ℝ, 0 < sg → sg ≤ Ξ Γ / 640 →
         ∀ (A : FirstStagePlanes P Γ sg eg) (x₀ : X),
-        Nonempty (Cfs15StageOutput (gafStageDim 0) Kj (Ξ Γ) cw
+        Nonempty (CloudManifold (gafStageDim 0) Kj (Ξ Γ) cw
           (gafCloud P.toLocalChartFamily P.zero 0) (gafCloudEnlarged P.toLocalChartFamily P.zero 0)
           (fun x => sg * ρ (A.rsel x₀ x)) A.plane) := by
   obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := exists_smoothing_modulus 0 Kj
@@ -90,7 +90,7 @@ theorem exists_edgeStageSmoothing_of_tendsto_zero_scale (Kj : ℕ) :
         1000000 * Δ * Λ < 1 / 100000 →
         ∀ sg eg : ℝ, 0 < sg → sg ≤ Ξ Γ / 640 →
         ∀ (A : EdgeStagePlanes P Γ sg eg) (x₀ : X),
-        Nonempty (Cfs15StageOutput (gafStageDim 1) Kj (Ξ Γ) cw
+        Nonempty (CloudManifold (gafStageDim 1) Kj (Ξ Γ) cw
           (gafCloud P.toLocalChartFamily P.zero 1) (gafCloudEnlarged P.toLocalChartFamily P.zero 1)
           (fun x => sg * ρ (A.rsel x₀ x)) A.plane) := by
   obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := exists_smoothing_modulus 1 Kj
@@ -120,7 +120,7 @@ theorem exists_slimStageSmoothing_of_tendsto_zero_scale (Kj : ℕ) :
         1000000 * Δ * Λ < 1 / 100000 →
         ∀ sg eg : ℝ, 0 < sg → sg ≤ Ξ Γ / 640 →
         ∀ (A : SlimStagePlanes P Γ sg eg) (x₀ : X),
-        Nonempty (Cfs15StageOutput (gafStageDim 2) Kj (Ξ Γ) cw
+        Nonempty (CloudManifold (gafStageDim 2) Kj (Ξ Γ) cw
           (gafCloud P.toLocalChartFamily P.zero 2) (gafCloudEnlarged P.toLocalChartFamily P.zero 2)
           (fun x => sg * ρ (A.rsel x₀ x)) A.plane) := by
   obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := exists_smoothing_modulus 2 Kj
@@ -149,7 +149,7 @@ theorem exists_firstStageSmoothing_of_tolerance (Kj : ℕ) (εa : ℝ) (hεa : 0
         1000000 * Δ * Λ < 1 / 100000 →
         ∀ Γ sg eg : ℝ, 0 < Γ → Γ ≤ dstar → 0 < sg → 128 * εa⁻¹ * sg ≤ 1 / 5 →
         ∀ (A : FirstStagePlanes P Γ sg eg) (x₀ : X),
-        Nonempty (Cfs15StageOutput (gafStageDim 0) Kj εa cw
+        Nonempty (CloudManifold (gafStageDim 0) Kj εa cw
           (gafCloud P.toLocalChartFamily P.zero 0) (gafCloudEnlarged P.toLocalChartFamily P.zero 0)
           (fun x => sg * ρ (A.rsel x₀ x)) A.plane) := by
   obtain ⟨dstar, hdstar, cw, hcw, h⟩ := exists_smoothing_on_cloud 0 Kj εa hεa hεa10

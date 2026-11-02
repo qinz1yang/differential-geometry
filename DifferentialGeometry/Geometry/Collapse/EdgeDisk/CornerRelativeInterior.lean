@@ -53,7 +53,7 @@ theorem relInterior_of_wholeCornerTube (hEB : Module.finrank ℝ EB = 2) {f : Y 
       (p ∈ Subtype.val '' interior (Subtype.val ⁻¹' Medge : Set M₂) ↔ 0 ≤ h p ∧ T p < 0) ∧
       (p ∈ M₂ \ Subtype.val '' interior (Subtype.val ⁻¹' Medge : Set M₂) ↔
         0 ≤ T p ∧ 0 ≤ h p) := by
-  obtain ⟨Φ, hc₀Φ, -, -, htube, hcoord, hside⟩ := exists_whole_corner_tube74 hEB hfc hfcl hc₀
+  obtain ⟨Φ, hc₀Φ, -, -, htube, hcoord, hside⟩ := exists_corner_chart_of_surjective_mfderiv hEB hfc hfcl hc₀
     hTb hhb hdesc hcen hx₀ hf hrank hN hfib (Vtx := {y | h y ≤ 0}) (Edg := Medge)
     (Reg := {y | 0 ≤ T y ∧ 0 ≤ h y}) (fun y hy => ⟨Iff.rfl, (hsign y hy).2, Iff.rfl⟩)
   refine ⟨Φ.source, Φ.open_source, hc₀Φ, fun p hp => ?_⟩

@@ -20,7 +20,7 @@ def corrBilin (σ : ℕ) :
     (ContinuousLinearMap.compL ℝ E (E →L[ℝ] E)
       (Tensor0SModel σ ℝ E →L[ℝ] Tensor0SModel σ ℝ E) (lieDerivCorrectionOpL σ))
 
-theorem corrBilin_O35_apply (σ : ℕ) (Γ : E →L[ℝ] E →L[ℝ] E) (α : Tensor0SModel σ ℝ E) (X : E) :
+theorem corrBilin_apply (σ : ℕ) (Γ : E →L[ℝ] E →L[ℝ] E) (α : Tensor0SModel σ ℝ E) (X : E) :
     haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
     corrBilin (E := E) σ Γ α X = lieDerivCorrection σ (Γ X) α := by
   simp [corrBilin]
@@ -32,7 +32,7 @@ theorem eq_curry_totalCov_add (σ : ℕ) (Dα : E →L[ℝ] Tensor0SModel σ ℝ
         (totalCovDerivTensor0SModelAt σ Dα Γ α) + corrBilin (E := E) σ Γ α := by
   ext X slots
   simp only [add_apply, continuousMultilinearCurryLeftEquiv_apply,
-    totalCovDeriv_tensor0SModelAt_apply_cons, corrBilin_O35_apply,
+    totalCovDeriv_tensor0SModelAt_apply_cons, corrBilin_apply,
     covariantDeriv_tensor0SModelAt_apply, sub_apply]
   ring
 

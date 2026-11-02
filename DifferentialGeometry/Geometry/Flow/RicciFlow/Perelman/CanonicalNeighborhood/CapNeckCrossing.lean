@@ -19,8 +19,8 @@ universe u
 theorem exists_cap_inner_boundary_graph_at_neck_crossing_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (epsc C1 C2 t : ℝ) (x p : M)
         (witness : CanonicalWitness S epsc C1 C2 x t), witness.capTubeHasNeckChart eps →
         ∀ (cap : LocalCap S epsc x t witness.domain.carrier)
@@ -30,8 +30,8 @@ theorem exists_cap_inner_boundary_graph_at_neck_crossing_tolerance :
           ∀ (nk : SpatialNeck (S.base.metric t) eps p) (u v : Sphere 2) (a : ℝ),
             |a| ≤ 4 → nk.map (u, a) = cap.tubeMap (v, 0) →
             ∃ (q : M) (tube : StrongNeck S eps q t)
-              (eta : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (f : Sphere 2 → ℝ),
-              (∀ z, tube.map z = cap.tubeMap z) ∧ ContMDiff I2 𝓘(ℝ) ∞ f ∧
+              (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (f : Sphere 2 → ℝ),
+              (∀ z, tube.map z = cap.tubeMap z) ∧ ContMDiff SphereModel 𝓘(ℝ) ∞ f ∧
               (∀ z, |f z - a| < 1 / 10) ∧ f u = a ∧
               (∀ z, (z, f z) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
               (∀ z, nk.map (z, f z) = cap.tubeMap (eta z, 0)) ∧
@@ -78,8 +78,8 @@ universe u
 theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (epsc C1 C2 t : ℝ) (x p : M)
         (witness : CanonicalWitness S epsc C1 C2 x t), witness.capTubeHasNeckChart eps →
         ∀ (cap : LocalCap S epsc x t witness.domain.carrier)
@@ -88,9 +88,9 @@ theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_tolerance :
           witness.alternative = CanonicalAlternative.cap cap depth →
           ∀ (nk : SpatialNeck (S.base.metric t) eps p) (u v : Sphere 2) (a : ℝ),
             |a| ≤ 1 → nk.map (u, a) = cap.tubeMap (v, 0) →
-            ∃ (b : ℝ) (eta : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
-              (f : Sphere 2 → ℝ) (A : PartialDiffeomorph IC I3 Cylinder M ∞),
-              (b = -2 ∨ b = 2) ∧ ContMDiff I2 𝓘(ℝ) ∞ f ∧
+            ∃ (b : ℝ) (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
+              (f : Sphere 2 → ℝ) (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+              (b = -2 ∨ b = 2) ∧ ContMDiff SphereModel 𝓘(ℝ) ∞ f ∧
               (∀ z, |f z - a| < 1 / 10) ∧ f u = a ∧
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
               (∀ z t, A (z, t) = nk.map (z, f z + (b - f z) * t)) ∧

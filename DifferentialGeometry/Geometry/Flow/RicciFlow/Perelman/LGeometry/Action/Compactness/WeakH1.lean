@@ -114,7 +114,7 @@ variable {D' : RealTimeInterval}
 private theorem lChartKin_bound
     (S : SolutionOn (I := J) (M := N) D')
     (hMet : MetricFamilySmoothOn (I := J) (M := N) D' S.family.metric)
-    (hSc : ScalarSTContOn (I := J) (M := N) S)
+    (hSc : ScalarContinuousOn (I := J) (M := N) S)
     (T a b : Real) (hab : a ≤ b)
     (p : N) (alpha : Nat → Real → N)
     (u : Nat → timeH1 F (b - a))
@@ -180,7 +180,7 @@ private theorem lChartKin_bound
 theorem lChartH1_subseq
     (S : SolutionOn (I := J) (M := N) D')
     (hMet : MetricFamilySmoothOn (I := J) (M := N) D' S.family.metric)
-    (hSc : ScalarSTContOn (I := J) (M := N) S)
+    (hSc : ScalarContinuousOn (I := J) (M := N) S)
     (T a b : Real) (hab : a ≤ b)
     (p : N) (alpha : Nat → Real → N)
     (u : Nat → timeH1 F (b - a))

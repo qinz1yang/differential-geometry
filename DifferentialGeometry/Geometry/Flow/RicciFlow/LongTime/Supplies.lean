@@ -47,7 +47,7 @@ theorem hpre_of_supply_tower {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_fresh_theta_ev_noProtC_aligned
+theorem incomingBall_scalarComparison_of_freshSeed_noCapWindow_aligned
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -235,7 +235,7 @@ theorem sliceBCBD_kernel_fresh_theta_ev_noProtC_aligned
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-theorem sliceBCBD_kernel_fresh_sep_noProtC_aligned
+theorem incomingBall_scalarComparison_of_freshSeed_noCapWindow_and_separation_aligned
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -381,7 +381,7 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_aligned
     have hC := hc i hi hl A b h3
     have hP := hsep4 n i hi b hl h3
     linarith
-  exact sliceBCBD_kernel_fresh_theta_ev_noProtC_aligned (hεcone := hεcone) (hC20 := hC20)
+  exact incomingBall_scalarComparison_of_freshSeed_noCapWindow_aligned (hεcone := hεcone) (hC20 := hC20)
     (hphi := hphi) (hθ₀ := hθ₀) (hjt := hjt) (htj := htj) (hcanK := hcanK) (hacc := hacc)
     (hrad := fun n => le_trans (by linarith) (hrad2 n)) (hord := hord) (hpinchK0 := hpinchK0)
     (hnotK := hnotKev) (Kh := fun n => (K n).toHistory) (hKh := rfl) (σ := σ) (hσ := hσ) (y := y)

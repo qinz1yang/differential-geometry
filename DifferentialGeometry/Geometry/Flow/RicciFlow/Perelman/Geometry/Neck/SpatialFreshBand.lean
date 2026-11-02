@@ -11,8 +11,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  (g : SmoothRiemannianMetric I3 M) {eps : ℝ} {K : Set M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} {K : Set M}
   (hK : IsCompact K) (heps : eps ≤ 1 / 156000) (p : ℕ → M)
   (neck : ∀ n, SpatialNeck g eps (p n))
   (hp : ∀ n, (neck n).map ((neck n).center, 3 / 2) ∈ K)

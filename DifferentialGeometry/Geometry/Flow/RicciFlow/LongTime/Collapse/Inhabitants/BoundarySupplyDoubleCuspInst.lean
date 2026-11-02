@@ -21,7 +21,7 @@ theorem exists_boundary_analytic_supply_double_cusp (K : ℕ) (hK : 10 ≤ K) :
             letI := (S.models n).connected₀
             ∃ Pk : BoundaryCollarWithProductOrSeparation (S.models n).W₀ (S.models n).g₀ K A
                 (boundaryCounterexampleRatio D.δStar (n + 1))
-                (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
+                (cuspTolerance (closedBetaByDimension R.later.split.β₁ R.later.excl 1) R.cuspQuality
                   R.cuspQuality),
               Pk.cusp = (S.models n).B₀ := by
   obtain ⟨A, hA, hseq⟩ := exists_doubleCusp_standing_sequence_ratio K
@@ -29,7 +29,7 @@ theorem exists_boundary_analytic_supply_double_cusp (K : ℕ) (hK : 10 ≤ K) :
   obtain ⟨W, hW, g, B, hc, hvol, hder⟩ := hseq D.δStar D.δStar_pos
   obtain ⟨S⟩ := hD W g B (fun n => ⟨hvol n, hder n⟩)
   obtain ⟨R⟩ := exists_boundaryRegisterWithDetailedErrors D S.thresholds
-  obtain ⟨N, hN, hn⟩ := S.exists_packet_rest R
+  obtain ⟨N, hN, hn⟩ := S.exists_tail_boundaryCollarCompletionResidual R
   refine ⟨A, hA, D, W, hW, g, B, hc, S, R, N, hN, fun n hNn => ?_⟩
   obtain ⟨Pk, hPk, -⟩ := hn n hNn
   exact ⟨Pk, hPk⟩

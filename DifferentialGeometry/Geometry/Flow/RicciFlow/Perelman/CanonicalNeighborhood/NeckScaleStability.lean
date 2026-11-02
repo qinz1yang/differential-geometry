@@ -18,13 +18,13 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold I3 ∞ P] [T2Space P] [SigmaCompactSpace P]
+  [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
-private local instance neckScaleStabilityC1 : IsManifold I3 1 P :=
+private local instance neckScaleStabilityC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
-    {Sm : SolutionOn (I := I3) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
+    {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
     {alpha : ℝ} {p : P} (nk : StrongNeck Sm (neckModelTolerance alpha) p 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (U : TopologicalSpace.Opens P) (hUcompact : IsCompact (closure (U : Set P)))
@@ -33,12 +33,12 @@ theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
     ∃ eta beta : ℝ, 0 < eta ∧ 0 < beta ∧
       ∀ c : ℝ, ∀ hc : 0 < c, |c - Sm.scalar 0 p| < eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D), IsSolutionOn S →
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+      ∀ {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D), IsSolutionOn S →
       ∀ {x : M} {t : ℝ} (hQ : 0 < S.scalar t x) {b : ℝ}, b < -1 →
       MapsTo (parabolicTime t (S.scalar t x)) (Icc b 0) D.carrier →
       MapsTo (parabolicTime t (S.scalar t x)) (Ioo b 0) D.regular →
-      ∀ F : PartialDiffeomorph I3 I3 P M ∞, (U : Set P) ⊆ F.source → F p = x →
+      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source → F p = x →
       MetricComparisonOn (rescaledMetric Sm 0 c hc) (rescaledMetric S t (S.scalar t x) hQ)
         F U (Icc (-1 : ℝ) 0) ⌈(2 * alpha)⁻¹⌉₊ beta →
       ∃ nk' : StrongNeck S (2 * alpha) x t,

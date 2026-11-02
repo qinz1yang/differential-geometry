@@ -73,7 +73,7 @@ def rescale (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) : RetainedCoreH
   event_output := (H.toHistory.rescale r hr).event_output
   finalSlab := fun h =>
     (H.finalSlab ((div_lt_div_iff_of_pos_right hr).mp h)).rescale r hr
-  final_initial := (H.toHistory.rescale r hr).final_initial
+  horizon_slab_initial_metric := (H.toHistory.rescale r hr).final_initial
 
 theorem toHistory_rescale (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) :
     (H.rescale r hr).toHistory = H.toHistory.rescale r hr :=

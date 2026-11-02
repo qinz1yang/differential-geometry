@@ -102,7 +102,7 @@ theorem abs_mfderiv_add_inner_le_of_lipschitz_finite [CompleteSpace M] {r : ℕ�
   exact DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_add_inner_le_of_lipschitz_infDist
     (g := g) (r := r) hr hnorm hY hx hF hL hlip hv w
 
-theorem exists_localized_distance_smoothing_lfr02 [CompleteSpace M] {r : ℕ∞}
+theorem exists_localized_distance_smoothing_with_gradient_bound [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

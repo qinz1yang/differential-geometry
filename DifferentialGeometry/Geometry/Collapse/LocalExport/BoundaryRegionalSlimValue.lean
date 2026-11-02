@@ -34,7 +34,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def SlimCentreOn.coord {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
-  let P := S.packet
+  let P := S.zeroLevelChart
   letI := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

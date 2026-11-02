@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
+import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 import DifferentialGeometry.Topology.Manifold.LocalExtrema
 import DifferentialGeometry.Topology.Order.LocalExtrema
 import DifferentialGeometry.Topology.Ehresmann.ArcEndChart

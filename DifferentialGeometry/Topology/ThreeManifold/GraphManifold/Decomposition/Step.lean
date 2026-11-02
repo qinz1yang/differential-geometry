@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1WSideRimProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormBadModelsApplications
 
 set_option autoImplicit false

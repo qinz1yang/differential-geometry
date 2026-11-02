@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilingBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelLocalCanonicalCutoffSupplyFromWindowProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelLocalCanonicalCutoffSupplyFromWindowEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -21,8 +21,8 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-theorem local_canonical_cutoff_supply_of_producers_and_canonical_windows_with_witness_ceiling {η₁ : ℝ} (hη : 0 < η₁) (hη' : η₁ < 1 / 11) :
-    0 < DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} η₁ ∧ 1 ≤ DifferentialGeometry.RicciFlow.LongTime.csHN.{u} η₁ ∧ ∀ Ctime₀ : ℝ≥0,
+theorem local_canonical_cutoff_supply_with_spatial_ceilings_of_canonical_windows {η₁ : ℝ} (hη : 0 < η₁) (hη' : η₁ < 1 / 11) :
+    0 < DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} η₁ ∧ 1 ≤ DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} η₁ ∧ ∀ Ctime₀ : ℝ≥0,
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -31,8 +31,8 @@ theorem local_canonical_cutoff_supply_of_producers_and_canonical_windows_with_wi
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
       {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
       {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0},
-      DifferentialGeometry.RicciFlow.LongTime.csHN.{u} η₁ ≤ C1₁ → DifferentialGeometry.RicciFlow.LongTime.csHN.{u} η₁ ≤ C2₁ →
-        DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} η₁ ≤ Ctime₁ →
+      DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} η₁ ≤ C1₁ → DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} η₁ ≤ C2₁ →
+        DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} η₁ ≤ Ctime₁ →
     (AntitoneOn q.neckRadius (Ici 0)) →
     (Tendsto q.delta atTop (𝓝 0)) →
     ∀ (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q),
@@ -56,13 +56,13 @@ theorem local_canonical_cutoff_supply_of_producers_and_canonical_windows_with_wi
     (∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
     ∃ Tmin : ℕ → ℝ, ∀ {T₀ Qt : ℕ → ℝ}, (∀ n, Tmin n ≤ T₀ n) →
-    HnJ11F8 F q ε C1 C2 Ctime a₀ T₀ Qt η₁ C1₁ C2₁ Ctime₁ →
-    HnJ15F8 F q ε C1 C2 Ctime a₀ T₀ Qt η₁ C1₁ C2₁ Ctime₁ →
-    HnOpenF8J F q ε C1 C2 Ctime a₀ T₀ Qt Cb η₁ C1₁ C2₁ Ctime₁ →
-    hgapJF8_loc F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
+    windowNoncollapsingTransfer F q ε C1 C2 Ctime a₀ T₀ Qt η₁ C1₁ C2₁ Ctime₁ →
+    eventSlabNoncollapsing F q ε C1 C2 Ctime a₀ T₀ Qt η₁ C1₁ C2₁ Ctime₁ →
+    windowMetricComparison F q ε C1 C2 Ctime a₀ T₀ Qt Cb η₁ C1₁ C2₁ Ctime₁ →
+    localCanonicalCutoffSupplyWithSpatialCeilings F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨hCtHN, hCs, hG9⟩ := RetainedCoreHistory.no_spatial_canonical_time_control_at_witness_ceiling.{u} hη hη'
-  generalize DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} η₁ = CtHN at hCtHN hG9 ⊢
-  generalize DifferentialGeometry.RicciFlow.LongTime.csHN.{u} η₁ = Cs at hCs hG9 ⊢
+  generalize DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} η₁ = CtHN at hCtHN hG9 ⊢
+  generalize DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} η₁ = Cs at hCs hG9 ⊢
   refine ⟨hCtHN, hCs, fun Ctime₀ => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCbb, hζb, hδb, hRnb, hm₀b, hmain⟩ := hG9 Ctime₀
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCbb, hζb, hδb, hRnb, hm₀b, ?_⟩
@@ -113,11 +113,11 @@ theorem local_canonical_cutoff_supply_of_producers_and_canonical_windows_with_wi
     (pF := fun n => q.rescale (c n) (hc n))
     (recordsK := fun n => (Ho n).recordsKRescale (hc n) (recordsK n))
     (fun n i => (records (ind n) i).rescale (c n) (hc n)) (a₀ := fun n => a₀ / c n)
-    (fun n => (Ho n).hHI_rescale (hc n) (hHI (ind n)))
+    (fun n => (Ho n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI (ind n)))
     (fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcan n))
     (fun n => (Ho n).hδF_rescale (hc n) (hδo n)) hacco hrado hordo hQs
     (fun n => (Ho n).eventSlabsDerivT_rescale (hc n)
-      (DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+      (DifferentialGeometry.RicciFlow.LongTime.incoming_slab_derivative_bound_of_time_derivative_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
         ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
         (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n))
     (fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale (hc n)
@@ -166,7 +166,7 @@ theorem local_canonical_cutoff_supply_of_producers_and_canonical_windows_with_wi
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale (c n) (hc n),
     fun n => q.rescale (c n) (hc n), fun n => (Ho n).recordsKRescale (hc n) (recordsK n),
     fun n => a₀ / c n, ⟨fun n i => (records (ind n) i).rescale (c n) (hc n)⟩, hPhi,
-    fun n => (Ho n).hHI_rescale (hc n) (hHI (ind n)),
+    fun n => (Ho n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI (ind n)),
     fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcan n),
     fun n => (Ho n).hδF_rescale (hc n) (hδ n), hacc, hrad, hord,
     fun n => (Ho n).hscaleK_rescale (hc n) (recordsK n) (hJ6 n),
@@ -176,7 +176,7 @@ theorem local_canonical_cutoff_supply_of_producers_and_canonical_windows_with_wi
     fun n hK => (Ho n).phiAlmostNonnegative_finalSlab_rescale hphi (hc n) (records (ind n))
       ha₀ (hHI (ind n)) (le_max_left _ _) hK,
     fun n => (Ho n).eventSlabsDerivT_rescale (hc n)
-      (DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+      (DifferentialGeometry.RicciFlow.LongTime.incoming_slab_derivative_bound_of_time_derivative_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
         ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
         (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n),
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale (hc n)

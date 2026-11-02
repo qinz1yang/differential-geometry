@@ -116,7 +116,7 @@ theorem exists_window_spatial_cap_frontier_of_metric_close
         Nonempty (CapCore K.carrier) ∧ z ∈ interior K.carrier ∧
         (∀ w : neckBuffer eps, (nk.map w.val).val = (r+w.val.2) • (w.val.1 : ThreeSpace)) ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q,s)) ∧
-        IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
+        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
         (∀ q : Sphere 2, ∀ t : ℝ, s+t ∈ Ioo (-eps⁻¹) eps⁻¹ →
           (nk.map (q,s+t) ∈ K.carrier ↔ t ≤ 0)) ∧
         |metricScalarAt g p - 1| ≤ 4323 * η := by

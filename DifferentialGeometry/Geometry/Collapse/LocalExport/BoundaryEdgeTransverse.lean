@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornerIndependenceG6C
+import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndependence
 
 set_option autoImplicit false
 
@@ -34,7 +34,7 @@ theorem mvfderiv_congr_nhds {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace
     Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(ℝ, ℝ)) h]
   rfl
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -45,31 +45,31 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem contMDiffAt_comp_stageMap {p : W.Carrier}
-    {h : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ}
+    {h : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ}
     (hh : ContDiffAt ℝ ∞ h (C.toChain.stageMap 1 p)) :
     ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ (fun q => h (C.toChain.stageMap 1 q)) p :=
   hh.contMDiffAt.comp p (C.stageMap_contMDiff 1 p)
 
 theorem surjective_comp_height {Bs : Bases C.toChain} {p : W.Carrier}
     (hp : p ∈ Bs.edgeParent) (hT : C.toChain.heightRatio p = 4 * Δ)
-    {h : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ}
+    {h : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ}
     (hh : DifferentiableAt ℝ h (C.toChain.stageMap 1 p))
     (hreg : mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0) :
     Surjective fun v : TangentSpace W.model p =>
       (mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p v,
         mvfderiv W.model C.toChain.heightRatio p v) := by
   have hf : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.stageMap 1) p :=
     (C.stageMap_contMDiff 1 p).mdifferentiableAt (by simp)
   have hrank : C.toChain.stageRank 1 p = 1 := Bs.parent.edgeParent_rank p hp
   let L : TangentSpace W.model p →ₗ[ℝ]
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
     (mvfderiv W.model (C.toChain.stageMap 1) p :
-      TangentSpace W.model p →L[ℝ] BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      TangentSpace W.model p →L[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
   have hdim : Module.finrank ℝ (TangentSpace W.model p) = 3 := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
     exact finrank_euclideanSpace_fin
@@ -85,6 +85,6 @@ theorem surjective_comp_height {Bs : Bases C.toChain} {p : W.Carrier}
   change mvfderiv W.model (h ∘ C.toChain.stageMap 1) p w = 0
   rw [hc, h0, map_zero]
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

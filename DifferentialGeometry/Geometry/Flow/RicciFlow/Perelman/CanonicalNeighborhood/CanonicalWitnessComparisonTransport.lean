@@ -19,20 +19,20 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
-private local instance canonicalWitnessComparisonTransportC1 : IsManifold I3 1 P :=
+private local instance canonicalWitnessComparisonTransportC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private theorem StrongNeck.comparison_jet_differentiableWithinAt_of_buffer
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := P) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
     {eps a t : ℝ} {x : P} (nk : StrongNeck S eps x t)
     (hbuffer : a < t - (S.scalar t x)⁻¹) (hslab : Icc a t ⊆ D.carrier)
     (hreg : Ioo a t ⊆ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0)
     (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
-    (v : Fin 2 → TangentSpace IC y) :
+    (v : Fin 2 → TangentSpace CylinderModel y) :
     DifferentiableWithinAt ℝ (fun r => nk.comparison.jet q r y v) (Icc (-1 : ℝ) 0) s := by
   let Q : ℝ := S.scalar t x
   have hQ : 0 < Q := nk.Q_pos
@@ -42,8 +42,8 @@ private theorem StrongNeck.comparison_jet_differentiableWithinAt_of_buffer
   have hct : parabolicTime t Q (-1) < t := by
     rw [hstart]
     exact sub_lt_self _ (inv_pos.mpr hQ)
-  let w : Fin 2 → TangentSpace I3 (nk.map y) := fun j => mfderiv IC I3 nk.map y (v j)
-  have hsource0 := (tensor0SEvalCLM (I := I3) (x := nk.map y) w).contDiff.comp_contDiffOn
+  let w : Fin 2 → TangentSpace ThreeSpaceModel (nk.map y) := fun j => mfderiv CylinderModel ThreeSpaceModel nk.map y (v j)
+  have hsource0 := (tensor0SEvalCLM (I := ThreeSpaceModel) (x := nk.map y) w).contDiff.comp_contDiffOn
     (metricTensor_contDiffOn_time S hS hat hct hslab hreg (nk.map y))
   have htime : ContDiff ℝ ∞ (parabolicTime t Q) :=
     contDiff_const.add (contDiff_id.div_const Q)
@@ -74,8 +74,8 @@ private theorem StrongNeck.comparison_jet_differentiableWithinAt_of_buffer
       (fun r => (nk.cylinder.metric r).inner y (v 0) (v 1)) (Icc (-1) 0) := by
     have hh : ContDiff ℝ ∞ (fun r : ℝ =>
         2 * (1 - r) * inner ℝ
-          (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 (v 0).1)
-          (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 (v 1).1) +
+          (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 (v 0).1)
+          (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 (v 1).1) +
             (v 0).2 * (v 1).2) := by fun_prop
     exact hh.contDiffOn.congr (fun r hr => nk.cylinder.inner_eq r hr.2 y (v 0) (v 1))
   have hzero : ContDiffOn ℝ ∞ (fun r => nk.comparison.jet 0 r y v) (Icc (-1) 0) :=
@@ -86,7 +86,7 @@ private theorem StrongNeck.comparison_jet_differentiableWithinAt_of_buffer
     (fun b r hr => nk.comparison.jet_succ b r hr y hy v) q).differentiableWithinAt (by simp)
 
 theorem StrongNeck.exists_rescaled_transport_tolerances
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := P) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
     {alpha a t : ℝ} {p : P} (nk : StrongNeck S (neckModelTolerance alpha) p t)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hbuffer : a < t - (S.scalar t p)⁻¹) (hslab : Icc a t ⊆ D.carrier)
@@ -97,12 +97,12 @@ theorem StrongNeck.exists_rescaled_transport_tolerances
     ∃ eta beta : ℝ, 0 < eta ∧ 0 < beta ∧
       ∀ c : ℝ, ∀ hc : 0 < c, |c - S.scalar t p| < eta →
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-        [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N],
-      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := I3) (M := N) D'), IsSolutionOn S' →
+        [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
+      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
       ∀ {x : N} {t' : ℝ} (hQ : 0 < S'.scalar t' x) {b : ℝ}, b < -1 →
       MapsTo (parabolicTime t' (S'.scalar t' x)) (Icc b 0) D'.carrier →
       MapsTo (parabolicTime t' (S'.scalar t' x)) (Ioo b 0) D'.regular →
-      ∀ F : PartialDiffeomorph I3 I3 P N ∞, (U : Set P) ⊆ F.source → F p = x →
+      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞, (U : Set P) ⊆ F.source → F p = x →
       MetricComparisonOn (rescaledMetric S t c hc) (rescaledMetric S' t' (S'.scalar t' x) hQ)
         F U (Icc (-1 : ℝ) 0) ⌈(2 * alpha)⁻¹⌉₊ beta →
       ∃ nk' : StrongNeck S' (2 * alpha) x t',
@@ -175,12 +175,12 @@ theorem StrongNeck.exists_rescaled_transport_tolerances
     exact nk.comparison_jet_differentiableWithinAt_of_buffer hS hbuffer hslab hreg q hs y
       (hsub hy) v
 
-theorem exists_tolerance_abs_metricScalarAt_sub_lt (h : ℝ → SmoothRiemannianMetric I3 P)
+theorem exists_tolerance_abs_metricScalarAt_sub_lt (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P)
     (s : ℝ) (y : P) {eta : ℝ} (heta : 0 < eta) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-        [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N]
-        {g : ℝ → SmoothRiemannianMetric I3 N} {F : PartialDiffeomorph I3 I3 P N ∞}
+        [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+        {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞}
         {A : Set P} {times : Set ℝ} {order : ℕ},
         MetricComparisonOn h g F A times order delta →
         ∀ U : TopologicalSpace.Opens P, (U : Set P) ⊆ F.source → (U : Set P) ⊆ A →
@@ -188,7 +188,7 @@ theorem exists_tolerance_abs_metricScalarAt_sub_lt (h : ℝ → SmoothRiemannian
         |metricScalarAt (g s) (F y) - metricScalarAt (h s) y| < eta := by
   let B := normSq0S (h s) y 4 (metricRm04At (h s) y)
   let Kb := (Module.finrank ℝ ThreeSpace : ℝ) * Real.sqrt B
-  have hRic : ∀ v w : TangentSpace I3 y, |ricciTensor (h s) y v w| ≤
+  have hRic : ∀ v w : TangentSpace ThreeSpaceModel y, |ricciTensor (h s) y v w| ≤
       Kb * Real.sqrt ((h s).inner y v v) * Real.sqrt ((h s).inner y w w) := by
     apply abs_ricciTensor_le_of_riemannOp_le (h s)
     intro a b c
@@ -207,7 +207,7 @@ theorem exists_tolerance_abs_metricScalarAt_sub_lt (h : ℝ → SmoothRiemannian
   exact (C.scalar_sub_le_of_ricci_bound U hU hUA hs hpos.le hone horder hy hRic).trans_lt hsmall
 
 theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := P) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
     {alpha a t : ℝ} {p : P} (nk : StrongNeck S (neckModelTolerance alpha) p t)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hbuffer : a < t - 2 * (S.scalar t p)⁻¹) (hslab : Icc a t ⊆ D.carrier)
@@ -217,10 +217,10 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
     (houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map y ∈ K) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-        [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N],
-      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := I3) (M := N) D'), IsSolutionOn S' →
+        [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
+      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
       Icc a t ⊆ D'.carrier → Ioo a t ⊆ D'.regular →
-      ∀ F : PartialDiffeomorph I3 I3 P N ∞, (U : Set P) ⊆ F.source →
+      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞, (U : Set P) ⊆ F.source →
       MetricComparisonOn S.base.metric S'.base.metric F U
         (Icc (t - 2 * (S.scalar t p)⁻¹) t) ⌈(2 * alpha)⁻¹⌉₊ delta →
       ∃ nk' : StrongNeck S' (2 * alpha) (F p) t,
@@ -274,7 +274,7 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
   have hat : a < t - 2 * Q⁻¹ := hbuffer
   have hwin : t - 2 * Q⁻¹ < t := by linarith
   have hdiff : ∀ b s, s ∈ Icc (-1 : ℝ) 0 → ∀ y ∈ (U : Set P),
-      ∀ v : Fin 2 → TangentSpace I3 y,
+      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
         DifferentiableWithinAt ℝ (fun r => C.jet b r y v) (Icc (t - 2 * Q⁻¹) t)
           (parabolicTime t c s) := by
     intro b s hs y hy v
@@ -321,7 +321,7 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
   exact htransfer c hc hceta N S' hS' hc hb hdomain hregular F hF rfl C₂
 
 theorem LocalNeck.exists_transport_tolerance_of_metricComparisonOn
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := P) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
     {alpha a t : ℝ} {p : P} {V : Set P} (L : LocalNeck S (neckModelTolerance alpha) p t V)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hbuffer : a < t - 2 * (S.scalar t p)⁻¹) (hslab : Icc a t ⊆ D.carrier)
@@ -331,10 +331,10 @@ theorem LocalNeck.exists_transport_tolerance_of_metricComparisonOn
     (houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, L.strong.map y ∈ K) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-        [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N],
-      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := I3) (M := N) D'), IsSolutionOn S' →
+        [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
+      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
       Icc a t ⊆ D'.carrier → Ioo a t ⊆ D'.regular →
-      ∀ F : PartialDiffeomorph I3 I3 P N ∞, (U : Set P) ⊆ F.source →
+      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞, (U : Set P) ⊆ F.source →
       MetricComparisonOn S.base.metric S'.base.metric F U
         (Icc (t - 2 * (S.scalar t p)⁻¹) t) ⌈(2 * alpha)⁻¹⌉₊ delta →
       ∃ L' : LocalNeck S' (2 * alpha) (F p) t (F '' V),

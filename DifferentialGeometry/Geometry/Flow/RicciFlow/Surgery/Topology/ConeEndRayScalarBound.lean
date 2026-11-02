@@ -18,8 +18,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem ray_scalar_mul_sq_le_of_spatialNeck_sequence
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (metric : SmoothRiemannianMetric I3 M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (metric : SmoothRiemannianMetric ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf metric x y)
     {b alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 2000000)
     (g : C(Ico 0 b, M)) (hg : Isometry g) (t : ℕ → Ico 0 b)
@@ -135,11 +135,11 @@ private theorem eventually_ray_scalar_le_of_product_bounds
   simpa only [hqQ] using hn (s : ℝ) s.2 hs
 
 theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (metric : SmoothRiemannianMetric I3 M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (metric : SmoothRiemannianMetric ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf metric x y)
     {b alpha : ℝ} (hb : 0 < b) (ha : 0 < alpha) (hsmall : alpha < 1 / 2000000)
-    (hsec : ∀ (x : M) (v w : TangentSpace I3 x),
+    (hsec : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x),
       0 ≤ metricRm04StandardAt metric x v w w v)
     (g : C(Ico 0 b, M)) (hg : Isometry g)
     (hblow : Tendsto (fun t => metricScalarAt metric (g t))

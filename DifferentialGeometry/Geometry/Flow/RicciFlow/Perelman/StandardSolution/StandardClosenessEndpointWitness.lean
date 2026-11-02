@@ -39,7 +39,7 @@ private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
           ((Q'.val.metric t).restrictOpen (standardCapWindow D))
           (StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
     {T : ℕ → ℝ} (hT0 : ∀ n, 0 ≤ T n)
-    (S : ∀ n, SolutionOn (I := I3) (M := standardCapWindow D)
+    (S : ∀ n, SolutionOn (I := ThreeSpaceModel) (M := standardCapWindow D)
       (RealTimeInterval.closed 0 (T n) (hT0 n)))
     (hS : ∀ n, IsSolutionOn (S n)) (hTΘ : ∀ n, T n ≤ Θ)
     (hclose : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ Icc 0 (T n), ∀ i ≤ p,
@@ -60,7 +60,7 @@ private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
     (hO : ∀ o : TangentOrientationSection (standardCapWindow D),
       ∃ oN : TangentOrientationSection W.model.M,
         ∀ y ∈ (W.toRestrictOpen hU).embedding.source,
-          ∃ hf : Function.Bijective (mfderiv I3 I3 (W.toRestrictOpen hU).embedding y),
+          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (W.toRestrictOpen hU).embedding y),
             PreservesTangentOrientationAt oN o (W.toRestrictOpen hU).embedding y hf)
     (hmargin : 4 * (δ * (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0
       z₀.val)⁻¹ ≤ T₀) :
@@ -142,7 +142,7 @@ private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
     change parabolicTime (T n) 1 s ∈ Ioo 0 (T n)
     simp only [parabolicTime, div_one]
     exact ⟨by linarith only [hbn, hs'.1], by linarith only [hs'.2]⟩
-  let S' : ℕ → SolutionOn (I := I3) (M := standardCapWindow D)
+  let S' : ℕ → SolutionOn (I := ThreeSpaceModel) (M := standardCapWindow D)
       (RealTimeInterval.closed (-b) 0 hb0) := fun n =>
     if h : b ≤ T n then
       (parabolicSolution (S n) (T n) 1 one_pos (hTn n)).timeRestrict
@@ -219,7 +219,7 @@ private theorem eventually_orientedWitness_of_standard_close_endpoint
           ((Q'.val.metric t).restrictOpen (standardCapWindow D))
           (StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
     {T : ℕ → ℝ} (hT0 : ∀ n, 0 ≤ T n)
-    (S : ∀ n, SolutionOn (I := I3) (M := standardCapWindow D)
+    (S : ∀ n, SolutionOn (I := ThreeSpaceModel) (M := standardCapWindow D)
       (RealTimeInterval.closed 0 (T n) (hT0 n)))
     (hS : ∀ n, IsSolutionOn (S n)) (hTΘ : ∀ n, T n ≤ Θ)
     (hclose : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ Icc 0 (T n), ∀ i ≤ p,

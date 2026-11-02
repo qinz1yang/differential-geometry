@@ -28,9 +28,9 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem Gaf02Chain.stage_submersion_slim_range
-    (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.slim.finite_centres.toFinset) {p : X}
+theorem StageChain.stage_submersion_slim_range
+    (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (1000000 * Δ * ρ j.1))
     (hη : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 6 * (10 ^ 5 * Δ)) :
     LinearMap.range (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q =>
@@ -38,21 +38,21 @@ theorem Gaf02Chain.stage_submersion_slim_range
         (C.stageMap 2 q)) p).toLinearMap = ⊤ :=
   LinearMap.range_eq_top.mpr (C.stage_submersion_slim R j hp hη)
 
-namespace Gaf02Bases
+namespace StageBases
 
-variable {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw} {R : Gaf02RoughData C}
+variable {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts C}
 
-theorem point (B : Gaf02Bases C R) (st : Fin 3) {p : X}
-    (hp : p ∈ gafStageDomain5 P.toLocalChartPackets st) :
+theorem point (B : StageBases C R) (st : Fin 3) {p : X}
+    (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     C.laterTransport st (C.stageMap st p) ∈ C.finalBase st :=
   B.later.projection_eq_laterTransport st p ▸ B.later.mapsTo_base st hp
 
-theorem circle_open_piece (B : Gaf02Bases C R)
+theorem circle_open_piece (B : StageBases C R)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
-    (O : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) (hO : IsOpen O) :
+    (O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (hO : IsOpen O) :
     IsOpen (ball (0 : ℝ²) (11 / 2 * 1) ∩ (C.laterTransport 0 ∘ B.circle.chart j) ⁻¹' O) ∧
-      C.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartPackets j)
-          (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1 ∩ O =
+      C.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartAtlas j)
+          (gafCircleMarker P.toLocalChartAtlas j) (ρ j.1) 1 ∩ O =
         (C.laterTransport 0 ∘ B.circle.chart j) '' (ball (0 : ℝ²) (11 / 2 * 1) ∩
           (C.laterTransport 0 ∘ B.circle.chart j) ⁻¹' O) :=
   by
@@ -66,8 +66,8 @@ theorem circle_open_piece (B : Gaf02Bases C R)
     · rintro ⟨b, ⟨hb, hbR⟩, rfl⟩
       exact ⟨(hmem b hb).1, hbR⟩
 
-theorem edge_open_piece (B : Gaf02Bases C R) (j : P.edge.finite_centres.toFinset)
-    (O : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) (hO : IsOpen O) :
+theorem edge_open_piece (B : StageBases C R) (j : P.edge.finite_centres.toFinset)
+    (O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (hO : IsOpen O) :
     IsOpen (ball (0 : ℝ) (11 / 2 * Δ) ∩ (C.laterTransport 1 ∘ B.edge.chart j) ⁻¹' O) ∧
       C.finalBase 1 ∩ markedCondition
           (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
@@ -77,8 +77,8 @@ theorem edge_open_piece (B : Gaf02Bases C R) (j : P.edge.finite_centres.toFinset
   open_piece_of_chart _ _ (ρ j.1) Δ _ _ O hO (B.edge.spec.base_chart j).1.continuousOn
     (fun b hb => ((B.edge.spec.base_chart j).2.1 b hb).1) (B.edge.spec.base_chart j).2.2
 
-theorem slim_open_piece (B : Gaf02Bases C R) (j : P.slim.finite_centres.toFinset)
-    (O : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) (hO : IsOpen O) :
+theorem slim_open_piece (B : StageBases C R) (j : P.slim.finite_centres.toFinset)
+    (O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) (hO : IsOpen O) :
     IsOpen (ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∩ (C.laterTransport 2 ∘ B.slim.chart j) ⁻¹' O) ∧
       C.finalBase 2 ∩ markedCondition
           (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
@@ -89,8 +89,8 @@ theorem slim_open_piece (B : Gaf02Bases C R) (j : P.slim.finite_centres.toFinset
     (B.slim.spec.base_chart j).1.continuousOn
     (fun b hb => ((B.slim.spec.base_chart j).2.1 b hb).1) (B.slim.spec.base_chart j).2.2
 
-theorem fibre_eq (B : Gaf02Bases C R) {st : Fin 3}
-    {w₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+theorem fibre_eq (B : StageBases C R) {st : Fin 3}
+    {w₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw₀ : w₀ ∈ C.markedBase st) {p : X} (hp : p ∈ C.carrier st) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.laterTransport st w₀ ↔
       C.stageMap st p = w₀ := by
@@ -107,22 +107,22 @@ theorem fibre_eq (B : Gaf02Bases C R) {st : Fin 3}
     rw [← h] at hm
     exact hm.2
 
-end Gaf02Bases
+end StageBases
 
 end Chain
 
 attribute [local instance] dihedralTinyMetricSpace
 
-theorem gaf02Bases_dihedralTiny (Kj : ℕ) :
+theorem exists_dihedralTiny_stage_bases (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainE (dihedralTinyRowPackets β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
-      Nonempty (Gaf02Bases C.toChain C.rough) ∧
-      ∀ st, MapsTo (fun p => (gafStageQ (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).toLocalChartFamily
-          (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).zero st).starProjection (C.toChain.E p))
-        (gafStageDomain5 (dihedralTinyRowPackets β₂ γc Lmax σs ζ h).toLocalChartPackets st)
+      (C : StageChainWithPlanes (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw),
+      Nonempty (StageBases C.toChain C.rough) ∧
+      ∀ st, MapsTo (fun p => (gafStageQ (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartFamily
+          (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero st).starProjection (C.toChain.E p))
+        (gafStageDomain5 (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartAtlas st)
         (C.toChain.finalBase st) := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
-    exists_gaf02ChainE_row_dihedralTiny Kj
+    exists_dihedralTiny_chainWithPlanes Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨C.bases⟩,
     C.bases.later.mapsTo_base⟩
 

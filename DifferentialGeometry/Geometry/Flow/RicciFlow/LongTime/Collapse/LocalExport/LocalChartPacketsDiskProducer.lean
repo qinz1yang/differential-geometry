@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
 import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDisk
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskProducer
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithEdgeDisk
+import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarConstruction
 
 set_option autoImplicit false
 
@@ -33,7 +33,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem eventually_nonempty_localChartFamilyEAD
+theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edge_disk_collars
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -109,7 +109,7 @@ theorem eventually_nonempty_localChartFamilyEAD
   refine ⟨min β₀ β₀k, lt_min hβ₀ hβ₀k, min_le_min hβ₀a hβ₀ka, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
   obtain ⟨σ₀e, hσ₀e, Δ₀e, hΔ₀e, hE⟩ :=
-    exists_edgeDiskPackets_of_strong_edge_family hβc hβγ hγc hγc1
+    exists_edgeDiskCollar_of_strong_edge_family hβc hβγ hγc hγc1
   refine ⟨min σ₀ (min σ₀e (1 / 10 ^ 10)), lt_min hσ₀ (lt_min hσ₀e (by norm_num)), max Δ₀ Δ₀e,
     lt_max_of_lt_left hΔ₀,
     fun β₂ Δ hβ₂ hβ₂β₀' hβ₂small hΔ hΔ₀Δ' => ?_⟩
@@ -270,7 +270,7 @@ theorem eventually_nonempty_localChartFamilyEAD
           linarith only [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
   have hscent : ∀ j ∈ Js, ∃ S : SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j,
-      let P := S.packet
+      let P := S.zeroLevelChart
       letI := S.instZ
       let hMc : CompleteSpace (X i) := complete_of_compact
       letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
@@ -478,9 +478,9 @@ theorem eventually_nonempty_localChartPacketsD
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
           ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        Nonempty (LocalChartPacketsD (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+        Nonempty (LocalChartAtlasWithEdgeDisk (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
           σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamilyEAD hσs hσs1 K (by omega) A hA
+  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edge_disk_collars hσs hσs1 K (by omega) A hA
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
@@ -500,7 +500,7 @@ theorem eventually_nonempty_localChartPacketsD
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   have hEA := h β hβ2 hβ1 hβ1b hβone hβ3
   obtain ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5, h5⟩ :=
-    selected_zero_packets_with_witnesses hβ1 hβone hβζ hζone
+    exists_uniform_zeroModelFamily_with_radialCutoffs hβ1 hβone hβζ hζone
   refine ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5,
     fun T hT hTΛ e he he1 Lmax hLmax X _ _ _ _ g hmetric α hα hstand hder hor => ?_⟩
   obtain ⟨V, hTV, δ, hδ0, hδδ', h5⟩ := h5 T hT hTΛ e he he1 X g hmetric

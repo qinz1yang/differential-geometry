@@ -48,7 +48,7 @@ theorem lRampAct_slab_of_compact_chart
       (Icc A B ×ˢ Kman) (D.carrier ×ˢ (univ : Set M)) := by
     intro q hq
     exact ⟨D.regular_subset (hreg q.1 hq.1), mem_univ _⟩
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hscalar : ContinuousOn
       (fun q : ℝ × M => S.scalar (T - q.1 ^ 2) q.2) (Icc A B ×ˢ Kman) := by
     simpa only [Function.comp_def] using hSc.scalar_continuousOn.comp hpair hmaps

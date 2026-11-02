@@ -127,7 +127,7 @@ theorem hnotK_cww {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     (hfin n).1.trans (hfin n).2
   set G := ((K n).finalSlab hK).restrictIncoming le_rfl hK le_rfl with hGdef
   have hGi : G.flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
-      (K n).initialMetric (Fin.last (K n).eventCount) := (K n).final_initial hK
+      (K n).initialMetric (Fin.last (K n).eventCount) := (K n).horizon_slab_initial_metric hK
   have hder : (K n).EventSlabsDerivative C (Q n) (Fin.last (K n).eventCount) := by
     intro j _
     have hjl : (K n).time j.succ ≤ (K n).time (Fin.last (K n).eventCount) :=

@@ -2,7 +2,7 @@ import DifferentialGeometry.Topology.Engulfing.Local.Charts.ChartCorrection
 import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
 import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
 import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleSharedFaces
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleFiniteGPModel
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleFiniteGeneralPositionModel
 import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleRawComplex
 import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPreimage
 import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
@@ -70,7 +70,7 @@ def sourceJointFace (s : m.source.faces) :
   Classical.choose (m.face_image s.val s.property)
 
 @[simp] theorem sourceJointFace_eq (s : m.source.faces) :
-    m.sourceJointFace s = (m.toFiniteGPFaceModel.face s).val := rfl
+    m.sourceJointFace s = (m.toFiniteGeneralPositionFaceModel.face s).val := rfl
 
 theorem shared_avoids_of_fixed_avoidance
     (e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
@@ -84,7 +84,7 @@ theorem shared_avoids_of_fixed_avoidance
           ((m.sourceJointFace s : Set _) ∩ (t : Set _))))
         ((correctedAffineChart e a.correction).symm ⁻¹' X) := by
   intro s hsY t ht
-  have hs := m.toFiniteGPFaceModel_face_mem_source s
+  have hs := m.toFiniteGeneralPositionFaceModel_face_mem_source s
   have havoid' : ∀ x : K.space, (a.augmentation.sourceMap x).val ∈
       convexHull ℝ (m.sourceJointFace s : Set _) →
       x.val ∈ L.space → f x ∉ e.symm ⁻¹' X := by
@@ -92,7 +92,7 @@ theorem shared_avoids_of_fixed_avoidance
     obtain ⟨z, hz, he⟩ := (m.source_face_image _ hs).symm.subset hxs
     have hzx : z = x := a.augmentation.sourceMap_embedding.injective (Subtype.ext he)
     have hxface : x.val ∈ convexHull ℝ (s.val : Set E) := by
-      rw [← m.toFiniteGPFaceModel_face_inverse s]
+      rw [← m.toFiniteGeneralPositionFaceModel_face_inverse s]
       exact hzx ▸ hz
     have hxY := hsY hxface
     apply havoid x hxY hxL

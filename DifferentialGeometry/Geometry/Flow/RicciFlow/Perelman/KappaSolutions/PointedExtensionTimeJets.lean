@@ -78,7 +78,7 @@ theorem exists_pointed_extension_time_jets
     exact exists_bump_metric_time_jets P.metric (sourceOpen Phi i)
       (sourceFlow Phi i (hsrc i) (htgt i))
       (isSolutionOn_sourceFlow Phi i (hsrc i) (htgt i)) hcarrier hregular
-      (bf.chi i) (bf.chi_smooth i) (bf.chi01 i) (bf.chi_support i)
+      (bf.chi i) (bf.chi_smooth i) (bf.chi_mem_Icc i) (bf.chi_support i)
   choose B hBzero hBderiv using hBi
   refine ⟨G, B, hBzero, hBderiv, ?_⟩
   intro K hK
@@ -122,7 +122,7 @@ theorem exists_pointed_extension_time_jets_on_closed_window
         hac hcb hslab hreg
     exact exists_bump_metric_time_jets_of_tower R (sourceOpen Phi i)
       (sourceMetric Phi hsrc htgt i) A hA0 (Icc c b) (fun q t ht x => (hA q t ht x).2)
-      (bf.chi i) (bf.chi_smooth i) (bf.chi01 i) (bf.chi_support i)
+      (bf.chi i) (bf.chi_smooth i) (bf.chi_mem_Icc i) (bf.chi_support i)
   choose B hB0 hB using hBi
   exact ⟨B, hB0, hB⟩
 

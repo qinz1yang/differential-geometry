@@ -148,7 +148,7 @@ theorem eventually_nonempty_zeroModelFamily (hE : Module.finrank ℝ E = 3)
       letI := inducedMetricSpace (g α)
       Nonempty (ZeroModelFamily I (M α) (g α) (ρ α) (hρ α) β N C o δ ε e T V) := by
   obtain ⟨ε, δ, Λ', T, V, hε, hεq, hδ, -, hT, -, hTV, α₀, h⟩ :=
-    exists_selected_zero_packets_with_model_balls hE hβ hβone hβζ hζone g ρ hρc hρ gN hgN hsecN n
+    exists_selected_zero_stratum_cover_with_model_balls hE hβ hβone hβζ hζone g ρ hρc hρ gN hgN hsecN n
       o Hc hcone hmodel he he1
   refine ⟨ε, δ, T, V, hε, hεq, hδ, hT, hTV, α₀, fun α hα => ?_⟩
   obtain ⟨r, hr, b, η, hrange, J, hfin, hdisj, hmeet, -, -, hcover, -, -, hend, hitem⟩ := h α hα

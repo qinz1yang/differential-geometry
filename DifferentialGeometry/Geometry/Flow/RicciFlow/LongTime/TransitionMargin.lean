@@ -44,7 +44,7 @@ theorem htrans (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g : P.M
           (max (p6FineC.{u} Γ.epsilon) 9 + Real.sqrt (p6FineC.{u} Γ.epsilon))
           (1200 * p6FineC.{u} Γ.epsilon) (htransM.{u} Γ.epsilon) kk,
         (¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric Γ.epsilon
-            (C1P6.{u} p6X1std.{u} Γ) (C2P6.{u} p6X2std.{u} Γ) q,
+            (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
           W.capTubeHasNeckChart Γ.epsilon) →
         ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
           ((H.event i).incoming.flow.base.metric (D.v n)) (p6FineEta Γ.epsilon)
@@ -52,8 +52,8 @@ theorem htrans (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g : P.M
           W.capTubeHasNeckChart (p6FineEta Γ.epsilon) :=
   htrans_of_transfers (F := F) (kk := kk) Γ.epsilon_pos
     (p6FineEta_pos Γ.epsilon_pos) (thirteenK_mul_fineEta_le Γ.epsilon)
-    (fineEta_le_bJS Γ.epsilon) (one_le_fineC.{u} Γ.epsilon)
+    (smallEta_le_backgroundJetSmallness Γ.epsilon) (one_le_fineC.{u} Γ.epsilon)
     (one_le_fineC.{u} Γ.epsilon) le_rfl le_rfl (min_le_left _ _) (min_le_right _ _)
-    (two_mul_fineCX_le.{u} Γ) (thousand_mul_fineCX_le.{u} Γ) htube
+    (two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling.{u} Γ) (thousand_mul_fineCX_le.{u} Γ) htube
 
 end DifferentialGeometry.RicciFlow.LongTime

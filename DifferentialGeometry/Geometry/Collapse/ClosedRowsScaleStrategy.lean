@@ -42,7 +42,7 @@ theorem ClosedStrategyRefines.partialRows_of_refines {D : ClosedEarlyData} {T : 
     (mul_nonneg (by norm_num) (sq_nonneg (4000 / ci.γc))).trans (h.ΔLow_ge st ci β₃ β₂)
   errorsUp_le := fun st ci ex => (h.errorsUp_le st ci ex).trans (min_le_left _ _)
   sectionUp_le := fun st ci ex co => (h.sectionUp_le st ci ex co).trans (min_le_left _ _)
-  lfr29W_le := h.lfr29W_le
+  coarseBorderScale_le := h.coarseBorderScale_le
   σcolUp_le := h.σcolUp_le
   scaleUp_le := fun st ci ex er => (h.scaleUp_le st ci ex er).trans (min_le_left _ _)
   wUp_le := h.wUp_le

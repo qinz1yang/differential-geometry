@@ -28,7 +28,7 @@ theorem abs_le_maxOne_mul_sq {d R : ℝ} {C : ℝ≥0} (h : |d| ≤ C * R ^ 2) :
     |d| ≤ ((max C 1 : ℝ≥0) : ℝ) * R ^ 2 :=
   h.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_left C 1) (sq_nonneg R))
 
-theorem hWBloc_of_shortSLT_guarded :
+theorem local_scalar_comparison_of_short_time_lower_bound :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →

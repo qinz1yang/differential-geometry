@@ -53,7 +53,7 @@ theorem hsepT_hsep4_ev_of_sepRhoF {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
   exact theta_mul_le_and_four_mul_lt_of_neck_scale_bound (hRpos n) (hceil n) (hs i hi b hij (Or.inr hy))
     (by linarith) (by linarith)
 
-theorem sliceBCBD_fresh_sep_noProtC_alignedG_seq_ev
+theorem incomingBall_scalarComparison_of_freshSeed_noCapWindow_and_separation_terminalSlab_eventually
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount)
@@ -184,7 +184,7 @@ theorem sliceBCBD_fresh_sep_noProtC_alignedG_seq_ev
     rw [hρinv]
     exact max_eq_right ((hcast0 m).trans (le_max_left _ _))
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := sliceBCBD_fresh_sep_noProtC_alignedG_seq
+  obtain ⟨Q, hQ, hev⟩ := incomingBall_scalarComparison_of_freshSeed_noCapWindow_and_separation_terminalSlab
     (K := fun m => K (m + N)) (t := fun m => t (m + N))
     (T₀ := fun m => T₀ (m + N)) (p := fun m => p (m + N))
     (recordsK := fun m => recordsK (m + N)) (yG := fun m => yG (m + N))

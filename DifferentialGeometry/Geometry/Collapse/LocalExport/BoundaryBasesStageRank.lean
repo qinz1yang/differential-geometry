@@ -46,16 +46,16 @@ theorem finrank_le_finrank_range_of_comp_surjective {V H E : Type*} [AddCommGrou
   rw [h2, LinearMap.range_comp]
   exact Submodule.finrank_map_le κ (LinearMap.range L)
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem stageProj_idem (st : Fin 3)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     (actualSlots S).stageProj st ((actualSlots S).stageProj st y) =
       (actualSlots S).stageProj st y := by
   have h := fun z => DFunLike.congr_fun
@@ -64,7 +64,7 @@ theorem stageProj_idem (st : Fin 3)
   exact Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ _)
 
 theorem finrank_stagePlane (st : Fin 3) {x : BoundaryAmbient S.IntTag
-    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlots S).stageCloud st) :
+    (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ (actualSlots S).stageCloud st) :
     Module.finrank ℝ (DP.stagePlane st x) = gafStageDim st := by
   fin_cases st
   · exact (DP.circle_spec.dimension x hx).1
@@ -93,37 +93,37 @@ theorem native_mvfderiv_full (st : Fin 3) {q : W.pieceInterior ⊤}
     hfun).symm.trans hval
 
 theorem ambient_range_le (st : Fin 3)
-    (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
+    (O : CloudManifold (gafStageDim st) Kj (Ξ st) (cw st)
       ((actualSlots S).stageCloud st) ((actualSlots S).stageCloudEnlarged st)
       (DP.stageRadius st (Sg st)) (DP.stagePlane st))
-    {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hx : x ∈ (actualSlots S).stageCloud st)
-    {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hz : z ∈ ball x (DP.stageRadius st (Sg st) x)) :
-    ∃ Tm : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
+    ∃ Tm : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)),
       LinearMap.range (fderiv ℝ O.ambient z :
-        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ≤ Tm ∧
+        BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ]
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ≤ Tm ∧
         Module.finrank ℝ Tm = gafStageDim st := by
   have hid : ‖ContinuousLinearMap.id ℝ (BoundaryAmbient S.IntTag
-      (Fin S.packet.cusp.count))‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+      (Fin S.boundaryCollar.cusp.count))‖ ≤ 1 := ContinuousLinearMap.norm_id_le
   have hmm : ∀ v ∈ DP.stagePlane st x, (1 : ℝ) * ‖v‖ ≤
       ‖(ContinuousLinearMap.id ℝ (BoundaryAmbient S.IntTag
-        (Fin S.packet.cusp.count))) v‖ := fun v _ => by simp
+        (Fin S.boundaryCollar.cusp.count))) v‖ := fun v _ => by simp
   have hε : Ξ st / 3 < 1 := by have := O.eps_le; linarith
-  obtain ⟨Tm, hTm, hdim, -⟩ := Cfs15StageOutput.ambient_tangent_coframe
-    (E := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) O ⟨x, hx⟩ hz
-    (ContinuousLinearMap.id ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
+  obtain ⟨Tm, hTm, hdim, -⟩ := StageOutput.ambient_tangent_coframe
+    (E := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) O ⟨x, hx⟩ hz
+    (ContinuousLinearMap.id ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)))
     hid (m := 1) hmm hε
   exact ⟨Tm, hTm, hdim.trans (finrank_stagePlane st hx)⟩
 
 include C in
 theorem native_mdifferentiableAt (st : Fin 3) (p : W.Carrier) :
     MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.nativeStageMap st) p := by
   have hsd : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.stage st.succ) p :=
     ((C.stage_smooth st.succ) p).mdifferentiableAt (by simp)
   exact DifferentiableAt.comp_mdifferentiableAt (g := (actualSlots S).stageProj st)
@@ -145,14 +145,14 @@ theorem mvfderiv_stageMap (st : Fin 3) (p : W.Carrier) (w : TangentSpace W.model
 
 include C in
 theorem slot_range_le (st : Fin 3)
-    {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hx : x ∈ (actualSlots S).stageCloud st)
-    {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hz : z ∈ ball x (DP.stageRadius st (Sg st) x)) :
-    ∃ Tm : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
+    ∃ Tm : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)),
       LinearMap.range (fderiv ℝ (C.toChain.slot st).map z :
-        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ≤ Tm ∧
+        BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ]
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ≤ Tm ∧
         Module.finrank ℝ Tm = gafStageDim st := by
   rcases hsl : C.toChain.slot st with O | ⟨hc, he⟩
   · exact ambient_range_le (DP := DP) st O hx hz
@@ -167,24 +167,24 @@ theorem stage_range_le_map (st : Fin 3) {q : W.pieceInterior ⊤}
     (hψ : ∀ q' ∈ U, (actualSlots S).cutoff st (C.toChain.stage st.castSucc q'.val) = 1)
     (hda : DifferentiableAt ℝ (C.toChain.slot st).map ((actualSlots S).stageProj st
       (C.toChain.stage st.castSucc q.val)))
-    (Tm : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
+    (Tm : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)))
     (hTm : LinearMap.range (fderiv ℝ (C.toChain.slot st).map
       ((actualSlots S).stageProj st (C.toChain.stage st.castSucc q.val)) :
-        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ≤ Tm) :
+        BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ]
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ≤ Tm) :
     LinearMap.range
       ((mvfderiv W.model (C.toChain.stageMap st) q.val :
           TangentSpace W.model q.val →L[ℝ]
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
         TangentSpace W.model q.val →ₗ[ℝ]
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ≤
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ≤
       Tm.map ((fderiv ℝ (C.toChain.later st)
         (C.toChain.nativeStageMap st q.val) :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∘ₗ
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ]
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∘ₗ
         ((actualSlots S).stageProj st :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ]
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) := by
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ]
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) := by
   rintro _ ⟨w, rfl⟩
   obtain ⟨u, rfl⟩ := exists_mfderiv_val_eq q w
   have e1 := C.mvfderiv_stageMap st q.val (mfderiv (𝓡 3) W.model Subtype.val q u)
@@ -208,9 +208,9 @@ theorem stage_rank_le (st : Fin 3) {q : W.pieceInterior ⊤}
     Module.finrank ℝ (LinearMap.range
       ((mvfderiv W.model (C.toChain.stageMap st) q.val :
           TangentSpace W.model q.val →L[ℝ]
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
         TangentSpace W.model q.val →ₗ[ℝ]
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) ≤ gafStageDim st := by
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) ≤ gafStageDim st := by
   have hx : (actualSlots S).stageProj st (S.boundaryOriginalMap q.val) ∈
       (actualSlots S).stageCloud st := ⟨q, hcore, rfl⟩
   obtain ⟨Tm, hTm, hdim⟩ := C.slot_range_le st hx hball
@@ -222,18 +222,18 @@ theorem stage_rank_le (st : Fin 3) {q : W.pieceInterior ⊤}
 
 include C in
 theorem stage_rank_ge (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (κ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] F)
+    (κ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] F)
     {p : W.Carrier}
     (hs : Function.Surjective (mfderiv W.model 𝓘(ℝ, F)
       (fun x => κ (C.toChain.stageMap st x)) p)) :
     Module.finrank ℝ F ≤ Module.finrank ℝ (LinearMap.range
       ((mvfderiv W.model (C.toChain.stageMap st) p :
           TangentSpace W.model p →L[ℝ]
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
         TangentSpace W.model p →ₗ[ℝ]
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) := by
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) := by
   have hmd : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.stageMap st) p :=
     DifferentiableAt.comp_mdifferentiableAt (g := (actualSlots S).stageProj st)
       (f := C.toChain.stage 3) ((actualSlots S).stageProj st).differentiableAt
@@ -274,9 +274,9 @@ theorem stage_rank_eq_circle (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     Module.finrank ℝ (LinearMap.range
       ((mvfderiv W.model (C.toChain.stageMap 0) q.val :
           TangentSpace W.model q.val →L[ℝ]
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
         TangentSpace W.model q.val →ₗ[ℝ]
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) = gafStageDim 0 := by
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) = gafStageDim 0 := by
   refine le_antisymm (C.stage_rank_le 0 (circle_plateau_mem_core j hq hη)
     (C.circle_stage_tube j hq hη) (S.circle_plateau_mem_nhds j hq hη)
     (fun q' hq' => C.circle_plateau_cutoff j hq'.1 hq'.2)) ?_
@@ -293,9 +293,9 @@ theorem stage_rank_eq_edge (hσ : σc ≤ 1 / 4) (hb' : b ≤ 1 / (1000 * Δ))
     Module.finrank ℝ (LinearMap.range
       ((mvfderiv W.model (C.toChain.stageMap 1) q.val :
           TangentSpace W.model q.val →L[ℝ]
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
         TangentSpace W.model q.val →ₗ[ℝ]
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) = gafStageDim 1 := by
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) = gafStageDim 1 := by
   refine le_antisymm (C.stage_rank_le 1
     (edge_plateau_mem_core j hq hη hh C.std.2.1.le)
     (C.edge_stage_tube j hq hη hh) (S.edge_plateau_mem_nhds j hq hη hh)
@@ -313,9 +313,9 @@ theorem stage_rank_eq_slim (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     Module.finrank ℝ (LinearMap.range
       ((mvfderiv W.model (C.toChain.stageMap 2) q.val :
           TangentSpace W.model q.val →L[ℝ]
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
         TangentSpace W.model q.val →ₗ[ℝ]
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) = gafStageDim 2 := by
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) = gafStageDim 2 := by
   refine le_antisymm (C.stage_rank_le 2
     (slim_plateau_mem_core j hq hη C.std.2.1.le)
     (C.slim_stage_tube j hq hη) (S.slim_plateau_mem_nhds j hq hη)
@@ -325,6 +325,6 @@ theorem stage_rank_eq_slim (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     simp [gafStageDim]
   exact e.ge.trans h
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUSC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUpperSemicontinuity
 import DifferentialGeometry.Analysis.Order.FirstExitWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGood
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
 
 set_option autoImplicit false

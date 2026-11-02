@@ -49,7 +49,7 @@ theorem time_conv {c σ t θ s : ℝ} (hc : 0 < c) (hs : 0 < s)
 
 namespace ObservedHistory
 
-theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK :
+theorem false_of_selected_event_interior_late_hamilton_ivey_conditional_kappa_only_no_cap_window :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -231,7 +231,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selection_event_slab_late_hamilton_ivey_closed_conditional_kappa_only.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
@@ -257,7 +257,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK :
     hdistW hκ r ρV hρV
     hroom hdistσ hκR hclosG hsel
 
-theorem canonicalLateCore_of_jointWN :
+theorem canonicalLateCore_of_joint_weak_noncollapsing :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
@@ -523,7 +523,7 @@ theorem canonicalLateCore_of_jointWN :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore F ε C1 C2 := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := false_of_selected_event_interior_late_hamilton_ivey_conditional_kappa_only_no_cap_window.{u}
   obtain ⟨Phi, hPhi, hK⟩ := KdataRescale.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
@@ -961,7 +961,7 @@ theorem canonicalLateCore_of_jointD :
   obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
-  obtain ⟨epsW, hepsW, hB⟩ := canonicalLateCore_of_jointWN.{u}
+  obtain ⟨epsW, hepsW, hB⟩ := canonicalLateCore_of_joint_weak_noncollapsing.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩

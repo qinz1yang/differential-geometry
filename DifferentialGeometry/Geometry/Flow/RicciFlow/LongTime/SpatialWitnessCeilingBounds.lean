@@ -77,19 +77,19 @@ open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
 theorem spatialWitnessCeilings_dominated (Γ : ClosedBirthConstants) :
-    spatialWitnessCeiling.{u} Γ.epsilon ≤ C1P6.{u} extendedFirstCeilingTerm.{u} Γ ∧
-      spatialWitnessCeiling.{u} Γ.epsilon ≤ C2P6.{u} extendedSecondCeilingTerm.{u} Γ ∧
+    spatialWitnessCeiling.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ ∧
+      spatialWitnessCeiling.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ ∧
       spatialWitnessTimeCeiling.{u} Γ.epsilon ≤ extendedTimeCeiling.{u} Γ :=
   ⟨spatialWitnessCeiling_le_extendedFirstCeiling Γ, spatialWitnessCeiling_le_extendedSecondCeiling Γ, spatialWitnessTimeCeiling_le_extendedTimeCeiling Γ⟩
 
 theorem fineSpatialWitnessCeilings_dominated (Γ : ClosedBirthConstants) :
-    spatialWitnessCeiling.{u} (p6FineEta Γ.epsilon) ≤ p6CoarseCHN.{u} (p6FineEta Γ.epsilon) ∧
+    spatialWitnessCeiling.{u} (p6FineEta Γ.epsilon) ≤ coarseSpatialWitnessCeiling.{u} (p6FineEta Γ.epsilon) ∧
       spatialWitnessTimeCeiling.{u} (p6FineEta Γ.epsilon) ≤
-        (p6CoarseCHN.{u} (p6FineEta Γ.epsilon)).toNNReal ∧
-      p6CoarseCHN.{u} (p6FineEta Γ.epsilon) ≤ p6BadCHN.{u} Γ ∧
-      p6CoarseCHN.{u} (p6FineEta Γ.epsilon) ≤ C1P6.{u} extendedFirstCeilingTerm.{u} Γ :=
-  ⟨csHN_le_p6CoarseCHN _, ctHN_le_toNNReal_p6CoarseCHN _,
-    coarseHNFine_le_p6BadCHN Γ,
-    (coarseHNFine_le_p6BadCHN Γ).trans (p6BadCHN_le Γ)⟩
+        (coarseSpatialWitnessCeiling.{u} (p6FineEta Γ.epsilon)).toNNReal ∧
+      coarseSpatialWitnessCeiling.{u} (p6FineEta Γ.epsilon) ≤ badSpatialWitnessCeiling.{u} Γ ∧
+      coarseSpatialWitnessCeiling.{u} (p6FineEta Γ.epsilon) ≤ firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ :=
+  ⟨spatialWitnessCeiling_le_coarseSpatialWitnessCeiling _, spatialWitnessTimeCeiling_le_toNNReal_coarseSpatialWitnessCeiling _,
+    coarseSpatialWitnessCeiling_fineEta_le_badSpatialWitnessCeiling Γ,
+    (coarseSpatialWitnessCeiling_fineEta_le_badSpatialWitnessCeiling Γ).trans (badSpatialWitnessCeiling_le_extendedFirstCeiling Γ)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

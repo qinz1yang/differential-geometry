@@ -540,7 +540,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private lemma lieCorrectionZeroVBFib_basis_value (x : M) (D : Tensor0SSpace 2 I x)
     (i j : Fin (Module.finrank ℝ E)) :
-    Tensor0SSpace.toModel (lieCorrectionZeroVBFib (I := I) g₀ g₁ x D)
+    Tensor0SSpace.toModel (lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x D)
         ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] =
       2 * ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k l *
@@ -553,12 +553,12 @@ private lemma lieCorrectionZeroVBFib_basis_value (x : M) (D : Tensor0SSpace 2 I 
                   (extChartAt I x x) *
                 Tensor0SSpace.toModel D ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ρ, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k])) := by
   classical
-  rw [show lieCorrectionZeroVBFib (I := I) g₀ g₁ x D =
+  rw [show lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x D =
       (2 : ℝ) • lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
           (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
             ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) D)) from by
-    rw [lieCorrectionZeroVBFib]
+    rw [lieCorrectionZeroVectorBundleTraceFib]
     rfl]
   rw [Tensor0SSpace.toModel_smul, smul_apply, smul_eq_mul]
   refine congrArg (fun t : ℝ => 2 * t) ?_
@@ -2359,7 +2359,7 @@ private lemma lieCorrectionZero_vb_piece (hδ_lt : δ < 1)
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g₁ : SmoothRiemannianMetric I M) (x : M) (i j : Fin (Module.finrank ℝ E)) :
     Tensor0SSpace.toModel
-        (lieCorrectionZeroVBFib (I := I) g₀ g₁ x
+        (lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
             (iteratedCovGrad (I := I) g₀ 0 2 0
               (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))).toSection x)
@@ -2758,7 +2758,7 @@ private lemma lieCorrectionZero_totalfib_split (g₁ g_bg : SmoothRiemannianMetr
         ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] =
       Tensor0SSpace.toModel (lieCorrectionZeroInsertionFib (I := I) g₀ g₁ g_bg x D)
           ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j]
-        + Tensor0SSpace.toModel (lieCorrectionZeroVBFib (I := I) g₀ g₁ x D)
+        + Tensor0SSpace.toModel (lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x D)
           ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j]
         + Tensor0SSpace.toModel (lieCorrectionZeroMixedConnectionFib (I := I) g₀ g₁ g_bg x D)
           ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j]

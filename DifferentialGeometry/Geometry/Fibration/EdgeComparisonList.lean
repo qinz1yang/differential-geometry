@@ -98,21 +98,21 @@ def egpSlimList (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b
     (i : X) : Set X :=
   {j | j ∈ L.slim.centres ∧ (tsupport (L.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
 
-def egp02EdgeCount : ℝ :=
+def edgeChartCountBound : ℝ :=
   modelVolume (-((1 / (4 * (1 + 2 * 2000000 + 1 / 3)) : ℝ) ^ 2)) 3
       (4 * (1 + 2 * 2000000 + 1 / 3)) /
     modelVolume (-((1 / (4 * (1 + 2 * 2000000 + 1 / 3)) : ℝ) ^ 2)) 3 (1 / 3)
 
-def egp02SlimCount : ℝ :=
+def slimChartCountBound : ℝ :=
   modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
     modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)
 
-def egp02ListBound : ℝ := egp02EdgeCount + egp02SlimCount
+def edgeSlimListCountBound : ℝ := edgeChartCountBound + slimChartCountBound
 
 theorem list_count
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΛ : 0 ≤ Λ)
     (hΔ : 0 < Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
-    ((egpEdgeList L i).ncard : ℝ) + (egpSlimList L i).ncard ≤ egp02ListBound := by
+    ((egpEdgeList L i).ncard : ℝ) + (egpSlimList L i).ncard ≤ edgeSlimListCountBound := by
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ.le hΛ
@@ -148,11 +148,11 @@ theorem list_count
     exact (slim_row L hΔ hj).1 hy1
   have hE := Set.ncard_le_ncard hsubE (L.edge.finite_centres.inter_of_left _)
   have hS := Set.ncard_le_ncard hsubS (L.slim.finite_centres.inter_of_left _)
-  have hE' : ((egpEdgeList L i).ncard : ℝ) ≤ egp02EdgeCount :=
+  have hE' : ((egpEdgeList L i).ncard : ℝ) ≤ edgeChartCountBound :=
     (Nat.cast_le.mpr hE).trans (L.edge.multiplicity i)
-  have hS' : ((egpSlimList L i).ncard : ℝ) ≤ egp02SlimCount :=
+  have hS' : ((egpSlimList L i).ncard : ℝ) ≤ slimChartCountBound :=
     (Nat.cast_le.mpr hS).trans (L.slim.multiplicity i)
-  unfold egp02ListBound
+  unfold edgeSlimListCountBound
   linarith
 
 end Lists
@@ -247,7 +247,7 @@ theorem edge_comparison_list_bounds
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) {i : X} (hi : i ∈ L.edge.centres) :
     ((egpEdgeList L.toLocalChartFamily i).ncard : ℝ) +
-        (egpSlimList L.toLocalChartFamily i).ncard ≤ egp02ListBound ∧
+        (egpSlimList L.toLocalChartFamily i).ncard ≤ edgeSlimListCountBound ∧
       i ∈ egpEdgeList L.toLocalChartFamily i ∧
       (∀ j ∈ egpEdgeList L.toLocalChartFamily i,
         99 / 100 < ρ j / ρ i ∧ ρ j / ρ i < 101 / 100 ∧ dist i j < 36 * Δ * ρ i ∧
@@ -314,7 +314,7 @@ theorem edge_comparison_list_bounds
       rw [abs_div, abs_of_pos hΔ0, div_le_iff₀ hΔ0]
       linarith
     rw [edgeCoordinateProfile_eq_one_sub_cfsRamp_abs,
-      cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) hle,
+      cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) hle,
       sub_zero] at hcut
     have hsupp : x ∈ tsupport (L.edge.cutoff i) := by
       refine subset_tsupport _ ?_

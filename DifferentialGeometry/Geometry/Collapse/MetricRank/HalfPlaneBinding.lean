@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
-import DifferentialGeometry.Geometry.Collapse.MetricRank.KLVertexImages
+import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
 import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 
 set_option autoImplicit false

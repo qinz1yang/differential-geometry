@@ -22,10 +22,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-structure BufferedCanonical (S : SolutionOn (I := I3) (M := M) D)
+structure BufferedCanonical (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (alpha C H : ℝ) (x : M) (t : ℝ) where
   tolerance : ℝ
   tolerance_pos : 0 < tolerance
@@ -37,15 +37,15 @@ structure BufferedCanonical (S : SolutionOn (I := I3) (M := M) D)
   a_pos : 0 < a
   margin_pos : 0 < margin
   radial_margin : b ≤ (2 - margin) * a
-  inner_ball : riemannianBallOf (I := I3) (S.base.metric t) x a ⊆ witness.domain.carrier
-  outer_ball : witness.domain.carrier ⊆ riemannianBallOf (I := I3) (S.base.metric t) x b
+  inner_ball : riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x a ⊆ witness.domain.carrier
+  outer_ball : witness.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x b
   scalar_reserve : ∀ y ∈ witness.domain.carrier,
     C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x
   rm_reserve : ∀ y ∈ witness.domain.carrier,
     Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x
   volume_reserve : witness.alternative.requiresVolume →
     ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-      riemannianVolumeMeasure I3 M (S.base.metric t) witness.domain.carrier
+      riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t) witness.domain.carrier
   cap_collar : ∀ cap : LocalCap S tolerance x t witness.domain.carrier,
     (∃ hdepth : ∀ y ∈ cap.tube,
         10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y,
@@ -59,7 +59,7 @@ structure BufferedCanonical (S : SolutionOn (I := I3) (M := M) D)
           metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x))
 
 theorem CanonicalWitness.exists_bufferedCanonical_with_witness
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {x : M} {t : ℝ} {tolerance C1 C2 alpha H : ℝ}
     (W : CanonicalWitness S tolerance C1 C2 x t) (htol : tolerance < alpha)
     (hcap : ∀ cap : LocalCap S tolerance x t W.domain.carrier,
@@ -126,7 +126,7 @@ theorem CanonicalWitness.exists_bufferedCanonical_with_witness
   exact hcap cap ⟨hdepth, halteq'⟩
 
 theorem CanonicalWitness.exists_bufferedCanonical
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {x : M} {t : ℝ} {tolerance C1 C2 alpha H : ℝ}
     (W : CanonicalWitness S tolerance C1 C2 x t) (htol : tolerance < alpha)
     (hcap : ∀ cap : LocalCap S tolerance x t W.domain.carrier,
@@ -160,8 +160,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps A C alpha H : ℝ} {p : M} {t : ℝ}
 
 theorem CanonicalWitness.exists_bufferedCanonical_of_neck

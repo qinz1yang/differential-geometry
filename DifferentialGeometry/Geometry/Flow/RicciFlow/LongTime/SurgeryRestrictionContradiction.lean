@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelAlternatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -952,7 +952,7 @@ theorem hrestP_of_jointPrefix_bad_no :
   exact false_of_joint_prefix_slots (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-      (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hL1 hL2)
+      (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
@@ -1887,7 +1887,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_no :
   exact false_of_joint_prefix_slots (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-      (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hL1 hL2)
+      (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
@@ -2835,7 +2835,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_no :
   exact beyond_last_event_or_no_spatial_canonical_witness_of_slots_gate_and_neck_radius_bound (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-      (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hL1 hL2)
+      (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))

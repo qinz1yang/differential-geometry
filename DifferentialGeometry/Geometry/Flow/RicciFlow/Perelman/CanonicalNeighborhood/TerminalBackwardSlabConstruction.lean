@@ -22,7 +22,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_backward_extension_of_model_curvature_bound
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     {sigma : ℝ} {Phi : ℝ → ℝ} (hsigma : 0 < sigma)
     (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -55,7 +55,7 @@ theorem exists_backward_extension_of_model_curvature_bound
   have hsub : Icc (-delta) 0 ⊆ Icc (-width / 2) 0 :=
     Icc_subset_Icc (by linarith) le_rfl
   let D := RealTimeInterval.closed (-delta) 0 (by linarith : -delta ≤ 0)
-  let S : SolutionOn (I := I3) (M := L.space.M) D := { base.metric := G }
+  let S : SolutionOn (I := ThreeSpaceModel) (M := L.space.M) D := { base.metric := G }
   have hS : IsSolutionOn S := isSolutionOn_timeRestrict hG hsub
     (Ioo_subset_Ioo (by linarith) le_rfl)
   let C : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt B
@@ -68,7 +68,7 @@ theorem exists_backward_extension_of_model_curvature_bound
     have hpU : P.limit.basepoint ∈ U n := by
       change P.limit.basepoint ∈ (U n : Set P.limit.M)
       rw [hUeq n]
-      change riemannianEDistOf (I := I3) P.limit.metric P.limit.basepoint P.limit.basepoint < _
+      change riemannianEDistOf (I := ThreeSpaceModel) P.limit.metric P.limit.basepoint P.limit.basepoint < _
       rw [riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr (by positivity)
     let f : ℕ → ℕ := fun i => P.subseq (rho i - N n + N n)
@@ -98,7 +98,7 @@ theorem exists_backward_extension_of_model_curvature_bound
       rw [hQmap]
       dsimp only [f, Psi]
       have hrm := hi.2.2.2 t ⟨by linarith [ht.1], ht.2⟩ y (mem_singleton y)
-      have hrm' : Tensor0SBundle.normSq0S (I := I3)
+      have hrm' : Tensor0SBundle.normSq0S (I := ThreeSpaceModel)
           ((X.term (P.subseq (rho i - N n + N n))).S.base.metric t)
           (P.maps.partialDiffeomorph (rho i - N n + N n) y) 4
           (metricRm04At ((X.term (P.subseq (rho i - N n + N n))).S.base.metric t)
@@ -117,7 +117,7 @@ theorem exists_backward_extension_of_model_curvature_bound
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
         (G t) y (by simp [ThreeSpace])).mpr
       intro v w
-      have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+      have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
         funext i
         fin_cases i <;> simp [vec4]
       simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using
@@ -149,7 +149,7 @@ theorem exists_backward_extension_of_model_curvature_bound
       exact ⟨j, fun i hi t ht => hj i hi t ⟨by linarith [ht.1], ht.2⟩⟩
     have hcomp (J : Set ℝ) (hJ : UniqueDiffOn ℝ J) (hJsub : J ⊆ Icc (-width / 4) 0) :=
       eventually_metricComparisonOn_of_local_flow_convergence
-        (U n) F' hF' ({ base.metric := G } : SolutionOn (I := I3) (M := L.space.M) D') hG
+        (U n) F' hF' ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := L.space.M) D') hG
         (show -width / 2 < -width / 4 by linarith) (show -width / 4 < 0 by linarith)
         rfl Subset.rfl (P.limit.metric.restrictOpen (U n)) hconv'
         (fun i => (X.term (P.subseq (rho i - N n + N n))).S.base.metric)

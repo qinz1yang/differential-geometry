@@ -25,13 +25,13 @@ theorem frame_orientation_isLocallyConstant (hdim : Module.finrank ℝ E = 3)
     (tangentBundleCore 𝓘(ℝ, E) M) hdim γ hγ o.orientation
     (DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation o) b hb
 
-def innerLM (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) :
+def innerLinearMap (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) :
     TangentSpace 𝓘(ℝ, E) x →ₗ[ℝ] TangentSpace 𝓘(ℝ, E) x →ₗ[ℝ] ℝ :=
   (ContinuousLinearMap.coeLM ℝ).comp (g.inner x).toLinearMap
 
 omit [FiniteDimensional ℝ E] in
-theorem innerLM_apply (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
-    (u v : TangentSpace 𝓘(ℝ, E) x) : innerLM g x u v = g.inner x u v := rfl
+theorem innerLinearMap_apply (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
+    (u v : TangentSpace 𝓘(ℝ, E) x) : innerLinearMap g x u v = g.inner x u v := rfl
 
 theorem linearIndependent_partials {T : Type*} [AddCommGroup T] [Module ℝ T]
     [TopologicalSpace T]
@@ -71,8 +71,8 @@ theorem exists_unit_normal (hdim : Module.finrank ℝ E = 3)
     fun z hz => linearIndependent_partials
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z : ℂ →L[ℝ] TangentSpace 𝓘(ℝ, E) (U z)) (hinj z hz)
   have hsym : ∀ (x : M) (u v : TangentSpace 𝓘(ℝ, E) x),
-      innerLM g x u v = innerLM g x v u := fun x u v => g.symm x u v
-  have hpos : ∀ (x : M) (u : TangentSpace 𝓘(ℝ, E) x), u ≠ 0 → 0 < innerLM g x u u :=
+      innerLinearMap g x u v = innerLinearMap g x v u := fun x u v => g.symm x u v
+  have hpos : ∀ (x : M) (u : TangentSpace 𝓘(ℝ, E) x), u ≠ 0 → 0 < innerLinearMap g x u u :=
     fun x u hu => g.pos x u hu
   let Pos : ∀ z : ℂ, TangentSpace 𝓘(ℝ, E) (U z) → Prop := fun z n =>
     g.inner (U z) n n = 1 ∧
@@ -87,7 +87,7 @@ theorem exists_unit_normal (hdim : Module.finrank ℝ E = 3)
         exists_local_unit_normal hdim g N.isOpen hUon hinj hz
       have hn1 := hνunit z hz₀
       have hn2 := hνnor z hz₀
-      rcases posNormal_or_neg hdim (innerLM g (U z)) (o.orientation (U z)) (hpart z hz)
+      rcases posNormal_or_neg hdim (innerLinearMap g (U z)) (o.orientation (U z)) (hpart z hz)
         (hn2 1) (hn2 Complex.I) hn1 with h | h
       · exact ⟨νl z, fun _ => ⟨hn1, hn2, h⟩⟩
       · exact ⟨-νl z, fun _ => ⟨by simpa using hn1, fun v => by simpa using hn2 v, h⟩⟩
@@ -101,7 +101,7 @@ theorem exists_unit_normal (hdim : Module.finrank ℝ E = 3)
       exists_local_unit_normal hdim g N.isOpen hUon hinj hz₀
     have hfr : ∀ x : s₀, LinearIndependent ℝ ![mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x (1 : ℂ),
         mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x Complex.I, νl x] := fun x =>
-      linearIndependent_frame (innerLM g (U x)) (hpart x (hss x.2))
+      linearIndependent_frame (innerLinearMap g (U x)) (hpart x (hss x.2))
         (hνnor x x.2 1) (hνnor x x.2 Complex.I) (hνunit x x.2)
     let bb : ∀ x : s₀, Module.Basis (Fin 3) ℝ (TangentSpace 𝓘(ℝ, E) (U x)) :=
       fun x => frameBasis hdim (hfr x)
@@ -146,7 +146,7 @@ theorem exists_unit_normal (hdim : Module.finrank ℝ E = 3)
           exact hP₀
         obtain ⟨hu1, hu2, hu3⟩ := hν x (hss x.2)
         rw [one_smul]
-        exact posNormal_unique hdim (innerLM g (U x)) (hsym (U x)) (hpos (U x))
+        exact posNormal_unique hdim (innerLinearMap g (U x)) (hsym (U x)) (hpos (U x))
           (o.orientation (U x)) (hpart x (hss x.2)) (hνnor x x.2 1) (hνnor x x.2 Complex.I)
           (hνunit x x.2) (hu2 1) (hu2 Complex.I) hu1 ⟨hfr x, hPx⟩ hu3
       · refine ⟨-1, fun z hz => ?_⟩
@@ -163,11 +163,11 @@ theorem exists_unit_normal (hdim : Module.finrank ℝ E = 3)
             (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x v) = 0 := fun v => by simpa using hνnor x x.2 v
         have hfr' : LinearIndependent ℝ ![mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x (1 : ℂ),
             mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U x Complex.I, -νl x] :=
-          linearIndependent_frame (innerLM g (U x)) (hpart x (hss x.2))
+          linearIndependent_frame (innerLinearMap g (U x)) (hpart x (hss x.2))
             (hn2 1) (hn2 Complex.I) hn1
         obtain ⟨hu1, hu2, hu3⟩ := hν x (hss x.2)
         rw [neg_one_smul]
-        exact posNormal_unique hdim (innerLM g (U x)) (hsym (U x)) (hpos (U x))
+        exact posNormal_unique hdim (innerLinearMap g (U x)) (hsym (U x)) (hpos (U x))
           (o.orientation (U x)) (hpart x (hss x.2)) (hn2 1) (hn2 Complex.I) hn1
           (hu2 1) (hu2 Complex.I) hu1
           ⟨hfr', (frameBasis_neg_orientation hdim (hfr x) hfr').trans hneg.symm⟩ hu3

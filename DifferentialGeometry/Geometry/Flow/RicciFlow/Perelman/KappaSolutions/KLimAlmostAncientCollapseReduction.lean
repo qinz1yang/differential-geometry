@@ -186,22 +186,22 @@ universe u
 
 theorem not_pointedFlowNoncollapsedAllScales_euclideanFlatFlow_of_nonpos
     {kappa : ℝ} (h : kappa ≤ 0) :
-    ¬ PointedFlowNoncollapsedAllScales (I := I3) euclideanFlatFlow kappa := by
+    ¬ PointedFlowNoncollapsedAllScales (I := ThreeSpaceModel) euclideanFlatFlow kappa := by
   intro hnc
   let time : ancientTimeInterval.FlowTime :=
     ⟨(0 : ℝ), by
       simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using (le_refl (0 : ℝ))⟩
-  let B : FlowMetricBall (I := I3) (M := ThreeSpace) euclideanFlatFlow.S time :=
+  let B : FlowMetricBall (I := ThreeSpaceModel) (M := ThreeSpace) euclideanFlatFlow.S time :=
     ⟨0, 1, zero_lt_one⟩
   have hctrl : B.IsSpatiallyRmControlled := by
     intro x _hx
-    have hrm : FlowMetricBall.rmNormSq (I := I3) euclideanFlatFlow.S (time : ℝ) x = 0 := by
-      have hflat : euclideanFlatFlow.rmNormSq (I := I3) (time : ℝ) x = 0 :=
+    have hrm : FlowMetricBall.rmNormSq (I := ThreeSpaceModel) euclideanFlatFlow.S (time : ℝ) x = 0 := by
+      have hflat : euclideanFlatFlow.rmNormSq (I := ThreeSpaceModel) (time : ℝ) x = 0 :=
         euclideanFlatFlow_rmNormSq (time : ℝ) x
       simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq, SolutionOn.family_metric]
         using hflat
     change (1 : ℝ) ^ 4 *
-      FlowMetricBall.rmNormSq (I := I3) euclideanFlatFlow.S (time : ℝ) x ≤ 1
+      FlowMetricBall.rmNormSq (I := ThreeSpaceModel) euclideanFlatFlow.S (time : ℝ) x ≤ 1
     rw [hrm]
     norm_num
   exact absurd (hnc time B hctrl).1 (not_lt.mpr h)

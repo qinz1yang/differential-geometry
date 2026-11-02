@@ -24,7 +24,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem fc08Ratio_mono {r t : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) :
+theorem negative_modelVolume_ratio_mono {r t : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) :
     modelVolume (-(1 ^ 2)) 3 r / modelVolume (-(1 ^ 2)) 3 (1 / 3) ≤
       modelVolume (-(1 ^ 2)) 3 t / modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
   have hden : 0 < modelVolume (-(1 ^ 2)) 3 (1 / 3) :=
@@ -32,34 +32,34 @@ theorem fc08Ratio_mono {r t : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) :
   exact div_le_div_of_nonneg_right
     (modelVolume_mono_of_nonpos (by norm_num) hr hrt 3) hden.le
 
-theorem fc08Ratio_nonneg {t : ℝ} (ht : 0 ≤ t) :
+theorem negative_modelVolume_ratio_nonneg {t : ℝ} (ht : 0 ≤ t) :
     0 ≤ modelVolume (-(1 ^ 2)) 3 t / modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
-  have h := fc08Ratio_mono le_rfl ht
+  have h := negative_modelVolume_ratio_mono le_rfl ht
   simpa only [modelVolume_at_zero, zero_div] using h
 
-def tcp01SupportBoundReal : ℝ :=
+def supportCountBoundReal : ℝ :=
   modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 200 + 1 / 3)) / modelVolume (-(1 ^ 2)) 3 (1 / 3) +
     modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 2000000 + 1 / 3)) /
       modelVolume (-(1 ^ 2)) 3 (1 / 3) +
     modelVolume (-(1 ^ 2)) 3 (4 * (10 + 2 * 100 + 1 / 3)) / modelVolume (-(1 ^ 2)) 3 (1 / 3)
 
-def tcp01SupportBound : ℕ := ⌊tcp01SupportBoundReal⌋₊
+def supportCountBound : ℕ := ⌊supportCountBoundReal⌋₊
 
-theorem tcp01SupportBoundReal_nonneg : 0 ≤ tcp01SupportBoundReal := by
-  unfold tcp01SupportBoundReal
-  have h1 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num)
-  have h2 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 2000000 + 1 / 3)) (by norm_num)
-  have h3 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
+theorem supportCountBoundReal_nonneg : 0 ≤ supportCountBoundReal := by
+  unfold supportCountBoundReal
+  have h1 := negative_modelVolume_ratio_nonneg (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num)
+  have h2 := negative_modelVolume_ratio_nonneg (t := 4 * (10 + 2 * 2000000 + 1 / 3)) (by norm_num)
+  have h3 := negative_modelVolume_ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
   linarith
 
-theorem fc07ActiveBound_eq : fc07ActiveBound = tcp01SupportBoundReal + 1 := rfl
+theorem activeBound_eq_supportCountBoundReal : activeSupportBound = supportCountBoundReal + 1 := rfl
 
-theorem tcp01SupportBound_add_one : tcp01SupportBound + 1 = gafMultiplicity := by
-  unfold gafMultiplicity tcp01SupportBound
-  rw [fc07ActiveBound_eq, Nat.floor_add_one tcp01SupportBoundReal_nonneg]
+theorem supportCountBound_add_one : supportCountBound + 1 = gafMultiplicity := by
+  unfold gafMultiplicity supportCountBound
+  rw [activeBound_eq_supportCountBoundReal, Nat.floor_add_one supportCountBoundReal_nonneg]
 
-theorem nat_le_tcp01SupportBound {n : ℕ} (h : (n : ℝ) ≤ tcp01SupportBoundReal) :
-    n ≤ tcp01SupportBound :=
+theorem nat_le_supportCountBound {n : ℕ} (h : (n : ℝ) ≤ supportCountBoundReal) :
+    n ≤ supportCountBound :=
   Nat.le_floor h
 
 section Lists
@@ -70,31 +70,31 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc : ℝ}
 
-def tcp01CircleList (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+def circleSupportCentres (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (i : X) : Set X :=
   {j | j ∈ L.circle.centres ∧ (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}
 
-def tcp01EdgeList (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+def edgeSupportCentres (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (i : X) : Set X :=
   {j | j ∈ L.edge.centres ∧ (tsupport (L.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}
 
-def tcp01SlimList (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+def slimSupportCentres (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (i : X) : Set X :=
   {j | j ∈ L.slim.centres ∧ (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}
 
-theorem tcp01CircleList_finite
+theorem circleSupportCentres_finite
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (i : X) :
-    (tcp01CircleList L i).Finite :=
+    (circleSupportCentres L i).Finite :=
   L.circle.finite_centres.subset fun _ hj => hj.1
 
-theorem tcp01EdgeList_finite
+theorem edgeSupportCentres_finite
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (i : X) :
-    (tcp01EdgeList L i).Finite :=
+    (edgeSupportCentres L i).Finite :=
   L.edge.finite_centres.subset fun _ hj => hj.1
 
-theorem tcp01SlimList_finite
+theorem slimSupportCentres_finite
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (i : X) :
-    (tcp01SlimList L i).Finite :=
+    (slimSupportCentres L i).Finite :=
   L.slim.finite_centres.subset fun _ hj => hj.1
 
 end Lists
@@ -175,16 +175,16 @@ theorem whole_support_count
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (p : X) :
-    (tcp01CircleList L.toLocalChartFamily p).ncard + (tcp01EdgeList L.toLocalChartFamily p).ncard +
-      (tcp01SlimList L.toLocalChartFamily p).ncard ≤ tcp01SupportBound := by
-  apply nat_le_tcp01SupportBound
+    (circleSupportCentres L.toLocalChartFamily p).ncard + (edgeSupportCentres L.toLocalChartFamily p).ncard +
+      (slimSupportCentres L.toLocalChartFamily p).ncard ≤ supportCountBound := by
+  apply nat_le_supportCountBound
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg (by linarith) hΛ
   have hc := L.circle_active_count hΛ (by nlinarith) (by nlinarith) p
   have hs := L.slim_active_count hΔ hΛ (by nlinarith) hLmax p
   have he := L.edge_active_count hΔ hΛ (by nlinarith) (by nlinarith) p
-  unfold tcp01SupportBoundReal
+  unfold supportCountBoundReal
   push_cast
-  unfold tcp01CircleList tcp01EdgeList tcp01SlimList
+  unfold circleSupportCentres edgeSupportCentres slimSupportCentres
   linarith
 
 theorem whole_count
@@ -192,8 +192,8 @@ theorem whole_count
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (i : X) :
     (egpEdgeList L.toLocalChartFamily i).ncard + (egpSlimList L.toLocalChartFamily i).ncard ≤
-      tcp01SupportBound := by
-  apply nat_le_tcp01SupportBound
+      supportCountBound := by
+  apply nat_le_supportCountBound
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
   have hE := L.whole_count_of_buffer hΛ L.edge.finite_centres
@@ -206,12 +206,12 @@ theorem whole_count
     (R := 20) (C := 910000) hΔ0 (by norm_num) (by norm_num)
     (by rw [max_eq_right (by nlinarith)]; nlinarith) (by nlinarith)
     (fun j hj => (slim_row L.toLocalChartFamily hΔ0 hj).1) L.slim.disjoint_centres i
-  have hE' := hE.trans (fc08Ratio_mono (r := 4 * (20 + 2 * 100 + 1 / 3))
+  have hE' := hE.trans (negative_modelVolume_ratio_mono (r := 4 * (20 + 2 * 100 + 1 / 3))
     (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num) (by norm_num))
-  have hS' := hS.trans (fc08Ratio_mono (r := 4 * (20 + 2 * 910000 + 1 / 3))
+  have hS' := hS.trans (negative_modelVolume_ratio_mono (r := 4 * (20 + 2 * 910000 + 1 / 3))
     (t := 4 * (10 + 2 * 2000000 + 1 / 3)) (by norm_num) (by norm_num))
-  have h3 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
-  unfold tcp01SupportBoundReal
+  have h3 := negative_modelVolume_ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
+  unfold supportCountBoundReal
   push_cast
   unfold egpEdgeList egpSlimList
   linarith
@@ -220,8 +220,8 @@ theorem slim_support_count
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (i : X) :
-    (sgpSlimList L.slim i).ncard ≤ tcp01SupportBound := by
-  apply nat_le_tcp01SupportBound
+    (sgpSlimList L.slim i).ncard ≤ supportCountBound := by
+  apply nat_le_supportCountBound
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
   have hS := L.whole_count_of_buffer hΛ L.slim.finite_centres
@@ -229,16 +229,16 @@ theorem slim_support_count
     (R := 950000) (C := 910000) hΔ0 (by norm_num) (by norm_num)
     (by rw [max_eq_left (by nlinarith)]; nlinarith) (by nlinarith)
     (fun j hj => (slim_row L.toLocalChartFamily hΔ0 hj).1) L.slim.disjoint_centres i
-  have hS' := hS.trans (fc08Ratio_mono (r := 4 * (950000 + 2 * 910000 + 1 / 3))
+  have hS' := hS.trans (negative_modelVolume_ratio_mono (r := 4 * (950000 + 2 * 910000 + 1 / 3))
     (t := 4 * (10 + 2 * 2000000 + 1 / 3)) (by norm_num) (by norm_num))
   have hset : sgpSlimList L.slim i = {j | j ∈ L.slim.centres ∧
       (tsupport (L.slim.cutoff j) ∩ ball i (950000 * Δ * ρ i)).Nonempty} := by
     unfold sgpSlimList
     rw [show 95 / 100 * (1000000 * Δ) * ρ i = 950000 * Δ * ρ i by ring]
-  have h1 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num)
-  have h3 := fc08Ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
+  have h1 := negative_modelVolume_ratio_nonneg (t := 4 * (10 + 2 * 200 + 1 / 3)) (by norm_num)
+  have h3 := negative_modelVolume_ratio_nonneg (t := 4 * (10 + 2 * 100 + 1 / 3)) (by norm_num)
   rw [hset]
-  unfold tcp01SupportBoundReal
+  unfold supportCountBoundReal
   linarith
 
 theorem pointwise_le
@@ -247,20 +247,20 @@ theorem pointwise_le
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (x : X) :
     (L.circle.centres ∩ {j | x ∈ tsupport (L.circle.cutoff j)}).ncard +
       (L.slim.centres ∩ {j | x ∈ tsupport (L.slim.cutoff j)}).ncard +
-      (L.edge.centres ∩ {j | x ∈ tsupport (L.edge.cutoff j)}).ncard ≤ tcp01SupportBound := by
+      (L.edge.centres ∩ {j | x ∈ tsupport (L.edge.cutoff j)}).ncard ≤ supportCountBound := by
   have hx : x ∈ ball x (10 * ρ x) := mem_ball_self (by have := hρ x; positivity)
   have hc : (L.circle.centres ∩ {j | x ∈ tsupport (L.circle.cutoff j)}).ncard ≤
-      (tcp01CircleList L.toLocalChartFamily x).ncard :=
+      (circleSupportCentres L.toLocalChartFamily x).ncard :=
     Set.ncard_le_ncard (fun j hj => ⟨hj.1, x, hj.2, hx⟩)
-      (tcp01CircleList_finite L.toLocalChartFamily x)
+      (circleSupportCentres_finite L.toLocalChartFamily x)
   have hs : (L.slim.centres ∩ {j | x ∈ tsupport (L.slim.cutoff j)}).ncard ≤
-      (tcp01SlimList L.toLocalChartFamily x).ncard :=
+      (slimSupportCentres L.toLocalChartFamily x).ncard :=
     Set.ncard_le_ncard (fun j hj => ⟨hj.1, x, hj.2, hx⟩)
-      (tcp01SlimList_finite L.toLocalChartFamily x)
+      (slimSupportCentres_finite L.toLocalChartFamily x)
   have he : (L.edge.centres ∩ {j | x ∈ tsupport (L.edge.cutoff j)}).ncard ≤
-      (tcp01EdgeList L.toLocalChartFamily x).ncard :=
+      (edgeSupportCentres L.toLocalChartFamily x).ncard :=
     Set.ncard_le_ncard (fun j hj => ⟨hj.1, x, hj.2, hx⟩)
-      (tcp01EdgeList_finite L.toLocalChartFamily x)
+      (edgeSupportCentres_finite L.toLocalChartFamily x)
   have h := L.whole_support_count hΛ hΔ hLΛ hLmax x
   omega
 
@@ -310,8 +310,8 @@ theorem support_count_family
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (i : X) :
-    (tcp01CircleList P.toLocalChartFamily i).ncard + (tcp01EdgeList P.toLocalChartFamily i).ncard +
-        (tcp01SlimList P.toLocalChartFamily i).ncard ≤ tcp01SupportBound ∧
+    (circleSupportCentres P.toLocalChartFamily i).ncard + (edgeSupportCentres P.toLocalChartFamily i).ncard +
+        (slimSupportCentres P.toLocalChartFamily i).ncard ≤ supportCountBound ∧
       (zeroMeetingList P.zero i 10).ncard ≤ 1 :=
   ⟨P.toLocalChartFamilyQ.whole_support_count hΛ hΔ hLΛ hLmax i,
     zeroMeetingList_ncard_le_one P hΛ hΔ hLΛ he hT i⟩

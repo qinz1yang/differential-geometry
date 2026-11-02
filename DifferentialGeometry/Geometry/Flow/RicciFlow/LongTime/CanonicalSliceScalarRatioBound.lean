@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HVWSlice
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HighCurvatureVolumeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HtraceU
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanTree
 import DifferentialGeometry.Topology.ThreeManifold.EventData

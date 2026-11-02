@@ -99,7 +99,7 @@ theorem markerCutoffW_eq_one_of_core7 (hΔ : 0 < Δ) (m : S.MarkerIdx)
     change S.slimCutoffW j q.val = 1
     rw [S.slimCutoffW_val]
     have hj := (Set.Finite.mem_toFinset _).mp j.2
-    rw [S.family.slim.cutoff_BCNT_of_mem hj]
+    rw [S.family.slim.cutoff_eq_centre_cutoff_of_mem hj]
     refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_ ?_
     · rw [mem_ball]
       convert hd using 2
@@ -117,7 +117,7 @@ theorem markerCutoffW_eq_one_of_core7 (hΔ : 0 < Δ) (m : S.MarkerIdx)
     have ht' : S.edgeHeightRaw q / Δ ≤ 8 := by
       rw [div_le_iff₀ hΔ]
       linarith
-    rw [cfsRamp_eq_zero (fun _ ht => lc87EdgeTransition_eq_zero ht) (by norm_num) ht', sub_zero]
+    rw [cfsRamp_eq_zero (fun _ ht => edgeTransition_eq_zero ht) (by norm_num) ht', sub_zero]
 
 theorem interior_of_markerCutoffW_pos (m : S.MarkerIdx) {p : W.Carrier}
     (hpos : 0 < S.markerCutoffW m p) : ∃ q : W.pieceInterior ⊤, q.val = p := by
@@ -148,10 +148,10 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM}
 
 theorem markerCLM_stageProj (st : Fin 3) (m : S.MarkerIdx)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.markerCLM m ((actualSlots S).stageProj st y) =
       if S.markerTag m ∈ S.stageTags st then S.markerCLM m y else 0 := by
-  have hiff : (Sum.inl (S.markerTag m) : S.IntTag ⊕ Fin S.packet.cusp.count) ∈
+  have hiff : (Sum.inl (S.markerTag m) : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∈
       (actualSlots S).stageTagsAug st ↔
         S.markerTag m ∈ S.stageTags st :=
     Finset.inl_mem_disjSum
@@ -167,10 +167,10 @@ theorem markerCLM_stageProj (st : Fin 3) (m : S.MarkerIdx)
 
 theorem stage_marker_retained (st : Fin 3) (m : S.MarkerIdx) :
     (LinearMap.ker (S.markerCLM m :
-        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ))ᗮ ≤
+        BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ))ᗮ ≤
         (actualSlots S).stageQ st ∨
       (LinearMap.ker (S.markerCLM m :
-        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ))ᗮ ≤
+        BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ))ᗮ ≤
         ((actualSlots S).stageQ st)ᗮ :=
   blockMarker_retained _ _
 

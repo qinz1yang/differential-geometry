@@ -239,7 +239,7 @@ theorem hsupA_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthConstan
     hacc₀ (A := Aseed + 7) (by linarith)
   exact ⟨κ, hκ, Tf, fresh_rescale_adapter hsup⟩
 
-theorem hprof_hacc_of_epsP6 {P : OrientedThreeStage.{u}} {pB : CutoffParameters}
+theorem model_constraints_and_accuracy_of_small_epsilon {P : OrientedThreeStage.{u}} {pB : CutoffParameters}
     {Γ : ClosedBirthConstants} {εP6 : ℝ}
     (hεP6 : εP6 ≤ min εProf.{u}
       (epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P))
@@ -253,7 +253,7 @@ theorem hprof_hacc_of_epsP6 {P : OrientedThreeStage.{u}} {pB : CutoffParameters}
   unfold capWindowRadius at hrad
   linarith
 
-theorem hsupA_of_hP6bEnv {pB : CutoffParameters} {Γ : ClosedBirthConstants}
+theorem exists_kappaSeedWindowFwd_rescaled_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {εReserve : ℝ} {εP6 : ℝ}
     (hεP6 : εP6 ≤ min εProf.{u}
       (epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P))
@@ -271,7 +271,7 @@ theorem hsupA_of_hP6bEnv {pB : CutoffParameters} {Γ : ClosedBirthConstants}
         KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory := by
-  obtain ⟨hprof, hacc₀⟩ := hprof_hacc_of_epsP6 hεP6 hacc hrad hord
+  obtain ⟨hprof, hacc₀⟩ := model_constraints_and_accuracy_of_small_epsilon hεP6 hacc hrad hord
   exact hsupA_of_certifiedTower T hcert F hF q hq ⟨hcollar, hrad⟩ hprof hacc₀
 
 end DifferentialGeometry.RicciFlow.LongTime

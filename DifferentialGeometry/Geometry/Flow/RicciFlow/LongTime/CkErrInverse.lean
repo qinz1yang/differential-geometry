@@ -94,10 +94,10 @@ theorem ckErr_inverse (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier
     (fun y r hr => by
       rw [← hid, hK, metricDerivNorm_fixedDomainPullback e U (diffImage H e U)
         (subset_diffImage H e U) _ _ _ r y,
-        ← ckErr_S45_eq_metricDerivNorm H H.metric 1 one_pos (e.symm : H.Carrier → H.Carrier)
+        ← metricPullbackError_eq_metricDerivNorm H H.metric 1 one_pos (e.symm : H.Carrier → H.Carrier)
           (diffImage H e U) hf hinjf r ⟨e y, y, y.2, rfl⟩]
       exact hF r hr (e y) ⟨y, y.2, rfl⟩) ⟨x, hx⟩ j hj
-  rw [ckErr_S45_eq_metricDerivNorm H H.metric 1 one_pos (e : H.Carrier → H.Carrier) U he hinje
+  rw [metricPullbackError_eq_metricDerivNorm H H.metric 1 one_pos (e : H.Carrier → H.Carrier) U he hinje
     j ⟨x, hx⟩]
   exact key
 

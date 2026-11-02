@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckCurvaturePinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Glue
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeck
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromTracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
@@ -39,9 +39,9 @@ theorem ray_continuousOn {LM : Type u} [TopologicalSpace LM] [ChartedSpace Three
     ContinuousOn γ (Ico (0 : ℝ) ρ) := by
   let _ : LocallyCompactSpace LM :=
     Manifold.locallyCompact_of_finiteDimensional (M := LM) ThreeModel
-  let _ : Bundle.RiemannianBundle (TangentSpace I3 : LM → Type _) :=
+  let _ : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : LM → Type _) :=
     ⟨gL.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace I3 : LM → Type _) :=
+  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : LM → Type _) :=
     ⟨gL.inner, gL.contMDiff.continuous, fun _ _ _ => rfl⟩
   let _ : PseudoEMetricSpace LM := PseudoEMetricSpace.ofRiemannianMetric ThreeModel LM
   have hiso : Isometry (fun t : Ico (0 : ℝ) ρ => γ t) := by
@@ -72,21 +72,21 @@ theorem edist_sep {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     (hy : y ∉ closure C) (hp : p ∈ interior C) {r : ℝ≥0∞}
     (hr : riemannianEDistOf g y p < r) :
     ∃ a ∈ frontier C, riemannianEDistOf g y a + riemannianEDistOf g a p < r := by
-  let _ : RiemannianBundle (TangentSpace I3 : N → Type _) := ⟨g.toRiemannianMetric⟩
-  obtain ⟨c, hc0, hc1, hcs, hlen⟩ := Manifold.exists_lt_of_riemannianEDist_lt (I := I3) hr
+  let _ : RiemannianBundle (TangentSpace ThreeSpaceModel : N → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨c, hc0, hc1, hcs, hlen⟩ := Manifold.exists_lt_of_riemannianEDist_lt (I := ThreeSpaceModel) hr
   have hpre : IsPreconnected (c '' Icc (0 : ℝ) 1) :=
     isPreconnected_Icc.image _ hcs.continuousOn
   obtain ⟨-, ⟨τ, hτ, rfl⟩, hτf⟩ := preconnected_meets_frontier hpre
     ⟨1, ⟨zero_le_one, le_rfl⟩, rfl⟩ ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩ (by rw [hc1]; exact hp)
     (by rw [hc0]; exact hy)
   refine ⟨c τ, hτf, ?_⟩
-  have h1 : riemannianEDistOf g y (c τ) ≤ Manifold.pathELength I3 c 0 τ :=
+  have h1 : riemannianEDistOf g y (c τ) ≤ Manifold.pathELength ThreeSpaceModel c 0 τ :=
     Manifold.riemannianEDist_le_pathELength (hcs.mono (Icc_subset_Icc le_rfl hτ.2)) hc0 rfl hτ.1
-  have h2 : riemannianEDistOf g (c τ) p ≤ Manifold.pathELength I3 c τ 1 :=
+  have h2 : riemannianEDistOf g (c τ) p ≤ Manifold.pathELength ThreeSpaceModel c τ 1 :=
     Manifold.riemannianEDist_le_pathELength (hcs.mono (Icc_subset_Icc hτ.1 le_rfl)) rfl hc1 hτ.2
   calc riemannianEDistOf g y (c τ) + riemannianEDistOf g (c τ) p
-      ≤ Manifold.pathELength I3 c 0 τ + Manifold.pathELength I3 c τ 1 := add_le_add h1 h2
-    _ = Manifold.pathELength I3 c 0 1 := Manifold.pathELength_add hτ.1 hτ.2
+      ≤ Manifold.pathELength ThreeSpaceModel c 0 τ + Manifold.pathELength ThreeSpaceModel c τ 1 := add_le_add h1 h2
+    _ = Manifold.pathELength ThreeSpaceModel c 0 1 := Manifold.pathELength_add hτ.1 hτ.2
     _ < r := hlen
 
 variable {N : ℕ → Type u} [∀ k, TopologicalSpace (N k)] [∀ k, ChartedSpace ThreeSpace (N k)]

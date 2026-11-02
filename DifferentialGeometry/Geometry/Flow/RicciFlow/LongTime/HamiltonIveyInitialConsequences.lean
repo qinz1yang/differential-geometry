@@ -20,7 +20,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.kRouteHICond_noJ10_firstExit_initialHI
+theorem ObservedHistory.exists_subseq_forall_depthExtendable_of_firstExit_initial_hamilton_ivey
     {Ctime : ℝ≥0}
     {D θcap qcan s t T₀ : ℕ → ℝ}
     {p pF : ℕ → CutoffParameters}
@@ -253,7 +253,7 @@ theorem ObservedHistory.kRouteHICond_noJ10_firstExit_initialHI
     (a₀X := a₀) (ha₀X := fun n => (ha₀ n).le)
     (hpinX := hpinX_of_initial hend G hGi hat hts recordsF ha₀ hHI Hs hHs)
 
-theorem ObservedHistory.hsliceR_lateHI_core_short_initialHI
+theorem ObservedHistory.slice_scalar_dichotomy_of_initial_hamilton_ivey
     {θ₀ : ℝ}
     (hθ₀ : 0 < θ₀)
     (hθ₀2 : θ₀ ≤ 1 / 2)
@@ -481,7 +481,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_initialHI
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial.{u} hA
   obtain ⟨hpinchK0, hpinchF⟩ := hP K pF recordsF a₀ T₀ ha₀ hAT hHI
-  refine Topology.ObservedHistory.hsliceR_lateHI_core_short.{u} (θ₀ := θ₀) (hθ₀ := hθ₀)
+  refine Topology.ObservedHistory.slice_scalar_dichotomy_of_lateHamiltonIveyCore.{u} (θ₀ := θ₀) (hθ₀ := hθ₀)
     (hθ₀2 := hθ₀2) (ε := ε) (hεle := hεle) (κ := κ) (C1 := C1) (C2 := C2) (hκ := hκ)
     (Ctime := Ctime) (Cgrad := Cgrad) (Cg := Cg) (hCg := hCg) (η₃ := η₃) (Lc := Lc) (hη₃ := hη₃)
     (hLc := hLc) (K := K) (hfin := hfin) (G := G) (hG := hG) (Q := Q) (T₀ := T₀) (p := p) (pF := pF)
@@ -496,7 +496,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_initialHI
   · exact hpinchF (fun n => (K n).horizon) G
       (fun n => finalSlab_restrictIncoming_initial (K n) (hfin n) (G n) (hG n))
 
-theorem hdistQC_of_C11G3_initialHI :
+theorem seed_trace_edist_le_add_drift_of_initial_hamilton_ivey :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
       (∀ᶠ n in atTop, (K n).time (j n).castSucc < t n) →
@@ -556,7 +556,7 @@ theorem hdistQC_of_C11G3_initialHI :
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, h⟩ := hdistQC_of_C11G3_eventually.{u}
+  obtain ⟨ε₀, hε₀, h⟩ := traceDistance_le_seedDistance_add_of_tracedRegion.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL hsmall
     hclock hRr pF recordsF a₀ ha₀ hHI

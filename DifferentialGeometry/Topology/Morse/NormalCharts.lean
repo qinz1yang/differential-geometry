@@ -22,7 +22,7 @@ structure MorseNormalChart (I : ModelWithCorners ℝ (Fin n → ℝ) H) (f : M �
   r₀ : ℝ
   hr₀ : 0 < r₀
   hr₀R : 4 * r₀ < R
-  hRR' : R < R'
+  normalFormRadius_lt_chartBallRadius : R < R'
   hχ0 : χ 0 = p
   hball : Metric.ball 0 R' ⊆ χ.source
   hsrc : ∀ y, morseNorm n y ≤ R → y ∈ χ.source
@@ -76,7 +76,7 @@ theorem exists_morseNormalChart_of_isNondegenerateCriticalPointAt
             r₀ := Rn / 16
             hr₀ := by positivity
             hr₀R := by linarith
-            hRR' := hRnRs
+            normalFormRadius_lt_chartBallRadius := hRnRs
             hχ0 := hΦ0
             hball := hballsub.trans inter_subset_left
             hsrc := fun y hy => hsrc y (hy.trans hRnR)

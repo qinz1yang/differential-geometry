@@ -14,11 +14,11 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
 open scoped Classical in
 theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoidance
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
@@ -147,7 +147,7 @@ theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoi
 
 omit [PreconnectedSpace M] in
 theorem exists_cap_union_on_finite_spatial_neck_frontier
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| < eps⁻¹)
@@ -303,7 +303,7 @@ theorem exists_cap_union_on_finite_spatial_neck_frontier
 
 omit [PreconnectedSpace M] in
 theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_incident_component_avoidance
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| < eps⁻¹)

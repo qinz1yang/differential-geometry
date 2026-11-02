@@ -75,7 +75,7 @@ theorem pairEDist_window_of_largeCap_count_record
   pairEDist_window_of_largeCap_count records (fun e => (records e).old_eq_retained) hcan hε hD
     (fun e => (records e).hdisj) A B hΛ n₀ hclassA hclassB hCCA hCCB hslab
 
-theorem pairEDist_window_of_CC_record (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem pair_edist_window_of_crossing_count_record (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),

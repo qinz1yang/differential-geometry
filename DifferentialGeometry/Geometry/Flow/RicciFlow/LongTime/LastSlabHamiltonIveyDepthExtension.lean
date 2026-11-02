@@ -101,7 +101,7 @@ theorem hextend_lower (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : �
   exact (hextend σ hσ Tstar M hT hM hext hanc).mono_depth hR
     (add_pos hT (one_div_pos.2 hpos)) (add_le_add le_rfl (depthStep_mono hM))
 
-theorem kRouteHICond_no
+theorem exists_strict_mono_forall_depth_extendable
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}

@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 theorem eventually_edge_piece_compact_and_witnessed {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
@@ -43,75 +43,75 @@ theorem eventually_edge_piece_compact_and_witnessed {Δ β₂ Λ₀ : ℝ} (hΔ 
         βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → βY 2 < 1 / 1000000 →
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax →
         μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 → μ * Δ < 1 / 10 ^ 4 →
-        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : LocalChartFamilyWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ)
-          (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
+          (Ĉ : StageChainWithPlanes P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
           (M₂ : Set (Y i)), IsClosed M₂ →
           (∀ q ∈ M₂, ∀ z (hz : z ∈ P.zero.centres), 38 / 100 * (P.zero.zero z hz).radius ≤
             dist q z) →
           (∀ q ∈ M₂, ∀ k (hk : k ∈ P.slim.centres), dist q k < 9 * Δ * ρY k →
             10 * Δ ≤ |(P.slim.centre k hk).coord q|) →
-          M₂ ∩ ({x | (gafStageQ P.toLocalChartPackets.toLocalChartFamily
-              P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x) ∈
+          M₂ ∩ ({x | (gafStageQ P.toLocalChartAtlas.toLocalChartFamily
+              P.toLocalChartAtlas.zero 1).starProjection (Ĉ.toChain.E x) ∈
                 Ĉ.toChain.finalBase 1 ∧
-              ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
-                9 / 10 * ρY k.1 < blockMarkerCLM (V := fun _ : CGPTag
-                    P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
+              ∃ k : P.toLocalChartAtlas.edge.finite_centres.toFinset,
+                9 / 10 * ρY k.1 < blockMarkerCLM (V := fun _ : GlobalBlockIndex
+                    P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
                     (.inr (.inr (.inl k)))
-                    ((gafStageQ P.toLocalChartPackets.toLocalChartFamily
-                      P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x)) ∧
-                ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                    P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k)))
-                    ((gafStageQ P.toLocalChartPackets.toLocalChartFamily
-                      P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x))‖ <
-                  4 * Δ * blockMarkerCLM (V := fun _ : CGPTag
-                    P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
+                    ((gafStageQ P.toLocalChartAtlas.toLocalChartFamily
+                      P.toLocalChartAtlas.zero 1).starProjection (Ĉ.toChain.E x)) ∧
+                ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                    P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k)))
+                    ((gafStageQ P.toLocalChartAtlas.toLocalChartFamily
+                      P.toLocalChartAtlas.zero 1).starProjection (Ĉ.toChain.E x))‖ <
+                  4 * Δ * blockMarkerCLM (V := fun _ : GlobalBlockIndex
+                    P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
                     (.inr (.inr (.inl k)))
-                    ((gafStageQ P.toLocalChartPackets.toLocalChartFamily
-                      P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x))} ∩
+                    ((gafStageQ P.toLocalChartAtlas.toLocalChartFamily
+                      P.toLocalChartAtlas.zero 1).starProjection (Ĉ.toChain.E x))} ∩
             ({p | P.edge.smoothing p / ρY p ≤ 7 / 20 * Δ} ∪
               {p | 0 < Ĉ.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-                P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+                P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                   (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ})) =
             M₂ ∩ ({p | P.edge.smoothing p / ρY p ≤ 7 / 20 * Δ} ∪
               {p | 0 < Ĉ.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-                P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+                P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                   (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) ∩
-            {x | ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
-              blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                  P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
+            {x | ∃ k : P.toLocalChartAtlas.edge.finite_centres.toFinset,
+              blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                  P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
                 ρY k.1 ∧
-              ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                  P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
+              ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                  P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
                 4 * Δ * ρY k.1} ∧
           IsCompact (M₂ ∩ ({p | P.edge.smoothing p / ρY p ≤ 7 / 20 * Δ} ∪
             {p | 0 < Ĉ.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-              P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+              P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                 (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) ∩
-            {x | ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
-              blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                  P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
+            {x | ∃ k : P.toLocalChartAtlas.edge.finite_centres.toFinset,
+              blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                  P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
                 ρY k.1 ∧
-              ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                  P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
+              ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                  P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
                 4 * Δ * ρY k.1}) ∧
-          IsCompact ((fun x => (gafStageQ P.toLocalChartPackets.toLocalChartFamily
-              P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x)) ''
+          IsCompact ((fun x => (gafStageQ P.toLocalChartAtlas.toLocalChartFamily
+              P.toLocalChartAtlas.zero 1).starProjection (Ĉ.toChain.E x)) ''
             (M₂ ∩ ({p | P.edge.smoothing p / ρY p ≤ 7 / 20 * Δ} ∪
             {p | 0 < Ĉ.toChain.scale p ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-              P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+              P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                 (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) ∩
-            {x | ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
-              blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                  P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
+            {x | ∃ k : P.toLocalChartAtlas.edge.finite_centres.toFinset,
+              blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                  P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x) =
                 ρY k.1 ∧
-              ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                  P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
+              ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                  P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
                 4 * Δ * ρY k.1})) := by
   have hΔ2 : 2 ≤ Δ := (by norm_num : (2 : ℝ) ≤ 100).trans hΔ
   obtain ⟨Lc, η₀, hLc, hη₀, w₁, hw₁, ht1⟩ := eventually_replacementEdgeMarker hΔ hβ₂ hβ₂1 hΛ₀
-  obtain ⟨Lc', η₀', hLc', hη₀', w₂, hw₂, ht2⟩ := eventually_fdc02 hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc', η₀', hLc', hη₀', w₂, hw₂, ht2⟩ := eventually_edgePiece_compact_and_projection_image_compact hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨max Lc Lc', min η₀ η₀', lt_max_of_lt_left hLc, lt_min hη₀ hη₀', min w₁ w₂,
     lt_min hw₁ hw₂, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand

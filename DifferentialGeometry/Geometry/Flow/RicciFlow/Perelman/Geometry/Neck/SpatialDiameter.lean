@@ -17,10 +17,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
 theorem exists_uniform_spatial_neck_core_diameter :
-    ∃ C : ℝ, 0 < C ∧ ∀ (g : SmoothRiemannianMetric I3 M) (eps : ℝ) (x : M)
+    ∃ C : ℝ, 0 < C ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (x : M)
       (nk : SpatialNeck g eps x),
       ∀ v ∈ nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
         ∀ w ∈ nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10),

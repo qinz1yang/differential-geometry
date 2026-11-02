@@ -25,8 +25,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-  [T2Space (TangentBundle I3 M)]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [T2Space (TangentBundle ThreeSpaceModel M)]
 
 private theorem terminal_metric_lower_of_quadratic_control
     (a b : ℝ) (h : -(1 / 2 * a) ≤ b - a) (hnn : 0 ≤ a) : a ≤ 2 ^ 2 * b := by
@@ -34,7 +34,7 @@ private theorem terminal_metric_lower_of_quadratic_control
 
 theorem exists_highCurvatureFlowSequence_terminal_metric_limit
     {T theta : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -52,8 +52,8 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
       (∀ n, closure (P.maps.source n) ⊆ P.maps.source (n + 1)) ∧
       MetricSourceCapture P.maps ∧
       SecLower P.limit.metric 0 Set.univ ∧
-      metricScalarAt (I := I3) P.limit.metric P.limit.basepoint = 1 ∧
-      (∀ y : P.limit.M, metricScalarAt (I := I3) P.limit.metric y ≤ 1) := by
+      metricScalarAt (I := ThreeSpaceModel) P.limit.metric P.limit.basepoint = 1 ∧
+      (∀ y : P.limit.M, metricScalarAt (I := ThreeSpaceModel) P.limit.metric y ≤ 1) := by
   let X := highCurvatureFlowSequence hT S hS x t htmem htpos hpos
   have hcomplete : SeqMetricComplete (X.atTime 0) := by
     refine ⟨fun i => ?_⟩
@@ -101,12 +101,12 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
     have hnn := HasCurvDerivBound.inner_self_nonneg P.limit.metric y v
     change P.limit.metric.inner y v v ≤ 2 ^ 2 *
       ((X.atTime 0).obj (P.subseq i)).metric.inner
-        (P.maps.map i y) (mfderiv I3 I3 (P.maps.map i) y v)
-        (mfderiv I3 I3 (P.maps.map i) y v)
+        (P.maps.map i y) (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.map i) y v)
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.map i) y v)
     exact terminal_metric_lower_of_quadratic_control _ _ h hnn
   obtain ⟨Phi, hPhi, hpinching⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      (I := I3) hT S hS (by simp [ThreeSpace])
+      (I := ThreeSpaceModel) hT S hS (by simp [ThreeSpace])
   have hpin : ∀ i (y : ((X.atTime 0).obj i).M),
       curvatureOperatorLowerBoundAt ((X.atTime 0).obj i).metric y
         (metricAlgebraicCurvatureTensorAt ((X.atTime 0).obj i).metric y)
@@ -115,11 +115,11 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
     intro i y
     have hzero : 0 ∈ (highCurvatureInterval hT S x t htpos hpos i).carrier :=
       ⟨neg_nonpos.mpr (mul_pos (htpos i) (hpos i)).le, le_rfl⟩
-    have hpar := phiAlmostNonnegative_paraSolution (I := I3) S (hpos i) (htmem i) hpinching
+    have hpar := phiAlmostNonnegative_paraSolution (I := ThreeSpaceModel) S (hpos i) (htmem i) hpinching
     have h : curvatureOperatorLowerBoundAt ((X.term i).S.base.metric 0) y
         ⟨(X.term i).S.base.rm04 0 y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I3) ((X.term i).S.base.metric 0) y⟩
+            (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y⟩
         (rescalePinchingFunction (S.scalar (t i) (x i)) Phi ((X.term i).S.scalar 0 y)) :=
       hpar 0 (highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i hzero) y
     have hval : ((X.term i).S.base.rm04 (0 : ℝ)) y =
@@ -140,7 +140,7 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
       P.convergence.metrics hcanonical hPhi (fun i => S.scalar (t i) (x i)) hpos
       (hscalar.comp P.strictMono.tendsto_atTop) hpin
     intro y _ v w
-    have hvec : (fun i => ![v, w, w, v] i) = DifferentialGeometry.Geometry.Curvature.vec4 (I := I3) v w w v := by
+    have hvec : (fun i => ![v, w, w, v] i) = DifferentialGeometry.Geometry.Curvature.vec4 (I := ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> simp [DifferentialGeometry.Geometry.Curvature.vec4]
     simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hvec] using hn y v w

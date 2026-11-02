@@ -19,7 +19,7 @@ theorem metricRm_eq_neg_quarter (x : H.Carrier) (X Y : TangentSpace (𝓡 3) x) 
       -(1 / 4 : ℝ) * (H.metric.inner x X X * H.metric.inner x Y Y -
         H.metric.inner x X Y * H.metric.inner x X Y) :=
   (DifferentialGeometry.Geometry.hasConstantSectionalCurvature_iff H.metric (-(1 / 4 : ℝ))).mp
-    H.curvature.toGC x X Y
+    H.curvature.to_canonical x X Y
 
 theorem sectionalBoundedBelowAt_neg_quarter (x : H.Carrier) :
     SectionalBoundedBelowAt H.metric x (-(1 / 4 : ℝ)) := by

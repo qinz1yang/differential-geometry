@@ -34,7 +34,7 @@ theorem exists_local_uniform_frame_comparison
   let e₀ := trivializationAt E (TangentSpace I : M → Type _) x
   let P := J × ↥e₀.baseSet
   let q₀ : P := (t₀, ⟨x, mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x⟩)
-  obtain ⟨basisE, hON⟩ := exists_trivONBasis (I := I) (g t₀) x
+  obtain ⟨basisE, hON⟩ := exists_trivialization_orthonormalBasis (I := I) (g t₀) x
   let G : P → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
     fun q => gramE (I := I) e₀ (g q.1) basisE q.2
   have ht : Continuous (fun q : P => (q.1 : ℝ)) :=

@@ -29,7 +29,7 @@ structure ConeBlowupLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) where
   delta : ℝ
   delta_pos : 0 < delta
-  flow : PointedFlowData.{u, 0, 0} I3 (RealTimeInterval.closed (-delta) 0 (by linarith))
+  flow : PointedFlowData.{u, 0, 0} ThreeSpaceModel (RealTimeInterval.closed (-delta) 0 (by linarith))
   limit_complete : MetricComplete (flow.atTime 0)
   patch : Set flow.M
   open_patch : IsOpen patch
@@ -45,7 +45,7 @@ structure ConeBlowupLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   scale : ℕ → ℝ
   scale_pos : ∀ i, 0 < scale i
   scale_tendsto : Filter.Tendsto scale Filter.atTop Filter.atTop
-  map : ∀ i, PartialDiffeomorph I3 I3 flow.M (X.term (subseq i)).M ∞
+  map : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel flow.M (X.term (subseq i)).M ∞
   contains_patch : ∀ i, patch ⊆ (map i).source
   window : ∀ᶠ i in Filter.atTop,
     Set.Icc (-delta / scale i) 0 ⊆ (X.interval (subseq i)).carrier
@@ -159,7 +159,7 @@ theorem curvatureEscapeRealization_of_smallScale_of_coneBlowupLimitRealization
 
 theorem boundedAtDistanceShell_of_modelCurvatureBound_of_coneBlowupLimitRealization
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) (hsigma : 0 < sigma)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) (hsigma : 0 < sigma)
     (hPhi : AdmissiblePinchingFunction Phi)
     (h : ConeBlowupLimitRealization.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi := by
@@ -190,20 +190,20 @@ private def emptyConeChart :
   radial_metric := fun z hz => absurd hz (by simp)
 
 theorem exists_coneChart_not_exists_metricScalarAt_ne_zero :
-    ∃ (g : SmoothRiemannianMetric I3 ThreeSpace) (U : Set ThreeSpace),
+    ∃ (g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace) (U : Set ThreeSpace),
       Nonempty (ConeChart g U) ∧ ¬ ∃ x ∈ U, metricScalarAt g x ≠ 0 :=
   ⟨euclideanMetric (E := ThreeSpace), ∅, ⟨⟨emptyConeChart⟩, by simp⟩⟩
 
 theorem exists_metricScalarAt_ne_zero :
-    ∃ g : SmoothRiemannianMetric I3 ThreeSpace, ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
+    ∃ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace, ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
   ⟨DifferentialGeometry.RicciFlow.StandardCap.metric, 0, by
     rw [DifferentialGeometry.RicciFlow.StandardCap.metricScalarAt_zero]
     norm_num⟩
 
 theorem exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
-    ∃ g : SmoothRiemannianMetric I3 ThreeSpace,
-      (∀ x : ThreeSpace, metricAlgebraicCurvatureTensorAt (I := I3) (M := ThreeSpace) g x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := I3) (M := ThreeSpace)) ∧
+    ∃ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
+      (∀ x : ThreeSpace, metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := ThreeSpace) g x ∈
+        algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) (M := ThreeSpace)) ∧
       ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
   ⟨DifferentialGeometry.RicciFlow.StandardCap.metric,
     fun x => DifferentialGeometry.RicciFlow.StandardCap.metric_curvatureOperator_nonnegative x,
@@ -212,8 +212,8 @@ theorem exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
       norm_num⟩
 
 theorem exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) :
+    [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) :
     ∃ x : W, metricScalarAt g x ≠ 0 := by
   obtain ⟨i, hi⟩ := H.curvature_diverges 0
   obtain ⟨d, hd, _hdle, hmem⟩ := H.cofinal_axial i

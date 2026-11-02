@@ -12,8 +12,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M] [NoncompactSpace M]
-  {D : RealTimeInterval} {flow : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M] [NoncompactSpace M]
+  {D : RealTimeInterval} {flow : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps C1 C2 time : ℝ} {x : M}
 
 theorem CanonicalWitness.neck_or_cap_on_noncompact

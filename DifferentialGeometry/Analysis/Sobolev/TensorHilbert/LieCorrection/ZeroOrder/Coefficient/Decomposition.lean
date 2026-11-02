@@ -1022,12 +1022,12 @@ noncomputable def lieCorrectionZeroVectorBundleLift (g₀ g₁ : SmoothRiemannia
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem lieCorrectionZeroVectorBundleFib_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    lieCorrectionZeroVBFib (I := I) g₀ g₁ x =
+    lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x =
       (2 : ℝ) • ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
             (reindexedCometricDoubleTrace (I := I) (M := M) g₀ g₁).toSection x).comp
         (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
             (lieCorrectionZeroVectorBundleLift (I := I) (M := M) g₀ g₁).toSection x)) := by
-  rw [lieCorrectionZeroVBFib, reindexedCometricDoubleTrace_toSection]
+  rw [lieCorrectionZeroVectorBundleTraceFib, reindexedCometricDoubleTrace_toSection]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

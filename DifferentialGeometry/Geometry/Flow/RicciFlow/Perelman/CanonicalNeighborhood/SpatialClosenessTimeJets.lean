@@ -15,11 +15,11 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surg
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 private theorem exists_identity_metricComparisonOn_of_timeJets
-    (h g : ℝ → SmoothRiemannianMetric I3 M) (U : Set M) {c b : ℝ} (hcb : c < b)
-    (order : ℕ) (eps : ℝ) (A B : ℕ → ℝ → Tensor0SField (I := I3) (M := M) (n := ∞) 2)
+    (h g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (U : Set M) {c b : ℝ} (hcb : c < b)
+    (order : ℕ) (eps : ℝ) (A B : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := M) (n := ∞) 2)
     (hA₀ : ∀ s, A 0 s = metricTensorField (g s))
     (hB₀ : ∀ s, B 0 s = metricTensorField (h s))
     (hA : ∀ q s, s ∈ Icc c b → ∀ y,
@@ -28,50 +28,50 @@ private theorem exists_identity_metricComparisonOn_of_timeJets
       HasDerivWithinAt (fun r => B q r y) (B (q + 1) s y) (Icc c b) s)
     (hbound : ∀ i j, i + 2 * j ≤ order → ∀ s ∈ Icc c b, ∀ y ∈ U,
       tensor02CovDerivNormWith i (A j s - B j s) (h s) (h s) y ≤ eps) :
-    ∃ cmp : MetricComparisonOn h g (PartialDiffeomorph.refl (I := I3) M : M → M) U
+    ∃ cmp : MetricComparisonOn h g (PartialDiffeomorph.refl (I := ThreeSpaceModel) M : M → M) U
         (Icc c b) order eps,
-      ∀ j s, s ∈ Icc c b → ∀ y (v : Fin 2 → TangentSpace I3 y),
+      ∀ j s, s ∈ Icc c b → ∀ y (v : Fin 2 → TangentSpace ThreeSpaceModel y),
         HasDerivWithinAt (fun r => cmp.jet j r y v) (cmp.jet (j + 1) s y v) (Icc c b) s := by
   refine ⟨metricComparisonOnOfGenuineTimeTowers h g _ U (Icc c b) (uniqueDiffOn_Icc hcb)
     order eps A B ?_ ?_ (fun q s hs y _ => hA q s hs y) (fun q s hs y _ => hB q s hs y)
     hbound, ?_⟩
   · intro s y _ v
     rw [hA₀, metricTensorField_apply]
-    change _ = (g s).inner y (mfderiv I3 I3 (id : M → M) y (v 0))
-      (mfderiv I3 I3 (id : M → M) y (v 1))
+    change _ = (g s).inner y (mfderiv ThreeSpaceModel ThreeSpaceModel (id : M → M) y (v 0))
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (id : M → M) y (v 1))
     rw [mfderiv_id]
     rfl
   · intro s y v
     rw [hB₀, metricTensorField_apply]
   · intro j s hs y v
-    exact ((tensor0SEvalCLM (I := I3) (M := M) (x := y) v).hasFDerivAt.comp_hasDerivWithinAt
+    exact ((tensor0SEvalCLM (I := ThreeSpaceModel) (M := M) (x := y) v).hasFDerivAt.comp_hasDerivWithinAt
       s (hA j s hs y)).sub
-      ((tensor0SEvalCLM (I := I3) (M := M) (x := y) v).hasFDerivAt.comp_hasDerivWithinAt
+      ((tensor0SEvalCLM (I := ThreeSpaceModel) (M := M) (x := y) v).hasFDerivAt.comp_hasDerivWithinAt
         s (hB j s hs y))
 
 theorem exists_metricComparisonOn_of_uniform_metricDerivNorm_lt
-    {D : RealTimeInterval} (S₀ : SolutionOn (I := I3) (M := M) D) (hS₀ : IsSolutionOn S₀)
+    {D : RealTimeInterval} (S₀ : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS₀ : IsSolutionOn S₀)
     {a c b : ℝ} (hac : a < c) (hcb : c < b) (hcarrier : D.carrier = Icc a b)
-    (hregular : Ioo a b ⊆ D.regular) (R : SmoothRiemannianMetric I3 M) {K : Set M}
+    (hregular : Ioo a b ⊆ D.regular) (R : SmoothRiemannianMetric ThreeSpaceModel M) {K : Set M}
     (hK : IsCompact K) (order : ℕ) {eps : ℝ} (heps : 0 < eps) :
-    ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ S : SolutionOn (I := I3) (M := M) D, IsSolutionOn S →
+    ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ S : SolutionOn (I := ThreeSpaceModel) (M := M) D, IsSolutionOn S →
       (∀ t ∈ Icc c b, ∀ q ≤ p, ∀ x : M,
         metricDerivNorm q (S.base.metric t) (S₀.base.metric t) R x < δ) →
       ∃ cmp : MetricComparisonOn S₀.base.metric S.base.metric
-          (PartialDiffeomorph.refl (I := I3) M : M → M) K (Icc c b) order eps,
-        ∀ j s, s ∈ Icc c b → ∀ y (v : Fin 2 → TangentSpace I3 y),
+          (PartialDiffeomorph.refl (I := ThreeSpaceModel) M : M → M) K (Icc c b) order eps,
+        ∀ j s, s ∈ Icc c b → ∀ y (v : Fin 2 → TangentSpace ThreeSpaceModel y),
           HasDerivWithinAt (fun r => cmp.jet j r y v) (cmp.jet (j + 1) s y v) (Icc c b) s := by
   classical
   obtain ⟨C, hCzero, hC⟩ :=
     Perelman.KappaSolutions.exists_ordinary_metric_time_jets_on_closed_interval S₀ hS₀ hac hcb
       hcarrier hregular
   by_contra hcon
-  have key : ∀ n : ℕ, ∃ S : SolutionOn (I := I3) (M := M) D, IsSolutionOn S ∧
+  have key : ∀ n : ℕ, ∃ S : SolutionOn (I := ThreeSpaceModel) (M := M) D, IsSolutionOn S ∧
       (∀ t ∈ Icc c b, ∀ q ≤ n, ∀ x : M,
         metricDerivNorm q (S.base.metric t) (S₀.base.metric t) R x < 1 / ((n : ℝ) + 1)) ∧
       ¬ ∃ cmp : MetricComparisonOn S₀.base.metric S.base.metric
-          (PartialDiffeomorph.refl (I := I3) M : M → M) K (Icc c b) order eps,
-        ∀ j s, s ∈ Icc c b → ∀ y (v : Fin 2 → TangentSpace I3 y),
+          (PartialDiffeomorph.refl (I := ThreeSpaceModel) M : M → M) K (Icc c b) order eps,
+        ∀ j s, s ∈ Icc c b → ∀ y (v : Fin 2 → TangentSpace ThreeSpaceModel y),
           HasDerivWithinAt (fun r => cmp.jet j r y v) (cmp.jet (j + 1) s y v) (Icc c b) s := by
     intro n
     by_contra hn

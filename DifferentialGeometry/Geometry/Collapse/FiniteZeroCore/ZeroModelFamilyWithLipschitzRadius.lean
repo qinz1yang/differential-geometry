@@ -68,7 +68,7 @@ theorem exists_zeroModelFamily_with_lipschitz_radius :
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   obtain ⟨_, _, Λz, -, -, -, hS⟩ := hS β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
   obtain ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', h5⟩ :=
-    selected_zero_packets_with_witnesses hβ1 hβone hβζ hζone
+    exists_uniform_zeroModelFamily_with_radialCutoffs hβ1 hβone hβζ hζone
   refine ⟨ε, δ', max Λ' Λz, hε, hε4, hδ', lt_max_of_lt_left hΛ',
     fun T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder => ?_⟩
   obtain ⟨V, hTV, δ, hδ0, hδδ', h5⟩ := h5 T hT

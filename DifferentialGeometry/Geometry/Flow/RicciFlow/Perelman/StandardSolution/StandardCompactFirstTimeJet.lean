@@ -152,7 +152,7 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
     nlinarith
   let η : ℝ := ε * h / 8
   have hη : 0 < η := by positivity
-  obtain ⟨kc, hkc⟩ := ofRP_supOn_convergence Φ P.metric bf hsrc htgt
+  obtain ⟨kc, hkc⟩ := restrictPullback_derivNormSupOn_tendsto_zero Φ P.metric bf hsrc htgt
     0 τ co co.gInf (fun _ _ => rfl) K hK 0 η hη
   obtain ⟨kg, hkg⟩ := bf.grow_cover K hK
   refine ⟨max kc kg, ?_⟩

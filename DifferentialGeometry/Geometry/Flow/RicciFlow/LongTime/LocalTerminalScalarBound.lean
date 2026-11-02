@@ -20,7 +20,7 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-theorem hlocBCD_of_localSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_terminal_scalar_bound_of_local_margins {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -471,7 +471,7 @@ theorem hlocBCD_of_localSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
       ht τ hτ1 hτ2 hτ3 hτ4 z' (hball t z' hz') zz hzz b hb0 hbρ hctrl)
     hCN (hnotk p' q hq hcross)
 
-theorem hlocBCD_of_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_terminal_scalar_bound_of_seed_volume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     (hloc' :
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧

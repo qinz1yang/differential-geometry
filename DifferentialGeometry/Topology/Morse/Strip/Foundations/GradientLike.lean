@@ -80,11 +80,11 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M} (d
 
 theorem R_pos : 0 < d.R := by linarith [d.hr₀, d.hr₀R]
 
-theorem R'_pos : 0 < d.R' := d.R_pos.trans d.hRR'
+theorem R'_pos : 0 < d.R' := d.R_pos.trans d.normalFormRadius_lt_chartBallRadius
 
 theorem mem_ball_of_le {y : Fin n → ℝ} (hy : morseNorm n y ≤ d.R) :
     y ∈ Metric.ball (0 : Fin n → ℝ) d.R' :=
-  mem_ball_of_morseNorm_lt (hy.trans_lt d.hRR')
+  mem_ball_of_morseNorm_lt (hy.trans_lt d.normalFormRadius_lt_chartBallRadius)
 
 theorem zero_mem_ball : (0 : Fin n → ℝ) ∈ Metric.ball (0 : Fin n → ℝ) d.R' :=
   Metric.mem_ball_self d.R'_pos
@@ -238,7 +238,7 @@ theorem df_push_chart_nf (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (Y : (Fin n →
     (NormedSpace.fromTangentSpace (f (d.χ y)))
         ((mfderiv I 𝓘(ℝ, ℝ) f (d.χ y)) (d.push Y (d.χ y))) =
       fderiv ℝ (morseNormalForm d.hk (f p)) y (Y y) := by
-  rw [df_push_chart hf Y (mem_ball_of_morseNorm_lt (hy.trans d.hRR')), d.fderiv_comp_eq_nf hy]
+  rw [df_push_chart hf Y (mem_ball_of_morseNorm_lt (hy.trans d.normalFormRadius_lt_chartBallRadius)), d.fderiv_comp_eq_nf hy]
 
 theorem df_push_of_notMem (Y : (Fin n → ℝ) → Fin n → ℝ) {x : M}
     (hx : x ∉ d.χ '' Metric.ball 0 d.R') :
@@ -474,19 +474,19 @@ theorem mem_of_pushFun_bumpY_ne_zero {x : M} (hx : d.pushFun d.bumpY x ≠ 0) :
 
 theorem mem_image_ball_of_pushFun_bumpY_ne_zero {x : M} (hx : d.pushFun d.bumpY x ≠ 0) :
     x ∈ d.χ '' Metric.ball 0 d.R' :=
-  d.image_lt_subset_image_ball (d.three_quarter_lt.le.trans d.hRR'.le)
+  d.image_lt_subset_image_ball (d.three_quarter_lt.le.trans d.normalFormRadius_lt_chartBallRadius.le)
     (d.mem_of_pushFun_bumpY_ne_zero hx)
 
 theorem contMDiff_pushFun_bumpY [T2Space M] : ContMDiff I 𝓘(ℝ, ℝ) ∞ (d.pushFun d.bumpY) :=
   contMDiff_pushFun d.contDiff_bumpY (isCompact_morseNorm_le (3 * d.R / 4))
-    (fun _ hy => mem_ball_of_morseNorm_lt (lt_of_le_of_lt hy (d.three_quarter_lt.trans d.hRR')))
+    (fun _ hy => mem_ball_of_morseNorm_lt (lt_of_le_of_lt hy (d.three_quarter_lt.trans d.normalFormRadius_lt_chartBallRadius)))
     fun _ hy => d.bumpY_eq_zero_of_notMem hy
 
 theorem contMDiff_push_modelY [IsManifold I ∞ M] [T2Space M] :
     ContMDiff I (I.prod 𝓘(ℝ, Fin n → ℝ)) ∞
       (fun x : M => (⟨x, d.push d.modelY x⟩ : TangentBundle I M)) :=
   contMDiff_push d.contDiff_modelY (isCompact_morseNorm_le d.R)
-    (fun _ hy => mem_ball_of_morseNorm_lt (lt_of_le_of_lt hy d.hRR'))
+    (fun _ hy => mem_ball_of_morseNorm_lt (lt_of_le_of_lt hy d.normalFormRadius_lt_chartBallRadius))
     fun _ hy => d.modelY_eq_zero_of_notMem hy
 
 end MorseNormalChart
@@ -535,7 +535,7 @@ theorem r₀_lt_rm (p : M) (hp : p ∈ crit) : (D.chart p hp).r₀ < D.rm p hp :
   linarith [(D.hrm p hp).1, (D.chart p hp).hr₀]
 
 theorem rm_lt_R' (p : M) (hp : p ∈ crit) : D.rm p hp < (D.chart p hp).R' :=
-  (D.hrm p hp).2.trans_lt (D.chart p hp).hRR'
+  (D.hrm p hp).2.trans_lt (D.chart p hp).normalFormRadius_lt_chartBallRadius
 
 theorem dfV_rate (x : M) : -1 ≤ dfV I f D.V x ∧ dfV I f D.V x ≤ 0 := D.rate x
 
@@ -585,7 +585,7 @@ private theorem exists_shrink_morseNormalChart {p : M} (d : MorseNormalChart I f
             r₀ := R / 16
             hr₀ := by positivity
             hr₀R := by linarith
-            hRR' := hRR'
+            normalFormRadius_lt_chartBallRadius := hRR'
             hball := fun y hy => d.hball (Metric.ball_subset_ball hR'd hy)
             hsrc := fun y hy => d.hsrc y (hy.trans hRd)
             hnorm := fun y hy => d.hnorm y (hy.trans hRd)
@@ -743,7 +743,7 @@ theorem isCompact_tsupport_glued [T2Space M] {Vr : (x : M) → TangentSpace I x}
       ⋃ q : {q // q ∈ crit},
         (chart q.1 q.2).χ '' {y | morseNorm n y ≤ 3 * (chart q.1 q.2).R / 4}) :=
     hVr.union (isCompact_iUnion fun q => (chart q.1 q.2).isCompact_image_le
-      ((chart q.1 q.2).three_quarter_lt.trans (chart q.1 q.2).hRR'))
+      ((chart q.1 q.2).three_quarter_lt.trans (chart q.1 q.2).normalFormRadius_lt_chartBallRadius))
   exact hK.of_isClosed_subset (isClosed_tsupport _)
     (closure_minimal support_glued_subset hK.isClosed)
 
@@ -754,7 +754,7 @@ def MorseNormalChart.halve {p : M} (d : MorseNormalChart I f p) (h : 8 * d.r₀ 
   { d with
     R := d.R / 2
     hr₀R := by linarith
-    hRR' := (div_lt_self d.R_pos (by norm_num : (1 : ℝ) < 2)).trans d.hRR'
+    normalFormRadius_lt_chartBallRadius := (div_lt_self d.R_pos (by norm_num : (1 : ℝ) < 2)).trans d.normalFormRadius_lt_chartBallRadius
     hsrc := fun y hy => d.hsrc y (hy.trans (half_le_self d.R_pos.le))
     hnorm := fun y hy => d.hnorm y (hy.trans (half_le_self d.R_pos.le)) }
 
@@ -789,7 +789,7 @@ theorem exists_gradientLikeStrip [I.Boundaryless] [IsManifold I ∞ M] [T2Space 
   set B : Set M := ⋃ q : {q // q ∈ crit},
     (chart q.1 q.2).χ '' {y | morseNorm n y < (chart q.1 q.2).r₀} with hBdef
   have hBopen : IsOpen B := isOpen_iUnion fun q => (chart q.1 q.2).isOpen_image_of_lt
-    (by linarith [(chart q.1 q.2).hr₀R, (chart q.1 q.2).hRR', (chart q.1 q.2).hr₀])
+    (by linarith [(chart q.1 q.2).hr₀R, (chart q.1 q.2).normalFormRadius_lt_chartBallRadius, (chart q.1 q.2).hr₀])
   set Kreg := f ⁻¹' Icc a' b' \ B with hKdef
   have hKc : IsCompact Kreg := hcompStrip.diff hBopen
   have hKreg : ∀ x ∈ Kreg, ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x := by

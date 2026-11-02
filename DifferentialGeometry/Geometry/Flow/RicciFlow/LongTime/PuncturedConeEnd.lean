@@ -19,8 +19,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem cone_end_of_ray_necks
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (gL : SmoothRiemannianMetric I3 M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (gL : SmoothRiemannianMetric ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf gL x y)
     (hsec0 : ∀ x : M, SectionalBoundedBelowAt gL x 0)
     {ρ : ℝ} (hρ : 0 < ρ) (γ : ℝ → M)
@@ -75,7 +75,7 @@ theorem cone_end_of_ray_necks
     rw [dist_edist, h, Subtype.dist_eq, Real.dist_eq, ENNReal.toReal_ofReal (abs_nonneg _)]
   let g : C(Ico (0 : ℝ) ρ, M) := ⟨fun t => γ t, hiso'.continuous⟩
   have hg : Isometry g := hiso'
-  have hsec : ∀ (x : M) (v w : TangentSpace I3 x), 0 ≤ metricRm04StandardAt gL x v w w v := by
+  have hsec : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x), 0 ≤ metricRm04StandardAt gL x v w w v := by
     intro x v w
     have h := hsec0 x v w
     simpa only [zero_mul] using h

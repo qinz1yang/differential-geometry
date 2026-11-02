@@ -78,7 +78,7 @@ private theorem fixed_domain_metric_limit
     bf₀ with
     chi := fun _ _ => 1
     chi_smooth := fun _ => contMDiff_const
-    chi01 := fun _ _ => ⟨zero_le_one, le_rfl⟩
+    chi_mem_Icc := fun _ _ => ⟨zero_le_one, le_rfl⟩
     chi_support := fun _ => subset_univ _
     chi_one := fun _ => ⟨univ, isOpen_univ, subset_univ _, fun _ _ => rfl⟩ }
   have hsrc : SourceIsSigmaCompact Phi := fun _ => isSigmaCompact_univ

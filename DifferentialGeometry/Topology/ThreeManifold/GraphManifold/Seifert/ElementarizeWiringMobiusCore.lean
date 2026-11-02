@@ -20,37 +20,37 @@ instance : IsManifold (𝓡∂ 3) ∞ mobiusBundleCarrier.{u}.Carrier :=
   inferInstanceAs (IsManifold (𝓡∂ 3) ∞ mobiusBundleSet.{u})
 
 structure CorePieces {B : CompactSurface.{u}} (D : BaseMorseData B) where
-  PI : Type
-  [fintypePI : Fintype PI]
-  MI : Type
-  [fintypeMI : Fintype MI]
-  kind : PI → ℕ
+  PlanarPieceIndex : Type
+  [fintypePlanarPieceIndex : Fintype PlanarPieceIndex]
+  MobiusPieceIndex : Type
+  [fintypeMobiusPieceIndex : Fintype MobiusPieceIndex]
+  kind : PlanarPieceIndex → ℕ
   kind_mem : ∀ j, kind j ∈ ({1, 2, 3} : Finset ℕ)
   base : ∀ j, PlanarBase.{u} (kind j)
   incl : ∀ j, (base j).surface.Carrier → D.core.Carrier
   emb : ∀ j, Manifold.IsSmoothEmbedding (SurfaceModel.model (base j).surface.kind)
     (SurfaceModel.model D.core.kind) ∞ (incl j)
-  mob : MI → MobiusBase.{u}
+  mob : MobiusPieceIndex → MobiusBase.{u}
   inclM : ∀ m, (mob m).surface.Carrier → D.core.Carrier
   embM : ∀ m, Manifold.IsSmoothEmbedding (SurfaceModel.model (mob m).surface.kind)
     (SurfaceModel.model D.core.kind) ∞ (inclM m)
 
 namespace CorePieces
 
-attribute [instance] CorePieces.fintypePI CorePieces.fintypeMI
+attribute [instance] CorePieces.fintypePlanarPieceIndex CorePieces.fintypeMobiusPieceIndex
 
 variable {B : CompactSurface.{u}} {D : BaseMorseData B} (Q : CorePieces D)
 
-abbrev Side : Type := (Σ j : Q.PI, Fin (Q.kind j)) ⊕ Q.MI
+abbrev Side : Type := (Σ j : Q.PlanarPieceIndex, Fin (Q.kind j)) ⊕ Q.MobiusPieceIndex
 
 abbrev Pt : Type u :=
-  (Σ j : Q.PI, (Q.base j).surface.Carrier) ⊕ Σ m : Q.MI, (Q.mob m).surface.Carrier
+  (Σ j : Q.PlanarPieceIndex, (Q.base j).surface.Carrier) ⊕ Σ m : Q.MobiusPieceIndex, (Q.mob m).surface.Carrier
 
 def pt : Q.Pt → D.core.Carrier
   | .inl y => Q.incl y.1 y.2
   | .inr y => Q.inclM y.1 y.2
 
-def piece : Q.Pt → Q.PI ⊕ Q.MI
+def piece : Q.Pt → Q.PlanarPieceIndex ⊕ Q.MobiusPieceIndex
   | .inl y => .inl y.1
   | .inr y => .inr y.1
 
@@ -58,44 +58,44 @@ def sideCollar : Q.Side → Circle × EuclideanHalfSpace 1 → D.core.Carrier
   | .inl w => fun p => Q.incl w.1 ((Q.base w.1).collar w.2 p)
   | .inr m => fun p => Q.inclM m ((Q.mob m).collar p)
 
-def ιP (j : Q.PI) (x : (Q.base j).surface.Carrier) : B.Carrier := (Q.incl j x).val
+def ιP (j : Q.PlanarPieceIndex) (x : (Q.base j).surface.Carrier) : B.Carrier := (Q.incl j x).val
 
-def ιM (m : Q.MI) (x : (Q.mob m).surface.Carrier) : B.Carrier := (Q.inclM m x).val
+def ιM (m : Q.MobiusPieceIndex) (x : (Q.mob m).surface.Carrier) : B.Carrier := (Q.inclM m x).val
 
 def sidePt (w : Q.Side) (p : Circle × EuclideanHalfSpace 1) : B.Carrier := (Q.sideCollar w p).val
 
-theorem sidePt_inl (j : Q.PI) (l : Fin (Q.kind j)) (p : Circle × EuclideanHalfSpace 1) :
+theorem sidePt_inl (j : Q.PlanarPieceIndex) (l : Fin (Q.kind j)) (p : Circle × EuclideanHalfSpace 1) :
     Q.sidePt (.inl ⟨j, l⟩) p = Q.ιP j ((Q.base j).collar l p) := rfl
 
-theorem sidePt_inr (m : Q.MI) (p : Circle × EuclideanHalfSpace 1) :
+theorem sidePt_inr (m : Q.MobiusPieceIndex) (p : Circle × EuclideanHalfSpace 1) :
     Q.sidePt (.inr m) p = Q.ιM m ((Q.mob m).collar p) := rfl
 
-theorem level_le_ιP (j : Q.PI) (x : (Q.base j).surface.Carrier) : D.level 0 ≤ D.f (Q.ιP j x) :=
+theorem level_le_ιP (j : Q.PlanarPieceIndex) (x : (Q.base j).surface.Carrier) : D.level 0 ≤ D.f (Q.ιP j x) :=
   (Q.incl j x).2
 
-theorem level_le_ιM (m : Q.MI) (x : (Q.mob m).surface.Carrier) : D.level 0 ≤ D.f (Q.ιM m x) :=
+theorem level_le_ιM (m : Q.MobiusPieceIndex) (x : (Q.mob m).surface.Carrier) : D.level 0 ≤ D.f (Q.ιM m x) :=
   (Q.inclM m x).2
 
-theorem isInteriorPoint_ιP (j : Q.PI) (x : (Q.base j).surface.Carrier) :
+theorem isInteriorPoint_ιP (j : Q.PlanarPieceIndex) (x : (Q.base j).surface.Carrier) :
     (SurfaceModel.model B.kind).IsInteriorPoint (Q.ιP j x) :=
   D.isInteriorPoint_of_pos (D.level_zero_pos.trans_le (Q.level_le_ιP j x))
 
-theorem isInteriorPoint_ιM (m : Q.MI) (x : (Q.mob m).surface.Carrier) :
+theorem isInteriorPoint_ιM (m : Q.MobiusPieceIndex) (x : (Q.mob m).surface.Carrier) :
     (SurfaceModel.model B.kind).IsInteriorPoint (Q.ιM m x) :=
   D.isInteriorPoint_of_pos (D.level_zero_pos.trans_le (Q.level_le_ιM m x))
 
-theorem injective_ιP (j : Q.PI) : Injective (Q.ιP j) :=
+theorem injective_ιP (j : Q.PlanarPieceIndex) : Injective (Q.ιP j) :=
   Subtype.val_injective.comp (Q.emb j).isEmbedding.injective
 
-theorem injective_ιM (m : Q.MI) : Injective (Q.ιM m) :=
+theorem injective_ιM (m : Q.MobiusPieceIndex) : Injective (Q.ιM m) :=
   Subtype.val_injective.comp (Q.embM m).isEmbedding.injective
 
-theorem isSmoothEmbedding_ιP (j : Q.PI) :
+theorem isSmoothEmbedding_ιP (j : Q.PlanarPieceIndex) :
     Manifold.IsSmoothEmbedding (SurfaceModel.model (Q.base j).surface.kind)
       (SurfaceModel.model B.kind) ∞ (Q.ιP j) :=
   DifferentialGeometry.Topology.ThreeManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (Q.emb j)
 
-theorem isSmoothEmbedding_ιM (m : Q.MI) :
+theorem isSmoothEmbedding_ιM (m : Q.MobiusPieceIndex) :
     Manifold.IsSmoothEmbedding (SurfaceModel.model (Q.mob m).surface.kind)
       (SurfaceModel.model B.kind) ∞ (Q.ιM m) :=
   DifferentialGeometry.Topology.ThreeManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (Q.embM m)
@@ -346,7 +346,7 @@ theorem exists_sideData (w : P.pieces.Side) :
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
     exact ⟨rfl, rfl⟩
 
-theorem exists_planarPieceMap (j : P.pieces.PI) :
+theorem exists_planarPieceMap (j : P.pieces.PlanarPieceIndex) :
     ∃ Φ : (P.pieces.base j).surface.Carrier × Circle → U,
       ContMDiff ((SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1)) C.model ∞
         (fun q => (Φ q).val) ∧ Injective Φ ∧
@@ -396,7 +396,7 @@ theorem exists_mobiusPieceMap
           F.projection ⁻¹' range (fun θ => c (θ, 0)) ∧
         ∃ δ > 0, ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfSpacePoint s hs)) =
           L.flow (if b then s else -s) (χ (mobiusExternalCollar (t, halfZero))))
-    (m : P.pieces.MI) :
+    (m : P.pieces.MobiusPieceIndex) :
     ∃ χ : mobiusBundleCarrier.{u}.Carrier → U, ContMDiff (𝓡∂ 3) C.model ∞ (fun q => (χ q).val) ∧
       Function.Injective χ ∧
       (∀ q, Function.Bijective (mfderiv (𝓡∂ 3) C.model (fun q => (χ q).val) q)) ∧

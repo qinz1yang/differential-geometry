@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroDescentEFE
+import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
 
 set_option autoImplicit false
 
@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -30,16 +30,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-def zeroBaseComp (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+def zeroBaseComp (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (k : P.zero.finite_centres.toFinset) : X → ℝ := fun z => zspBaseFun P k
   ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E z))
 
-theorem zeroBaseComp_eq (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem zeroBaseComp_eq (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (k : P.zero.finite_centres.toFinset) (z : X) :
     Ĉ.zeroBaseComp k z = ((Ĉ.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
       (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 := by
@@ -47,7 +47,7 @@ theorem zeroBaseComp_eq (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   rw [gafStageQ_starProjection_zeroTag P 1 k]
   rfl
 
-theorem zero_face_ratio_aux (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+theorem zero_face_ratio_aux (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)) :
     0 < (Ĉ.E q (.inr (.inr (.inr (.inl k))))).snd ∧
@@ -74,37 +74,37 @@ theorem zero_face_ratio_aux (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr 
       mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F q := Filter.EventuallyEq.mfderiv_eq hEq
   exact ⟨hv, hFd.congr_of_eventuallyEq hEq, fun h0 => hFne (hFm.symm.trans h0)⟩
 
-theorem edge_zero_face_descent2 (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
-    {Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
+theorem edge_zero_face_descent2 (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+    {Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
     (hKc : IsClosed Kb) (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E))
     (hK : Ĉ.slimMap q ∉ Kb) :
-    ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E q) ∈ N ∧
       ContDiffOn ℝ ∞ (zspBaseFun P k) N ∧
       (∀ y : X, (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E y) ∈ N →
-        (y ∈ Ĉ.cutM2 Kb ↔
+        (y ∈ Ĉ.outsideSlimPieceInterior Kb ↔
           0 ≤ zspBaseFun P k ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (Ĉ.toChain.E y)))) ∧
       MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (Ĉ.zeroBaseComp k) q ∧
       mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (Ĉ.zeroBaseComp k) q ≠ 0 := by
-  obtain ⟨N0, hN0o, hqN0, hN0⟩ := Ĉ.edge_zero_face_M2_local hεr hKc k hq hK
+  obtain ⟨N0, hN0o, hqN0, hN0⟩ := Ĉ.edge_zero_face_carrier_local hεr hKc k hq hK
   obtain ⟨hv, hd, hne⟩ := Ĉ.zero_face_ratio_aux hεr k hq
-  have hmc : Continuous fun w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) =>
-      (w (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero)).snd :=
-    (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+  have hmc : Continuous fun w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) =>
+      (w (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex P.toLocalChartFamily P.zero)).snd :=
+    (blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inr (.inl k))))).continuous
-  have hmo : IsOpen {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) |
-      (w (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero)).snd ≠ 0} :=
+  have hmo : IsOpen {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) |
+      (w (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex P.toLocalChartFamily P.zero)).snd ≠ 0} :=
     (isClosed_singleton.isOpen_compl).preimage hmc
   have hmark : ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E q)
-      (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero)).snd ≠ 0 := by
+      (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex P.toLocalChartFamily P.zero)).snd ≠ 0 := by
     rw [gafStageQ_starProjection_zeroTag P 1 k]
     exact hv.ne'
-  refine ⟨N0 ∩ {w | (w (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero)).snd ≠ 0},
+  refine ⟨N0 ∩ {w | (w (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex P.toLocalChartFamily P.zero)).snd ≠ 0},
     hN0o.inter hmo, ⟨hqN0, hmark⟩, fun w hw => ?_, fun y hy => hN0 y hy.1, hd, hne⟩
   exact (zero_base_function_smooth _ w hw.2).contDiffWithinAt
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
 end DifferentialGeometry.Geometry.Collapse

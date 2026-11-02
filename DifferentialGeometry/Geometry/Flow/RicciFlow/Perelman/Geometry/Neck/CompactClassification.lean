@@ -20,11 +20,11 @@ theorem exists_spatial_neck_sphereTwoTimesCircle_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [ConnectedSpace M] [CompactSpace M]
-          (g : SmoothRiemannianMetric I3 M),
-          DifferentialGeometry.Topology.Manifold.SmoothOrientation I3 M →
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [ConnectedSpace M] [CompactSpace M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M),
+          DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeSpaceModel M →
           (∀ x : M, Nonempty (SpatialNeck g eps x)) →
-          Nonempty (Diffeomorph I3 ((𝓡 2).prod (𝓡 1)) M
+          Nonempty (Diffeomorph ThreeSpaceModel ((𝓡 2).prod (𝓡 1)) M
             DifferentialGeometry.Topology.SphereTwoTimesCircle ∞) := by
   obtain ⟨eta, heta, htubes⟩ := exists_spatial_neck_two_cylinders_tolerance.{u}
   refine ⟨eta, heta, ?_⟩

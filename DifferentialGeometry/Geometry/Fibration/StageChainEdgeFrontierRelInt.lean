@@ -25,8 +25,8 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -35,17 +35,17 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 section FrontierRelInt
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem exists_frontier_point_above
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (A : SmoothStageBasesOn74 C.toChain)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (A : SmoothStageBasis C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -67,16 +67,16 @@ theorem exists_frontier_point_above
           Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) ∪
         (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
           C.slimFacePoints))
-    {x : X} (hxF : x ∈ frontier (edgeM2 C K₃)) (hxsrc : x ∈ C.edgeSource)
+    {x : X} (hxF : x ∈ frontier (edgeCarrier C K₃)) (hxsrc : x ∈ C.edgeSource)
     (hxT : C.edgeHeightGlobal x = 4 * Δ) {O : Set X} (hO : IsOpen O) (hxO : x ∈ O) :
-    ∃ z ∈ O, z ∈ frontier (edgeM2 C K₃) ∧ 4 * Δ < C.edgeHeightGlobal z ∧
+    ∃ z ∈ O, z ∈ frontier (edgeCarrier C K₃) ∧ 4 * Δ < C.edgeHeightGlobal z ∧
       z ∈ C.edgeSource := by
   let _ := A.edgeChartedSpace1
   have := A.edge_isManifold1.1
   obtain ⟨N, hN, hxN, hh, hhN, hzero, hdef, hdb⟩ :=
     C.edge_regular_data A hεr K₃ D₃ hD hKs hKF hDreg hdD ⟨x, hxsrc⟩ hxF
   have hT' : C.edgeHeight ⟨x, hxsrc⟩ = 4 * Δ := hxT
-  have hrank := C.toGaf02ChainE.edge_corner_rank_raw A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 hN hhN
+  have hrank := C.toStageChainWithPlanes.edge_corner_rank_raw A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 hN hhN
     ⟨x, hxsrc⟩ hxN hT' hdb
   have hval := C.contMDiff_edgeValB A
   let Uo : TopologicalSpace.Opens C.edgeBaseOpens :=
@@ -115,11 +115,11 @@ theorem exists_frontier_point_above
     C.edge_proj_submersion A p₁
   have hdF : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => hh (C.edgeBlockProj y)) p₁.1 ≠ 0 :=
     mfderiv_ne_zero_of_comp_eq_of_surjective C hFcomp hsubm (hreg' _ hp₁U)
-  have hcl := Gaf02ChainE.mem_closure_neg_of_mfderiv_ne_zero (I := 𝓘(ℝ, E3)) hdF hpF0
+  have hcl := StageChainWithPlanes.mem_closure_neg_of_mfderiv_ne_zero (I := 𝓘(ℝ, E3)) hdF hpF0
   have hW : IsOpen {y : X | C.edgeBlockProj y ∈ N} :=
-    hN.preimage C.toGaf02ChainE.continuous_edgeBlockProj
-  have hpM : p₁.1 ∈ edgeM2 C K₃ := (hdef p₁.1 hpN).mpr hpF0.ge
-  have hclM : p₁.1 ∈ closure ((edgeM2 C K₃)ᶜ) :=
+    hN.preimage C.toStageChainWithPlanes.continuous_edgeBlockProj
+  have hpM : p₁.1 ∈ edgeCarrier C K₃ := (hdef p₁.1 hpN).mpr hpF0.ge
+  have hclM : p₁.1 ∈ closure ((edgeCarrier C K₃)ᶜ) :=
     mem_closure_compl_of_mem_closure_neg hW hpN hdef hcl
   exact ⟨p₁.1, hpO, mem_frontier_of_mem_closure_compl hpM hclM, hpT, p₁.2⟩
 where
@@ -166,7 +166,7 @@ where
     rw [interior_eq_compl_closure_compl]
     exact not_not.mpr hcl
   mfderiv_ne_zero_of_comp_eq_of_surjective
-      (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+      (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
       [ChartedSpace (EuclideanSpace ℝ (Fin 1)) C.edgeBaseOpens]
       [IsManifold (𝓡 1) ∞ C.edgeBaseOpens]
       {F : X → ℝ} {base : C.edgeBaseOpens → ℝ}
@@ -185,13 +185,13 @@ where
     exact congrArg (fun L => L v) h0
 
 abbrev edgeHorizontalDisks
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain C.slimBs) : Set X :=
-  frontier (edgeM2 C K₃) ∩ Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}
+  frontier (edgeCarrier C K₃) ∩ Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}
 
 theorem mem_relInterior_horizontalDisks_iff
-    {C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj}
-    (A : SmoothStageBasesOn74 C.toChain)
+    {C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj}
+    (A : SmoothStageBasis C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -215,7 +215,7 @@ theorem mem_relInterior_horizontalDisks_iff
           C.slimFacePoints))
     {x : X} :
     x ∈ Subtype.val '' interior (Subtype.val ⁻¹' (C.edgeHorizontalDisks K₃) :
-      Set (frontier (edgeM2 C K₃))) ↔
+      Set (frontier (edgeCarrier C K₃))) ↔
       x ∈ C.edgeHorizontalDisks K₃ ∧ C.edgeHeightGlobal x < 4 * Δ := by
   constructor
   · intro hx
@@ -229,7 +229,7 @@ theorem mem_relInterior_horizontalDisks_iff
   · rintro ⟨⟨hxF, hxH⟩, hlt⟩
     refine (mem_image_interior_preimage_val_iff).mpr ⟨hxF, (C.edgeSource : Set X) ∩
       {z | C.edgeHeightGlobal z < 4 * Δ}, C.edgeSource.isOpen.inter
-        (isOpen_lt C.toGaf02ChainE.continuous_edgeHeightGlobal continuous_const),
+        (isOpen_lt C.toStageChainWithPlanes.continuous_edgeHeightGlobal continuous_const),
       ⟨?_, hlt⟩, ?_⟩
     · obtain ⟨x', -, rfl⟩ := hxH
       exact x'.2
@@ -237,9 +237,9 @@ theorem mem_relInterior_horizontalDisks_iff
       have hzle : C.edgeHeight ⟨z, hzsrc⟩ ≤ 4 * Δ := le_of_lt hzlt
       exact ⟨hzF, ⟨z, hzsrc⟩, hzle, rfl⟩
 
-theorem frontier_inter_cutM3
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (A : SmoothStageBasesOn74 C.toChain)
+theorem frontier_inter_cutRemainder
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (A : SmoothStageBasis C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -262,9 +262,9 @@ theorem frontier_inter_cutM3
         (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
           C.slimFacePoints))
     :
-    frontier (edgeM2 C K₃) ∩ C.toGaf02ChainE.cutM3 K₃.carrier =
-      frontier (edgeM2 C K₃) \ Subtype.val '' interior
-        (Subtype.val ⁻¹' (C.edgeHorizontalDisks K₃) : Set (frontier (edgeM2 C K₃))) := by
+    frontier (edgeCarrier C K₃) ∩ C.toStageChainWithPlanes.outsideEdgeSetInterior K₃.carrier =
+      frontier (edgeCarrier C K₃) \ Subtype.val '' interior
+        (Subtype.val ⁻¹' (C.edgeHorizontalDisks K₃) : Set (frontier (edgeCarrier C K₃))) := by
   apply Set.ext
   intro x
   have hfrontier := mem_relInterior_horizontalDisks_iff (C := C) A hεr hΔ2 hc hϑ
@@ -273,11 +273,11 @@ theorem frontier_inter_cutM3
   · rintro ⟨hxF, hx3⟩
     refine ⟨hxF, fun hrel => ?_⟩
     obtain ⟨⟨-, x', hx'T, hx'x⟩, hlt⟩ := hfrontier.mp hrel
-    have hxE : x ∈ C.toGaf02ChainE.cutEdgeSet K₃.carrier :=
+    have hxE : x ∈ C.toStageChainWithPlanes.cutEdgeSet K₃.carrier :=
       ⟨hx3.1, hx'x ▸ C.mem_edgeRegion_of_source x'.2 hx'T⟩
     exact hx3.2 (C.mem_relInt_of_lt hΔ2 K₃ hxE hlt)
   · rintro ⟨hxF, hxnot⟩
-    have hxM2 : x ∈ edgeM2 C K₃ := (C.edge_face_data hεr K₃ D₃ hD hKs hKF hDreg hdD hxF).1
+    have hxM2 : x ∈ edgeCarrier C K₃ := (C.edge_face_data hεr K₃ D₃ hD hKs hKF hDreg hdD hxF).1
     refine ⟨hxF, hxM2, fun hrel => hxnot ?_⟩
     obtain ⟨hxE, hlt⟩ := (mem_relative_interior_iff (C := C) A hεr hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 hD hKs
       hKF hDreg hdD).mp hrel
@@ -286,6 +286,6 @@ theorem frontier_inter_cutM3
 
 end FrontierRelInt
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

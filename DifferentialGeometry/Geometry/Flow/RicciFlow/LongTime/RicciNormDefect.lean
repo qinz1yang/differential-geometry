@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem abs_ricci_basis_le_of_quad_S70 {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
+theorem abs_ricciTensor_basis_le_of_quadratic_bound {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
     {c : ℝ}
     (hq : ∀ V : TangentSpace ThreeModel x, |ricciTensor g x V V| ≤ c * g.inner x V V)
     {ι : Type} [DecidableEq ι] (e : Module.Basis ι ℝ (TangentSpace ThreeModel x))

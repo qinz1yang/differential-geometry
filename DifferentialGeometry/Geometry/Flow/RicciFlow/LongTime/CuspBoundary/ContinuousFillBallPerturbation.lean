@@ -1,0 +1,97 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.ContinuousFillCurvature
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+
+set_option autoImplicit false
+noncomputable section
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set TopologicalSpace
+open scoped Manifold ContDiff
+namespace DifferentialGeometry.RicciFlow.LongTime
+universe u
+
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+  {cores : PersistentHyperbolicCores F K}
+
+theorem PrescribedCuspMeridianTop.sqrt_curvature_pulled_le
+    (M : PrescribedCuspMeridianTop cores)
+    (t : ℝ) (ht : M.exterior.start ≤ t) (hacc : cores.accuracy t < 1) {A : ℝ} (hA : 0 ≤ A)
+    (hconn : ∀ (x : ↥(cores.ballOpen M.model t)) (u w : TangentSpace (𝓡 3) x),
+      Real.sqrt ((cores.refMetric M.model t).inner x
+        (CovariantDerivative.difference
+          (metricCov (cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc))
+          (metricCov (cores.refMetric M.model t)) x u w)
+        (CovariantDerivative.difference
+          (metricCov (cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc))
+          (metricCov (cores.refMetric M.model t)) x u w)) ≤
+        A * Real.sqrt ((cores.refMetric M.model t).inner x u u) *
+          Real.sqrt ((cores.refMetric M.model t).inner x w w))
+    (hmodel : ∀ s, Real.sqrt ((cores.refMetric M.model t).inner (M.sliceBall t ht s)
+      (covDerivAlong (cores.refMetric M.model t) (M.sliceBall t ht)
+        (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1) s)
+      (covDerivAlong (cores.refMetric M.model t) (M.sliceBall t ht)
+        (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1) s)) ≤
+      (1 / 2) * (cores.refMetric M.model t).inner (M.sliceBall t ht s)
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1)
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1)) (s : ℝ) :
+    Real.sqrt ((cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc).inner
+        (M.sliceBall t ht s)
+        (riemannianCurveCurvature
+          (cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc)
+          (M.sliceBall t ht) s)
+        (riemannianCurveCurvature
+          (cores.pulledMetric M.model t (M.exterior.after_cores.trans ht) hacc)
+          (M.sliceBall t ht) s)) ≤
+      Real.sqrt (1 + cores.accuracy t) * (1 / 2 + A) / (1 - cores.accuracy t) := by
+  have ht' : cores.start ≤ t := M.exterior.after_cores.trans ht
+  have hβ := M.sliceBall_contMDiff t ht
+  have hi := M.sliceBall_velocity_ne_zero t ht
+  have hhpos := (cores.refMetric M.model t).pos (M.sliceBall t ht s) _ (hi s)
+  have hcomp := cores.pulledMetric_comparison M.model t ht' hacc (M.sliceBall t ht s)
+  have hv0 := hcomp (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1)
+  have hΛ : 0 ≤ 1 + cores.accuracy t := by
+    linarith [cores.accuracy_pos t ht']
+  have hkern := sqrt_curvature_perturbation (cores.refMetric M.model t)
+    (cores.pulledMetric M.model t ht' hacc) hβ hi s (Λ := 1 + cores.accuracy t) (A := A)
+    (V := Real.sqrt ((cores.refMetric M.model t).inner (M.sliceBall t ht s)
+      (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1)
+      (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1)))
+    (W := (1 / 2) * (cores.refMetric M.model t).inner (M.sliceBall t ht s)
+      (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1)
+      (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1))
+    hΛ hA (fun z => (cores.pulledMetric_comparison M.model t ht' hacc _ z).2) (hconn _)
+    le_rfl (hmodel s)
+  refine hkern.trans ?_
+  set hv := (cores.refMetric M.model t).inner (M.sliceBall t ht s)
+    (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1)
+    (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1) with hhv
+  have hacc0 := cores.accuracy_pos t ht'
+  have h1a : 0 < 1 - cores.accuracy t := by linarith
+  have hsq : riemannianCurveSpeed (cores.pulledMetric M.model t ht' hacc) (M.sliceBall t ht)
+      s ^ 2 = (cores.pulledMetric M.model t ht' hacc).inner (M.sliceBall t ht s)
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1)
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (M.sliceBall t ht) s 1) :=
+    Real.sq_sqrt (metric_inner_self_nonneg _ _ _)
+  have hVV : Real.sqrt hv * Real.sqrt hv = hv := Real.mul_self_sqrt hhpos.le
+  have hden : (1 - cores.accuracy t) * hv ≤ riemannianCurveSpeed
+      (cores.pulledMetric M.model t ht' hacc) (M.sliceBall t ht) s ^ 2 := by
+    rw [hsq]
+    exact hv0.1
+  have hAV : A * Real.sqrt hv * Real.sqrt hv = A * hv := by rw [mul_assoc, hVV]
+  have hnum : 0 ≤ Real.sqrt (1 + cores.accuracy t) *
+      (1 / 2 * hv + A * Real.sqrt hv * Real.sqrt hv) := by
+    rw [hAV]
+    positivity
+  calc Real.sqrt (1 + cores.accuracy t) * (1 / 2 * hv + A * Real.sqrt hv * Real.sqrt hv) /
+        riemannianCurveSpeed (cores.pulledMetric M.model t ht' hacc) (M.sliceBall t ht)
+          s ^ 2
+      ≤ Real.sqrt (1 + cores.accuracy t) * (1 / 2 * hv + A * Real.sqrt hv * Real.sqrt hv) /
+        ((1 - cores.accuracy t) * hv) :=
+        div_le_div_of_nonneg_left hnum (mul_pos h1a hhpos) hden
+    _ = Real.sqrt (1 + cores.accuracy t) * (1 / 2 + A) / (1 - cores.accuracy t) := by
+      rw [hAV]
+      field_simp
+
+end DifferentialGeometry.RicciFlow.LongTime

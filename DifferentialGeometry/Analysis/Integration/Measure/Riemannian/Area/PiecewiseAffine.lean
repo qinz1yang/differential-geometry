@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.Decomposition
 import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
-import DifferentialGeometry.Geometry.Measure.Area.PiecewiseAreaAREA
+import DifferentialGeometry.Geometry.Measure.Area.LocalBilipschitzArea
 
 set_option autoImplicit false
 noncomputable section

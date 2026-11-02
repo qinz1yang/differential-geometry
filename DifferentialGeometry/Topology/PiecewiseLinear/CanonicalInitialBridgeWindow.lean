@@ -57,7 +57,7 @@ theorem IsCanonicalTower.exists_initial_bridge_window [DecidableEq E3]
         initialSurface S'' T'' P')
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h u})
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h v}))
-    (h303 : Moise303) (h286 : Moise286) (h314 : Moise314)
+    (h303 : SeparationPreservingAnnularSplit) (h286 : AnnularComponentBetweenPLSpheres) (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk)
     (rows : Finset ℤ) {F : Set E3}
     (hFO : ∀ i ∈ towerWindowSeams rows, Disjoint F (interior (φ '' S (2 * i))))
     (hF : ∀ i ∈ rows, Disjoint F

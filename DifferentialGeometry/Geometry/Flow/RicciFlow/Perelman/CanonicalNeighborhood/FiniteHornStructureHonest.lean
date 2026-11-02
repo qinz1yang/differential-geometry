@@ -87,13 +87,13 @@ theorem nonempty_realizedFiniteHorn_of_curvatureEscapeRealization_of_escapeFinit
       ((nonempty_finiteControlledRadius_iff_realizedDistanceCurvatureEscape X).mp
         (h₁ eps hp (le_trans hle (min_le_left e₁ e₂)) X hne))⟩
 
-theorem boundedAtDistanceShell_of_escapeFiniteHornRealization_of_coneLimitProducer
+theorem boundedAtDistanceShell_of_escapeFiniteHornRealization_of_coneLimit
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hesc : CurvatureEscapeRealization.{u} kappa sigma Phi)
     (hhorn : EscapeFiniteHornRealization.{u} kappa sigma Phi)
-    (hcone : FiniteHornConeLimitProducer.{u} kappa sigma Phi) :
+    (hcone : FiniteHornConeLimitShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi :=
-  boundedAtDistance_of_curvatureEscapeRealization_of_finiteHornConstruction_of_coneLimitProducer
+  boundedAtDistance_of_curvatureEscapeRealization_of_finiteHornConstruction_of_coneLimit
     hesc (escapeFiniteHornRealization_iff_finiteControlledRadiusFiniteHornRealization.mp hhorn)
     hcone
 

@@ -82,7 +82,7 @@ theorem childCap_comp_sphereToThreeBall (c : ConnectedComponents Q.Carrier)
   ext y
   exact congrArg Subtype.val (E.childCap_boundary_eq c b y)
 
-def childCoreCapCoverProducer : Prop :=
+def childCoreCapCoverExists : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
     SimplyConnectedSpace (P.component (E.childParent c)).Carrier → Nonempty (E.ChildCarrierCoreCapCover c)
 

@@ -75,14 +75,14 @@ def GuardedConeLeaf : Prop :=
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), c n ≤ t →
       q n < ((H n).toHistory.event j).incoming.flow.scalar t
         (A.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX (Rtop n) (q n) C (s n) t z →
+      ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t z →
       |derivWithin (fun v => ((H n).toHistory.event j).incoming.flow.scalar v
         (A.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         C * ((H n).toHistory.event j).incoming.flow.scalar t
           (A.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (_ : ∀ n, ∀ y ∈ U n,
       ∀ t ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (s n), c n ≤ t →
-      q n < (G n).flow.scalar t y → GuardKX (Rtop n) (q n) C (s n) t y →
+      q n < (G n).flow.scalar t y → ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (_ : ∀ n, ∀ j : Fin (H n).eventCount,
       Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
@@ -112,7 +112,7 @@ def GuardedConeLeaf : Prop :=
       let A := (H n).extendHorizon t ht.le
         ((G n).closedPrefix t ((H n).time_le_horizon.trans_lt ht) hts) (hinit n)
       let time : Icc (0 : ℝ) A.horizon := ⟨t, (H n).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U n, GuardKX (Rtop n) (q n) C (s n) t z →
+      ∀ z ∈ U n, ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t z →
       ∀ (y : (A.toHistory.stageAt time).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ n →
         A.toHistory.isParabolicallyRmControlledBall time y b →
@@ -130,7 +130,7 @@ def GuardedConeLeaf : Prop :=
           (riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric)
             y a)
 
-def GuardedTTCLeaf : Prop :=
+def TerminalTraceCompactness : Prop :=
   ∀
     (Phi : ℝ → ℝ) (_ : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
@@ -152,14 +152,14 @@ def GuardedTTCLeaf : Prop :=
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), a n ≤ t →
       q n < ((H n).event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
-      GuardKX (Rtop n) (q n) C (s n) t z →
+      ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t z →
       |derivWithin (fun v => ((H n).event j).incoming.flow.scalar v
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl))) (Iic t) t| ≤
         C * ((H n).event j).incoming.flow.scalar t
           (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) ^ 2)
     (_ : ∀ n, ∀ y ∈ U n,
       ∀ t ∈ Ioo ((H n).time (last n)) (s n), a n ≤ t → q n < (G n).flow.scalar t y →
-      GuardKX (Rtop n) (q n) C (s n) t y →
+      ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (_ : ∀ n, ∀ j : Fin (H n).eventCount, j.succ ≤ last n →
       Perelman.PhiAlmostNonnegative ((H n).event j).incoming.flow
@@ -252,8 +252,8 @@ private theorem endpoint_ball_subset_of_scaled_limit_ball_C11KX {P : OrientedThr
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
-theorem guardedTL2Leaf_of_cone_ttc (hS1 : GuardedConeLeaf.{u})
-    (hS2 : GuardedTTCLeaf.{u}) : GuardedTL2Leaf.{u} := by
+theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : GuardedConeLeaf.{u})
+    (hS2 : TerminalTraceCompactness.{u}) : PointedTerminalCompactness.{u} := by
   intro H time A G L hinit hs Ctime Cgrad q hq U a ha hderiv hfinal hgradient x hQ hqQ hQa Rad hU
     htrace hfailure Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
   let Q : ℕ → ℝ := fun i => (A i).flow.scalar (time i) (x i).val
@@ -469,8 +469,8 @@ theorem guardedTL2Leaf_of_cone_ttc (hS1 : GuardedConeLeaf.{u})
     hscalarEscape.comp hf.tendsto_atTop⟩
 
 theorem shortSLT_guarded_of_cone_ttc_tc (hS1 : GuardedConeLeaf.{u})
-    (hS2 : GuardedTTCLeaf.{u}) (hT4 : GuardedTCLeaf.{u}) {θ : ℝ} (hθ : 0 < θ) :
+    (hS2 : TerminalTraceCompactness.{u}) (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) :
     ShortSLTGuarded.{u} θ :=
-  shortSLTGuarded_of_traceLocalLimit_traceChain.{u} (guardedTL2Leaf_of_cone_ttc.{u} hS1 hS2) hT4 hθ
+  shortSLTGuarded_of_traceLocalLimit_traceChain.{u} (pointedTerminalCompactness_of_cone_terminalTraceCompactness.{u} hS1 hS2) hT4 hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

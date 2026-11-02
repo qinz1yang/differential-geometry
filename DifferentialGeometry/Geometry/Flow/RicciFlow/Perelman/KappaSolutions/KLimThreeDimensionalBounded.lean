@@ -66,24 +66,24 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   terminalTrichotomySemilocallySimplyConnected
 
 theorem exists_fixed_kappa_compactness
-    (X : PointedFlowSeq.{u, 0, 0} (I := I3))
+    (X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel))
     (hD : X.D = ancientTimeInterval) {κ : ℝ}
-    (hsource : ∀ i, KLim (I := I3) κ (X.term i))
-    (hbase : ∀ i, PointedFlowScalarAtBase (I := I3) (X.term i) 1) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := I3) X.D) (phi : ℕ → ℕ),
+    (hsource : ∀ i, KLim (I := ThreeSpaceModel) κ (X.term i))
+    (hbase : ∀ i, PointedFlowScalarAtBase (I := ThreeSpaceModel) (X.term i) 1) :
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ Phi : PointedCGHMaps (I := I3) X (L.atTime (I := I3) 0) phi,
-        KLim (I := I3) κ L ∧ PointedFlowScalarAtBase (I := I3) L 1 ∧
+      ∃ Phi : PointedCGHMaps (I := ThreeSpaceModel) X (L.atTime (I := ThreeSpaceModel) 0) phi,
+        KLim (I := ThreeSpaceModel) κ L ∧ PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
         (∀ t : ℝ, t ≤ 0 →
-          ∃ C : MetricConvergenceData (I := I3) (Phi.atTime (L := L) t),
+          ∃ C : MetricConvergenceData (I := ThreeSpaceModel) (Phi.atTime (L := L) t),
             ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-              (I := I3) (Phi.atTime (L := L) t) k) ∧
+              (I := ThreeSpaceModel) (Phi.atTime (L := L) t) k) ∧
         (∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
             Nonempty (MetricComparisonOn
               (fun t => L.S.base.metric t) (fun t => (X.term (phi i)).S.base.metric t)
               (Phi.map i) K (Icc a b) order ε)) ∧
-        IsAncientKappaSolution (I := I3) κ L := by
+        IsAncientKappaSolution (I := ThreeSpaceModel) κ L := by
   obtain ⟨L, phi, hphi, Phi, hKL, hbaseL, hconv, hcmp, himp⟩ :=
     exists_fixed_kappa_compactness_of_rankOne X hD hsource hbase
   refine ⟨L, phi, hphi, Phi, hKL, hbaseL, hconv, hcmp, himp ?_⟩

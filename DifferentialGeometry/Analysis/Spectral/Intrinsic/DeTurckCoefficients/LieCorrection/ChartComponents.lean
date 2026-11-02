@@ -544,7 +544,7 @@ lemma partialDeriv_realizedGramDeriv_eq_half_sum_euclidPartial
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma covDerivLowerOrderTerm02_center_eq
+lemma covDerivLowerOrderTerm_rankZeroTwo_center_eq
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2) (x : M)
     (m p q : Fin (Module.finrank ℝ E)) :
     covDerivLowerOrderTerm (I := I) (M := M) g₀ 0 2 S x m ![] ![p, q]
@@ -665,7 +665,7 @@ lemma covDerivLowerOrderTerm02_center_eq
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma covDerivLowerOrderTerm03_center_hout
+lemma outputSlotCoeff_sum_rankZeroThree_center_eq
     (g₀ : SmoothRiemannianMetric I M) (x : M)
     (m b c d : Fin (Module.finrank ℝ E))
     (J' : Fin 3 → Fin (Module.finrank ℝ E)) :
@@ -732,7 +732,7 @@ lemma sum_fin_three_eq_triple_sum
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma covDerivLowerOrderTerm03_center_eq
+lemma covDerivLowerOrderTerm_rankZeroThree_center_eq
     (g₀ : SmoothRiemannianMetric I M) (W : SmoothCcTensor g₀ 0 3) (x : M)
     (m b c d : Fin (Module.finrank ℝ E)) :
     covDerivLowerOrderTerm (I := I) (M := M) g₀ 0 3 W x m ![] ![b, c, d]
@@ -755,7 +755,7 @@ lemma covDerivLowerOrderTerm03_center_eq
   · simp only [covDerivLowerOrderCoeff_def]
     simp only [Finset.univ_eq_empty, Finset.sum_empty, ite_true, mul_one, zero_sub]
     rw [Finset.sum_congr rfl (fun J' _ => by
-        rw [covDerivLowerOrderTerm03_center_hout (I := I) (M := M) g₀ x m b c d J'] :
+        rw [outputSlotCoeff_sum_rankZeroThree_center_eq (I := I) (M := M) g₀ x m b c d J'] :
       ∀ J' ∈ Finset.univ,
         (-∑ x_2, outputSlotCoeff (I := I) (M := M) g₀ 3 x m x_2 ![b, c, d] J'
             (toEuclidean (E := E) (extChartAt I x x))) *
@@ -846,18 +846,18 @@ lemma covDerivLowerOrderTerm03_center_eq
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-lemma euclidPartial_covDerivLowerOrderTerm02_center_eq_sum
+lemma euclidPartial_covDerivLowerOrderTerm_rankZeroTwo_center_eq_sum
     (g₀ : SmoothRiemannianMetric I M) (h : SmoothCcTensor g₀ 0 2) (x : M)
     (a b c d : Fin (Module.finrank ℝ E)) :
     euclidPartial (E := E) a
         (fun y' => covDerivLowerOrderTerm (I := I) (M := M) g₀ 0 2 h x b ![] ![c, d] y')
         (toEuclidean (E := E) (extChartAt I x x)) =
       ∑ p : (Fin 0 → Fin (Module.finrank ℝ E)) × (Fin 2 → Fin (Module.finrank ℝ E)),
-        (secondCovDerivLOValueCoeff (I := I) (M := M) g₀ 0 2 x b a ![] p.1 ![c, d] p.2
+        (secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g₀ 0 2 x b a ![] p.1 ![c, d] p.2
               (toEuclidean (E := E) (extChartAt I x x)) *
             rawComponentEuclid (I := I) (M := M) g₀ 0 2 x h p.1 p.2
               (toEuclidean (E := E) (extChartAt I x x)) +
-          secondCovDerivLOGradCoeff (I := I) (M := M) g₀ 0 2 x b ![] p.1 ![c, d] p.2
+          secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g₀ 0 2 x b ![] p.1 ![c, d] p.2
               (toEuclidean (E := E) (extChartAt I x x)) *
             euclidPartial (E := E) a
               (rawComponentEuclid (I := I) (M := M) g₀ 0 2 x h p.1 p.2)

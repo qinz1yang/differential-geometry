@@ -27,7 +27,7 @@ theorem IsCanonicalSurface.exists_annular_chain_sequence [DecidableEq E3]
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' (h '' D {u, v}) (h '' Dbd {u, v}) W
       (interior (h '' C u ∪ h '' C v)) P')
     (havoid : ∀ i : ℤ, Disjoint (φ '' S i) ({h u, h v} : Set E3))
-    (h303 : Moise303) (h286 : Moise286) (h314 : Moise314)
+    (h303 : SeparationPreservingAnnularSplit) (h286 : AnnularComponentBetweenPLSpheres) (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk)
     {Y : ℤ → Geometry.SimplicialComplex ℝ E3}
     (hY : IsCanonicalSurface Y (fun i => φ '' S i) T''
       (interior (h '' C u ∪ h '' C v)) P' (h u) (h v))

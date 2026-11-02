@@ -18,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hbcadC_lateHI_of_slice_data
+theorem ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_uniform_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -146,7 +146,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
     Topology.ObservedHistory.hbcadC_of_slice_dichotomy_open.{u}
-  have hsl := Topology.ObservedHistory.hsliceRC_lateHI_of_slice_data hεle hκ hphi hCg hη₃ hLc htj
+  have hsl := Topology.ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_of_uniform_slice_data hεle hκ hphi hCg hη₃ hLc htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hqR
     hT₀ Tn aSeed haT
     hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
@@ -162,7 +162,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data
     exact (htj n).trans_le ((K n).toHistory.time_strictMono.monotone (Fin.le_last _))
   exact hB Kh σ y R hRpos hR1 hlast hsl
 
-theorem ObservedHistory.hbcad_lateHI_of_slice_data
+theorem ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_eventual_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -283,7 +283,7 @@ theorem ObservedHistory.hbcad_lateHI_of_slice_data
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
     Topology.ObservedHistory.hbcad_of_slice_dichotomy_open.{u}
-  have hsl := Topology.ObservedHistory.hsliceR_lateHI_of_slice_data hεle hκ hphi hCg hη₃ hLc htj
+  have hsl := Topology.ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_of_eventual_slice_data hεle hκ hphi hCg hη₃ hLc htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hqR
     hT₀ Tn aSeed haT
     hsT has pT seedTrace L hL hwin ρV hρV hdistQ hUVG

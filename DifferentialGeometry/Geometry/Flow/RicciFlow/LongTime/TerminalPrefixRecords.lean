@@ -22,7 +22,7 @@ variable (K : RetainedCoreHistory.{u})
 abbrev finalE (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) : RetainedCoreHistory.{u} :=
   (K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-    ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT hTs
+    ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT hTs
 
 def finalPrefixRecord (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {p : CutoffParameters}
@@ -32,7 +32,7 @@ def finalPrefixRecord (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : �
     GeometricCutoffRecord (K.finalE hfin hT hTs).toHistory e p :=
   GeometricCutoffRecord.extendHorizon (H := K.prefixAt (Fin.last K.eventCount)) T hT.le
     (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).closedPrefix T hT hTs)
-    (K.final_initial hfin) (K.geometricCutoffRecordOfPrefix (Fin.last K.eventCount) R)
+    (K.horizon_slab_initial_metric hfin) (K.geometricCutoffRecordOfPrefix (Fin.last K.eventCount) R)
 
 def finalPrefixRecords (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {p : CutoffParameters}
@@ -54,7 +54,7 @@ theorem finalPrefixRecords_hcan (hfin : K.time (Fin.last K.eventCount) < K.horiz
       (((K.finalPrefixRecords hfin hT hTs records) e he).static b).hasCanonicalWindow :=
   fun e he b => hcan (Fin.castLE (Nat.le_of_lt_succ (Fin.last K.eventCount).isLt) e) he b
 
-theorem inFixedHI (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem inFixedHamiltonIveyRegion_terminalExtension (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) {a₀ : ℝ}
     (hpin : ∀ (τ' : Icc (0 : ℝ) K.toHistory.horizon) (x : (K.toHistory.stageAt τ').Carrier),
       InFixedHamiltonIveyRegion (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ')
@@ -67,7 +67,7 @@ theorem inFixedHI (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
   have hAτ : @Eq (Fin (K.toHistory.eventCount + 1))
       ((K.finalE hfin hT hTs).toHistory.activeStage τ) (K.toHistory.activeStage τ') :=
     K.activeStage hfin hT hTs τ τ' rfl
-  have h := K.toHistory.inFixedHI_stage hpin τ'
+  have h := K.toHistory.inFixedHamiltonIveyRegion_stage hpin τ'
     ((K.finalE hfin hT hTs).toHistory.activeStage τ) hAτ.symm x
   have hmv : (K.finalE hfin hT hTs).toHistory.stageMetric
       ((K.finalE hfin hT hTs).toHistory.activeStage τ) τ =

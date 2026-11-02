@@ -60,7 +60,7 @@ theorem graph_error_lt_inv_two_hundred_mul_of_bounds {Ω eg Γ S Ξ : ℝ} (hΩ 
 theorem exists_chain_parameters (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ Γ j < 1 ∧ 0 < Ξ j (Γ j) ∧
-        Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧
+        smoothingModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧
         Γ j * ((80 * (5 / 3) + 31) * (Ξ j (Γ j))⁻¹ + 2) < 1 ∧ 0 < S j ∧ S j < 1 / 2 ∧
         S j < Ξ j (Γ j) / 10000 ∧ S j < Γ j / 200 ∧ 0 < eg j ∧ eg j < 1 / 100 ∧
         eg j < Γ j * S j / 100 ∧ eg j < S j / 1000 ∧ eg j < 1 / (200 * gafGraphOmega) ∧
@@ -127,7 +127,7 @@ theorem exists_chain_parameters (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 
         εr < eg 1 / (20 * egpGraphConst) / (100 * (1000000 * Δ)) → β 2 = β₂ → β 1 ≤ η₀₂ →
         Lc₂ ≤ Lmax → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 → ζ < θs ^ 2 / 10 ^ 6 →
         ζ < 1 / (100 * (1000000 * Δ)) → εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
-        ∀ x₀ : X, ∃ C : Gaf02ChainE P Kj (fun j => Ξ j (Γ j)) Γ S eg c cw, C.x₀ = x₀ := by
+        ∀ x₀ : X, ∃ C : StageChainWithPlanes P Kj (fun j => Ξ j (Γ j)) Γ S eg c cw, C.x₀ = x₀ := by
   obtain ⟨θ, Ξ, c, Γ, S, eg, hj, hSC₀, hSC₁, hSC₂, hc01, hc12, hc2, hfull, hnum⟩ :=
     chain_choice_full Kj (cadj := min cadj (1 / 1000)) (lt_min hcadj (by norm_num))
   obtain ⟨-, hΓ₀, -, hΓ1₀, -, hat₀, hint₀, hS₀, -, hSΓ₀, he₀, he1₀, heΓ₀, -, -⟩ := hj 0
@@ -210,14 +210,14 @@ theorem exists_chain_parameters (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 
       P (d1.trans (min_le_left _ _)) d2 (d3.trans (min_le_left _ _)) ((le_max_left _ _).trans d4)
       f1 f4 f2 f3 d5 d6 f23 d7 d8 f6 f7 f29 f26 d9 d10 d11
   have hE06 := hrowG X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P.toLocalChartPacketsRVZ (d1.trans (min_le_right _ _)) d2 (d3.trans (min_le_right _ _))
+    P.toLocalChartAtlasWithSlimValueAndZeroShell (d1.trans (min_le_right _ _)) d2 (d3.trans (min_le_right _ _))
     ((le_max_right _ _).trans d4) f1 f4 f2 f3 d5 d6 f23 d7 d8 f6 f7 f29 f26 d9 d10 d11
   obtain ⟨A₂⟩ := hrowS X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
       P m1 (m2.trans (min_le_left _ _)) ((le_max_left _ _).trans m3) f1 f4 f6 f7 f29 f23
       (by linarith only [m4, hθS2]) (by linarith only [m5, hθSl]) f26
       (by linarith only [m6, hθS2]) m7 (m8.trans_le (div_le_div_of_nonneg_right hθSl hD))
   have hS04 := hrowR X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P.toLocalChartPacketsRVZ m1 (m2.trans (min_le_right _ _)) ((le_max_right _ _).trans m3) f1 f4
+    P.toLocalChartAtlasWithSlimValueAndZeroShell m1 (m2.trans (min_le_right _ _)) ((le_max_right _ _).trans m3) f1 f4
     f6 f7 f29 f23 (by linarith only [m4, hθR2]) (by linarith only [m5, hθRl]) f26
     (by linarith only [m6, hθR2]) m7 (m8.trans_le (div_le_div_of_nonneg_right hθRl hD))
   have he8 : e ≤ 1 / 8 := by linarith only [f6]

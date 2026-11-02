@@ -283,11 +283,11 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem diagonal_metric_edist_eq
-    (g : SmoothRiemannianMetric I3 M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p q : Cylinder) :
     riemannianEDistOf g (d (cylinderDiagonalQuotientMap p)) (d (cylinderDiagonalQuotientMap q)) =
@@ -299,8 +299,8 @@ private theorem diagonal_metric_edist_eq
   exact h.symm
 
 private theorem diagonal_tube_distance_lower
-    (g : SmoothRiemannianMetric I3 M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p : Cylinder) {L R : ℝ} {y : M}
     (hy : y ∈ d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R))) :
@@ -313,8 +313,8 @@ private theorem diagonal_tube_distance_lower
   linarith [le_abs_self w.2, neg_le_abs (|p.2| - |w.2|)]
 
 private theorem diagonal_ball_subset_slab
-    (g : SmoothRiemannianMetric I3 M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p : Cylinder) {R r : ℝ} (hr : r ≤ R - |p.2|) :
     riemannianBallOf g (d (cylinderDiagonalQuotientMap p)) r ⊆
@@ -372,9 +372,9 @@ private theorem diagonal_slab_margin_arithmetic
 
 private theorem exists_diagonal_slab_ball_sandwich_and_depth_with_margin
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric I3 M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p : Cylinder) (H : ℝ) :
     ∃ L : ℝ, |p.2| < L ∧ max 10000 H < L - |p.2| ∧
@@ -437,12 +437,12 @@ private local instance sphereTwoDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 omit [T2Space M] in
 theorem pullbackMetric_diagonal_at_zero
-    (S : SolutionOn (I := I3) (M := M) ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -454,8 +454,8 @@ theorem pullbackMetric_diagonal_at_zero
     localPullMetric_cylinderDiagonalQuotientMetric]
 
 theorem scalar_eq_one_of_diagonal_shrinking_model
-    (S : SolutionOn (I := I3) (M := M) ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =

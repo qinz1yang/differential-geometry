@@ -13,10 +13,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
 variable [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps epsc C1 C2 t : ℝ} {y : M}
 
 open scoped Classical in

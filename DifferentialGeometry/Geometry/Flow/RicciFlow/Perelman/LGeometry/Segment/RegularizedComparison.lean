@@ -103,7 +103,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem lSegmentValue_le_lRegularizedCostC1
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T K a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)
@@ -133,7 +133,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T K a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)
@@ -195,7 +195,7 @@ theorem lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
 theorem lSegmentValue_eq_lRegularizedCostC1_of_contMDiffOn
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T K a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)

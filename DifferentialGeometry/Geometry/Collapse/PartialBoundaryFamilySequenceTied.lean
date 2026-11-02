@@ -40,7 +40,7 @@ theorem PartialBoundaryFamilyAtSeqTied.exists_tail
     (h : PartialBoundaryFamilyAtSeqTied K A W g B T) (R : BoundaryRegisterWithRefinedErrors D T) :
     ∃ N : ℕ, R.tail ≤ N ∧ ∀ n : ℕ, N ≤ n →
       ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δStar (n + 1))
-        (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
+        (cuspTolerance (closedBetaByDimension R.later.split.β₁ R.later.excl 1) R.cuspQuality
           R.cuspQuality), P.cusp = B n := by
   obtain ⟨εrF, δ'F, ΛzF, h⟩ := h
   exact (h R).exists_tail

@@ -34,7 +34,7 @@ local instance instMetricN_BPE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_BPE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -43,7 +43,7 @@ local instance instChartedN_BPE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_BPE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -52,7 +52,7 @@ local instance instMetricC_BPE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -62,7 +62,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 theorem zero_meeting_radius_and_scale_bounds
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) {Λz' : ℝ} (hΛz : 20 * Λz' ≤ T) (i : X) {k : X}
     (hk : k ∈ P.zero.centres)
@@ -88,14 +88,14 @@ theorem raw_alignment_zero {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
         ∀ i ∈ P.edgeB.centres, ∀ k (hk : k ∈ P.zero.centres),
           (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
             ((P.zero.zero k hk).radial y)) ∩ ball i (20 * Δ * ρ i)).Nonempty →
           ∃ a₀ : ℝ, (a₀ = 1 ∨ a₀ = -1) ∧ ∀ x ∈ ball i (600 * Δ * ρ i),
-            |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeRawCoord P.toLocalPacketsOnB i x| < E := by
+            |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeRawCoord P.toLocalChartFamilyWithEdgeFamilyOn i x| < E := by
   set H : ℝ := 600 * Δ with hH
   set τz : ℝ := min (E / 100) (1 / (2 * (H + 1))) with hτz
   obtain ⟨hτ0, hτ1, ha0, ha, ha2, hτE, hHτ⟩ :=
@@ -126,12 +126,12 @@ theorem raw_alignment_zero {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1
   have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 ν :=
     @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i Δ b s ν (P.edgeB.strong i hi) hb6 hs hν1
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edgeRawCoord P.toLocalPacketsOnB hi
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_edgeRawCoord P.toLocalChartFamilyWithEdgeFamilyOn hi
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Y)) (WithLp 2 (E1 × Y))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), q)) b f
-    (realProdIso Y) (WithLp.toLp 2 ((0 : E1), q)) (realProdIso_SGP_zero q)
+    (realProdIso Y) (WithLp.toLp 2 ((0 : E1), q)) (realProdIso_zero q)
   obtain ⟨A₀, hA₀, hal⟩ := hsupp X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hLc hβη i k
-    (P.toLocalPacketsOnB.edgeB_centre_mem_U₁ (by linarith only [hΔ]) hi) hk h1 h2 hno Y q hbσ ψ
+    (P.toLocalChartFamilyWithEdgeFamilyOn.edgeB_centre_mem_U₁ (by linarith only [hΔ]) hi) hk h1 h2 hno Y q hbσ ψ
   obtain ⟨a₀, ha₀, hlin⟩ := coisometry_fin_one A₀ hA₀
   refine ⟨a₀, ha₀, fun x hx => ?_⟩
   have hxR : (ρ i)⁻¹ * dist x i < H := by
@@ -142,7 +142,7 @@ theorem raw_alignment_zero {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1
   have hui := abs_fst_le_of_kla hri f (by rw [hH]; linarith only [hΔ]) hbH hxR
   rw [hf x] at hui
   have hψx : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b
-      ψ x).fst = realFinOneIso (edgeRawCoord P.toLocalPacketsOnB i x) := by
+      ψ x).fst = realFinOneIso (edgeRawCoord P.toLocalChartFamilyWithEdgeFamilyOn i x) := by
     rw [← hf x]
     rfl
   have hnorm : ‖(@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b
@@ -159,7 +159,7 @@ theorem edgeRaw_eq_egpRaw {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) (j x : X) :
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) (j x : X) :
     edgeGraphCoordinate L.edgeB j x = edgeRawCoord L j x := by
   by_cases hj : j ∈ L.edgeB.centres
   · rw [edgeGraphCoordinate_eq_edgeGraphChartCoordinate L.edgeB hj]
@@ -178,7 +178,7 @@ theorem exists_signed_radial_alignment {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
         ∀ i ∈ P.edgeB.centres, ∀ k (hk : k ∈ P.zero.centres),
@@ -281,7 +281,7 @@ theorem EdgeFamilyOn.test_phys (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ
   exact abs_sub_lt_of_normalized hrpos hmain'
 
 theorem zero_edge_saturation_of_meeting_ball
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {E a₀ : ℝ} (hΔ : 1 ≤ Δ) (hζ0 : 0 < ζ) (hζL : ζ ≤ 1 / (1000 * (1000000 * Δ)))
     (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) {i : X} (hi : i ∈ P.edgeB.centres)
     {k : X} (hk : k ∈ P.zero.centres) (ha₀ : a₀ = 1 ∨ a₀ = -1)
@@ -414,7 +414,7 @@ theorem zero_edge_saturation_of_meeting_ball
     exact hli
 
 theorem zero_edge_derivative_close_of_meeting_ball
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {θ E a₀ : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hE : E ≤ θ ^ 2 / 10 ^ 8)
     (hσc : σc ≤ θ ^ 2 / 10 ^ 8) (hζ0 : 0 < ζ) (hζθ : ζ ≤ θ ^ 2 / 10 ^ 8)
     (hζL : ζ ≤ 1 / (1000 * (1000000 * Δ))) (hbθ : b ≤ θ ^ 2 / 10 ^ 8)
@@ -507,7 +507,7 @@ theorem zero_edge_derivative_close_of_meeting_ball
   exact hsat.trans_lt (riesz_budget hεs0 hθ hθ1 hεθ)
 
 theorem zero_edge_value_close_of_meeting_ball
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.edgeB.centres) {k : X} (hk : k ∈ P.zero.centres) {a₀ E : ℝ}
     (ha₀ : a₀ = 1 ∨ a₀ = -1)
     (hal : ∀ x ∈ ball i (600 * Δ * ρ i),
@@ -576,7 +576,7 @@ theorem zero_block_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
         σc ≤ θ ^ 2 / 10 ^ 8 → μ * Δ < θ / 100 → 0 < ζ → ζ ≤ θ ^ 2 / 10 ^ 8 →
@@ -661,15 +661,15 @@ theorem raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e < 1 / 40 →
         1600 * (1000000 * Δ) ≤ T → ∀ i ∈ P.edgeB.centres,
-          (∀ j ∈ edgeComparisonList P.toLocalPacketsOnB i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+          (∀ j ∈ edgeComparisonList P.toLocalChartFamilyWithEdgeFamilyOn i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i),
               |ρ j / ρ i * edgeGraphCoordinate P.edgeB j x - a * edgeGraphCoordinate P.edgeB i x -
                 ρ j / ρ i * edgeGraphCoordinate P.edgeB j i| < E) ∧
-          (∀ j ∈ slimComparisonList P.toLocalPacketsOnB i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+          (∀ j ∈ slimComparisonList P.toLocalChartFamilyWithEdgeFamilyOn i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i),
               |ρ j / ρ i * slimRaw P.slim j x - a * edgeGraphCoordinate P.edgeB i x -
                 ρ j / ρ i * slimRaw P.slim j i| < E) ∧
@@ -684,7 +684,7 @@ theorem raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hb hs
     hβ1 hLmax hΛ hLΛ hμ hτ he hT i hi
   obtain ⟨he', hsl⟩ := h1 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂
-    P.toLocalPacketsOnB (hb.trans (min_le_left _ _)) hs (hβ1.trans (min_le_left _ _))
+    P.toLocalChartFamilyWithEdgeFamilyOn (hb.trans (min_le_left _ _)) hs (hβ1.trans (min_le_left _ _))
     ((le_max_left _ _).trans hLmax) hΛ hLΛ hμ hτ i hi
   exact ⟨he', hsl, h2 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P
     (hb.trans (min_le_right _ _)) hs (hβ1.trans (min_le_right _ _))
@@ -698,14 +698,14 @@ theorem block_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → σc ≤ θ ^ 2 / 10 ^ 8 →
         μ * Δ < θ / 100 → 0 < σs → σs ≤ θ ^ 2 / 10 ^ 8 → vs < θ / 100 → e < 1 / 40 →
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ → ζ ≤ θ ^ 2 / 10 ^ 8 →
         ζ ≤ 1 / (1000 * (1000000 * Δ)) → εr < θ / (100 * (1000000 * Δ)) →
         ∀ i ∈ P.edgeB.centres,
-          (∀ j ∈ edgeComparisonList P.toLocalPacketsOnB i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+          (∀ j ∈ edgeComparisonList P.toLocalChartFamilyWithEdgeFamilyOn i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (20 * Δ * ρ i),
               |ρ j / ρ i * P.edgeB.coord j x -
                   (a * P.edgeB.coord i x + ρ j / ρ i * edgeGraphCoordinate P.edgeB j i)| < θ ∧

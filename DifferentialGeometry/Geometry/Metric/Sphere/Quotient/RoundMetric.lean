@@ -81,7 +81,7 @@ theorem roundSphereQuotient_metric_eq_of_projection_inner
       congrArg₂ (fun a b => g.inner (D.proj (S.toSphere xW)) a b) (hd v) (hd w)
     _ = g.inner x v w := by rw [hx]
 
-theorem roundSphereQuotientUC_metric
+theorem roundSphereQuotientOfUniversalCover_metric_eq
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
     [IsManifold (𝓡 n) ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
     [BoundarylessManifold (𝓡 n) Q] [ConnectedSpace Q] [LocallyPathConnectedSpace Q]
@@ -92,7 +92,7 @@ theorem roundSphereQuotientUC_metric
       (UniversalCover.liftedMetric (I := 𝓡 n) g).inner (d x)
         (mfderiv (𝓡 n) (𝓡 n) d x v) (mfderiv (𝓡 n) (𝓡 n) d x w) =
           (roundMetric (E := A) (n := n)).inner x v w) :
-    (roundQuotientUC g d hd).gQuot = g := by
+    (roundSphereQuotientOfUniversalCover g d hd).gQuot = g := by
   apply roundSphereQuotient_metric_eq_of_projection_inner
   intro x v w
   change g.inner (UniversalCover.proj (d x))
@@ -161,8 +161,8 @@ theorem exists_roundSphereQuotient_metric
       sphereBasisPt (1 : Fin 4) ≠ -sphereBasisPt (0 : Fin 4))
   obtain ⟨d, hd⟩ := sphereCover_one (A := EuclideanSpace ℝ (Fin 4)) (n := 3)
     (Q := S.Q) (by norm_num) gQ c hc hsecQ p q hpq hqneg
-  let D := roundQuotientUC (scaleMetric c hc gQ) d hd
-  have hD : D.gQuot = scaleMetric c hc gQ := roundSphereQuotientUC_metric _ d hd
+  let D := roundSphereQuotientOfUniversalCover (scaleMetric c hc gQ) d hd
+  have hD : D.gQuot = scaleMetric c hc gQ := roundSphereQuotientOfUniversalCover_metric_eq _ d hd
   have hmetric (x : M) (v w : TangentSpace I x) :
       (scaleMetric c hc gQ).inner (S.equiv x)
         (mfderiv I (𝓡 3) S.equiv x v) (mfderiv I (𝓡 3) S.equiv x w) =

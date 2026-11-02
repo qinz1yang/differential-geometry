@@ -68,7 +68,7 @@ theorem withLoss_dominatedBy_combineWithLoss {ps : List (StaticRequest × ℝ)}
     (withLoss P A).DominatedBy (combineWithLoss ps) :=
   dominatedBy_combine (List.mem_map.mpr ⟨(P, A), hP, rfl⟩)
 
-theorem consumerNorm_lt (P : StaticRequest) (A : ℝ) (hA : 0 < A)
+theorem norm_lt_error_of_le_mul_of_lt_withLoss (P : StaticRequest) (A : ℝ) (hA : 0 < A)
     {fixedNorm consumerNorm : ℝ≥0∞}
     (hsmall : fixedNorm < ENNReal.ofReal (withLoss P A).error)
     (hcomparison : consumerNorm ≤ ENNReal.ofReal A * fixedNorm) :
@@ -102,5 +102,5 @@ theorem IsSatisfied.of_mem_combineWithLoss {ps : List (StaticRequest × ℝ)}
     P.IsSatisfied g Q hQ U J hJ hinj p ∧ consumerNorm < ENNReal.ofReal P.error := by
   have hweak := h.mono g Q hQ U J hJ hinj p (withLoss_dominatedBy_combineWithLoss hP)
   exact ⟨hweak.mono g Q hQ U J hJ hinj p (dominatedBy_withLoss P A),
-    consumerNorm_lt P A hA hweak.2.2 hcomparison⟩
+    norm_lt_error_of_le_mul_of_lt_withLoss P A hA hweak.2.2 hcomparison⟩
 end DifferentialGeometry.RicciFlow.StandardCap.StaticRequest

@@ -13,10 +13,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 def MetricComparisonOn.restrictTimeSingleton
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps) {t : ℝ} (ht : t ∈ times)
     (heps : 0 ≤ eps) : MetricComparisonOn h g F U {t} order eps where
@@ -54,7 +54,7 @@ def MetricComparisonOn.restrictTimeSingleton
       exact hz.le.trans heps
 
 def MetricComparisonOn.freezeTime
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps) {t : ℝ} (ht : t ∈ times)
     (heps : 0 ≤ eps) (T : Set ℝ) :

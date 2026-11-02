@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem sphere_safeNeighbourhoods :
-    Nonempty (ProducerSafeNeighbourhoods (spherePreparedW sphereJunctions).rows) :=
+    Nonempty (SafeNeighbourhoods (spherePreparedW sphereJunctions).rows) :=
   exists_safeNeighbourhoods _
 
 theorem sphere_edgeEnd_card :

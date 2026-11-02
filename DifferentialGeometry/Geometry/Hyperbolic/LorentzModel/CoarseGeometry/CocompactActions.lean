@@ -141,21 +141,21 @@ theorem mem_shortFinset (R : ℝ) (γ : Γ) :
   let := poMulAction hn
   exact Set.Finite.mem_toFinset _
 
-noncomputable def RB : ℝ :=
+noncomputable def stabImageRadiusBound : ℝ :=
   letI := poMulAction hn
   ∑ γ ∈ shortFinset hn Γ disc_Γ (2 * covD hn Γ hcoΓ),
     dist ((fpo Γ Λ f γ : PO n 1) • (basepointH : HUpper n)) basepointH
 
-noncomputable def R1 : ℝ :=
+noncomputable def oneStepDisplacementBound : ℝ :=
   letI := poMulAction hn
   ∑ γ ∈ shortFinset hn Γ disc_Γ (2 * covD hn Γ hcoΓ + 1),
     dist ((fpo Γ Λ f γ : PO n 1) • (basepointH : HUpper n)) basepointH
 
-theorem RB_nonneg : 0 ≤ RB hn Γ Λ f disc_Γ hcoΓ := by
+theorem stabImageRadiusBound_nonneg : 0 ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ := by
   let := poMulAction hn
   exact Finset.sum_nonneg fun γ _ => dist_nonneg
 
-theorem R1_nonneg : 0 ≤ R1 hn Γ Λ f disc_Γ hcoΓ := by
+theorem oneStepDisplacementBound_nonneg : 0 ≤ oneStepDisplacementBound hn Γ Λ f disc_Γ hcoΓ := by
   let := poMulAction hn
   exact Finset.sum_nonneg fun γ _ => dist_nonneg
 
@@ -222,11 +222,11 @@ theorem bFix_mem (r : HUpper n) (f₀ : ↥(stabImage hn Γ Λ f r)) :
   exact (Classical.choose_spec
     (exists_fixed_point_of_finite_subgroup hn (stabImage hn Γ Λ f r))).2 f₀
 
-theorem dist_basepoint_le_RB_of_mem_stabImage (r : HUpper n)
+theorem dist_basepoint_le_stabImageRadiusBound_of_mem_stabImage (r : HUpper n)
     (hr : dist basepointH r ≤ covD hn Γ hcoΓ) (f₀ : ↥(stabImage hn Γ Λ f r)) :
     letI := poMulAction hn
     dist (basepointH : HUpper n) ((f₀ : PO n 1) • (basepointH : HUpper n))
-      ≤ RB hn Γ Λ f disc_Γ hcoΓ := by
+      ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ := by
   let := poMulAction hn
   obtain ⟨x, hxM, hfp⟩ := Subgroup.mem_map.mp f₀.property
   obtain ⟨s, hsstab, hfs⟩ := Subgroup.mem_map.mp hxM
@@ -243,19 +243,19 @@ theorem orbitRadius_stabImage_le (r : HUpper n)
     letI := poMulAction hn
     letI := finite_stabImage hn Γ Λ f disc_Γ r
     letI := Fintype.ofFinite ↥(stabImage hn Γ Λ f r)
-    orbitRadius hn (stabImage hn Γ Λ f r) ≤ RB hn Γ Λ f disc_Γ hcoΓ := by
+    orbitRadius hn (stabImage hn Γ Λ f r) ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ := by
   let := poMulAction hn
   let := finite_stabImage hn Γ Λ f disc_Γ r
   let := Fintype.ofFinite ↥(stabImage hn Γ Λ f r)
   change Finset.univ.sup' ⟨1, Finset.mem_univ 1⟩
       (fun f₀ : ↥(stabImage hn Γ Λ f r) =>
-        dist basepointH ((f₀ : PO n 1) • basepointH)) ≤ RB hn Γ Λ f disc_Γ hcoΓ
+        dist basepointH ((f₀ : PO n 1) • basepointH)) ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ
   exact Finset.sup'_le _ _
-    (fun f₀ _ => dist_basepoint_le_RB_of_mem_stabImage hn Γ Λ f disc_Γ hcoΓ r hr f₀)
+    (fun f₀ _ => dist_basepoint_le_stabImageRadiusBound_of_mem_stabImage hn Γ Λ f disc_Γ hcoΓ r hr f₀)
 
 theorem bFix_dist_le (r : HUpper n) (hr : dist basepointH r ≤ covD hn Γ hcoΓ) :
     letI := poMulAction hn
-    dist (bFix hn Γ Λ f disc_Γ r) basepointH ≤ RB hn Γ Λ f disc_Γ hcoΓ := by
+    dist (bFix hn Γ Λ f disc_Γ r) basepointH ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ := by
   let := poMulAction hn
   have h := bFix_mem hn Γ Λ f disc_Γ r (1 : ↥(stabImage hn Γ Λ f r))
   rw [Subgroup.coe_one, one_smul] at h
@@ -312,12 +312,12 @@ theorem bPhi_isFEquivariant :
   rw [map_mul, mul_smul]
   rfl
 
-noncomputable def C1 : ℝ := 2 * RB hn Γ Λ f disc_Γ hcoΓ + R1 hn Γ Λ f disc_Γ hcoΓ
+noncomputable def C1 : ℝ := 2 * stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ + oneStepDisplacementBound hn Γ Λ f disc_Γ hcoΓ
 
 theorem C1_nonneg : 0 ≤ C1 hn Γ Λ f disc_Γ hcoΓ := by
   let := poMulAction hn
-  have h1 := RB_nonneg hn Γ Λ f disc_Γ hcoΓ
-  have h2 := R1_nonneg hn Γ Λ f disc_Γ hcoΓ
+  have h1 := stabImageRadiusBound_nonneg hn Γ Λ f disc_Γ hcoΓ
+  have h2 := oneStepDisplacementBound_nonneg hn Γ Λ f disc_Γ hcoΓ
   unfold C1
   linarith
 
@@ -382,10 +382,10 @@ theorem bPhi_one_close (u v : HUpper n) :
   have hσmem := bGamma_ratio_mem hn Γ hcoΓ u v huv
   have hσle0 := dist_fpo_le_sum hn Γ Λ f disc_Γ σ hσmem
   have hσle : dist ((fpo Γ Λ f σ : PO n 1) • basepointH) basepointH
-      ≤ R1 hn Γ Λ f disc_Γ hcoΓ := hσle0
-  have huru : dist (bFix hn Γ Λ f disc_Γ ru) basepointH ≤ RB hn Γ Λ f disc_Γ hcoΓ :=
+      ≤ oneStepDisplacementBound hn Γ Λ f disc_Γ hcoΓ := hσle0
+  have huru : dist (bFix hn Γ Λ f disc_Γ ru) basepointH ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ :=
     bFix_dist_le hn Γ Λ f disc_Γ hcoΓ ru (bRep_dist hn Γ hcoΓ u)
-  have hvrv : dist (bFix hn Γ Λ f disc_Γ rv) basepointH ≤ RB hn Γ Λ f disc_Γ hcoΓ :=
+  have hvrv : dist (bFix hn Γ Λ f disc_Γ rv) basepointH ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ :=
     bFix_dist_le hn Γ Λ f disc_Γ hcoΓ rv (bRep_dist hn Γ hcoΓ v)
   change dist (fpo Γ Λ f γu • bFix hn Γ Λ f disc_Γ ru) (fpo Γ Λ f γv • bFix hn Γ Λ f disc_Γ rv)
     ≤ C1 hn Γ Λ f disc_Γ hcoΓ
@@ -402,7 +402,7 @@ theorem bPhi_one_close (u v : HUpper n) :
     rw [hco]
   rw [hkey]
   have hdist : dist basepointH (fpo Γ Λ f σ • bFix hn Γ Λ f disc_Γ rv)
-      ≤ RB hn Γ Λ f disc_Γ hcoΓ + R1 hn Γ Λ f disc_Γ hcoΓ := by
+      ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ + oneStepDisplacementBound hn Γ Λ f disc_Γ hcoΓ := by
     have h5 : dist basepointH (fpo Γ Λ f σ • bFix hn Γ Λ f disc_Γ rv)
         ≤ dist basepointH ((fpo Γ Λ f σ : PO n 1) • basepointH)
           + dist ((fpo Γ Λ f σ : PO n 1) • basepointH)
@@ -411,7 +411,7 @@ theorem bPhi_one_close (u v : HUpper n) :
         (fpo Γ Λ f σ • bFix hn Γ Λ f disc_Γ rv)
         = dist basepointH (bFix hn Γ Λ f disc_Γ rv) :=
       po_dist_smul hn (fpo Γ Λ f σ) basepointH (bFix hn Γ Λ f disc_Γ rv)
-    have h7 : dist basepointH (bFix hn Γ Λ f disc_Γ rv) ≤ RB hn Γ Λ f disc_Γ hcoΓ := by
+    have h7 : dist basepointH (bFix hn Γ Λ f disc_Γ rv) ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ := by
       rw [dist_comm]; exact hvrv
     have h8 : dist (basepointH : HUpper n) ((fpo Γ Λ f σ : PO n 1) • (basepointH : HUpper n))
         = dist ((fpo Γ Λ f σ : PO n 1) • basepointH) basepointH := dist_comm _ _
@@ -419,7 +419,7 @@ theorem bPhi_one_close (u v : HUpper n) :
   have hfin := dist_triangle (bFix hn Γ Λ f disc_Γ ru) basepointH
     (fpo Γ Λ f σ • bFix hn Γ Λ f disc_Γ rv)
   have hC1eq : C1 hn Γ Λ f disc_Γ hcoΓ
-      = 2 * RB hn Γ Λ f disc_Γ hcoΓ + R1 hn Γ Λ f disc_Γ hcoΓ := rfl
+      = 2 * stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ + oneStepDisplacementBound hn Γ Λ f disc_Γ hcoΓ := rfl
   linarith [hfin, huru, hdist, hC1eq]
 
 theorem dist_le_sum_range (p : ℕ → HUpper n) (m : ℕ) :
@@ -502,7 +502,7 @@ theorem bPhi_comp_displacement (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
     (x : HUpper n) :
     letI := poMulAction hn
     dist (bPhi hn Λ Γ f.symm disc_Λ hcoΛ (bPhi hn Γ Λ f disc_Γ hcoΓ x)) x
-      ≤ C1 hn Λ Γ f.symm disc_Λ hcoΛ * RB hn Γ Λ f disc_Γ hcoΓ
+      ≤ C1 hn Λ Γ f.symm disc_Λ hcoΛ * stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ
         + C1 hn Λ Γ f.symm disc_Λ hcoΛ
         + dist (bPhi hn Λ Γ f.symm disc_Λ hcoΛ basepointH) basepointH
         + covD hn Γ hcoΓ := by
@@ -515,7 +515,7 @@ theorem bPhi_comp_displacement (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
   have hγx : (γx : PO n 1) • rx = x := by
     rw [← subAction_smul hn Γ γx rx]; exact bGamma_spec hn Γ hcoΓ x
   have hrx : dist basepointH rx ≤ covD hn Γ hcoΓ := bRep_dist hn Γ hcoΓ x
-  have hbFix : dist (bFix hn Γ Λ f disc_Γ rx) basepointH ≤ RB hn Γ Λ f disc_Γ hcoΓ :=
+  have hbFix : dist (bFix hn Γ Λ f disc_Γ rx) basepointH ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ :=
     bFix_dist_le hn Γ Λ f disc_Γ hcoΓ rx hrx
   have hΦx : Φ x = fpo Γ Λ f γx • bFix hn Γ Λ f disc_Γ rx := rfl
   have hΨeq : IsFEquivariant f.symm hn Ψ := bPhi_isFEquivariant hn Λ Γ f.symm disc_Λ hcoΛ
@@ -524,12 +524,12 @@ theorem bPhi_comp_displacement (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
     have h := hΨeq (f γx) basepointH
     rw [MulEquiv.symm_apply_apply] at h
     exact h
-  have hd1 : dist (Φ x) (fpo Γ Λ f γx • basepointH) ≤ RB hn Γ Λ f disc_Γ hcoΓ := by
+  have hd1 : dist (Φ x) (fpo Γ Λ f γx • basepointH) ≤ stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ := by
     rw [hΦx]
     have h := po_dist_smul hn (fpo Γ Λ f γx) (bFix hn Γ Λ f disc_Γ rx) basepointH
     rw [h]; exact hbFix
   have ht1 : dist (Ψ (Φ x)) (Ψ (fpo Γ Λ f γx • basepointH))
-      ≤ C1 hn Λ Γ f.symm disc_Λ hcoΛ * RB hn Γ Λ f disc_Γ hcoΓ
+      ≤ C1 hn Λ Γ f.symm disc_Λ hcoΛ * stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ
         + C1 hn Λ Γ f.symm disc_Λ hcoΛ := by
     have h := hΨup (Φ x) (fpo Γ Λ f γx • basepointH)
     have hC0 : 0 ≤ C1 hn Λ Γ f.symm disc_Λ hcoΛ := C1_nonneg hn Λ Γ f.symm disc_Λ hcoΛ
@@ -553,7 +553,7 @@ theorem bPhi_isPseudoIsometry (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
     PseudoIsometry.IsPseudoIsometry
       (max 1 (max (C1 hn Γ Λ f disc_Γ hcoΓ) (C1 hn Λ Γ f.symm disc_Λ hcoΛ)))
       (max 1 (max (C1 hn Γ Λ f disc_Γ hcoΓ) (C1 hn Λ Γ f.symm disc_Λ hcoΛ))
-        + 2 * (C1 hn Λ Γ f.symm disc_Λ hcoΛ * RB hn Γ Λ f disc_Γ hcoΓ
+        + 2 * (C1 hn Λ Γ f.symm disc_Λ hcoΛ * stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ
             + C1 hn Λ Γ f.symm disc_Λ hcoΛ
             + dist (bPhi hn Λ Γ f.symm disc_Λ hcoΛ basepointH) basepointH
             + covD hn Γ hcoΓ))
@@ -563,7 +563,7 @@ theorem bPhi_isPseudoIsometry (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
   set Ψ := bPhi hn Λ Γ f.symm disc_Λ hcoΛ with hΨdef
   set C1Γ := C1 hn Γ Λ f disc_Γ hcoΓ with hC1Γdef
   set C1Λ := C1 hn Λ Γ f.symm disc_Λ hcoΛ with hC1Λdef
-  set RBΓ := RB hn Γ Λ f disc_Γ hcoΓ with hRBΓdef
+  set RBΓ := stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ with hRBΓdef
   set DΓ := covD hn Γ hcoΓ with hDΓdef
   set E0 := dist (Ψ basepointH) basepointH with hE0def
   set E := C1Λ * RBΓ + C1Λ + E0 + DΓ with hEdef
@@ -578,7 +578,7 @@ theorem bPhi_isPseudoIsometry (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
   have hC1ΛK : C1Λ ≤ K := (le_max_right _ _).trans (le_max_right _ _)
   have hE0nn : (0:ℝ) ≤ E0 := dist_nonneg
   have hC1Λnn : (0:ℝ) ≤ C1Λ := C1_nonneg hn Λ Γ f.symm disc_Λ hcoΛ
-  have hRBΓnn : (0:ℝ) ≤ RBΓ := RB_nonneg hn Γ Λ f disc_Γ hcoΓ
+  have hRBΓnn : (0:ℝ) ≤ RBΓ := stabImageRadiusBound_nonneg hn Γ Λ f disc_Γ hcoΓ
   have hDΓnn : (0:ℝ) ≤ DΓ := covD_nonneg hn Γ hcoΓ
   have hEnn : (0:ℝ) ≤ E := by positivity
   have hKC : K ≤ C := by rw [hCdef]; linarith [hEnn]
@@ -639,11 +639,11 @@ theorem exists_twoSided_pseudoIsometry_of_actsCocompactly
       ∧ (∀ y : HUpper n, dist (Φ (Ψ y)) y ≤ E') := by
   let := poMulAction hn
   refine ⟨bPhi hn Γ Λ f disc_Γ hcoΓ, bPhi hn Λ Γ f.symm disc_Λ hcoΛ, _, _, _, _,
-    C1 hn Λ Γ f.symm disc_Λ hcoΛ * RB hn Γ Λ f disc_Γ hcoΓ
+    C1 hn Λ Γ f.symm disc_Λ hcoΛ * stabImageRadiusBound hn Γ Λ f disc_Γ hcoΓ
       + C1 hn Λ Γ f.symm disc_Λ hcoΛ
       + dist (bPhi hn Λ Γ f.symm disc_Λ hcoΛ basepointH) basepointH
       + covD hn Γ hcoΓ,
-    C1 hn Γ Λ f disc_Γ hcoΓ * RB hn Λ Γ f.symm disc_Λ hcoΛ
+    C1 hn Γ Λ f disc_Γ hcoΓ * stabImageRadiusBound hn Λ Γ f.symm disc_Λ hcoΛ
       + C1 hn Γ Λ f disc_Γ hcoΓ
       + dist (bPhi hn Γ Λ f disc_Γ hcoΓ basepointH) basepointH
       + covD hn Λ hcoΛ,

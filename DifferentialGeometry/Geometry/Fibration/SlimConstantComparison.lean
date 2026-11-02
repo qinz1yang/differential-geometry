@@ -30,17 +30,17 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
 
 local instance instMetricN_TCP03S_KA5
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP03S_KA5
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP03S_KA5
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -76,7 +76,7 @@ theorem slim_test_of_scaled
       (ρ j • w₀) = 1 := by
     rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
-  rw [slimRaw_KA3_eq L hj, slimRaw_KA3_eq L hj]
+  rw [slimRawFirstCoord_eq_fst_split L hj, slimRawFirstCoord_eq_fst_split L hj]
   have he : ∀ a : ℝ, a / ((ρ j)⁻¹ * dist x x') = ρ j / dist x x' * a := fun a => by
     field_simp
   have hlin : mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hj).coord x (ρ j • w₀) =
@@ -89,7 +89,7 @@ theorem slim_test_of_scaled
         x').fst -
         (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ S.split
           x).fst) / ((ρ j)⁻¹ * @dist X mX.toDist x x')| < σs := by
-    let P := S.packet
+    let P := S.zeroLevelChart
     let hMc : CompleteSpace X := complete_of_compact
     let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)
     let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hrj)
@@ -124,9 +124,9 @@ theorem slim_lift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩
   have hy : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ Sj.split
-      y).fst = slimRawFirstCoord L j y := (slimRaw_KA3_eq L hj y).symm
+      y).fst = slimRawFirstCoord L j y := (slimRawFirstCoord_eq_fst_split L hj y).symm
   have hx' : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ Sj.split
-      x).fst = slimRawFirstCoord L j x := (slimRaw_KA3_eq L hj x).symm
+      x).fst = slimRawFirstCoord L j x := (slimRawFirstCoord_eq_fst_split L hj x).symm
   rw [hf' y, hf' x, hy, hx'] at h2
   have he : EuclideanSpace.single (0 : Fin 1) (slimRawFirstCoord L j y) -
       EuclideanSpace.single 0 (slimRawFirstCoord L j x) - t • EuclideanSpace.single 0 (1 : ℝ) =
@@ -157,7 +157,7 @@ theorem slim_raw_coarse
   have hfst := WithLp.dist_fst_le (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹
     (inv_pos.mpr hrj)) _ _ _ _ Sj.split y) (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹
     (inv_pos.mpr hrj)) _ _ _ _ Sj.split z)
-  rw [Real.dist_eq, ← slimRaw_KA3_eq L hj y, ← slimRaw_KA3_eq L hj z] at hfst
+  rw [Real.dist_eq, ← slimRawFirstCoord_eq_fst_split L hj y, ← slimRawFirstCoord_eq_fst_split L hj z] at hfst
   linarith [(abs_le.mp hd).2]
 
 theorem slim_own_side
@@ -194,7 +194,7 @@ theorem slim_own_side
     (by linarith [(abs_lt.mp hlift).1]) hT
 
 theorem slim_reference_side
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x y z : X} (hx : x ∈ ball i (10 * ρ i))
     (hxjd : dist x j < (91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j) (hΔ : 1 ≤ Δ)
@@ -279,7 +279,7 @@ theorem slim_reference_side
   linarith
 
 theorem slim_component_saturation
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
     (hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j)) (hΔ : 1 ≤ Δ)
@@ -348,7 +348,7 @@ theorem slim_component_saturation
   exact ⟨w₀, hw₀, by linarith, by linarith⟩
 
 theorem slim_coord_derivative_comparison
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
     (hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j)) (hΔ : 1 ≤ Δ)
@@ -466,32 +466,32 @@ theorem slim_coord_derivative_comparison
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
 theorem slim_coordinate_close_to_raw
-    (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithSlimValue X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs) {j : X} (hj : j ∈ P.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
     |(P.slim.centre j hj).coord x - slimRawFirstCoord P.toLocalChartFamily j x| < vs := by
-  rw [slimRaw_KA3_eq P.toLocalChartFamily hj]
+  rw [slimRawFirstCoord_eq_fst_split P.toLocalChartFamily hj]
   exact P.slim_value j hj x hx
 
 theorem slim_coord_value_comparison
-    (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithSlimValue X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs) (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j)) {E₀ : ℝ}
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
-        A (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x) -
+        A (circleRaw P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i x) -
         (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ < E₀) :
     ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord x) -
         A (cgpCircleCoord P.toLocalChartFamily i hi x) -
         (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
       ρ j / ρ i * vs + E₀ + γ := by
-  let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+  let P' := P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]
     linarith only [mem_ball.mp hx, hρ i]
   have hvj := slim_coordinate_close_to_raw P hj hxL
   have hvi : ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x‖ < γ := by
     have h := (circleAdapted_physical P' hγ hi).1 x hxi
-    rw [circleRaw_KA3_eq P' hi]
+    rw [circleRaw_eq_fst_split P' hi]
     exact h
   have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
@@ -563,7 +563,7 @@ theorem slim_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
-      (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+      (P : LocalChartAtlasWithSlimValue X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
         T V vs),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -574,7 +574,7 @@ theorem slim_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
         ∃ A : ℝ² →L[ℝ] ℝ¹, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
           (∀ x, dist x i < 1000 * ρ i →
             ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
-              A (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+              A (circleRaw P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas
                 i x) -
               (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
               θ ^ 2 / 2000) ∧
@@ -597,7 +597,7 @@ theorem slim_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
     lt_min hη (lt_min hE₀ (by positivity)), ?_⟩
   intro X mX _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs P hΛ hμ
     hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hγ hb hσs hσsθ hvs hσL i hi j hj hmeet
-  let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+  let P' := P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas
   have hγ0 := circle_quality_nonneg P' hi
   have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ.le, hθ1.le]
   have hbη : β 1 ≤ η := hb.trans (min_le_left _ _)
@@ -607,7 +607,7 @@ theorem slim_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
   have hσs12 : σs ≤ 1 / 12 := hσsθ.trans (by linarith only [hθ2, hθ1])
   have hsec₁ := sectional P' hσ₁ (by linarith only [hσ₁1]) hσL i
   have hno := circle_no_three P'.circle hi hν3 hβ3
-  have hslim := (input_packet P' hΛ hΔ hμ hτ hLΛ hLmax he hT i).2.2.1 j hj hmeet
+  have hslim := (localChartFamily_support_bounds P' hΛ hΔ hμ hτ hLΛ hLmax he hT i).2.2.1 j hj hmeet
   have hratio := hslim.2.1
   have hdist := hslim.2.2.1
   have hsub1 := hslim.2.2.2.1
@@ -625,8 +625,8 @@ theorem slim_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
         (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
         θ ^ 2 / 2000 := by
     intro x hx
-    rw [circleRaw_KA3_eq P' hi, slimRaw_KA3_eq P.toLocalChartFamily hj,
-      slimRaw_KA3_eq P.toLocalChartFamily hj]
+    rw [circleRaw_eq_fst_split P' hi, slimRawFirstCoord_eq_fst_split P.toLocalChartFamily hj,
+      slimRawFirstCoord_eq_fst_split P.toLocalChartFamily hj]
     have h := hal x hx
     rw [hf x, hf i] at h
     exact h

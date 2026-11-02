@@ -21,14 +21,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem sectionalBoundedBelowAt_of_secLower {c : ℝ} (h : SecLower g c U)
     {y : M} (hy : y ∈ U) : SectionalBoundedBelowAt g y c := by
   intro v w
-  have hv : vec4 (I := I3) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
+  have hv : vec4 (I := ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
     funext i
     fin_cases i <;> rfl
   simpa only [metricRm04StandardAt_apply, hv] using h y hy v w
@@ -49,11 +49,11 @@ theorem spatialRound_secLower (D : SpatialRoundComponent g eps x U)
   have hrm : ∀ y ∈ (V : Set D.Z),
       normSq0S D.metric y 4 (metricRm04At D.metric y) ≤ (1 : ℝ) ^ 2 := by
     intro y _
-    have hcc : ∀ v w : TangentSpace I3 y,
+    have hcc : ∀ v w : TangentSpace ThreeSpaceModel y,
         metricRm04StandardAt D.metric y v w w v = (1 / 6 : ℝ) *
           (D.metric.inner y v v * D.metric.inner y w w - D.metric.inner y v w ^ 2) := by
       intro v w
-      have hv : vec4 (I := I3) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
+      have hv : vec4 (I := ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
         funext i
         fin_cases i <;> rfl
       simpa only [metricRm04StandardAt_apply, hv] using D.constant_curvature y v w
@@ -75,7 +75,7 @@ theorem spatialRound_secLower (D : SpatialRoundComponent g eps x U)
       intro a ha
       rw [D.comparison.openPullback_metricDerivNorm O (sourceOpen_subset D.map) (subset_univ _)]
       exact D.comparison.close a 0 (by omega) 0 (by simp) y (mem_univ _)
-    have hsec' : ∀ a b : TangentSpace I3 y,
+    have hsec' : ∀ a b : TangentSpace ThreeSpaceModel y,
         (1 / 6 : ℝ) * (G.inner y a a * G.inner y b b - G.inner y a b ^ 2) ≤
           metricRm04StandardAt G y a b b a := by
       intro a b
@@ -86,7 +86,7 @@ theorem spatialRound_secLower (D : SpatialRoundComponent g eps x U)
     have hrm' : normSq0S G y 4 (metricRm04At G y) ≤ 1 := by
       simpa only [G, rmNormSq_restrictOpen, one_pow] using hrm y (mem_univ _)
     have h := metricRm04_lower_bound gp G y hsmall hsmall' hsec' hrm' v w
-    have hv : vec4 (I := I3) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
+    have hv : vec4 (I := ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
       funext i
       fin_cases i <;> rfl
     simpa only [metricRm04StandardAt_apply, hv] using h

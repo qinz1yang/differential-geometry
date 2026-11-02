@@ -1,0 +1,60 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCanonicalPrefixTransfer
+import DifferentialGeometry.Topology.ThreeManifold.EventData
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.RicciFlow
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+
+theorem rm_ball_bound {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+    (Hp : AnalyticSurgeryProfile F δ) {C : ℝ}
+    (hCrm : ∀ (s : RegularSlice F.observation)
+      (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon), (v : ℝ) ≤ s.time →
+      ∀ (x : ((sliceTowerHistory s).stage ((sliceTowerHistory s).activeStage v)).Carrier)
+        (Mb : ℝ), 1 ≤ Mb →
+      metricScalarAt ((sliceTowerHistory s).stageMetric
+        ((sliceTowerHistory s).activeStage v) v) x ≤ Mb →
+      Real.sqrt (normSq0S ((sliceTowerHistory s).stageMetric
+        ((sliceTowerHistory s).activeStage v) v) x 4
+        (metricRm04At ((sliceTowerHistory s).stageMetric
+          ((sliceTowerHistory s).activeStage v) v) x)) ≤ C * Mb)
+    (s : RegularSlice F.observation) (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon)
+    (hvs : (v : ℝ) ≤ s.time) {Mb r : ℝ} (hMb : 1 ≤ Mb)
+    (hNM : (Hp.parameters.neckRadius v ^ 2)⁻¹ ≤ Mb)
+    (hr : 20 * r ≤ (Real.sqrt (2 * Hp.C2 * Mb))⁻¹)
+    (x : ((sliceTowerHistory s).stage ((sliceTowerHistory s).activeStage v)).Carrier)
+    (hx : metricScalarAt ((sliceTowerHistory s).stageMetric
+      ((sliceTowerHistory s).activeStage v) v) x ≤ Mb) :
+    ∀ q ∈ riemannianBallOf ((sliceTowerHistory s).stageMetric
+        ((sliceTowerHistory s).activeStage v) v) x (20 * r),
+      Real.sqrt (normSq0S ((sliceTowerHistory s).stageMetric
+        ((sliceTowerHistory s).activeStage v) v) q 4
+        (metricRm04At ((sliceTowerHistory s).stageMetric
+          ((sliceTowerHistory s).activeStage v) v) q)) ≤ C * (2 * Hp.C2 * Mb) := by
+  intro q hq
+  have hq' := riemannianBallOf_mono _ _ hr hq
+  have hlt := cn_scalar_spread _ Hp.C2_ge_one (canonical_prefix Hp s v hvs) x
+    (by linarith) hNM hx q hq'
+  exact hCrm s v hvs q (2 * Hp.C2 * Mb) (by nlinarith [Hp.C2_ge_one]) hlt.le
+
+theorem window_event (H : ObservedHistory.{u}) {a₂ u : Icc (0 : ℝ) H.horizon}
+    (i : Fin H.eventCount) (hf : H.activeStage a₂ ≤ i.castSucc) (hl : i.succ ≤ H.activeStage u) :
+    (a₂ : ℝ) < H.time i.succ ∧ H.time i.succ ≤ (u : ℝ) := by
+  refine ⟨?_, (H.time_strictMono.monotone hl).trans (H.activeStage_time_le u)⟩
+  by_contra hn
+  rw [not_lt] at hn
+  have h1 : i.succ ≤ H.activeStage a₂ := H.le_activeStage a₂ _ hn
+  exact absurd (hf.trans_lt (Fin.castSucc_lt_succ (i := i))) (not_lt.mpr h1)
+
+end DifferentialGeometry.RicciFlow.LongTime

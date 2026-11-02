@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskSectionProducer
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSectionExistence
 import DifferentialGeometry.Geometry.Fibration.EdgeSection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsDiskSectionProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyEdgeDiskSection
 
 set_option autoImplicit false
 
@@ -88,13 +88,13 @@ theorem exists_continuous_edge_section
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
           ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        ∃ L : LocalChartPacketsD (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+        ∃ L : LocalChartAtlasWithEdgeDisk (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
             σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V,
           ∀ j ∈ L.edge.centres, ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → X i, Continuous sec ∧
             ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ), L.edge.coord j (sec a) = a ∧
               0 ≤ L.edge.smoothing (sec a) / ρ (sec a) ∧
               L.edge.smoothing (sec a) / ρ (sec a) < Δ / 100 ∧ dist (sec a) j < 10 * Δ * ρ j := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamilyEADS hσs hσs1 K (by omega) A hA
+  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamilyWithEdgeDiskSection hσs hσs1 K (by omega) A hA
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
@@ -114,7 +114,7 @@ theorem exists_continuous_edge_section
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   have hEA := h β hβ2 hβ1 hβ1b hβone hβ3
   obtain ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5, h5⟩ :=
-    selected_zero_packets_with_witnesses hβ1 hβone hβζ hζone
+    exists_uniform_zeroModelFamily_with_radialCutoffs hβ1 hβone hβζ hζone
   refine ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5,
     fun T hT hTΛ e he he1 Lmax hLmax X _ _ _ _ g hmetric α hα hstand hder hor => ?_⟩
   obtain ⟨V, hTV, δ, hδ0, hδδ', h5⟩ := h5 T hT hTΛ e he he1 X g hmetric

@@ -17,7 +17,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_backward_metric_limit_of_terminal_scalar_bound
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ delta : ℝ, ∃ hd : 0 < delta,
@@ -29,26 +29,26 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
               (∀ x : P.limit.M, metricScalarAt P.limit.metric x ≤ A) →
               ∃ U : ℕ → TopologicalSpace.Opens P.limit.M,
                 (∀ n, (U n : Set P.limit.M) =
-                  riemannianBallOf (I := I3) P.limit.metric P.limit.basepoint ((n : ℝ) + 1)) ∧
+                  riemannianBallOf (I := ThreeSpaceModel) P.limit.metric P.limit.basepoint ((n : ℝ) + 1)) ∧
                 ExhaustsByOpen (fun n => (U n : Set P.limit.M)) ∧
                 (∀ n, IsCompact (closure (U n : Set P.limit.M))) ∧
                 ∃ N : ℕ → ℕ,
-                  ∃ S : ∀ n, ℕ → SolutionOn (I := I3) (M := U n)
+                  ∃ S : ∀ n, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n)
                     (RealTimeInterval.closed (-delta) 0 (by linarith)),
                     (∀ n i, IsSolutionOn (S n i)) ∧
                     (∀ n i, (U n : Set P.limit.M) ⊆
                       (P.maps.partialDiffeomorph (i + N n)).source) ∧
-                    (∀ n i t (x : U n) (v w : TangentSpace I3 x),
+                    (∀ n i t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
                       ((S n i).base.metric t).inner x v w =
                         ((X.term (P.subseq (i + N n))).S.base.metric t).inner
                           (P.maps.partialDiffeomorph (i + N n) x)
-                          (mfderiv I3 I3 (P.maps.partialDiffeomorph (i + N n)) x v)
-                          (mfderiv I3 I3 (P.maps.partialDiffeomorph (i + N n)) x w)) ∧
+                          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) x v)
+                          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) x w)) ∧
                     ∃ rho : ℕ → ℕ, StrictMono rho ∧
-                      ∃ G : ℝ → SmoothRiemannianMetric I3 P.limit.M,
+                      ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M,
                         G 0 = P.limit.metric ∧
                         IsSolutionOn ({ base.metric := G } :
-                          SolutionOn (I := I3) (M := P.limit.M)
+                          SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
                             (RealTimeInterval.closed (-delta / 2) 0 (by linarith))) ∧
                         (∀ t ∈ Icc (-delta / 2) 0, SecLower (G t) 0 univ) ∧
                         (∀ t ∈ Icc (-delta / 2) 0, RiemannianMetricComplete (G t)) ∧
@@ -72,15 +72,15 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
   let g₀ := L.metric
   let x₀ := L.basepoint
   let U : ℕ → TopologicalSpace.Opens L.M := fun n =>
-    ⟨riemannianBallOf (I := I3) g₀ x₀ ((n : ℝ) + 1), by
+    ⟨riemannianBallOf (I := ThreeSpaceModel) g₀ x₀ ((n : ℝ) + 1), by
       change IsOpen {x : L.M | edist x₀ x < ENNReal.ofReal ((n : ℝ) + 1)}
       exact isOpen_lt (continuous_const.edist continuous_id) continuous_const⟩
   have hbounded (n : ℕ) : (U n : Set L.M) ⊆
-      riemannianClosedBallOf (I := I3) g₀ x₀ ((n : ℝ) + 1) :=
-    fun x hx => (show riemannianEDistOf (I := I3) g₀
+      riemannianClosedBallOf (I := ThreeSpaceModel) g₀ x₀ ((n : ℝ) + 1) :=
+    fun x hx => (show riemannianEDistOf (I := ThreeSpaceModel) g₀
       x₀ x < ENNReal.ofReal ((n : ℝ) + 1) from hx).le
   have hbase (n : ℕ) : x₀ ∈ U n := by
-    change riemannianEDistOf (I := I3) g₀ x₀ x₀ < _
+    change riemannianEDistOf (I := ThreeSpaceModel) g₀ x₀ x₀ < _
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr
       (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one)
@@ -91,7 +91,7 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
   have hcover : (⋃ n, (U n : Set L.M)) = univ := by
     apply eq_univ_of_forall
     intro x
-    obtain ⟨n, hn⟩ := exists_nat_gt (riemannianEDistOf (I := I3)
+    obtain ⟨n, hn⟩ := exists_nat_gt (riemannianEDistOf (I := ThreeSpaceModel)
       g₀ x₀ x).toReal
     refine mem_iUnion.mpr ⟨n, ?_⟩
     exact (ENNReal.lt_ofReal_iff_toReal_lt
@@ -103,8 +103,8 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
       (fun n => (U n).isOpen) (by rw [hcover]; exact subset_univ K)
       (fun n m => ⟨max n m, hmono (le_max_left n m), hmono (le_max_right n m)⟩)
     exact ⟨n, fun m hnm => hn.trans (hmono hnm)⟩
-  have hcomplete : RiemannianMetricComplete (I := I3) g₀ :=
-    ⟨MetricComplete.complete (I := I3) L P.limit_complete⟩
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) g₀ :=
+    ⟨MetricComplete.complete (I := ThreeSpaceModel) L P.limit_complete⟩
   have hcompact (n : ℕ) : IsCompact (closure (U n : Set L.M)) := by
     have hK := hcomplete.closedEBall_isCompact x₀ ((n : ℝ) + 1)
     exact hK.of_isClosed_subset isClosed_closure
@@ -123,9 +123,9 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
     obtain ⟨n, hyn⟩ := hUcover y
     have heq := (hG n 0
       ⟨div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hd.le) zero_le_two, le_rfl⟩).trans (hg0 n)
-    exact congrArg (fun k : SmoothRiemannianMetric I3 (U n) => k.inner ⟨y, hyn⟩ v w) heq
+    exact congrArg (fun k : SmoothRiemannianMetric ThreeSpaceModel (U n) => k.inner ⟨y, hyn⟩ v w) heq
   have hsectional : ∀ t ∈ Icc (-delta / 2) 0, ∀ y : L.M,
-      ∀ v w : TangentSpace I3 y, 0 ≤ metricRm04StandardAt (G t) y v w w v := by
+      ∀ v w : TangentSpace ThreeSpaceModel y, 0 ≤ metricRm04StandardAt (G t) y v w w v := by
     intro t ht y v w
     obtain ⟨n, hyn⟩ := hUcover y
     have hn := secLower_zero_of_normalized_pullback_metric_convergence X hPhi P
@@ -135,33 +135,33 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
         intro K hK p epsilon hepsilon
         obtain ⟨j, hj⟩ := hconv n K hK p epsilon hepsilon
         exact ⟨j, fun i hi => hj i hi t ht⟩)
-    have hn' (x : U n) (v w : TangentSpace I3 x) :
+    have hn' (x : U n) (v w : TangentSpace ThreeSpaceModel x) :
         0 ≤ metricRm04StandardAt (g n t) x v w w v := by
-      have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+      have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
         funext i
         fin_cases i <;> rfl
       simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using hn x (mem_univ _) v w
     have hh' := hn' ⟨y, hyn⟩ v w
-    rw [← hG n t ht, metricRm04StandardAt_restrictOpen (I := I3) (G t) (U n)
+    rw [← hG n t ht, metricRm04StandardAt_restrictOpen (I := ThreeSpaceModel) (G t) (U n)
       (⟨y, hyn⟩ : U n) v w w v,
-      mfderiv_subtype_val (I := I3) (U n) (⟨y, hyn⟩ : U n)] at hh'
+      mfderiv_subtype_val (I := ThreeSpaceModel) (U n) (⟨y, hyn⟩ : U n)] at hh'
     exact hh'
   refine ⟨U, fun _ => rfl, hexhausts, hcompact,
     N, S, hS, hsource, hmetric, rho, hrho, G, hG0, hGsol, ?_, ?_, ?_⟩
   · intro t ht y _hy v w
-    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> rfl
     simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using hsectional t ht y v w
   · intro t ht
     apply complete_at_earlier_time_of_ricci_nonnegative
-      ({ base.metric := G } : SolutionOn (I := I3) (M := L.M)
+      ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := L.M)
         (RealTimeInterval.closed (-delta / 2) 0
           (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hd.le) zero_le_two))) hGsol
       (a := -delta / 2) (b := 0) (fun _ h => h) (fun _ h => h)
     · intro r hr y v
       change 0 ≤ metricRicciAt (G r) y (vec2 v v)
-      rw [metricRicciAt_apply_eq_ricciTensor (I := I3) (G r) y v v]
+      rw [metricRicciAt_apply_eq_ricciTensor (I := ThreeSpaceModel) (G r) y v v]
       exact DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec
         (G r) y ((metricRm04At_mem_tensor04SectionalNonnegativeCone_iff (G r) y).mpr
           (hsectional r ⟨hr.1.le, hr.2.le⟩ y)) v

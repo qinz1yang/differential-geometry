@@ -17,20 +17,20 @@ universe u
 attribute [local instance] EndAngles.metric
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-def conePoint {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} (angles : EndAngles H)
+def conePoint {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} (angles : EndAngles H)
     (r : ℝ) (γ : EndRay H.endpoint) : ℝ × UniformSpace.Completion angles.quotient :=
   (r, angles.classOf γ)
 
-def hornAnnulusRelation {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+def hornAnnulusRelation {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (angles : EndAngles H) (d : ℕ → ℝ) (a b : ℝ) (i : ℕ) :
     Set ((ℝ × UniformSpace.Completion angles.quotient) × W) :=
   {p | ∃ (r : ℝ) (γ : EndRay H.endpoint), r ∈ Set.Icc a b ∧
       r * d i ∈ Set.Ioc 0 γ.length ∧ p.1 = conePoint angles r γ ∧
       p.2 = γ.point (r * d i)}
 
-structure ConeAnnulusRealization {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+structure ConeAnnulusRealization {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop where
   angles_le : ∃ D : ℝ, 0 < D ∧ ∀ (γ γ' : EndRay H.endpoint) (s t : ℝ),
     s ∈ Set.Ioc 0 (min γ.length D) → t ∈ Set.Ioc 0 (min γ'.length D) →
@@ -48,7 +48,7 @@ structure ConeAnnulusRealization {g : SmoothRiemannianMetric I3 W} (H : FiniteHo
           Metric.coneDistance (r, q) (conePoint angles r γ) < err i
 
 omit [SigmaCompactSpace W] in
-theorem dist_div_le_openConeDistance {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g}
+theorem dist_div_le_openConeDistance {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g}
     (angles : EndAngles H) {γ γ' : EndRay H.endpoint} {s t q : ℝ}
     (hs : s ∈ Set.Ioc 0 γ.length) (ht : t ∈ Set.Ioc 0 γ'.length) (hq : 0 < q)
     (hcmp : endComparisonAngle γ γ' s t ≤ angles.angle γ γ') :
@@ -102,7 +102,7 @@ theorem dist_div_le_openConeDistance {g : SmoothRiemannianMetric I3 W} {H : Fini
   rw [hcone]
   exact (div_le_div_iff_of_pos_right hq).mpr hsqrt
 
-theorem finiteHorn_eventually_exists_endRay_through (g : SmoothRiemannianMetric I3 W)
+theorem finiteHorn_eventually_exists_endRay_through (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) (d : ℕ → ℝ) (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     {b : ℝ} :
     ∀ᶠ i in Filter.atTop, ∀ w : W,
@@ -125,7 +125,7 @@ theorem finiteHorn_eventually_exists_endRay_through (g : SmoothRiemannianMetric 
   exact ⟨a, by rw [← hlen]; exact ha, hlen⟩
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_isCompact_scaled_radial_annulus (g : SmoothRiemannianMetric I3 W)
+theorem finiteHorn_isCompact_scaled_radial_annulus (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length) (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     {a b : ℝ} (ha : 0 < a) :
@@ -193,7 +193,7 @@ theorem finiteHorn_isCompact_scaled_radial_annulus (g : SmoothRiemannianMetric I
   rw [hset]
   exact hpre
 
-theorem EndAngles.classOf_eq_of_common_point {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g}
+theorem EndAngles.classOf_eq_of_common_point {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g}
     (angles : EndAngles H) :
     ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint, ∀ t : ℝ, 0 < t → t < min a.length d →
       t ≤ b.length → a.point t = b.point t → angles.classOf a = angles.classOf b := by
@@ -206,7 +206,7 @@ theorem EndAngles.classOf_eq_of_common_point {g : SmoothRiemannianMetric I3 W} {
     exact hunique a b t ht htd htb hcontact s hs
 
 theorem nonempty_annularConvergence_of_coneAnnulusRealization
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (angles : EndAngles H)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (angles : EndAngles H)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hreal : ConeAnnulusRealization H angles ray d) :
@@ -351,11 +351,11 @@ theorem nonempty_annularConvergence_of_coneAnnulusRealization
     simp
 
 theorem finite_horn_cone_convergence_of_coneAnnulusRealization
-    (h : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    (h : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
         ConeAnnulusRealization H angles ray d) :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
         Nonempty (AnnularConvergence H angles ray d) := by
@@ -364,7 +364,7 @@ theorem finite_horn_cone_convergence_of_coneAnnulusRealization
     nonempty_annularConvergence_of_coneAnnulusRealization H angles ray d hd hzero
       (hcone g H hdepth angles ray d hd hzero)⟩
 
-structure ConeDistanceRealization {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+structure ConeDistanceRealization {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop where
   lower : ∀ a b : ℝ, 0 < a → a < b → ∃ err : ℕ → ℝ, (∀ i, 0 < err i) ∧
     Filter.Tendsto err Filter.atTop (nhds 0) ∧ ∀ᶠ i in Filter.atTop,
@@ -379,7 +379,7 @@ structure ConeDistanceRealization {g : SmoothRiemannianMetric I3 W} (H : FiniteH
           Metric.coneDistance (r, q) (conePoint angles r γ) < err i
 
 omit [SigmaCompactSpace W] in
-theorem endComparisonAngle_le_endRayAngle {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+theorem endComparisonAngle_le_endRayAngle {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (d : ℝ) (a b : EndRay H.endpoint) {s t : ℝ}
     (hs : s ∈ Set.Ioc 0 (min a.length d)) (ht : t ∈ Set.Ioc 0 (min b.length d)) :
     endComparisonAngle a b s t ≤ endRayAngle H.endpoint d a b := by
@@ -388,7 +388,7 @@ theorem endComparisonAngle_le_endRayAngle {g : SmoothRiemannianMetric I3 W} (H :
     (endRayFamily H.endpoint) a b) ⟨s, hs, t, ht, rfl⟩
 
 omit [SigmaCompactSpace W] in
-theorem endRayAngle_eq_of_endAngles {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+theorem endRayAngle_eq_of_endAngles {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     {d : ℝ} (hd : 0 < d)
     (hmono : ∀ a b : EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
@@ -408,7 +408,7 @@ theorem endRayAngle_eq_of_endAngles {g : SmoothRiemannianMetric I3 W} (H : Finit
   exact tendsto_nhds_unique hlim (tendsto_endRayAngle H hd hmono a b)
 
 omit [SigmaCompactSpace W] in
-theorem exists_d_endComparisonAngle_le_angle {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+theorem exists_d_endComparisonAngle_le_angle {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     {d : ℝ} (hd : 0 < d)
     (hmono : ∀ a b : EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
@@ -423,7 +423,7 @@ theorem exists_d_endComparisonAngle_le_angle {g : SmoothRiemannianMetric I3 W} (
   exact endComparisonAngle_le_endRayAngle H d γ γ' hs ht
 
 theorem finite_horn_endComparisonAngle_le_angle :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ angles : EndAngles H,
       ∃ D : ℝ, 0 < D ∧ ∀ (γ γ' : EndRay H.endpoint) (s t : ℝ),
         s ∈ Set.Ioc 0 (min γ.length D) → t ∈ Set.Ioc 0 (min γ'.length D) →
@@ -436,7 +436,7 @@ theorem finite_horn_endComparisonAngle_le_angle :
 
 omit [SigmaCompactSpace W] in
 theorem coneAnnulusRealization_of_coneDistanceRealization
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
     {ray : EndRay H.endpoint} {d : ℕ → ℝ}
     (hangle : ∃ D : ℝ, 0 < D ∧ ∀ (γ γ' : EndRay H.endpoint) (s t : ℝ),
       s ∈ Set.Ioc 0 (min γ.length D) → t ∈ Set.Ioc 0 (min γ'.length D) →
@@ -445,11 +445,11 @@ theorem coneAnnulusRealization_of_coneDistanceRealization
   ⟨hangle, h.lower, h.dense⟩
 
 theorem finite_horn_cone_convergence_of_coneDistanceRealization
-    (h : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    (h : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
         ConeDistanceRealization H angles ray d) :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
         Nonempty (AnnularConvergence H angles ray d) := by

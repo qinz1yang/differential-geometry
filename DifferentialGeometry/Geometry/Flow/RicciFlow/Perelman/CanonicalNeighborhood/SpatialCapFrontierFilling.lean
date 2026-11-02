@@ -13,10 +13,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
 private theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_not_subset
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {ι : Type*}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {ι : Type*}
     (alive : Finset ι) (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
     (level : ι → ℝ) (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hdisjoint : (alive : Set ι).Pairwise (fun i j =>
@@ -55,7 +55,7 @@ private theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_
         ⟨hj, hji⟩)
       exact ⟨j, hj', hx⟩
 
-variable [SigmaCompactSpace M] {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+variable [SigmaCompactSpace M] {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps epsc C1 C2 t : ℝ} {y : M}
 
 theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_mul_scalar_lt

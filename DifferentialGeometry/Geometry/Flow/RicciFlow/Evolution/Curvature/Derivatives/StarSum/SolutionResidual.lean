@@ -297,7 +297,7 @@ theorem resStarSolution
     ext i
     simp only [IsLocalFrameOn.toBasisAt_coe]
   obtain ⟨T, hstar, C, hcost, hC, hderiv, hbound⟩ :=
-    resStarBoundLF (I := I) S' k t frame hframe1 hu hdim horthU
+    residualStarSum_bound_of_localFrame (I := I) S' k t frame hframe1 hu hdim horthU
       hbase baseDt chrDt hrm' hchr' hchrId' hswap'
   refine ⟨T, hstar, C, hcost, hC, ?_, ?_⟩
   · intro y hy I0

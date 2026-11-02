@@ -13,16 +13,16 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTaylor
 import DifferentialGeometry.Geometry.Boundary.BoundaryInteriorAnalytic
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorLocalModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZEligibility
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZJointBABIND
+import DifferentialGeometry.Geometry.Collapse.BoundaryWeakEdgeEligibility
+import DifferentialGeometry.Geometry.Collapse.BoundaryJointConstruction
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyEdgeApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCloudPackets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCloudPacketsApplications
+import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
+import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloudRadius
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCloudPlaneCoherence
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortConstantComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
@@ -40,7 +40,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFullMarker
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortHeightComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortModelMarkerPlanes
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortPacketsResidualApplications
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroBallRatio
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
@@ -61,27 +61,27 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeetin
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeetingTcp
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawTcp
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValuesBF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValuesBFRIdx
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueOscillation
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZeroApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZeroProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroProducer
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyEdgeKernels
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyQuantitativeBounds
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyExhaustion
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarConstruction
+import DifferentialGeometry.Geometry.Collapse.ZeroShellAlignment
+import DifferentialGeometry.Geometry.Collapse.ZeroShellAlignmentConstruction
+import DifferentialGeometry.Geometry.Collapse.ZeroShellSplittingConstruction
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCoverFixedDerivativeBounds
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
 import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModelApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimension
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrier
 import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
@@ -92,12 +92,12 @@ import DifferentialGeometry.Geometry.Fibration.EdgeComparisonListApplications
 import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignmentApplications
 import DifferentialGeometry.Geometry.Fibration.EdgeSection
 import DifferentialGeometry.Geometry.Fibration.GlobalDerivativeApplications
-import DifferentialGeometry.Geometry.Fibration.StageEdgeTestPP
+import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
 import DifferentialGeometry.Geometry.Fibration.StageFirstScale
-import DifferentialGeometry.Geometry.Fibration.StageFirstTestPP
+import DifferentialGeometry.Geometry.Fibration.FirstCloudPlaneField
 import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
 import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
-import DifferentialGeometry.Geometry.Fibration.StageSlimTestPP
+import DifferentialGeometry.Geometry.Fibration.SlimPlaneField
 import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartMetricFlow
 import DifferentialGeometry.Geometry.Metric.CloudSpectralJets
 import DifferentialGeometry.Geometry.Metric.Subbundle
@@ -135,7 +135,7 @@ local instance instMetricNC14_PLNz_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -145,7 +145,7 @@ local instance instChartedNC14_PLNz_BAUGP {X : Type} [MetricSpace X] [ChartedSpa
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -155,7 +155,7 @@ local instance instMetricCC14_PLNz_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -170,7 +170,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem stageCloud_rho_ratio_of_meet (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc
+theorem stageCloud_rho_ratio_of_meet (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
@@ -246,25 +246,25 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricNR_PLNz_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNR_PLNz_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCR_PLNz_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem zero_support_not_mem_ball_of_radius_lt
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) {k : X}
     (hk : k ∈ P.zero.centres) {a z : X} {Cr : ℝ}
@@ -290,28 +290,28 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 open Classical in
 theorem FirstStagePlaneFamily.zero_block_eq_zero_and_plane_le_ker
-    {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlaneFamily P Γ sg eg) (hΔ : 1 ≤ Δ)
             (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) (x₀ : X)
     (k : P.zero.finite_centres.toFinset) {p : X} {x y :
-        BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)}
-    (hpx : projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB
+        BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)}
+    (hpx : projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (stageTags P.toLocalChartFamilyWithEdgeFamilyOn
         P.zero 0) p =
-      x) (hx : x ∈ stageCloud P.toLocalPacketsOnB P.zero 0)
+      x) (hx : x ∈ stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0)
     (hρp : 200 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / T < ρ p)
-    (hy : y ∈ stageCloud P.toLocalPacketsOnB P.zero 0)
+    (hy : y ∈ stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0)
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
     blockProjCLM (V
-        := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) y =
+        := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) y =
             0 ∧
       A.plane y ≤ LinearMap.ker ((blockProjCLM (V
-          := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
-          BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] WithLp 2
+          := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) (.inr (.inr (.inr (.inl k)))) :
+          BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] WithLp 2
               (ℝ² × ℝ)) :
-                  BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] WithLp 2
+                  BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                       (ℝ² × ℝ)) := by
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hk := (Set.Finite.mem_toFinset _).mp k.2
@@ -320,13 +320,13 @@ theorem FirstStagePlaneFamily.zero_block_eq_zero_and_plane_le_ker
   set q := A.pre ⟨y, hy⟩ with hqdef
   set a := A.ref ⟨y, hy⟩ with hadef
   obtain ⟨hqa, -, hqy⟩ := A.pre_spec ⟨y, hy⟩
-  have hqy' : projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB
+  have hqy' : projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (stageTags P.toLocalChartFamilyWithEdgeFamilyOn
       P.zero 0)
       q = y := hqy
   have hsel := A.toStagePlaneData.rsel_spec x₀
-    (projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB P.zero 0))
+    (projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (stageTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0))
     fun z => (A.rpre_spec z).2
-  have hchain := stageCloud_rho_ratio_of_meet P.toLocalPacketsOnB P.zero hΔ hΛ hsmall 0 (A.rsel x₀) hsel hε
+  have hchain := stageCloud_rho_ratio_of_meet P.toLocalChartFamilyWithEdgeFamilyOn P.zero hΔ hΛ hsmall 0 (A.rsel x₀) hsel hε
     hσε hpx hx hy hqy' hmeet
   have hρp' : 200 * ((P.zero.zero k.1 hk).radius / T) < ρ p := by
     have : 200 * (P.zero.zero k.1 hk).radius / T = 200 * ((P.zero.zero k.1 hk).radius / T) := by
@@ -342,13 +342,13 @@ theorem FirstStagePlaneFamily.zero_block_eq_zero_and_plane_le_ker
   refine ⟨?_, ?_⟩
   · have hz := globalBlockMap_zero_block_eq_zero_of_rho_gt P hT he hεr k hρq
     rw [blockProjCLM_apply, ← hqy']
-    change blockRestrict _ (globalBlockMap P.toLocalPacketsOnB P.zero q) _ = 0
+    change blockRestrict _ (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero q) _ = 0
     rw [blockRestrict_apply]
     split_ifs
     · exact hz
     · rfl
-  have habs : (.inr (.inr (.inr (.inl k))) : BlockTag P.toLocalPacketsOnB P.zero) ∉
-      listedBlockTags P.toLocalPacketsOnB P.zero a.1 := by
+  have habs : (.inr (.inr (.inr (.inl k))) : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) ∉
+      listedBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1 := by
     intro h
     obtain ⟨z, hz, hza⟩ := (mem_listedBlockTags (i := a.1)).mp h
     exact zero_support_not_mem_ball_of_radius_lt P hΛ hT he hεr hk hz (mem_ball.mp hza)
@@ -358,31 +358,31 @@ theorem FirstStagePlaneFamily.zero_block_eq_zero_and_plane_le_ker
     (Eventually.of_forall fun u => ?_)
   · refine (A.prune a).differentiableAt.comp _ ?_
     rw [A.model_eq a]
-    exact ((contDiff_blockModelGraph P.toLocalPacketsOnB P.zero a.1
-        (listedBlockTags P.toLocalPacketsOnB P.zero a.1)
-        (listedEdgeTags P.toLocalPacketsOnB a.1)
-        (A.Ac a) (A.cc a) (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a)).differentiable (by simp)) _
+    exact ((contDiff_blockModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1
+        (listedBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1)
+        (listedEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn a.1)
+        (A.Ac a) (A.cc a) (A.scalarBlockLinearMap a) (A.c1 a) (A.Bτ a) (A.cτ a)).differentiable (by simp)) _
   · beta_reduce
     rw [A.prune_eq a, A.model_eq a, Function.comp_apply, blockRestrict_apply]
     split_ifs
-    · change modelComponent P.toLocalPacketsOnB P.zero a.1
-        (listedBlockTags P.toLocalPacketsOnB P.zero a.1) (listedEdgeTags
-            P.toLocalPacketsOnB a.1)
-        (A.Ac a) (A.cc a) (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inr (.inr (.inr (.inl k)))) u = 0
+    · change modelComponent P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1
+        (listedBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1) (listedEdgeTags
+            P.toLocalChartFamilyWithEdgeFamilyOn a.1)
+        (A.Ac a) (A.cc a) (A.scalarBlockLinearMap a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inr (.inr (.inr (.inl k)))) u = 0
       simp only [modelComponent, habs, ite_false]
       rfl
     · rfl
 
 open Classical in
 theorem FirstStagePlaneFamily.pruned_model_marker_block_eq_zero
-    {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    {P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlaneFamily P Γ sg eg)
-    (a : P.toLocalPacketsOnB.circle.finite_centres.toFinset)
-        (c : MarkerIndex P.toLocalPacketsOnB)
-    (hc : ρ (markerCentre P.toLocalPacketsOnB c) ≤ ρ a.1 / 2) (u : ℝ²) :
-    (A.prune a ∘ A.model a) u (markerTag P.toLocalPacketsOnB P.zero c) = 0 := by
+    (a : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
+        (c : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn)
+    (hc : ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn c) ≤ ρ a.1 / 2) (u : ℝ²) :
+    (A.prune a ∘ A.model a) u (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero c) = 0 := by
   rw [Function.comp_apply, A.prune_eq a, blockRestrict_apply,
-    ite_eq_right (first_keep_marker P.toLocalPacketsOnB P.zero c hc)]
+    ite_eq_right (first_keep_marker P.toLocalChartFamilyWithEdgeFamilyOn P.zero c hc)]
 
 end C14
 

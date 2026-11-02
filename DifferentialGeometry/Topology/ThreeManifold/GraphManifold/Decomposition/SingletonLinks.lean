@@ -120,7 +120,7 @@ def configurationLabels (b : Bool) : LabelledCornerCompatibility (configurationP
   target_full h := h.elim0
   target_in_raw_tube h := h.elim0
 
-def configurationSafe (b : Bool) : ProducerSafeNeighbourhoods (configurationRows b) where
+def configurationSafe (b : Bool) : SafeNeighbourhoods (configurationRows b) where
   shared σ := ((configurationSharedEmpty b).false σ).elim
   shared_safe :=
     { face_subset σ := ((configurationSharedEmpty b).false σ).elim

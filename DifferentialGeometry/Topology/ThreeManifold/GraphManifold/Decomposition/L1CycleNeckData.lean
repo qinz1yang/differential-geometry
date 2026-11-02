@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1WSideApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1WSideBallApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleNormalFormOfNecksApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckReparameterizationApplications
 
 set_option autoImplicit false
 

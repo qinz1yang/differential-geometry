@@ -70,7 +70,7 @@ theorem radialSharedSafe : SharedSafe radialRows (fun _ => cuspNear) where
     have hc := collar_target_height hq
     exact (not_lt_of_ge hband.2) hc
 
-def radialSafe : ProducerSafeNeighbourhoods radialRows where
+def radialSafe : SafeNeighbourhoods radialRows where
   shared _ := cuspNear
   shared_safe := radialSharedSafe
   cornerBase e := isEmptyElim e

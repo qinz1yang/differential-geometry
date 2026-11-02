@@ -107,7 +107,7 @@ private theorem palatiniCometricCastG0_gridWindow (g₀ : SmoothRiemannianMetric
   have hazero : ∀ m, a (m + 1) = 0 := by
     intro m
     dsimp only [a, A]
-    rw [iteratedCovGrad_succ_cometricDT_zero_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 m]
+    rw [iteratedCovGrad_positive_cometricDoubleTraceField_eq_zero (I := I) (M := M) g₀ 1 m]
     rw [palatiniRiemannianFiberNormSq_zero_toSection]
   have hA : a j ≤ cfix 0 := by
     match j with
@@ -154,7 +154,7 @@ private theorem palatiniCometricCastG0_gridWindow (g₀ : SmoothRiemannianMetric
   have hA' : a j ≤ cfix 0 * W :=
     hA.trans ((mul_one (cfix 0)).symm.le.trans
       (mul_le_mul_of_nonneg_left hW1 (hcfix_nn 0)))
-  rw [cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) (M := M) g₀ g₁]
+  rw [cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) (M := M) g₀ g₁]
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative
     (I := I) (M := M) g₀ 3 1 j A B x) ?_
   change 2 * a j + 2 * c j ≤ (2 * cfix 0 + 2 * (G * (cfix 0 * T))) * W
@@ -175,7 +175,7 @@ private theorem palatiniCA_gridWindow (g₀ : SmoothRiemannianMetric I M)
         (j : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
             ((iteratedCovGrad (I := I) g₀ 1 2 j
-              (palatiniCA (I := I) (M := M) g₀ g₁)).toSection x) ≤
+              (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)).toSection x) ≤
           C j * Combinatorics.antidiagonalTupleGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (j + 2) := by
@@ -188,12 +188,12 @@ private theorem palatiniCA_gridWindow (g₀ : SmoothRiemannianMetric I M)
     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
   have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
       ((iteratedCovGrad (I := I) g₀ 1 2 j
-        (palatiniCA (I := I) (M := M) g₀ g₁)).toSection x) =
+        (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + j) x
         ((iteratedCovGrad (I := I) g₀ 0 3 j
           (domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
             (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))).toSection x) := by
-    rw [palatiniCA]
+    rw [palatiniConnectionDifferenceRaised]
     exact riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ 1
       (domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) j x
@@ -361,12 +361,12 @@ private theorem palatiniAlphaB_gridWindow (g₀ g_bg : SmoothRiemannianMetric I 
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 0 1 2
-    (palatiniCA (I := I) (M := M) g₀ g₁)
+    (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)
     (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg) x) ?_
   have hcell : ∀ i' ∈ Finset.range (i + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i') x
           ((iteratedCovGrad (I := I) g₀ 1 2 i'
-            (palatiniCA (I := I) (M := M) g₀ g₁)).toSection x) *
+            (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)).toSection x) *
         ∑ l' ∈ Finset.range (i + 1 - i'),
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (1 + l') x
             ((iteratedCovGrad (I := I) g₀ 0 1 l'
@@ -378,7 +378,7 @@ private theorem palatiniAlphaB_gridWindow (g₀ g_bg : SmoothRiemannianMetric I 
     rw [Finset.mem_range] at hi'
     have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i') x
         ((iteratedCovGrad (I := I) g₀ 1 2 i'
-          (palatiniCA (I := I) (M := M) g₀ g₁)).toSection x) ≤
+          (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)).toSection x) ≤
         CA i' * Combinatorics.antidiagonalTupleGridWindow b (i' + 2) :=
       hCA g₁ P htie hδ_le hδ0 hbound i' x
     have hA2 : (∑ l' ∈ Finset.range (i + 1 - i'),

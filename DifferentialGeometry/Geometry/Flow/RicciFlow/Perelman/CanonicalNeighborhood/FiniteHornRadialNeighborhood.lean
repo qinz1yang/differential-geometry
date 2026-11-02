@@ -13,11 +13,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W]
+  [IsManifold ThreeSpaceModel ∞ W]
 
 local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
-omit [IsManifold I3 ∞ W] in
+omit [IsManifold ThreeSpaceModel ∞ W] in
 protected theorem GlobalNeckTube.isConnected_univ (T : GlobalNeckTube W) :
     IsConnected (univ : Set W) := by
   let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
@@ -33,18 +33,18 @@ protected theorem GlobalNeckTube.isConnected_univ (T : GlobalNeckTube W) :
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem edist_eq_ofReal_dist (g : SmoothRiemannianMetric I3 W)
+theorem edist_eq_ofReal_dist (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) (x y : W) :
     riemannianEDistOf g x y = ENNReal.ofReal (dist x y) := by
   let : ConnectedSpace W := connectedSpace_iff_univ.mpr H.tube.isConnected_univ
-  let : RiemannianBundle (fun z : W => TangentSpace I3 z) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun z : W => TangentSpace I3 z) :=
+  let : RiemannianBundle (fun z : W => TangentSpace ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun z : W => TangentSpace ThreeSpaceModel z) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro z v w; rfl⟩⟩
   have hfinite : riemannianEDistOf g x y ≠ ⊤ :=
-    Geometry.Riemannian.Exponential.riemannianEDist_ne_top (I := I3) x y
+    Geometry.Riemannian.Exponential.riemannianEDist_ne_top (I := ThreeSpaceModel) x y
   rw [H.intrinsic, metricDistance, ENNReal.ofReal_toReal hfinite]
 
-theorem finiteHorn_ball_subset_subend (g : SmoothRiemannianMetric I3 W)
+theorem finiteHorn_ball_subset_subend (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) (i : ℕ) :
     ∃ delta : ℝ, 0 < delta ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < delta → x ∈ H.subend i := by
@@ -124,7 +124,7 @@ theorem finiteHorn_ball_subset_subend (g : SmoothRiemannianMetric I3 W)
       _ < m := by linarith
   exact (not_lt_of_ge hlower) hupper
 
-theorem finiteHorn_eventually_mem_subend (g : SmoothRiemannianMetric I3 W)
+theorem finiteHorn_eventually_mem_subend (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) {w : ℕ → W}
     (hw : Tendsto (fun n => (w n : UniformSpace.Completion W)) atTop (𝓝 H.endpoint))
     (i : ℕ) : ∀ᶠ n in atTop, w n ∈ H.subend i := by

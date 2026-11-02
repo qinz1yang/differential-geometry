@@ -18,15 +18,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v q
 
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
   {M : ℕ → Type v} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold I3 ∞ (M i)]
+  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
   {Q : Type q} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q]
 
 attribute [local instance] EndAngles.metric
 
 theorem AnnularConvergence.exists_marked_inverse_representatives_of_metric_comparison
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
     [CompactSpace (UniformSpace.Completion angles.quotient)]
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
     {a b lambda R s : ℝ} (ha : 0 < a) (ha1 : a < 1) (h1b : 1 < b)
@@ -35,9 +35,9 @@ theorem AnnularConvergence.exists_marked_inverse_representatives_of_metric_compa
     (hQ : ∀ i, 0 < metricScalarAt g (ray.point (d i)))
     (hscale : Tendsto (fun i => Real.sqrt
       (metricScalarAt g (ray.point (d i)) * d i ^ 2)) atTop (𝓝 lambda))
-    (target : ∀ i, SmoothRiemannianMetric I3 (M i))
-    (F : ∀ i, PartialDiffeomorph I3 I3 W (M i) ∞)
-    (f : ∀ i, PartialDiffeomorph I3 I3 Q (M i) ∞) (K : Set Q)
+    (target : ∀ i, SmoothRiemannianMetric ThreeSpaceModel (M i))
+    (F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel W (M i) ∞)
+    (f : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (M i) ∞) (K : Set Q)
     (hcompare : ∀ᶠ i in atTop,
       let scaled := scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g
       let ball := riemannianClosedBallOf scaled (ray.point (d i)) R
@@ -87,14 +87,14 @@ theorem AnnularConvergence.exists_marked_inverse_representatives_of_metric_compa
   have heps : 1 / ((i : ℝ) + 2) ≤ 1 / 2 := by
     apply one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2)
     linarith [Nat.cast_nonneg (α := ℝ) i]
-  have hup : ∀ z ∈ ball, ∀ v : TangentSpace I3 z,
-      (target i).inner (F i z) (mfderiv I3 I3 (F i) z v) (mfderiv I3 I3 (F i) z v) ≤
+  have hup : ∀ z ∈ ball, ∀ v : TangentSpace ThreeSpaceModel z,
+      (target i).inner (F i z) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) z v) ≤
         (2 : ℝ) ^ 2 * scaled.inner z v v := by
     intro z hz v
     have hh := (cmp.equivalence 0 (by simp) z hz v).2
     rw [cmp.pullback_eq 0 z hz (fun _ => v)] at hh
     have hn := metric_inner_self_nonneg scaled z v
-    change (target i).inner (F i z) (mfderiv I3 I3 (F i) z v) (mfderiv I3 I3 (F i) z v) ≤
+    change (target i).inner (F i z) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) z v) ≤
       (1 + 1 / ((i : ℝ) + 2)) * scaled.inner z v v at hh
     nlinarith
   have hcenter : ray.point (d i) ∈ riemannianClosedBallOf scaled (ray.point (d i)) A := by
@@ -135,23 +135,23 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {W : Type*} [TopologicalSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [T2Space W]
+  [IsManifold ThreeSpaceModel ∞ W] [T2Space W]
   {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)]
+  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)]
 
 theorem tendsto_metricDistance_map_of_local_comparison
-    (g : ℕ → SmoothRiemannianMetric I3 W) (h : ∀ i, SmoothRiemannianMetric I3 (M i))
-    (F : ∀ i, PartialDiffeomorph I3 I3 W (M i) ∞) (p : ℕ → W)
+    (g : ℕ → SmoothRiemannianMetric ThreeSpaceModel W) (h : ∀ i, SmoothRiemannianMetric ThreeSpaceModel (M i))
+    (F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel W (M i) ∞) (p : ℕ → W)
     {R r : ℝ} (hR : 0 < R) (hr : 0 ≤ r) (hsmall : r ≤ R / 16)
     (eps : ℕ → ℝ) (heps : Tendsto eps atTop (𝓝 0))
     (hnonneg : ∀ᶠ i in atTop, 0 ≤ eps i)
     (hcmp : ∀ᶠ i in atTop,
       IsCompact (riemannianClosedBallOf (g i) (p i) R) ∧
       riemannianClosedBallOf (g i) (p i) R ⊆ (F i).source ∧
-      ∀ y ∈ riemannianClosedBallOf (g i) (p i) R, ∀ v : TangentSpace I3 y,
+      ∀ y ∈ riemannianClosedBallOf (g i) (p i) R, ∀ v : TangentSpace ThreeSpaceModel y,
         (1 - eps i) * (g i).inner y v v ≤
-            (h i).inner (F i y) (mfderiv I3 I3 (F i) y v) (mfderiv I3 I3 (F i) y v) ∧
-        (h i).inner (F i y) (mfderiv I3 I3 (F i) y v) (mfderiv I3 I3 (F i) y v) ≤
+            (h i).inner (F i y) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) ∧
+        (h i).inner (F i y) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) ≤
             (1 + eps i) * (g i).inner y v v)
     (w z : ℕ → W)
     (hpoints : ∀ᶠ i in atTop, w i ∈ riemannianClosedBallOf (g i) (p i) r ∧
@@ -179,11 +179,11 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
+variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
   [SigmaCompactSpace W]
   {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)]
-  {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)]
+  {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
   {ray : EndRay H.endpoint} {d : ℕ → ℝ}
 
 attribute [local instance] EndAngles.metric
@@ -195,8 +195,8 @@ theorem AnnularConvergence.tendsto_source_distance_of_marked_representatives
     (hQ : ∀ i, 0 < metricScalarAt g (ray.point (d i)))
     (hscale : Tendsto (fun i => Real.sqrt
       (metricScalarAt g (ray.point (d i)) * d i ^ 2)) atTop (𝓝 lambda))
-    (target : ∀ i, SmoothRiemannianMetric I3 (M i))
-    (F : ∀ i, PartialDiffeomorph I3 I3 W (M i) ∞)
+    (target : ∀ i, SmoothRiemannianMetric ThreeSpaceModel (M i))
+    (F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel W (M i) ∞)
     (eps : ℕ → ℝ) (heps : Tendsto eps atTop (𝓝 0))
     (hnonneg : ∀ᶠ i in atTop, 0 ≤ eps i)
     (hcompare : ∀ᶠ i in atTop,
@@ -258,13 +258,13 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
+variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
   [SigmaCompactSpace W]
   {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)]
+  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q]
-  [IsManifold I3 ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
-  {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+  [IsManifold ThreeSpaceModel ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
+  {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
   {ray : EndRay H.endpoint} {d : ℕ → ℝ}
 
 attribute [local instance] EndAngles.metric
@@ -277,23 +277,23 @@ theorem AnnularConvergence.exists_local_marked_inverse_distance_family_in_ball
     (hQ : ∀ i, 0 < metricScalarAt g (ray.point (d i)))
     (hscale : Tendsto (fun i => Real.sqrt
       (metricScalarAt g (ray.point (d i)) * d i ^ 2)) atTop (𝓝 lambda))
-    (target : ∀ i, SmoothRiemannianMetric I3 (M i))
-    (F : ∀ i, PartialDiffeomorph I3 I3 W (M i) ∞)
+    (target : ∀ i, SmoothRiemannianMetric ThreeSpaceModel (M i))
+    (F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel W (M i) ∞)
     (hcompare : ∀ᶠ i in atTop,
       let scaled := scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g
       let ball := riemannianClosedBallOf scaled (ray.point (d i)) R
       IsCompact ball ∧ ball ⊆ (F i).source ∧
       Nonempty (MetricComparisonOn (fun _ => scaled) (fun _ => target i) (F i)
         ball {0} 0 (1 / ((i : ℝ) + 2))))
-    (gQ : SmoothRiemannianMetric I3 Q) (V U : TopologicalSpace.Opens Q)
+    (gQ : SmoothRiemannianMetric ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
     (hVU : V ≤ U) (q : Q) (hq : q ∈ V)
-    (f : ∀ i, PartialDiffeomorph I3 I3 Q (M i) ∞)
-    (G : ℕ → SmoothRiemannianMetric I3 U)
+    (f : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (M i) ∞)
+    (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel U)
     (hG : MetricCInfConvergenceOnCompacts G (gQ.restrictOpen U) (gQ.restrictOpen U))
     (hfsource : ∀ᶠ i in atTop, (U : Set Q) ⊆ (f i).source)
-    (hmetric : ∀ᶠ i in atTop, ∀ (x : U) (v w : TangentSpace I3 x),
+    (hmetric : ∀ᶠ i in atTop, ∀ (x : U) (v w : TangentSpace ThreeSpaceModel x),
       (G i).inner x v w = (target i).inner (f i x)
-        (mfderiv I3 I3 (f i) x v) (mfderiv I3 I3 (f i) x w))
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (f i) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f i) x w))
     (hbase : ∀ i, f i q = F i (ray.point (d i))) :
     ∃ A : ℝ, 0 < A ∧ A ≤ R / 16 ∧
       ∃ K : Set Q, IsCompact K ∧ K ⊆ V ∧ q ∈ K ∧

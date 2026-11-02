@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem not_hJ10_neckThreshold (q : CutoffParameters) (hρa : AntitoneOn q.neckRadius (Ici 0))
+theorem not_scaled_inv_sq_lt_of_antitone (q : CutoffParameters) (hρa : AntitoneOn q.neckRadius (Ici 0))
     {c Tn R T' : ℝ} (hc : 0 < c) (hTn : 0 ≤ Tn) (hT' : c * Tn ≤ T')
     (hQρ : R ≤ ((q.rescale c hc).neckRadius Tn ^ 2)⁻¹) :
     ¬ c * (q.neckRadius T' ^ 2)⁻¹ < R := by
@@ -30,11 +30,11 @@ theorem not_hJ10_neckThreshold (q : CutoffParameters) (hρa : AntitoneOn q.neckR
     exact mul_le_mul_of_nonneg_left hinv hc.le
   linarith
 
-theorem not_hJ10_horizonNeck (q : CutoffParameters) (hρa : AntitoneOn q.neckRadius (Ici 0))
+theorem not_scaled_inv_sq_lt_at_horizon (q : CutoffParameters) (hρa : AntitoneOn q.neckRadius (Ici 0))
     (Ho : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c) (Tno : Icc (0 : ℝ) Ho.toHistory.horizon)
     {R : ℝ} (hQρ : R ≤ ((q.rescale c hc).neckRadius (Ho.rescaleTime hc Tno) ^ 2)⁻¹) :
     ¬ c * (q.neckRadius Ho.horizon ^ 2)⁻¹ < R := by
-  refine not_hJ10_neckThreshold q hρa hc (div_nonneg Tno.2.1 hc.le) ?_ hQρ
+  refine not_scaled_inv_sq_lt_of_antitone q hρa hc (div_nonneg Tno.2.1 hc.le) ?_ hQρ
   rw [mul_div_cancel₀ _ hc.ne']
   exact Tno.2.2
 

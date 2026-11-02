@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredExchange
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredSeamChart
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeamR4C
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeam
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 
 set_option autoImplicit false

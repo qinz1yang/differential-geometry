@@ -78,7 +78,7 @@ theorem linearChartedSpace_chartAt_apply {H E : Type*} [NormedAddCommGroup H]
     (hcov : W ⊆ ⋃ i, O i) :
     let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
     ∀ y : W, ∃ k : H →L[ℝ] E, ∀ z : W, chartAt E y z = k z.1 :=
-  fun y => ⟨κ (linearChartIdx_R74 W O hcov y), fun _ => rfl⟩
+  fun y => ⟨κ (continuousLinearChartIndex W O hcov y), fun _ => rfl⟩
 
 theorem contMDiffAt_of_val {E H' : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
@@ -103,48 +103,48 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-namespace Gaf02Bases
+namespace StageBases
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-  {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw} {R : Gaf02RoughData C}
+  {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts C}
 
 open scoped Classical in
-def finalCorestrict (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C.finalBase st)) :
+def finalCorestrict (B : StageBases C R) (st : Fin 3) (y₀ : ↥(C.finalBase st)) :
     X → ↥(C.finalBase st) := fun p =>
-  if h : p ∈ gafStageDomain5 P.toLocalChartPackets st then
+  if h : p ∈ gafStageDomain5 P.toLocalChartAtlas st then
     ⟨(gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p), B.later.mapsTo_base st h⟩
   else y₀
 
-theorem finalCorestrict_val (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C.finalBase st))
-    {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartPackets st) :
+theorem finalCorestrict_val (B : StageBases C R) (st : Fin 3) (y₀ : ↥(C.finalBase st))
+    {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     (B.finalCorestrict st y₀ p :
-        BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) =
+        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) =
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) := by
   simp [finalCorestrict, hp]
 
-theorem finalCorestrict_eventuallyEq (B : Gaf02Bases C R) (st : Fin 3)
+theorem finalCorestrict_eventuallyEq (B : StageBases C R) (st : Fin 3)
     (y₀ : ↥(C.finalBase st)) {p : X}
-    (hp : p ∈ gafStageDomain5 P.toLocalChartPackets st) :
+    (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     (fun q => (B.finalCorestrict st y₀ q : BlockSpace
-      (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) =ᶠ[𝓝 p]
+      (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) =ᶠ[𝓝 p]
       fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E q) :=
-  Filter.eventually_of_mem ((isOpen_gafStageDomain5 P.toLocalChartPackets st).mem_nhds hp)
+  Filter.eventually_of_mem ((isOpen_gafStageDomain5 P.toLocalChartAtlas st).mem_nhds hp)
     fun _ hq => B.finalCorestrict_val st y₀ hq
 
-theorem finalCorestrict_cont (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C.finalBase st))
-    {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartPackets st) :
+theorem finalCorestrict_cont (B : StageBases C R) (st : Fin 3) (y₀ : ↥(C.finalBase st))
+    {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas st) :
     ContinuousAt (B.finalCorestrict st y₀) p ∧
-      ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+      ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         (fun q => (B.finalCorestrict st y₀ q : BlockSpace
-          (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) p := by
+          (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) p := by
   have hv := ((B.later.contMDiff_projection st).contMDiffAt (x := p)).congr_of_eventuallyEq
     (B.finalCorestrict_eventuallyEq st y₀ hp)
   refine ⟨Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hv.continuousAt, hv⟩
 
-theorem submersion_manifold_circle (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase 0))
-    {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartPackets 0) :
-    let _ := B.toSmoothStageBases74.circleChartedSpace
+theorem submersion_manifold_circle (B : StageBases C R) (y₀ : ↥(C.finalBase 0))
+    {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas 0) :
+    let _ := B.toSmoothStageBasis.circleChartedSpace
     ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (B.finalCorestrict 0 y₀) p ∧
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (B.finalCorestrict 0 y₀) p) := by
   intro _
@@ -156,19 +156,19 @@ theorem submersion_manifold_circle (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase 
       p ∈ ball j.1 (200 * ρ j.1) ∧ ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 5 := hp
   refine hp'.elim fun j hj => ?_
   have hsub := (B.circle.spec.submersion j hj.1 hj.2).2
-  obtain ⟨-, hval, hinj⟩ := B.toSmoothStageBases74.circle_isManifold
+  obtain ⟨-, hval, hinj⟩ := B.toSmoothStageBasis.circle_isManifold
   refine surjective_mfderiv_of_immersion (B.finalCorestrict 0 y₀)
-    (Subtype.val : ↥(C.finalBase 0) → _) ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
+    (Subtype.val : ↥(C.finalBase 0) → _) ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j)
     (hF.mdifferentiableAt (by simp)) ((hval _).mdifferentiableAt (by simp)) (hinj _) rfl ?_
   refine surjective_mfderiv_congr_eventually ?_ hsub
   filter_upwards [B.finalCorestrict_eventuallyEq 0 y₀ hp] with q hq
-  change ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
+  change ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j)
     (B.finalCorestrict 0 y₀ q).1 = _
   rw [hq]
 
-theorem submersion_manifold_edge (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase 1))
-    {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartPackets 1) :
-    let _ := B.toSmoothStageBases74.edgeChartedSpace
+theorem submersion_manifold_edge (B : StageBases C R) (y₀ : ↥(C.finalBase 1))
+    {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas 1) :
+    let _ := B.toSmoothStageBasis.edgeChartedSpace
     ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (B.finalCorestrict 1 y₀) p ∧
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (B.finalCorestrict 1 y₀) p) := by
   intro _
@@ -180,7 +180,7 @@ theorem submersion_manifold_edge (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase 1)
       |P.edge.coord j.1 p| < 5 * Δ ∧ cgpHeight P.toLocalChartFamily p < 5 * Δ := hp
   refine hp'.elim fun j hj => ?_
   have hsub := (B.edge.spec.submersion j hj.1 hj.2.1 hj.2.2).2
-  obtain ⟨-, hval, hinj⟩ := B.toSmoothStageBases74.edge_isManifold
+  obtain ⟨-, hval, hinj⟩ := B.toSmoothStageBasis.edge_isManifold
   refine surjective_mfderiv_of_immersion (B.finalCorestrict 1 y₀)
     (Subtype.val : ↥(C.finalBase 1) → _)
     ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
@@ -191,9 +191,9 @@ theorem submersion_manifold_edge (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase 1)
     (B.finalCorestrict 1 y₀ q).1 = _
   rw [hq]
 
-theorem submersion_manifold_slim (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase 2))
-    {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartPackets 2) :
-    let _ := B.toSmoothStageBases74.slimChartedSpace
+theorem submersion_manifold_slim (B : StageBases C R) (y₀ : ↥(C.finalBase 2))
+    {p : X} (hp : p ∈ gafStageDomain5 P.toLocalChartAtlas 2) :
+    let _ := B.toSmoothStageBasis.slimChartedSpace
     ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (B.finalCorestrict 2 y₀) p ∧
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (B.finalCorestrict 2 y₀) p) := by
   intro _
@@ -206,7 +206,7 @@ theorem submersion_manifold_slim (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase 2)
         5 * (10 ^ 5 * Δ) := hp
   refine hp'.elim fun j hj => ?_
   have hsub := (B.slim.spec.submersion j hj.1 hj.2).2
-  obtain ⟨-, hval, hinj⟩ := B.toSmoothStageBases74.slim_isManifold
+  obtain ⟨-, hval, hinj⟩ := B.toSmoothStageBasis.slim_isManifold
   refine surjective_mfderiv_of_immersion (B.finalCorestrict 2 y₀)
     (Subtype.val : ↥(C.finalBase 2) → _)
     ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
@@ -217,16 +217,16 @@ theorem submersion_manifold_slim (B : Gaf02Bases C R) (y₀ : ↥(C.finalBase 2)
     (B.finalCorestrict 2 y₀ q).1 = _
   rw [hq]
 
-end Gaf02Bases
+end StageBases
 
-namespace SmoothStageBasesOn74
+namespace SmoothStageBasis
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-  {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw}
+  {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw}
 
-theorem edge_later_embedding (A : SmoothStageBasesOn74 C) (j : P.edge.finite_centres.toFinset)
-    {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+theorem edge_later_embedding (A : SmoothStageBasis C) (j : P.edge.finite_centres.toFinset)
+    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.edgePatch j) :
     C.laterTransport 1 w = (C.laterTransport 1 ∘ A.edgeChart j) (((ρ j.1)⁻¹ • axisCoordCLM.comp
         (gafEdgeVector P.toLocalChartFamily P.zero j)) w) ∧
@@ -241,8 +241,8 @@ theorem edge_later_embedding (A : SmoothStageBasesOn74 C) (j : P.edge.finite_cen
   refine ⟨by rw [Function.comp_apply, hcw], hpar.1, ?_⟩
   rw [hpar.2, hcw]
 
-theorem slim_later_embedding (A : SmoothStageBasesOn74 C) (j : P.slim.finite_centres.toFinset)
-    {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+theorem slim_later_embedding (A : SmoothStageBasis C) (j : P.slim.finite_centres.toFinset)
+    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.slimPatch j) :
     C.laterTransport 2 w = (C.laterTransport 2 ∘ A.slimChart j) (((ρ j.1)⁻¹ • axisCoordCLM.comp
         (gafSlimVector P.toLocalChartFamily P.zero j)) w) ∧
@@ -257,6 +257,6 @@ theorem slim_later_embedding (A : SmoothStageBasesOn74 C) (j : P.slim.finite_cen
   refine ⟨by rw [Function.comp_apply, hcw], hpar.1, ?_⟩
   rw [hpar.2, hcw]
 
-end SmoothStageBasesOn74
+end SmoothStageBasis
 
 end DifferentialGeometry.Geometry.Collapse

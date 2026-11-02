@@ -20,7 +20,7 @@ open DifferentialGeometry.Analysis
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-theorem finite_scaled_packet_c1 {ι : Type*} [Fintype ι]
+theorem finite_scaled_cutoff_c1 {ι : Type*} [Fintype ι]
     (φ : ι → E → ℝ) (s : ι → ℝ) {s₀ C L₁ L₂ ε L : ℝ}
     (hs₀ : 0 < s₀) (hs : ∀ j, s₀ ≤ s j) (hC : 0 ≤ C)
     (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂) (hε : 0 ≤ ε) (hL : 0 ≤ L)
@@ -70,7 +70,7 @@ theorem finite_scaled_packet_c1 {ι : Type*} [Fintype ι]
     (fun j => (le_max_right _ _).trans ((hblock j).trans (hbound j)))
   exact max_le h.1 h.2
 
-theorem finite_joint_packet_c1_on {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 ≤ Δ)
+theorem finite_joint_cutoff_c1_on {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 ≤ Δ)
     (s : ι → ℝ) (hs : ∀ j, s j ∈ Icc (1 / 2) 2)
     (u : ι → E →L[ℝ] ℝ) (v : E →L[ℝ] ℝ) (hu : ∀ j, ‖u j‖ ≤ 1) (hv : ‖v‖ ≤ 1)
     (U V₀ : V → E) (D : Set V) {ε L : ℝ} (hε : 0 ≤ ε) (hL : 0 ≤ L)
@@ -90,7 +90,7 @@ theorem finite_joint_packet_c1_on {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 
   exact fixedJointCutoffNetwork_c1_comp_sub_le hΔ s hs u v hu hv (hU x hx) (hV x hx)
     hε hL (hclose x hx) (hDclose x hx) (hDV x hx)
 
-theorem finite_packet_freeze_scale (ρ : V → ℝ) {Λ : NNReal}
+theorem freeze_scale_bounds (ρ : V → ℝ) {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) {p x : V} (hp : ρ p = 1)
     {L Δ A C D₁ B : ℝ} (hx : x ∈ ball p L) (hsmall : L * Λ ≤ 1 / 2)
     (F : V → E) (u : V → ℝ) (hρd : DifferentiableAt ℝ ρ x)
@@ -124,7 +124,7 @@ open scoped _root_.Topology
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
   {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
 
-theorem finite_packet_sparse_modulus {f : ∀ i, E → F i}
+theorem orthogonalBlocks_sparse_modulus {f : ∀ i, E → F i}
     (hf : ∀ i, ContDiff ℝ 2 (f i)) (D : Set E) (hD : Convex ℝ D)
     (active : E → Finset ι) {N : ℕ} (hcard : ∀ x ∈ D, (active x).card ≤ N)
     {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)

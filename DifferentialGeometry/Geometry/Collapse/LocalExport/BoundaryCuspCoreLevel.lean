@@ -219,7 +219,7 @@ theorem exists_heightUnit (hε : ε ≤ 1 / 1000) {x : W.Carrier}
   have hpd : p ∈ cuspDomain :=
     cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hp.2.le
   have hδ : w₀ ≤ 1 / 1000 := P.threshold.trans (by norm_num)
-  obtain ⟨-, ⟨w', hpos, hle⟩, -⟩ := (P.cusp.collar b).bcp01b_differential_of_contract hδ
+  obtain ⟨-, ⟨w', hpos, hle⟩, -⟩ := (P.cusp.collar b).smooth_height_differential_bounds_of_contract hδ
     (P.contMDiff_height b) P.tolerance_pos.le hε hpd
     (P.height_contract b p hpd hp.1.le hp.2.le).2.1
   set c := mvfderiv W.model (P.height b) ((P.cusp.collar b).toFun p) w' with hc

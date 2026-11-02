@@ -89,7 +89,7 @@ theorem cusp_physical_req
           1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
             w / (2 * (1 + 2 * Λ⁻¹) ^ 3) *
               min (1 / 2) (cuspPhysicalScale βd L H ϑ c₃ / 4) ^ 2 := by
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := boundary_collapse_packet_req hσs hσs1 K hK A hA
+  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := eventually_exists_boundaryCollar_with_cuspTolerance hσs hσs1 K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
@@ -138,7 +138,7 @@ theorem cusp_physical_req
   have h3 : 20 * c₃ * ρ ((P.cusp.collar i).toFun q) ≤
       20 * c₃ * cuspPhysicalScale βd L H ϑ c₃ :=
     mul_le_mul_of_nonneg_left h.le (by linarith only [hc₃])
-  exact ⟨h, h.le.trans (cuspPhysicalScale_le_bcp02 hβd hL hH hϑ hc₃),
+  exact ⟨h, h.le.trans (cuspPhysicalScale_le_betaDeriv_cube hβd hL hH hϑ hc₃),
     by linarith only [h1, hrH], by linarith only [h2, hrT], by linarith only [h3, hrE]⟩
 
 end DifferentialGeometry.Geometry.Collapse

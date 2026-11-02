@@ -22,7 +22,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-theorem drvResE4_DT_Th_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem extendedTimeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation_of_recentCutoffSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -30,7 +30,7 @@ theorem drvResE4_DT_Th_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) :
-    DrvResE4_DT_Th F q records ε C1 C2 Ctime T₀ Qt := by
+    extendedTimeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation F q records ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -69,7 +69,7 @@ theorem drvResE4_DT_Th_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [hρK n]
   exact key
 
-theorem drvResE4_DT_Cg_Th_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem extendedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndEventTimeNeckSeparation_of_recentCutoffSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -77,7 +77,7 @@ theorem drvResE4_DT_Cg_Th_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) :
-    DrvResE4_DT_Cg_Th F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    extendedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndEventTimeNeckSeparation F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt

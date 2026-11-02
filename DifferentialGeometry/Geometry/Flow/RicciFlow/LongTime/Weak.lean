@@ -105,7 +105,7 @@ theorem hico {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeomet
   have ha₀1 : 189 * a₀ ^ 2 ≤ 1 := by nlinarith
   obtain ⟨v, hv0, hv⟩ := exists_v H ha₀
   obtain ⟨T₁, hT₁, hevS⟩ := LongTime.hevS Hp hdec
-  obtain ⟨T', hK⟩ := hK03_bridge Hp hdec hneg hLTF03 a₀ v (4 * R) (η / 2) ha₀ hv0
+  obtain ⟨T', hK⟩ := uniformVectorThreshold_on_surgeryHistory Hp hdec hneg hLTF03 a₀ v (4 * R) (η / 2) ha₀ hv0
     (by positivity) (by positivity)
   refine ⟨δ', max (max T₁ T') 1, hδp, lt_of_lt_of_le one_pos (le_max_right _ _), ?_⟩
   intro t ht0 htT U f hU hf hemb hck
@@ -130,7 +130,7 @@ theorem hico {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeomet
   have hck0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
       metricPullbackError H (K.stageMetric j0 t) t⁻¹ J 0 p < δ' := by
     intro p hp
-    have e := ckErr_S45_cast_stage H hP (postMetric F.observation t) (K.stageMetric j0 t) hm t⁻¹ f 0 p
+    have e := metricPullbackError_cast_stage H hP (postMetric F.observation t) (K.stageMetric j0 t) hm t⁻¹ f 0 p
     rw [e]
     exact hck 0 (by norm_num) p hp
   have h0 : WeakAt K j0 J (riemannianBallOf H.metric H.basepoint (2 * R)) (η / 2) t :=

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdLarge
 import DifferentialGeometry.Geometry.Comparison.NoncollapsedAlmostEuclideanSubball
 import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86Spatial
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AlmostEuclideanScalarBound
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

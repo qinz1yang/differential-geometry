@@ -22,7 +22,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_fresh_sep_ev
+theorem incoming_slab_scalar_comparison_of_fresh_separation
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -167,7 +167,7 @@ theorem sliceBCBD_kernel_fresh_sep_ev
   have hinv : ∀ m : ℕ, 1 / (((m + N : ℕ) : ℝ) + 1) ≤ 1 / ((m : ℝ) + 1) := fun m =>
     one_div_le_one_div_of_le (by positivity) (hcast1 m)
   intro A hA
-  obtain ⟨Q, hQ, hev⟩ := sliceBCBD_kernel_fresh_sep
+  obtain ⟨Q, hQ, hev⟩ := incoming_ball_scalar_comparison_of_fresh_kappa_seed_separation_and_cap_window_protection
     (K := fun m => K (m + N)) (j := fun m => j (m + N)) (t := fun m => t (m + N)) (T₀ := fun m =>
     T₀ (m + N)) (p := fun m => p (m + N)) (recordsK := fun m => recordsK (m + N)) (yG := fun m =>
     yG (m + N)) (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hθ₀ := hθ₀) (hjt := fun m => hjt
@@ -200,7 +200,7 @@ theorem sliceBCBD_kernel_fresh_sep_ev
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
             Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) N hev⟩
 
-theorem sliceBCBD_kernel_fresh_sepSN
+theorem incoming_slab_scalar_comparison_of_fresh_separation_with_small_scalar_relative_to_neck
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -334,10 +334,10 @@ theorem sliceBCBD_kernel_fresh_sepSN
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  sliceBCBD_kernel_fresh_sep_ev hεcone hC20 hphi hθ₀ hjt htj hcanK hacc hrad2 hord hpinchK0 Kh
+  incoming_slab_scalar_comparison_of_fresh_separation hεcone hC20 hphi hθ₀ hjt htj hcanK hacc hrad2 hord hpinchK0 Kh
     hKh σ hσ y hyG R hRpos hRn hRlt hT₀ Tn aSeed haT hsT has pT seedTrace L hL hCg hgood hwin hdistW
     hr hsmall hclock a₀ ha₀ hpin hRa qX T₀X hT₀X recordsX hOldX hcanX haccX hDmX hprotC hdσ hκ hWK
-    hTκ htimeS hvolS hnrS hwinF hgate (sepSB_ev_of_sepSN hθ₀ hθ1 hSN)
+    hTκ htimeS hvolS hnrS hwinF hgate (eventually_neck_scale_separated_of_small_coefficient hθ₀ hθ1 hSN)
 
 end ObservedHistory
 

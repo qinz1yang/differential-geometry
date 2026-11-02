@@ -122,7 +122,7 @@ private lemma chartTensor0SParallelExtend_zero_scalar_apply
     funext i; exact i.elim0
   rw [htuple_eq] at happly
   rw [← happly]
-  have hrepr := chartTensor0SE_section_repr_chartTensor0SParallelExtend
+  have hrepr := chartTensor0SParallelExtend_repr_eq
     (I := I) 0 α b T₀ hb'
   change (tensor0SChartESectionRepr (I := I) 0 α
         (chartTensor0SParallelExtend (I := I) 0 α b T₀) b')

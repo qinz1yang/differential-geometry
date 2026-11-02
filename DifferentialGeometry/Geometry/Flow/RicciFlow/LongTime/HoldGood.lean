@@ -33,7 +33,7 @@ theorem oldGood_of_single {P : OrientedThreeStage.{u}} {g : P.Metric}
       (2 * (αo i t)⁻¹) ⊆ sourceSlice (Ωo i) t)
     (hck : ∀ i t (ht : sold i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αo i t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf (Hold i).metric (Hold i).basepoint (2 * (αo i t)⁻¹),
-        ckErr_O21 (Hold i) (postMetric F.observation t) t⁻¹ (mold i t ht) k p < αo i t) :
+        scaledPullbackMetricError (Hold i) (postMetric F.observation t) t⁻¹ (mold i t ht) k p < αo i t) :
   ∃ α : Fin old → ℝ → ℝ, (∀ i t, 0 < α i t) ∧
       (∀ i, Filter.Tendsto (α i) Filter.atTop (nhds 0)) ∧
       (∀ i t (hi : sold i ≤ t), ∃ U : TopologicalSpace.Opens (Hold i).Carrier,

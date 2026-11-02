@@ -17,7 +17,7 @@ section RightLift
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily M.Carrier)
   (i : Fin F.count) (φ : CuspHalfSpace → M.Carrier)
 
-theorem tubeOpen_subset_slab_S34 (j : Fin F.count) :
+theorem tubeOpen_subset_collar_image_slab (j : Fin F.count) :
     tubeOpen F j ⊆ F.collar j '' (univ ×ˢ Icc (-7 / 8 : ℝ) (7 / 8)) :=
   image_mono (prod_mono (subset_refl _) (fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩))
 
@@ -27,7 +27,7 @@ theorem mem_cutSet_of_out
     ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 → φ p ∈ cutSet F := by
   intro p hp h1 hx
   obtain ⟨j, hj⟩ := mem_iUnion.mp hx
-  exact hout p hp h1 j (tubeOpen_subset_slab_S34 F j hj)
+  exact hout p hp h1 j (tubeOpen_subset_collar_image_slab F j hj)
 
 def liftPt (x : M.Carrier) (hx : x ∈ cutSet F) : (cutCarrier F).Carrier := ⟨x, hx⟩
 

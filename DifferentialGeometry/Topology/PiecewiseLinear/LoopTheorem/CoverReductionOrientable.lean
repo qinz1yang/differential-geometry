@@ -164,7 +164,7 @@ theorem moise252_of_normalSystemDiskOfProperOfOrientable
       (S : NormalSystem E), S.IsOrientableManifold →
       S.sourceComplex.space ∩ S.singularMap ⁻¹' S.boundaryComplex.space =
         frontier S.sourceComplex.space → Nonempty (NormalSystem.EmbeddedDisk S)) :
-    Moise252 := by
+    OrientableLoopTheorem := by
   intro E _ _ _ K hKfin hK hor c hsub γ hnull hess
   let _ : Finite K.faces := hKfin
   have hVB : (connectedComponentComplex (boundaryComplex 3 K) c).space ⊆
@@ -204,25 +204,25 @@ theorem moise252_of_normalSystemDiskOfProperOfOrientable
 
 theorem moise252_of_lemmaTwoBufferedOrientable
     (coverStep : OrientableCoverReductionStatement)
-    (lemmaTwo : LemmaTwoBufferedOrientableStatement) : Moise252 :=
+    (lemmaTwo : LemmaTwoBufferedOrientableStatement) : OrientableLoopTheorem :=
   moise252_of_normalSystemDiskOfProperOfOrientable fun S hor hproper =>
     exists_embeddedDisk_of_stallings_induction_general_orientable_buffered coverStep lemmaTwo S
       hor hproper
 
 theorem moise304_of_lemmaTwoBufferedOrientable
     (coverStep : OrientableCoverReductionStatement)
-    (lemmaTwo : LemmaTwoBufferedOrientableStatement) : Moise304 :=
+    (lemmaTwo : LemmaTwoBufferedOrientableStatement) : SphericalShellContainsSeparatingPLSphere :=
   moise304_of_moise252 (moise252_of_lemmaTwoBufferedOrientable coverStep lemmaTwo)
 
 theorem moise305_tame_of_lemmaTwoBufferedOrientable
     (coverStep : OrientableCoverReductionStatement)
-    (lemmaTwo : LemmaTwoBufferedOrientableStatement) : Moise305Tame :=
+    (lemmaTwo : LemmaTwoBufferedOrientableStatement) : BicollaredNestedCellsContainPLBall :=
   moise305_tame_of_moise304 (moise304_of_lemmaTwoBufferedOrientable coverStep lemmaTwo)
 
 theorem moise304_of_generalPosition_of_descentStepOrientable
     (coverStep : OrientableCoverReductionStatement)
     (generalPosition : GeneralPositionInDoubleBufferedStatement)
-    (descentStep : DescentStepOrientableStatement) : Moise304 :=
+    (descentStep : DescentStepOrientableStatement) : SphericalShellContainsSeparatingPLSphere :=
   moise304_of_lemmaTwoBufferedOrientable coverStep
     (lemmaTwoBufferedOrientableStatement_of_generalPosition_of_descentStepOrientable
       generalPosition descentStep)

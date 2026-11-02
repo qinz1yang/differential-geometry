@@ -57,7 +57,7 @@ theorem late_derivative_tests_of_flow_of_supplies_K {P : OrientedThreeStage.{u}}
               A.point (s.history.activeStage v) le_rfl
                 (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) = yv)
     (hMicroK : hasUniformScalarTimeDerivativeBound Hp Ctime → (∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-        Perelman.AdmissiblePinchingFunction phi → W4Output Hp κ Ctime Cgrad phi) →
+        Perelman.AdmissiblePinchingFunction phi → scalarBoundAtDistance Hp κ Ctime Cgrad phi) →
       (∀ N : ℕ, capWindowJets Hp N) → MicroWholeBallK Hp K) :
     L.hasEventualDerivativeBounds := by
   obtain ⟨b, T, A, hb, hphys⟩ :=

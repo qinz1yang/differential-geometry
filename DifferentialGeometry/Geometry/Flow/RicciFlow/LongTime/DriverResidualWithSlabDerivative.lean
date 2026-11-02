@@ -19,7 +19,7 @@ universe u
 
 namespace ObservedHistory
 
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta coarseSpatialWitnessCeiling)
 
 def driverResidualWithSlabDerivativeBound
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -59,7 +59,7 @@ theorem driver_and_depth_residual_of_driver_residual_with_slab_derivative_bound 
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (h : driverResidualWithSlabDerivativeBound F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
-    HgwResJ8H F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
+    localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
   have hCg8 : (4 : ℝ) ≤ 8 := by norm_num
   have hres := h.2 records hfine
   have hDrvJ := hDrvJ_of_drvRes_Cg (Cg := 8) hCg8 hε hεX hεN hεle hC2 hanti hder
@@ -83,8 +83,8 @@ def driverResidualWithSpatialWitnessCeilingAndSlabDerivativeBound
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale) →
     DrvResE_Cg F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
-      (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-      (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt
+      (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)) (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+      (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt
 
 theorem driver_and_depth_residual_with_spatial_witness_ceiling_of_driver_residual_with_slab_derivative_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}

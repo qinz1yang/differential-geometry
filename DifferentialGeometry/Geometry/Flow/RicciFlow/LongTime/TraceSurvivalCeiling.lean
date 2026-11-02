@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedHI
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingTracedHamiltonIvey
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarCeiling
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
@@ -139,7 +139,7 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-theorem hsurvive_of_extendAt_lateHI_ceiling
+theorem isTracedRegion_of_extendAt_lateHamiltonIvey_ceiling
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {Cball Qb : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -213,7 +213,7 @@ theorem hsurvive_of_extendAt_lateHI_ceiling
   subst hHs
   obtain rfl := eq_of_heq hts'
   obtain ⟨K₀, hK₀, hev⟩ :=
-    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_lateHI hphi recordsF hHI
+    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_lateHamiltonIvey hphi recordsF hHI
       hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hqR hnot hT₀
       (A := A) (T := T) (Q := Qb) hA hT hQ1
   refine ⟨K₀, hK₀, ?_⟩
@@ -232,7 +232,7 @@ theorem hsurvive_of_extendAt_lateHI_ceiling
         ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)).2.2⟩
   exact hn (ys n) (hys n) uu rfl (hcn uu rfl)
 
-theorem hsurvive_of_extendAt_lateHI_sameSlabCeiling
+theorem isTracedRegion_of_extendAt_lateHamiltonIvey_sameSlabCeiling
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball Qb : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -324,7 +324,7 @@ theorem hsurvive_of_extendAt_lateHI_sameSlabCeiling
           (A / Real.sqrt (R n)),
         metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) z ≤ Cball * R n) →
       (Hs n).isTracedRegion (ts n) (ys n) (A / Real.sqrt (R n)) (T / R n) (K * R n) :=
-  hsurvive_of_extendAt_lateHI_ceiling hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale
+  isTracedRegion_of_extendAt_lateHamiltonIvey_ceiling hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale
     hbirthA hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
     ((le_max_right _ _).trans hQb)
     (ObservedHistory.hscal_of_sameSlab_ceiling Hs Tn aSeed ts haT hsT has pT seedTrace ys R L

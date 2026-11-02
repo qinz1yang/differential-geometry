@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitnessBCF2KApplications
+import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementWitnessApplications
 import DifferentialGeometry.Analysis.Calculus.LocalComparison
 
 set_option autoImplicit false
@@ -91,8 +91,8 @@ theorem EdgeFamilyOn.cutoff_eq_one_of_le
       exact (abs_le.mp hη).2
   rw [hh, hcp, mul_one]
 
-theorem LocalPacketsOnB.replacement_of_comparison
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem LocalChartFamilyWithEdgeFamilyOn.replacement_of_comparison
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     {i : X} {q q' : X} (hq'i : dist q' i < 41 / 10 * Δ * ρ i)
@@ -113,8 +113,8 @@ theorem LocalPacketsOnB.replacement_of_comparison
       (lt_of_lt_of_le zero_lt_one hΔ) hj hx hη ht)
     hq'i hqq' hη' ht' htq hR hq'j
 
-theorem LocalPacketsOnB.strict_marker
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem LocalChartFamilyWithEdgeFamilyOn.strict_marker
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {Y : Type} (E : X → Y) (π₂ : Y → Y) (u v : X → Y → ℝ) {c₃ : ℝ}
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) (hc₃ : c₃ ≤ Δ / 2)
     (hERR : ∀ j ∈ F.edgeB.centres, ∀ x, |u j (π₂ (E x)) -
@@ -147,7 +147,7 @@ section Carrier
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem LocalPacketsOnBFRZ.strict_replacement_of_comparison (W : CompactCarrier.{0})
+theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement_of_comparison (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
@@ -165,7 +165,7 @@ theorem LocalPacketsOnBFRZ.strict_replacement_of_comparison (W : CompactCarrier.
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3) :
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]
-      (F : LocalPacketsOnBFRZ (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+      (F : BoundaryLocalChartFamilyWithZeroSublevelTypes (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
         (fun x => ρ x) (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
         {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
@@ -214,12 +214,12 @@ theorem LocalPacketsOnBFRZ.strict_replacement_of_comparison (W : CompactCarrier.
     rw [he]
     linarith only [h, hq'a, haj, hρa]
   obtain ⟨hR, hR2⟩ := replacement_constants hΔ
-  obtain ⟨hζq', hq'D, hrep⟩ := F.toLocalPacketsOnB.replacement_of_comparison
+  obtain ⟨hζq', hq'D, hrep⟩ := F.toLocalChartFamilyWithEdgeFamilyOn.replacement_of_comparison
     (le_trans (by norm_num : (1 : ℝ) ≤ 2) hΔ) hΛ hlam hσc hq'i hqq' hcoord htq' htq hR hj hq'j
   refine ⟨j, hj, q', hζq', hq'D, fun a' θ c ha' hθ hEC => ?_⟩
   obtain ⟨hqj, hηj, hζj⟩ := hrep a' θ c ha' hθ hEC
   have hη2 : |F.edgeB.coord j q| < 2 * Δ := lt_trans hηj hR2
-  obtain ⟨hv, hu⟩ := F.toLocalPacketsOnB.strict_marker E π₂ u v hΔ0 hΛ hlam hc₃
+  obtain ⟨hv, hu⟩ := F.toLocalChartFamilyWithEdgeFamilyOn.strict_marker E π₂ u v hΔ0 hΛ hlam hc₃
     hERR hFM hj hqj hη2 hζj htq
   exact ⟨hη2, hζj, hv, hu⟩
 

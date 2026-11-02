@@ -382,7 +382,7 @@ theorem hDrvJ_of_drvRes_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
     intro Aseed hAs
     obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (by linarith only [hAs])
     exact ⟨κ, hκ, Tf, DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup⟩
-  have hanc := hanchor0_hPN_frame_RU_Cg (by linarith only [hCg]) hεle hC2 hanti hder
+  have hanc := eventually_metricScalarAt_le_mul_on_ball_of_fineCanonicalWindows (by linarith only [hCg]) hεle hC2 hanti hder
     T₀ hsupA hphi hθ₀ records hfine hA ind
     Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hgood hwin hwin' hRρ hball hdistσ hpinchK0' j hjt htj (hsepρ j hjt htj)

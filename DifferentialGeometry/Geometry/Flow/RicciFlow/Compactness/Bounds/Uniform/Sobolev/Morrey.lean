@@ -37,7 +37,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-def morreyRSC (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (r s : ℕ) : ℝ :=
+def morreySobolevConstant (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (r s : ℕ) : ℝ :=
   let L₁ := max (revJetOneC (E := E) Λ) Λ
   let L₂ := revJetTwoC (E := E) Λ
   morreyUniformConst Λ
@@ -46,16 +46,16 @@ def morreyRSC (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (r s : ℕ) : ℝ 
     (Module.finrank ℝ E) (r + s)
 
 omit [BoundarylessManifold I M] in
-lemma morreyRSC_nonneg (gBase : SmoothRiemannianMetric I M) {Λ : ℝ}
+lemma morreySobolevConstant_nonneg (gBase : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ : 1 ≤ Λ) (r s : ℕ) :
-    0 ≤ morreyRSC (I := I) (M := M) gBase Λ r s := by
+    0 ≤ morreySobolevConstant (I := I) (M := M) gBase Λ r s := by
   have hΛ0 : (0 : ℝ) ≤ Λ := le_trans zero_le_one hΛ
   have hL₁ : 0 ≤ max (revJetOneC (E := E) Λ) Λ :=
     hΛ0.trans (le_max_right _ _)
   have hL₂ : 0 ≤ revJetTwoC (E := E) Λ := by
     dsimp [revJetTwoC]
     exact le_max_left _ _
-  unfold morreyRSC
+  unfold morreySobolevConstant
   exact morreyUniformConst_nonneg hΛ0
     (baseMorreyConst_nonneg (I := I) (M := M) gBase 0 (r + s))
     (kjetConst_nonneg hΛ0 hL₁ hL₂ (Module.finrank ℝ E) (r + s))
@@ -75,8 +75,8 @@ theorem morreyRS_uniform
               (S.toSection x) ≤
             C ^ 2 * ∑ j ∈ Finset.range 3,
               ‖iteratedCovGrad (I := I) g r s j S‖ ^ 2 := by
-  refine ⟨morreyRSC (I := I) (M := M) gBase Λ r s,
-    morreyRSC_nonneg (I := I) (M := M) gBase hΛ r s, ?_⟩
+  refine ⟨morreySobolevConstant (I := I) (M := M) gBase Λ r s,
+    morreySobolevConstant_nonneg (I := I) (M := M) gBase hΛ r s, ?_⟩
   intro g hEq hjet1 hjet2 S x
   let L₁ := max (revJetOneC (E := E) Λ) Λ
   let L₂ := revJetTwoC (E := E) Λ
@@ -89,24 +89,24 @@ theorem morreyRS_uniform
   have hcov3 :
       riemannianFiberNormSq (I := I) (M := M) g 0 (r + s) x
           ((lowerCc (I := I) (M := M) g r s S).toSection x) ≤
-        morreyRSC (I := I) (M := M) gBase Λ r s ^ 2 *
+        morreySobolevConstant (I := I) (M := M) gBase Λ r s ^ 2 *
           ∑ j ∈ Finset.range 3,
             ‖iteratedCovGrad (I := I) g 0 (r + s) j
               (lowerCc (I := I) (M := M) g r s S)‖ ^ 2 := by
-    simpa only [morreyRSC, L₁, L₂, hwin] using hcov
+    simpa only [morreySobolevConstant, L₁, L₂, hwin] using hcov
   calc
     riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g 0 (r + s) x
           ((lowerCc (I := I) (M := M) g r s S).toSection x) :=
       (lowerCc_riemannianFiberNormSq (I := I) (M := M) g r s S x).symm
-    _ ≤ morreyRSC (I := I) (M := M) gBase Λ r s ^ 2 *
+    _ ≤ morreySobolevConstant (I := I) (M := M) gBase Λ r s ^ 2 *
         ∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g 0 (r + s) j
             (lowerCc (I := I) (M := M) g r s S)‖ ^ 2 := hcov3
-    _ = morreyRSC (I := I) (M := M) gBase Λ r s ^ 2 *
+    _ = morreySobolevConstant (I := I) (M := M) gBase Λ r s ^ 2 *
         ∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g r s j S‖ ^ 2 := by
-      apply congrArg (fun z : ℝ => morreyRSC (I := I) (M := M) gBase Λ r s ^ 2 * z)
+      apply congrArg (fun z : ℝ => morreySobolevConstant (I := I) (M := M) gBase Λ r s ^ 2 * z)
       refine Finset.sum_congr rfl (fun j hj => ?_)
       have hj2 : j ≤ 2 := by
         have hj3 := Finset.mem_range.mp hj

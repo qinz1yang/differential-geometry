@@ -24,11 +24,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 private local instance asymptoticCylinderSourceC1
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) : IsManifold I3 1 F.M :=
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private local instance asymptoticCylinderLimitC1
-    (L : PointedRiemannianManifold.{u, 0, 0} (I := I3)) : IsManifold I3 1 L.M :=
+    (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) : IsManifold ThreeSpaceModel 1 L.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private local instance asymptoticCylinderBufferSigma (epsilon : ℝ) :
@@ -37,19 +37,19 @@ private local instance asymptoticCylinderBufferSigma (epsilon : ℝ) :
     (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
 
 theorem backwardCylinderLimit_eventually_strongNeckWitness
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := I3)} {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := I3) (backwardSliceSequence F tau htau q) L phi)
-    (C : MetricConvergenceData (I := I3) Phi)
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)} {phi : ℕ → ℕ}
+    (Phi : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) (backwardSliceSequence F tau htau q) L phi)
+    (C : MetricConvergenceData (I := ThreeSpaceModel) Phi)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
     (hscalar : metricScalarAt L.metric L.basepoint = 1)
-    (h : ℝ → SmoothRiemannianMetric I3 L.M)
+    (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.M)
     (hconvergence : ∀ K : Set L.M, IsCompact K → ∀ order : ℕ, ∀ eta : ℝ, 0 < eta →
       ∀ᶠ i in atTop, Nonempty (MetricComparisonOn h
         (backwardScaledMetric F.S (tau (phi i)) (htau (phi i))) (Phi.map i) K
         (Icc (1 : ℝ) 3) order eta))
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ L.M)
+    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (yStar : SpatialNeckSphere) (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ theta : ℝ, ∀ htheta : theta ∈ Icc (1 : ℝ) 3,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (h theta) e =
@@ -86,18 +86,18 @@ theorem backwardCylinderLimit_eventually_strongNeckWitness
     (fun x => ⟨x, hUbuffer x.property, rfl⟩) hlocalMetric⟩
 
 theorem asymptoticCylinder_eventually_isStrongNeckCenter
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := I3)} {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := I3) (backwardSliceSequence F tau htau q) L phi)
-    (C : MetricConvergenceData (I := I3) Phi)
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)} {phi : ℕ → ℕ}
+    (Phi : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) (backwardSliceSequence F tau htau q) L phi)
+    (C : MetricConvergenceData (I := ThreeSpaceModel) Phi)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
-    (h : ℝ → SmoothRiemannianMetric I3 L.M) (htimeOne : h 1 = L.metric)
+    (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.M) (htimeOne : h 1 = L.metric)
     (hconvergence : ∀ K : Set L.M, IsCompact K → ∀ order : ℕ, ∀ eta : ℝ, 0 < eta →
       ∀ᶠ i in atTop, Nonempty (MetricComparisonOn h
         (backwardScaledMetric F.S (tau (phi i)) (htau (phi i))) (Phi.map i) K
         (Icc (1 : ℝ) 3) order eta))
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ L.M)
+    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (yStar : SpatialNeckSphere) (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ theta : ℝ, ∀ htheta : theta ∈ Icc (1 : ℝ) 3,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (h theta) e =
@@ -119,18 +119,18 @@ theorem asymptoticCylinder_eventually_isStrongNeckCenter
   exact ⟨hi.choose⟩
 
 theorem cylindricalAsymptoticLimit_eventually_strongNecks
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := I3)} {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := I3) (backwardSliceSequence F tau htau q) L phi)
-    (C : MetricConvergenceData (I := I3) Phi)
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)} {phi : ℕ → ℕ}
+    (Phi : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) (backwardSliceSequence F tau htau q) L phi)
+    (C : MetricConvergenceData (I := ThreeSpaceModel) Phi)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
-    (h : ℝ → SmoothRiemannianMetric I3 L.M) (htimeOne : h 1 = L.metric)
+    (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.M) (htimeOne : h 1 = L.metric)
     (hconvergence : ∀ K : Set L.M, IsCompact K → ∀ order : ℕ, ∀ eta : ℝ, 0 < eta →
       ∀ᶠ i in atTop, Nonempty (MetricComparisonOn h
         (backwardScaledMetric F.S (tau (phi i)) (htau (phi i))) (Phi.map i) K
         (Icc (1 : ℝ) 3) order eta))
-    (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ L.M)
+    (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (hmetric : ∀ theta : ℝ, ∀ htheta : theta ∈ Icc (1 : ℝ) 3,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (h theta) d =
         scalarOneShrinkingCylinderMetric (1 - theta)
@@ -144,9 +144,9 @@ theorem cylindricalAsymptoticLimit_eventually_strongNecks
     rw [zero_add]
     exact d.apply_symm_apply L.basepoint
   have hd (y : SpatialNeckSphere) (z : ℝ) (v : TangentSpace (𝓡 2) y) (a : ℝ) :
-      mfderiv SpatialNeckCylinderModel I3 e (y, z) (v, a) =
-        mfderiv SpatialNeckCylinderModel I3 d (y, z + pStar.2) (v, a) := by
-    change mfderiv SpatialNeckCylinderModel I3
+      mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (y, z) (v, a) =
+        mfderiv SpatialNeckCylinderModel ThreeSpaceModel d (y, z + pStar.2) (v, a) := by
+    change mfderiv SpatialNeckCylinderModel ThreeSpaceModel
       ((d : SpatialNeckCylinder → L.M) ∘ cylinderLineTranslation pStar.2) (y, z) (v, a) = _
     have hcomp := mfderiv_comp_apply (y, z)
       (d.mdifferentiable (by decide) (cylinderLineTranslation pStar.2 (y, z)))
@@ -173,7 +173,7 @@ theorem cylindricalAsymptoticLimit_eventually_strongNecks
     have hmodel_e := scalarOneShrinkingCylinderMetric_inner
       (1 - theta) htime y z v w a b
     have hderivs := congrArg₂
-      (fun V W : TangentSpace I3 (d (y, z + pStar.2)) =>
+      (fun V W : TangentSpace ThreeSpaceModel (d (y, z + pStar.2)) =>
         (h theta).inner (d (y, z + pStar.2)) V W)
       (hd y z v a) (hd y z w b)
     exact hpull_e.trans (hderivs.trans (hform.trans hmodel_e.symm))

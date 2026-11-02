@@ -23,17 +23,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {X : FlowSequence.{u}} {depthBound : ℝ}
 
 def mappedMetricQuadratic (L : StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
-    (x : L.space.M) (v : TangentSpace I3 x) (i : ℕ) (t : ℝ) : ℝ :=
+    (x : L.space.M) (v : TangentSpace ThreeSpaceModel x) (i : ℕ) (t : ℝ) : ℝ :=
   ((X.term (L.subseq (k i))).S.base.metric t).inner
     (L.maps.partialDiffeomorph (k i) x)
-    (mfderiv I3 I3 (L.maps.partialDiffeomorph (k i)) x v)
-    (mfderiv I3 I3 (L.maps.partialDiffeomorph (k i)) x v)
+    (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
+    (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
 
 private theorem mappedMetricQuadratic_continuousOn
     (L : StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
     {delta a b : ℝ} (hle : delta ≤ depthBound)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
-    (x : L.space.M) (v : TangentSpace I3 x) (i : ℕ) :
+    (x : L.space.M) (v : TangentSpace ThreeSpaceModel x) (i : ℕ) :
     ContinuousOn (mappedMetricQuadratic L k x v i) (Set.Icc a b) := by
   exact ((X.term (L.subseq (k i))).isSolution.smoothMetric.coeff_cont _ _ _).mono
     (hsub.trans (L.window_subset_carrier hle _))
@@ -48,10 +48,10 @@ theorem symmetric_bilinear_polarization {V : Type*}
 private theorem slabComparison_quadratic_bound
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
-    (x : L.space.M) (v : TangentSpace I3 x) :
+    (x : L.space.M) (v : TangentSpace ThreeSpaceModel x) :
     ∃ C : ℝ, 0 < C ∧ ∀ t ∈ Set.Icc a b, (g t).inner x v v ≤ C := by
   obtain ⟨i, ⟨P⟩⟩ :=
     (hcomp {x} isCompact_singleton a b hab hsub 0 (1 / 2) (by norm_num)).exists
@@ -70,10 +70,10 @@ private theorem slabComparison_quadratic_bound
 theorem slabComparison_metricQuadratic_tendstoUniformlyOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
-    (x : L.space.M) (v : TangentSpace I3 x) :
+    (x : L.space.M) (v : TangentSpace ThreeSpaceModel x) :
     TendstoUniformlyOn (mappedMetricQuadratic L k x v)
       (fun t => (g t).inner x v v) atTop (Set.Icc a b) := by
   obtain ⟨C, hCpos, hC⟩ := slabComparison_quadratic_bound L hle hcomp hab hsub x v
@@ -97,24 +97,24 @@ theorem slabComparison_metricQuadratic_tendstoUniformlyOn
 theorem slabComparison_metricCoeff_tendsto
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
-    (x : L.space.M) (v w : TangentSpace I3 x) {t : ℝ} (ht : t ∈ Set.Icc a b) :
+    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) {t : ℝ} (ht : t ∈ Set.Icc a b) :
     Tendsto (fun i => ((X.term (L.subseq (k i))).S.base.metric t).inner
       (L.maps.partialDiffeomorph (k i) x)
-      (mfderiv I3 I3 (L.maps.partialDiffeomorph (k i)) x v)
-      (mfderiv I3 I3 (L.maps.partialDiffeomorph (k i)) x w))
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w))
       atTop (𝓝 ((g t).inner x v w)) := by
-  have hquad (u : TangentSpace I3 x) :=
+  have hquad (u : TangentSpace ThreeSpaceModel x) :=
     (slabComparison_metricQuadratic_tendstoUniformlyOn L hle hcomp hab hsub x u).tendsto_at ht
   have hpolar (i : ℕ) : ((X.term (L.subseq (k i))).S.base.metric t).inner
       (L.maps.partialDiffeomorph (k i) x)
-      (mfderiv I3 I3 (L.maps.partialDiffeomorph (k i)) x v)
-      (mfderiv I3 I3 (L.maps.partialDiffeomorph (k i)) x w) =
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w) =
         (mappedMetricQuadratic L k x (v + w) i t - mappedMetricQuadratic L k x v i t -
           mappedMetricQuadratic L k x w i t) / 2 := by
-    let F := mfderiv I3 I3 (L.maps.partialDiffeomorph (k i)) x
+    let F := mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x
     let B := ((X.term (L.subseq (k i))).S.base.metric t).inner
       (L.maps.partialDiffeomorph (k i) x)
     change B (F v) (F w) = (B (F (v + w)) (F (v + w)) - B (F v) (F v) -
@@ -131,12 +131,12 @@ theorem slabComparison_metricCoeff_tendsto
 theorem slabComparison_metricCoeff_continuousOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
-    (x : L.space.M) (v w : TangentSpace I3 x) :
+    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) :
     ContinuousOn (fun t => (g t).inner x v w) (Set.Icc a b) := by
-  have hquad (u : TangentSpace I3 x) :
+  have hquad (u : TangentSpace ThreeSpaceModel x) :
       ContinuousOn (fun t => (g t).inner x u u) (Set.Icc a b) :=
     (slabComparison_metricQuadratic_tendstoUniformlyOn L hle hcomp hab hsub x u).continuousOn
       (Filter.Eventually.of_forall (mappedMetricQuadratic_continuousOn L k hle hsub x u)).frequently
@@ -145,9 +145,9 @@ theorem slabComparison_metricCoeff_continuousOn
 
 theorem IsSlabLimit.metricCoeff_continuousOn
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
-    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hlim : IsSlabLimit L delta hd g)
-    (x : L.space.M) (v w : TangentSpace I3 x) :
+    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) :
     ContinuousOn (fun t => (g t).inner x v w) (Set.Icc (-delta) 0) := by
   obtain ⟨_, k, hk, hconv⟩ := hlim
   have hcomp : SlabComparison L delta k g := by

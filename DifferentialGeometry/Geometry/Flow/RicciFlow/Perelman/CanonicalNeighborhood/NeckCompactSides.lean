@@ -20,8 +20,8 @@ open DifferentialGeometry.Topology.SphereSeparation (AxialInterval axialZero)
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {x : M}
 
 def StrongNeck.bicollar (nk : StrongNeck S eps x t) :
@@ -29,17 +29,17 @@ def StrongNeck.bicollar (nk : StrongNeck S eps x t) :
   fun z => nk.map (z.1, (z.2 : ℝ))
 
 theorem StrongNeck.bicollar_isSmoothEmbedding (nk : StrongNeck S eps x t) :
-    Manifold.IsSmoothEmbedding IC I3 ∞ nk.bicollar := by
-  let inc : PartialDiffeomorph IC IC (SphereTwo × AxialInterval eps⁻¹) Cylinder ∞ :=
+    Manifold.IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ nk.bicollar := by
+  let inc : PartialDiffeomorph CylinderModel CylinderModel (SphereTwo × AxialInterval eps⁻¹) Cylinder ∞ :=
     DifferentialGeometry.Topology.PartialDiffeomorph.prod
-      (Diffeomorph.refl I2 SphereTwo ∞).toPartialDiffeomorph
+      (Diffeomorph.refl SphereModel SphereTwo ∞).toPartialDiffeomorph
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
         (I := 𝓘(ℝ, ℝ)) (AxialInterval eps⁻¹)
         ⟨axialZero (inv_pos.mpr nk.eps_pos)⟩)
   have hsource (z : SphereTwo × AxialInterval eps⁻¹) :
       (z.1, (z.2 : ℝ)) ∈ nk.map.source :=
     nk.domain ⟨Set.mem_univ _, z.2.property⟩
-  have hlocal : IsLocalDiffeomorph IC I3 ∞ nk.bicollar := by
+  have hlocal : IsLocalDiffeomorph CylinderModel ThreeSpaceModel ∞ nk.bicollar := by
     intro z
     refine ⟨inc.trans nk.map, ?_, ?_⟩
     · change (True ∧ True) ∧ (z.1, (z.2 : ℝ)) ∈ nk.map.source
@@ -79,14 +79,14 @@ open DifferentialGeometry.Topology.SphereSeparation
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {x : M}
 
 namespace StrongNeck
 
 def bicollarSides (nk : StrongNeck S eps x t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞)
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞)
     (c : AxialInterval eps⁻¹) : SphereSides (sliceImage nk.bicollar c) :=
   bicollarSliceSidesOpenThreeSpace nk.bicollar nk.bicollar_isSmoothEmbedding ψ c
 
@@ -118,7 +118,7 @@ theorem axialReflection_bicollar_zero_slice (nk : StrongNeck S eps x t) :
     simpa only [← hpzero] using hzero p.1
 
 theorem axialReflection_bicollar_zero_sides (nk : StrongNeck S eps x t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞) :
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) :
     (nk.axialReflection.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide =
         (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide ∧
       (nk.axialReflection.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).endSide =
@@ -157,7 +157,7 @@ theorem axialReflection_bicollar_upper_half (nk : StrongNeck S eps x t) :
   rfl
 
 theorem exists_axially_oriented (nk : StrongNeck S eps x t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞) :
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) :
     ∃ neck : StrongNeck S eps x t,
       (neck = nk ∨ neck = nk.axialReflection) ∧
         IsAxiallyOriented neck.bicollar (neck.bicollarSides ψ) := by
@@ -193,7 +193,7 @@ theorem bicollar_closed_slab (nk : StrongNeck S eps x t)
     exact ⟨(p.1, c), ⟨mem_univ _, hp.2⟩, rfl⟩
 
 theorem exists_oriented_slab_decomposition (nk : StrongNeck S eps x t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞) :
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) :
     ∃ neck : StrongNeck S eps x t,
       (neck = nk ∨ neck = nk.axialReflection) ∧
         ∀ a b : AxialInterval eps⁻¹, a < b →

@@ -397,7 +397,7 @@ theorem scalar_galerkin_bound
   have htauG : 0 < tauG := by simpa only [tauG] using hG.pos
   obtain ⟨tauC, htauC, _htauC_one, Cmid, hCmid, hcrit⟩ :=
     scalar_crit_tame (I := I) (M := M) S hS T
-  have hcore := eventually_lapDiffA20_apply_scalarH2Core (I := I) (M := M) S.family.metric hS.smoothMetric T
+  have hcore := eventually_lapDiff_apply_scalarH2Core (I := I) (M := M) S.family.metric hS.smoothMetric T
   obtain ⟨delta, hdelta, hball⟩ := Metric.mem_nhds_iff.mp hcore
   let tau : Real := min (min tauG tauC) (delta / 2)
   have htau : 0 < tau := by

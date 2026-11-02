@@ -18,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem boundary_graph_threshold_of_sequence_binding_of_consumer (K : ℕ) (A : ℝ → ℝ)
+theorem boundary_graph_threshold_of_sequence_binding_of_certificate (K : ℕ) (A : ℝ → ℝ)
     {δStar : ℝ} (hδ : 0 < δStar)
     (hseq : ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
@@ -49,7 +49,7 @@ theorem boundary_graph_threshold_of_sequence_binding_of_consumer (K : ℕ) (A : 
   obtain ⟨E, ⟨Dc⟩, -⟩ := hN N le_rfl
   have := hW N
   exact (hdata N).2.2
-    (exists_boundary_presentation_of_certificate_of_consumer consumer (W N) (B N) Dc)
+    (exists_boundary_presentation_of_certificate consumer (W N) (B N) Dc)
 
 theorem boundary_graph_threshold_of_sequence_binding_rimProduct (K : ℕ) (A : ℝ → ℝ)
     {δStar : ℝ} (hδ : 0 < δStar)
@@ -82,7 +82,7 @@ theorem boundary_graph_threshold_of_sequence_binding_rimProduct (K : ℕ) (A : �
   obtain ⟨E, ⟨Dc, hDc⟩, -⟩ := hN N le_rfl
   have := hW N
   exact (hdata N).2.2
-    (exists_boundary_presentation_of_rimProduct_of_consumer consumer (W N) (B N) Dc hDc)
+    (exists_boundary_presentation_of_rimProduct_of_certificatePresentation consumer (W N) (B N) Dc hDc)
 
 theorem closed_graph_threshold_of_sequence_binding_rimProduct (K : ℕ) (A : ℝ → ℝ)
     (hseq : ∀ (W : ℕ → CompactCarrier.{u}) [∀ m, ConnectedSpace (W m).Carrier]

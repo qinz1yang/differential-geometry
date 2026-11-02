@@ -58,7 +58,7 @@ private theorem normalizedNeck_map_mfderiv_eq
     (hmap : ∀ z : neckBuffer δ, (N.chart z).1 = nk.map z.1)
     (z : neckBuffer δ) (v : TangentSpace NeckCylinderModel z) :
     mfderiv NeckCylinderModel ThreeModel N.chart z v =
-      mfderiv IC I3 nk.map z.1 v := by
+      mfderiv CylinderModel ThreeSpaceModel nk.map z.1 v := by
   have hsource : z.1 ∈ nk.map.source := nk.domain
     ⟨mem_univ _, by have := z.2.1; linarith, z.2.2.trans_le hfit⟩
   have heq : (fun y : neckBuffer δ => (N.chart y).1) =
@@ -67,7 +67,7 @@ private theorem normalizedNeck_map_mfderiv_eq
     mfderiv NeckCylinderModel ThreeModel f z v) heq
   rw [DifferentialGeometry.mfderiv_subtypeVal_comp] at hd
   have hcomp := mfderiv_comp_apply z (nk.map.mdifferentiableAt (by simp) hsource)
-    (DifferentialGeometry.hasMFDerivAt_subtype_val (I := IC) (neckBuffer δ) z).mdifferentiableAt v
+    (DifferentialGeometry.hasMFDerivAt_subtype_val (I := CylinderModel) (neckBuffer δ) z).mdifferentiableAt v
   rw [DifferentialGeometry.mfderiv_subtype_val_apply] at hcomp
   exact hd.trans hcomp
 
@@ -114,9 +114,9 @@ theorem TerminalLimitMetric.strongNeck_comparison_timeJet_eq
     have hC := shrinkingCylinderTimeJet_hasDerivWithinAt δ b hu z w
     exact hB.sub hC
   · intro u hu
-    have h0 := nk.comparison.jet_zero u z.1 (fun i => (show TangentSpace IC z.1 from w i))
+    have h0 := nk.comparison.jet_zero u z.1 (fun i => (show TangentSpace CylinderModel z.1 from w i))
     have hp := nk.comparison.pullback_eq u z.1 hdomain
-      (fun i => (show TangentSpace IC z.1 from w i))
+      (fun i => (show TangentSpace CylinderModel z.1 from w i))
     rw [h0, hp]
     dsimp [F]
     conv_rhs =>

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrantProducer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPieces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.RegularValueSign

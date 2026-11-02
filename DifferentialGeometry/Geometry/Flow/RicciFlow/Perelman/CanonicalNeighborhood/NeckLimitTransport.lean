@@ -18,22 +18,22 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold I3 ∞ P] [T2Space P] [SigmaCompactSpace P]
+  [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
-private local instance neckLimitC1 : IsManifold I3 1 P :=
+private local instance neckLimitC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem StrongNeck.eventually_transport_of_comparisons
-    {Sm : SolutionOn (I := I3) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
+    {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
     {alpha : ℝ} {p : P} (nk : StrongNeck Sm (neckModelTolerance alpha) p 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (U : TopologicalSpace.Opens P) (hUcompact : IsCompact (closure (U : Set P)))
     {K : Set P} (hK : IsCompact K) (hKU : K ⊆ U)
     (houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map y ∈ K)
     {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-    [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-    {D : ℕ → RealTimeInterval} (S : ∀ i, SolutionOn (I := I3) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (F : ∀ i, PartialDiffeomorph I3 I3 P (M i) ∞)
+    [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+    {D : ℕ → RealTimeInterval} (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i))
+    (hS : ∀ i, IsSolutionOn (S i)) (F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P (M i) ∞)
     (hsource : ∀ᶠ i in atTop, (U : Set P) ⊆ (F i).source)
     (htimes : ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       Icc (-A) 0 ⊆ (D i).carrier ∧ Ioo (-A) 0 ⊆ (D i).regular)

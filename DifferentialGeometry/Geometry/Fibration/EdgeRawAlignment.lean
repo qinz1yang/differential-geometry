@@ -80,10 +80,10 @@ theorem exists_sign_raw_alignment_real {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ
     nlinarith
   let ψ' := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ × B)) (WithLp 2 (E1 × B))
     (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), b)) ε₂ ψ
-    (realProdIso B) (WithLp.toLp 2 ((0 : E1), b)) (realProdIso_SGP_zero b)
+    (realProdIso B) (WithLp.toLp 2 ((0 : E1), b)) (realProdIso_zero b)
   let φ₀ := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ × A)) (WithLp 2 (E1 × A))
     (m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ j (WithLp.toLp 2 ((0 : ℝ), a)) ε₁ φ
-    (realProdIso A) (WithLp.toLp 2 ((0 : E1), a)) (realProdIso_SGP_zero a)
+    (realProdIso A) (WithLp.toLp 2 ((0 : E1), a)) (realProdIso_zero a)
   have hmetq : m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj) =
       (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio m hri hrj).symm

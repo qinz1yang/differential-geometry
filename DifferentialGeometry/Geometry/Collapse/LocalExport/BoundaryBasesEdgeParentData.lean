@@ -56,13 +56,13 @@ theorem edge_height_high5_numbers {Δ r F A s c₀ c₂ z : ℝ} (hΔ : 1 ≤ Δ
   have h6 : 67 / 100 * (8 * Δ * r) ≤ z * F := mul_le_mul hz hF.le (by positivity) (by linarith)
   nlinarith
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem edge_height_loc5 (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
@@ -116,18 +116,18 @@ theorem edge_height_loc5 (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     have hζ' : S.edgeCutoffW j q.val = S.family.edgeB.cutoff j.1 q :=
       S.edgeCutoffW_val j q
     have hsum : S.family.edgeB.cutoff j.1 q ≤ S.family.edgeBSum q := by
-      unfold LocalPacketsOnB.edgeBSum
+      unfold LocalChartFamilyWithEdgeFamilyOn.edgeBSum
       exact Finset.single_le_sum
         (f := fun i : S.family.edgeB.finite_centres.toFinset => S.family.edgeB.cutoff i.1 q)
         (fun i _ => (S.family.edgeB.cutoff_mem_Icc hΔ i.1 q).1) (Finset.mem_univ j)
     have hramp := edgeSumRamp_ge (by linarith only [hζ, hζ', hsum] :
       3 / 4 ≤ S.family.edgeBSum q)
     have hz67 : 67 / 100 ≤ S.family.edgeBMarker q := by
-      unfold LocalPacketsOnB.edgeBMarker
+      unfold LocalChartFamilyWithEdgeFamilyOn.edgeBMarker
       rw [hH]
-      have hH' : 897 / 1000 ≤ 1 - cfsRamp lc87EdgeTransition 8 9
+      have hH' : 897 / 1000 ≤ 1 - cfsRamp edgeTransition 8 9
           (S.family.edgeBHeight q / Δ) := by
-        change 897 / 1000 ≤ 1 - cfsRamp lc87EdgeTransition 8 9
+        change 897 / 1000 ≤ 1 - cfsRamp edgeTransition 8 9
           (S.edgeHeightRaw q / Δ)
         linarith only [hζ, hid]
       have := mul_le_mul hH' hramp (by norm_num) (by linarith only [hH'])
@@ -175,7 +175,7 @@ theorem edge_loc5 (j : S.EdgeIdx) {p : W.Carrier}
       S.rho j.1 * S.edgeCutoffW j q.val :=
     (S.edgeBlock_boundaryOriginalMap j q.val).2
   have hv1 : ‖(S.edgeMarker j :
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   obtain ⟨hζ97, ha⟩ := loc_of_piece hR hΔ1 (S.norm_edgeKappa_le j) hv1 herr hzv hzk hy
   have hη8 : |S.edgeEta j.1 q| < 8 * Δ := by linarith only [ha, hΔ]
@@ -222,6 +222,6 @@ theorem later_isEmbedding_two :
       C.toChain.later 2 x) :=
   IsEmbedding.subtypeVal
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

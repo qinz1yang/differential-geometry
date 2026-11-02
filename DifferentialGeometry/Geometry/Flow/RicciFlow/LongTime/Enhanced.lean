@@ -18,17 +18,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def A12EnhancedConclusion (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def enhancedSurgeryExistence (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
     AntitoneOn δ (Ici 0) ∧
     (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
     hasEnhancedAdmissibility F δ
 
-def A12EnhancedStatement.{v} : Prop :=
-  ∀ (P : OrientedThreeStage.{v}) (g : P.Metric), A12EnhancedConclusion P g
+def enhancedSurgeryExistenceStatement.{v} : Prop :=
+  ∀ (P : OrientedThreeStage.{v}) (g : P.Metric), enhancedSurgeryExistence P g
 
 theorem exists_surgery_with_decaying_accuracy_of_enhanced {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (h : A12EnhancedConclusion P g) :
+    {g : P.Metric} (h : enhancedSurgeryExistence P g) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
@@ -36,7 +36,7 @@ theorem exists_surgery_with_decaying_accuracy_of_enhanced {P : OrientedThreeStag
   let ⟨δ, F, ha, hd, hE⟩ := h
   ⟨δ, F, ha, hd, hasAnalyticAdmissibility_of_enhanced hE⟩
 
-theorem a12_of_a12Enhanced (h : A12EnhancedStatement.{u})
+theorem a12_of_a12Enhanced (h : enhancedSurgeryExistenceStatement.{u})
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
@@ -45,7 +45,7 @@ theorem a12_of_a12Enhanced (h : A12EnhancedStatement.{u})
   exists_surgery_with_decaying_accuracy_of_enhanced (h P g)
 
 theorem commonNeckAccuracy_of_enhanced {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (h : A12EnhancedConclusion P g) :
+    (h : enhancedSurgeryExistence P g) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧ hasCommonNeckAccuracy F δ := by
   obtain ⟨δ, F, -, hdec, ⟨E⟩⟩ := h
@@ -68,15 +68,15 @@ theorem EnhancedSurgeryProfile.hrc (E : EnhancedSurgeryProfile F δ)
 theorem a13ProfileBinders_of_enhanced (h : hasEnhancedAdmissibility F δ) :
     hasAnalyticAdmissibility F δ ∧
       ∃ Hp : AnalyticSurgeryProfile F δ, linkedWindows Hp ∧
-        ∃ Ctime : ℝ≥0, P2_C11E Hp Ctime ∧ P3_C11E Hp ∧ P4_C11E Hp ∧ P6_C11E Hp := by
+        ∃ Ctime : ℝ≥0, profileTimeDerivativeSupply Hp Ctime ∧ profileCollarWindowSupply Hp ∧ profileConeEpsilonSupply Hp ∧ profileLargerBallCanonicalLateSupply Hp := by
   obtain ⟨E⟩ := h
   exact ⟨⟨E.toAnalyticSurgeryProfile⟩, E.toAnalyticSurgeryProfile, E.linked_windows, E.Ctime,
     E.time_derivative, E.collar_window, E.epsilon_cone, E.larger_ball_canonical⟩
 
-theorem ch12SupplyBinders_of_enhanced (h : hasEnhancedAdmissibility F δ)
+theorem exists_late_canonical_supplies_of_enhanced (h : hasEnhancedAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ Hp : AnalyticSurgeryProfile F δ,
-      P5Linked_C11E Hp ∧ StrongCanonicalSupply_C11E Hp ∧ CompatibleUpgradedCapRecords Hp ∧
+      profileLateLinkedRecordsSupply Hp ∧ profileStrongCanonicalSupply Hp ∧ CompatibleUpgradedCapRecords Hp ∧
       hprof Hp εProf.{u} ∧ RFCa Hp ∧
       (∀ n (i : Fin (F.tower.history n).eventCount)
         (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : ThreeBall),
@@ -93,7 +93,7 @@ theorem ch12SupplyBinders_of_enhanced (h : hasEnhancedAdmissibility F δ)
 
 end Binders
 
-def A13EnhancedStatement.{v} : Prop :=
+def enhancedFullEventualDerivativeBoundsStatement.{v} : Prop :=
   ∀ {P : OrientedThreeStage.{v}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ),
     lateDerivativeOrder ≤ K → ∀ (δ : ℝ → ℝ), hasEnhancedAdmissibilityFull F δ →
     (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) →

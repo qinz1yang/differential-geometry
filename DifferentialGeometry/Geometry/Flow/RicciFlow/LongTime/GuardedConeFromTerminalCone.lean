@@ -135,8 +135,8 @@ theorem guardedConeLeaf : GuardedConeLeaf.{u} := by
   let U' : Set ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
     {z | z ∈ U n ∧ Rtop n z ≤ 2 * (A * Q n)}
   have hgd : ∀ z ∈ U', ∀ t, t ≤ s n → s n - θ / (A * Q n) ≤ t →
-      GuardKX (Rtop n) (q n) C (s n) t z :=
-    fun z hz t hts hst => guardKX_of_ceiling C.coe_nonneg hz.2 hqM hts hst hMc
+      ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t z :=
+    fun z hz t hts hst => scalarBackwardTimeGuard_of_scalar_ceiling C.coe_nonneg hz.2 hqM hts hst hMc
   have hjs : ∀ j : Fin (H n).eventCount, (H n).time j.succ ≤ s n :=
     fun j => ((H n).time_strictMono.monotone (Fin.le_last j.succ)).trans (G n).lt.le
   have hyU' : ∀ z ∈ riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n)),
@@ -178,7 +178,7 @@ theorem guardedConeLeaf : GuardedConeLeaf.{u} := by
       intro _ _ z hz
       exact htested n t ht hts (hwn.trans hct) z hz.1 (hgd z hz t hts.le hct))
 
-theorem shortSLT_guarded_of_tc (hT4 : GuardedTCLeaf.{u}) {θ : ℝ} (hθ : 0 < θ) :
+theorem shortSLT_guarded_of_tc (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) :
     ShortSLTGuarded.{u} θ :=
   shortSLT_guarded_of_cone_tc guardedConeLeaf hT4 hθ
 

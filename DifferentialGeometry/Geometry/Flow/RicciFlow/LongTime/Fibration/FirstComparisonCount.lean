@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.ShortBufferSupplierBSTG
+import DifferentialGeometry.Geometry.Collapse.ShortBufferBounds
 import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
 import DifferentialGeometry.Geometry.Fibration.WeakEdgeDensityLocalInstances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyCollarRatioParameters
 
 set_option autoImplicit false
 
@@ -26,10 +26,10 @@ attribute [local instance] instChartedNC14D_BSTG
 attribute [local instance] instMetricCC14D_BSTG
 
 theorem exists_circle_centres_overlap_bound (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
-    (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
-    (Rq : C14StagedRequestsSTG) :
-    ∃ P : C14Pre, P.toC14Tol = t ∧ Rq.toStagedRequests.Meets P ∧
-      shortBufferStagedRequests.Δ P.toC14PreExcl ≤ P.Δ ∧
+    (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : LocalChartFamilyTolerances)
+    (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
+    ∃ P : LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧
+      shortBufferStagedRequests.Δ P.toLocalChartFamilyExclusionParameters ≤ P.Δ ∧
       ∀ (X : ℕ → Type) [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
         [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (X i)] [∀ i, CompactSpace (X i)]
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
@@ -55,7 +55,7 @@ theorem exists_circle_centres_overlap_bound (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
                 (tsupport (L.slim.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard +
               {j | j ∈ L.edge.centres ∧
                 (tsupport (L.edge.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard +
-              (zeroMeetingList L.zero x 10).ncard ≤ fc07ActiveBound) ∧
+              (zeroMeetingList L.zero x 10).ncard ≤ activeSupportBound) ∧
           ∀ k ∈ zeroMeetingList L.zero x 10, ∀ k' ∈ zeroMeetingList L.zero x 10, k = k' := by
   obtain ⟨P, hPt, hM, -, h⟩ := exists_staged_localChartFamily_of_requests K hK A hA t Rq
   refine ⟨P, hPt, hM, P.meets_short_buffer_request, ?_⟩
@@ -66,7 +66,7 @@ theorem exists_circle_centres_overlap_bound (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   filter_upwards [hev] with i hi
   obtain ⟨ρ, hρ, -, ⟨L⟩⟩ := hi
   refine ⟨ρ, hρ, L, fun x hx => ?_⟩
-  have hrow := exists_comparison_list_of_circle_centre L.toLocalChartPackets hΛ (by linarith) hμ hτ hLΛ hLmax he hT
+  have hrow := exists_comparison_list_of_circle_centre L.toLocalChartAtlas hΛ (by linarith) hμ hτ hLΛ hLmax he hT
     P.γ_pos.le hx
   exact ⟨hrow.1, hrow.2.2.2.2.1⟩
 

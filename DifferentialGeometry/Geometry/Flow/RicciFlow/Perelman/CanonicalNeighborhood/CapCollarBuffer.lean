@@ -20,8 +20,8 @@ universe u
 theorem exists_common_buffer_constant_of_cap_collar
     (A C : ℝ) (hC : 1 ≤ C) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
       (eps alpha H : ℝ) (p v : M) (t : ℝ) (K : CanonicalWitness S eps A C p t),
       eps < alpha → ∀ cap : LocalCap S eps p t K.domain.carrier,
       (∃ depth, K.alternative = CanonicalAlternative.cap cap depth) →
@@ -127,8 +127,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps A C alpha H : ℝ} {p v : M} {t : ℝ}
 
 theorem CanonicalWitness.exists_bufferedCanonical_of_cap_collar

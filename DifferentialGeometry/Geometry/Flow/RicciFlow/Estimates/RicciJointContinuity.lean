@@ -35,9 +35,9 @@ theorem continuous_ricci_inner_of_smooth_metricFamily
     have hv : (fun _ : Fin 2 => q.2.2) = vec2 q.2.2 q.2.2 := by
       funext i
       simp [vec2]
-    have h1 : quad02 (I := I) (M := M) (S.ricci q.1.1 q.2.proj) q.2.2 =
+    have h1 : tensorQuadraticForm (I := I) (M := M) (S.ricci q.1.1 q.2.proj) q.2.2 =
         S.ricciAt q.1.1 q.2.proj (vec2 q.2.2 q.2.2) := by
-      unfold quad02
+      unfold tensorQuadraticForm
       rw [hv]
       rfl
     rw [h1]

@@ -22,46 +22,46 @@ open KappaSolutions (pullbackTensor02FieldCross pullbackTensor02FieldCross_apply
 private theorem cylinder_reference_pullback_translation
     (C : CylinderReference) (a : ℝ) :
     Diffeomorph.pullbackMetricCross (C.metric 0)
-      (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)) = C.metric 0 := by
+      (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)) = C.metric 0 := by
   letI : T2Space (Sphere 2) := inferInstance
   letI : T2Space Cylinder := inferInstance
-  letI : IsManifold I2 ∞ (Sphere 2) := inferInstance
-  letI : IsManifold IC ∞ Cylinder := inferInstance
+  letI : IsManifold SphereModel ∞ (Sphere 2) := inferInstance
+  letI : IsManifold CylinderModel ∞ Cylinder := inferInstance
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [Diffeomorph.pullbackMetricCross_inner,
     cylinderAxialDiffeomorph_mfderiv, cylinderAxialDiffeomorph_mfderiv]
   have hleft := C.inner_eq 0 le_rfl
-    (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num) x)
+    (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num) x)
     (v.1, 1 * v.2) (w.1, 1 * w.2)
   have hright := C.inner_eq 0 le_rfl x v w
   exact hleft.trans (by simpa +instances only [Geometry.Metric.cylinderAxialDiffeomorph_apply, one_mul] using hright.symm)
 
 private def comparisonPrecompCylinderTranslation
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (C : CylinderReference) (g : SmoothRiemannianMetric I3 M)
-    (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (C : CylinderReference) (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     {U V : Set Cylinder} {order : ℕ} {eps : ℝ}
     (cmp : MetricComparisonOn (fun _ => C.metric 0) (fun _ => g) F U {0} order eps)
     (a : ℝ) (hV : ∀ y ∈ V,
-      cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num) y ∈ U)
+      cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num) y ∈ U)
     (hU : U ⊆ F.source) :
     MetricComparisonOn (fun _ => C.metric 0) (fun _ => g)
       (partialDiffeomorphTransMixed
-        (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph F)
+        (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph F)
       V {0} order eps := by
-  let T := cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)
+  let T := cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)
   have hback : Diffeomorph.pullbackMetricCross (C.metric 0) T = C.metric 0 :=
     cylinder_reference_pullback_translation C a
-  have hinner (y : Cylinder) (v w : TangentSpace IC y) :
-      (C.metric 0).inner (T y) (mfderiv IC IC T y v) (mfderiv IC IC T y w) =
+  have hinner (y : Cylinder) (v w : TangentSpace CylinderModel y) :
+      (C.metric 0).inner (T y) (mfderiv CylinderModel CylinderModel T y v) (mfderiv CylinderModel CylinderModel T y w) =
         (C.metric 0).inner y v w := by
     rw [← Diffeomorph.pullbackMetricCross_inner]
     exact congrArg (fun g => g.inner y v w) hback
-  have hder (y : Cylinder) (hy : y ∈ V) (v : TangentSpace IC y) :
-      mfderiv IC I3 (partialDiffeomorphTransMixed T.toPartialDiffeomorph F) y v =
-        mfderiv IC I3 F (T y) (mfderiv IC IC T y v) := by
-    change mfderiv IC I3 (F ∘ T) y v = _
+  have hder (y : Cylinder) (hy : y ∈ V) (v : TangentSpace CylinderModel y) :
+      mfderiv CylinderModel ThreeSpaceModel (partialDiffeomorphTransMixed T.toPartialDiffeomorph F) y v =
+        mfderiv CylinderModel ThreeSpaceModel F (T y) (mfderiv CylinderModel CylinderModel T y v) := by
+    change mfderiv CylinderModel ThreeSpaceModel (F ∘ T) y v = _
     exact mfderiv_comp_apply y (F.mdifferentiableAt (by simp) (hU (hV y hy)))
       (T.mdifferentiable (by simp) y) v
   refine {
@@ -81,10 +81,10 @@ private def comparisonPrecompCylinderTranslation
       hinner]
   · intro b s hs y hy v
     rw [pullbackTensor02FieldCross_apply]
-    have hh := cmp.jet_succ b s hs (T y) (hV y hy) (fun j => mfderiv IC IC T y (v j))
+    have hh := cmp.jet_succ b s hs (T y) (hV y hy) (fun j => mfderiv CylinderModel CylinderModel T y (v j))
     simpa only [pullbackTensor02FieldCross_apply] using hh
   · intro s hs y hy v
-    have hh := cmp.equivalence s hs (T y) (hV y hy) (mfderiv IC IC T y v)
+    have hh := cmp.equivalence s hs (T y) (hV y hy) (mfderiv CylinderModel CylinderModel T y v)
     simpa only [pullbackTensor02FieldCross_apply, hinner] using hh
   · intro j b hj s hs y hy
     have hh := tensor02CovDerivNormWith_pullbackTensor02FieldCross
@@ -95,20 +95,20 @@ private def comparisonPrecompCylinderTranslation
 universe u
 
 theorem SpatialNeck.exists_at_coordinate_of_scalar_close
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {p : M} {alpha beta eta a : ℝ}
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {alpha beta eta a : ℝ}
     (nk : SpatialNeck g beta p) (hsmall : alpha < 1 / 11)
     (hbudget : (1 + eta) * beta + eta * Real.sqrt 3 ≤ alpha)
     (u : Sphere 2) (hfit : |a| + alpha⁻¹ ≤ beta⁻¹)
     (hratio : |metricScalarAt g (nk.map (u, a)) / metricScalarAt g p - 1| ≤ eta) :
     ∃ out : SpatialNeck g alpha (nk.map (u, a)), out.center = u ∧
       out.map = partialDiffeomorphTransMixed
-        (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
+        (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
         nk.map := by
   letI : T2Space (Sphere 2) := inferInstance
   letI : T2Space Cylinder := inferInstance
-  letI : IsManifold I2 ∞ (Sphere 2) := inferInstance
-  letI : IsManifold IC ∞ Cylinder := inferInstance
+  letI : IsManifold SphereModel ∞ (Sphere 2) := inferInstance
+  letI : IsManifold CylinderModel ∞ Cylinder := inferInstance
   let q := nk.map (u, a)
   let ratio := metricScalarAt g q / metricScalarAt g p
   have heta_nonneg : 0 ≤ eta := (abs_nonneg _).trans hratio
@@ -127,7 +127,7 @@ theorem SpatialNeck.exists_at_coordinate_of_scalar_close
     change -eta ≤ ratio - 1 at hh
     linarith only [hh, heta]
   have hQq : 0 < metricScalarAt g q := (div_pos_iff_of_pos_right nk.Q_pos).mp hratio_pos
-  let T := cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)
+  let T := cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)
   have hdomain : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
       T y ∈ univ ×ˢ Ioo (-beta⁻¹) beta⁻¹ := by
     intro y hy

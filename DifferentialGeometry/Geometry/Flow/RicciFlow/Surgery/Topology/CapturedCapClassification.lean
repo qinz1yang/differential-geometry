@@ -73,7 +73,7 @@ theorem isPoincareStandard_component_of_capCore_frontier
     (C.image_capCore_union_cap_eq_componentSet cap hK b hfront x hx)
 
 theorem exists_isPoincareStandard_component_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionOn (I := I3) (M := M.Carrier) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M.Carrier) J}
     {eps epsc t : ℝ} {x p : M.Carrier} {U : Set M.Carrier} (cap : LocalCap S epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
       10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y)
@@ -156,7 +156,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier
 
 theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scalar_gap
     (hc : SmoothCutCapCompletion E)
-    {J : RealTimeInterval} {S : SolutionOn (I := I3) (M := P.Carrier) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P.Carrier) J}
     {eps C1 C2 t : ℝ} {x : P.Carrier}
     (W : CanonicalWitness S eps C1 C2 x t)
     {K : Set P.Carrier} (cap : CapCore K) (hKU : K ⊆ W.domain.carrier)
@@ -188,7 +188,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scal
 
 theorem exists_isPoincareStandard_discardedComponent_of_spatialNeck_center_close
     (hc : SmoothCutCapCompletion E)
-    {J : RealTimeInterval} {S : SolutionOn (I := I3) (M := P.Carrier) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P.Carrier) J}
     {eps epsc C1 C2 t : ℝ} {x p : P.Carrier}
     (W : CanonicalWitness S epsc C1 C2 x t)
     (cap : LocalCap S epsc x t W.domain.carrier)
@@ -324,7 +324,7 @@ theorem exists_late_isPoincareStandard_discardedComponent_of_cap
   have hinside := (H.event i).transition.trace.tubes.closedBand_subset_cap_core_interior_of_spatialNeck_center_close
     cap hdepth nk j (fun q _ => (hmap q).symm) hclose
   have hsmooth : ∀ b : (H.event i).transition.trace.tubes.Boundary,
-      IsSmoothEmbedding I2 I3 ∞ ((H.event i).transition.trace.tubes.boundarySphere b) :=
+      IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ ((H.event i).transition.trace.tubes.boundarySphere b) :=
     fun b => (H.event i).transition.trace.tubes.isSmoothEmbedding_boundarySphere b
       ((H.event i).transition.tube_smooth b.1)
   obtain ⟨b, K, hK, hKU, hfront, hcore⟩ :=

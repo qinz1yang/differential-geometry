@@ -21,11 +21,11 @@ namespace BoundaryCollar
 
 variable (P : BoundaryCollar W g K A w₀ ε) (b : Fin P.cusp.count)
 
-def cuspNbhd35 : Set W.Carrier :=
+def cuspNeighborhood : Set W.Carrier :=
   {x | ∃ y ∈ P.cusp.component b, riemannianEDistOf g y x < ENNReal.ofReal 35}
 
 def cuspCore (u v : Fin P.cusp.count → W.Carrier → ℝ) : Set W.Carrier :=
-  P.cuspNbhd35 b ∪ {x | (9 / 10 : ℝ) ≤ v b x ∧ u b x ≤ 40 * v b x}
+  P.cuspNeighborhood b ∪ {x | (9 / 10 : ℝ) ≤ v b x ∧ u b x ≤ 40 * v b x}
 
 def cuspFront (u v : Fin P.cusp.count → W.Carrier → ℝ) : Set W.Carrier :=
   {x | (9 / 10 : ℝ) ≤ v b x ∧ u b x = 40 * v b x}
@@ -91,8 +91,8 @@ theorem front_height {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ} 
   exact (P.abs_height_sub_forty_lt b (by linarith) hu hv hx.1 hx.2).trans
     (BoundaryCloud.height_frontier_bound hεd)
 
-theorem exists_height_lt_of_mem_cuspNbhd35 {x : W.Carrier}
-    (hx : x ∈ P.cuspNbhd35 b) :
+theorem exists_height_lt_of_mem_cuspNeighborhood {x : W.Carrier}
+    (hx : x ∈ P.cuspNeighborhood b) :
     ∃ q ∈ cuspDomain, (P.cusp.collar b).toFun q = x ∧ q.2.val 0 < 3501 / 100 := by
   obtain ⟨y, hy, hxy⟩ := hx
   obtain ⟨t, rfl⟩ := (Set.ext_iff.mp (P.cusp.collar b).boundary_image y).mpr hy
@@ -114,8 +114,8 @@ theorem exists_height_lt_of_mem_cuspNbhd35 {x : W.Carrier}
     linarith
   exact absurd hxy (not_lt.mpr ((ENNReal.ofReal_le_ofReal h35).trans h1))
 
-theorem mem_cuspNbhd35_of_height_le {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
-    (h33 : p.2.val 0 ≤ 33) : (P.cusp.collar b).toFun p ∈ P.cuspNbhd35 b := by
+theorem mem_cuspNeighborhood_of_height_le {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
+    (h33 : p.2.val 0 ≤ 33) : (P.cusp.collar b).toFun p ∈ P.cuspNeighborhood b := by
   refine ⟨(P.cusp.collar b).toFun (p.1, halfZero), ?_, ?_⟩
   · exact (Set.ext_iff.mp (P.cusp.collar b).boundary_image _).mp ⟨p.1, rfl⟩
   · have h := (P.cusp.collar b).riemannianEDistOf_le_flat (mem_cuspDomain_halfZero p.1) hp
@@ -131,13 +131,13 @@ theorem mem_cuspNbhd35_of_height_le {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     have hs0 := Real.sqrt_nonneg (1 + w₀)
     nlinarith
 
-theorem mem_cuspNbhd35_of_mem_band {x : W.Carrier} (hx : x ∈ P.collarBand b)
-    (h32 : P.height b x < 32) : x ∈ P.cuspNbhd35 b := by
+theorem mem_cuspNeighborhood_of_mem_collarBand_of_height_lt {x : W.Carrier} (hx : x ∈ P.collarBand b)
+    (h32 : P.height b x < 32) : x ∈ P.cuspNeighborhood b := by
   obtain ⟨p, hp, rfl⟩ := hx
   have hpd : p ∈ cuspDomain :=
     cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hp.2.le
   have h := abs_lt.mp (P.height_contract b p hpd hp.1.le hp.2.le).1
-  exact P.mem_cuspNbhd35_of_height_le b hpd (by linarith [P.tolerance_le_one])
+  exact P.mem_cuspNeighborhood_of_height_le b hpd (by linarith [P.tolerance_le_one])
 
 variable {b}
 
@@ -145,7 +145,7 @@ theorem cuspCore_eq_strict {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd :
     (hBI : ∀ x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
     (hBFM : ∀ x ∈ P.safeBand b, v b x = 1) :
     P.cuspCore b u v =
-      P.cuspNbhd35 b ∪ {x | (9 / 10 : ℝ) < v b x ∧ u b x ≤ 40 * v b x} := by
+      P.cuspNeighborhood b ∪ {x | (9 / 10 : ℝ) < v b x ∧ u b x ≤ 40 * v b x} := by
   ext x
   constructor
   · rintro (hN | ⟨h9, hle⟩)
@@ -157,7 +157,7 @@ theorem cuspCore_eq_strict {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd :
     by_contra hN
     have h32 : 32 ≤ P.height b x := by
       by_contra h
-      exact hN (P.mem_cuspNbhd35_of_mem_band b hband (not_le.mp h))
+      exact hN (P.mem_cuspNeighborhood_of_mem_collarBand_of_height_lt b hband (not_le.mp h))
     have hlt0 := P.height_lt_of_marked b (by linarith) (hBI x).1 (hBI x).2 h9 hle
     have hlt : P.height b x < 40 + 1 / 1000 := by linarith [BoundaryCloud.height_frontier_bound hεd]
     have h1 := hBFM x ⟨hband, h32, by linarith⟩

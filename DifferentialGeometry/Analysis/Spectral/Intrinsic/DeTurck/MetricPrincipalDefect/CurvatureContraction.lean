@@ -66,7 +66,7 @@ omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
-theorem deTurckMetricPrincipalDefectTotal_background_operatorFieldApplication_eq_zero_of_slot01Symm
+theorem deTurckMetricPrincipalDefectTotal_background_apply_eq_cometricDoubleTraceCoefficient_apply_of_slotZeroOneSymm
     (g₀ : SmoothRiemannianMetric I M) (W : SmoothCcTensor g₀ 0 4)
     (hWsymm : ∀ (x : M) (u₀ u₁ u₂ u₃ : E),
       unitModel (I := I) (M := M) g₀ 4 W x ![u₀, u₁, u₂, u₃] =
@@ -158,8 +158,8 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ∃ (C₀ : SmoothCcTensor g₀ 2 2) (C₁ : SmoothCcTensor g₀ 3 2),
-          (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-              deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') =
+          (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
+              deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') =
             (operatorFieldApply (I := I) (M := M) g₀ 2 2 C₀
               (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
               operatorFieldApply (I := I) (M := M) g₀ 3 2 C₁
@@ -275,15 +275,15 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
     set g₁' := tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ' with hg₁'
     rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub (I := I) g₀ 2 _ _ x, sub_apply]
     rw [show (unitModel (I := I) (M := M) g₀ 2
-          (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ) x) v =
+          (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ) x) v =
         deTurckRicciRHS (I := I) g_bg g₁ x (vt 0) (vt 1) from
       unitModel_of_deTurckRHSSection_realize (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ
-        (deTurckRHSTermG0 (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ) rfl x v]
+        (deTurckRHSTerm (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ) rfl x v]
     rw [show (unitModel (I := I) (M := M) g₀ 2
-          (deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') x) v =
+          (deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') x) v =
         deTurckRicciRHS (I := I) g_bg g₁' x (vt 0) (vt 1) from
       unitModel_of_deTurckRHSSection_realize (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ'
-        (deTurckRHSTermG0 (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') rfl x v]
+        (deTurckRHSTerm (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ') rfl x v]
     have hsplit : ∀ (g : SmoothRiemannianMetric I M),
         deTurckRicciRHS (I := I) g_bg g x (vt 0) (vt 1) =
           ((-2 : ℝ) • ricciTensor (I := I) g x (vt 0) (vt 1)) +
@@ -655,7 +655,7 @@ theorem exists_deTurckMetricPrincipalDefectTotal_background_curvatureContraction
           unitModel (I := I) (M := M) g₀ 4 W x ![u₁, u₀, u₂, u₃]) →
       operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd W = 0 := by
     intro W hW
-    exact deTurckMetricPrincipalDefectTotal_background_operatorFieldApplication_eq_zero_of_slot01Symm
+    exact deTurckMetricPrincipalDefectTotal_background_apply_eq_cometricDoubleTraceCoefficient_apply_of_slotZeroOneSymm
       (I := I) (M := M) g₀ W hW
   obtain ⟨K, hK⟩ :=
     exists_curvatureContraction_of_annihilates_slot01Symm (I := I) (M := M) g₀ Φd hA

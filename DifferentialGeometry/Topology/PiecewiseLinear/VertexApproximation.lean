@@ -10,7 +10,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem Moise341.exists_chart_local_cell_approximations (h341 : Moise341)
+theorem PLBallEmbeddingApproximation.exists_chart_local_cell_approximations (h341 : PLBallEmbeddingApproximation)
     {M₁ M₂ ι : Type*} [TopologicalSpace M₁]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [MetricSpace M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] [HasGroupoid M₂ (plGroupoid 3)]
@@ -83,7 +83,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem Moise341.exists_section34VertexApproximation (h341 : Moise341)
+theorem PLBallEmbeddingApproximation.exists_vertexApproximation (h341 : PLBallEmbeddingApproximation)
     [HasGroupoid M₂ (plGroupoid 3)] (hh : Topology.IsEmbedding (U.domRestrict h))
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :

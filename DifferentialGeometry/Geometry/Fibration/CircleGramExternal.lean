@@ -198,7 +198,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 theorem circle_split_error_nonneg
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {j : X} (hj : j ∈ P.circle.centres) : 0 ≤ β 2 := by
   let Aj := P.circleAdapted j hj
   let _ := Aj.instY
@@ -206,7 +206,7 @@ theorem circle_split_error_nonneg
     Aj.split).le
 
 theorem gram_unit
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hβ : β 2 ≤ 1 / 10000000) {j : X} (hj : j ∈ P.circle.centres) {x : X}
     (hx : x ∈ ball j (200 * ρ j)) :
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -232,7 +232,7 @@ theorem gram_unit
   exact ⟨w, (hiff w).mpr hw, hlt⟩
 
 theorem gram_explicit
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1) {j : X} (hj : j ∈ P.circle.centres) {x : X}
     (hx : x ∈ ball j (200 * ρ j)) :
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -252,7 +252,7 @@ theorem gram_explicit
   exact gram_external_kernel _ hγ0 (by linarith) hd hup hlow
 
 theorem gram_external
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {γT : ℝ} (hγT : 0 < γT) (hγT1 : γT ≤ 1) (hγ : γ ≤ γT / 20) (hβ : β 2 ≤ 1 / 10000000)
     (hβT : β 2 ≤ γT / 20) {j : X} (hj : j ∈ P.circle.centres) {x : X}
     (hx : x ∈ ball j (200 * ρ j)) :
@@ -269,7 +269,7 @@ theorem gram_external
     (gram_external_budget hγ0 hβ0 hγ hβT hγT hγT1)
 
 theorem gram_right_inverse
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) {j : X} (hj : j ∈ P.circle.centres) {x : X}
     (hx : x ∈ ball j (200 * ρ j)) :
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))

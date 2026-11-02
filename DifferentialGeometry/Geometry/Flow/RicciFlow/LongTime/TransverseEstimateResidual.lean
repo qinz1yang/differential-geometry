@@ -914,7 +914,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_gate :
   exact transverse_estimate_of_late_linked_records (F := F) (qc := q) (ε := ε) (C1 := C1) (C2 := C2)
     (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb)
     (kk := kk) hP5L hδq hε (LongTime.p6FineEta_pos hε)
-    (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε) (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε)
+    (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε) (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε)
     hcb1 hcb1 hC1f hC2f hm hm' hC1d hC2d
 
 end ObservedHistory

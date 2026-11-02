@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdP6Seed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodNormalizedSeed
 import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

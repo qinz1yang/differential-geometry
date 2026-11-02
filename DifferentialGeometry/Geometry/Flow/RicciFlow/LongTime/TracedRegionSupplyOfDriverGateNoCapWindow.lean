@@ -156,11 +156,11 @@ theorem exists_eventually_isTracedRegion_of_driver_gate_of_no_cap_window_supply 
   let ε₁ : ℝ := Classical.choose hfamHTP
   have hspecHTP := Classical.choose_spec hfamHTP
   have hε₁ : 0 < ε₁ := hspecHTP.1
-  have hfamW := hwitC_hderivC_of_hPN_anyPos_le.{u}
+  have hfamW := exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of_dist_le_atHalfDepth.{u}
   let ε₂ : ℝ := Classical.choose hfamW
   have hspecW := Classical.choose_spec hfamW
   have hε₂ : 0 < ε₂ := hspecW.1
-  have hfamKap := hkappaC_R4frame_Rc_of_fresh.{u}
+  have hfamKap := exists_kappa_volume_lower_bound_of_rescaled_curvature.{u}
   let ε₃ : ℝ := Classical.choose hfamKap
   have hspecKap := Classical.choose_spec hfamKap
   have hε₃ : 0 < ε₃ := hspecKap.1
@@ -175,9 +175,9 @@ theorem exists_eventually_isTracedRegion_of_driver_gate_of_no_cap_window_supply 
   have hlate := Classical.choose_spec hlate0
   have hTδ0 : 0 < Tδ := hlate.1
   have hTδ := hlate.2
-  have hpin0 := hpinch_core_of_HIProp F
+  have hpin0 := exists_admissiblePinchingFunction_of_hamiltonIvey F
     (fun n => by
-      obtain ⟨a, ha, h⟩ := exists_initialHI F
+      obtain ⟨a, ha, h⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
       exact ⟨a, ha, fun x => h n x⟩)
     (fun n => ⟨pF, ⟨records n⟩⟩)
   let phi : ℝ → ℝ := Classical.choose hpin0
@@ -195,7 +195,7 @@ theorem exists_eventually_isTracedRegion_of_driver_gate_of_no_cap_window_supply 
   have hκ' := hsup.2
   let Tf : ℝ := Classical.choose hκ'
   have hsupK := Classical.choose_spec hκ'
-  have hbcad0 := hbcadC_R4center_Rc (C1 := C1) F hεcone hC20 q hanti hδq recQ hrecent hfine hTD hsupA
+  have hbcad0 := backward_scalar_bound_on_traced_ball_of_center_normalization (C1 := C1) F hεcone hC20 q hanti hδq recQ hrecent hfine hTD hsupA
   let Θb : ℕ → ℝ := Classical.choose hbcad0
   have hΘb := Classical.choose_spec hbcad0
   by_contra hcon
@@ -255,7 +255,7 @@ theorem exists_eventually_isTracedRegion_of_driver_gate_of_no_cap_window_supply 
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
     exact lt_trans (half_pos (hRpos n)) (hcmpL n)
-  have hhK := hK_R4center_of_env F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
+  have hhK := exists_anchored_scalar_bound_of_cutoff_records F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
     hphi hA hκA hsupK ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat
     hts hy' hcross hslab hclose hcompR hcmp hcmpL hgood'
@@ -410,7 +410,7 @@ theorem exists_eventually_isTracedRegion_of_driver_gate_of_no_cap_window_supply 
     have hvw : (1 / 2 : ℝ) ≤ v :=
       le_trans (half_le_self zero_le_one) (le_trans (hone n) (le_trans hn hv))
     have hvj : (v : ℝ) < (K n).time (i n).succ := lt_of_le_of_lt hvt (hslab n).2
-    exact ObservedHistory.curvatureLB_stage_of_eventPinched (K n) (hpinK ind c hc n) v hvw
+    exact ObservedHistory.curvature_operator_lower_bound_of_event_pinched (K n) (hpinK ind c hc n) v hvw
       (i n) hvj _
   have hsub0 := ObservedHistory.exists_subseq_forall_depthExtendable_kappaC Kh t y'
     Rc hRcpos hRclim hhsurvive hanchor0 hhextend hr₀pos hκA hhseed hκA (fun _ => 1 / 200) hradiic

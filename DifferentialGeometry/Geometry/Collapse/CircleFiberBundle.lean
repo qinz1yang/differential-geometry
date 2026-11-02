@@ -99,7 +99,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem circle_packet_of_rank_two_coordinates (g : SmoothRiemannianMetric I M)
+theorem fiberBundle_of_rank_two_coordinates (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {q : M} {a : Y} {β : ℝ}
     (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
     (hres : ∀ x ∈ ball q 200, dist (F.toFun x).snd a < 1) {η : M → ℝ²}

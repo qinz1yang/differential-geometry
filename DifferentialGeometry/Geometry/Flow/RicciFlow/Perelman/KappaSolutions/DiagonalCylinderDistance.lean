@@ -21,9 +21,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted Poin
   PointedFlowData.t2 PointedFlowData.sigmaCompact
 private local instance sphereTwoDimension :
     Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-private local instance sphereTwoC1 : IsManifold I2 1 (Sphere 2) :=
+private local instance sphereTwoC1 : IsManifold SphereModel 1 (Sphere 2) :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance cylinderC1 : IsManifold IC 1 Cylinder :=
+private local instance cylinderC1 : IsManifold CylinderModel 1 Cylinder :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance sphereTwoConnected : ConnectedSpace (Sphere 2) := by
   apply Subtype.connectedSpace
@@ -31,8 +31,8 @@ private local instance sphereTwoConnected : ConnectedSpace (Sphere 2) := by
   · exact Module.one_lt_rank_of_one_lt_finrank (by simp)
   · norm_num
 
-variable {P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval}
-private local instance sourceC1 : IsManifold I3 1 P.M :=
+variable {P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval}
+private local instance sourceC1 : IsManifold ThreeSpaceModel 1 P.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem ShrinkingCylinderCover.projection_eq_diagonal (C : ShrinkingCylinderCover P)
@@ -45,9 +45,9 @@ theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
     (C : ShrinkingCylinderCover P) (hbase : PointedFlowScalarAtBase P 1) (z w : Cylinder) :
     riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w) ≤
       riemannianEDistOf (cylinderReference.metric 0) z w := by
-  have hmetric : ∀ q : Cylinder, ∀ v : TangentSpace IC q,
+  have hmetric : ∀ q : Cylinder, ∀ v : TangentSpace CylinderModel q,
       (P.S.base.metric 0).inner (C.projection q)
-        (mfderiv IC I3 C.projection q v) (mfderiv IC I3 C.projection q v) ≤
+        (mfderiv CylinderModel ThreeSpaceModel C.projection q v) (mfderiv CylinderModel ThreeSpaceModel C.projection q v) ≤
       (1 : ℝ) * (cylinderReference.metric 0).inner q v v := by
     rintro ⟨y, s⟩ ⟨v, a⟩
     have hh := C.projection_metric 0 le_rfl y s v v a a
@@ -67,7 +67,7 @@ theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
   simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using hh
 
 theorem exists_diagonal_projection_distance_upper_constant :
-    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
       (C : ShrinkingCylinderCover P), C.DiagonalModel → PointedFlowScalarAtBase P 1 →
       ∀ z w : Cylinder,
         (riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w)).toReal ≤
@@ -164,7 +164,7 @@ theorem ShrinkingCylinderCover.exists_nonnegative_height_lift
     linarith
 
 theorem exists_diagonal_radial_error_constant :
-    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
       (C : ShrinkingCylinderCover P), C.DiagonalModel → PointedFlowScalarAtBase P 1 →
       ∀ z w : Cylinder, 0 ≤ z.2 → 0 ≤ w.2 →
         (riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w)).toReal ≤

@@ -347,7 +347,7 @@ end Tubes
 section Statements
 
 open Classical in
-def Moise321 : Prop :=
+def PseudoCellSeparatesDualCells : Prop :=
   ∀ (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
     (N : Set (EuclideanSpace ℝ (Fin 3)))
     (C : EuclideanSpace ℝ (Fin 3) → Set (EuclideanSpace ℝ (Fin 3)))
@@ -371,7 +371,7 @@ def Moise321 : Prop :=
         Ec ∩ h '' K.space = {h (({u, v} : Finset _).centroid ℝ id)}
 
 open Classical in
-def Moise322 : Prop :=
+def PseudoCellSplitsDualCells : Prop :=
   ∀ (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
     (N : Set (EuclideanSpace ℝ (Fin 3)))
     (C : EuclideanSpace ℝ (Fin 3) → Set (EuclideanSpace ℝ (Fin 3)))
@@ -402,7 +402,7 @@ def Moise322 : Prop :=
         h '' (frontier (C u) ∩ frontier N) ⊆ frontier U₁ ∧
         h '' (frontier (C v) ∩ frontier N) ⊆ frontier U₂
 
-def Moise323 : Prop :=
+def TubeHandleDecompositionRefinement : Prop :=
   ∀ (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
     (N : Set (EuclideanSpace ℝ (Fin 3)))
     (C : EuclideanSpace ℝ (Fin 3) → Set (EuclideanSpace ℝ (Fin 3)))
@@ -417,7 +417,7 @@ def Moise323 : Prop :=
         IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp ∧
         ∀ v ∈ K.vertices, Cpp v ⊆ V v
 
-def Moise324 : Prop :=
+def PseudoCellLocalDisk : Prop :=
   ∀ (Ec Eint Ebd : Set (EuclideanSpace ℝ (Fin 3))) (P : EuclideanSpace ℝ (Fin 3)),
     IsPseudoCell Ec Eint Ebd P →
     ∀ δ : ℝ, 0 < δ →
@@ -555,7 +555,7 @@ theorem IsTube.mem_interior_dualCell (ht : IsTube K N C D Dbd h N') (hv : v ∈ 
 end TubeFacts
 
 open Classical in
-theorem Moise322.exists_splitsDualCellsAlong (h322 : Moise322)
+theorem PseudoCellSplitsDualCells.exists_splitsDualCellsAlong (h322 : PseudoCellSplitsDualCells)
     {K : Geometry.SimplicialComplex ℝ E3} {N N' : Set E3} {C : E3 → Set E3}
     {D Dbd : Finset E3 → Set E3} {h : E3 → E3} {u v : E3} {W : Set E3}
     (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.vertices) (hv : v ∈ K.vertices) (huv : u ≠ v)

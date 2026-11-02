@@ -60,7 +60,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
   have key : ∀ (j : Fin (s.history.eventCount + 1)) (hj : s.history.activeStage v = j),
       ∀ x : (s.history.stage j).Carrier,
         (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt (s.history.stageMetric j v) x →
-        ∀ w : TangentSpace I3 x, |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ)
+        ∀ w : TangentSpace ThreeSpaceModel x, |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ)
             (metricScalarAt (s.history.stageMetric j v)) x w)| ≤
           Hp.C2 * metricScalarAt (s.history.stageMetric j v) x *
             Real.sqrt (metricScalarAt (s.history.stageMetric j v) x) *
@@ -69,7 +69,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
     obtain ⟨hst, hm⟩ := slice_post_bridge s v j hj
     exact stageMetric_transport hst hm
       (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
-        ∀ w : TangentSpace I3 x, |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
+        ∀ w : TangentSpace ThreeSpaceModel x, |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
           Hp.C2 * metricScalarAt m x * Real.sqrt (metricScalarAt m x) *
             Real.sqrt (m.inner x w w))
       (fun x hx w => by
@@ -78,7 +78,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
   have main : ∀ (j : Fin (s.history.eventCount + 1)) (y : (s.history.stage j).Carrier),
       (∀ x : (s.history.stage j).Carrier,
         (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt (s.history.stageMetric j v) x →
-        ∀ w : TangentSpace I3 x, |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ)
+        ∀ w : TangentSpace ThreeSpaceModel x, |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ)
             (metricScalarAt (s.history.stageMetric j v)) x w)| ≤
           Hp.C2 * metricScalarAt (s.history.stageMetric j v) x *
             Real.sqrt (metricScalarAt (s.history.stageMetric j v) x) *
@@ -94,7 +94,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
       rw [ObservedHistory.stageMetric_last_of_lt (h := hlt)] at hy hx hk ⊢
       have hx' : x ∈ riemannianClosedBallOf ((s.history.finalSlab hlt).flow.base.metric v) y r :=
         le_of_lt (α := ENNReal) hx
-      have : IsManifold I3 1 (s.history.stage (Fin.last s.history.eventCount)).Carrier :=
+      have : IsManifold ThreeSpaceModel 1 (s.history.stage (Fin.last s.history.eventCount)).Carrier :=
         IsManifold.of_le (n := ∞) (by decide)
       exact Perelman.CanonicalNeighborhood.scalar_le_four_mul_of_gradient_bound
         (s.history.finalSlab hlt).flow (Cgrad := ⟨Hp.C2, hC2⟩)
@@ -105,7 +105,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
       rw [ObservedHistory.stageMetric_castSucc_apply] at hy hx hk ⊢
       have hx' : x ∈ riemannianClosedBallOf ((s.history.event i).incoming.flow.base.metric v) y r :=
         le_of_lt (α := ENNReal) hx
-      have : IsManifold I3 1 (s.history.stage i.castSucc).Carrier :=
+      have : IsManifold ThreeSpaceModel 1 (s.history.stage i.castSucc).Carrier :=
         IsManifold.of_le (n := ∞) (by decide)
       exact Perelman.CanonicalNeighborhood.scalar_le_four_mul_of_gradient_bound
         (s.history.event i).incoming.flow (Cgrad := ⟨Hp.C2, hC2⟩)

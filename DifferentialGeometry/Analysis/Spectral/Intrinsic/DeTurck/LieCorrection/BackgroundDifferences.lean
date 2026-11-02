@@ -86,7 +86,7 @@ theorem lieCorrectionZeroVFlat_sub_eq_trace_comp_kappa_sub
     lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ g₀ -
         lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB =
       ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1
-        (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1)
+        (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1)
         (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀ -
           lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB) := by
   rw [ccOperatorFieldComp_sub_right]

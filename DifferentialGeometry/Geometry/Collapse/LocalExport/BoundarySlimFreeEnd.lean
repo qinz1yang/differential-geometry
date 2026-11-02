@@ -1,0 +1,137 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
+import DifferentialGeometry.Topology.Ehresmann.SmoothEmbeddedBaseArcEnd
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.InteriorEmbedding
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter Topology
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] nezero_finrank_euclideanThree_LC87
+
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+
+omit [ConnectedSpace W.Carrier] in
+theorem mfderiv_fn_ne_zero (fn : W.Carrier → ℝ) (hfn : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ fn)
+    (u : W.pieceInterior ⊤)
+    (hs : Surjective (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun v : W.pieceInterior ⊤ => fn v.1) u)) :
+    mfderiv W.model 𝓘(ℝ, ℝ) fn u.1 ≠ 0 := by
+  exact mfderiv_ne_zero_of_surjective_comp
+    ((isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff.contMDiffAt) fn hfn hs
+
+variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
+    θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
+  {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
+
+namespace BoundaryStageChainWithBounds
+
+variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+
+include C in
+theorem exists_freeEnd (dec : BoundaryDecompositionSourceBufferedFive C.toChain)
+    (P : ProperSmoothSurfaceSubmersion (𝓡 3) (W.pieceInterior ⊤)
+      (dec.bases.base 2) (dec.bases.base 2))
+    (hP : ∀ x, P.toFun x = C.slimF x)
+    (γ : SmoothEmbeddedBaseArc (dec.bases.base 2)) {t₀ : ℝ} (ht : t₀ = 0 ∨ t₀ = 1) :
+    ∃ (a : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ)
+      (near : TopologicalSpace.Opens W.Carrier),
+      ContDiff ℝ ∞ a ∧ (near : Set W.Carrier) ⊆ W.interior ∧
+      ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (fun x => a (C.toChain.stageMap 2 x)) near ∧
+      (∀ x ∈ near, a (C.toChain.stageMap 2 x) = 0 →
+        mfderiv W.model 𝓘(ℝ, ℝ) (fun x => a (C.toChain.stageMap 2 x)) x ≠ 0) ∧
+      dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {γ.toFun t₀} =
+        {x | x ∈ near ∧ a (C.toChain.stageMap 2 x) = 0} ∧
+      dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' (γ.toFun '' Icc 0 1) ∩ near =
+        {x | x ∈ near ∧ a (C.toChain.stageMap 2 x) ≤ 0} := by
+  obtain ⟨U, h, a, hUo, hfU, hUB, -, hsurj, hlev, hside, ha, hha⟩ :=
+    exists_end_defining_function_of_smoothEmbeddedBaseArc P γ ht
+  have hPf : P.toFun = C.slimF := funext hP
+  have hfs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun x => a (C.toChain.stageMap 2 x)) :=
+    ha.comp_contMDiff (C.contMDiff_stageMap 2)
+  have hnear : IsOpen (Subtype.val '' U : Set W.Carrier) :=
+    (W.pieceInterior ⊤).isOpen.isOpenMap_subtype_val U hUo
+  have hhx : ∀ u : W.pieceInterior ⊤, h u = a (C.toChain.stageMap 2 u.1) := fun u => by
+    rw [hha u, hPf]
+    rfl
+  refine ⟨a, ⟨Subtype.val '' U, hnear⟩, ha, ?_, hfs.contMDiffOn, ?_, ?_, ?_⟩
+  · rintro _ ⟨u, -, rfl⟩
+    exact u.2.2
+  · rintro _ ⟨u, hu, rfl⟩ hz
+    refine mfderiv_fn_ne_zero _ hfs u ?_
+    have hfun : (fun v : W.pieceInterior ⊤ => a (C.toChain.stageMap 2 v.1)) = h :=
+      funext fun v => (hhx v).symm
+    rw [hfun]
+    exact hsurj u hu
+  · ext x
+    constructor
+    · rintro ⟨hxX, hxy⟩
+      let v : W.pieceInterior ⊤ := ⟨x, C.source_two_subset_pieceInterior dec hxX⟩
+      have hu : v ∈ P.toFun ⁻¹' {γ.toFun t₀} := by
+        change P.toFun v = _
+        rw [hPf]
+        exact hxy
+      have h0 : v ∈ {x | x ∈ U ∧ h x = 0} := by
+        rw [hlev]
+        exact hu
+      exact ⟨⟨v, hfU hu, rfl⟩, (hhx v).symm.trans h0.2⟩
+    · rintro ⟨⟨u, hu, rfl⟩, hz⟩
+      have hz' : h u = 0 := by rw [hhx]; exact hz
+      have hmem : u ∈ P.toFun ⁻¹' {γ.toFun t₀} := by
+        rw [← hlev]
+        exact ⟨hu, hz'⟩
+      have hy : C.toChain.stageMap 2 u.1 = γ.toFun t₀ := by
+        have h2 : P.toFun u = γ.toFun t₀ := hmem
+        rw [hPf] at h2
+        exact h2
+      refine ⟨C.mem_source_of_stageMap_mem_base dec ?_, hy⟩
+      have h3 := hUB hu
+      rw [hPf] at h3
+      exact h3
+  · ext x
+    constructor
+    · rintro ⟨⟨hxX, hxT⟩, ⟨u, hu, rfl⟩⟩
+      have hmem : u ∈ U ∩ P.toFun ⁻¹' (γ.toFun '' Icc 0 1) := by
+        refine ⟨hu, Set.mem_preimage.2 ?_⟩
+        rw [hPf]
+        exact hxT
+      rw [hside] at hmem
+      exact ⟨⟨u, hu, rfl⟩, (hhx u) ▸ hmem.2⟩
+    · rintro ⟨⟨u, hu, rfl⟩, hz⟩
+      have hz' : h u ≤ 0 := by rw [hhx]; exact hz
+      have hmem : u ∈ U ∩ P.toFun ⁻¹' (γ.toFun '' Icc 0 1) := by
+        rw [hside]
+        exact ⟨hu, hz'⟩
+      have hT : C.toChain.stageMap 2 u.1 ∈ γ.toFun '' Icc 0 1 := by
+        have h2 : P.toFun u ∈ γ.toFun '' Icc 0 1 := hmem.2
+        rw [hPf] at h2
+        exact h2
+      refine ⟨⟨C.mem_source_of_stageMap_mem_base dec ?_, hT⟩, ⟨u, hu, rfl⟩⟩
+      have h3 := hUB hu
+      rw [hPf] at h3
+      exact h3
+
+end BoundaryStageChainWithBounds
+
+end DifferentialGeometry.Geometry.Collapse

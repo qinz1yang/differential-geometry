@@ -91,11 +91,11 @@ noncomputable def solutionZeroOrderMetricBoundsPullback
     SolutionZeroOrderMetricBounds (I := I) ((Φ : M → N) ⁻¹' K) β ψ
       (fun i t => Diffeomorph.pullbackMetric (I := I) (gSeq i t) Φ)
       (Diffeomorph.pullbackMetric (I := I) gRef Φ) where
-  U0 := (Φ : M → N) ⁻¹' hData.U0
+  uniformDomain := (Φ : M → N) ⁻¹' hData.uniformDomain
   subset_domain := fun _x hx => hData.subset_domain hx
-  B0 := hData.B0
-  uniform_equivalence := metricUniformEquivalentOnWindow_pullback (I := I) hData.U0 β ψ gRef gSeq
-    hData.B0 hData.uniform_equivalence Φ (fun _x hx => hx)
+  metricEquivalenceBound := hData.metricEquivalenceBound
+  uniform_equivalence := metricUniformEquivalentOnWindow_pullback (I := I) hData.uniformDomain β ψ gRef gSeq
+    hData.metricEquivalenceBound hData.uniform_equivalence Φ (fun _x hx => hx)
   Bmax0 := hData.Bmax0
   one_le_equivalenceBound := hData.one_le_equivalenceBound
   equivalence_le_bound := hData.equivalence_le_bound

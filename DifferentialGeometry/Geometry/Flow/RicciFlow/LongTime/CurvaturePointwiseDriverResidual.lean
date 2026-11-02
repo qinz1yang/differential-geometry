@@ -130,7 +130,7 @@ def PointwiseDriverResidualEstimateWithCurvatureLowerBound {P : OrientedThreeSta
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE2 K σ y qK T₀K recordsK a₀K ∧
+          capWindowAvoidanceResidual K σ y qK T₀K recordsK a₀K ∧
           (∀ n, (K n).EventSlabsDerivative Ctime (Q n) (Fin.last (K n).eventCount)) ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
             (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -312,7 +312,7 @@ def TimeDerivativePointwiseDriverResidualEstimateWithCurvatureLowerBound {P : Or
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
             ((K n).toHistory.event i).incoming.flow
             (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
-          J10ResE2 K σ y qK T₀K recordsK a₀K ∧
+          capWindowAvoidanceResidual K σ y qK T₀K recordsK a₀K ∧
           (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
             (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
               ((K n).time (Fin.last (K n).eventCount)) (K n).horizon),
@@ -737,7 +737,7 @@ theorem driverResidualData_of_timeDerivativePointwiseDriverResidualEstimateWithC
         (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
         (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb) (T₀ := T₀) (Qt := Qt)
         hder hanti hC2 hres
-    exact hDrvJ_of_drvRes_DT_Cg
+    exact exists_cutoffRecords_and_forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound
       (Cg := Cg) (P := P) (g := g) (F := F) (q := q)
       (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
       (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb) (T₀ := T₀) (Qt := Qt)
@@ -826,6 +826,6 @@ theorem depthExtendable_of_timeDerivativePointwiseDriverResidualEstimateWithCurv
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  hDext_of_drvRes_DT_Cg hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+  forall_subseq_depthExtendable_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
     (scaled_derivative_driver_residual_of_scaled_residual (scaled_derivative_residual_of_scaled_reduced_residual hder hanti hC2 hres))
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -10,10 +10,10 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCores
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorLocalModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZEligibility
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZJointBABIND
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValuesBF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValuesBFRIdx
+import DifferentialGeometry.Geometry.Collapse.BoundaryWeakEdgeEligibility
+import DifferentialGeometry.Geometry.Collapse.BoundaryJointConstruction
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueOscillation
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueEstimates
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherenceApplications
@@ -30,7 +30,7 @@ import DifferentialGeometry.Topology.VectorBundle.SphereBundleEndsApplications
 import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
 import DifferentialGeometry.Geometry.Boundary.BoundaryInteriorAnalytic
 import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModelApplications
-import DifferentialGeometry.Geometry.Fibration.StageFirstTestPP
+import DifferentialGeometry.Geometry.Fibration.FirstCloudPlaneField
 
 set_option autoImplicit false
 
@@ -92,20 +92,20 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM}
 
 theorem marker_stageProj_own (m : S.MarkerIdx)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.markerCLM m ((actualSlots S).stageProj (S.markerStage m) y) =
       S.markerCLM m y := by
   rw [markerCLM_stageProj, ite_eq_left (S.markerTag_mem_stageTags m)]
 
 end Stage
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 private theorem slim_ratioPiece_transfer_BBP {H : Type*} [NormedAddCommGroup H]
     [NormedSpace ℝ H] (kappa marker : H →L[ℝ] ℝ) {y z : H} {rho ell : ℝ}
@@ -151,7 +151,7 @@ theorem slim_loc (j : S.SlimIdx) {p : W.Carrier}
       S.rho j.1 * S.slimCutoffW j q.val :=
     (S.slimBlock_boundaryOriginalMap j q.val).2
   have hv1 : ‖(S.slimMarker j :
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   obtain ⟨-, ha⟩ := loc_of_piece hR hℓ (S.norm_slimKappa_le j) hv1 herr hzv hzk hy
   refine ⟨q, rfl, ?_, ha⟩
@@ -184,7 +184,7 @@ theorem slim_orig_piece (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   have hzv : S.slimMarker j (S.boundaryOriginalMap q.val) = S.rho j.1 * 1 := by
     rw [(S.slimBlock_boundaryOriginalMap j q.val).2, hone]
   have hv1 : ‖(S.slimMarker j :
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   have hy := piece_of_orig hR hℓ (S.norm_slimKappa_le j) hv1 herr hzv hzk hη
   obtain ⟨h1, h2⟩ := hy
@@ -201,6 +201,6 @@ theorem slim_orig_piece (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   rw [hm, hk]
   exact ⟨h1, h2⟩
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

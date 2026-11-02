@@ -56,7 +56,7 @@ def theta (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)) :
   bilinearTensor02 (pullbackForm (P' (p.1 + p.2.1), ContinuousLinearMap.id ℝ E3 + p.2.2) -
     P' p.1)
 
-theorem thetaS112_contDiff {P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)} (hP' : ContDiff ℝ ∞ P') :
+theorem theta_contDiff {P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)} (hP' : ContDiff ℝ ∞ P') :
     ContDiff ℝ ∞ (theta P') := by
   unfold theta
   refine bilinearTensor02_contDiff.comp (ContDiff.sub ?_ (hP'.comp contDiff_fst))
@@ -64,7 +64,7 @@ theorem thetaS112_contDiff {P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)} (hP' : 
   · exact hP'.comp (contDiff_fst.add (contDiff_fst.comp contDiff_snd))
   · exact contDiff_const.add (contDiff_snd.comp contDiff_snd)
 
-theorem thetaS112_zero (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)) (y : E3) :
+theorem theta_eq_zero_at_identity (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)) (y : E3) :
     theta P' (y, 0) = 0 := by
   have h : pullbackForm (P' (y + 0), ContinuousLinearMap.id ℝ E3 + 0) = P' y := by
     ext v w

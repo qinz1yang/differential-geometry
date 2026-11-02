@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
 import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
@@ -232,7 +232,7 @@ theorem cusp_taylor_completion (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ 
       |z - ((P.height i (c ℓ) - a) / R - (P.height i (c 0) - a) / R) / ℓ|) hderiv).symm.le.trans htay
   exact (congrArg₂ F hx0 hv).symm.le.trans hbound
 
-theorem lt_distanceToBoundary_of_consumer [ConnectedSpace W.Carrier]
+theorem distanceToBoundary_gt_of_metric_eq_on_ge_four [ConnectedSpace W.Carrier]
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n C : ℝ} (hC : 0 ≤ C)
@@ -245,7 +245,7 @@ theorem lt_distanceToBoundary_of_consumer [ConnectedSpace W.Carrier]
       4 * C * ρ j ≤ 1 → ∀ y : W.pieceInterior ⊤, dist y j < 4 * C * ρ j →
         ENNReal.ofReal 4 < distanceToBoundary W g y := by
   intro j hj hCρ y hy
-  have himg := (consumer_domain_completion W g ĝ heq ρ hρ hC hbcp hn j hj).1
+  have himg := (subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ hC hbcp hn j hj).1
   have hyb : y.val ∈ riemannianBallOf g j.val (4 * C * ρ j) := by
     rw [← himg]
     exact ⟨y, hy, rfl⟩
@@ -367,7 +367,7 @@ theorem taylor_test [ConnectedSpace W.Carrier] (P : BoundaryCollar W g K A w₀ 
       (inducedMetricSpace_hmetric ĝ) R hR x w hw Γ hΓ
   have hD : ∀ t ∈ Icc 0 ℓ, ENNReal.ofReal 4 < distanceToBoundary W g (Γ t) := by
     intro t ht
-    refine lt_distanceToBoundary_of_consumer W g ĝ heq ρ hρ hC hbcp hn j hj hCρ (Γ t) ?_
+    refine distanceToBoundary_gt_of_metric_eq_on_ge_four W g ĝ heq ρ hρ hC hbcp hn j hj hCρ (Γ t) ?_
     calc
       dist (Γ t) j ≤ dist (Γ t) x + dist x j := dist_triangle (Γ t) x j
       _ ≤ R * t + dist x j := add_le_add ((dist_comm (Γ t) x).trans_le (hd t ht.1)) le_rfl

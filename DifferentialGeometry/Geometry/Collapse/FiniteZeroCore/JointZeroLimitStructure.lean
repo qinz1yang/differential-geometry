@@ -47,7 +47,7 @@ theorem tier_eventually_cone_witness
         ∀ᶠ j in atTop, Nonempty (@KleinerLottApprox (X (k j)) C
           ((mX (k j)).rescale R⁻¹ (inv_pos.mpr hR)) mC (p (k j)) o δ) := by
   obtain ⟨k, hk, R, hTR, hR, N, mN, cN, hrest⟩ :=
-    finite_joint_zero_packet_compact_tier K hK hr hv A g hmetric p hvol hcurv hη hL hsec
+    finite_joint_zero_compactness_compact_limit K hK hr hv A g hmetric p hvol hcurv hη hL hsec
       (ε := 1 / 2) (e := 1 / 80) hδ hδ1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (T := T)
   obtain ⟨hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, hH, hcone, hev⟩ := hrest

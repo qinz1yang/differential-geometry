@@ -6,7 +6,7 @@ Authors: Yuan Liao
 import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitEndpointDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDerivedNeighborhoodDisk
 
 open Set Topology
 
@@ -221,7 +221,7 @@ theorem exists_isSubdivision_disk_pair_with_derivedNeighborhood_boundary_trace
   obtain ⟨R, A, A₁, A₂, L, φ, ψ, hR, hRfin, hAR, hAfin, hAΔ,
       hA₁R, hA₁fin, hA₁D₁, hA₂R, hA₂fin, hA₂D₂, hAA₁, hAA₂, hmeet,
       hLfin, hL, hIso, hNball, hcontains, hNK, hNV, hnhds, hBball⟩ :=
-    hK.exists_isSubdivision_disk_pair_with_derivedNeighborhood_endpoint_disk
+    hK.exists_isSubdivision_disk_pair_with_derivedNeighborhood_inter_disk
       hΔ hD₁ hD₂ hΔD₁ hΔD₂ hD₁D₂ hD₁K hD₂K hV
   let _ : Finite R.faces := hRfin.to_subtype
   let _ : Finite A.faces := hAfin.to_subtype

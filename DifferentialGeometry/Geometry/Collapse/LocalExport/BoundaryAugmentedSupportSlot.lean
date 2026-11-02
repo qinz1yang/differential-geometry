@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
 import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
 
 set_option autoImplicit false
@@ -232,7 +232,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem LocalPacketsOnB.boundary_support_lists (W : CompactCarrier.{0})
+theorem LocalChartFamilyWithEdgeFamilyOn.boundary_support_lists (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
     (P : BoundaryCollar W g K A w₀ εB) (hεB : εB ≤ 1 / 4)
@@ -249,7 +249,7 @@ theorem LocalPacketsOnB.boundary_support_lists (W : CompactCarrier.{0})
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) :
     letI := inducedMetricSpace ĝ
     ∀ (_ : CompleteSpace (W.pieceInterior ⊤)) (U₁ U₂ Ue₁ Ue₂ : Set (W.pieceInterior ⊤))
-      (F : LocalPacketsOnB (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      (F : LocalChartFamilyWithEdgeFamilyOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂),
       (letI := F.instMetricN
        letI := F.instChartedN
@@ -327,20 +327,20 @@ theorem augmentedSupportList_ncard_le_support_bound (W : CompactCarrier.{0}) [Co
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) :
     letI := inducedMetricSpace ĝ
     ∀ (_ : CompleteSpace (W.pieceInterior ⊤)) (U₁ U₂ Ue₁ Ue₂ : Set (W.pieceInterior ⊤))
-      (F : LocalPacketsOnBFR (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      (F : LocalChartFamilyWithRankBoundOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
           U₁ U₂ Ue₁ Ue₂)
-      {α : Type} {Jint : Set α}, Jint.Finite → Jint.ncard ≤ tcp01SupportBound →
+      {α : Type} {Jint : Set α}, Jint.Finite → Jint.ncard ≤ supportCountBound →
       (∀ j ∈ F.circle.centres,
         (augmentedSupportList Jint (P.boundarySupportList j.val (10 * ρ j))).ncard ≤
-          tcp01SupportBound + 1) ∧
+          supportCountBound + 1) ∧
       (∀ j ∈ F.edgeB.centres,
         (augmentedSupportList Jint
-          (P.boundarySupportList j.val (20 * Δ * ρ j))).ncard ≤ tcp01SupportBound + 1) ∧
+          (P.boundarySupportList j.val (20 * Δ * ρ j))).ncard ≤ supportCountBound + 1) ∧
       ∀ j ∈ F.slim.centres,
         (augmentedSupportList Jint
           (P.boundarySupportList j.val (950000 * Δ * ρ j))).ncard ≤
-            tcp01SupportBound + 1 := by
+            supportCountBound + 1 := by
   intro _ U₁ U₂ Ue₁ Ue₂ F α Jint hJ hJN
   let instM_BCG8b : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ

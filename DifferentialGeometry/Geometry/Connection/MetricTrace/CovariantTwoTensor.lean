@@ -51,7 +51,7 @@ private theorem freezeHead03Slots_vec3
   funext q
   fin_cases q <;> rfl
 
-noncomputable def freezeHead03Field
+noncomputable def freezeHeadFieldOfRankThree
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -154,15 +154,15 @@ noncomputable def freezeHead03Field
   rw [metricTrace_finCons_vec2_eq_vec3]
   rw [freezeHead03Slots_vec3]
 
-@[simp] theorem freezeHead03Field_apply
+@[simp] theorem freezeHeadFieldOfRankThree_apply
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (x : M) :
-    freezeHead03Field (I := I) (M := M) A Y x =
+    freezeHeadFieldOfRankThree (I := I) (M := M) A Y x =
       tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (A x) (Y x) := by
-  unfold freezeHead03Field
+  unfold freezeHeadFieldOfRankThree
   rfl
 
 private def freezeTail04Slots
@@ -187,7 +187,7 @@ private theorem freezeTail04Slots_vec4
   funext q
   fin_cases q <;> rfl
 
-noncomputable def freezeTail04Field
+noncomputable def freezeTailFieldOfRankFour
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -292,15 +292,15 @@ noncomputable def freezeTail04Field
   rw [metricTrace_input_vec2_eq_vec4]
   rw [freezeTail04Slots_vec4]
 
-@[simp] theorem freezeTail04Field_apply
+@[simp] theorem freezeTailFieldOfRankFour_apply
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (x : M) :
-    freezeTail04Field (I := I) (M := M) A Y Z x =
+    freezeTailFieldOfRankFour (I := I) (M := M) A Y Z x =
       freezeFirstTwo0S (I := I) (A x) (vec2 (I := I) (Y x) (Z x)) := by
-  unfold freezeTail04Field
+  unfold freezeTailFieldOfRankFour
   rfl
 
 private def freezeMiddle04Slots
@@ -325,7 +325,7 @@ private theorem freezeMiddle04Slots_vec4
   funext q
   fin_cases q <;> rfl
 
-noncomputable def freezeMiddle04Field
+noncomputable def freezeMiddleFieldOfRankFour
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -435,17 +435,17 @@ noncomputable def freezeMiddle04Field
   funext q
   fin_cases q <;> simp [covariantFourTracePerm, DifferentialGeometry.Geometry.Curvature.vec4]
 
-@[simp] theorem freezeMiddle04Field_apply
+@[simp] theorem freezeMiddleFieldOfRankFour_apply
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (x : M) :
-    freezeMiddle04Field (I := I) (M := M) A Y Z x =
+    freezeMiddleFieldOfRankFour (I := I) (M := M) A Y Z x =
       freezeFirstTwo0S (I := I)
         ((A x).domDomCongr covariantFourTracePerm)
         (vec2 (I := I) (Y x) (Z x)) := by
-  unfold freezeMiddle04Field
+  unfold freezeMiddleFieldOfRankFour
   rfl
 
 theorem differential_metricTrace_eq_trace_totalNabla_inBasis

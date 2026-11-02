@@ -21,7 +21,7 @@ theorem edist_lt_near_left_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
     ∃ s₁ : ℝ, s₁ < b ∧ ∀ s ∈ Icc s₁ b, riemannianEDistOf (G.flow.base.metric s) p q < X :=
   edist_lt_near_right_of_regular G.flow G.equation G.lt subset_rfl subset_rfl p q hX
 
-theorem hUSCtop_of_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem distance_lt_eventually_of_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) {σ : ℝ} (hσ : σ = b) (p q : P.Carrier) (X' : ℝ≥0∞)
     (h : riemannianEDistOf (G.flow.base.metric σ) p q < X') :
     ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ σ, riemannianEDistOf (G.flow.base.metric s') p q < X' := by
@@ -30,14 +30,14 @@ theorem hUSCtop_of_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
 
 namespace ObservedHistory
 
-theorem hUSCtop_of_finalClosedSlab (H : ObservedHistory.{u})
+theorem distance_lt_eventually_of_terminalClosedSlab (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) :
     (σ : ℝ) = H.horizon → ∀ (hfT : H.time (Fin.last H.eventCount) < H.horizon)
       (p q : (H.stage (Fin.last H.eventCount)).Carrier) (X' : ℝ≥0∞),
       riemannianEDistOf ((H.finalSlab hfT).flow.base.metric σ) p q < X' →
       ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ (σ : ℝ),
         riemannianEDistOf ((H.finalSlab hfT).flow.base.metric s') p q < X' :=
-  fun hσ hfT p q X' h => hUSCtop_of_closedSlab (H.finalSlab hfT) hσ p q X' h
+  fun hσ hfT p q X' h => distance_lt_eventually_of_closedSlab (H.finalSlab hfT) hσ p q X' h
 
 theorem exists_top_ceiling_general :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -108,7 +108,7 @@ theorem exists_top_ceiling_general :
     seedTrace a₀ ha₀ hpin hσT has y R L hR hgood hQb hstep haS haσ haL hdepth hRa z hz A hℓ hKℓ
     hℓr hKr hKC hℓρ hρL q T₀ hT₀ records hOld hcan hDm hacc hm hscale hzy hdσ hnum
   exact h hC2 KH haT hsmall hclock seedTrace ha₀ hpin hσT has y L hR hgood hQb hstep haS haσ
-    (hUSCtop_of_finalClosedSlab KH.toHistory σ) haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC
+    (distance_lt_eventually_of_terminalClosedSlab KH.toHistory σ) haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC
     hℓρ hρL hT₀ records hOld hcan hDm hacc hm hscale hzy hdσ hnum
 
 end ObservedHistory

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86RmBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureNormFromScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
@@ -121,7 +121,7 @@ theorem finalSlab_restrictIncoming_initial (K : RetainedCoreHistory.{u})
     G.flow.base.metric (K.time (Fin.last K.eventCount)) =
       K.initialMetric (Fin.last K.eventCount) := by
   rw [hG]
-  exact K.final_initial hfin
+  exact K.horizon_slab_initial_metric hfin
 
 theorem hpinX_of_initial {H : ℕ → RetainedCoreHistory.{u}} {s t : ℕ → ℝ}
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)

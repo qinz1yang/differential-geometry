@@ -48,14 +48,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScaleComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolumeBase
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointedCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeScalarEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Wire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
 import DifferentialGeometry.Geometry.Hyperbolic.ThickPointDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
 import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchPieces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU
@@ -68,8 +68,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.RegularMinimizerBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialAtClosedTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylNK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11XPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylinderComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlOfPositiveMaximum
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
@@ -297,7 +297,7 @@ theorem no_scalar_curvature_blowup_sequence_of_scaled_trace_window (P : Oriented
         pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+        surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -694,8 +694,8 @@ theorem enhanced_full_conclusion_of_scaled_trace_window (P : OrientedThreeStage.
               (1200 * metricScalarAt ((F.tower.history (idx (f i))).toHistory.stageMetric
                   ((F.tower.history (idx (f i))).toHistory.activeStage (t (f i))) (t (f i)))
                 (Phi.map i (ray (times m)))))
-    (hp : HP6bTwoLevelTime.{u} P g) :
-    A12EnhancedFullConclusion P g := by
+    (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
+    enhancedSurgeryFullExistence P g := by
   apply a12EnhancedFull_of_hnreg P g _ hp
   apply native_hnreg_of_hnzero P g
   exact no_scalar_curvature_blowup_sequence_of_scaled_trace_window P g hSL1 hBorn hneckRay

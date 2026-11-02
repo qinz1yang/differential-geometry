@@ -74,7 +74,7 @@ theorem exists_lRegularizedMinC1
     refine ⟨lRegularizedAction S T alpha0 a b, alpha0, halpha0, h0a, h0b, rfl⟩
   have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   let gRef : SmoothRiemannianMetric I M := S.family.metric t0
   obtain ⟨c, C, hc, hcoerc⟩ :=
     exists_lRegularizedAction_coercivity_constants (I := I) S hS T t0 t1 gRef a b hab htime hback

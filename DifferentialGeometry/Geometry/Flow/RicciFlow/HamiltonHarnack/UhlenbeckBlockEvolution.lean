@@ -978,7 +978,7 @@ private theorem hamilton_perturbed_harnack_block_evolution_within_of_pulled_test
               (vec2 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)))) ^ 2) -
           2 * psi clock.time *
             (∑ e : Fin n, ∑ i : Fin n, ∑ j : Fin n,
-              (hamiltonTestJetDU clock
+              (hamiltonTestJetDerivU clock
                 (fun p q => metricRicci (I := I) (M := M)
                   (S.base.metric clock.time) x
                     (vec2 (I := I) (φ clock.time x (basis p)) (φ clock.time x (basis q))))
@@ -1107,7 +1107,7 @@ theorem hamilton_perturbed_harnack_block_evolution_within_pullback
               (vec2 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)))) ^ 2) -
           2 * psi clock.time *
             (∑ e : Fin n, ∑ i : Fin n, ∑ j : Fin n,
-              (hamiltonTestJetDU clock
+              (hamiltonTestJetDerivU clock
                 (fun p q => metricRicci (I := I) (M := M)
                   (S.base.metric clock.time) x
                     (vec2 (I := I) (φ clock.time x (basis p)) (φ clock.time x (basis q))))

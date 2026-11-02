@@ -182,7 +182,7 @@ theorem last_event_lt_horizon_of_depth_extension_residual
   obtain ⟨hfin, _⟩ := hQ.2.2.2.2.2.2.1
   exact hfin
 
-theorem not_E_DW_of_hfinFail
+theorem not_driverResidualAtHorizon_of_not_last_event_lt_horizon
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
@@ -211,7 +211,7 @@ theorem qslabTel_of_E
   obtain ⟨Q, a₀K, hQ⟩ := hpinch.2.2
   exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.2.2.1, hQ.2.2.2.2.2.1⟩
 
-theorem not_E_DW_of_qslabFail
+theorem not_driverResidualAtHorizon_of_not_eventSlabDerivativeResidual
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
@@ -241,7 +241,7 @@ theorem hfinTel_of_E
   obtain ⟨hfin, _⟩ := ha₀K.2.2.2.2.2.1
   exact hfin
 
-theorem not_E_DT_of_hfinFail
+theorem not_timeDerivativeDriverResidualEstimate_of_not_last_event_lt_horizon
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
@@ -268,7 +268,7 @@ theorem last_event_lt_horizon_of_subsequential_depth_extension_residual
   obtain ⟨hfin, _⟩ := hQ.2.2.2.1
   exact hfin
 
-theorem not_E2_DW_of_hfinFail
+theorem not_subsequentialDepthExtensionResidual_of_not_last_event_lt_horizon
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
@@ -294,7 +294,7 @@ theorem eventSlabsDerivative_of_subsequentialDepthExtensionResidual
   obtain ⟨Q, hQ⟩ := hCst.2.2
   exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.1, hQ.2.2.1⟩
 
-theorem not_E2_DW_of_qslabFail
+theorem not_subsequentialDepthExtensionResidual_of_not_eventSlabDerivativeResidual
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
@@ -320,7 +320,7 @@ theorem last_event_lt_horizon_of_depth_extension_residual_with_age
   obtain ⟨hfin, _⟩ := hCst.2.2.2.2.1
   exact hfin
 
-theorem not_E2_DT_of_hfinFail
+theorem not_driverResidualEstimateWithAge_of_not_last_event_lt_horizon
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
@@ -350,7 +350,7 @@ theorem hfinTel_of_E_Cg
   obtain ⟨hfin, _⟩ := hQ.2.2.2.2.2.2.1
   exact hfin
 
-theorem not_E_Cg_DC_of_hfinFail
+theorem not_driverResidualEstimateWithCurvatureLowerBound_of_not_last_event_lt_horizon
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
@@ -379,7 +379,7 @@ theorem qslabTel_of_E_Cg
   obtain ⟨Q, a₀K, hQ⟩ := hpinch.2.2
   exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.2.2.1, hQ.2.2.2.2.2.1⟩
 
-theorem not_E_Cg_DC_of_qslabFail
+theorem not_driverResidualEstimateWithCurvatureLowerBound_of_not_eventSlabDerivativeResidual
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
@@ -388,12 +388,12 @@ theorem not_E_Cg_DC_of_qslabFail
     ¬ DrvResE_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
   fun h => hbad (qslabTel_of_E_Cg h)
 
-theorem hfinTel_of_E_DT_Cg
+theorem last_event_lt_horizon_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (h : DrvResE_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    (h : timeDerivativeDriverResidualEstimateWithCurvatureLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
     DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
@@ -409,14 +409,14 @@ theorem hfinTel_of_E_DT_Cg
   obtain ⟨hfin, _⟩ := ha₀K.2.2.2.2.2.1
   exact hfin
 
-theorem not_E_DT_Cg_DC_of_hfinFail
+theorem not_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_not_last_event_lt_horizon
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ}
     (hbad : ¬ DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    ¬ DrvResE_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
-  fun h => hbad (hfinTel_of_E_DT_Cg h)
+    ¬ timeDerivativeDriverResidualEstimateWithCurvatureLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
+  fun h => hbad (last_event_lt_horizon_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound h)
 
 theorem hfinTel_of_E2_Cg
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -436,7 +436,7 @@ theorem hfinTel_of_E2_Cg
   obtain ⟨hfin, _⟩ := hQ.2.2.2.1
   exact hfin
 
-theorem not_E2_Cg_DC_of_hfinFail
+theorem not_driverResidualEstimateWithAgeAndCurvatureLowerBound_of_not_last_event_lt_horizon
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
@@ -462,7 +462,7 @@ theorem qslabTel_of_E2_Cg
   obtain ⟨Q, hQ⟩ := hCst.2.2
   exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.1, hQ.2.2.1⟩
 
-theorem not_E2_Cg_DC_of_qslabFail
+theorem not_driverResidualEstimateWithAgeAndCurvatureLowerBound_of_not_eventSlabDerivativeResidual
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
@@ -471,12 +471,12 @@ theorem not_E2_Cg_DC_of_qslabFail
     ¬ DrvResE2_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
   fun h => hbad (qslabTel_of_E2_Cg h)
 
-theorem hfinTel_of_E2_DT_Cg
+theorem last_event_lt_horizon_of_timeDerivativeDriverResidualEstimateWithAgeAndCurvatureLowerBound
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (h : DrvResE2_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    (h : truncatedDriverResidualWithScalarLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
     DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
@@ -488,14 +488,14 @@ theorem hfinTel_of_E2_DT_Cg
   obtain ⟨hfin, _⟩ := hCst.2.2.2.2.1
   exact hfin
 
-theorem not_E2_DT_Cg_DC_of_hfinFail
+theorem not_timeDerivativeDriverResidualEstimateWithAgeAndCurvatureLowerBound_of_not_last_event_lt_horizon
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hbad : ¬ DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    ¬ DrvResE2_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
-  fun h => hbad (hfinTel_of_E2_DT_Cg h)
+    ¬ truncatedDriverResidualWithScalarLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
+  fun h => hbad (last_event_lt_horizon_of_timeDerivativeDriverResidualEstimateWithAgeAndCurvatureLowerBound h)
 
 theorem qslab_refuted (K : ℕ → RetainedCoreHistory.{u}) (Ctime : ℝ≥0) (s R : ℕ → ℝ)
     (hR : ∀ n, 0 < R n) (j : ∀ n, Fin (K n).eventCount)

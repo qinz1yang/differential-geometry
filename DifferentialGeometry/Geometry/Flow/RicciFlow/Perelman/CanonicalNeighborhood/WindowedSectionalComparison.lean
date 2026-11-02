@@ -23,18 +23,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-private local instance sectionalComparisonSourceC1 : IsManifold I3 1 M :=
+private local instance sectionalComparisonSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private theorem riemannOp_norm_le_of_rmNormSq_le
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold I3 ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric I3 N) (z : N) {K : ℝ} (hK : 0 ≤ K)
+    [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
+    (g : SmoothRiemannianMetric ThreeSpaceModel N) (z : N) {K : ℝ} (hK : 0 ≤ K)
     (hrm : normSq0S g z 4 (metricRm04At g z) ≤ K ^ 2)
-    (a b c : TangentSpace I3 z) :
+    (a b c : TangentSpace ThreeSpaceModel z) :
     Real.sqrt (g.inner z (riemannOp (LeviCivita g) z a b c)
       (riemannOp (LeviCivita g) z a b c)) ≤
       K * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) *
@@ -56,7 +56,7 @@ private theorem windowed_metric_inner_sub_le
     {s : ℝ} (hs : s ∈ Icc (-modelDepth delta) 0)
     {y : sourceOpen W.embedding}
     (hy : (y : W.model.M) ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta)) (v w : TangentSpace I3 y) :
+      W.model.basepoint (modelRadius delta)) (v w : TangentSpace ThreeSpaceModel y) :
     |(witnessPullbackMetric W.embedding (rescaledMetric S t (S.scalar t x) W.scalar_pos) s).inner
         y v w - (witnessModelMetric W.embedding W.model.S.base.metric s).inner y v w| ≤
       delta * Real.sqrt ((W.model.S.base.metric s).inner (y : W.model.M) v v) *
@@ -64,13 +64,13 @@ private theorem windowed_metric_inner_sub_le
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (W.model.S.base.metric s) (y : W.model.M)
   have h := abs_apply_le_sqrt_normSq0S (W.model.S.base.metric s) (y : W.model.M) 2
     basis hON (W.comparison.jet 0 s (y : W.model.M))
-    (vec2 (I := I3) (x := (y : W.model.M)) v w)
+    (vec2 (I := ThreeSpaceModel) (x := (y : W.model.M)) v w)
   have hjet : Real.sqrt (normSq0S (W.model.S.base.metric s) (y : W.model.M) 2
       (W.comparison.jet 0 s (y : W.model.M))) ≤ delta :=
     W.comparison.close 0 0 (by omega) s hs (y : W.model.M) hy
   have hprod : (∏ i : Fin 2, Real.sqrt ((W.model.S.base.metric s).inner (y : W.model.M)
-      (vec2 (I := I3) (x := (y : W.model.M)) v w i)
-      (vec2 (I := I3) (x := (y : W.model.M)) v w i))) =
+      (vec2 (I := ThreeSpaceModel) (x := (y : W.model.M)) v w i)
+      (vec2 (I := ThreeSpaceModel) (x := (y : W.model.M)) v w i))) =
       Real.sqrt ((W.model.S.base.metric s).inner (y : W.model.M) v v) *
         Real.sqrt ((W.model.S.base.metric s).inner (y : W.model.M) w w) := by
     rw [Fin.prod_univ_two]
@@ -84,34 +84,34 @@ private theorem windowed_metric_inner_sub_le
 
 omit [SigmaCompactSpace M] in
 theorem secLower_of_metricCovDerivClose
-    {g ĝ : SmoothRiemannianMetric I3 M} {U : Set M} {δ R K c c' L : ℝ}
+    {g ĝ : SmoothRiemannianMetric ThreeSpaceModel M} {U : Set M} {δ R K c c' L : ℝ}
     (hδ : 0 ≤ δ) (hc' : 0 ≤ c') (hL : 0 ≤ L)
-    (hmetric : ∀ y ∈ U, ∀ u v : TangentSpace I3 y,
+    (hmetric : ∀ y ∈ U, ∀ u v : TangentSpace ThreeSpaceModel y,
       |ĝ.inner y u v - g.inner y u v| ≤
         δ * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v))
-    (hdiff : ∀ y ∈ U, ∀ u v w : TangentSpace I3 y,
+    (hdiff : ∀ y ∈ U, ∀ u v w : TangentSpace ThreeSpaceModel y,
       let d := riemannOp (LeviCivita ĝ) y u v w -
         riemannOp (LeviCivita g) y u v w
       Real.sqrt (g.inner y d d) ≤
         R * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v) *
           Real.sqrt (g.inner y w w))
-    (hmodel : ∀ y ∈ U, ∀ u v w : TangentSpace I3 y,
+    (hmodel : ∀ y ∈ U, ∀ u v w : TangentSpace ThreeSpaceModel y,
       let r := riemannOp (LeviCivita g) y u v w
       Real.sqrt (g.inner y r r) ≤
         K * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v) *
           Real.sqrt (g.inner y w w))
-    (hupper : ∀ y ∈ U, ∀ u : TangentSpace I3 y,
+    (hupper : ∀ y ∈ U, ∀ u : TangentSpace ThreeSpaceModel y,
       ĝ.inner y u u ≤ L * g.inner y u u)
     (hsec : SecLower g c U)
     (hsmall : ((1 + δ) * R + δ * K) + c' * L ^ 2 ≤ c) :
     SecLower ĝ c' U := by
-  change ∀ y ∈ U, ∀ u v : TangentSpace I3 y,
+  change ∀ y ∈ U, ∀ u v : TangentSpace ThreeSpaceModel y,
     c' * (ĝ.inner y u u * ĝ.inner y v v - (ĝ.inner y u v) ^ 2) ≤
       metricRm04StandardAt ĝ y u v v u
   refine metricRm04StandardAt_lower_bound_on_of_metric_and_riemannOp_bounds
     ĝ g hδ hc' hL hmetric hdiff hmodel hupper ?_ hsmall
   intro y hy u v
-  have hvec : vec4 (I := I3) (x := y) u v v u =
+  have hvec : vec4 (I := ThreeSpaceModel) (x := y) u v v u =
       (fun i : Fin 4 => ![u, v, v, u] i) := by
     funext i
     fin_cases i <;> rfl
@@ -133,7 +133,7 @@ theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
   let h := W.model.S.base.metric
   let ghat := rescaledMetric S t (S.scalar t x) W.scalar_pos
   let : SigmaCompactSpace (sourceOpen F) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (sourceOpen F).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (sourceOpen F).isOpen)
   have hcomplete : RiemannianMetricComplete (h 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
@@ -145,7 +145,7 @@ theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   have hmetric : ∀ y ∈ (Subtype.val ⁻¹' K.domain.carrier : Set (sourceOpen F)),
-      ∀ u v : TangentSpace I3 y,
+      ∀ u v : TangentSpace ThreeSpaceModel y,
       |(witnessPullbackMetric F ghat 0).inner y u v -
         (witnessModelMetric F h 0).inner y u v| ≤
         delta * Real.sqrt ((witnessModelMetric F h 0).inner y u u) *
@@ -154,7 +154,7 @@ theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
     exact windowed_metric_inner_sub_le W ht0
       (W.canonical_domain_subset_comparison_ball K hbuffer hy) u v
   have hdiff : ∀ y ∈ (Subtype.val ⁻¹' K.domain.carrier : Set (sourceOpen F)),
-      ∀ u v w : TangentSpace I3 y,
+      ∀ u v w : TangentSpace ThreeSpaceModel y,
       let d := riemannOp (LeviCivita (witnessPullbackMetric F ghat 0)) y u v w -
         riemannOp (LeviCivita (witnessModelMetric F h 0)) y u v w
       Real.sqrt ((witnessModelMetric F h 0).inner y d d) ≤
@@ -166,7 +166,7 @@ theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
       W.eps_pos.le W.eps_lt_one horder ht0 (y := y)
       (W.canonical_domain_subset_comparison_ball K hbuffer hy) u v w
   have hmodel : ∀ y ∈ (Subtype.val ⁻¹' K.domain.carrier : Set (sourceOpen F)),
-      ∀ u v w : TangentSpace I3 y,
+      ∀ u v w : TangentSpace ThreeSpaceModel y,
       let r := riemannOp (LeviCivita (witnessModelMetric F h 0)) y u v w
       Real.sqrt ((witnessModelMetric F h 0).inner y r r) ≤
         C2 * Real.sqrt ((witnessModelMetric F h 0).inner y u u) *
@@ -187,7 +187,7 @@ theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
     exact riemannOp_norm_le_of_rmNormSq_le (witnessModelMetric F h 0) y hC2.le
       hmodelnorm u v w
   have hupper : ∀ y ∈ (Subtype.val ⁻¹' K.domain.carrier : Set (sourceOpen F)),
-      ∀ u : TangentSpace I3 y,
+      ∀ u : TangentSpace ThreeSpaceModel y,
       (witnessPullbackMetric F ghat 0).inner y u u ≤
         2 * (witnessModelMetric F h 0).inner y u u := by
     intro y hy u
@@ -206,7 +206,7 @@ theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
       metricRm04StandardAt (witnessModelMetric F h 0) y v w w v
     rw [witnessModelMetric, metricRm04StandardAt_restrictOpen]
     simp only [mfderiv_subtype_val_apply, SmoothRiemannianMetric.restrictOpen_inner]
-    have hvec : vec4 (I := I3) (x := (y : W.model.M)) v w w v =
+    have hvec : vec4 (I := ThreeSpaceModel) (x := (y : W.model.M)) v w w v =
         (fun i : Fin 4 => ![v, w, w, v] i) := by
       funext i
       fin_cases i <;> rfl

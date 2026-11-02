@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_tower_G
+theorem ObservedHistory.event_scalar_comparison_of_towerSeparation
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -121,7 +121,7 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_tower_G
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
   subst hK
   obtain ⟨h1, h2⟩ := hpre_of_supply_tower hTD hanti ind hc hjt htj
-  exact sliceBCBD_kernel_fresh_sep_noProtC_alignedG
+  exact incomingSlab_scalar_ball_bound_of_separation
     (hεcone := hεcone) (hC20 := hC20) (hphi := hphi) (hθ₀ := hθ₀) (hjt := hjt) (htj := htj) (hcanK
     := hcanK) (hacc := hacc) (hrad2 := hrad2) (hord := hord) (hpinchK0 := hpinchK0) (Kh := Kh)
     (hKh := hKh) (σ := σ) (hσ := hσ) (y := y) (hyG := hyG) (R := R) (hRpos := hRpos) (hRn := hRn)

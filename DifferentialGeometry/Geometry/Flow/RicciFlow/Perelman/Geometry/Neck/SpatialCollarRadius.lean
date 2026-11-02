@@ -15,8 +15,8 @@ universe u
 theorem exists_uniform_spatial_neck_closed_collar_radius {eps r : ℝ}
     (heps : 0 < eps) (hr : 0 ≤ r) (hfit : r < eps⁻¹) :
     ∃ B : ℝ, 0 < B ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-        (g : SmoothRiemannianMetric I3 M) (p : M) (nk : SpatialNeck g eps p),
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+        (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p),
         ∀ x ∈ nk.map '' (univ ×ˢ Icc (-r) r),
           riemannianEDistOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) p x ≤
             ENNReal.ofReal B := by
@@ -34,8 +34,8 @@ theorem exists_uniform_spatial_neck_closed_collar_radius {eps r : ℝ}
   exact ⟨hz.1, by linarith only [hz.2.1, hrL], by linarith only [hz.2.2, hrL]⟩
 
 theorem eventually_spatial_neck_collar_subset_of_tendsto_endpoint
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hintrinsic : ∀ x y : M, riemannianEDistOf g x y = ENNReal.ofReal (dist x y))
     {eps r delta : ℝ} (hr : 0 ≤ r) (hfit : r < eps⁻¹)
     (U : Set M) (endpoint : UniformSpace.Completion M) (hdelta : 0 < delta)

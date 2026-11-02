@@ -32,25 +32,25 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
 
 local instance instMetricN_TCP03S_KA5_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP03S_KA5_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP03S_KA5_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem slim_chart_coordinate_comparison_of_scaled
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.slim.centres) {x x' : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j))
     (hx' : x' ∈ ball j (10 ^ 6 * Δ / σs * ρ j)) (hd : 10 ^ 6 * Δ * ρ j < dist x x')
@@ -95,7 +95,7 @@ theorem slim_chart_coordinate_comparison_of_scaled
         x').fst -
         (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ S.split
           x).fst) / ((ρ j)⁻¹ * @dist X mX.toDist x x')| < σs := by
-    let P := S.packet
+    let P := S.zeroLevelChart
     let hMc : CompleteSpace X := ‹CompleteSpace X›
     let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)
     let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hrj)
@@ -111,7 +111,7 @@ theorem slim_chart_coordinate_comparison_of_scaled
   rw [hlin, he] at hT
   exact hT
 
-theorem slim_comparison_slim_lift (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+theorem slim_comparison_slim_lift (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.slim.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
     (ht : 0 ≤ t) (hroom : Rx + t + 2 * β 1 ≤ (β 1)⁻¹) :
@@ -145,7 +145,7 @@ theorem slim_comparison_slim_lift (L : LocalPacketsOnB X g hmetric ρ hρ Λ β 
   exact h2
 
 theorem abs_slimRawCoord_sub_le
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.slim.centres) {y z : X} (hy : (ρ j)⁻¹ * dist y j < (β 1)⁻¹)
     (hz : (ρ j)⁻¹ * dist z j < (β 1)⁻¹) :
@@ -169,7 +169,7 @@ theorem abs_slimRawCoord_sub_le
   linarith [(abs_le.mp hd).2]
 
 theorem slim_coord_mvfderiv_lower_bound
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.slim.centres) {x y : X} (hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j))
     (hyL : y ∈ ball j (10 ^ 6 * Δ / σs * ρ j)) (hΔ : 1 ≤ Δ) (hbpos : 0 < β 1)
@@ -203,7 +203,7 @@ theorem slim_coord_mvfderiv_lower_bound
     (by linarith [(abs_lt.mp hlift).1]) hT
 
 theorem circleCoord_mvfderiv_lower_bound_of_slim_alignment
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x y z : X} (hx : x ∈ ball i (10 * ρ i))
@@ -289,7 +289,7 @@ theorem circleCoord_mvfderiv_lower_bound_of_slim_alignment
   linarith
 
 theorem exists_unit_vector_slim_and_circle_lower_bound
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
@@ -360,7 +360,7 @@ theorem exists_unit_vector_slim_and_circle_lower_bound
   exact ⟨w₀, hw₀, by linarith, by linarith⟩
 
 theorem slim_chart_derivative_comparison
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
@@ -480,58 +480,58 @@ theorem slim_chart_derivative_comparison
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
 theorem slim_comparison_slim_value
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ P.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ
             * ρ j)) :
-    |(P.slim.centre j hj).coord x - slimRawCoord P.toLocalPacketsOnB j x| < vs := by
-  rw [slimRawCoord_eq_of_mem_centres P.toLocalPacketsOnB hj]
+    |(P.slim.centre j hj).coord x - slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j x| < vs := by
+  rw [slimRawCoord_eq_of_mem_centres P.toLocalChartFamilyWithEdgeFamilyOn hj]
   exact P.slim_value j hj x hx
 
 theorem slim_chart_value_comparison
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈
             P.slim.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j)) {E₀ : ℝ}
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
-    (hTR : ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalPacketsOnB j x) -
-        A (circleRawCoord P.toLocalPacketsOnB i x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalPacketsOnB j i)‖ < E₀) :
+    (hTR : ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j x) -
+        A (circleRawCoord P.toLocalChartFamilyWithEdgeFamilyOn i x) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j i)‖ < E₀) :
     ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord x) -
-        A (circleCoord P.toLocalPacketsOnB i hi x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalPacketsOnB j i)‖ <
+        A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j i)‖ <
       ρ j / ρ i * vs + E₀ + γ := by
-  let P' := P.toLocalPacketsOnB
+  let P' := P.toLocalChartFamilyWithEdgeFamilyOn
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]; have := mem_ball.mp hx; have := hρ i; linarith
   have hvj := slim_comparison_slim_value P hj hxL
-  have hvi : ‖circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i x‖ <
+  have hvi : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x‖ <
       γ := by
     have h := (coord_sub_split_lt_and_lipschitz P' hγ hi).1 x hxi
     rw [circleRawCoord_eq_of_mem_centres P' hi]
     exact h
   have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
-  set uj := slimRawCoord P.toLocalPacketsOnB j
+  set uj := slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j
   set ηj := (P.slim.centre j hj).coord
   have hdec : (ρ j / ρ i) • EuclideanSpace.single 0 (ηj x) -
-      A (circleCoord P.toLocalPacketsOnB i hi x) -
+      A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x) -
         (ρ j / ρ i) • EuclideanSpace.single 0 (uj i) =
       (ρ j / ρ i) • EuclideanSpace.single 0 (ηj x - uj x) +
         ((ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRawCoord P' i x) -
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i)) -
-        A (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i x) := by
+        A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x) := by
     have hsub : (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹) =
         EuclideanSpace.single 0 (ηj x) - EuclideanSpace.single 0 (uj x) :=
       PiLp.single_sub 2 (0 : Fin 1)
     rw [map_sub, hsub, smul_sub]
     abel
   rw [hdec]
-  have h3 : ‖A (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i x)‖ <
+  have h3 : ‖A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x)‖ <
       γ := by
     refine lt_of_le_of_lt ?_ hvi
-    have := A.le_opNorm (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i
+    have := A.le_opNorm (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i
         x)
-    nlinarith [norm_nonneg (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord
+    nlinarith [norm_nonneg (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord
         P' i x)]
   have h1 : ‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹)‖ ≤ ρ j / ρ i * vs := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0, PiLp.norm_single, Real.norm_eq_abs]
@@ -539,12 +539,12 @@ theorem slim_chart_value_comparison
   calc _ ≤ ‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹) +
         ((ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRawCoord P' i x) -
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i))‖ +
-        ‖A (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i x)‖ :=
+        ‖A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x)‖ :=
             norm_sub_le _ _
     _ ≤ (‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹)‖ +
         ‖(ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRawCoord P' i x) -
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i)‖) +
-        ‖A (circleCoord P.toLocalPacketsOnB i hi x - circleRawCoord P' i x)‖ := by
+        ‖A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x)‖ := by
         gcongr; exact norm_add_le _ _
     _ < ρ j / ρ i * vs + E₀ + γ := by linarith
 
@@ -555,7 +555,7 @@ theorem exists_slim_chart_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-      (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
           vs ζ Λz U₁ U₂ Ue₁ Ue₂),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -565,20 +565,20 @@ theorem exists_slim_chart_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
         (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
         ∃ A : ℝ² →L[ℝ] ℝ¹, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
           (∀ x, dist x i < 1000 * ρ i →
-            ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalPacketsOnB j x) -
-              A (circleRawCoord P.toLocalPacketsOnB
+            ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j x) -
+              A (circleRawCoord P.toLocalChartFamilyWithEdgeFamilyOn
                 i x) -
-              (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalPacketsOnB j i)‖ <
+              (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j i)‖ <
               θ ^ 2 / 2000) ∧
           ∀ x ∈ ball i (10 * ρ i),
             ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord x) -
-                A (circleCoord P.toLocalPacketsOnB i hi x) -
-                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalPacketsOnB j i)‖ ≤
+                A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x) -
+                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j i)‖ ≤
               θ / 2 ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖(ρ j / ρ i) • EuclideanSpace.single 0
                     (mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord x w) -
-                  A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w)‖ ≤
+                  A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi) x w)‖ ≤
                 θ / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hE₀ : (0 : ℝ) < θ ^ 2 / 2000 := by positivity
   have hθ2 : θ ^ 2 ≤ θ := by
@@ -623,7 +623,7 @@ theorem exists_slim_chart_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁
       U₂ Ue₁ Ue₂ P hΛ hμ
     hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hγ hb hσs hσsθ hvs hσL i hi j hj hmeet
-  let P' := P.toLocalPacketsOnB
+  let P' := P.toLocalChartFamilyWithEdgeFamilyOn
   have hγ0 := circle_adaptation_error_nonneg P' hi
   have hbη : β 1 ≤ η := hb.trans (min_le_left _ _)
   have hbθ : β 1 ≤ θ ^ 2 / 2000 := hb.trans ((min_le_right _ _).trans (min_le_left _ _))
@@ -633,7 +633,7 @@ theorem exists_slim_chart_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
   have hsec₁ := sectionalBoundedBelowAt_of_buffer P' hσ₁ hσ₁le1 hσL i
     (P'.circle.centres_subset hi).1
   have hno := CircleFamilyOn.no_three P'.circle hi hν3 hβ3
-  obtain ⟨-, -, hslim, -, -, -⟩ := active_support_packet P' hΛ hΔ hμ hτ hLΛ hLmax he
+  obtain ⟨-, -, hslim, -, -, -⟩ := active_support_ncard_sum_le_and_local_geometry P' hΛ hΔ hμ hτ hLΛ hLmax he
       hT i
   obtain ⟨-, hratio, hdist, hsub1, -, -⟩ := hslim j hj hmeet
   obtain ⟨-, -, hS1, -, -⟩ := active_support_comparison_row P' hΛ hΔ hμ hτ hLΛ hLmax he hT hγ0 hi
@@ -660,13 +660,13 @@ theorem exists_slim_chart_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
     hratio.2 (by rw [dist_comm]; linarith only [hdist]) hsec₁ hno Sj.Z Ai.Y Sj.instZ Ai.instY Sj.z Ai.a (β 1)
     (β 2) hbη hβ2σ f Ai.split
   have hTR : ∀ x, dist x i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalPacketsOnB j x) -
-        A (circleRawCoord P.toLocalPacketsOnB i x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalPacketsOnB j i)‖ <
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j x) -
+        A (circleRawCoord P.toLocalChartFamilyWithEdgeFamilyOn i x) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j i)‖ <
         θ ^ 2 / 2000 := by
     intro x hx
-    rw [circleRawCoord_eq_of_mem_centres P.toLocalPacketsOnB hi, slimRawCoord_eq_of_mem_centres P.toLocalPacketsOnB hj,
-      slimRawCoord_eq_of_mem_centres P.toLocalPacketsOnB hj]
+    rw [circleRawCoord_eq_of_mem_centres P.toLocalChartFamilyWithEdgeFamilyOn hi, slimRawCoord_eq_of_mem_centres P.toLocalChartFamilyWithEdgeFamilyOn hj,
+      slimRawCoord_eq_of_mem_centres P.toLocalChartFamilyWithEdgeFamilyOn hj]
     have h := hal x hx
     rw [hf x, hf i] at h
     exact h
@@ -677,8 +677,8 @@ theorem exists_slim_chart_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
         ((mem_ball.mp hxj).trans_le (mul_le_mul_of_nonneg_right hslim_radius (hρ j).le))
     have hv :
         ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord x) -
-            A (circleCoord P.toLocalPacketsOnB i hi x) -
-            (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalPacketsOnB j i)‖ <
+            A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x) -
+            (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalChartFamilyWithEdgeFamilyOn j i)‖ <
           ρ j / ρ i * vs + θ ^ 2 / 2000 + γ :=
       slim_chart_value_comparison (E₀ := θ ^ 2 / 2000) P hγ0 hi hj hx hxL A hA
         (hTR x ((mem_ball.mp hx).trans_le
@@ -688,9 +688,9 @@ theorem exists_slim_chart_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
     have hd :
         ‖(ρ j / ρ i) • EuclideanSpace.single 0
               (mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord x w) -
-            A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w)‖ ≤
+            A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi) x w)‖ ≤
           2 * Real.sqrt (4 * ε' + ε' ^ 2) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) :=
-      slim_chart_derivative_comparison (E₀ := θ ^ 2 / 2000) P.toLocalPacketsOnB
+      slim_chart_derivative_comparison (E₀ := θ ^ 2 / 2000) P.toLocalChartFamilyWithEdgeFamilyOn
         hi hj hs hx hxj hΔ hσs hσs12 hbΔ A hA hTR w
     exact hd.trans (mul_le_mul_of_nonneg_right hderivative_budget (Real.sqrt_nonneg _))
 

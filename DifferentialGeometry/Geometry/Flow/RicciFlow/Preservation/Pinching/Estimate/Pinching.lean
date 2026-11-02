@@ -624,7 +624,7 @@ theorem pinchQuotient_slab_continuous_of_ricciNorm
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) := by
     unfold DifferentialGeometry.Analysis.Parabolic.spacetimeSlab
     exact SolutionOn.scalar_continuousOn (I := I) (M := M) S
-      hS.scalarSTCont T
+      hS.scalarContinuousOn T
       (by
         intro t ht
         rw [hD]

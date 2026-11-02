@@ -21,18 +21,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
 
 private theorem eventually_source_ball_capture_near_completion_endpoint
-    {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
-    (g : SmoothRiemannianMetric I3 W)
+    {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+    (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (hmetric : ∀ x y : W, edist x y = riemannianEDistOf g x y)
     (X : FlowSequence.{u})
-    (maps : ∀ i, PartialDiffeomorph I3 I3 W (X.term i).M ∞)
+    (maps : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel W (X.term i).M ∞)
     (hsource : ∀ K : Set W, IsCompact K → ∀ᶠ i in atTop, K ⊆ (maps i).source)
     (hcomp : ∀ K : Set W, IsCompact K → ∀ᶠ i in atTop,
-      ∀ y ∈ K, ∀ v : TangentSpace I3 y,
+      ∀ y ∈ K, ∀ v : TangentSpace ThreeSpaceModel y,
         g.inner y v v ≤ 4 * ((X.term i).S.base.metric 0).inner (maps i y)
-          (mfderiv I3 I3 (maps i) y v) (mfderiv I3 I3 (maps i) y v) ∧
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (maps i) y v) ∧
         ((X.term i).S.base.metric 0).inner (maps i y)
-          (mfderiv I3 I3 (maps i) y v) (mfderiv I3 I3 (maps i) y v) ≤ 4 * g.inner y v v)
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (maps i) y v) ≤ 4 * g.inner y v v)
     {q : UniformSpace.Completion W} {r : ℝ} (hr : 0 < r)
     (hcompact : IsCompact (Metric.closedBall q r))
     (hcover : Metric.closedBall q r ⊆ insert q (range (fun x : W => (x : UniformSpace.Completion W))))
@@ -93,23 +93,23 @@ private theorem eventually_source_ball_capture_near_completion_endpoint
         congr 1
         ring
 
-private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} I3) :
+private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
     RegularSpace L.M := by
   let _ : EMetricSpace L.M := L.emetricSpace
   infer_instance
 
 private theorem eventually_source_ball_capture_on_open_end
-    (X : FlowSequence.{u}) (L : PointedRiemannianManifold.{u, 0, 0} I3) {f : ℕ → ℕ}
+    (X : FlowSequence.{u}) (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) {f : ℕ → ℕ}
     (maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f)
     (hcomp : ∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ i : ℕ, N ≤ i →
-      ∀ y ∈ maps.source i, ∀ v : TangentSpace I3 y,
+      ∀ y ∈ maps.source i, ∀ v : TangentSpace ThreeSpaceModel y,
         (1 - eta) * L.metric.inner y v v ≤
           ((X.term (f i)).S.base.metric 0).inner (maps.partialDiffeomorph i y)
-            (mfderiv I3 I3 (maps.partialDiffeomorph i) y v)
-            (mfderiv I3 I3 (maps.partialDiffeomorph i) y v) ∧
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v) ∧
         ((X.term (f i)).S.base.metric 0).inner (maps.partialDiffeomorph i y)
-            (mfderiv I3 I3 (maps.partialDiffeomorph i) y v)
-            (mfderiv I3 I3 (maps.partialDiffeomorph i) y v) ≤
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v) ≤
           (1 + eta) * L.metric.inner y v v)
     (W : TopologicalSpace.Opens L.M) [PathConnectedSpace W] :
     let _ : PseudoMetricSpace W := (L.metric.restrictOpen W).toPseudoMetricSpace
@@ -138,8 +138,8 @@ private theorem eventually_source_ball_capture_on_open_end
   let _ : PseudoMetricSpace W := (L.metric.restrictOpen W).toPseudoMetricSpace
   let _ : MetricSpace W := MetricSpace.ofT0PseudoMetricSpace W
   intro q r hr hcompact hcover x hx Q a ha hquant
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) W ⟨x 0⟩
-  let F : ∀ i, PartialDiffeomorph I3 I3 W (X.term (f i)).M ∞ :=
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) W ⟨x 0⟩
+  let F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel W (X.term (f i)).M ∞ :=
     fun i => inc.trans (maps.partialDiffeomorph i)
   have hsrc (K : Set W) (hK : IsCompact K) : ∀ᶠ i in atTop, K ⊆ (F i).source := by
     obtain ⟨N, hN⟩ := maps.source_subset (hK.image continuous_subtype_val)
@@ -149,22 +149,22 @@ private theorem eventually_source_ball_capture_on_open_end
     rw [PartialDiffeomorph.trans_source]
     exact ⟨mem_univ _, hN i hi ⟨y, hy, rfl⟩⟩
   have hcmp (K : Set W) (hK : IsCompact K) : ∀ᶠ i in atTop,
-      ∀ y ∈ K, ∀ v : TangentSpace I3 y,
+      ∀ y ∈ K, ∀ v : TangentSpace ThreeSpaceModel y,
         (L.metric.restrictOpen W).inner y v v ≤
           4 * ((X.term (f i)).S.base.metric 0).inner (F i y)
-            (mfderiv I3 I3 (F i) y v) (mfderiv I3 I3 (F i) y v) ∧
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) ∧
         ((X.term (f i)).S.base.metric 0).inner (F i y)
-            (mfderiv I3 I3 (F i) y v) (mfderiv I3 I3 (F i) y v) ≤
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v) ≤
           4 * (L.metric.restrictOpen W).inner y v v := by
     obtain ⟨N, hN⟩ := hcomp (1 / 2) (by norm_num)
     filter_upwards [hsrc K hK, eventually_ge_atTop N] with i hi hiN
     intro y hy v
     have hmem : (y : L.M) ∈ maps.source i := (hi hy).2
-    have hderiv : mfderiv I3 I3 (F i) y v =
-        mfderiv I3 I3 (maps.partialDiffeomorph i) (y : L.M) v := by
+    have hderiv : mfderiv ThreeSpaceModel ThreeSpaceModel (F i) y v =
+        mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) (y : L.M) v := by
       have hd := mfderiv_comp y
         ((maps.partialDiffeomorph i).mdifferentiableAt (by simp) hmem)
-        (hasMFDerivAt_subtype_val (I := I3) W y).mdifferentiableAt
+        (hasMFDerivAt_subtype_val (I := ThreeSpaceModel) W y).mdifferentiableAt
       rw [mfderiv_subtype_val] at hd
       exact DFunLike.congr_fun hd v
     have hh := hN i hiN y hmem v
@@ -200,19 +200,19 @@ theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} (hkappa
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ f : ℕ → ℕ, StrictMono f →
-          ∀ L : PointedRiemannianManifold.{u, 0, 0} I3,
+          ∀ L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel,
           ∀ maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
           ∀ conv : MetricConvergenceData maps,
           (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
           (∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ i : ℕ, N ≤ i →
-            ∀ y ∈ maps.source i, ∀ v : TangentSpace I3 y,
+            ∀ y ∈ maps.source i, ∀ v : TangentSpace ThreeSpaceModel y,
               (1 - eta) * L.metric.inner y v v ≤
                 ((X.term (f i)).S.base.metric 0).inner (maps.partialDiffeomorph i y)
-                  (mfderiv I3 I3 (maps.partialDiffeomorph i) y v)
-                  (mfderiv I3 I3 (maps.partialDiffeomorph i) y v) ∧
+                  (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v)
+                  (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v) ∧
               ((X.term (f i)).S.base.metric 0).inner (maps.partialDiffeomorph i y)
-                  (mfderiv I3 I3 (maps.partialDiffeomorph i) y v)
-                  (mfderiv I3 I3 (maps.partialDiffeomorph i) y v) ≤
+                  (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v)
+                  (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v) ≤
                 (1 + eta) * L.metric.inner y v v) →
           ∀ W : TopologicalSpace.Opens L.M, ∀ hW : PathConnectedSpace W,
           let _ : PathConnectedSpace W := hW

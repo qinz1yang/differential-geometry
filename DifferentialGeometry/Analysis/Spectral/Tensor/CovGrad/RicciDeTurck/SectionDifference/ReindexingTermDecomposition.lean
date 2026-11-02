@@ -201,7 +201,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem connectionDifference_endpoint_cocycle (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (x : M)
+theorem connectionDifference_cocycle (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (x : M)
     (w v : TangentSpace I x) :
     RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x w v =
@@ -350,7 +350,7 @@ theorem inverseMetricSharpFib_sub_inner_g1_realize
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem cotangentCov_leviCivita_diff_endpoint
+theorem cotangentCov_leviCivita_diff_eq_connectionDifference
     (g₀ g₁ g₁' : SmoothRiemannianMetric I M)
     {θ : Π b : M, TangentSpace I b →L[ℝ] ℝ} {x : M}
     (hθ : MDiffAtCotangent (I := I) θ x)
@@ -432,7 +432,7 @@ theorem oTerm_leg_eq_connectionDifference (g₀ g₁ g₁' : SmoothRiemannianMet
   rw [← dualToCotangent_subC]
   congr 1
   ext w
-  have hbridge := cotangentCov_leviCivita_diff_endpoint (I := I) (M := M) g₀ g₁ g₁' hθ dir w
+  have hbridge := cotangentCov_leviCivita_diff_eq_connectionDifference (I := I) (M := M) g₀ g₁ g₁' hθ dir w
   rw [LinearMap.sub_apply]
   simp only [LinearMap.neg_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.flip_apply, ContinuousLinearMap.coe_coe]
@@ -446,7 +446,7 @@ theorem quadTerm_split (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (x : M)
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x q' dir =
       RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (q - q') dir
         + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x q' dir := by
-  rw [← connectionDifference_endpoint_cocycle (I := I) g₀ g₁ g₁' x q' dir]
+  rw [← connectionDifference_cocycle (I := I) g₀ g₁ g₁' x q' dir]
   rw [map_sub, sub_apply]
   abel
 
@@ -692,7 +692,7 @@ theorem combinedLowerTerm_extension_free
             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
             (smoothExtensionTangent (I := I) x (v 0)) (smoothExtensionTangent (I := I) x (v 1)) x :=
     fun i => eq_add_of_sub_eq
-      (covDerivConnectionDifference_diff_endpoint_graded (I := I) (M := M) g₀ g₁ g₁'
+      (covDerivConnectionDifference_diff_eq_graded (I := I) (M := M) g₀ g₁ g₁'
         ⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
           smoothExtensionTangent_contMDiff (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)⟩ Yw Zv x)
   have hgradZ : ∀ i : Fin (Module.finrank ℝ E),
@@ -703,7 +703,7 @@ theorem combinedLowerTerm_extension_free
             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
             (smoothExtensionTangent (I := I) x (v 1)) x :=
     fun i => eq_add_of_sub_eq
-      (covDerivConnectionDifference_diff_endpoint_graded (I := I) (M := M) g₀ g₁ g₁' Zv Yw
+      (covDerivConnectionDifference_diff_eq_graded (I := I) (M := M) g₀ g₁ g₁' Zv Yw
         ⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
           smoothExtensionTangent_contMDiff (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)⟩ x)
   have hregroup :
@@ -1363,7 +1363,7 @@ theorem connectionDifference_three_metrics_order_split (g₀ g₁ g₁' : Smooth
         + inverseMetricSharpFib (I := I) g₁' x
             (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x
               - koszulCovGradCovec (I := I) (M := M) g₀ g₁' X Y x) := by
-  rw [← connectionDifference_endpoint_cocycle (I := I) g₀ g₁ g₁' x (Y x) (X x)]
+  rw [← connectionDifference_cocycle (I := I) g₀ g₁ g₁' x (Y x) (X x)]
   rw [connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ X Y x,
       connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁' X Y x]
   rw [map_sub (inverseMetricSharpFib (I := I) g₁' x)]

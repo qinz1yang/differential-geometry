@@ -47,7 +47,7 @@ theorem sphere_vertexCount {V : VertexLayer sphereW}
     (vlink : VertexModelLink (spherePreparedW sphereJunctions).rows V) : V.vertexCount = 3 :=
   vlink.vertexCount_eq
 
-theorem sphere_vertexLayer_G1_vertex_zero :
+theorem sphere_vertexLayer_vertex_zero :
     (vertexLayer (spherePreparedW sphereJunctions).rows).vertex (0 : Fin 3) =
       sphereVertexLayer.vertex (0 : Fin 3) :=
   rfl
@@ -57,7 +57,7 @@ theorem sphereExistsPortLayer :
       PortModelLink (spherePreparedW sphereJunctions).rows sphereVertexModelLinkW O :=
   exists_portLayer _ _ _
 
-theorem sphere_portLayer_G1_eq :
+theorem sphere_portLayer_eq :
     portLayer (spherePreparedW sphereJunctions).rows sphereVertexLayer sphereVertexModelLinkW =
       spherePortLayer := by
   unfold portLayer spherePortLayer

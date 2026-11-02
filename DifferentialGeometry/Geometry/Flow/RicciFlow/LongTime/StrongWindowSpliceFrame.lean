@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPortHGI
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder

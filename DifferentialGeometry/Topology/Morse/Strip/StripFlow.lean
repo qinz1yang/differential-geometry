@@ -201,12 +201,12 @@ theorem f_chart_of_mem_rightModelSphere {ε : ℝ} (hε : 2 * ε ≤ d.R ^ 2) {y
 
 theorem isCompact_image_leftModelSphere {ε : ℝ} (hε : 2 * ε ≤ d.R ^ 2) :
     IsCompact (d.χ '' d.leftModelSphere ε) :=
-  d.isCompact_image_of_subset (d.isCompact_leftModelSphere ε) d.hRR'
+  d.isCompact_image_of_subset (d.isCompact_leftModelSphere ε) d.normalFormRadius_lt_chartBallRadius
     fun _ hy => d.morseNorm_le_R_of_mem_leftModelSphere hε hy
 
 theorem isCompact_image_rightModelSphere {ε : ℝ} (hε : 2 * ε ≤ d.R ^ 2) :
     IsCompact (d.χ '' d.rightModelSphere ε) :=
-  d.isCompact_image_of_subset (d.isCompact_rightModelSphere ε) d.hRR'
+  d.isCompact_image_of_subset (d.isCompact_rightModelSphere ε) d.normalFormRadius_lt_chartBallRadius
     fun _ hy => d.morseNorm_le_R_of_mem_rightModelSphere hε hy
 
 end MorseNormalChart
@@ -273,7 +273,7 @@ theorem r₀_lt_R (p : M) (hp : p ∈ crit) : (D.chart p hp).r₀ < (D.chart p h
   linarith [(D.chart p hp).hr₀R, (D.chart p hp).hr₀]
 
 theorem r₀_lt_R' (p : M) (hp : p ∈ crit) : (D.chart p hp).r₀ < (D.chart p hp).R' :=
-  (D.r₀_lt_R p hp).trans (D.chart p hp).hRR'
+  (D.r₀_lt_R p hp).trans (D.chart p hp).normalFormRadius_lt_chartBallRadius
 
 theorem isOpen_smallBall (p : M) (hp : p ∈ crit) : IsOpen (D.smallBall p hp) :=
   (D.chart p hp).isOpen_image_of_lt (D.r₀_lt_R' p hp).le

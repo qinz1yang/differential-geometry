@@ -41,18 +41,18 @@ private theorem contDiffAt_bridgeRe2_comp {f g : E → ℝ} {z : E} (hf : ContDi
 
 private theorem contDiffAt_bridgeQ2_comp {f g : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z)
     (hg : ContDiffAt ℝ ∞ g z) (hz : 0 < g z) :
-    ContDiffAt ℝ ∞ (fun w => bridgeQ2 (f w) (g w)) z := by
+    ContDiffAt ℝ ∞ (fun w => bridgeTwoImagSq (f w) (g w)) z := by
   obtain ⟨h1, h2⟩ := contDiffAt_sigmaPair_comp hf hg hz
-  have h0 : ContDiffAt ℝ ∞ (fun w => bridgeP2 (f w) (g w)) z := by
-    unfold bridgeP2
+  have h0 : ContDiffAt ℝ ∞ (fun w => bridgeTwoRadialFactor (f w) (g w)) z := by
+    unfold bridgeTwoRadialFactor
     fun_prop (disch := positivity)
-  unfold bridgeQ2
+  unfold bridgeTwoImagSq
   fun_prop
 
 private theorem contDiffAt_bridgeIm2_comp {f g : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z)
     (hg : ContDiffAt ℝ ∞ g z) (hz : 0 < g z) :
     ContDiffAt ℝ ∞ (fun w => bridgeIm2 (f w) (g w)) z := by
-  have hq := (contDiffAt_bridgeQ2_comp hf hg hz).sqrt (bridgeQ2_pos hz).ne'
+  have hq := (contDiffAt_bridgeQ2_comp hf hg hz).sqrt (bridgeTwoImagSq_pos hz).ne'
   have hw : ContDiffAt ℝ ∞ (fun w => wallTwo (f w) (g w)) z := by
     unfold wallTwo
     fun_prop
@@ -89,14 +89,14 @@ private theorem bridgeRe2_half_sub (x y : ℝ) : bridgeRe2 (1 / 2 - x) y = -brid
   ring
 
 private theorem bridgeIm2_half_sub (x y : ℝ) : bridgeIm2 (1 / 2 - x) y = bridgeIm2 x y := by
-  have hP : bridgeP2 (1 / 2 - x) y = bridgeP2 x y := by
-    unfold bridgeP2
+  have hP : bridgeTwoRadialFactor (1 / 2 - x) y = bridgeTwoRadialFactor x y := by
+    unfold bridgeTwoRadialFactor
     rw [sub_sub_cancel]
     ring
   have hW : wallTwo (1 / 2 - x) y = wallTwo x y := by
     unfold wallTwo
     ring
-  unfold bridgeIm2 bridgeQ2
+  unfold bridgeIm2 bridgeTwoImagSq
   rw [hP, hW, sub_sub_cancel]
   ring_nf
 
@@ -141,21 +141,21 @@ theorem bridgeTwo_wallReflection (z : ℍ) :
       -(c * wallTwo z.re z.im) := hW
   have hIm : bridgeIm2 (wallReflection 2 • z).re (wallReflection 2 • z).im =
       -bridgeIm2 z.re z.im := by
-    have qw := Real.sqrt_pos.2 (bridgeQ2_pos (x := (wallReflection 2 • z).re) hw)
-    have qz := Real.sqrt_pos.2 (bridgeQ2_pos (x := z.re) hz)
+    have qw := Real.sqrt_pos.2 (bridgeTwoImagSq_pos (x := (wallReflection 2 • z).re) hw)
+    have qz := Real.sqrt_pos.2 (bridgeTwoImagSq_pos (x := z.re) hz)
     unfold bridgeIm2 at hsq ⊢
     rw [hWw] at hsq ⊢
     rcases eq_or_ne (wallTwo z.re z.im) 0 with ha | ha
     · simp [ha]
-    · have hm : (c * Real.sqrt (bridgeQ2 (wallReflection 2 • z).re (wallReflection 2 • z).im) -
-          Real.sqrt (bridgeQ2 z.re z.im)) *
-          (c * Real.sqrt (bridgeQ2 (wallReflection 2 • z).re (wallReflection 2 • z).im) +
-          Real.sqrt (bridgeQ2 z.re z.im)) = 0 := by
+    · have hm : (c * Real.sqrt (bridgeTwoImagSq (wallReflection 2 • z).re (wallReflection 2 • z).im) -
+          Real.sqrt (bridgeTwoImagSq z.re z.im)) *
+          (c * Real.sqrt (bridgeTwoImagSq (wallReflection 2 • z).re (wallReflection 2 • z).im) +
+          Real.sqrt (bridgeTwoImagSq z.re z.im)) = 0 := by
         have h2 : wallTwo z.re z.im ^ 2 *
-            ((c * Real.sqrt (bridgeQ2 (wallReflection 2 • z).re (wallReflection 2 • z).im) -
-              Real.sqrt (bridgeQ2 z.re z.im)) *
-            (c * Real.sqrt (bridgeQ2 (wallReflection 2 • z).re (wallReflection 2 • z).im) +
-              Real.sqrt (bridgeQ2 z.re z.im))) = 0 := by
+            ((c * Real.sqrt (bridgeTwoImagSq (wallReflection 2 • z).re (wallReflection 2 • z).im) -
+              Real.sqrt (bridgeTwoImagSq z.re z.im)) *
+            (c * Real.sqrt (bridgeTwoImagSq (wallReflection 2 • z).re (wallReflection 2 • z).im) +
+              Real.sqrt (bridgeTwoImagSq z.re z.im))) = 0 := by
           linear_combination hsq
         exact (mul_eq_zero.1 h2).resolve_left (pow_ne_zero 2 ha)
       have hcs := (mul_eq_zero.1 hm).resolve_right (by positivity)
@@ -281,9 +281,9 @@ theorem exists_hasDerivAt_angleTwoHole {X Y : ℝ} (hY : 0 < Y) :
   have hfi : ContDiffAt ℝ ∞ (fun t => holeInvIm t Y) X := by
     unfold holeInvIm
     fun_prop (disch := positivity)
-  have hqd : DifferentiableAt ℝ (fun t => Real.sqrt (bridgeQ2 (holeInvRe t Y) (holeInvIm t Y))) X :=
+  have hqd : DifferentiableAt ℝ (fun t => Real.sqrt (bridgeTwoImagSq (holeInvRe t Y) (holeInvIm t Y))) X :=
     ((contDiffAt_bridgeQ2_comp hfr hfi (holeInvIm_pos hY)).sqrt
-      (bridgeQ2_pos (holeInvIm_pos hY)).ne').differentiableAt (by simp)
+      (bridgeTwoImagSq_pos (holeInvIm_pos hY)).ne').differentiableAt (by simp)
   have hW : HasDerivAt (fun t => (1 + 2 * t) / (16 * (t ^ 2 + Y ^ 2)))
       ((2 * (16 * (X ^ 2 + Y ^ 2)) - (1 + 2 * X) * (32 * X)) / (16 * (X ^ 2 + Y ^ 2)) ^ 2) X := by
     have h1 : HasDerivAt (fun t : ℝ => 1 + 2 * t) 2 X := by
@@ -295,20 +295,20 @@ theorem exists_hasDerivAt_angleTwoHole {X Y : ℝ} (hY : 0 < Y) :
     convert h1.div h2 (by positivity) using 1
   have eI : (fun t => bridgeIm2 (holeInvRe t Y) (holeInvIm t Y)) = fun t =>
       (1 + 2 * t) / (16 * (t ^ 2 + Y ^ 2)) *
-        Real.sqrt (bridgeQ2 (holeInvRe t Y) (holeInvIm t Y)) := by
+        Real.sqrt (bridgeTwoImagSq (holeInvRe t Y) (holeInvIm t Y)) := by
     funext t
     rw [bridgeIm2, wallTwo_holeInv hY]
   have hI : HasDerivAt (fun t => bridgeIm2 (holeInvRe t Y) (holeInvIm t Y))
       ((2 * (16 * (X ^ 2 + Y ^ 2)) - (1 + 2 * X) * (32 * X)) / (16 * (X ^ 2 + Y ^ 2)) ^ 2 *
-          Real.sqrt (bridgeQ2 (holeInvRe X Y) (holeInvIm X Y)) +
+          Real.sqrt (bridgeTwoImagSq (holeInvRe X Y) (holeInvIm X Y)) +
         (1 + 2 * X) / (16 * (X ^ 2 + Y ^ 2)) *
-          deriv (fun t => Real.sqrt (bridgeQ2 (holeInvRe t Y) (holeInvIm t Y))) X) X := by
+          deriv (fun t => Real.sqrt (bridgeTwoImagSq (holeInvRe t Y) (holeInvIm t Y))) X) X := by
     rw [eI]
     exact hW.mul hqd.hasDerivAt
   have hRp : 0 < 3 / 2 - bridgeRe2 (holeInvRe X Y) (holeInvIm X Y) :=
     sub_pos.2 (bridgeRe2_lt _ _)
-  have hqp : 0 < Real.sqrt (bridgeQ2 (holeInvRe X Y) (holeInvIm X Y)) :=
-    Real.sqrt_pos.2 (bridgeQ2_pos (holeInvIm_pos hY))
+  have hqp : 0 < Real.sqrt (bridgeTwoImagSq (holeInvRe X Y) (holeInvIm X Y)) :=
+    Real.sqrt_pos.2 (bridgeTwoImagSq_pos (holeInvIm_pos hY))
   refine ⟨_, ?_, (hasDerivAt_arctan_div hR hI hRp.ne').const_sub Real.pi⟩
   rw [neg_lt_zero]
   rcases eq_or_ne (1 + 2 * X) 0 with hx | hx
@@ -334,8 +334,8 @@ theorem exists_hasDerivAt_angleTwoHole {X Y : ℝ} (hY : 0 < Y) :
       exact mul_ne_zero (div_ne_zero hx (by positivity)) hqp.ne'
     rw [arctan_div_deriv_eq hR hI hK hI0, bridgeIm2, wallTwo_holeInv hY, neg_neg]
     rw [show k * (1 + 2 * X) / ((1 + 2 * X) / (16 * (X ^ 2 + Y ^ 2)) *
-        Real.sqrt (bridgeQ2 (holeInvRe X Y) (holeInvIm X Y))) =
-        16 * (X ^ 2 + Y ^ 2) * k / Real.sqrt (bridgeQ2 (holeInvRe X Y) (holeInvIm X Y)) by
+        Real.sqrt (bridgeTwoImagSq (holeInvRe X Y) (holeInvIm X Y))) =
+        16 * (X ^ 2 + Y ^ 2) * k / Real.sqrt (bridgeTwoImagSq (holeInvRe X Y) (holeInvIm X Y)) by
       field_simp]
     positivity
 

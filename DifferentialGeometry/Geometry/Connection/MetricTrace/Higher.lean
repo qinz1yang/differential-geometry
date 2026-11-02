@@ -34,7 +34,7 @@ private theorem headFreezeNabla
     (U V : TangentSpace I x) :
     let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2 :=
-      freezeHead03Field (I := I) (M := M) A Y
+      freezeHeadFieldOfRankThree (I := I) (M := M) A Y
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B x (vec3 (I := I) (X x) U V) =
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -42,7 +42,7 @@ private theorem headFreezeNabla
   classical
   let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
-    freezeHead03Field (I := I) (M := M) A Y
+    freezeHeadFieldOfRankThree (I := I) (M := M) A Y
   obtain ⟨Usec, hUsec, hUcov⟩ :=
     TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x U
   obtain ⟨Vsec, hVsec, hVcov⟩ :=
@@ -130,7 +130,7 @@ private theorem headFreezeNabla
         3 cov A x (vec4 (I := I) (X x) (Y x) U V) := by
         simpa [metricTrace_finCons_vec3_eq_vec4 (I := I)] using hAtot.symm
 
-theorem nabla2Trace02
+theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
     [T2Space M] [IsManifold I 1 M]
     [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -179,7 +179,7 @@ theorem nabla2Trace02
     TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x Y
   let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
-    freezeHead03Field (I := I) (M := M) nablaA Ysec
+    freezeHeadFieldOfRankThree (I := I) (M := M) nablaA Ysec
   have hfirst :
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov A nablaA := by
@@ -344,7 +344,7 @@ private theorem tailFreezeNabla
     (U V : TangentSpace I x) :
     let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2 :=
-      freezeTail04Field (I := I) (M := M) A Y Z
+      freezeTailFieldOfRankFour (I := I) (M := M) A Y Z
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B x (vec3 (I := I) (X x) U V) =
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -352,7 +352,7 @@ private theorem tailFreezeNabla
   classical
   let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
-    freezeTail04Field (I := I) (M := M) A Y Z
+    freezeTailFieldOfRankFour (I := I) (M := M) A Y Z
   obtain ⟨Usec, hUsec, hUcov⟩ :=
     TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x U
   obtain ⟨Vsec, hVsec, hVcov⟩ :=
@@ -455,7 +455,7 @@ private theorem middleFreezeNabla
     (U V : TangentSpace I x) :
     let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2 :=
-      freezeMiddle04Field (I := I) (M := M) A Y Z
+      freezeMiddleFieldOfRankFour (I := I) (M := M) A Y Z
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B x (vec3 (I := I) (X x) U V) =
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -463,7 +463,7 @@ private theorem middleFreezeNabla
   classical
   let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
-    freezeMiddle04Field (I := I) (M := M) A Y Z
+    freezeMiddleFieldOfRankFour (I := I) (M := M) A Y Z
   obtain ⟨Usec, hUsec, hUcov⟩ :=
     TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x U
   obtain ⟨Vsec, hVsec, hVcov⟩ :=
@@ -511,7 +511,7 @@ private theorem middleFreezeNabla
         funext a
         fin_cases a <;> rfl
       rw [hV2p, hV4p]
-      simp only [B, freezeMiddle04Field_apply, freezeFirstTwo0S_apply]
+      simp only [B, freezeMiddleFieldOfRankFour_apply, freezeFirstTwo0S_apply]
       rw [metricTrace_input_vec2_eq_vec4]
       change (A p) (fun i =>
         vec4 (I := I) (Usec p) (Vsec p) (Y p) (Z p) (covariantFourTracePerm i)) = _
@@ -600,7 +600,7 @@ theorem nabla_metricTraceCovariantFourField
     TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x Z
   let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
-    freezeMiddle04Field (I := I) (M := M) A Ysec Zsec
+    freezeMiddleFieldOfRankFour (I := I) (M := M) A Ysec Zsec
   let traceB : M -> Real := fun y => metricTracePair0SAt (I := I) g (B y)
   let dTraceB := differential1FormFun (I := I) traceB x
   let V2 : Fin 2 -> ContMDiffSection I E (∞ : WithTop ℕ∞)

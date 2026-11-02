@@ -55,15 +55,15 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
 theorem scalar_le_four_mul_max_of_gradient_bound_at_time
     {Cgrad : ℝ≥0} {qcan t r : ℝ} {x y : P.Carrier}
-    (hgrad : ∀ w, qcan < G.flow.scalar t w → ∀ v : TangentSpace I3 w,
+    (hgrad : ∀ w, qcan < G.flow.scalar t w → ∀ v : TangentSpace ThreeSpaceModel w,
       |scalarDifferential G.flow t w v| ≤
         Cgrad * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
           Real.sqrt ((G.flow.base.metric t).inner w v v))
     (hx : 0 < G.flow.scalar t x)
     (hr : (Cgrad : ℝ) * r * Real.sqrt (max (G.flow.scalar t x) qcan) ≤ 1 / 4)
-    (hy : y ∈ riemannianClosedBallOf (I := I3) (G.flow.base.metric t) x r) :
+    (hy : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (G.flow.base.metric t) x r) :
     G.flow.scalar t y ≤ 4 * max (G.flow.scalar t x) qcan := by
-  have : IsManifold I3 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeSpaceModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
   exact scalar_le_four_mul_max_of_gradient_bound G.flow hgrad hx hr hy
 
 theorem scalar_le_four_mul_max_of_gradientBoundBefore
@@ -71,7 +71,7 @@ theorem scalar_le_four_mul_max_of_gradientBoundBefore
     (hG : G.GradientBoundBefore Cgrad qcan t₀) (ht : t ∈ Ioo a t₀)
     (hx : 0 < G.flow.scalar t x)
     (hr : (Cgrad : ℝ) * r * Real.sqrt (max (G.flow.scalar t x) qcan) ≤ 1 / 4)
-    (hy : y ∈ riemannianClosedBallOf (I := I3) (G.flow.base.metric t) x r) :
+    (hy : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (G.flow.base.metric t) x r) :
     G.flow.scalar t y ≤ 4 * max (G.flow.scalar t x) qcan :=
   G.scalar_le_four_mul_max_of_gradient_bound_at_time (fun w hw => hG w t ht hw) hx hr hy
 
@@ -81,7 +81,7 @@ theorem scalar_le_four_mul_max_of_gradientBoundOn
     (htη : t < t₀ + η) (hts : t < s)
     (hx : 0 < G.flow.scalar t x)
     (hr : (Cgrad : ℝ) * r * Real.sqrt (max (G.flow.scalar t x) qcan) ≤ 1 / 4)
-    (hy : y ∈ riemannianClosedBallOf (I := I3) (G.flow.base.metric t) x r) :
+    (hy : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (G.flow.base.metric t) x r) :
     G.flow.scalar t y ≤ 4 * max (G.flow.scalar t x) qcan :=
   G.scalar_le_four_mul_max_of_gradient_bound_at_time
     (fun w hw => hG w t hat ht₀ htη hts hw) hx hr hy
@@ -120,14 +120,14 @@ private theorem scalar_le_two_mul_of_derivativeBoundBefore_at
 
 theorem scalar_le_eight_mul_max_of_gradient_bound_of_derivativeBoundBefore
     {Cgrad Ctime : ℝ≥0} {qcan t r v : ℝ} {x y : P.Carrier}
-    (hgrad : ∀ w, qcan < G.flow.scalar t w → ∀ e : TangentSpace I3 w,
+    (hgrad : ∀ w, qcan < G.flow.scalar t w → ∀ e : TangentSpace ThreeSpaceModel w,
       |scalarDifferential G.flow t w e| ≤
         Cgrad * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
           Real.sqrt ((G.flow.base.metric t).inner w e e))
     (hderiv : G.DerivativeBoundBefore Ctime qcan t) (hts : t < s)
     (hx : 0 < G.flow.scalar t x)
     (hr : (Cgrad : ℝ) * r * Real.sqrt (max (G.flow.scalar t x) qcan) ≤ 1 / 4)
-    (hy : y ∈ riemannianClosedBallOf (I := I3) (G.flow.base.metric t) x r)
+    (hy : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (G.flow.base.metric t) x r)
     (hav : a ≤ v) (hvt : v ≤ t)
     (htime : Ctime * max (G.flow.scalar t x) qcan * (t - v) ≤ 1 / 8) :
     G.flow.scalar v y ≤ 8 * max (G.flow.scalar t x) qcan := by
@@ -144,7 +144,7 @@ theorem scalar_le_eight_mul_max_of_gradientBoundBefore_of_derivativeBoundBefore
     (ht : t ∈ Ioo a t₀) (hts : t < s)
     (hx : 0 < G.flow.scalar t x)
     (hr : (Cgrad : ℝ) * r * Real.sqrt (max (G.flow.scalar t x) qcan) ≤ 1 / 4)
-    (hy : y ∈ riemannianClosedBallOf (I := I3) (G.flow.base.metric t) x r)
+    (hy : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (G.flow.base.metric t) x r)
     (hav : a ≤ v) (hvt : v ≤ t)
     (htime : Ctime * max (G.flow.scalar t x) qcan * (t - v) ≤ 1 / 8) :
     G.flow.scalar v y ≤ 8 * max (G.flow.scalar t x) qcan :=

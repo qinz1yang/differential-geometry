@@ -44,7 +44,7 @@ def prefixTraceOfHistory (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 
 
 end RetainedCoreHistory
 
-theorem ObservedHistory.hUVC_of_selection_Cg_sepRho {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.uniformVolumeComparison_of_selection_separation {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -292,7 +292,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho {eps C1' C2' : ℝ} {Ctime' 
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
   · intro x hx v' hv' hBv' hRx
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (Kh n).deriv_of_hgood_slab_Cg_P6SD (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (Kh n).scalar_deriv_le_of_good_slab (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) j' v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hBv' hv'.2.le hv'.1) hRx.le
   · intro i first hf hij z hz Btr v' hv' hBv' hg hRx
@@ -657,11 +657,11 @@ theorem ObservedHistory.scalar_comparison_at_distance_event_slab_of_traced_regio
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  have hUVC := Topology.ObservedHistory.hUVC_of_selection_Cg_sepRho (Ctime' := Ctime') (Cg := Cg) hC2
+  have hUVC := Topology.ObservedHistory.uniformVolumeComparison_of_selection_separation (Ctime' := Ctime') (Cg := Cg) hC2
     Kh Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR hclosC
     hKh hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hT₀ hrX hsmall hclock aP haP hpin hRa T₀X
     hT₀X hOldX hdfin
-  exact Topology.ObservedHistory.hbcadC_lateHI_of_slice_data_local hεle hκ hphi hCg htj recordsF hHI
+  exact Topology.ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_uniform_local_slice_data hεle hκ hphi hCg htj recordsF hHI
     hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed
     haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
 

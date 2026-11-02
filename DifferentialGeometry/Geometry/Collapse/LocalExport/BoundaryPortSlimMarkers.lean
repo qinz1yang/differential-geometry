@@ -96,7 +96,7 @@ theorem slim_cutoff_eq_one (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj := (Set.Finite.mem_toFinset _).mp j.2
-  rw [S.family.slim.cutoff_BCNT_of_mem hj]
+  rw [S.family.slim.cutoff_eq_centre_cutoff_of_mem hj]
   rw [S.slimEta_eq_coord] at hη
   refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_
     (by linarith only [hη])
@@ -120,7 +120,7 @@ theorem slim_dist_le_of_cutoff_ne_zero (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   exact h
 
 theorem exists_core_of_mem_stageCloud_two {x : BoundaryAmbient S.IntTag
-    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlots S).stageCloud 2) :
+    (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ (actualSlots S).stageCloud 2) :
     ∃ (j : S.SlimIdx) (p : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist p j.1 < 1000000 * Δ * S.rho j.1) ∧
       |S.slimEta j.1 p| ≤ 7 * (100000 * Δ) ∧
@@ -134,7 +134,7 @@ theorem exists_core_of_mem_stageCloud_two {x : BoundaryAmbient S.IntTag
   · exact absurd hm (by simp [BoundarySupplyCore.markerStage])
 
 theorem exists_core_of_mem_stageCloudEnlarged_two {x : BoundaryAmbient S.IntTag
-    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlots S).stageCloudEnlarged 2) :
+    (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ (actualSlots S).stageCloudEnlarged 2) :
     ∃ (j : S.SlimIdx) (p : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist p j.1 < 1000000 * Δ * S.rho j.1) ∧
       |S.slimEta j.1 p| ≤ 8 * (100000 * Δ) ∧
@@ -161,7 +161,7 @@ theorem stageProj_mem_stageCloud_two (j : S.SlimIdx) {p : W.pieceInterior ⊤}
       (actualSlots S).stageCloud 2 :=
   ⟨p, mem_iUnion₂.mpr ⟨.inr (.inl j), rfl, hd, hη⟩, rfl⟩
 
-theorem slim_full_marker {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+theorem slim_full_marker {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hx : x ∈ (actualSlots S).stageCloudEnlarged 2) :
     ∃ j : S.SlimIdx, S.slimMarker j x = S.rho j.1 := by
   obtain ⟨j, p, hd, hη, rfl⟩ := S.exists_core_of_mem_stageCloudEnlarged_two hx

@@ -25,11 +25,11 @@ structure BoundaryRowsAt (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData} {T 
   δ_pos : 0 < δ
   εr_pos : 0 < εr
   εr_lt : εr < 1 / 4
-  packet : letI := model.connected₀
+  collar : letI := model.connected₀
     BoundaryCollarWithProductOrSeparation model.W₀ model.g₀ K A (boundaryCounterexampleRatio D.δStar m) R.famεB
-  packet_cusp : packet.cusp = model.B₀
+  collar_cusp : collar.cusp = model.B₀
   rest : letI := model.connected₀
-    BoundaryCollarLocalModel model.W₀ model.g₀ K A (boundaryCounterexampleRatio D.δStar m) R.famεB packet
+    BoundaryCollarLocalModel model.W₀ model.g₀ K A (boundaryCounterexampleRatio D.δStar m) R.famεB collar
       R.later.scale.Λ R.later.scale.w R.toClosedRegister.famβ R.later.excl.Δ
       R.toClosedRegister.famσs R.toClosedRegister.famσc R.later.err.μ R.later.split.b
       R.toClosedRegister.fams R.toClosedRegister.famb' R.toClosedRegister.fams'
@@ -39,10 +39,10 @@ structure BoundaryRowsAt (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData} {T 
   rows : Rows W E
   ports : ∀ i, range (E.torusMap i) = B.component i
   cusp_piece : ∀ b : Fin B.count, range (rows.cusp.piece b).map =
-    model.ψ '' {y | packet.level (Fin.cast (by rw [packet_cusp]; exact model.count_eq.symm) b) y ≤
+    model.ψ '' {y | collar.level (Fin.cast (by rw [collar_cusp]; exact model.count_eq.symm) b) y ≤
       90}
   cusp_fn : ∀ b : Fin B.count, ∀ x ∈ rows.cusp.near b, rows.cusp.cuspFn b x =
-    packet.level (Fin.cast (by rw [packet_cusp]; exact model.count_eq.symm) b) (model.ψ.symm x) -
+    collar.level (Fin.cast (by rw [collar_cusp]; exact model.count_eq.symm) b) (model.ψ.symm x) -
       90
 
 namespace BoundaryRowsAt
@@ -59,7 +59,7 @@ def toRows (P : BoundaryRowsAt K A R m W g B E) : Rows W E :=
 theorem internal_eq_level (P : BoundaryRowsAt K A R m W g B E) (b : Fin B.count) :
     (range fun t => (P.rows.cusp.piece b).map (P.rows.cusp.product b (t, iccEnd true))) =
       {x | x ∈ P.rows.cusp.near b ∧
-        P.packet.level (Fin.cast (by rw [P.packet_cusp]; exact P.model.count_eq.symm) b)
+        P.collar.level (Fin.cast (by rw [P.collar_cusp]; exact P.model.count_eq.symm) b)
           (P.model.ψ.symm x) = 90} := by
   rw [P.rows.cusp.internal_eq b]
   ext x

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.R11StepAlignR11PL
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VertexCollisionPairsDescent
 
 set_option autoImplicit false
 noncomputable section

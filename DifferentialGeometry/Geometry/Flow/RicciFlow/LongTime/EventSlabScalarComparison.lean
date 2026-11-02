@@ -142,7 +142,7 @@ theorem scalar_comparison_on_eventSlab_ball
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  @ObservedHistory.hanchor0_eventSlab_prod.{u} hWBloc_of_shortSLT_guarded.{u} ε C1' C2'
+  @ObservedHistory.hanchor0_eventSlab_prod.{u} local_scalar_comparison_of_short_time_lower_bound.{u} ε C1' C2'
     Ctime' hεcone hC20 phi hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar hθcap hpinch hnot
     hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL
     Cg hCg hgood hwin hdistW hstayLoc

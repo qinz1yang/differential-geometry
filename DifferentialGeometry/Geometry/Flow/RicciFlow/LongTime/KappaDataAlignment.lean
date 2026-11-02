@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagonalExtraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
 
 set_option autoImplicit false
 
@@ -13,9 +13,9 @@ namespace ObservedHistory
 
 universe u
 
-theorem exists_tracedKappa_le_of_pre841 {H : ℕ → ObservedHistory.{u}}
+theorem exists_traced_volume_lower_bound_of_profile_data {H : ℕ → ObservedHistory.{u}}
     {t : ∀ n, Icc (0 : ℝ) (H n).horizon} {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ}
-    {hR : ∀ n, 0 < R n} (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data H t y R hR) (σ : ℕ → ℝ)
+    {hR : ∀ n, 0 < R n} (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses H t y R hR) (σ : ℕ → ℝ)
     (hσ : Tendsto (fun n => σ n * Real.sqrt (R n)) atTop atTop) :
     ∃ ρnc : ℕ → ℝ, (∀ n, ρnc n ≤ σ n) ∧
       Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop ∧

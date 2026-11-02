@@ -15,7 +15,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem exists_boundary_presentation_of_rimProduct_of_consumer
+theorem exists_boundary_presentation_of_rimProduct_of_certificatePresentation
     (consumer : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ}
       {E : BoundaryTori W n} (D : DecompositionCertificate W E), D.RimProduct →
         Nonempty (RawGraphPresentation W) ∨

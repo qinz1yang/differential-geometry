@@ -193,31 +193,31 @@ theorem row_nearest (Kj : ℕ) :
               εr e T V vs ζ Λz),
             0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
             1000000 * Δ * Λ < 1 / 100000 →
-            ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+            ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
               cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
                 (sel x) = x) →
             ∀ sg : ℝ, 0 < sg → sg ≤ Ξ st Γ / 640 →
-            ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-              Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+            ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+              Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
               Module.finrank ℝ (plane x) = gafStageDim st) →
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
               hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
                   ball x (sg * ρ (sel x) / Γ))
                 ((AffineSubspace.mk' x (plane x) :
-                    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) →
-            ∃ a : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-                BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+            ∃ a : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+                BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
               ContDiffOn ℝ ∞ a (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st,
                 ball x (sg * ρ (sel x))) ∧
               ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∀ z ∈ ball x (sg * ρ (sel x)),
                 ‖a z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ st Γ * (sg * ρ (sel x)) ∧
                 DifferentiableAt ℝ a z ∧
                 ‖fderiv ℝ a z - (plane x).starProjection‖ ≤ Ξ st Γ ∧
-                ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-                  (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+                ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+                  (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
                   (∀ i ∈ gafCloud P.toLocalChartFamily P.zero st,
                     (closedBall i (80 * (Ξ st Γ)⁻¹ * (sg * ρ (sel i))) ∩
                       ball x (8 * (Ξ st Γ)⁻¹ * (sg * ρ (sel x)))).Nonempty →
@@ -260,7 +260,7 @@ theorem row_nearest (Kj : ℕ) :
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ
   have hmo := stage_nearest_buffer_le_GAF3 hst.1 hsgΞ
   have hinputs :=
-    stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hst.1 hsg hmo
+    stage_inputs P.toLocalChartAtlas hΛ hΔ hμ hτ he hLΛ st sel hsel hst.1 hsg hmo
   intro plane hdim hcloud
   have hmain := hst.2.2 _
     (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)

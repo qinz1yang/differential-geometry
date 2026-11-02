@@ -27,8 +27,8 @@ open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {x : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
 
 theorem SpatialCanonicalWitness.exists_capCore_with_neck_frontier
     (W : SpatialCanonicalWitness g eps C1 C2 x) (hchart : W.capTubeHasNeckChart eps)
@@ -123,7 +123,7 @@ def SpatialRoundComponent.restrictOpen (U : TopologicalSpace.Opens M) (x : U)
   letI := R.t2
   letI := R.compact
   letI := R.connected
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U ⟨x⟩
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨x⟩
   have hmap (z : R.Z) : R.map z ∈ U := by
     change (R.map z : M) ∈ (U : Set M)
@@ -146,13 +146,13 @@ def SpatialRoundComponent.restrictOpen (U : TopologicalSpace.Opens M) (x : U)
     apply i.right_inv'
     rw [hitarget]
     exact hmap z
-  have hdf (z : R.Z) : mfderiv I3 I3 F z = mfderiv I3 I3 R.map z := by
+  have hdf (z : R.Z) : mfderiv ThreeSpaceModel ThreeSpaceModel F z = mfderiv ThreeSpaceModel ThreeSpaceModel R.map z := by
     have heq : (fun y => (F y : M)) = (R.map : R.Z → M) := funext hval
     rw [← DifferentialGeometry.mfderiv_subtypeVal_comp, heq]
   have hscalar : metricScalarAt (g.restrictOpen U) x = metricScalarAt g (x : M) :=
     metricScalarAt_restrictOpen g U x
   have hQ : 0 < metricScalarAt (g.restrictOpen U) x := hscalar.symm ▸ R.Q_pos
-  have hinner (z : R.Z) (v w : TangentSpace I3 (F z)) :
+  have hinner (z : R.Z) (v w : TangentSpace ThreeSpaceModel (F z)) :
       (g.restrictOpen U).inner (F z) v w = g.inner (R.map z) v w := by
     rw [SmoothRiemannianMetric.restrictOpen_inner, hval]
   refine {
@@ -235,17 +235,17 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u
 
 theorem admitsConstantPositiveSectionalCurvature_of_spatialRoundComponent
-    (M : ConnectedClosedOrientedManifold.{u} 3) {g : SmoothRiemannianMetric I3 M.Carrier}
+    (M : ConnectedClosedOrientedManifold.{u} 3) {g : SmoothRiemannianMetric ThreeSpaceModel M.Carrier}
     {eps : ℝ} {x : M.Carrier} (R : SpatialRoundComponent g eps x univ) :
-    admitsConstantPositiveSectionalCurvature (I := I3) (M := M.Carrier) := by
+    admitsConstantPositiveSectionalCurvature (I := ThreeSpaceModel) (M := M.Carrier) := by
   let _ : TopologicalSpace R.Z := R.topology
   let _ : ChartedSpace ThreeSpace R.Z := R.charted
-  let _ : IsManifold I3 ∞ R.Z := R.smooth
+  let _ : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
   let _ : T2Space R.Z := R.t2
   let _ : CompactSpace R.Z := R.compact
   let _ : ConnectedSpace R.Z := R.connected
   have hZ : constantPositiveSectionalCurvatureMetric R.metric := by
-    apply (constantPositiveSectionalCurvatureMetric_iff (I := I3) R.metric).2
+    apply (constantPositiveSectionalCurvatureMetric_iff (I := ThreeSpaceModel) R.metric).2
     refine ⟨1 / 6, by norm_num, fun z v w hLI => ?_⟩
     have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
       funext i
@@ -255,7 +255,7 @@ theorem admitsConstantPositiveSectionalCurvature_of_spatialRoundComponent
     have hden : 0 < R.metric.inner z v v * R.metric.inner z w w - (R.metric.inner z v w) ^ 2 := by
       simpa only [Riemannian.sectionalCurvatureDenominator_def]
         using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
-          (I := I3) (M := R.Z) R.metric z v w hLI
+          (I := ThreeSpaceModel) (M := R.Z) R.metric z v w hLI
     field_simp [ne_of_gt hden]
   exact ⟨Diffeomorph.pullbackMetric R.metric
       (diffeomorphOfPartialDiffeomorphUniv R.map R.source_eq R.target_eq).symm,
@@ -264,7 +264,7 @@ theorem admitsConstantPositiveSectionalCurvature_of_spatialRoundComponent
 
 theorem exists_compact_component_spatial_poincareStandard_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
-      ∀ (M : ClosedOrientedManifold.{u} 3) (g : SmoothRiemannianMetric I3 M.Carrier)
+      ∀ (M : ClosedOrientedManifold.{u} 3) (g : SmoothRiemannianMetric ThreeSpaceModel M.Carrier)
         (c : ConnectedComponents M.Carrier) (C1 C2 : ℝ)
         (W : ∀ x : (M.component c).Carrier, SpatialCanonicalWitness g eps C1 C2 x.val),
         (∀ x, (W x).capTubeHasNeckChart eps) →

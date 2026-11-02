@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ObstructionOfIncompressible
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierIF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

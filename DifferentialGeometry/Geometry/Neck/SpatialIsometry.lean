@@ -27,15 +27,15 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N] [T2Space N]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
 
 theorem SpatialNeck.pushforwardOfInjectiveLocalIsometry
-    {g : SmoothRiemannianMetric I3 M} {h : SmoothRiemannianMetric I3 N}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {h : SmoothRiemannianMetric ThreeSpaceModel N}
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
-    (f : M → N) (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Injective f)
-    (hmetric : ∀ (x : M) (v w : TangentSpace I3 x),
-      g.inner x v w = h.inner (f x) (mfderiv I3 I3 f x v) (mfderiv I3 I3 f x w)) :
+    (f : M → N) (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
+    (hmetric : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x),
+      g.inner x v w = h.inner (f x) (mfderiv ThreeSpaceModel ThreeSpaceModel f x v) (mfderiv ThreeSpaceModel ThreeSpaceModel f x w)) :
     ∃ out : SpatialNeck h eps (f p), out.center = nk.center ∧
       (∀ z, out.map z = f (nk.map z)) ∧ out.map.source = nk.map.source := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -54,8 +54,8 @@ theorem SpatialNeck.pushforwardOfInjectiveLocalIsometry
   have hscalar : metricScalarAt g p = metricScalarAt h (f p) :=
     (curvature_of_injective_local_isometry g h f hf hinj hmetric p).1
   have hQ : 0 < metricScalarAt h (f p) := hscalar ▸ nk.Q_pos
-  have hder (z : Cylinder) (hz : z ∈ nk.map.source) (v : TangentSpace IC z) :
-      mfderiv IC I3 Φ z v = mfderiv I3 I3 f (nk.map z) (mfderiv IC I3 nk.map z v) := by
+  have hder (z : Cylinder) (hz : z ∈ nk.map.source) (v : TangentSpace CylinderModel z) :
+      mfderiv CylinderModel ThreeSpaceModel Φ z v = mfderiv ThreeSpaceModel ThreeSpaceModel f (nk.map z) (mfderiv CylinderModel ThreeSpaceModel nk.map z v) := by
     have he : (Φ : Cylinder → N) = f ∘ nk.map := funext hΦ
     rw [he, mfderiv_comp z ((hf _).mdifferentiableAt (by simp))
       (nk.map.mdifferentiableAt (by simp) hz)]
@@ -71,11 +71,11 @@ theorem SpatialNeck.pushforwardOfInjectiveLocalIsometry
         have hd0 := hder z (nk.domain hz) (v 0)
         have hd1 := hder z (nk.domain hz) (v 1)
         change metricScalarAt g p * g.inner (nk.map z)
-            (show ThreeSpace from mfderiv IC I3 nk.map z (v 0))
-            (show ThreeSpace from mfderiv IC I3 nk.map z (v 1)) =
+            (show ThreeSpace from mfderiv CylinderModel ThreeSpaceModel nk.map z (v 0))
+            (show ThreeSpace from mfderiv CylinderModel ThreeSpaceModel nk.map z (v 1)) =
           metricScalarAt h (f p) * h.inner (Φ z)
-            (show ThreeSpace from mfderiv IC I3 Φ z (v 0))
-            (show ThreeSpace from mfderiv IC I3 Φ z (v 1))
+            (show ThreeSpace from mfderiv CylinderModel ThreeSpaceModel Φ z (v 0))
+            (show ThreeSpace from mfderiv CylinderModel ThreeSpaceModel Φ z (v 1))
         rw [hd0, hd1, hmetric, hscalar, hΦ]
       jet := nk.comparison.jet
       jet_zero := nk.comparison.jet_zero
@@ -95,11 +95,11 @@ theorem SpatialNeck.pushforwardOfInjectiveLocalIsometry
   rw [hΦ, nk.center_eq]
 
 theorem SpatialNeck.exists_image_of_local_isometry
-    {g : SmoothRiemannianMetric I3 M} {h : SmoothRiemannianMetric I3 N}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {h : SmoothRiemannianMetric ThreeSpaceModel N}
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
-    (f : M → N) (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Injective f)
-    (hmetric : ∀ (x : M) (v w : TangentSpace I3 x),
-      g.inner x v w = h.inner (f x) (mfderiv I3 I3 f x v) (mfderiv I3 I3 f x w)) :
+    (f : M → N) (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
+    (hmetric : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x),
+      g.inner x v w = h.inner (f x) (mfderiv ThreeSpaceModel ThreeSpaceModel f x v) (mfderiv ThreeSpaceModel ThreeSpaceModel f x w)) :
     ∃ out : SpatialNeck h eps (f p), out.center = nk.center ∧
       (∀ z, out.map z = f (nk.map z)) ∧ out.map.source = nk.map.source := by
   exact SpatialNeck.pushforwardOfInjectiveLocalIsometry nk f hf hinj hmetric

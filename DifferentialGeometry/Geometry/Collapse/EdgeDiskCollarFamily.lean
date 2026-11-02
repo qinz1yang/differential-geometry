@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChartsQF
+import DifferentialGeometry.Geometry.Collapse.EdgeLowSmoothingCharts
 import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
@@ -28,7 +28,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local instance nezero_finrank_euclidean_three_family : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
-theorem exists_edgeDiskPackets_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
+theorem exists_edgeDiskCollar_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryProducerThresholds
-import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBASeq
+import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollarLinearCompletion
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBFRZ
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryPacketsOutBASeq
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseAugmented
 
 set_option autoImplicit false
 
@@ -14,20 +14,20 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [local instance] BoundaryStandingSequence.conn
 
-theorem exists_bdryThresholdsBA_of_parameter_bounds (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {θ ν : ℝ} (hθ : 0 < θ)
     (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1 / 1000000) :
-    ∃ Θ : BoundaryProducerThresholdsBA, ∀ (E : BoundaryEarlyOverBA Θ θ ν)
+    ∃ Θ : BoundaryStratumThresholds, ∀ (E : BoundaryEarlyScale Θ θ ν)
       (S : BoundaryStandingSequence K A Θ.δStar),
       ∃ V : ℝ, E.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < E.δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → Θ.σC⁻¹ ≤ Lmax →
-      (Θ.SE E.toBdryParamsScale)⁻¹ ≤ Lmax → (Θ.SS E.toBdryParamsScale)⁻¹ ≤ Lmax →
+      (Θ.sigmaEdge E.toBdryParamsScale)⁻¹ ≤ Lmax → (Θ.sigmaSlim E.toBdryParamsScale)⁻¹ ≤ Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → εN ≤ θ ^ 2 / 40000000 → ∀ᶠ n in atTop,
-        BoundaryPacketsOutBA (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+        BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
           (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
           Lmax E.τ E.γ δ E.εr E.e E.T V E.vs E.ζ E.Λz βd εN θ := by
   classical
   obtain ⟨σC, hσC, ηC, hηC, δStar, hδStar, a₂, ha₂, hP⟩ :=
-    boundary_packets_BA_out_succ K hK A hA hθ hθ1 hν hν1
+    boundary_decomposition_augmented_succ K hK A hA hθ hθ1 hν hν1
   let C1 : ℝ → Prop := fun γ => 0 < γ ∧ γ < 1 / 10 ∧ γ ≤ θ ^ 2 / 10000000
   have hP1 : ∀ (γ : ℝ) (hc : C1 γ), _ := fun γ hc => hP γ hc.1 hc.2.1 hc.2.2
   choose β₀ hβ₀ hβ₀a hP using hP1
@@ -168,7 +168,7 @@ theorem exists_bdryThresholdsBA_of_parameter_bounds (K : ℕ) (hK : 10 ≤ K) (A
   have hHEpos : ∀ p, 0 < HE p := fun p => dite_mem_of_both (fun x => 0 < x) (hηE p) one_pos
   have hSSpos : ∀ p, 0 < SS p := fun p => dite_mem_of_both (fun x => 0 < x) (hσS p) one_pos
   have hHSpos : ∀ p, 0 < HS p := fun p => dite_mem_of_both (fun x => 0 < x) (hηS p) one_pos
-  let Θ : BoundaryProducerThresholdsBA :=
+  let Θ : BoundaryStratumThresholds :=
     ⟨⟨δStar, a₂, B0, S0, D0, T0, BC, A0, B1, W0, BD, BZ, ER, DP, LZ, hδStar, ha₂,
       hB0pos, hB0le, hS0pos, hD0pos, hT0pos, hBCpos, hA0pos, hB1pos, hW0pos, hBDpos, hBZpos,
       hERpos, hERlt, hERcap, hDPpos, hLZpos⟩,
@@ -209,54 +209,54 @@ theorem exists_bdryThresholdsBA_of_parameter_bounds (K : ℕ) (hK : 10 ≤ K) (A
   refine ⟨V, hTV, δ, hδ, hδδ'.trans_eq eDP.symm,
     fun Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ => ?_⟩
   let continuation : ℝ → ℝ → Prop := fun εr Λz => ∀ᶠ n in atTop,
-    BoundaryPacketsOutBA (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+    BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
       (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
       Lmax E.τ E.γ δ εr E.e E.T V E.vs E.ζ Λz βd εN θ
   change continuation E.εr E.Λz
   exact (congrArg₂ continuation eER eΛz).mpr
     (hev Lmax hLmax o1 (eSE ▸ o2) (eSS ▸ o3) βd εN hβd hεN hεNθ)
 
-theorem exists_bdryThresholdsBA (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_bdryThresholdsAugmented (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) :
-    ∃ Θ : BoundaryProducerThresholdsBA, 0 < θ → θ < 1 → 0 < ν → ν < 1 / 1000000 →
-      ∀ (E : BoundaryEarlyOverBA Θ θ ν) (S : BoundaryStandingSequence K A Θ.δStar),
+    ∃ Θ : BoundaryStratumThresholds, 0 < θ → θ < 1 → 0 < ν → ν < 1 / 1000000 →
+      ∀ (E : BoundaryEarlyScale Θ θ ν) (S : BoundaryStandingSequence K A Θ.δStar),
       ∃ V : ℝ, E.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < E.δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → Θ.σC⁻¹ ≤ Lmax →
-      (Θ.SE E.toBdryParamsScale)⁻¹ ≤ Lmax → (Θ.SS E.toBdryParamsScale)⁻¹ ≤ Lmax →
+      (Θ.sigmaEdge E.toBdryParamsScale)⁻¹ ≤ Lmax → (Θ.sigmaSlim E.toBdryParamsScale)⁻¹ ≤ Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → εN ≤ θ ^ 2 / 40000000 → ∀ᶠ n in atTop,
-        BoundaryPacketsOutBA (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+        BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
           (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
           Lmax E.τ E.γ δ E.εr E.e E.T V E.vs E.ζ E.Λz βd εN θ := by
   by_cases h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 / 1000000
-  · obtain ⟨Θ, hΘ⟩ := exists_bdryThresholdsBA_of_parameter_bounds K hK A hA h.1 h.2.1 h.2.2.1 h.2.2.2
+  · obtain ⟨Θ, hΘ⟩ := exists_bdryThresholdsAugmented_of_parameter_bounds K hK A hA h.1 h.2.1 h.2.2.1 h.2.2.2
     exact ⟨Θ, fun _ _ _ _ => hΘ⟩
-  · let Θ : BoundaryProducerThresholdsBA :=
+  · let Θ : BoundaryStratumThresholds :=
       ⟨bdryThresholds K hK A hA, 1, 1, fun _ => 1, fun _ => 1, fun _ => 1,
         fun _ => 1, one_pos, one_pos, fun _ => one_pos, fun _ => one_pos, fun _ => one_pos,
         fun _ => one_pos⟩
     exact ⟨Θ, fun hθ hθ1 hν hν1 => absurd ⟨hθ, hθ1, hν, hν1⟩ h⟩
 
-def bdryThresholdsBA (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+def bdryThresholdsAugmented (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) :
-    BoundaryProducerThresholdsBA :=
-  Classical.choose (exists_bdryThresholdsBA K hK A hA θ ν)
+    BoundaryStratumThresholds :=
+  Classical.choose (exists_bdryThresholdsAugmented K hK A hA θ ν)
 
-abbrev BoundaryEarlyChoicesBA (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+abbrev BoundaryEarlyChoicesAugmented (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) : Type :=
-  BoundaryEarlyOverBA (bdryThresholdsBA K hK A hA θ ν) θ ν
+  BoundaryEarlyScale (bdryThresholdsAugmented K hK A hA θ ν) θ ν
 
-theorem bdry_early_continuationBA {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
+theorem bdry_early_continuation_augmented {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {θ ν : ℝ} (hθ : 0 < θ)
     (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)
-    (E : BoundaryEarlyChoicesBA K hK A hA θ ν)
-    (S : BoundaryStandingSequence K A (bdryThresholdsBA K hK A hA θ ν).δStar) :
+    (E : BoundaryEarlyChoicesAugmented K hK A hA θ ν)
+    (S : BoundaryStandingSequence K A (bdryThresholdsAugmented K hK A hA θ ν).δStar) :
     ∃ V : ℝ, E.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < E.δ' ∧ ∀ Lmax : ℝ, 0 < Lmax →
-      (bdryThresholdsBA K hK A hA θ ν).σC⁻¹ ≤ Lmax →
-      ((bdryThresholdsBA K hK A hA θ ν).SE E.toBdryParamsScale)⁻¹ ≤ Lmax →
-      ((bdryThresholdsBA K hK A hA θ ν).SS E.toBdryParamsScale)⁻¹ ≤ Lmax →
+      (bdryThresholdsAugmented K hK A hA θ ν).σC⁻¹ ≤ Lmax →
+      ((bdryThresholdsAugmented K hK A hA θ ν).sigmaEdge E.toBdryParamsScale)⁻¹ ≤ Lmax →
+      ((bdryThresholdsAugmented K hK A hA θ ν).sigmaSlim E.toBdryParamsScale)⁻¹ ≤ Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → εN ≤ θ ^ 2 / 40000000 → ∀ᶠ n in atTop,
-        BoundaryPacketsOutBA (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+        BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
           (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
           Lmax E.τ E.γ δ E.εr E.e E.T V E.vs E.ζ E.Λz βd εN θ :=
-  Classical.choose_spec (exists_bdryThresholdsBA K hK A hA θ ν) hθ hθ1 hν hν1 E S
+  Classical.choose_spec (exists_bdryThresholdsAugmented K hK A hA θ ν) hθ hθ1 hν hν1 E S
 
 end DifferentialGeometry.Geometry.Collapse

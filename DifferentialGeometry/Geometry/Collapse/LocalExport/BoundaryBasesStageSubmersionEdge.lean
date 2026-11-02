@@ -39,7 +39,7 @@ variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
   ζ Λz W g δn n B oM)
 
 def edgeKappa (j : S.EdgeIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
   (S.rho j.1)⁻¹ • ((EuclideanSpace.proj (0 : Fin 2)).comp (S.edgeVector j))
 
 theorem norm_edgeKappa_le (j : S.EdgeIdx) : ‖S.edgeKappa j‖ ≤ (S.rho j.1)⁻¹ := by
@@ -101,8 +101,8 @@ theorem edge_cutoff_eq_one (hΔ : 0 < Δ) (j : S.EdgeIdx) {q : W.pieceInterior �
     rw [S.norm_edgeCoordW_val]
     linarith
   rw [S.edgeCutoffW_identity hΔ j q.val hdom hη', S.edgeHeightW_val]
-  have h0 : cfsRamp lc87EdgeTransition 8 9 (S.edgeHeightRaw q / Δ) = 0 := by
-    refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
+  have h0 : cfsRamp edgeTransition 8 9 (S.edgeHeightRaw q / Δ) = 0 := by
+    refine cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) ?_
     rw [div_le_iff₀ hΔ]
     linarith
   rw [h0, sub_zero]
@@ -175,13 +175,13 @@ theorem edge_unit_lower (hΔ1 : 1 ≤ Δ) (hb0 : 0 < b) (hb : b ≤ 1 / (1000 * 
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem edge_plateau_mem_core (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
@@ -228,7 +228,7 @@ theorem edge_stage_tube (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
   exact C.stage_tube 1 hcore C.chain_c_zero_pos.le hN.2.2.2.2.2.1 hyv
 
 theorem edgeKappa_stageProj (j : S.EdgeIdx)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.edgeKappa j ((actualSlots S).stageProj 1 y) = S.edgeKappa j y := by
   have ht : (.inr (.inr (.inl j)) : S.IntTag) ∈ S.stageTags 1 :=
     BoundarySupplyCore.mem_stageTags_one.mpr rfl
@@ -248,11 +248,11 @@ theorem edgeKappa_mvfderiv_eq (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
       mvfderiv (𝓡 3) (S.edgeEta j.1) q u := by
   have hΔ := C.std.2.1
   have hFd : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       S.boundaryOriginalMap q.val :=
     ((C.stage_smooth 0) q.val).mdifferentiableAt (by simp)
   have hFv : MDifferentiableAt (𝓡 3)
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) q :=
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
@@ -387,6 +387,6 @@ theorem stage_submersion_edge (hσ : σc ≤ 1 / 4) (hb' : b ≤ 1 / (1000 * Δ)
   rw [h0] at hcl
   linarith [hcl.1]
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

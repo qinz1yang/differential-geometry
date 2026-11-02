@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
-import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeqIdx
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionIndex
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceRealization
 
@@ -23,8 +23,8 @@ structure BoundaryAnalyticSupply (K : ℕ) (A : ℝ → ℝ) (D : BoundaryEarlyD
   models : ∀ n, BoundaryCuspModel (W n) (g n) (B n)
   thresholds : BoundaryThresholdsWithDetailedErrors D
   valid : PartialBoundaryThresholdValidityWithCollarBounds K D thresholds
-  outputs : BoundaryProducerOutputs D
-  family : @PartialBoundaryFamilyAtSeqWithProducerOutputs K A D (fun n => (models n).W₀)
+  outputs : BoundaryOutputParameters D
+  family : @PartialBoundaryFamilyWithOutputParameters K A D (fun n => (models n).W₀)
     (fun n => (models n).connected₀) (fun n => (models n).g₀) (fun n => (models n).B₀) thresholds
     outputs
 
@@ -55,18 +55,18 @@ theorem standing_models (S : BoundaryAnalyticSupply K A D W g B)
   ⟨BoundaryModel.boundaryVolumeCollapsed_iff.mpr (hs n).1,
     BoundaryModel.curvatureDerivativesControlled_iff.mpr (hs n).2⟩
 
-theorem exists_packet_rest (S : BoundaryAnalyticSupply K A D W g B)
+theorem exists_tail_boundaryCollarCompletionResidual (S : BoundaryAnalyticSupply K A D W g B)
     (R : BoundaryRegisterWithRefinedErrors D S.thresholds) :
     ∃ N : ℕ, R.tail ≤ N ∧ ∀ n : ℕ, N ≤ n →
       letI := (S.models n).connected₀
       ∃ Pk : BoundaryCollarWithProductOrSeparation (S.models n).W₀ (S.models n).g₀ K A
           (boundaryCounterexampleRatio D.δStar (n + 1))
-          (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
+          (cuspTolerance (closedBetaByDimension R.later.split.β₁ R.later.excl 1) R.cuspQuality
             R.cuspQuality),
         Pk.cusp = (S.models n).B₀ ∧
-        BoundaryPacketRestBFR_BQ2 (S.models n).W₀ (S.models n).g₀ K A
+        BoundaryCollarCompletionResidual (S.models n).W₀ (S.models n).g₀ K A
           (boundaryCounterexampleRatio D.δStar (n + 1)) ((n + 1 : ℕ) : ℝ) R.later.scale.Λ
-          R.later.scale.w (closedβV3 R.later.split.β₁ R.later.excl) R.later.excl.Δ
+          R.later.scale.w (closedBetaByDimension R.later.split.β₁ R.later.excl) R.later.excl.Δ
           R.later.err.co.qs R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
           R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
           R.later.circle.βc R.later.Lmax R.later.err.bd.τ R.later.circle.γ
@@ -81,7 +81,7 @@ theorem exists_packet_rest (S : BoundaryAnalyticSupply K A D W g B)
   obtain ⟨-, -, -, -, -, -, -, -, hn⟩ := S.family R
   refine ⟨R.tail, le_rfl, fun n hN => ?_⟩
   have : ConnectedSpace (S.models n).W₀.Carrier := (S.models n).connected₀
-  exact boundaryPacketsOutBFR_iff_rest.mp (hn n hN)
+  exact boundaryCollarCompletion_iff_residual.mp (hn n hN)
 
 end BoundaryAnalyticSupply
 

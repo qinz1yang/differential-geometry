@@ -95,10 +95,10 @@ theorem exists_sign_raw_alignment_real_complete {τ ν H : ℝ} (hτ : 0 < τ) (
       neg_le_neg (mul_le_mul_of_nonneg_right hσ2 hr2)
   let ψ' := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ × B)) (WithLp 2 (E1 × B))
     metrics.1 _ _ i (WithLp.toLp 2 ((0 : ℝ), b)) ε₂ ψ
-    (realProdIso B) (WithLp.toLp 2 ((0 : E1), b)) (realProdIso_SGP_zero b)
+    (realProdIso B) (WithLp.toLp 2 ((0 : E1), b)) (realProdIso_zero b)
   let φ₀ := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ × A)) (WithLp 2 (E1 × A))
     metrics.2 _ _ j (WithLp.toLp 2 ((0 : ℝ), a)) ε₁ φ
-    (realProdIso A) (WithLp.toLp 2 ((0 : E1), a)) (realProdIso_SGP_zero a)
+    (realProdIso A) (WithLp.toLp 2 ((0 : E1), a)) (realProdIso_zero a)
   have hmetq : metrics.2 =
       metrics.1.rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio m hri hrj).symm
@@ -231,7 +231,7 @@ theorem edge_value_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ} {U₁ U₂ : Set X}
-      (F : LocalPacketsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+      (F : LocalChartFamilyWithZeroModelsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
         U₁ U₂),
       σ⁻¹ ≤ Lmax → 3 * b ≤ σ → b * (2 * (20 * Δ + 1)) ≤ 1 → b < 1 / 1000000 →
       s < 1 / 1000000 → μ * Δ ≤ θ / 4 →
@@ -319,7 +319,7 @@ theorem edge_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1
       letI := inducedMetricSpace ĝ
       ∀ (_ : CompleteSpace (W.pieceInterior ⊤)) (U₁ U₂ : Set (W.pieceInterior ⊤)),
       (∀ x ∈ U₁, ENNReal.ofReal 5 < distanceToBoundary W g x) →
-      ∀ (F : LocalPacketsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      ∀ (F : LocalChartFamilyWithZeroModelsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁ U₂)
         (j : W.pieceInterior ⊤) (hj : j ∈ F.edge.centres) (bb : Fin P.cusp.count),
         (∃ x ∈ tsupport (P.block bb),
@@ -372,8 +372,8 @@ theorem edge_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1
   obtain ⟨t₀, f, hf⟩ := hKL
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (F.edge.centres_subset hj)
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
-  obtain ⟨-, hdistC⟩ := consumer_domain_completion W g ĝ heq ρ hρ hη0 hbcp hn j hj5
-  obtain ⟨himgC, -⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := η⁻¹ / 4)
+  obtain ⟨-, hdistC⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ hη0 hbcp hn j hj5
+  obtain ⟨himgC, -⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ (C := η⁻¹ / 4)
     (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC

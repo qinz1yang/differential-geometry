@@ -24,8 +24,8 @@ theorem exists_windowed_scalar_comparison_or_spatial_neck
     (kappa : ℝ) {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ delta0 r C : ℝ, 0 < delta0 ∧ 0 < r ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (delta : ℝ) (x : M) (t : ℝ) (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta0 → TangentOrientationSection W.model.M →
         (∀ z : M, S.scalar t x ≤ C * S.scalar t z) ∨

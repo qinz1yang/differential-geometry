@@ -35,7 +35,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open DifferentialGeometry.RicciFlow.LongTime (epsW p6CoarseC p6CoarseC_eq)
 
-theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp :
+theorem false_of_selection_event_slab_late_hamilton_ivey_closed_rings_without_separation_uniform :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∀ C : ℝ, 1 ≤ C →
@@ -366,7 +366,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp :
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i hi => ((K n).toHistory.event i).incoming.derivativeBoundBefore_mono
         (le_min le_rfl (hpreT n i hi)) (hslabT' n i))
-  have hHI' := fun n => (K n).hHI_prefixAt (j n).castSucc (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (j n).castSucc (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (j n).castSucc (recordsK n) (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (j n).castSucc).eventCount),
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
@@ -395,7 +395,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp :
   have hrX : (0 : ℝ) < 1 / 100 := by norm_num
   have hpinX : ∀ n (τ : Icc (0 : ℝ) (Hs n).horizon) (x : ((Hs n).stageAt τ).Carrier),
       InFixedHamiltonIveyRegion ((Hs n).stageMetric ((Hs n).activeStage τ) τ) (a₀ n + τ) x :=
-    fun n τ x => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n)
+    fun n τ x => (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n)
       (ObservedHistory.hiActive_of_records (K n).toHistory (recordsF n) (ha₀ n) (hHI n)) τ x
   let recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
       GeometricCutoffRecord (Hs n) e (p n) := fun n =>
@@ -438,7 +438,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp :
     ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC2' hrX hsmallE hclockE a₀
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmE hacc hmX hsepE
     hfinE
-  exact false_of_selection_eventSlab_lateHI_prefix_full_exp.{u} epsW ε hε h11 hεW hεX hεN C hC
+  exact false_of_selection_event_slab_late_hamilton_ivey_prefix_full_uniform.{u} epsW ε hε h11 hεW hεX hεN C hC
     hB0 hC1 hC2 hCt hphi hjt htj
     (records := fun n => (K n).prefixLateRecords (j n).castSucc (recordsK n))
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) hHI' hcan hδF' hqcan hpar
@@ -457,7 +457,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp :
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmE hacc hmX hsepE
     hfinE hsel
 
-theorem false_of_selection_eventSlab_lateHI_closed_noJ10_exp
+theorem false_of_selection_event_slab_late_hamilton_ivey_closed_without_separation_uniform
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -833,7 +833,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_exp
         (Ico ((K n).time (j n).castSucc) ((K n).time (j n).succ) ∩ Ici (T₀ n)) phi :=
     fun n => ⟨fun i => hpinchK0 n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i),
       hpinchK0 n (j n)⟩
-  exact false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp.{u} epsW ε hε h11 hεW hεX
+  exact false_of_selection_event_slab_late_hamilton_ivey_closed_rings_without_separation_uniform.{u} epsW ε hε h11 hεW hεX
     hεN C hC hB0 hC1 hC2 hCt hphi hjt htj recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA
     hpinchK0 hslabK hnotK Kh hKh σ y R hσ hyG hRn hRpos hRlt hκd hvolK haP hpinL hT₀ Tn aSeed haT
     hsT has hTnK pT seedTrace L hL Cg hgood hwin hdistC (hanchor0_eventSlab_local hWBloc hεcone ((zero_le_one.trans hC).trans hC2) hphi hjt htj (fun n => (K n).prefixLateRecords_hcan (j n).castSucc (recordsK n) (hcanK n)) hpar hθcap
@@ -841,7 +841,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_exp
     seedTrace L hL hCg hgood hwin hdistW hslabsLoc) hbcadC hclock hsmall hhalf ha₀
     hRa hsepX hfinX hsel
 
-theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_exp
+theorem false_of_selected_event_interior_late_hamilton_ivey_conditional_kappa_only_no_cap_window_without_separation_uniform
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -1304,7 +1304,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_exp
   obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := RetainedCoreHistory.eventInterior_data σ y hpos
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
     fun n => (hRdef n).trans (hsc n)
-  exact @false_of_selection_eventSlab_lateHI_closed_noJ10_exp.{u}
+  exact @false_of_selection_event_slab_late_hamilton_ivey_closed_without_separation_uniform.{u}
     hWBloc epsW ε hε h11 hεW hεX hεN hεcone C hC hB0
     C1' C2' Ctime' hC1 hC2 hCt Ctime phi hphi K j (fun n => (σ n : ℝ)) hjt htj
     Q T₀ tK p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad hord hscaleK hbirthA
@@ -1317,7 +1317,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_exp
     (hdistσ.mono fun n hn => ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hn))
     hsel
 
-theorem notKBody_noJ10_coarse
+theorem false_of_no_spatial_canonical_time_control_guarded_coarse
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
       (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
@@ -1690,7 +1690,7 @@ theorem notKBody_noJ10_coarse
     ((Classical.choose_spec ancientWitness_decoupled.{u}).2 ε hε h11)
   rw [LongTime.p6CoarseC_eq.{u} ⟨hε, h11⟩]
   exact
-    false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_exp.{u} hWBloc
+    false_of_selected_event_interior_late_hamilton_ivey_conditional_kappa_only_no_cap_window_without_separation_uniform.{u} hWBloc
       LongTime.epsW.{u} ε hε h11 hεW hεX hεN hεcone _ hC (hdec ε hε hεW)
 
 end ObservedHistory

@@ -116,7 +116,7 @@ theorem twoLevelSpineTime_of_guardFlow_and_regularNeckExclusion (P : OrientedThr
             pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
             2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
             ε ≤ coneAccuracy →
-            C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+            surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
           ∀ A : ℝ, 0 < A →
           ∀ idx : ℕ → ℕ,
           let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -230,7 +230,7 @@ theorem enhancedAdmissibilityFull_of_guardFlow_and_regularNeckExclusion (P : Ori
             pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
             2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
             ε ≤ coneAccuracy →
-            C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+            surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
           ∀ A : ℝ, 0 < A →
           ∀ idx : ℕ → ℕ,
           let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -249,8 +249,8 @@ theorem enhancedAdmissibilityFull_of_guardFlow_and_regularNeckExclusion (P : Ori
             (∀ i, r i < q.neckRadius (t i)) →
             Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
           False)
-    (hp : HP6bTwoLevelTime.{u} P g) :
-    A12EnhancedFullConclusion P g :=
+    (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
+    enhancedSurgeryFullExistence P g :=
   a12EnhancedFull_of_v7two_contracts P g
     (twoLevelSpineTime_of_guardFlow_and_regularNeckExclusion P g hflowA1 hnreg) hp
 

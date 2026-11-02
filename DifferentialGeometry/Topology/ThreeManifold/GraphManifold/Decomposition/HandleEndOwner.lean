@@ -77,7 +77,7 @@ theorem CornerCompatibility.handleEnd_index_eq {Pr : PreparedGraphManifoldRows W
   exact hmem
 
 theorem AdaptedEdgeRimWithLocalCorners.handleEnd_index_eq {Pr : PreparedGraphManifoldRows W E}
-    {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimWithLocalCorners Pr safe)
+    {safe : SafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     {V : VertexLayer W} (vlink : VertexModelLink Pr.rows V) {circ' : CircleRegion W}
     {S : SeamLayer W V circ'} {O : PortLayer W E V} {F : FaceLayer W E V S O}
     (HE : HandleEndLayer W V A.edges F) (h : Fin A.edges.handleCount) (b : Bool) :
@@ -193,7 +193,7 @@ end Labelled
 
 section Adapted
 
-variable {Pr : PreparedGraphManifoldRows W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
+variable {Pr : PreparedGraphManifoldRows W E} {safe : SafeNeighbourhoods Pr.rows}
   {V : VertexLayer W} {circ' : CircleRegion W} {S : SeamLayer W V circ'}
   {O : PortLayer W E V} {F : FaceLayer W E V S O}
   {N : Pr.rows.SharedFace → TopologicalSpace.Opens W.Carrier}

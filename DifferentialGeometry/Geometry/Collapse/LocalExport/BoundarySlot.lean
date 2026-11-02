@@ -95,55 +95,55 @@ abbrev EdgeIdx : Type :=
   S.family.edgeB.finite_centres.toFinset
 
 def circleVector (j : S.CircleIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inl (.inl j))
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ² :=
+  blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) (Sum.inl (.inl j))
 
 def circleMarker (j : S.CircleIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inl (.inl j))
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
+  blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) (Sum.inl (.inl j))
 
 def edgeVector (j : S.EdgeIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ² :=
+  blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (Sum.inl (.inr (.inr (.inl j))))
 
 def edgeMarker (j : S.EdgeIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
+  blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (Sum.inl (.inr (.inr (.inl j))))
 
 def slimVector (j : S.SlimIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ² :=
+  blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (Sum.inl (.inr (.inl j)))
 
 def slimMarker (j : S.SlimIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
+  blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (Sum.inl (.inr (.inl j)))
 
 def heightVector :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ² :=
+  blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (Sum.inl S.edgeTag)
 
 def heightMarker :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
+  blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (Sum.inl S.edgeTag)
 
-def cutoffZero : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ :=
-  markerLocalitySourceCutoff lc87EdgeTransition
+def cutoffZero : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ :=
+  markerLocalitySourceCutoff edgeTransition
     (fun j : S.CircleIdx => S.rho j.1) S.circleVector
     S.circleMarker
 
-def cutoffOne : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ :=
-  cfsBufferedEdgeCutoff lc87EdgeTransition Δ
+def cutoffOne : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ :=
+  cfsBufferedEdgeCutoff edgeTransition Δ
     (fun j : S.EdgeIdx => S.rho j.1) S.edgeVector
     S.edgeMarker S.scaleMarker S.heightVector S.heightMarker
 
-def cutoffTwo : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ :=
-  cfsUniformAxisCutoff lc87EdgeTransition (10 ^ 5 * Δ)
+def cutoffTwo : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ :=
+  cfsUniformAxisCutoff edgeTransition (10 ^ 5 * Δ)
     (fun j : S.SlimIdx => S.rho j.1) S.slimVector
     S.slimMarker
 

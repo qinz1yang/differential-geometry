@@ -18,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hsliceR_lateHI_core_local_T
+theorem ObservedHistory.terminalSlabEstimates_of_hamiltonIveyTerminalSlab
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -479,7 +479,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_local_T
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-theorem ObservedHistory.hbcadC_lateHI_of_slice_data_cond_local_T
+theorem ObservedHistory.backwardScalarBound_of_conditionalHamiltonIveyTerminalSlab
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -740,7 +740,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_cond_local_T
   refine hB K σ y R hRpos hR1 ?_
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
-    Topology.ObservedHistory.hsliceR_lateHI_core_local_T hεle hκ hphi hCg hη₃ hLc hfin hG recordsF
+    Topology.ObservedHistory.terminalSlabEstimates_of_hamiltonIveyTerminalSlab hεle hκ hphi hCg hη₃ hLc hfin hG recordsF
       hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos hRn1
       hT₀
       Tn aSeed haT hsT has hTnK pT seedTrace L hL hwin ρV hρV A Dd hA hDd
@@ -989,18 +989,18 @@ theorem ObservedHistory.hbcadC_of_hclosC_sepRhoF_T
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   subst hKh
-  have hUVC := Topology.ObservedHistory.hUVC_of_selection_Cg_sepRho_T (Ctime' := Ctime') (Cg := Cg) hC2
+  have hUVC := Topology.ObservedHistory.hasSpatialCanonicalTimeControl_of_separatedRadius (Ctime' := Ctime') (Cg := Cg) hC2
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR hclosC rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hTnK hT₀ hrX hsmall
     hclock
     aP haP hpin hRa T₀X hT₀X hOldX hdfin
-  have hUVCF := Topology.ObservedHistory.hUVCF_of_selection_Cg_sepRho_T (Ctime' := Ctime')
+  have hUVCF := Topology.ObservedHistory.terminalSlabUniformVariationControl_of_separatedRadius (Ctime' := Ctime')
     (Cg := Cg) hC2
     hfin hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF
     hclosCF hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hderF hTnK hT₀ hrX hsmall hclock
      aP haP hpin
     hRa T₀X hT₀X hOldX hdfin
-  exact Topology.ObservedHistory.hbcadC_lateHI_of_slice_data_cond_local_T hεle hκ hphi hCg hfin hG
+  exact Topology.ObservedHistory.backwardScalarBound_of_conditionalHamiltonIveyTerminalSlab hεle hκ hphi hCg hfin hG
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
     hRn1 hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
 

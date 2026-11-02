@@ -45,7 +45,7 @@ def loopMetric3 (ℓ : LoopLen) : SmoothRiemannianMetric (𝓡 3) (LoopC ℓ) :=
 @[reducible] def loop (ℓ : LoopLen) : MetricSpace (LoopC ℓ) :=
   inducedMetricSpace (loopMetric3 ℓ)
 
-theorem loopMS3_hmetric (ℓ : LoopLen) :
+theorem loopMetric3_riemannianEDist_eq_dist (ℓ : LoopLen) :
     letI := loop ℓ
     ∀ a b : LoopC ℓ,
       riemannianEDistOf (loopMetric3 ℓ) a b = ENNReal.ofReal (dist a b) :=

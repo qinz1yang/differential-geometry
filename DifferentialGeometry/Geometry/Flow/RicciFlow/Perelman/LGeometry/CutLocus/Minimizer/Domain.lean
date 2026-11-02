@@ -176,7 +176,7 @@ theorem lMinDomain_down
         (hd0.trans (by simp only [gamma, lRegularizedCurve_zero])) hdt hregTau
     have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
       hS.smoothMetric
-    have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+    have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
     have hminSigma := lRegularized_prefix_min (I := I) S hMet hSc T 0
       (Real.sqrt sigma) (Real.sqrt tau) hsqrtSigma hsqrtLt gamma hgammaC1
       hregTau hminTau

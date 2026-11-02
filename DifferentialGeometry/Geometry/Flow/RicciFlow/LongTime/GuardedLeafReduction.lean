@@ -14,10 +14,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem guardKX_of_ceiling {M : Type*} {Rt : M → ℝ} {q Ct t v Mc τ : ℝ} {z : M}
+theorem scalarBackwardTimeGuard_of_scalar_ceiling {M : Type*} {Rt : M → ℝ} {q Ct t v Mc τ : ℝ} {z : M}
     (hCt : 0 ≤ Ct) (hz : Rt z ≤ Mc) (hq : q ≤ Mc) (hvt : v ≤ t) (hv : t - τ ≤ v)
-    (hb : Ct * Mc * τ ≤ 1 / 2) : GuardKX Rt q Ct t v z := by
-  unfold GuardKX
+    (hb : Ct * Mc * τ ≤ 1 / 2) : ScalarBackwardTimeGuard Rt q Ct t v z := by
+  unfold ScalarBackwardTimeGuard
   have hm : max (Rt z) q ≤ Mc := max_le hz hq
   have hd0 : 0 ≤ t - v := sub_nonneg.mpr hvt
   have hdτ : t - v ≤ τ := by linarith
@@ -34,8 +34,8 @@ theorem guardedChainTracesLeaf : GuardedChainTracesLeaf.{u} := by
   let U' : Set (H.stage (Fin.last H.eventCount)).Carrier :=
     {z | z ∈ U ∧ (G.closedPrefix t ht hts).flow.scalar t z ≤ M}
   have hgd : ∀ z ∈ U', ∀ v, v ≤ t → t - τ ≤ v →
-      GuardKX (G.flow.scalar t) qcan Ctime t v z :=
-    fun z hz v hvt hv => guardKX_of_ceiling Ctime.coe_nonneg hz.2 hq hvt hv hC
+      ScalarBackwardTimeGuard (G.flow.scalar t) qcan Ctime t v z :=
+    fun z hz v hvt hv => scalarBackwardTimeGuard_of_scalar_ceiling Ctime.coe_nonneg hz.2 hq hvt hv hC
   have hvt : ∀ (j : Fin H.eventCount) (v : ℝ),
       v ∈ Ioo (H.time j.castSucc) (H.time j.succ) → v ≤ t :=
     fun j v hv => (hv.2.le.trans (H.time_strictMono.monotone (Fin.le_last _))).trans ht.le
@@ -80,9 +80,9 @@ theorem guardedRebaseLeaf : GuardedRebaseLeaf.{u} := by
     have := le_abs_self q
     linarith [abs_nonneg Mb]
   exact hgradient y' hy' t' ht' ((le_max_left _ _).trans hct') hq'
-    (guardKX_of_ceiling Ct.coe_nonneg hR hqM ht'.2.le ((le_max_right _ _).trans hct') hb) v
+    (scalarBackwardTimeGuard_of_scalar_ceiling Ct.coe_nonneg hR hqM ht'.2.le ((le_max_right _ _).trans hct') hb) v
 
-theorem guarded_shortSLT_of_normalizedScalarBound (hL3 : GuardedTPLeaf.{u}) {θ : ℝ} (hθ : 0 < θ) :
+theorem guarded_shortSLT_of_normalizedScalarBound (hL3 : NormalizedTerminalScalarBound.{u}) {θ : ℝ} (hθ : 0 < θ) :
     ShortSLTGuarded.{u} θ :=
   shortSLT_guarded_of_leaves guardedRebaseLeaf guardedChainTracesLeaf hL3 hθ
 

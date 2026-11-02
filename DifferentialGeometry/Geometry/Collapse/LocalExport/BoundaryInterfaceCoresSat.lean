@@ -32,8 +32,8 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-structure BoundaryInitialCoresSpecSat (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
-    (Bs : BoundaryGaf02Bases C) : Type extends BoundaryInitialCoresSpec C where
+structure BoundaryInitialCoresSpecSat (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
+    (Bs : BoundaryStageBases C) : Type extends BoundaryInitialCoresSpec C where
   face_saturated : ∀ st : Fin 3, st ≠ 1 → ∀ p ∈ Bs.source st, ∀ q ∈ Bs.source st,
     C.stageMap st q = C.stageMap st p →
     p ∉ interior ((⋃ k, core k) ∪ C.cuspCores) →
@@ -41,7 +41,7 @@ structure BoundaryInitialCoresSpecSat (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw
 
 namespace BoundaryInitialCoresSpecSat
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02Bases C}
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryStageBases C}
   (Z : BoundaryInitialCoresSpecSat C Bs)
 
 theorem mem_M₁_of_stageMap_eq {st : Fin 3} (hst : st ≠ 1) {p q : W.Carrier}
@@ -62,7 +62,7 @@ theorem M₁_saturated (st : Fin 3) (hst : st ≠ 1) :
 end BoundaryInitialCoresSpecSat
 
 def BoundaryInitialCoresSpec.toSat_of_source_empty
-    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02Bases C}
+    {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryStageBases C}
     (ZC : BoundaryInitialCoresSpec C) (h : ∀ st, st ≠ 1 → Bs.source st = ∅) :
     BoundaryInitialCoresSpecSat C Bs where
   toBoundaryInitialCoresSpec := ZC
@@ -71,15 +71,15 @@ def BoundaryInitialCoresSpec.toSat_of_source_empty
     exact (notMem_empty p hp).elim
 
 theorem BoundaryInitialCoresSpec.toSat_of_source_empty_toSpec
-    {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02Bases C}
+    {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryStageBases C}
     (ZC : BoundaryInitialCoresSpec C) (h : ∀ st, st ≠ 1 → Bs.source st = ∅) :
     (ZC.toSat_of_source_empty h).toBoundaryInitialCoresSpec = ZC :=
   rfl
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
-  {bcut bder κ : ℝ} (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  {bcut bder κ : ℝ} (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
   (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
   (hz0 : letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -96,6 +96,6 @@ theorem emptyInitialCoresSat_toSpec :
       C.emptyInitialCores hz0 :=
   rfl
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 end DifferentialGeometry.Geometry.Collapse

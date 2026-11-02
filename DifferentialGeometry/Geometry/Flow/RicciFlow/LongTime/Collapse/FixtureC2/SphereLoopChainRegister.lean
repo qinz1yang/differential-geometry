@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
 import DifferentialGeometry.Geometry.Fibration.StageCloudTestsReordered
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRegister
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopPackets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopChartFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopSlimCentre
 
 set_option autoImplicit false
@@ -30,7 +30,7 @@ theorem exists_sphere_loop_local_chart_family_with_slim_centre {σs vs : ℝ} (h
     (hη₀₁ : 0 < η₀₁) (hη₀₂ : 0 < η₀₂)
     {Lam σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ} (hbs : b + s ≤ 1 / 100) :
     ∃ (R : ℝ) (hR : 0 < R) (ℓ : LoopLen) (β : ℕ → ℝ)
-      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections (LoopC ℓ) (loopMetric3 ℓ) (loopMS3_hmetric ℓ)
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections (LoopC ℓ) (loopMetric3 ℓ) (loopMetric3_riemannianEDist_eq_dist ℓ)
         (fun _ => R) (fun _ => hR) Lam β 1200 σs 5 σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz),
       β 1 ≤ η₁ ∧ β 1 ≤ η₀₁ ∧ β 1 ≤ η₀₂ ∧ β 2 = β₂ ∧ β 3 = 3 / 100 ∧

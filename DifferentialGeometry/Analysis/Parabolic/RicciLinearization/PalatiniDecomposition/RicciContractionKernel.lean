@@ -547,7 +547,7 @@ private lemma connectionDifferenceQuadraticCommKernel_metricPerturbationPath_joi
   have hxgood : p.1 ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α, extChartAt_source (I := I)]
     exact hp.1
-  rw [connectionDifferenceAACommKernelBilin_apply,
+  rw [connectionDifferenceIteratedCommutatorKernel_apply,
     connectionDifferenceQuadraticMonomial_chartBasis_eq (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α hxgood k m u v,
     connectionDifferenceQuadraticMonomial_chartBasis_eq (I := I) (M := M) g₀
@@ -558,7 +558,7 @@ private lemma palatiniAACommBiContrFib_toModel_chartα (g₀ g : SmoothRiemannia
     (α : M) {x : M}
     (hxbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (D : Tensor0SSpace 2 I x) (v : Fin 2 → E) :
-    Tensor0SSpace.toModel (connectionDifferenceAACommBiContrFib (I := I) g₀ g x D) v =
+    Tensor0SSpace.toModel (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ g x D) v =
       ∑ m, ∑ n, chartInvGramMatrix (I := I) g α x m n *
         (∑ k, ∑ l, chartInvGramMatrix (I := I) g α x k l *
           (connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g x
@@ -579,9 +579,9 @@ private lemma palatiniAACommBiContrFib_toModel_chartα (g₀ g : SmoothRiemannia
       g.inner x (smoothOrthoFrame (I := I) g x i x) (smoothOrthoFrame (I := I) g x j x) =
         if i = j then (1 : ℝ) else 0 := fun i j =>
     smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
-  rw [show connectionDifferenceAACommBiContrFib (I := I) g₀ g x =
-      connectionDifferenceAACommBiContrFibFixedFrame (I := I) g₀ g (smoothOrthoFrame (I := I) g x) x
-    from rfl, connectionDifferenceAACommBiContrFibFixedFrame_toModel]
+  rw [show connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ g x =
+      connectionDifferenceIteratedCommutatorBicontractionFixedFrame (I := I) g₀ g (smoothOrthoFrame (I := I) g x) x
+    from rfl, connectionDifferenceIteratedCommutatorBicontractionFixedFrame_toModel]
   change (∑ a, ∑ b,
       Tensor0SSpace.toModel D
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x
@@ -600,19 +600,19 @@ private lemma palatiniAACommBiContrFib_toModel_chartα (g₀ g : SmoothRiemannia
         connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g x
           (smoothOrthoFrame (I := I) g x a x) (smoothOrthoFrame (I := I) g x b x)
           v0 v1 =
-      frameConnectionDifferenceAACommKernel (I := I) g₀ g x v0 v1
+      connectionDifferenceIteratedCommutatorKernelAtVectors (I := I) g₀ g x v0 v1
           (smoothOrthoFrame (I := I) g x a x) (smoothOrthoFrame (I := I) g x b x) *
         (biForm₂ToModel (TangentSpace I x)).symm
           (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D)
           (smoothOrthoFrame (I := I) g x a x) (smoothOrthoFrame (I := I) g x b x) := by
     intro a b
-    rw [frameConnectionDifferenceAACommKernel_apply,
+    rw [connectionDifferenceIteratedCommutatorKernelAtVectors_apply,
       biForm₂ToModel_symm_apply (TangentSpace I x)
         (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D) _ _, mul_comm]
     rfl
   rw [Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => hsummand a b))]
   rw [double_frame_bilin_trace_chartα (I := I) g α hxbase
-    (frameConnectionDifferenceAACommKernel (I := I) g₀ g x v0 v1)
+    (connectionDifferenceIteratedCommutatorKernelAtVectors (I := I) g₀ g x v0 v1)
     ((biForm₂ToModel (TangentSpace I x)).symm
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D))
     (fun a => smoothOrthoFrame (I := I) g x a x) hBf_on]
@@ -622,7 +622,7 @@ private lemma palatiniAACommBiContrFib_toModel_chartα (g₀ g : SmoothRiemannia
   refine Finset.sum_congr rfl (fun k _ => ?_)
   refine Finset.sum_congr rfl (fun l _ => ?_)
   refine congrArg (fun t => chartInvGramMatrix (I := I) g α x k l * t) ?_
-  rw [frameConnectionDifferenceAACommKernel_apply,
+  rw [connectionDifferenceIteratedCommutatorKernelAtVectors_apply,
     biForm₂ToModel_symm_apply (TangentSpace I x)
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D) _ _]
   rfl
@@ -637,7 +637,7 @@ private lemma connectionDifferenceQuadraticCommBiContraction_applyY_chartCoord_j
     (α : M) (σc : Fin 2 → Fin (Module.finrank ℝ E)) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => Tensor0SSpace.toModel
-        (connectionDifferenceAACommBiContrFib (I := I) g₀
+        (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1 (Y p.1))
         ![tangentSpaceModelContinuousLinearEquiv (I := I) p.1
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σc 0) p.1),
@@ -715,7 +715,7 @@ private lemma connectionDifferenceQuadraticCommBiContraction_applyY_chartCoord_j
   have h := palatiniAACommBiContrFib_toModel_chartα (I := I) (M := M) g₀
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α hxbase (Y p.1) vE
   change Tensor0SSpace.toModel
-      (connectionDifferenceAACommBiContrFib (I := I) g₀
+      (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1 (Y p.1))
       (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) p.1 (vT i)) = _
   simpa [vT, vE] using h
@@ -730,7 +730,7 @@ private lemma palatiniAACommBiContrFibAppY_metricPerturbationPath_jointContMDiff
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) p.1
-        (connectionDifferenceAACommBiContrFib (I := I) g₀
+        (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1 (Y p.1)))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   classical
@@ -753,16 +753,16 @@ private lemma palatiniAACommBiContrFibAppY_metricPerturbationPath_jointContMDiff
   have hcoordEach : ∀ σc : Fin 2 → Fin (Module.finrank ℝ E),
       ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
         (fun p : M × ℝ => Bcmm.repr
-          (e ⟨p.1, connectionDifferenceAACommBiContrFib (I := I) g₀ (gfam p.2) p.1 (Y p.1)⟩).2 σc)
+          (e ⟨p.1, connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ (gfam p.2) p.1 (Y p.1)⟩).2 σc)
         ((Set.univ : Set M) ×ˢ S) p₀ := by
     intro σc
     have hscal := connectionDifferenceQuadraticCommBiContraction_applyY_chartCoord_jointContMDiffOn
       (I := I) (M := M) g₀ T T' hδ hδ' Y α σc
     have hscalAt := (hscal p₀ ⟨hαsource, hp₀.2⟩).mono_of_mem_nhdsWithin hnhd
     have hcoordinates : ∀ {q : M × ℝ}, q.1 ∈ e.baseSet →
-        Bcmm.repr (e ⟨q.1, connectionDifferenceAACommBiContrFib (I := I) g₀
+        Bcmm.repr (e ⟨q.1, connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
             (gfam q.2) q.1 (Y q.1)⟩).2 σc =
-          Tensor0SSpace.toModel (connectionDifferenceAACommBiContrFib (I := I) g₀
+          Tensor0SSpace.toModel (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
               (gfam q.2) q.1 (Y q.1))
             ![tangentSpaceModelContinuousLinearEquiv (I := I) q.1
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σc 0) q.1),
@@ -770,28 +770,28 @@ private lemma palatiniAACommBiContrFibAppY_metricPerturbationPath_jointContMDiff
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σc 1) q.1)] := by
       intro q hqbase
       rw [continuousMultilinearMap_basis_repr]
-      have hcoe : (e ⟨q.1, connectionDifferenceAACommBiContrFib (I := I) g₀
+      have hcoe : (e ⟨q.1, connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
           (gfam q.2) q.1 (Y q.1)⟩).2 =
-          (e.linearMapAt ℝ q.1) (connectionDifferenceAACommBiContrFib (I := I) g₀
+          (e.linearMapAt ℝ q.1) (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
             (gfam q.2) q.1 (Y q.1)) :=
         (congrFun (Trivialization.coe_linearMapAt_of_mem (R := ℝ) (e := e) hqbase) _).symm
       rw [hcoe]
       have hfiber :
           (tensor0SSpaceContinuousLinearEquiv (I := I) 2 q.1).symm
               (Tensor0SSpace.toModel
-                (connectionDifferenceAACommBiContrFib (I := I) g₀
+                (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
                   (gfam q.2) q.1 (Y q.1))) =
-            connectionDifferenceAACommBiContrFib (I := I) g₀
+            connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
               (gfam q.2) q.1 (Y q.1) :=
         (tensor0SSpaceContinuousLinearEquiv (I := I) 2 q.1).symm_apply_apply _
       rw [← hfiber]
       have happly := TensorMultilinear.tensor0SBundle_linearMapAt_apply_of_mem (I := I) α q.1
         hqbase
-        (Tensor0SSpace.toModel (connectionDifferenceAACommBiContrFib (I := I) g₀
+        (Tensor0SSpace.toModel (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
           (gfam q.2) q.1 (Y q.1)))
         (fun j => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (σc j))
       rw [happly]
-      change Tensor0SSpace.toModel (connectionDifferenceAACommBiContrFib (I := I) g₀
+      change Tensor0SSpace.toModel (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
           (gfam q.2) q.1 (Y q.1))
           (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) q.1
             ((trivializationAt E (TangentSpace I) α).symmL ℝ q.1
@@ -809,17 +809,17 @@ private lemma palatiniAACommBiContrFibAppY_metricPerturbationPath_jointContMDiff
   have hcoordVec : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
       𝓘(ℝ, (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ) ∞
       (fun p : M × ℝ => fun σc : Fin 2 → Fin (Module.finrank ℝ E) =>
-        Bcmm.repr (e ⟨p.1, connectionDifferenceAACommBiContrFib (I := I) g₀
+        Bcmm.repr (e ⟨p.1, connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
           (gfam p.2) p.1 (Y p.1)⟩).2 σc)
       ((Set.univ : Set M) ×ˢ S) p₀ :=
     contMDiffWithinAt_pi_space.mpr (fun σc => hcoordEach σc)
   have hfinal : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SModel 2 ℝ E) ∞
-      (fun p : M × ℝ => (e ⟨p.1, connectionDifferenceAACommBiContrFib (I := I) g₀
+      (fun p : M × ℝ => (e ⟨p.1, connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
         (gfam p.2) p.1 (Y p.1)⟩).2)
       ((Set.univ : Set M) ×ˢ S) p₀ := by
     have hequiv := (Bcmm.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt
       (x := Bcmm.equivFun
-        (e ⟨p₀.1, connectionDifferenceAACommBiContrFib (I := I) g₀
+        (e ⟨p₀.1, connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
           (gfam p₀.2) p₀.1 (Y p₀.1)⟩).2)).comp_contMDiffWithinAt
       p₀ hcoordVec
     refine hequiv.congr_of_eventuallyEq ?_ ?_
@@ -829,7 +829,7 @@ private lemma palatiniAACommBiContrFibAppY_metricPerturbationPath_jointContMDiff
   exact hfinal
 
 omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem connectionDifferenceAACommBiContrFib_metricPerturbationPath_apply_section_jointContMDiffOn
+theorem connectionDifferenceIteratedCommutatorBicontraction_metricPerturbationPath_apply_section_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -838,28 +838,28 @@ theorem connectionDifferenceAACommBiContrFib_metricPerturbationPath_apply_sectio
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) p.1
-        (connectionDifferenceAACommBiContrFib (I := I) g₀
+        (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) p.1 (Y p.1)))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ)) :=
   palatiniAACommBiContrFibAppY_metricPerturbationPath_jointContMDiffOn (I := I) (M := M) g₀ T 0 hδ hδZ Y
 
 omit [SigmaCompactSpace M] in
-theorem ricciOrderZeroAACommCoeffField_metricPerturbationPath_covariantJetJointSmoothness
+theorem ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_metricPerturbationPath_covariantJetJointSmoothness
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
-      (fun s => ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
+      (fun s => ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)) (δ := δ) (δ' := δ) := by
   classical
   have hCLM := contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SModel 2 ℝ E) (V₁ := fun x : M => Tensor0SSpace 2 I x)
     (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun x : M => Tensor0SSpace 2 I x)
-    (φ := fun p : M × ℝ => connectionDifferenceAACommBiContrFib (I := I) g₀
+    (φ := fun p : M × ℝ => connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) p.1)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
-    (fun Y => connectionDifferenceAACommBiContrFib_metricPerturbationPath_apply_section_jointContMDiffOn
+    (fun Y => connectionDifferenceIteratedCommutatorBicontraction_metricPerturbationPath_apply_section_jointContMDiffOn
       (I := I) (M := M) g₀ T hδ hδZ Y)
   refine hCLM.congr (fun p _ => ?_)
   rfl

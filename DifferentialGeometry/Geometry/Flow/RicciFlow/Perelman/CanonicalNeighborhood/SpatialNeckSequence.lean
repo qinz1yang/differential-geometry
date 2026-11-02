@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem sqrt_le_two_mul_sqrt_of_le_four_mul {x y : ℝ}
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : x ≤ 4 * y) :
@@ -128,7 +128,7 @@ private theorem six_fifths_mul_step_sum (e x y : ℝ) :
   ring
 
 theorem exists_spatialNeck_sequence_along_isometric_curve
-    (g : SmoothRiemannianMetric I3 M) {a b eps : ℝ} (hab : a < b)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {a b eps : ℝ} (hab : a < b)
     (hsmall : eps < 1 / 1000000)
     (gamma : C(Ico a b, M))
     (hgamma : ∀ s t, riemannianEDistOf g (gamma s) (gamma t) = edist s t)
@@ -142,14 +142,14 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
         (eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma (s n)))) ∧
       (∀ n, ∀ t : Ico a b, (s n : ℝ) ≤ t → (t : ℝ) ≤ s (n + 1) →
         gamma t ∈ (nk n).map '' (univ ×ˢ Icc (-(eps⁻¹ / 10)) (eps⁻¹ / 10))) ∧
-      (∀ n, ∃ (eta : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (height : Sphere 2 → ℝ),
-        ContMDiff I2 𝓘(ℝ, ℝ) ∞ height ∧
+      (∀ n, ∃ (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (height : Sphere 2 → ℝ),
+        ContMDiff SphereModel 𝓘(ℝ, ℝ) ∞ height ∧
         (∀ p, height p ∈ Ioo (-eps⁻¹) eps⁻¹) ∧
         ∀ p, (nk n).map (p, height p) = (nk (n + 1)).map (eta p, 0)) ∧
       Pairwise (fun i j => Disjoint ((nk i).map '' (univ ×ˢ ({0} : Set ℝ)))
         ((nk j).map '' (univ ×ˢ ({0} : Set ℝ)))) ∧
-      ∃ eta : ℕ → Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
-        ∃ Ψ : ℕ → PartialDiffeomorph IC I3 Cylinder M ∞,
+      ∃ eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
+        ∃ Ψ : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
           (∀ n, (univ ×ˢ Icc (0 : ℝ) 1 ⊆ (Ψ n).source) ∧
             (∀ p, Ψ n (p, 0) = (nk n).map (p, 0)) ∧
             (∀ p, Ψ n (p, 1) = (nk (n + 1)).map (eta n p, 0)) ∧
@@ -249,8 +249,8 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
     rcases lt_or_gt_of_ne hij with hlt | hgt
     · exact hdisjoint i j hlt
     · exact (hdisjoint j i hgt).symm
-  · have hannuli : ∀ n, ∃ eta : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
-        ∃ Ψ : PartialDiffeomorph IC I3 Cylinder M ∞,
+  · have hannuli : ∀ n, ∃ eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
+        ∃ Ψ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
           (univ ×ˢ Icc (0 : ℝ) 1 ⊆ Ψ.source) ∧
           (∀ p, Ψ (p, 0) = (nk n).map (p, 0)) ∧
           (∀ p, Ψ (p, 1) = (nk (n + 1)).map (eta p, 0)) ∧

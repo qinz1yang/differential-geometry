@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HRRF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentModelPatchBallPersistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoldGood
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamily
@@ -159,7 +159,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →
@@ -242,7 +242,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →
@@ -255,7 +255,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         sourceSlice Ω' t) ∧
       (∀ t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (β t)⁻¹),
-          ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < β t) ∧
+          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < β t) ∧
       (∀ t, start i ≤ t → (sourceSlice (Ω i) t : Set (model i).Carrier) ⊆
         riemannianBallOf (model i).metric (model i).basepoint (2 * β t)⁻¹))) →
               (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
@@ -294,7 +294,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
             (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹) ⊆ sourceSlice Ωn t) ∧
             (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αn t)⁻¹⌉₊ →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹),
-                ckErr_O21 H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αn t) ∧
+                scaledPullbackMetricError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αn t) ∧
             (∀ t (_ht : sH ≤ t), ∀ x ∈ sourceSlice Ωn t,
               Nonempty (PersistentModelPatch F H sH αn (sourceSlice Ωn) mapH t x)) ∧
             (∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (H).Carrier)),
@@ -306,7 +306,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         sourceSlice Ω' t) ∧
       (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (H).metric (H).basepoint (2 * (β t)⁻¹),
-          ckErr_O21 (H) (postMetric F.observation t) t⁻¹ (mapH t ht) k p < β t) ∧
+          scaledPullbackMetricError (H) (postMetric F.observation t) t⁻¹ (mapH t ht) k p < β t) ∧
       (∀ t, sH ≤ t → (sourceSlice Ωn t : Set (H).Carrier) ⊆
         riemannianBallOf (H).metric (H).basepoint (2 * β t)⁻¹)) ∧
             ∃ Td : ℝ, ∀ t (i : Fin count) (hi : start i ≤ t) (hn : sH ≤ t), Td ≤ t →
@@ -328,7 +328,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
@@ -352,7 +352,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          ckErr_O21 (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x)) ∧
@@ -377,7 +377,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
             (∀ t, y.2.1 ≤ t → riemannianBallOf y.1.metric y.1.basepoint (2 * (y.2.2.1 t)⁻¹) ⊆ sourceSlice y.2.2.2.1 t) ∧
             (∀ t (ht : y.2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈(y.2.2.1 t)⁻¹⌉₊ →
               ∀ p ∈ riemannianBallOf y.1.metric y.1.basepoint (2 * (y.2.2.1 t)⁻¹),
-                ckErr_O21 y.1 (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < y.2.2.1 t) ∧
+                scaledPullbackMetricError y.1 (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < y.2.2.1 t) ∧
             (∀ t (_ht : y.2.1 ≤ t), ∀ x ∈ sourceSlice y.2.2.2.1 t,
               Nonempty (PersistentModelPatch F y.1 y.2.1 y.2.2.1 (sourceSlice y.2.2.2.1) y.2.2.2.2 t x)) ∧
             (∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (y.1).Carrier)),
@@ -389,7 +389,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         sourceSlice Ω' t) ∧
       (∀ t (ht : y.2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (y.1).metric (y.1).basepoint (2 * (β t)⁻¹),
-          ckErr_O21 (y.1) (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < β t) ∧
+          scaledPullbackMetricError (y.1) (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < β t) ∧
       (∀ t, y.2.1 ≤ t → (sourceSlice y.2.2.2.1 t : Set (y.1).Carrier) ⊆
         riemannianBallOf (y.1).metric (y.1).basepoint (2 * β t)⁻¹))
   let PD : Y → Y → Prop := fun y y' => ∃ Td : ℝ, ∀ t (h : y.2.1 ≤ t) (h' : y'.2.1 ≤ t), Td ≤ t →
@@ -415,7 +415,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (2 * ((fam i).2.2.1 t)⁻¹) ⊆ sourceSlice (fam i).2.2.2.1 t) ∧
       (∀ i t (ht : (fam i).2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈((fam i).2.2.1 t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (fam i).1.metric (fam i).1.basepoint (2 * ((fam i).2.2.1 t)⁻¹),
-          ckErr_O21 (fam i).1 (postMetric F.observation t) t⁻¹ ((fam i).2.2.2.2 t ht) k p <
+          scaledPullbackMetricError (fam i).1 (postMetric F.observation t) t⁻¹ ((fam i).2.2.2.2 t ht) k p <
             (fam i).2.2.1 t) ∧
       (∀ i t (_ht : (fam i).2.1 ≤ t), ∀ x ∈ sourceSlice (fam i).2.2.2.1 t,
         Nonempty (PersistentModelPatch F (fam i).1 (fam i).2.1 (fam i).2.2.1
@@ -517,7 +517,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (fun H S hW hPSC hESC hMIN => hone wstar hwstar n (fun i => (fam i).1) (fun i => (fam i).2.1)
           (fun i => (fam i).2.2.2.2) (fun i => max (R0 i) (Rth i)) H S
           (oldGood_of_single F K n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.2.2) (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (hg.1 i).2.1) (fun i => (hg.1 i).2.2.2.1) (fun i => (hg.1 i).2.2.2.2.1) (fun i => (hg.1 i).2.2.2.2.2.1) (fun i => (hg.1 i).2.2.2.2.2.2.1) (fun i => (hg.1 i).2.2.2.2.2.2.2.1))
-          (hRRlate_of_hRRF F (hRRF F) n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.2.2) K (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (hg.1 i).1) (fun i => ⟨(hg.1 i).2.1, (hg.1 i).2.2.1, (hg.1 i).2.2.2.1, (hg.1 i).2.2.2.2.1, (hg.1 i).2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.2.2.1⟩))
+          (eventually_image_ball_subset_ball_add_one_of_sliceApproximationFamily F (eventually_ball_image_subset_ball_add_one_of_persistent_model_patch F) n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.2.2) K (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (hg.1 i).1) (fun i => ⟨(hg.1 i).2.1, (hg.1 i).2.2.1, (hg.1 i).2.2.2.1, (hg.1 i).2.2.2.2.1, (hg.1 i).2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.2.2.1⟩))
           hW hPSC hESC hMIN hthin
           (hDold wstar hwstar n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
             (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) hb

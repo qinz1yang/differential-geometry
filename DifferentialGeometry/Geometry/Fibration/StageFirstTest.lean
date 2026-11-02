@@ -33,13 +33,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem gafCloud_zero : gafCloud L Z 0 = cgpGlobalMap L Z '' fc04Set L Z 7 := by
-  change cgpProjMap L Z Finset.univ '' fc04Set L Z 7 = _
+theorem gafCloud_zero : gafCloud L Z 0 = cgpGlobalMap L Z '' circleCloudSet L Z 7 := by
+  change cgpProjMap L Z Finset.univ '' circleCloudSet L Z 7 = _
   rw [cgpProjMap_univ]
 
 theorem gafCloudEnlarged_zero :
-    gafCloudEnlarged L Z 0 = cgpGlobalMap L Z '' fc04Set L Z 8 := by
-  change cgpProjMap L Z Finset.univ '' fc04Set L Z 8 = _
+    gafCloudEnlarged L Z 0 = cgpGlobalMap L Z '' circleCloudSet L Z 8 := by
+  change cgpProjMap L Z Finset.univ '' circleCloudSet L Z 8 = _
   rw [cgpProjMap_univ]
 
 theorem gafStageQ_zero : gafStageQ L Z 0 = ⊤ := by
@@ -51,23 +51,23 @@ theorem gafStageQ_zero : gafStageQ L Z 0 = ⊤ := by
   rw [blockRestrict_univ]
   rfl
 
-theorem first_of_tcp06
-    (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²))) {sg Γ : ℝ} (hsg : 0 ≤ sg)
-    (hdim : ∀ x ∈ cgpGlobalMap L Z '' fc04Set L Z 7, Module.finrank ℝ (plane x) = 2)
-    (hcs : ∀ x ∈ cgpGlobalMap L Z '' fc04Set L Z 7,
-      hausdorffEDist (cgpGlobalMap L Z '' fc04Set L Z 8 ∩
+theorem first_cloud_plane_field_of_rank_and_hausdorff
+    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) {sg Γ : ℝ} (hsg : 0 ≤ sg)
+    (hdim : ∀ x ∈ cgpGlobalMap L Z '' circleCloudSet L Z 7, Module.finrank ℝ (plane x) = 2)
+    (hcs : ∀ x ∈ cgpGlobalMap L Z '' circleCloudSet L Z 7,
+      hausdorffEDist (cgpGlobalMap L Z '' circleCloudSet L Z 8 ∩
           ball x (scaleRadius (cgpScaleTag L Z) sg x / Γ))
-        ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) ∩
+        ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
           ball x (scaleRadius (cgpScaleTag L Z) sg x / Γ)) ≤
         ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag L Z) sg x)) :
     (∀ x ∈ gafCloud L Z 0, Module.finrank ℝ (plane x) = gafStageDim 0 ∧
       plane x ≤ gafStageQ L Z 0) ∧
-    ∀ sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X,
+    ∀ sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X,
       (∀ x ∈ gafCloudEnlarged L Z 0, cgpProjMap L Z (gafStageTags L Z 0) (sel x) = x) →
       ∀ x ∈ gafCloud L Z 0,
         hausdorffEDist (gafCloudEnlarged L Z 0 ∩ ball x (sg * ρ (sel x) / Γ))
-          ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) ∩
+          ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
             ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x))) := by
   constructor
   · intro x hx
@@ -77,8 +77,8 @@ theorem first_of_tcp06
     exact le_top
   · intro sel hsel x hx
     rw [gafCloud_zero] at hx
-    have hx8 : x ∈ cgpGlobalMap L Z '' fc04Set L Z 8 :=
-      image_mono (fc04Set_mono L Z (by norm_num)) hx
+    have hx8 : x ∈ cgpGlobalMap L Z '' circleCloudSet L Z 8 :=
+      image_mono (circleCloudSet_mono L Z (by norm_num)) hx
     have hxE : x ∈ gafCloudEnlarged L Z 0 := by
       rw [gafCloudEnlarged_zero]
       exact hx8
@@ -144,12 +144,12 @@ theorem first_test {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 <
       b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
-      ∃ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-          Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+          Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
           Module.finrank ℝ (plane x) = gafStageDim 0 ∧
             plane x ≤ gafStageQ P.toLocalChartFamily P.zero 0) ∧
-        (∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+        (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
           (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
             cgpProjMap P.toLocalChartFamily P.zero
               (gafStageTags P.toLocalChartFamily P.zero 0) (sel x) = x) →
@@ -157,7 +157,7 @@ theorem first_test {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 <
             hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 0 ∩
                 ball x (sg * ρ (sel x) / Γ))
               ((AffineSubspace.mk' x (plane x) :
-                  Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                 ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) ∧
         ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
           ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
@@ -181,7 +181,7 @@ theorem first_test {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 <
   have hT := h P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22
     h23 h24 h25 h26 h27 h28 h29 h30 h31
   refine hT.elim fun plane hp => ?_
-  have hconv := first_of_tcp06 P.toLocalChartFamily P.zero plane hsg.le hp.1 hp.2.1
+  have hconv := first_cloud_plane_field_of_rank_and_hausdorff P.toLocalChartFamily P.zero plane hsg.le hp.1 hp.2.1
   refine ⟨plane, hconv.1, hconv.2, fun x hx => ?_⟩
   rw [gafCloud_zero] at hx
   exact hp.2.2 x hx

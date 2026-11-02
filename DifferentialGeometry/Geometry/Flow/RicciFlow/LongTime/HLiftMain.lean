@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftAux
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.S7Embed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization

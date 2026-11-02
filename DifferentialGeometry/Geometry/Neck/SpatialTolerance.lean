@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open Surgery.Topology
 
 def SpatialNeck.mono {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] {g : SmoothRiemannianMetric I3 M} {p : M} {e f : ℝ}
+    [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {e f : ℝ}
     (nk : SpatialNeck g e p) (hef : e ≤ f) (hf : f < 1 / 11) : SpatialNeck g f p where
   eps_pos := nk.eps_pos.trans_le hef
   eps_small := hf

@@ -50,7 +50,7 @@ variable [DecidableEq E3] {X : ℤ → Geometry.SimplicialComplex ℝ E3}
 theorem IsCanonicalSurface.exists_annulus_pair_of_returning_component
     (hX : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk)
     (i : ℤ) (c : ConnectedComponents (X i).space) {J₀ J₁ : Set E3}
     (hC : IsPLAnnulusWithEnds (connectedComponentComplex (X i) c).space J₀ J₁)
     (hdis : Disjoint J₀ J₁) (k : ℤ) (hk : k = i ∨ k = i + 1)
@@ -104,7 +104,7 @@ theorem IsCanonicalSurface.exists_annulus_pair_of_returning_component
 theorem IsCanonicalSurface.isSeparatorIn_after_delete_returning_component
     (hX : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (hI : IsOpen I)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (hI : IsOpen I)
     (havoid : ∀ j : ℤ, Disjoint (φ '' S j) ({a, b} : Set E3))
     (i : ℤ) (c : ConnectedComponents (X i).space) {J₀ J₁ : Set E3}
     (hC : IsPLAnnulusWithEnds (connectedComponentComplex (X i) c).space J₀ J₁)

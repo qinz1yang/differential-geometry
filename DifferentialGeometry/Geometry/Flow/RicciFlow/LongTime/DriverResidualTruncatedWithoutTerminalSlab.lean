@@ -347,7 +347,7 @@ theorem hDrvJ_of_drvRes3 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (by linarith only [hN, h1', hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK := fun n =>
-    (F.tower.history (ind n)).hHI_rescale (hc n) (hHI0 (ind n))
+    (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (hHI0 (ind n))
   have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale (c n) (hc n)
   have hP1 := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K

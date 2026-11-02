@@ -97,7 +97,7 @@ def TimeDerivativeDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Met
           (∀ n : ℕ, (qK n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) ∧
           (∀ n : ℕ, (n : ℝ) + 1 ≤ (qK n).modelRadius) ∧
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
-          J10ResE K σ y R ∧
+          eventSlotResidual K σ y R ∧
           ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
           (∀ᶠ n in atTop,
               ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
@@ -211,7 +211,7 @@ private theorem drvSlots_of_J10ResE_DT_DJ
     (hRpos : ∀ n, 0 < R n) (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
     (hev : ∀ n, ∃ j : Fin (K n).eventCount,
       (K n).time j.castSucc < (σ n : ℝ) ∧ (σ n : ℝ) < (K n).time j.succ)
-    (hJ : J10ResE K σ y R) :
+    (hJ : eventSlotResidual K σ y R) :
     ∃ (Cst : ℝ≥0),
     (∀ A T Q : ℝ, 0 < A → 0 < T → 2 ≤ Q → 4 * (Cst : ℝ) * Q * T ≤ 1 →
       ∃ Kc : ℝ, 0 ≤ Kc ∧ ∀ᶠ n in atTop,

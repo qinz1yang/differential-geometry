@@ -27,14 +27,14 @@ theorem exists_window_spatialCanonicalWitness_uniform {ε Θ : ℝ} (hε : 0 < �
     (hε' : ε < 1 / 11) (hΘ : Θ < 1) :
     ∃ Cw : ℝ, 1 ≤ Cw ∧ ∀ r ρ : ℝ, ∃ (D : ℝ) (N : ℕ) (e : ℝ), r + ρ < D ∧ 0 < e ∧
     ∀ (Q : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ →
-    ∀ g : SmoothRiemannianMetric I3 (standardCapWindow D),
+    ∀ g : SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
       (∀ i ≤ N, ∀ v : standardCapWindow D,
         metricDerivNorm i g ((Q.val.metric T).restrictOpen (standardCapWindow D))
           (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
     ∀ z : standardCapWindow D, ‖z.val‖ < r →
     ∀ C2 : ℝ, Cw ≤ C2 →
-      (∀ v : TangentSpace I3 z,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) z v)| ≤
+      (∀ v : TangentSpace ThreeSpaceModel z,
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) z v)| ≤
           C2 * metricScalarAt g z * Real.sqrt (metricScalarAt g z) *
             Real.sqrt (g.inner z v v)) →
       ∃ W : SpatialCanonicalWitness g ε Cw C2 z, W.capTubeHasNeckChart ε := by
@@ -71,7 +71,7 @@ theorem exists_window_spatialCanonicalWitness_uniform {ε Θ : ℝ} (hε : 0 < �
     Q.val.one_le_scalar T (Q.mem_domain_of_mem_Icc hΘp1 hTp) z.val
   have hsR : 1 ≤ Real.sqrt (metricScalarAt (Q.val.metric T) z.val) := Real.one_le_sqrt.mpr hR1
   have hne : Nonempty (standardCapWindow D) := ⟨z⟩
-  set F := (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3)
+  set F := (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel)
     (standardCapWindow D) hne).symm with hFdef
   have hFsrc : F.source = (standardCapWindow D : Set (EuclideanSpace ℝ (Fin 3))) :=
     (standardCapWindow D).openPartialHomeomorphSubtypeCoe_target hne
@@ -84,7 +84,7 @@ theorem exists_window_spatialCanonicalWitness_uniform {ε Θ : ℝ} (hε : 0 < �
     linarith
   have hFz : F z.val = z := Subtype.ext
     ((DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := I3) (standardCapWindow D) hne).right_inv' (by
+      (I := ThreeSpaceModel) (standardCapWindow D) hne).right_inv' (by
       change z.val ∈ F.source
       rw [hFsrc]
       exact z.2))
@@ -96,7 +96,7 @@ theorem exists_window_spatialCanonicalWitness_uniform {ε Θ : ℝ} (hε : 0 < �
   obtain ⟨hcptL, hplL⟩ := hplace Q T hTp L z.val hL0
   have hcpt := hcptL.of_isClosed_subset
     (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hsubL
-  have hsub : riemannianClosedBallOf (I := I3) (Q.val.metric T) z.val
+  have hsub : riemannianClosedBallOf (I := ThreeSpaceModel) (Q.val.metric T) z.val
       ((8 * Cs + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt Cs) /
         Real.sqrt (metricScalarAt (Q.val.metric T) z.val)) ⊆
       (standardCapWindow (D - 1) : Set (EuclideanSpace ℝ (Fin 3))) := by
@@ -106,8 +106,8 @@ theorem exists_window_spatialCanonicalWitness_uniform {ε Θ : ℝ} (hε : 0 < �
     linarith
   obtain ⟨Cmp⟩ := hM2 D hne Q T hTp g (fun i hi v => hclose i hi v) (D - 1) (by linarith)
   have hC2' : 1000 * Cs ≤ C2 := hC2
-  have hgrad' : ∀ v : TangentSpace I3 (F z.val),
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) (F z.val) v)| ≤
+  have hgrad' : ∀ v : TangentSpace ThreeSpaceModel (F z.val),
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) (F z.val) v)| ≤
         C2 * metricScalarAt g (F z.val) *
           Real.sqrt (metricScalarAt g (F z.val)) *
           Real.sqrt (g.inner (F z.val) v v) := by

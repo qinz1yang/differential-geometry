@@ -21,39 +21,39 @@ open DifferentialGeometry.Tensor0SBundle _root_.MeasureTheory
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem capCore_isConnected_image_closedBall
-    (F : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (h : Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source) :
     IsConnected (F '' Metric.closedBall (0 : ThreeSpace) 1) :=
   ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩).image (F : ThreeSpace → M)
     (F.contMDiffOn_toFun.continuousOn.mono h)
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem capCore_closedBall_self :
     Nonempty (CapCore (M := ThreeSpace) (Metric.closedBall (0 : ThreeSpace) 1)) :=
-  ⟨CapCore.ball (PartialDiffeomorph.refl (I := I3) ThreeSpace)
+  ⟨CapCore.ball (PartialDiffeomorph.refl (I := ThreeSpaceModel) ThreeSpace)
     (by intro x _; trivial)
     (by
-      have hid : ((PartialDiffeomorph.refl (I := I3) ThreeSpace : ThreeSpace → ThreeSpace)) =
+      have hid : ((PartialDiffeomorph.refl (I := ThreeSpaceModel) ThreeSpace : ThreeSpace → ThreeSpace)) =
           id := rfl
       rw [hid, Set.image_id])⟩
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem capCore_image_closedBall (F : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
+theorem capCore_image_closedBall (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (h : Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source) :
     Nonempty (CapCore (F '' Metric.closedBall (0 : ThreeSpace) 1)) :=
   ⟨CapCore.ball F h rfl⟩
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem CapCore.nonempty_preimage_open {X : Set M} (cap : CapCore X)
     (O : TopologicalSpace.Opens M) (hXO : X ⊆ O) :
     Nonempty (CapCore (Subtype.val ⁻¹' X : Set O)) := by
   obtain ⟨x, hx⟩ := cap.nonempty_carrier
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) O
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) O
     ⟨⟨x, hXO hx⟩⟩
   have hinc_target : inc.target = (O : Set M) :=
     O.openPartialHomeomorphSubtypeCoe_target _
@@ -74,25 +74,25 @@ theorem CapCore.nonempty_preimage_open {X : Set M} (cap : CapCore X)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem metricDistance_ge_of_not_mem_riemannianBallOf [PreconnectedSpace M]
-    (g : SmoothRiemannianMetric I3 M) {x y : M} {r : ℝ}
-    (h : y ∉ riemannianBallOf (I := I3) g x r) :
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {x y : M} {r : ℝ}
+    (h : y ∉ riemannianBallOf (I := ThreeSpaceModel) g x r) :
     r ≤ metricDistance g x y :=
-  (ENNReal.ofReal_le_iff_le_toReal (riemannianEDistOf_ne_top (I := I3) g x y)).mp
+  (ENNReal.ofReal_le_iff_le_toReal (riemannianEDistOf_ne_top (I := ThreeSpaceModel) g x y)).mp
     (not_lt.mp h)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem canonicalAlternative_cap_of_tube_disjoint_ball [PreconnectedSpace M]
-    {eps C : ℝ} {x : M} {t : ℝ} {U : Set M} {S : SolutionOn (I := I3) (M := M) D}
+    {eps C : ℝ} {x : M} {t : ℝ} {U : Set M} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     (L : LocalCap S eps x t U) {r : ℝ}
     (hr : 10000 / Real.sqrt (S.scalar t x) ≤ r)
-    (havoid : ∀ y ∈ L.tube, y ∉ riemannianBallOf (I := I3) (S.base.metric t) x r) :
+    (havoid : ∀ y ∈ L.tube, y ∉ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x r) :
     Nonempty (CanonicalAlternative S eps C x t U) :=
   ⟨CanonicalAlternative.cap L fun y hy =>
     hr.trans (metricDistance_ge_of_not_mem_riemannianBallOf (S.base.metric t) (havoid y hy))⟩
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem frontier_image_univ_prod_Icc {a b : ℝ} (hab : a ≤ b)
-    (Φ : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hsub : Set.univ ×ˢ Set.Icc a b ⊆ Φ.source)
     (hci : IsClosed (Φ '' (Set.univ ×ˢ Set.Icc a b))) :
     frontier (Φ '' (Set.univ ×ˢ Set.Icc a b)) = Φ '' (Set.univ ×ˢ ({a, b} : Set ℝ)) := by
@@ -103,7 +103,7 @@ theorem frontier_image_univ_prod_Icc {a b : ℝ} (hab : a ≤ b)
 
 section NeckChain
 
-variable {S : SolutionOn (I := I3) (M := M) D}
+variable {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.tube_window_subset_source {eps : ℝ} {x : M} {t : ℝ}
@@ -236,13 +236,13 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {p : M} {U : Set M}
 
 omit [T2Space M] in
 theorem LocalCap.tube_depth_of_ball_subset_core_interior
-    (cap : LocalCap S eps p t U) (g : SmoothRiemannianMetric I3 M) {r : ℝ}
+    (cap : LocalCap S eps p t U) (g : SmoothRiemannianMetric ThreeSpaceModel M) {r : ℝ}
     (hball : riemannianBallOf g p r ⊆ interior cap.core.carrier) :
     ∀ y ∈ cap.tube, r ≤ metricDistance g p y := by
   intro y hy
@@ -340,7 +340,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 theorem CapCore.nonempty_image_open {O : TopologicalSpace.Opens M} {U : Set O}
     (cap : CapCore U) : Nonempty (CapCore ((Subtype.val : O → M) '' U)) := by
   obtain ⟨x, _⟩ := cap.nonempty_carrier
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) O ⟨x⟩
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) O ⟨x⟩
   exact cap.image_of_partialDiffeomorph inc (subset_univ U)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

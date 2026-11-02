@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCoverAtOCL
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeSetEqOCL
+import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
+import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 
 set_option autoImplicit false
 
@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -25,25 +25,25 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem zeroFrontier_slim_relInt (k : S.ZeroIdx74) :
-    frontier (S.zeroDom74 k) ∩ (S.goodCut B hT hεr).slimSet ⊆
-      relInt S.chain.toGaf02ChainE.cutM1 (S.goodCut B hT hεr).slimSet := by
+theorem zeroFrontier_slim_relInt (k : S.ZeroCentreIndex) :
+    frontier (S.zeroDomain k) ∩ (S.goodCut B hT hεr).slimSet ⊆
+      relInt S.chain.toStageChainWithPlanes.outsideZeroUnionInterior (S.goodCut B hT hεr).slimSet := by
   obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec hεr
   have hDreg := S.goodCut_D₃_reg B hT hεr
   obtain ⟨hSD, -, -, -, -, hcollar, -, -, -⟩ := S.chain.slim_piece_facts hεr
     (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF hDreg
-  have hcl : ∀ k : S.ZeroIdx74, IsClosed (S.zeroDom74 k) := fun k =>
-    (S.chain.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).1.isClosed
-  obtain ⟨hfrk, hfru⟩ := frontier_disjoint_iUnion (fun k : S.ZeroIdx74 => S.zeroDom74 k) hcl
-    (fun k k' hkk => S.chain.toGaf02ChainE.disjoint hεr hkk)
+  have hcl : ∀ k : S.ZeroCentreIndex, IsClosed (S.zeroDomain k) := fun k =>
+    (S.chain.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed
+  obtain ⟨hfrk, hfru⟩ := frontier_disjoint_iUnion (fun k : S.ZeroCentreIndex => S.zeroDomain k) hcl
+    (fun k k' hkk => S.chain.toStageChainWithPlanes.disjoint hεr hkk)
   obtain ⟨-, hfr2⟩ := S.chain.slim_zero_domain hεr
   rintro z ⟨hzf, hzs⟩
   have hzU : z ∈ frontier S.chain.zeroUnion := by
-    have : z ∈ ⋃ k, frontier (S.zeroDom74 k) := mem_iUnion.2 ⟨k, hzf⟩
+    have : z ∈ ⋃ k, frontier (S.zeroDomain k) := mem_iUnion.2 ⟨k, hzf⟩
     exact hfru ▸ this
   have hzp : z ∈ S.chain.slimPiece (S.chain.slimK₃ hεr).carrier := by
     rw [hSD]
@@ -54,16 +54,16 @@ theorem zeroFrontier_slim_relInt (k : S.ZeroIdx74) :
   rw [hs]
   exact key
 
-theorem zero_piece_boundary_slim_relInt (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
+theorem zero_piece_boundary_slim_relInt (A : SmoothStageBases S) (zero : ZeroDomainExit S)
     (i : Fin (S.closedStagesAt B hT hεr A zero).A.zero.count) :
     pieceBoundary ((S.closedStagesAt B hT hεr A zero).A.zero.piece i) ∩
         (S.closedStagesAt B hT hεr A zero).cut.slimSet ⊆
-      relInt (regionM1 (S.closedStagesAt B hT hεr A zero).A.zero
+      relInt (zeroCuspComplement (S.closedStagesAt B hT hεr A zero).A.zero
         (S.closedStagesAt B hT hεr A zero).A.cusp)
         (S.closedStagesAt B hT hεr A zero).cut.slimSet := by
   obtain ⟨σ, hσ⟩ := zero.link
   rintro x ⟨hxb, hxs⟩
-  have hb : pieceBoundary (zero.rows.piece i) = M.ψ '' frontier (S.zeroDom74 (σ i)) := (hσ i).2.1
+  have hb : pieceBoundary (zero.rows.piece i) = M.ψ '' frontier (S.zeroDomain (σ i)) := (hσ i).2.1
   rw [cut_slimSet_eq_image] at hxs
   change x ∈ pieceBoundary (zero.rows.piece i) at hxb
   rw [hb] at hxb
@@ -73,13 +73,13 @@ theorem zero_piece_boundary_slim_relInt (A : SmoothStageBases74 S) (zero : ZeroD
     rw [← M.ψ.injective hzz']
     exact hz's
   have hrel := S.zeroFrontier_slim_relInt B hT hεr (σ i) ⟨hz, hzs⟩
-  change M.ψ z ∈ relInt (regionM1 zero.rows M.cusp)
+  change M.ψ z ∈ relInt (zeroCuspComplement zero.rows M.cusp)
     (S.closedStagesAt B hT hεr A zero).cut.slimSet
-  rw [S.regionM1_eq_image zero, S.cut_slimSet_eq_image B hT hεr A zero, relInt_image M.ψ]
+  rw [S.zero_cusp_interior_complement_eq_image zero, S.cut_slimSet_eq_image B hT hεr A zero, relInt_image M.ψ]
   exact ⟨z, hrel, rfl⟩
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

@@ -33,7 +33,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 end Restriction
@@ -45,9 +45,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 end Composition
@@ -100,9 +100,9 @@ end PartialTrans
 
 section NeckTransport
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
 end NeckTransport
@@ -127,12 +127,12 @@ theorem MetricComparisonOn.exists_trans_on_open
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
     [T2Space N] [SigmaCompactSpace N]
-    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
     [T2Space P] [SigmaCompactSpace P]
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric I3 P}
-    {g : ℝ → SmoothRiemannianMetric I3 M}
-    (Phi : PartialDiffeomorph I I3 N P ∞) (F : PartialDiffeomorph I3 I3 P M ∞)
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    (Phi : PartialDiffeomorph I ThreeSpaceModel N P ∞) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
     (U W : TopologicalSpace.Opens N) {V : Set P} {times : Set ℝ}
     (hU : (U : Set N) ⊆ Phi.source) (hWU : (W : Set N) ⊆ U)
     (hUV : MapsTo Phi U V) (hV : V ⊆ F.source)
@@ -145,7 +145,7 @@ theorem MetricComparisonOn.exists_trans_on_open
       ∀ v : Fin 2 → TangentSpace I y,
         DifferentiableWithinAt ℝ (fun a => C.jet b a y v) times s)
     (hC' : ∀ b s, s ∈ times → ∀ z ∈ Phi '' (U : Set N),
-      ∀ v : Fin 2 → TangentSpace I3 z,
+      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel z,
         DifferentiableWithinAt ℝ (fun a => C'.jet b a z v) times s)
     (hWK : IsCompact (closure (W : Set N))) (hWKU : closure (W : Set N) ⊆ U) :
     Nonempty (MetricComparisonOn h g (fun y => F (Phi y)) W times order
@@ -168,12 +168,12 @@ theorem MetricComparisonOn.exists_trans_on_compact
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
     [T2Space N] [SigmaCompactSpace N]
-    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
     [T2Space P] [SigmaCompactSpace P]
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric I3 P}
-    {g : ℝ → SmoothRiemannianMetric I3 M}
-    (Phi : PartialDiffeomorph I I3 N P ∞) (F : PartialDiffeomorph I3 I3 P M ∞)
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    (Phi : PartialDiffeomorph I ThreeSpaceModel N P ∞) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
     (U : TopologicalSpace.Opens N) {V : Set P} {times : Set ℝ}
     (hU : (U : Set N) ⊆ Phi.source) (hV : V ⊆ F.source) (hUV : MapsTo Phi U V)
     {order order' : ℕ} {alpha eps : ℝ}
@@ -185,7 +185,7 @@ theorem MetricComparisonOn.exists_trans_on_compact
       ∀ v : Fin 2 → TangentSpace I y,
         DifferentiableWithinAt ℝ (fun a => C.jet b a y v) times s)
     (hC' : ∀ b s, s ∈ times → ∀ z ∈ Phi '' (U : Set N),
-      ∀ v : Fin 2 → TangentSpace I3 z,
+      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel z,
         DifferentiableWithinAt ℝ (fun a => C'.jet b a z v) times s)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) :
     Nonempty (MetricComparisonOn h g (fun y => F (Phi y)) K times order

@@ -92,7 +92,7 @@ theorem parInner_curv_expand
             (F j t) (curveVelocity (I := I) γ t)
             (curveVelocity (I := I) γ t)) := by
   classical
-  have hexp := gON_expand (I := I) g (γ t) (fun j => F j t) hON hcard (Y t)
+  have hexp := eq_sum_inner_smul_of_orthonormal (I := I) g (γ t) (fun j => F j t) hON hcard (Y t)
   conv_lhs => rw [hexp]
   simp only [map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply,
     FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
@@ -246,9 +246,9 @@ theorem jacobi_unique
     (fun i => by rw [h0, sub_self])
     (fun i => by rw [h0', sub_self])
   intro t ht
-  have hexp₁ := gON_expand (I := I) g (γ t) (fun j => F j t)
+  have hexp₁ := eq_sum_inner_smul_of_orthonormal (I := I) g (γ t) (fun j => F j t)
     (hON t ht) (hcard t ht) (Y₁ t)
-  have hexp₂ := gON_expand (I := I) g (γ t) (fun j => F j t)
+  have hexp₂ := eq_sum_inner_smul_of_orthonormal (I := I) g (γ t) (fun j => F j t)
     (hON t ht) (hcard t ht) (Y₂ t)
   calc Y₁ t = ∑ j, g.inner (γ t) (F j t) (Y₁ t) • F j t := hexp₁
     _ = ∑ j, g.inner (γ t) (F j t) (Y₂ t) • F j t := by

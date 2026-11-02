@@ -36,7 +36,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
 def torPeriodsC1 : TorusPeriods where
   L := fun i => if i = 2 then 1 / 10 ^ 7 else 80000000
@@ -57,7 +57,7 @@ theorem torC1_planePeriod : planePeriod torPeriodsC1 = 80000000 := by
   simp [planePeriod, torPeriodsC1]
 
 theorem torC1_chart :
-    letI := (torMS torPeriodsC1).rescale (1 : ℝ)⁻¹ (inv_pos.mpr one_pos)
+    letI := (torusMetricSpace torPeriodsC1).rescale (1 : ℝ)⁻¹ (inv_pos.mpr one_pos)
     (torChart torPeriodsC1 (R := 1) (β := torBetaC1) one_pos
       (by simp [torBetaC1]) (by simp [torBetaC1])
       (by rw [torus_circle_periods_third_axis_eq_ten_millionth]; simp [torBetaC1])

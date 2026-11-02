@@ -50,7 +50,7 @@ theorem lapDiffHs_eq
   have hle : 𝓝[Set.Ici (0 : ℝ)] (0 : ℝ) ≤ 𝓝 (0 : ℝ) :=
     nhdsWithin_le_nhds
   have hA20 :=
-    (eventually_lapDiffA20_apply_scalarH2Core (I := I) (M := M) g_fam hG T).filter_mono
+    (eventually_lapDiff_apply_scalarH2Core (I := I) (M := M) g_fam hG T).filter_mono
       hle
   filter_upwards [hIcc, hA20] with s hs hsA20
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)

@@ -56,7 +56,7 @@ theorem rc_factor_two {R Rc L T : ℝ} (hR : 0 < R) (hlo : R / 2 < Rc) (hhi : Rc
     calc (L / 2) ^ 2 * R = L ^ 2 * (R / 4) := by ring
       _ ≤ L ^ 2 * Rc := this
 
-theorem hkappaC_R4frame_Rc_of_fresh :
+theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters} {ε C1 : ℝ}

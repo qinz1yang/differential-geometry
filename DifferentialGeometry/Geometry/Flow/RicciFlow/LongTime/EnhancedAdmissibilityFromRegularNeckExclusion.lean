@@ -24,7 +24,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1std p6X2std p6Ctime p6BadC htransMBad)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
 
 namespace ObservedHistory
 
@@ -58,8 +58,8 @@ private abbrev GapJ (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
   Qt = Qtsel Γ T F q →
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -276,8 +276,8 @@ private abbrev GapJ8 (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
   Qt = Qtsel Γ T F q →
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -492,8 +492,8 @@ private abbrev GapJF (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
   Qt = Qtsel Γ T F q →
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -765,8 +765,8 @@ private abbrev GapJF8 (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → T₀ = T₀sel Γ T F q →
   Qt = Qtsel Γ T F q →
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -1031,8 +1031,8 @@ private abbrev Margin (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ →
   ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
     let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -1096,8 +1096,8 @@ private abbrev Records (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ →
   ∀ (Rrad ζ₀ B Dcap : ℝ), 0 < ζ₀ →
   ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -1167,8 +1167,8 @@ private abbrev Pinch (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ →
   ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
     (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -1225,8 +1225,8 @@ private abbrev DerivL (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ →
   ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
   ∃ Cder : ℝ≥0,
@@ -1306,8 +1306,8 @@ private abbrev GradL (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ →
   ∀ {Cg : ℝ}, Cg = Cgsel Γ Γf →
   ∃ Cgrad : ℝ≥0,
@@ -1376,8 +1376,8 @@ private abbrev DistLA (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ →
   ∀ Aseed : ℝ, 1 < Aseed →
     ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -1457,8 +1457,8 @@ private abbrev ScaleSep (P : OrientedThreeStage.{u}) (g : P.Metric)
   pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
   2 ≤ pB.modelOrder →
   ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-  C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-  C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+  C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+  C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
   Ctime = LongTime.p6Ctime.{u} Γ →
   ∀ QA : ℝ, 0 < QA →
   ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -1511,7 +1511,7 @@ theorem enhancedAdmissibilityFull_of_regularNeckExclusion_and_cutoffEstimates (P
             pBase.modelAccuracy ≤ ε₀ → LongTime.capWindowRadius + 1 ≤ pBase.modelRadius →
             2 ≤ pBase.modelOrder → DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore F ε C1 C2 Ctime →
             ε ≤ coneAccuracy →
-            DifferentialGeometry.RicciFlow.Surgery.C1ceil.{u} Γf ≤ C1 → DifferentialGeometry.RicciFlow.Surgery.C2ceil.{u} Γf ≤ C2 →
+            DifferentialGeometry.RicciFlow.Surgery.surgeryFirstCeiling.{u} Γf ≤ C1 → DifferentialGeometry.RicciFlow.Surgery.surgerySecondCeiling.{u} Γf ≤ C2 →
           ∀ A : ℝ, 0 < A →
           ∀ idx : ℕ → ℕ,
           let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -1583,7 +1583,7 @@ theorem enhancedAdmissibilityFull_of_regularNeckExclusion_and_cutoffEstimates (P
       2 ≤ pB.modelOrder →
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength
         pB.fixed.collar_pos) :
-    DifferentialGeometry.RicciFlow.LongTime.A12EnhancedFullConclusion P g := by
+    DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g := by
   apply DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7two_contracts P g
   · exact DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime_of_hnreg P g hnreg
   · exact canonicalLateTimeCore_of_gapEstimates P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel

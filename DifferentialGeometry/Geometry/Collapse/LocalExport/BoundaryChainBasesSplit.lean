@@ -75,16 +75,16 @@ theorem stageTagsAug_two_subset_one :
       (S.stageTags_two_subset_one (Finset.inl_mem_disjSum.mp hx))
   · exact Finset.inr_mem_disjSum.mpr (Finset.mem_univ i)
 
-theorem stageProj_one_two (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+theorem stageProj_one_two (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     (actualSlots S).stageProj 2 ((actualSlots S).stageProj 1 y) =
         (actualSlots S).stageProj 2 y ∧
       (actualSlots S).stageProj 1 ((actualSlots S).stageProj 2 y) =
         (actualSlots S).stageProj 2 y ∧
       (actualSlots S).stageProj 1 ((actualSlots S).stageProj 1 y) =
         (actualSlots S).stageProj 1 y := by
-  have h21 := blockRestrict_of_subset (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+  have h21 := blockRestrict_of_subset (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (stageTagsAug_two_subset_one S) y
-  have h11 := blockRestrict_of_subset (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+  have h11 := blockRestrict_of_subset (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (subset_refl ((actualSlots S).stageTagsAug 1)) y
   exact ⟨h21.1, h21.2, h11.1⟩
 
@@ -97,27 +97,27 @@ theorem cutoff_two_invariant :
 
 end Slot
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
-def later : Fin 3 → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
+def later : Fin 3 → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
   ![C.Ψ 2 ∘ C.Ψ 1, fun y => (actualSlots S).stageProj 1 (C.Ψ 2 y), id]
 
-theorem Ψ_two_apply (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+theorem Ψ_two_apply (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     C.Ψ 2 z = z + (actualSlots S).cutoff 2 z •
       ((actualSlots S).stageProj 2 ((C.slot 2).map ((actualSlots S).stageProj 2 z)) -
         (actualSlots S).stageProj 2 z) := by
-  simp only [BoundaryGaf02Chain.Ψ, BoundaryInteriorSlots.adjust, adjustmentMap_apply,
+  simp only [BoundaryStageChain.Ψ, BoundaryInteriorSlots.adjust, adjustmentMap_apply,
     stageQ_starProjection]
 
 theorem stageProj_one_Ψ_two
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     (actualSlots S).stageProj 1 (C.Ψ 2 ((actualSlots S).stageProj 1 y)) =
       (actualSlots S).stageProj 1 (C.Ψ 2 y) := by
   have h1 := stageProj_one_two S y
@@ -144,8 +144,8 @@ theorem factor (st : Fin 3) (p : W.Carrier) :
   have h1 := C.factor_one p
   refine Fin.cases
     (motive := fun st => C.stageMap st p = C.later st (C.nativeStageMap st p)) ?_ ?_ st
-  · simpa only [BoundaryGaf02Chain.stageMap, BoundaryGaf02Chain.nativeStageMap,
-      BoundaryGaf02Chain.later, BoundaryGaf02Chain.stage,
+  · simpa only [BoundaryStageChain.stageMap, BoundaryStageChain.nativeStageMap,
+      BoundaryStageChain.later, BoundaryStageChain.stage,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ] using h0
   · intro i
     refine Fin.cases
@@ -161,18 +161,18 @@ theorem factor (st : Fin 3) (p : W.Carrier) :
         exact Fin.elim0 k
 
 private theorem laterV2_zero_apply_BAUGD (t : S.IntTag)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     C.later 0 x (Sum.inl t) = (C.Ψ 2 (C.Ψ 1 x)) (Sum.inl t) := by
-  simp only [BoundaryGaf02Chain.later, Matrix.cons_val_zero, Function.comp_apply]
+  simp only [BoundaryStageChain.later, Matrix.cons_val_zero, Function.comp_apply]
 
 private theorem laterV2_one_apply_BAUGD (t : S.IntTag)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     C.later 1 x (Sum.inl t) =
       (actualSlots S).stageProj 1 (C.Ψ 2 x) (Sum.inl t) := by
-  simp only [BoundaryGaf02Chain.later, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [BoundaryStageChain.later, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private theorem circle_block_BAUGD (j : S.CircleIdx)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     (C.Ψ 2 (C.Ψ 1 x)) (Sum.inl (Sum.inl j)) = x (Sum.inl (Sum.inl j)) :=
   (adjust_keeps_block S 2 (C.slot 2).map (C.Ψ 1 x) (.inl j)
     (S.circleTag_notMem_stageTags (by decide) j)).trans
@@ -180,7 +180,7 @@ private theorem circle_block_BAUGD (j : S.CircleIdx)
       (S.circleTag_notMem_stageTags (by decide) j))
 
 private theorem later_retains_circle_BAUGD (j : S.CircleIdx)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     C.later (S.markerStage (Sum.inl j)) x
         (Sum.inl (S.markerTag (Sum.inl j))) =
       x (Sum.inl (S.markerTag (Sum.inl j))) := by
@@ -188,7 +188,7 @@ private theorem later_retains_circle_BAUGD (j : S.CircleIdx)
   exact (laterV2_zero_apply_BAUGD C (.inl j) x).trans (circle_block_BAUGD C j x)
 
 private theorem later_retains_slim_BAUGD (j : S.SlimIdx)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     C.later (S.markerStage (Sum.inr (Sum.inl j))) x
         (Sum.inl (S.markerTag (Sum.inr (Sum.inl j)))) =
       x (Sum.inl (S.markerTag (Sum.inr (Sum.inl j)))) := by
@@ -196,14 +196,14 @@ private theorem later_retains_slim_BAUGD (j : S.SlimIdx)
   rfl
 
 private theorem later_retains_edgeB_BAUGD (j : S.EdgeIdx)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     C.later (S.markerStage (Sum.inr (Sum.inr j))) x
         (Sum.inl (S.markerTag (Sum.inr (Sum.inr j)))) =
       x (Sum.inl (S.markerTag (Sum.inr (Sum.inr j)))) := by
   have h2 := adjust_keeps_block S 2 (C.slot 2).map x (S.markerTag (.inr (.inr j)))
     (S.edgeBTag_notMem_stageTags_two j)
   have hmem : (Sum.inl (Sum.inr (Sum.inr (.inl j))) :
-        S.IntTag ⊕ Fin S.packet.cusp.count) ∈ (actualSlots S).stageTagsAug 1 :=
+        S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∈ (actualSlots S).stageTagsAug 1 :=
     Finset.inl_mem_disjSum.mpr (S.markerTag_mem_stageTags (.inr (.inr j)))
   simp only [BoundarySupplyCore.markerStage, BoundarySupplyCore.markerTag]
   rw [laterV2_one_apply_BAUGD C (.inr (.inr (.inl j))) x]
@@ -213,7 +213,7 @@ private theorem later_retains_edgeB_BAUGD (j : S.EdgeIdx)
   exact h2
 
 theorem later_retains (st : Fin 3) (m : S.MarkerIdx) (hm : S.markerStage m = st)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     C.later st x (Sum.inl (S.markerTag m)) = x (Sum.inl (S.markerTag m)) := by
   rcases m with j | j | j
   · rw [← hm]
@@ -228,7 +228,7 @@ theorem Ψ_contDiffAt_input (st : Fin 3) (hst : st ≠ 0) (p : W.Carrier) :
   have hsg : 0 < Sg st := (C.numbers.1 st).2.1
   have hΨ : ∀ (Φ' : BoundaryInteriorSlots S)
       (D' : BoundaryAugmentedData S Φ')
-      (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ) (st' : Fin 3),
+      (C' : BoundaryStageChain D' Kj Ξ Sg eg c cw bcut bder κ) (st' : Fin 3),
       C'.Ψ st' = Φ'.adjust st' (C'.slot st').map := fun _ _ _ _ => rfl
   have hΨeq : C.Ψ st = (actualSlots S).adjust st (C.slot st).map :=
     hΨ (actualSlots S) DP.toBoundaryAugmentedData C st
@@ -272,7 +272,7 @@ theorem Ψ_contDiffAt_input (st : Fin 3) (hst : st ≠ 0) (p : W.Carrier) :
         have hpos : 0 < S.scaleMarker
             ((actualSlots S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)) :=
           (congrArg (fun z => 0 < S.scaleMarker z) e).mp h1.1
-        have hopen : IsOpen {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) |
+        have hopen : IsOpen {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) |
             0 < S.scaleMarker z} :=
           isOpen_lt continuous_const S.scaleMarker.continuous
         exact hB.2.1.1.contDiffAt (hopen.mem_nhds hpos)
@@ -324,8 +324,8 @@ theorem later_contDiffAt (st : Fin 3) (p : W.Carrier) :
   have h1 := C.later_contDiffAt_one p
   refine Fin.cases
     (motive := fun st => ContDiffAt ℝ ∞ (C.later st) (C.nativeStageMap st p)) ?_ ?_ st
-  · simpa only [BoundaryGaf02Chain.later, BoundaryGaf02Chain.nativeStageMap,
-      BoundaryGaf02Chain.stage, Matrix.cons_val_zero, Matrix.cons_val_one,
+  · simpa only [BoundaryStageChain.later, BoundaryStageChain.nativeStageMap,
+      BoundaryStageChain.stage, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val_succ] using h0
   · intro i
     refine Fin.cases
@@ -353,12 +353,12 @@ theorem native_plateau (st : Fin 3) (p : W.Carrier)
       ((C.slot st).map (((actualSlots S).stageQ st).starProjection
         (C.stage st.castSucc p))) :=
   (C.native_eq st p).trans
-    (_root_.DifferentialGeometry.Geometry.Collapse.Gaf02Chain.starProjection_adjust_of_one _ (C.slot st).map _ hψ)
+    (_root_.DifferentialGeometry.Geometry.Collapse.StageChain.starProjection_adjust_of_one _ (C.slot st).map _ hψ)
 
 theorem input_mem_omega (st : Fin 3) (p : W.Carrier)
     (hz : C.stage st.castSucc p ∈ tsupport ((actualSlots S).cutoff st)) :
     ((actualSlots S).stageQ st).starProjection (C.stage st.castSucc p) ∈
-      cfs15Omega ((actualSlots S).stageCloud st) (DP.stageRadius st (Sg st)) := by
+      cloudDomain ((actualSlots S).stageCloud st) (DP.stageRadius st (Sg st)) := by
   have hN := C.numbers
   have hie := C.input_error st p
   have hgen := (current_input_generic DP (C.slot st) (hN.1 st).2.1
@@ -373,22 +373,22 @@ theorem input_mem_omega (st : Fin 3) (p : W.Carrier)
   have hπy : ((actualSlots S).stageQ st).starProjection (C.stage st.castSucc p) =
       (actualSlots S).stageProj st (C.stage st.castSucc p) :=
     DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) _
-  refine mem_cfs15Omega_of_mem hx ?_
+  refine mem_cloudDomain_of_mem hx ?_
   rw [hπy, mem_ball, dist_eq_norm]
   exact lt_of_le_of_lt htube (half_lt_self hrpos)
 
 theorem native_scope (st : Fin 3)
-    (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
+    (O : CloudManifold (gafStageDim st) Kj (Ξ st) (cw st)
       ((actualSlots S).stageCloud st) ((actualSlots S).stageCloudEnlarged st)
       (DP.stageRadius st (Sg st)) (DP.stagePlane st))
     (h : C.slot st = .active O) (p : W.Carrier)
     (hψ : (actualSlots S).cutoff st (C.stage st.castSucc p) = 1) :
     C.nativeStageMap st p ∈
-      cfs15ZeroSet (Ξ st) (DP.stageRadius st (Sg st)) (DP.stagePlane st) O.hI := by
+      cloudZeroSet (Ξ st) (DP.stageRadius st (Sg st)) (DP.stagePlane st) O.hI := by
   have hz : C.stage st.castSucc p ∈ tsupport ((actualSlots S).cutoff st) :=
     subset_tsupport _ (Function.mem_support.mpr (by rw [hψ]; exact one_ne_zero))
   have hZ := O.ambient_mem (C.input_mem_omega st p hz)
-  have hZQ : O.Z ⊆ (actualSlots S).stageQ st :=
+  have hZQ : O.zeroSet ⊆ (actualSlots S).stageQ st :=
     O.zeroSet_subset_stageQ _ (fun x hx => by
       obtain ⟨q', -, rfl⟩ := hx
       exact stageProj_mem_stageQ st _) (DP.plane_le_stageQ st)
@@ -400,7 +400,7 @@ theorem native_scope (st : Fin 3)
   exact (e.trans e2).symm ▸ hZ
 
 def laterSplit (source : Fin 3 → Set W.Carrier)
-    (base : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
+    (base : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)))
     (hplateau : ∀ st, ∀ p ∈ source st,
       (actualSlots S).cutoff st (C.stage st.castSucc p) = 1)
     (hbase : ∀ st, base st = C.later st '' (C.nativeStageMap st '' source st))
@@ -422,21 +422,21 @@ def laterSplit (source : Fin 3 → Set W.Carrier)
     exact C.later_contDiffAt st p
   later_retains := C.later_retains
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem continuous_stageMap (st : Fin 3) : Continuous (C.toChain.stageMap st) :=
   ((actualSlots S).stageProj st).continuous.comp (C.stage_smooth 3).continuous
 
 theorem proper_of_source_eq (source : Fin 3 → Set W.Carrier)
-    (base : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
+    (base : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)))
     (h0 : source 0 = C.toChain.stageMap 0 ⁻¹' base 0)
     (h1 : source 1 = C.toChain.stageMap 1 ⁻¹' base 1 ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ})
     (h2 : source 2 = C.toChain.stageMap 2 ⁻¹' base 2) :
@@ -445,7 +445,7 @@ theorem proper_of_source_eq (source : Fin 3 → Set W.Carrier)
   have hT : IsClosed {p : W.Carrier | C.toChain.heightRatio p ≤ 4 * Δ} :=
     isClosed_le C.continuous_heightRatio continuous_const
   have key : ∀ (st : Fin 3) (Kc Bb : Set (BoundaryAmbient S.IntTag
-      (Fin S.packet.cusp.count))), Kc ⊆ Bb → IsCompact Kc →
+      (Fin S.boundaryCollar.cusp.count))), Kc ⊆ Bb → IsCompact Kc →
       IsClosed (C.toChain.stageMap st ⁻¹' Kc) ∧
         C.toChain.stageMap st ⁻¹' Bb ∩ C.toChain.stageMap st ⁻¹' Kc =
           C.toChain.stageMap st ⁻¹' Kc := fun st Kc Bb hB hcomp =>
@@ -468,6 +468,6 @@ theorem proper_of_source_eq (source : Fin 3 → Set W.Carrier)
     rw [h2, he]
     exact hcl.isCompact
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

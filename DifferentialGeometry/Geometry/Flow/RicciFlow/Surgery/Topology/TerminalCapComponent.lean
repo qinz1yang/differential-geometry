@@ -57,7 +57,7 @@ theorem exists_capCore_in_cutCore_of_terminal_cap_boundary_capture
       K ⊆ (Subtype.val : E.incoming.terminalRegularOpen → P.Carrier) '' interior U ∧
       frontier K = range (E.transition.trace.tubes.boundarySphere b) ∧
       K ⊆ E.transition.trace.tubes.core := by
-  have hsmooth : ∀ b : E.transition.trace.tubes.Boundary, IsSmoothEmbedding I2 I3 ∞
+  have hsmooth : ∀ b : E.transition.trace.tubes.Boundary, IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
       (E.transition.trace.tubes.boundarySphere b) :=
     fun b => E.transition.trace.tubes.isSmoothEmbedding_boundarySphere
       b (E.transition.tube_smooth b.1)

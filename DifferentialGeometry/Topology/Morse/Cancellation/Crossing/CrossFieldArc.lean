@@ -128,7 +128,7 @@ theorem arc_eq : c.arc =
     ring
   have hlandR := c.hw₀.2
   have hlandB : c.D.landing p hqC c.ε c.c c.ε c.w₀ ∈ c.dp.χ '' Metric.ball 0 c.dp.R' :=
-    c.dp.image_lt_subset_image_ball c.dp.hRR'.le hlandR
+    c.dp.image_lt_subset_image_ball c.dp.normalFormRadius_lt_chartBallRadius.le hlandR
   have hlandLe : c.D.landing p hqC c.ε c.c c.ε c.w₀ ∈ c.dp.χ '' {y | morseNorm n y ≤ c.dp.R} :=
     image_mono (fun y (hy : morseNorm n y < c.dp.R) => le_of_lt hy) hlandR
   have hχy₀ : c.dp.χ c.y₀ = c.D.landing p hqC c.ε c.c c.ε c.w₀ := c.dp.symm_image_eq hlandB

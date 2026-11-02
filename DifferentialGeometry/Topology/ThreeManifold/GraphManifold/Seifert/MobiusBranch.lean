@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusProducer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBranchElementarization
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPiece
 
 set_option autoImplicit false

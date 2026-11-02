@@ -176,7 +176,7 @@ private theorem lWeakScalLine_cont
   have hweight : ContinuousOn
       (fun q : Real × Real ↦ 2 * (a + q.2) ^ 2) K :=
     ((continuousOn_const.add continuousOn_snd).pow 2).const_mul 2
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   rw [continuousOn_iff_continuous_domRestrict]
   let tau' : K → {t : Real // t ∈ D.carrier} := fun q ↦
     ⟨tau q.1.2, D.regular_subset (hreg q.1.2 q.2.2)⟩

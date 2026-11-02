@@ -35,7 +35,7 @@ variable [NeZero (Module.finrank Real E)]
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem ricciDriftOwnSq_le (g : SmoothRiemannianMetric I M) (x : M) :
-    normSq0S (I := I) g x 4 (ricciDrift04 (I := I) g x) ≤
+    normSq0S (I := I) g x 4 (ricciDrift (I := I) g x) ≤
       16 * (Module.finrank Real E : Real) ^ 6 *
         (normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x) *
           normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) := by
@@ -53,7 +53,7 @@ theorem ricciDriftOwnSq_le (g : SmoothRiemannianMetric I M) (x : M) :
             normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) := by
     simpa only [L] using hL0
   have hslots := driftSlotsSq_le (I := I) g L
-  rw [ricciDrift04]
+  rw [ricciDrift]
   change normSq0S (I := I) g x 4 (driftSlots (I := I) L) ≤ _
   calc
     normSq0S (I := I) g x 4 (driftSlots (I := I) L) ≤
@@ -70,7 +70,7 @@ def uhlSpeed04 (g : SmoothRiemannianMetric I M)
     (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
   (roughLap0SField (I := I) g R x - (2 : Real) • curvatureQuadraticCombination (I := I) g R x) -
-      ricciDrift04 (I := I) g x +
+      ricciDrift (I := I) g x +
     (2 : Real) • lowerTri (I := I) (metricRicciAt (I := I) g x)
       (riemannOp (metricCov (I := I) g) x)
 
@@ -87,7 +87,7 @@ theorem uhlSpeed04_low {Idx : Type*} [Fintype Idx]
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)) -
             2 * Tensor0SSpace.eval (curvatureQuadraticCombination (I := I) g R x)
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)) -
-            Tensor0SSpace.eval (ricciDrift04 (I := I) g x)
+            Tensor0SSpace.eval (ricciDrift (I := I) g x)
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)) +
             2 * Tensor0SSpace.eval (metricRicciAt (I := I) g x)
               (fun q : Fin 2 =>
@@ -120,7 +120,7 @@ theorem uhlSpeedSq_le (g : SmoothRiemannianMetric I M)
             normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) := by
   let L := roughLap0SField (I := I) g R x
   let Q := curvatureQuadraticCombination (I := I) g R x
-  let D := ricciDrift04 (I := I) g x
+  let D := ricciDrift (I := I) g x
   let C :=
     lowerTri (I := I) (metricRicciAt (I := I) g x)
       (riemannOp (metricCov (I := I) g) x)

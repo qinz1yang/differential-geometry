@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartC0L1
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartDistanceContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJetsL1
 import DifferentialGeometry.Analysis.Calculus.Inverse.InverseJets
 

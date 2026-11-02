@@ -41,7 +41,7 @@ theorem eventually_circle_cutoff_closed_cover (hdim : Module.finrank ℝ E = 3) 
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p 2 β →
           ∃ j ∈ J, ∃ ζ : X i → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ζ ∧ (∀ x, ζ x ∈ Icc 0 1) ∧ ζ p = 1 ∧
             ∀ x ∈ tsupport ζ, dist x j < 200 * ρ j := by
-  obtain ⟨a₂, ha₂, hCF3⟩ := eventually_circle_packet_family (E := E) (H := H) (I := I) hdim hΛ
+  obtain ⟨a₂, ha₂, hCF3⟩ := eventually_circle_fiber_bundle_family (E := E) (H := H) (I := I) hdim hΛ
     hΛsmall
   refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hβ⟩ := hCF3 γ hγ hγone

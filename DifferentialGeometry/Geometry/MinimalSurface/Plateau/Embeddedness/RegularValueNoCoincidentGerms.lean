@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Metric.BarrierProfile
 open scoped Manifold ContDiff Topology
 
-namespace DiskRegularity.ConsumerAudit
+namespace DiskRegularity
 
 private theorem isLocallyInjective_regular_value_restriction
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -171,7 +171,7 @@ private theorem regular_value_coincident_germs_isClosed
   have hneC : (p.1.1.val : ℂ) ≠ (p.1.2.val : ℂ) :=
     fun h => hne p (Subtype.ext h)
   have hgerm :=
-    CuspIncompressibility.ConsumerAudit.morrey_image_germs_eq_of_regular_interior_collision_limit
+    CuspIncompressibility.morrey_image_germs_eq_of_regular_interior_collision_limit
       hq hd3 ha hb hneC hvalue
       (hrankInterior _ ha) (hrankInterior _ hb) hα hβ hgerms
   apply Filter.map_injective (Subtype.val_injective : Function.Injective (Subtype.val : V → M))
@@ -271,4 +271,4 @@ theorem profile_regular_value_restriction_no_coincident_germs
     hsingle z₀ hz₀norm y.val (congrArg Subtype.val hxy.2.1).symm
   exact hxy.1 (Subtype.ext hy).symm
 
-end DiskRegularity.ConsumerAudit
+end DiskRegularity

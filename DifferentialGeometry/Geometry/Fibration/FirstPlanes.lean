@@ -67,21 +67,21 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
 open Classical in
-theorem FirstStagePlanes.plane_packet
+theorem FirstStagePlanes.plane_properties
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg) :
     gafCloud P.toLocalChartFamily P.zero 0 =
-        cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7 ∧
+        cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7 ∧
       gafCloudEnlarged P.toLocalChartFamily P.zero 0 =
-        cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 8 ∧
+        cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 8 ∧
       (∀ a : P.toLocalChartFamily.circle.finite_centres.toFinset,
         ContDiff ℝ ∞ (A.prune a ∘ A.model a) ∧
         (∀ u, (A.prune a ∘ A.model a) u (.inl a) = WithLp.toLp 2 (u, 1)) ∧
         (∀ u, ‖fderiv ℝ (A.prune a ∘ A.model a) u‖ ≤ tcpGraphConst) ∧
-        tcpTG P eg (A.prune a ∘ A.model a)
+        tangentGraphApproximation P eg (A.prune a ∘ A.model a)
           (cgpCircleCoord P.toLocalChartFamily a.1 ((Set.Finite.mem_toFinset _).mp a.2)) a.1) ∧
       (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, Module.finrank ℝ (A.plane x) = 2) ∧
-      (∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+      (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
         (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
             (sel x) = x) →
@@ -89,7 +89,7 @@ theorem FirstStagePlanes.plane_packet
           hausdorffEDist
             (gafCloudEnlarged P.toLocalChartFamily P.zero 0 ∩ ball x (sg * ρ (sel x) / Γ))
             ((AffineSubspace.mk' x (A.plane x) :
-                Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
               ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) ∧
       (∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0) q,
         cgpGlobalMap P.toLocalChartFamily P.zero q = x →
@@ -102,7 +102,7 @@ theorem FirstStagePlanes.plane_packet
         A.plane x = LinearMap.range (fderiv ℝ (A.prune (A.ref ⟨x, hx⟩) ∘ A.model (A.ref ⟨x, hx⟩))
           (cgpCircleCoord P.toLocalChartFamily (A.ref ⟨x, hx⟩).1
             ((Set.Finite.mem_toFinset _).mp (A.ref ⟨x, hx⟩).2) (A.pre ⟨x, hx⟩)) :
-              ℝ² →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := by
+              ℝ² →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := by
   refine ⟨gafCloud_zero _ _, gafCloudEnlarged_zero _ _, fun a => ?_,
     fun x hx => (A.dimension x hx).1, A.cloudy, fun x hx q hq => A.normal x hx q hq,
     fun x hx => ?_⟩
@@ -120,10 +120,10 @@ theorem FirstStagePlanes.plane_packet
 theorem FirstStagePlanes.plane_graph
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Γ sg eg : ℝ} (A : FirstStagePlanes P Γ sg eg) {x : BlockSpace
-      (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+      (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0) (v : ℝ²) :
     ∃ w ∈ A.plane x, w (.inl (A.ref ⟨x, hx⟩)) = WithLp.toLp 2 (v, (0 : ℝ)) := by
-  obtain ⟨-, -, hpk, -, -, -, hpl⟩ := A.plane_packet
+  obtain ⟨-, -, hpk, -, -, -, hpl⟩ := A.plane_properties
   obtain ⟨-, -, -, hplane⟩ := hpl x hx
   obtain ⟨hsm, hown, -, -⟩ := hpk (A.ref ⟨x, hx⟩)
   rw [hplane]
@@ -152,18 +152,18 @@ theorem exists_first_cloud_rank_two_graph_approximation {ν Γ sg eg : ℝ} (hΓ
       1000 * tcpGraphConst * Δ * Λ < eg →
       eg < Γ ∧ ∃ A : FirstStagePlanes P Γ sg eg,
         gafCloud P.toLocalChartFamily P.zero 0 =
-            cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7 ∧
+            cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7 ∧
           gafCloudEnlarged P.toLocalChartFamily P.zero 0 =
-            cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 8 ∧
+            cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 8 ∧
           (∀ a : P.toLocalChartFamily.circle.finite_centres.toFinset,
             ContDiff ℝ ∞ (A.prune a ∘ A.model a) ∧
             (∀ u, (A.prune a ∘ A.model a) u (.inl a) = WithLp.toLp 2 (u, 1)) ∧
             (∀ u, ‖fderiv ℝ (A.prune a ∘ A.model a) u‖ ≤ tcpGraphConst) ∧
-            tcpTG P eg (A.prune a ∘ A.model a)
+            tangentGraphApproximation P eg (A.prune a ∘ A.model a)
               (cgpCircleCoord P.toLocalChartFamily a.1 ((Set.Finite.mem_toFinset _).mp a.2))
               a.1) ∧
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, Module.finrank ℝ (A.plane x) = 2) ∧
-          (∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+          (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
               cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
                 (sel x) = x) →
@@ -171,7 +171,7 @@ theorem exists_first_cloud_rank_two_graph_approximation {ν Γ sg eg : ℝ} (hΓ
               hausdorffEDist
                 (gafCloudEnlarged P.toLocalChartFamily P.zero 0 ∩ ball x (sg * ρ (sel x) / Γ))
                 ((AffineSubspace.mk' x (A.plane x) :
-                    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) ∧
           (∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0) q,
             cgpGlobalMap P.toLocalChartFamily P.zero q = x →
@@ -185,7 +185,7 @@ theorem exists_first_cloud_rank_two_graph_approximation {ν Γ sg eg : ℝ} (hΓ
               (fderiv ℝ (A.prune (A.ref ⟨x, hx⟩) ∘ A.model (A.ref ⟨x, hx⟩))
                 (cgpCircleCoord P.toLocalChartFamily (A.ref ⟨x, hx⟩).1
                   ((Set.Finite.mem_toFinset _).mp (A.ref ⟨x, hx⟩).2) (A.pre ⟨x, hx⟩)) :
-                ℝ² →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := by
+                ℝ² →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := by
   have hegΓ' : eg < Γ := by
     have h1 : Γ * sg / 100 < Γ := by
       have hsg1 : sg < 1 := by linarith only [hsgΓ, hΓ1]
@@ -201,6 +201,6 @@ theorem exists_first_cloud_rank_two_graph_approximation {ν Γ sg eg : ℝ} (hΓ
     h26 h27 h28 h29 h30 h31
   obtain ⟨A⟩ := h P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22
     h23 h24 h25 h26 h27 h28 h29 h30 h31
-  exact ⟨hegΓ', A, A.plane_packet⟩
+  exact ⟨hegΓ', A, A.plane_properties⟩
 
 end DifferentialGeometry.Geometry.Collapse

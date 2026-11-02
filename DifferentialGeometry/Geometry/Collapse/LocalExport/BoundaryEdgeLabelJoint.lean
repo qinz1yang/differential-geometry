@@ -37,7 +37,7 @@ theorem interior_iUnion_eq_of_disjoint {X : Type*} [TopologicalSpace X] {ι : Ty
   exact Set.disjoint_left.mp (disjoint_iUnion_frontier_interior P hcl hd)
     (mem_iUnion.mpr ⟨j, subset_closure hj, hnot⟩) hx
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -48,7 +48,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem mem_source_two_of_arc {Bs : Bases C.toChain}
     (Kc : CompactSlimChoice Bs) {p : W.Carrier} {j : Fin Kc.arcCount} {t : ℝ}
@@ -65,14 +65,14 @@ theorem mem_source_two_of_mem_relInterior {Bs : Bases C.toChain}
   exact (hUS ⟨hpU, hpM⟩).1
 
 theorem not_mem_M₂_of_arc_interior {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     {p : W.Carrier} {j : Fin Kc.arcCount} {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) (hp : p ∈ Kc.M₂)
     (h : C.toChain.stageMap 2 p = Kc.arc j t) : False :=
   hp.2 (C.mem_relInterior_of_arc_interior WF Kc j ht
     (C.mem_source_two_of_arc Kc ⟨ht.1.le, ht.2.le⟩ h) hp.1 h)
 
 theorem not_mem_labelRemoved_of_mem_M₂ {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     {p : W.Carrier} (hp : p ∈ Kc.M₂) (ℓ : Kc.EdgeFaceLabel) :
     p ∉ C.labelRemoved Kc ℓ := by
   rcases ℓ with k | i | je
@@ -117,7 +117,7 @@ theorem interior_zeroCusp_eq {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     · exact hspec.pairwise_disjoint i i' fun h => hne (congrArg Sum.inr h)
 
 theorem exists_labelRemoved_of_not_mem_M₂ {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) {p : W.Carrier} (hp : p ∉ Kc.M₂) :
@@ -142,7 +142,7 @@ theorem exists_labelRemoved_of_not_mem_M₂ {Bs : Bases C.toChain}
       exact ⟨Sum.inr (Sum.inl i), hi⟩
 
 theorem mem_edgeFaceSet_of_mem_labelZero {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     {p : W.Carrier} (hpM : p ∈ Kc.M₂) (ℓ : Kc.EdgeFaceLabel)
     (hp : p ∈ C.labelZero Kc ℓ) : p ∈ Kc.edgeFaceSet ℓ := by
   rcases ℓ with k | i | ⟨j, e⟩
@@ -174,6 +174,6 @@ theorem mem_labelZero_of_mem_edgeFaceSet {Bs : Bases C.toChain}
     · exact Or.inl (by simpa [CompactSlimChoice.arcEnd, slimLabelLo] using h)
     · exact Or.inr (by simpa [CompactSlimChoice.arcEnd, slimLabelHi] using h)
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

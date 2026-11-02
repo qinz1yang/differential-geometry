@@ -38,7 +38,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1HN p6X2HN p6CtimeHN p6Bad htransMBadHN)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling retainedFirstParameter retainedSecondParameter retainedTimeCeiling p6Bad retainedTransitionMargin)
 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime
@@ -68,10 +68,10 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6.{u} p6X1HN.{u} Γ →
-      C2 = C2P6.{u} p6X2HN.{u} Γ →
-      Ctime = p6CtimeHN.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-      HgwResJFE F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
+      C1 = firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ →
+      C2 = secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ →
+      Ctime = retainedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
+      crossingKernelResidual F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
     (hresJF8 :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ epsW.{u} →
@@ -90,9 +90,9 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6.{u} p6X1HN.{u} Γ →
-      C2 = C2P6.{u} p6X2HN.{u} Γ →
-      Ctime = p6CtimeHN.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
+      C1 = firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ →
+      C2 = secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ →
+      Ctime = retainedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       crossingKernelResidualWithNeckCeiling F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
     (hinit :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ →
@@ -140,9 +140,9 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
       2 ≤ pB.modelOrder →
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6.{u} p6X1HN.{u} Γ →
-      C2 = C2P6.{u} p6X2HN.{u} Γ →
-      Ctime = p6CtimeHN.{u} Γ →
+      C1 = firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ →
+      C2 = secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ →
+      Ctime = retainedTimeCeiling.{u} Γ →
       ∀ Aseed : ℝ, 1 < Aseed →
         ∀ (T r : ℝ), 0 < T → 0 < r →
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -222,17 +222,17 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
         (T.lookahead j).rNext) →
     pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
     2 ≤ pB.modelOrder → collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
-    CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} p6X1HN.{u} Γ)
-      (C2P6.{u} p6X2HN.{u} Γ) (p6CtimeHN.{u} Γ) := by
+    CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ)
+      (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ) (retainedTimeCeiling.{u} Γ) := by
   refine ⟨fun Γ Γf => min (εP6 Γ Γf) (min DifferentialGeometry.RicciFlow.LongTime.εProf.{u}
         (DifferentialGeometry.RicciFlow.LongTime.epsilon0 Γf.epsilon (DifferentialGeometry.RicciFlow.LongTime.chainC1 Γf)
           (DifferentialGeometry.RicciFlow.LongTime.chainC2 Γf) P)),
     fun Γ Γf => lt_min (hεP6 Γ Γf) (lt_min DifferentialGeometry.RicciFlow.LongTime.εProf_pos.{u}
       (DifferentialGeometry.RicciFlow.LongTime.epsilon0_pos.{u} _ _ _ _)), ?_⟩
   intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F _q hF _hq _hLate hcap hacc₂ hrad hord hcol
-  let C1 : ℝ := C1P6.{u} p6X1HN.{u} Γ
-  let C2 : ℝ := C2P6.{u} p6X2HN.{u} Γ
-  let Ct : ℝ≥0 := p6CtimeHN.{u} Γ
+  let C1 : ℝ := firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ
+  let C2 : ℝ := secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ
+  let Ct : ℝ≥0 := retainedTimeCeiling.{u} Γ
   have hacc' : pB.modelAccuracy ≤ min (εP6 Γ Γf) (min DifferentialGeometry.RicciFlow.LongTime.εProf.{u}
       (DifferentialGeometry.RicciFlow.LongTime.epsilon0 Γf.epsilon (DifferentialGeometry.RicciFlow.LongTime.chainC1 Γf)
         (DifferentialGeometry.RicciFlow.LongTime.chainC2 Γf) P)) := hacc₂
@@ -253,7 +253,7 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
     exists_joint_prefix_coarse_constants_closed_target_noncollapsed.{u}
   have hLate := hP5L₀
   have hOS := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
-    (le_refl (DifferentialGeometry.RicciFlow.Surgery.C1ceil.{u} Γ)) (le_refl (DifferentialGeometry.RicciFlow.Surgery.C2ceil.{u} Γ))
+    (le_refl (DifferentialGeometry.RicciFlow.Surgery.surgeryFirstCeiling.{u} Γ)) (le_refl (DifferentialGeometry.RicciFlow.Surgery.surgerySecondCeiling.{u} Γ))
     (le_refl Γ.Ctime)
   have hp6bc := DifferentialGeometry.RicciFlow.LongTime.p6BadC_le_p6Bad.{u} Γ
   have hcan₁ := DifferentialGeometry.RicciFlow.LongTime.historyCanonicalSupply_mono_all
@@ -262,7 +262,7 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
   obtain ⟨hcb, hL1, hL2, -⟩ := hrestP_bad_numerics.{u} Γ
     (C1 := C1) (C2 := C2)
     (Ctime := Ct) le_rfl le_rfl le_rfl
-  have hdom := DifferentialGeometry.RicciFlow.LongTime.hdomL_badHN.{u} Γ
+  have hdom := DifferentialGeometry.RicciFlow.LongTime.badConstant_bounds_first_and_secondCeilings.{u} Γ
   have hc1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6Bad.{u} Γ
   let c1fHi : ℝ := max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ)
   let c2fHi : ℝ := 1200 * p6Bad.{u} Γ
@@ -270,18 +270,18 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
   have hC1f : 1 ≤ max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ) :=
     le_add_of_le_of_nonneg (le_trans (by norm_num) (le_max_right _ _)) (Real.sqrt_nonneg _)
   have hC2f : 1 ≤ 1200 * p6Bad.{u} Γ := by linarith only [hc1]
-  have hm1 : htransMBadHN.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
+  have hm1 : retainedTransitionMargin.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
   have hE := transverse_estimate_of_late_linked_records (F := F) (qc := q) (ε := Γ.epsilon)
     (C1 := C1) (C2 := C2)
     (Ctime := Ct)
     (C1f := c1fHi)
-    (C2f := c2fHi) (m := htransMBadHN.{u} Γ)
+    (C2f := c2fHi) (m := retainedTransitionMargin.{u} Γ)
     (η₁ := p6FineEta Γ.epsilon) (C1₁ := p6Bad.{u} Γ) (C2₁ := p6Bad.{u} Γ)
     (kk := kkHi) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos Γ.epsilon_pos)
     (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le Γ.epsilon)
-    (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS Γ.epsilon)
+    (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness Γ.epsilon)
     hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith only [hdom.2])
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   have hP3 : CollarWindowSupply.{u} pB := ⟨hcol, hrad⟩
   have hprof : ModelConstraintsSupply pB εProf.{u} := by
     refine ⟨hacc'.trans ((min_le_right _ _).trans (min_le_left _ _)), hord, ?_⟩
@@ -312,12 +312,12 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
   have hanti := hOS.1
   have hCtt : Γf.Ctime ≤ Ct :=
     (DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime hfine).trans
-      (DifferentialGeometry.RicciFlow.LongTime.p6Ctime_le_p6CtimeHN.{u} Γ)
+      (DifferentialGeometry.RicciFlow.LongTime.standardTimeCeiling_le_retainedTimeCeiling.{u} Γ)
   have hC2pos : (0 : ℝ) ≤ C2 := by
     have h1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6Bad.{u} Γ
-    have h2 : 1200000 * p6Bad.{u} Γ ≤ p6X2HN.{u} Γ :=
+    have h2 : 1200000 * p6Bad.{u} Γ ≤ retainedSecondParameter.{u} Γ :=
       (le_max_left _ _).trans (le_max_right _ _)
-    have h3 := DifferentialGeometry.RicciFlow.LongTime.additional_term_le_second_closed_term_ceiling.{u} p6X2HN.{u} Γ
+    have h3 := DifferentialGeometry.RicciFlow.LongTime.additional_term_le_second_closed_term_ceiling.{u} retainedSecondParameter.{u} Γ
     linarith only [h1, h2, h3]
   have hfineR :
       ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
@@ -353,7 +353,7 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
       (hTF : ∀ n, ΘFF n ≤ T₀' n)
       (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀' n)
       (hΛ : ∀ n, lateLambdaThr q hδ₀ ≤ T₀' n) =>
-    hgwResJFD_J6W_of_engine (Qt := fun _ => (0 : ℝ)) Γ.epsilon_pos hε11' hεX hεN hεc
+    depthCrossingResidualAtHorizonWithRecentCutoffSupply_of_crossingKernelResidual (Qt := fun _ => (0 : ℝ)) Γ.epsilon_pos hε11' hεX hεN hεc
       hnd.1 hnd.2.1
       hnd.2.2 hC2pos hanti hderC hfresh records hrcs hδ₀
       hfineR ha₀ hHI hT₀δ' hTF hTr hΛ (hΘF rfl rfl rfl rfl rfl h)
@@ -363,7 +363,7 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
       (hTF : ∀ n, ΘFF8 n ≤ T₀' n)
       (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀' n)
       (hΛ : ∀ n, lateLambdaThr q hδ₀ ≤ T₀' n) =>
-    hgwResJF8D_J6W_of_engine (Qt := fun _ => (0 : ℝ)) Γ.epsilon_pos hεX hεN hεc hηpos hη11
+    depthCrossingResidualAtHorizonWithNeckCeilingAndRecentCutoffSupply_of_crossingKernelResidualWithNeckCeiling (Qt := fun _ => (0 : ℝ)) Γ.epsilon_pos hεX hεN hεc hηpos hη11
       hndF.1
       hndF.2.1 hC2pos hanti hderC hfresh records hrcs
       hδ₀ hfineR ha₀ hHI hT₀δ' hTF hTr hΛ (hΘF8 rfl rfl rfl rfl rfl h)
@@ -373,17 +373,17 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
       q.delta s ≤ 1 / ((n : ℝ) + 1) :=
     ⟨fun n => Classical.choose (hδT n), fun n s hs => Classical.choose_spec (hδT n) s hs⟩
   let rN : ℕ → ℝ := fun n => recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n
-  let fW : ℕ → ℝ := fun n => max (lateThrJ8 (fun n => Cbw Γf.Ctime n)
+  let fW : ℕ → ℝ := fun n => max (fineLateThreshold (fun n => Cbw Γf.Ctime n)
       (fun n => Rnw Γf.Ctime n) (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n)
       (fun n => m₀w Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
       (max (lateLambdaThr q hδ₀) (recentThr hrcs n))
-  let fR : ℕ → ℝ := fun n => max (lateThrJ8 (fun n => Cbr Γf.Ctime n)
+  let fR : ℕ → ℝ := fun n => max (fineLateThreshold (fun n => Cbr Γf.Ctime n)
       (fun n => Rnr Γf.Ctime n) (fun n => ζr Γf.Ctime n) (fun n => δ₀r' Γf.Ctime n)
       (fun n => m₀r Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
       (max (lateLambdaThr q hδ₀) (recentThr hrcs n))
-  let fF : ℕ → ℝ := fun n => max (ΘF n) (max (lateThrJF a₀ records hnom hδ₀ hanti n)
+  let fF : ℕ → ℝ := fun n => max (ΘF n) (max (lateCanonicalCutoffThreshold a₀ records hnom hδ₀ hanti n)
       (max (lateLambdaThr q hδ₀) (recentThr hrcs n)))
-  let fF8 : ℕ → ℝ := fun n => max (ΘF8 n) (max (lateThrJF a₀ records hnom hδ₀ hanti n)
+  let fF8 : ℕ → ℝ := fun n => max (ΘF8 n) (max (lateCanonicalCutoffThreshold a₀ records hnom hδ₀ hanti n)
       (max (lateLambdaThr q hδ₀) (recentThr hrcs n)))
   let fJ : ℕ → ℝ := fun n => max (Tδ n) (max (ΘJ n) (max (ΘJ8 n) (max (ΘFF n) (max (ΘFF8 n)
       (rN n)))))
@@ -409,7 +409,7 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
   have hbRN : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans
       ((le_max_right _ _).trans ((le_max_right _ _).trans (hbδ n)))))
-  have hbwThr : ∀ n, lateThrJ8 (fun n => Cbw Γf.Ctime n) (fun n => Rnw Γf.Ctime n)
+  have hbwThr : ∀ n, fineLateThreshold (fun n => Cbw Γf.Ctime n) (fun n => Rnw Γf.Ctime n)
       (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n) (fun n => m₀w Γf.Ctime n) a₀ records
       hnom hδ₀ hanti n ≤ T₀ n :=
     fun n => (le_max_left _ _).trans (hbw n)
@@ -427,10 +427,10 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
   have hE4r : localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling F q Γ.epsilon (C1)
       (C2) (Ct) Γf.Ctime T₀ (fun _ => (0 : ℝ))
       Cbr Rnr ζr δ₀r' m₀r a₀ :=
-    hgwResJ8H_of_engine Γ.epsilon_pos hεX hεN hεc hηpos hη11
+    localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling_of_recentCutoffSupply Γ.epsilon_pos hεX hεN hεc hηpos hη11
       (csSeq_le_fine_ceiling.{u} Γ) (ctSeq_le_fine_ceiling.{u} Γ) hC2pos hanti hderC
       hfresh records hrcs hδ₀ hfineR ha₀ hHI hT₀δ hbrJ hpc hbRN hbwLam
-  have sJ := hgapJ_loc_of_producers_q0kTD_fresh_Q (P := P) (g := g) (F := F) (q := q)
+  have sJ := local_gap_cutoff_of_fresh_cutoff_records (P := P) (g := g) (F := F) (q := q)
     (ε := Γ.epsilon) (C1 := C1)
     (C2 := C2) (Ctime := Ct)
     Cbw Rnw ζw δ₀w' m₀w hCbw
@@ -439,7 +439,7 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
     hE4w.1
     hδCw
     hbwLam
-    (hJ11_loc_of_drv (T₀ := T₀) (Qt := (fun _ => (0 : ℝ))) (a₀ := a₀) Cbw Rnw ζw δ₀w' m₀w hanti
+    (kappa_noncollapsing_at_four_radius_of_driver (T₀ := T₀) (Qt := (fun _ => (0 : ℝ))) (a₀ := a₀) Cbw Rnw ζw δ₀w' m₀w hanti
       hfresh hC2pos records hE4w.2.1) hfresh
     (by
       intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 hT0k
@@ -474,7 +474,7 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
           rw [div_eq_mul_inv] at this
           exact this)
         recordsK hwit n i hi b)
-  have hbrThr : ∀ n, lateThrJ8 (fun n => Cbr Γf.Ctime n) (fun n => Rnr Γf.Ctime n)
+  have hbrThr : ∀ n, fineLateThreshold (fun n => Cbr Γf.Ctime n) (fun n => Rnr Γf.Ctime n)
       (fun n => ζr Γf.Ctime n) (fun n => δ₀r' Γf.Ctime n) (fun n => m₀r Γf.Ctime n) a₀ records
       hnom hδ₀ hanti n ≤ T₀ n :=
     fun n => (le_max_left _ _).trans (hbr n)
@@ -528,7 +528,7 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
           exact this)
         recordsK hwit n i hi b)
   have hΘF4app := hΘF4 (fun n => (le_max_left _ _).trans (hbF n)) hT₀δ hbFF hbRN hbwLam
-  have sF := local_curvature_radius_gap_of_producers_with_recent_cutoff (P := P) (g := g) (F := F) (q := q)
+  have sF := local_curvature_radius_gap_of_recent_cutoff_supply (P := P) (g := g) (F := F) (q := q)
     (ε := Γ.epsilon) (C1 := C1)
     (C2 := C2) (Ctime := Ct)
     (Ctime₀ := Γf.Ctime) (a₀ := a₀) (T₀ := T₀) (Qt := (fun _ => (0 : ℝ)))
@@ -547,7 +547,7 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
     ((hΘF4app).2 records hrcs
       hbwRec)
   have hΘF84app := hΘF84 (fun n => (le_max_left _ _).trans (hbF8 n)) hT₀δ hbFF8 hbRN hbwLam
-  have sF8 := local_curvature_radius_gap_of_producers_with_recent_cutoff_and_witness_ceiling (P := P) (g := g) (F := F) (q := q)
+  have sF8 := local_curvature_radius_gap_of_recent_cutoff_supply_with_witness_ceiling (P := P) (g := g) (F := F) (q := q)
     (ε := Γ.epsilon) (C1 := C1)
     (C2 := C2) (Ctime := Ct)
     (Ctime₀ := Γf.Ctime) (a₀ := a₀) (T₀ := T₀) (Qt := (fun _ => (0 : ℝ)))
@@ -570,12 +570,12 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
       rfl rfl rfl rfl
   obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
       rfl rfl rfl rfl rfl
-  have hfoot := hfootE_of_fresh_hP6bEnv_HIProp_guarded (P := P) (g := g) (F := F)
+  have hfoot := eventually_nonempty_bufferedFootprintData_of_freshHamiltonIveyCanonicalCore (P := P) (g := g) (F := F)
     (ε := Γ.epsilon)
     (C1 := C1) (C2 := C2)
     (Ctime := Ct) (q := q)
     (C1f := c1fHi)
-    (C2f := c2fHi) (m := htransMBadHN.{u} Γ) (kk := kkHi)
+    (C2f := c2fHi) (m := retainedTransitionMargin.{u} Γ) (kk := kkHi)
     (Cg := Cgsel Γ Γf) (Cder := Ct) (Cgrad := Cgrad) hεc
     (hinit hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
     (hrecT hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
@@ -585,19 +585,19 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
     T hcert hF hq hacc' hrad hord
     (hdistLA hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol rfl rfl rfl rfl)
     (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hLate hacc hrad hord rfl rfl rfl rfl)
-    Γ.epsilon_pos hε11 hC1f hC2f (DifferentialGeometry.RicciFlow.LongTime.htransMBadHN_pos.{u} Γ) hm1 le_rfl
+    Γ.epsilon_pos hε11 hC1f hC2f (DifferentialGeometry.RicciFlow.LongTime.retainedTransitionMargin_pos.{u} Γ) hm1 le_rfl
   have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
     (C1 := C1) (C2 := C2)
     (Ctime := Ct)
     (DifferentialGeometry.RicciFlow.LongTime.coarse_le.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarse_le_retainedSecondCeiling.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.coarseTime_le_p6CtimeHN.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarseConstant_toNNReal_le_retainedTimeCeiling.{u} Γ)
     (P := P) (g := g) (F := F) (q := q)
     (C1f := c1fHi)
-    (C2f := c2fHi) (m := htransMBadHN.{u} Γ) (kk := kkHi)
+    (C2f := c2fHi) (m := retainedTransitionMargin.{u} Γ) (kk := kkHi)
     Γf.Ctime T₀ (fun _ => (0 : ℝ)) (cb := p6Bad.{u} Γ) hcb hL1 hL2
     hOS.1 hT₀m monotone_const hCtt
-    (hgapJ8Q_loc_mono_V11_CH2 (P := P) (g := g) (F := F) (q := q)
+    (local_gap_estimate_at_eight_radius_with_refined_ceiling_mono_delta (P := P) (g := g) (F := F) (q := q)
       (η₁ := p6FineEta Γ.epsilon)
       (C1₁ := p6Coarse.{u} (p6FineEta Γ.epsilon))
       (C2₁ := p6Coarse.{u} (p6FineEta Γ.epsilon))
@@ -615,13 +615,13 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
         hacc hrad hord
       rfl rfl rfl rfl rfl rfl rfl)
     hfoot hE hcan₁ (DifferentialGeometry.RicciFlow.LongTime.retainedTwoLevelDomination.{u} Γ).2.2
-  have hbnd := DifferentialGeometry.RicciFlow.LongTime.p6CtimeHN_bounds.{u} Γ
+  have hbnd := DifferentialGeometry.RicciFlow.LongTime.birthTime_and_coarseConstant_le_retainedTimeCeiling.{u} Γ
   exact hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
     (Ctime := Ct) rfl rfl
     hbnd.1
     hbnd.2
     Γf.Ctime T₀ (fun _ => (0 : ℝ)) hT₀m monotone_const hCtt
-    (hgapJQ_loc_mono (P := P) (g := g) (F := F) (q := q)
+    (local_gap_estimate_at_four_radius_mono_delta (P := P) (g := g) (F := F) (q := q)
       (ε := Γ.epsilon) (C1 := C1)
       (C2 := C2) (Ctime := Ct)
       (Ctime₀ := Γf.Ctime) (T₀ := T₀) (Qt := (fun _ => (0 : ℝ)))

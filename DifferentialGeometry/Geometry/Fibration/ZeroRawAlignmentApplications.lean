@@ -28,7 +28,7 @@ local instance instMetricNZ'' {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -37,7 +37,7 @@ local instance instChartedNZ'' {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -46,7 +46,7 @@ local instance instMetricCZ'' {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -90,7 +90,7 @@ theorem exists_circle_zero_distance_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (h
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
-      (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+      (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
         T V ζ Λz),
       0 ≤ Λ → 1 ≤ Δ → 1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 1 ≤ η₁ → σ⁻¹ ≤ Lmax →
@@ -100,7 +100,7 @@ theorem exists_circle_zero_distance_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (h
         ∃ A₀ : ℝ² →L[ℝ] E1, A₀.comp (ContinuousLinearMap.adjoint A₀) = ContinuousLinearMap.id ℝ _ ∧
           ∀ x, dist x i < 1000 * ρ i →
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
-              A₀ (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i
+              A₀ (circleRaw P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i
                 x)‖ < E₀ := by
   obtain ⟨σ, hσ, hσ1, h1⟩ := pair hE hν hν1 (j := 1) le_rfl one_le_two
   obtain ⟨η, hη, hk1⟩ := h1 0 le_rfl
@@ -108,11 +108,11 @@ theorem exists_circle_zero_distance_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (h
   intro X mX _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz P
     hΛ hΔ hLΛ he hT hν3 hβ3 hβ2σ hβ1 hσL i hi k hk hmeet
   have hri := hρ i
-  let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+  let P' := P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas
   have hsec := sectional P' hσ (by linarith) hσL i
   have hno := circle_no_three P.circle hi hν3 hβ3
   have hii : i ∈ ball i (10 * ρ i) := mem_ball_self (by positivity)
-  obtain ⟨h1, h2, -⟩ := circle_zero_shell_inputs P.toLocalChartPacketsR hΛ hΔ hLΛ he hT
+  obtain ⟨h1, h2, -⟩ := circle_zero_shell_inputs P.toLocalChartAtlasWithResidual hΛ hΔ hLΛ he hT
     (Λz := 0) (by linarith) i hk hmeet i hii
   obtain ⟨Zf, mZ, z, F, hF⟩ := P.zero_shell_split k hk i h1 h2
   let Ai := P'.circleAdapted i hi
@@ -126,7 +126,7 @@ theorem exists_circle_zero_distance_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (h
   rw [hF x, hF i, sub_self, mul_zero, div_self hri.ne', one_smul, one_smul] at hmain
   have hz : WithLp.toLp 2 (Function.const (Fin 1) (0 : ℝ)) = (0 : E1) := rfl
   rw [hz, sub_zero] at hmain
-  rw [circleRaw_KA3_eq P' hi, single_zero_eq_toLp_const]
+  rw [circleRaw_eq_fst_split P' hi, single_zero_eq_toLp_const]
   exact hmain
 
 theorem zero_supplier {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)
@@ -137,7 +137,7 @@ theorem zero_supplier {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1 : ν
         (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ)
-        (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+        (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
           εr e T V ζ Λz),
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -171,7 +171,7 @@ theorem zero_supplier {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1 : ν
     linarith
   have hβη : β 1 ≤ η := hβ1.trans (min_le_left _ _)
   have hii : i ∈ ball i (20 * Δ * ρ i) := mem_ball_self (by have := hρ i; positivity)
-  obtain ⟨h1, h2, -⟩ := edge_zero_shell_inputs P.toLocalChartPacketsR hΛ hΔ hLΛ he hT
+  obtain ⟨h1, h2, -⟩ := edge_zero_shell_inputs P.toLocalChartAtlasWithResidual hΛ hΔ hLΛ he hT
     (Λz := 0) (by linarith) i hk hmeet i hii
   have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 ν :=
     @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
@@ -179,7 +179,7 @@ theorem zero_supplier {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1 : ν
   obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split P.toLocalChartFamily hi
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Y)) (WithLp 2 (E1 × Y))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), q)) b f
-    (realProdIso Y) (WithLp.toLp 2 ((0 : E1), q)) (realProdIso_SGP_zero q)
+    (realProdIso Y) (WithLp.toLp 2 ((0 : E1), q)) (realProdIso_zero q)
   obtain ⟨A₀, hA₀, hal⟩ := hsupp X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V ζ Λz P hLc hβη i k hk h1 h2 hno Y q hbσ ψ
   obtain ⟨a₀, ha₀, hlin⟩ := coisometry_fin_one A₀ hA₀

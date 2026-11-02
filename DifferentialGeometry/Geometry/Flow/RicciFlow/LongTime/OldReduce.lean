@@ -18,7 +18,7 @@ theorem mul_lt_ofReal {c δ : ℝ} (hc : 0 < c) {d : ℝ≥0∞} (hd : d < ENNRe
     mul_comm (ENNReal.ofReal c) (ENNReal.ofReal δ)]
   exact ENNReal.mul_lt_mul_left (ENNReal.ofReal_pos.mpr hc).ne' ENNReal.ofReal_ne_top hd
 
-theorem OLD_of_drift {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem near_isometry_at_earlier_time_of_drift {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (K : ℕ) (start : ℝ) (hstart : 0 < start)
     (mold : (t : ℝ) → start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier)
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))

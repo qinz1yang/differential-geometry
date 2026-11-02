@@ -79,7 +79,7 @@ theorem deltaAtTn_of_tendsto {K : ℕ → RetainedCoreHistory.{u}} {p : ℕ → 
   filter_upwards [hTn.eventually_ge_atTop (2 * Tδ)] with n hn i hti
   exact hδ n _ (by linarith [hti.1])
 
-theorem sepWK_of_smallAtTn {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
+theorem neck_scale_separation_of_small_at_terminal_time {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -263,7 +263,7 @@ theorem hdistC_of_native_late {K : ℕ → RetainedCoreHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (y : ∀ n, ((K n).toHistory.stageAt (σ
         n)).Carrier)
     (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
-    (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data (fun n => (K n).toHistory) σ y R
+    (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses (fun n => (K n).toHistory) σ y R
       hRpos)
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)

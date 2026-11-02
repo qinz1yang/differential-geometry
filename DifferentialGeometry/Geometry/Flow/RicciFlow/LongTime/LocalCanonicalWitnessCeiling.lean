@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -24,13 +24,13 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 theorem hlocH_dom_ceiling (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) :
     2 * (max (LongTime.p6CoarseC.{u} (LongTime.p6FineEta Γ.epsilon)) 9 +
         Real.sqrt (LongTime.p6CoarseC.{u} (LongTime.p6FineEta Γ.epsilon))) ≤
-      DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ ∧
+      DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ ∧
     1200000 * LongTime.p6CoarseC.{u} (LongTime.p6FineEta Γ.epsilon) ≤
-      DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ := by
+      DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ := by
   have hc := DifferentialGeometry.RicciFlow.LongTime.coarseFine_le_fineC.{u} Γ.epsilon
   have hm := max_le_max hc (le_refl (9 : ℝ))
   have hs := Real.sqrt_le_sqrt hc
-  refine ⟨le_trans ?_ (DifferentialGeometry.RicciFlow.LongTime.two_mul_fineCX_le.{u} Γ),
+  refine ⟨le_trans ?_ (DifferentialGeometry.RicciFlow.LongTime.two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling.{u} Γ),
     le_trans ?_ (DifferentialGeometry.RicciFlow.LongTime.mul1200k_fineC_le.{u} Γ)⟩
   · linarith
   · linarith
@@ -69,13 +69,13 @@ theorem hlocH {P : OrientedThreeStage.{u}} {g : P.Metric}
               (H.activeStage_mono hsT)) y) := by
   intro ηf Cf
   exact hlocH_of_transfers F hε0 hε (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-    (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hdomL.1 hdomL.2
+    (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hdomL.1 hdomL.2
 
 theorem hlocH_ceiling {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) {Ctime : ℝ≥0} :
     let ε : ℝ := Γ.epsilon
-    let C1 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ
-    let C2 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ
+    let C1 : ℝ := DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ
+    let C2 : ℝ := DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ
     let ηf : ℝ := LongTime.p6FineEta ε
     let Cf : ℝ := LongTime.p6CoarseC.{u} ηf
     ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),

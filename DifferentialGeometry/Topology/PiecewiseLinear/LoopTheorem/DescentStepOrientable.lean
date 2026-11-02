@@ -8,7 +8,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCap
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromReading
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromTube
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseOfCut
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryTubeProducerDouble
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryTubeOfDouble
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOne
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchDisjointDescent
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellReading
@@ -227,7 +227,7 @@ theorem descentStepOrientableStatement : DescentStepOrientableStatement := by
     obtain ⟨c⟩ := hD₀.singularSet.nonempty_branch_of_complexity_ne_zero hcomplexity
     have hc : hD₀.singularSet.IsBoundaryBranch c := hallBoundary c
     obtain ⟨_, Tt, ⟨Ct⟩, htubeC, htubeBd, hendBuffer⟩ :=
-      isPLBoundaryTubeProducer_double K S.isManifold D₀ Bd B C hD₀ c hc hsideC hbuffer
+      isPLBoundaryTube_double K S.isManifold D₀ Bd B C hD₀ c hc hsideC hbuffer
     have hendSub : Tt.chart '' spliceEndDisks ⊆ Bd := by
       rw [← htubeBd]
       exact fun z hz => hz.2

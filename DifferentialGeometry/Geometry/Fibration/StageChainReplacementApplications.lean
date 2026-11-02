@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 theorem eventually_exists_edge_replacement {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
@@ -43,28 +43,28 @@ theorem eventually_exists_edge_replacement {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤
         βY 3 ≤ threeSplittingExclusionThreshold.{0, 0} → βY 2 < 1 / 1000000 →
         b < 1 / 1000000 → b ≤ η₀ → s < 1 / 1000000 → βY 1 ≤ η₀ → Lc ≤ Lmax →
         μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 10 ^ 12 → μ * Δ < 1 / 10 ^ 4 →
-        ∀ P : ChartPacketsWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
+        ∀ P : LocalChartFamilyWithZeroSublevelTypes (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz oM,
         ∀ (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ)
-          (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw),
+          (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw),
         ∀ j ∈ P.edge.centres, ∀ q : Y i, q ∈ ball j (100 * Δ * ρY j) →
           |P.edge.coord j q| ≤ 401 / 100 * Δ → P.edge.smoothing q / ρY q ≤ 401 / 100 * Δ →
           (∀ z (hz : z ∈ P.zero.centres), 38 / 100 * (P.zero.zero z hz).radius ≤ dist q z) →
           (∀ k (hk : k ∈ P.slim.centres), dist q k < 9 * Δ * ρY k →
             10 * Δ ≤ |(P.slim.centre k hk).coord q|) →
-          ∃ k : P.toLocalChartPackets.edge.finite_centres.toFinset,
+          ∃ k : P.toLocalChartAtlas.edge.finite_centres.toFinset,
             k.1 ∈ egpEdgeList P.toLocalChartFamily j ∧
             |P.edge.coord k.1 q| < 2 * Δ ∧ P.edge.cutoff k.1 q = 1 ∧
-            |blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q) - ρY k.1| <
+            |blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q) - ρY k.1| <
               5 / 4 * c 2 * ρY k.1 ∧
-            ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q)‖ <
+            ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q)‖ <
               3 * Δ * ρY k.1 ∧
-            ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q)‖ <
-              4 * Δ * blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
-                P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q) := by
+            ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q)‖ <
+              4 * Δ * blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily
+                P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k))) (C.E q) := by
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_edge_centre_mem_stratum_and_not_slim hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
@@ -77,7 +77,7 @@ theorem eventually_exists_edge_replacement {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤
   have h1 := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3
     hβ2 hb hbη hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hT' hσs hσs1 P j hj q hq hηq htq hZ hS
   obtain ⟨-, -, k, hk, hlist, hqk, hηk, hζ⟩ := h1
-  let kk : P.toLocalChartPackets.edge.finite_centres.toFinset :=
+  let kk : P.toLocalChartAtlas.edge.finite_centres.toFinset :=
     ⟨k, (Set.Finite.mem_toFinset _).mpr hk⟩
   obtain ⟨hmk, hvec⟩ := C.edge_block_window kk hζ hqk
   obtain ⟨-, h3, h4⟩ := window_numbers hΔ (hρY k) hc2 hηk hmk hvec

@@ -17,27 +17,27 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+  {D : CutChoice A}
 
-namespace StageCutRows74
+namespace CutRows
 
-variable {R : StageCutRows74 A D}
+variable {R : CutRows A D}
 
-theorem cornerRankDescended_of_prim [IsEmpty (Fin n)] {F : JunctionFaceFacts74 A D R}
-    {G : JunctionRimFacts74 A D R}
+theorem cornerRankDescended_of_prim [IsEmpty (Fin n)] {F : JunctionFaceFacts A D R}
+    {G : JunctionRimFacts A D R}
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet)
-    (e : R.edge.EdgeEnd) (d : CornerDescent74 F G e)
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+    (e : R.edge.EdgeEnd) (d : CornerDescent F G e)
     (b : R.edge.Base → ℝ) (U : TopologicalSpace.Opens R.edge.Base) (heU : e.1 ∈ U)
     (hb : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U) (hbreg : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b e.1 ≠ 0)
     (hCU : R.edge.cbase ∩ U = {c | c ∈ U ∧ 0 ≤ b c})
     (hNeq : ∃ N' : Set W.Carrier, IsOpen N' ∧ R.edge.rim e.1 ⊆ N' ∧ ∀ x ∈ N',
       ∃ hx : x ∈ R.edge.source,
         R.slimPieces.residualFn (F.horizontal e) x = b (R.edge.proj ⟨x, hx⟩)) :
-    ∃ K : CornerRank74 F G e, Nonempty (CornerDescended74 K) := by
+    ∃ K : CornerRank F G e, Nonempty (CornerDescended K) := by
   classical
-  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundle74 R.edgeFacts
+  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundleOfCut R.edgeFacts
   have hec : e.1 ∈ R.edge.cbase := R.edge.frontier_cbase_subset e.2
   have hfibrim : R.circle.fibre (G.rimBase e.1) = R.edge.rim e.1 := (G.rim_fibre _ hec).symm
   obtain ⟨N', hN'o, hrimN', hN'eq⟩ := hNeq
@@ -114,7 +114,7 @@ theorem cornerRankDescended_of_prim [IsEmpty (Fin n)] {F : JunctionFaceFacts74 A
   · intro x hx
     obtain ⟨hPx, hxS, hπU', hxeq⟩ := hxΩ x hx
     have hT : R.cornerT x = R.edge.height ⟨x, hxS⟩ - R.edge.level := by
-      simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte]
+      simp only [CutRows.cornerT, hxS, ↓reduceDIte]
     have hπC : R.edge.proj ⟨x, hxS⟩ ∈ R.edge.cbase ↔
         0 ≤ R.slimPieces.residualFn (F.horizontal e) x := by
       rw [hxeq]
@@ -132,6 +132,6 @@ theorem cornerRankDescended_of_prim [IsEmpty (Fin n)] {F : JunctionFaceFacts74 A
     obtain ⟨-, hxS', hπU', -⟩ := hxΩ x hx
     exact hU'comp _ hπU'
 
-end StageCutRows74
+end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

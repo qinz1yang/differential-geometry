@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEJARealization
+import DifferentialGeometry.Geometry.Fibration.StageChainRealization
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
 import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocksApplications
 import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplications
@@ -27,11 +27,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] dihedralTinyMetricSpace
 
 def dihedralRowZ (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) :
-    ChartPacketsWithZeroSublevelTypes dihedralZeroSource dihedralTinyMetric dihedralTiny_hmetric
+    LocalChartFamilyWithZeroSublevelTypes dihedralZeroSource dihedralTinyMetric dihedralTiny_hmetric
       dihedralTinyRho dihedralTinyRho_pos 0 (dihedralTinyRowBeta β₂) 1200 σs 0 0 0 0 0
       0 0 0 γc 0 Lmax 0 0 (1 / 2) 0 (1 / 100) (1600 * (1000000 * 1200)) (1600 * (1000000 * 1200))
       0 ζ 0 dihedralTinyOrientation :=
-  dihedral_chartPackets_withZeroSublevelTypes (dihedralTinyRowBeta_le h) (by norm_num) (by norm_num)
+  dihedralChartFamilyWithZeroSublevelTypes (dihedralTinyRowBeta_le h) (by norm_num) (by norm_num)
     (by norm_num) le_rfl (by norm_num) (by norm_num) (by norm_num) le_rfl
 
 theorem le_twelveHundred : (100 : ℝ) ≤ 1200 := by norm_num
@@ -41,15 +41,15 @@ def fdcLc (b : ℝ) : ℝ :=
     (chain_replacement (Δ := 1200) le_twelveHundred hb.1 hb.2).choose
   else 0
 
-theorem exists_gaf02ChainEJA_rowsZ_dihedralTiny (Kj : ℕ) :
+theorem exists_dihedralTiny_chain (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainEJA
+      (C : StageChainWithAdjustmentBound
         (dihedralRowZ β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
         Kj Ξ Γ S eg c cw (1 / 100000)),
       0 < β₂ ∧ β₂ < 1 / 1000000 ∧ C.x₀ = dihedralTinyBase ∧ 0 < γc ∧ γc ≤ 1 / 100 ∧
         fdcLc β₂ ≤ Lmax := by
   obtain ⟨θ, Ξ, c, Γ, S, eg, cw, hj, -, -, -, σ, η₂, γ₀, ηc, θt, hσ, -, hη₂, hγ₀, -, hηc, hθt,
-    -, hrow⟩ := chainEJA_row Kj (ν := 1 / 20) (cadj := 1 / 100000) (by norm_num)
+    -, hrow⟩ := exists_chain_parameters_of_nu Kj (ν := 1 / 20) (cadj := 1 / 100000) (by norm_num)
       (by norm_num) (by norm_num)
   obtain ⟨-, -, -, -, -, -, -, heg0, -⟩ := hj 0
   obtain ⟨-, -, -, -, -, -, -, heg1, -⟩ := hj 1
@@ -126,14 +126,14 @@ theorem fdcLc_eq {b : ℝ} (hb : 0 < b) (hb1 : b < 1 / 1000000) :
 section Generic
 
 variable {β₂ γc Lmax σs ζ : ℝ}
-  (PZ : ChartPacketsWithZeroSublevelTypes dihedralZeroSource dihedralTinyMetric dihedralTiny_hmetric
+  (PZ : LocalChartFamilyWithZeroSublevelTypes dihedralZeroSource dihedralTinyMetric dihedralTiny_hmetric
     dihedralTinyRho dihedralTinyRho_pos 0 (dihedralTinyRowBeta β₂) 1200 σs 0 0 0 0 0 0 0
     0 γc 0 Lmax 0 0 (1 / 2) 0 (1 / 100) (1600 * (1000000 * 1200)) (1600 * (1000000 * 1200)) 0 ζ 0
     dihedralTinyOrientation)
 
 theorem dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000)
-    (C : Gaf02Chain PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets Kj Ξ Γ S
+    (C : StageChain PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas Kj Ξ Γ S
       eg c cw) (hLF : fdcLc β₂ ≤ Lmax) :
     ∀ i ∈ PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.edge.centres,
       i ∈ scaledSplittingStratum.{0, 0} dihedralTinyRho dihedralTinyRho_pos
@@ -148,7 +148,7 @@ theorem dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ : 0 < 
       |PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.edge.coord i q| ≤ 401 / 100 * 1200 →
       PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.edge.smoothing q / dihedralTinyRho q ≤
         401 / 100 * 1200 →
-      ∃ j : PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartPackets.edge.finite_centres.toFinset,
+      ∃ j : PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartAtlas.edge.finite_centres.toFinset,
         dist q j.1 < 7 * 1200 * dihedralTinyRho j.1 := by
   intro i hi hstr hns q hq hηq htq
   have hs := (chain_replacement (Δ := 1200) le_twelveHundred hβ₂ hβ₂1).choose_spec
@@ -165,11 +165,11 @@ theorem dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ : 0 < 
 
 theorem rows_dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000)
-    (C : Gaf02ChainEJA PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw
+    (C : StageChainWithAdjustmentBound PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw
       (1 / 100000)) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hLF : fdcLc β₂ ≤ Lmax)
-    (h0 : PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets.circle.centres = ∅)
-    (h1 : PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets.edge.centres = ∅)
-    (h2 : PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets.slim.centres = ∅) :
+    (h0 : PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas.circle.centres = ∅)
+    (h1 : PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas.edge.centres = ∅)
+    (h2 : PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas.slim.centres = ∅) :
     let L := PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
     (c 2 < 1 / 100000 ∧ ∀ j, S j ≤ Ξ j / 10000) ∧
     (∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) C.toChain.scale p ∧ 0 < C.toChain.scale p) ∧
@@ -195,7 +195,7 @@ theorem rows_dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ :
       ∀ q ∈ ball i (100 * 1200 * dihedralTinyRho i),
       |L.edge.coord i q| ≤ 401 / 100 * 1200 →
       L.edge.smoothing q / dihedralTinyRho q ≤ 401 / 100 * 1200 →
-      ∃ j : L.toLocalChartPackets.edge.finite_centres.toFinset,
+      ∃ j : L.toLocalChartAtlas.edge.finite_centres.toFinset,
         dist q j.1 < 7 * 1200 * dihedralTinyRho j.1) ∧
     (∀ k : L.zero.finite_centres.toFinset, ∀ p,
       ‖C.toChain.E p (.inr (.inr (.inr (.inl k)))) -
@@ -216,11 +216,11 @@ theorem rows_dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ :
   have hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * 0 *
       1200 < (1 : ℝ) / 1000000 := by norm_num
   have hE := C.toChain.eq_original_of_empty h0 h1 h2
-  refine ⟨⟨hc, C.sigma_le_and_c_two_lt_min.1⟩, fun p => ⟨(C.toGaf02ChainE.edp01.2 p).1,
-      (C.toGaf02ChainE.edp01.2 p).2.2.2⟩, ⟨hE.1, hE.2.1⟩, (C.toChain.low_branch hc).1,
+  refine ⟨⟨hc, C.sigma_le_and_c_two_lt_min.1⟩, fun p => ⟨(C.toStageChainWithPlanes.scale_bounds.2 p).1,
+      (C.toStageChainWithPlanes.scale_bounds.2 p).2.2.2⟩, ⟨hE.1, hE.2.1⟩, (C.toChain.low_branch hc).1,
     fun j hj => ?_, fun j hj => ?_, fun j hj => ?_,
     dihedralTiny PZ hβ₂ hβ₂1 C.toChain hLF,
-    fun k p => (C.toGaf02ChainE.zeroBlock_stageOutput_close_of_chain k p).2.2.1, fun k => ?_,
+    fun k p => (C.toStageChainWithPlanes.zeroBlock_stageOutput_close_of_chain k p).2.2.1, fun k => ?_,
     (C.toChain.slab_image).2.1⟩
   · exact (C.toChain.edge_height hcw hSΞ hc hϑ le_rfl (by norm_num) hj).1
   · exact (C.toChain.edge_homotopy_conorm hcw hSΞ hc hϑ le_rfl (by norm_num) hγc hγc1
@@ -234,7 +234,7 @@ end Generic
 
 theorem exists_dihedralTiny_rows (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
-      (C : Gaf02ChainEJA
+      (C : StageChainWithAdjustmentBound
         (dihedralRowZ β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
         Kj Ξ Γ S eg c cw (1 / 100000)),
       let L := (dihedralRowZ β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
@@ -262,7 +262,7 @@ theorem exists_dihedralTiny_rows (Kj : ℕ) :
         ∀ q ∈ ball i (100 * 1200 * dihedralTinyRho i),
         |L.edge.coord i q| ≤ 401 / 100 * 1200 →
         L.edge.smoothing q / dihedralTinyRho q ≤ 401 / 100 * 1200 →
-        ∃ j : L.toLocalChartPackets.edge.finite_centres.toFinset,
+        ∃ j : L.toLocalChartAtlas.edge.finite_centres.toFinset,
           dist q j.1 < 7 * 1200 * dihedralTinyRho j.1) ∧
       (∀ k : L.zero.finite_centres.toFinset, ∀ p,
         ‖C.toChain.E p (.inr (.inr (.inr (.inl k)))) -
@@ -277,7 +277,7 @@ theorem exists_dihedralTiny_rows (Kj : ℕ) :
         {p | (L.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p = 2 / 5}) ∧
       IsCompact C.toChain.slimSlabImage := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, hβ₂1, -, hγc, hγc1, hLF⟩ :=
-    exists_gaf02ChainEJA_rowsZ_dihedralTiny Kj
+    exists_dihedralTiny_chain Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C,
     rows_dihedralTiny (dihedralRowZ β₂ γc Lmax σs ζ h) hβ₂ hβ₂1 C hγc
       hγc1 hLF rfl rfl rfl⟩

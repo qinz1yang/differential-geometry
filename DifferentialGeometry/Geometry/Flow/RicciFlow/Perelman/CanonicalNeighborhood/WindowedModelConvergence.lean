@@ -25,17 +25,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem WindowedModelWitness.eventually_composed_comparison
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i s, s ∈ Ioo (-modelDepth (delta i)) 0 →
       parabolicTime (t i) ((S i).scalar (t i) (x i)) s ∈ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
@@ -60,9 +60,9 @@ theorem WindowedModelWitness.eventually_composed_comparison
     exists_open_between_and_isCompact_closure hK isOpen_univ (subset_univ K)
   let U' : TopologicalSpace.Opens L.M := ⟨U, hUopen⟩
   have hupper : ∀ K' : Set L.M, IsCompact K' → ∀ᶠ i in atTop,
-      ∀ z ∈ K', ∀ v : TangentSpace I3 z,
+      ∀ z ∈ K', ∀ v : TangentSpace ThreeSpaceModel z,
         ((W (phi i)).model.S.base.metric 0).inner (F.map i z)
-          (mfderiv I3 I3 (F.map i) z v) (mfderiv I3 I3 (F.map i) z v) ≤
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) ≤
           (2 : ℝ) ^ 2 * (L.S.base.metric 0).inner z v v := by
     intro K' hK'
     filter_upwards [hcmp K' hK' 1 zero_lt_one 0 1 zero_lt_one] with i hi
@@ -95,7 +95,7 @@ theorem WindowedModelWitness.eventually_composed_comparison
   filter_upwards [himage, hdrad.eventually_ge_atTop R, hdinv.eventually_gt_atTop A,
     hdinv.eventually_ge_atTop (order : ℝ), herr,
     hcmp (closure U) hUcompact A hA order alpha halpha] with i hi hrad hdepth horder he hiCmp
-  let Phi : PartialDiffeomorph I3 I3 L.M (W (phi i)).model.M ∞ := F.partialDiffeomorph i
+  let Phi : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (W (phi i)).model.M ∞ := F.partialDiffeomorph i
   have hsource : (U' : Set L.M) ⊆ Phi.source :=
     subset_closure.trans hi.1
   have him : MapsTo Phi (U' : Set L.M)

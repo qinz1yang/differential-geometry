@@ -60,7 +60,7 @@ theorem exists_boundaryStageReferences_of_empty_slots (Φ : BoundaryInteriorSlot
     (hc : Φ.stageCore st = ∅) (he : Φ.stageEnlargement st = ∅)
     (hsc : S.scaleTag ∈ Φ.stageTags st) {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-    (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) (Γ sg eg : ℝ) :
+    (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ) (Γ sg eg : ℝ) :
     ∃ R : BoundaryStageReferences Φ st E eta row, BoundaryEnhancedPlaneSpec R Γ sg eg := by
   have hE : ∀ x, x ∉ Φ.stageCloud st := fun x ⟨p, hp, _⟩ => by
     rw [hc] at hp; exact Set.notMem_empty p hp
@@ -87,7 +87,7 @@ theorem exists_boundaryStageReferences_of_empty_slots (Φ : BoundaryInteriorSlot
           pre := fun x => (hE x.1 x.2).elim
           ref := fun x => (hE x.1 x.2).elim
           model := fun a => augmentedModel 0 (S.boundaryList st a)
-            (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a))
+            (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a))
           prune := fun _ => ContinuousLinearMap.id ℝ _
           coord := eta }
       ref_mem := fun x => (hE x.1 x.2).elim

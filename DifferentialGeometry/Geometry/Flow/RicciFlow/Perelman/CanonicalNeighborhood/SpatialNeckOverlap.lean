@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] {g : SmoothRiemannianMetric I3 M}
+  [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
   {eps : ℝ} {x y : M}
 
 private theorem neck_slab_subset_window {r : ℝ} (hr : r < eps⁻¹) :
@@ -91,8 +91,8 @@ theorem SpatialNeck.exists_graph_in_nearby_neck
     (hsmall : eps < 1 / 1000000)
     (hy : y ∈ nk₀.map '' (univ ×ˢ Icc (-(eps⁻¹ / 10)) (eps⁻¹ / 10)))
     {t : ℝ} (ht : t ∈ Icc (-(eps⁻¹ / 10)) (eps⁻¹ / 10)) :
-    ∃ (eta : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (a : Sphere 2 → ℝ),
-      ContMDiff I2 𝓘(ℝ, ℝ) ∞ a ∧
+    ∃ (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (a : Sphere 2 → ℝ),
+      ContMDiff SphereModel 𝓘(ℝ, ℝ) ∞ a ∧
       (∀ p, a p ∈ Ioo (-eps⁻¹) eps⁻¹) ∧
       ∀ p, nk₀.map (p, a p) = nk₁.map (eta p, t) := by
   have hi : 0 < eps⁻¹ := inv_pos.mpr nk₀.eps_pos

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerRankKernel74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MFDerivSurjectivity
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 
 set_option autoImplicit false
@@ -14,8 +14,8 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+  {D : CutChoice A}
 
 theorem exists_open_preconnected_subset {Y : Type*} [TopologicalSpace Y]
     [LocallyConnectedSpace Y] {S : Set Y} {c : Y} (hc : c ∈ interior S) :
@@ -24,9 +24,9 @@ theorem exists_open_preconnected_subset {Y : Type*} [TopologicalSpace Y]
     mem_connectedComponentIn hc, isPreconnected_connectedComponentIn,
     (connectedComponentIn_subset _ _).trans interior_subset⟩
 
-namespace StageCutRows74
+namespace CutRows
 
-variable (R : StageCutRows74 A D)
+variable (R : CutRows A D)
 
 theorem localFaces_one {c : R.circle.Base} (N : TopologicalSpace.Opens R.circle.Base)
     (hcN : c ∈ N)
@@ -158,6 +158,6 @@ theorem mfderiv_cornerT_ne_zero (p : R.circle.domain)
   rw [h0] at h1
   exact (zero_ne_one : (0 : ℝ) ≠ 1) (show (0 : ℝ) = 1 from h1)
 
-end StageCutRows74
+end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthPt
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTSBarrierEvent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Location
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvInduction

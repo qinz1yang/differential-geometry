@@ -35,7 +35,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance nezero_finrank_E3_FXC1 : NeZero (Module.finrank ℝ E3) :=
+local instance nezero_finrank_euclidean_three_torusGeodesic : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
 theorem isGeodesic_euclidean_line (x v : E3) :

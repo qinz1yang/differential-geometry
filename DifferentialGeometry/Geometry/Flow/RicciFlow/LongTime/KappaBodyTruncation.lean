@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_CXOU2_pos p6CoarseC)
+open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos p6CoarseC)
 
 def NotKBodyT (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -448,7 +448,7 @@ def KernelExpT : Prop :=
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     BodyT.{u} ε (LongTime.p6CoarseC.{u} ε)
 
-theorem notKBodyNoJ10_of_T {ε C : ℝ} (h : NotKBodyT.{u} ε C) :
+theorem not_kappa_body_untruncated_of_not_kappa_body_truncated {ε C : ℝ} (h : NotKBodyT.{u} ε C) :
     NotKBodyNo.{u} ε C := by
   unfold NotKBodyT at h
   unfold NotKBodyNo
@@ -461,7 +461,7 @@ theorem notKBodyNoJ10_of_T {ε C : ℝ} (h : NotKBodyT.{u} ε C) :
         (Set.Ioo_subset_Ioo le_rfl (min_le_left _ _) ht) hq) Kh hKh σ y
     hpos R hRdef hRpos hRlt hnotKs hκd hvolK haP hpinL Tn aSeed haT hsT has (fun _ => le_rfl)
 
-theorem finalBodyNoJ10_of_T {ε C : ℝ} (h : BodyT.{u} ε C) :
+theorem kappa_body_untruncated_of_kappa_body_truncated {ε C : ℝ} (h : BodyT.{u} ε C) :
     BodyNo.{u} ε C := by
   unfold BodyT at h
   unfold BodyNo
@@ -480,16 +480,16 @@ theorem finalBodyNoJ10_of_T {ε C : ℝ} (h : BodyT.{u} ε C) :
     hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has (fun _ => le_rfl)
 
 theorem notKKernelExp_of_T (h : NotKKernelExpT.{u}) : NotKKernelExpNo.{u} :=
-  fun ε hε h11 hW hX hN hc => notKBodyNoJ10_of_T (h ε hε h11 hW hX hN hc)
+  fun ε hε h11 hW hX hN hc => not_kappa_body_untruncated_of_not_kappa_body_truncated (h ε hε h11 hW hX hN hc)
 
 theorem finalKernelExp_of_T (h : KernelExpT.{u}) : KernelExpNo.{u} :=
-  fun ε hε h11 hW hX hN hc => finalBodyNoJ10_of_T (h ε hε h11 hW hX hN hc)
+  fun ε hε h11 hW hX hN hc => kappa_body_untruncated_of_kappa_body_truncated (h ε hε h11 hW hX hN hc)
 
-theorem notKKernelNoJ10_of_T (h : NotKKernelExpT.{u}) : NotKKernelNo.{u} :=
-  notKKernelNoJ10_of_exp (notKKernelExp_of_T h)
+theorem not_kappa_kernel_untruncated_of_truncated_kernel (h : NotKKernelExpT.{u}) : NotKKernelNo.{u} :=
+  not_kappa_kernel_uniform_of_coarse_kernel (notKKernelExp_of_T h)
 
-theorem finalKernelNoJ10_of_T (h : KernelExpT.{u}) : KernelNo.{u} :=
-  finalKernelNoJ10_of_exp (finalKernelExp_of_T h)
+theorem kappa_kernel_untruncated_of_truncated_kernel (h : KernelExpT.{u}) : KernelNo.{u} :=
+  kernel_uniform_of_coarse_kernel (finalKernelExp_of_T h)
 
 end ObservedHistory
 

@@ -139,11 +139,11 @@ theorem trace_closedTriangleMatX (t : ℂ) : (closedTriangleMatX t).trace = t :=
 theorem trace_closedTriangleMatY (s t : ℂ) : (closedTriangleMatY s t).trace = t := by
   simp [closedTriangleMatY, Matrix.trace_fin_two]
 
-theorem trace_closedTriangleMatYX (s t t' : ℂ) :
+theorem trace_closedTriangleMatY_mul_closedTriangleMatX (s t t' : ℂ) :
     (closedTriangleMatY s t' * closedTriangleMatX t).trace = s + s⁻¹ := by
   simp [closedTriangleMatX, closedTriangleMatY, Matrix.trace_fin_two]
 
-theorem det_closedTriangleMatYX (s t t' : ℂ) (hs : s ≠ 0) :
+theorem det_closedTriangleMatY_mul_closedTriangleMatX (s t t' : ℂ) (hs : s ≠ 0) :
     (closedTriangleMatY s t' * closedTriangleMatX t).det = 1 := by
   rw [Matrix.det_mul, det_closedTriangleMatY s t' hs, det_closedTriangleMatX, one_mul]
 
@@ -180,7 +180,7 @@ theorem exists_closedTriangleMatrixHom (P Q : Fin 3 → ℤ) (hP : ∀ j, 2 ≤ 
   have hYX : (Y * X) ^ P 0 = (-1) ^ Q 0 := by
     rw [← hP' 0]
     exact closedTriangleUnit_zpow (Y * X) _ _ (closedTriangleMatrix_pow_root (B * A) (P 0) (Q 0)
-      (hP 0) (hPQ 0) (trace_closedTriangleMatYX _ _ _) (det_closedTriangleMatYX _ _ _ hu0))
+      (hP 0) (hPQ 0) (trace_closedTriangleMatY_mul_closedTriangleMatX _ _ _) (det_closedTriangleMatY_mul_closedTriangleMatX _ _ _ hu0))
   have e0 : FreeGroup.lift ![X, Y] (FreeGroup.of 0) = X := by simp
   have e1 : FreeGroup.lift ![X, Y] (FreeGroup.of 1) = Y := by simp
   refine ⟨closedTriangleMatrixHom X Y, ?_, fun j => ?_⟩

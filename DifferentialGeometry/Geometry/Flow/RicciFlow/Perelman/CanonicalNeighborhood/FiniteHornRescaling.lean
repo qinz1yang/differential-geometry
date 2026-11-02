@@ -11,10 +11,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
 
 theorem rescaled_distance_eq_radial_scale_mul
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) {Q r : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) {Q r : ℝ}
     (hQ : 0 < Q) (hr : 0 < r) (x y : W) :
     metricDistance (scaleMetric Q hQ g) x y =
       Real.sqrt (Q * r ^ 2) * (dist x y / r) := by
@@ -25,7 +25,7 @@ theorem rescaled_distance_eq_radial_scale_mul
   field_simp
 
 theorem rescaled_distance_to_ray_le_of_radial_le
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     {Q r b : ℝ} (hQ : 0 < Q) (hr : r ∈ Ioc 0 ray.length) (w : W)
     (hw : dist (w : UniformSpace.Completion W) H.endpoint / r ≤ b) :
     metricDistance (scaleMetric Q hQ g) (ray.point r) w ≤
@@ -44,7 +44,7 @@ theorem rescaled_distance_to_ray_le_of_radial_le
     mul_le_mul_of_nonneg_left hbound (Real.sqrt_nonneg (Q * r ^ 2))
 
 theorem radial_ratio_sub_one_le_rescaled_distance
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     {Q r : ℝ} (hQ : 0 < Q) (hr : r ∈ Ioc 0 ray.length) (w : W) :
     |dist (w : UniformSpace.Completion W) H.endpoint / r - 1| ≤
       metricDistance (scaleMetric Q hQ g) (ray.point r) w / Real.sqrt (Q * r ^ 2) := by
@@ -61,7 +61,7 @@ theorem radial_ratio_sub_one_le_rescaled_distance
   exact div_le_div_of_nonneg_right ht hr.1.le
 
 theorem radial_ratio_mem_Ioo_of_rescaled_distance_lt
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     {Q r c η : ℝ} (hQ : 0 < Q) (hr : r ∈ Ioc 0 ray.length)
     (hη : 0 < η) (hlower : c ≤ Q * r ^ 2) (w : W)
     (hw : metricDistance (scaleMetric Q hQ g) (ray.point r) w < η * Real.sqrt c) :
@@ -76,7 +76,7 @@ theorem radial_ratio_mem_Ioo_of_rescaled_distance_lt
   exact ⟨by linarith, by linarith⟩
 
 theorem AnnularConvergence.eventually_rescaled_relation_distance_le
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
     {a b B : ℝ} (ha : 0 < a) (hab : a < b)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length)
@@ -93,7 +93,7 @@ theorem AnnularConvergence.eventually_rescaled_relation_distance_le
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hBi) hb)
 
 theorem AnnularConvergence.eventually_rescaled_relation_distortion
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
     {a b B : ℝ} (ha : 0 < a) (hab : a < b)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length)
@@ -113,7 +113,7 @@ theorem AnnularConvergence.eventually_rescaled_relation_distortion
     (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hBi) (C.error_pos a b i).le)
 
 theorem AnnularConvergence.exists_rescaled_annular_capture_bounds
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
     {a b B : ℝ} (ha : 0 < a) (hab : a < b)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length) (hzero : Tendsto d atTop (𝓝 0))
@@ -167,12 +167,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
 
 attribute [local instance] EndAngles.metric
 
 theorem exists_tendsto_curvature_radial_scale
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Ioc 0 ray.length) (hzero : Tendsto d atTop (𝓝 0))
     {B : ℝ} (hupper : ∀ᶠ i in atTop,
       metricScalarAt g (ray.point (d i)) * d i ^ 2 ≤ B) :

@@ -71,14 +71,14 @@ theorem exists_boundaryStageTable_of_empty (Φ : BoundaryInteriorSlots S) (st : 
     (hc : Φ.stageCore st = ∅) (he : Φ.stageEnlargement st = ∅)
     {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-    (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) (Γ sg eg : ℝ) :
+    (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ) (Γ sg eg : ℝ) :
     ∃ R : BoundaryStageReferences Φ st E eta row, BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg := by
   have hE : ∀ x, x ∉ Φ.stageCloud st := fun x ⟨p, hp, _⟩ => by
     rw [hc] at hp; exact Set.notMem_empty p hp
   have hE' : ∀ x, x ∉ Φ.stageCloudEnlarged st := fun x ⟨p, hp, _⟩ => by
     rw [he] at hp; exact Set.notMem_empty p hp
   have hspec (R : BoundaryStageReferences Φ st E eta row)
-      (hprune : ∀ a v (i : Fin S.packet.cusp.count),
+      (hprune : ∀ a v (i : Fin S.boundaryCollar.cusp.count),
         R.planes.prune a v (Sum.inr i) = v (Sum.inr i)) :
       BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg :=
     { prune_slot := hprune
@@ -99,7 +99,7 @@ theorem exists_boundaryStageTable_of_empty (Φ : BoundaryInteriorSlots S) (st : 
           pre := fun x => (hE x.1 x.2).elim
           ref := fun x => (hE x.1 x.2).elim
           model := fun a => augmentedModel 0 (S.boundaryList st a)
-            (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a))
+            (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a))
           prune := fun _ => ContinuousLinearMap.id ℝ _
           coord := eta }
       ref_mem := fun x => (hE x.1 x.2).elim
@@ -115,7 +115,7 @@ theorem exists_boundaryStageTable_of_empty (Φ : BoundaryInteriorSlots S) (st : 
       prune_boundary := fun _ _ _ => rfl }
   exact ⟨R₀, hspec R₀ (fun _ _ _ => rfl)⟩
 
-theorem exists_boundaryAugmentedDataPV3_of_empty (hsep : S.SeparatedCollarZero)
+theorem exists_boundaryAugmentedPlaneModel_of_stageCentres_empty (hsep : S.SeparatedCollarZero)
     (hempty : ∀ st, S.stageCentres st = ∅) (Γ Sg eg : Fin 3 → ℝ) :
     Nonempty (BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg) := by
   have h0 := actualSlots_eq_empty_of_stageCentres S (hempty 0)

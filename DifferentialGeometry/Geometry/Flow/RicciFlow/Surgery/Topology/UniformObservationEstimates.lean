@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-theorem exists_uniform_observation_estimate_packet :
+theorem exists_uniform_observation_estimates :
     ∃ εbar : ℝ, 0 < εbar ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
     ∃ (C1 C2 C1s C2s Cs τmin : ℝ) (Ctime Cgrad : ℝ≥0),
@@ -139,7 +139,7 @@ theorem exists_uniform_observation_estimate_packet :
       G.CanonicalBefore ε C1 C2 qcan τmin K.horizon ∧
       G.SpatiallyCanonicalBefore ε C1s C2s qs K.horizon
     have hG : J.IsContinuationSlab (B + 1) (Fin.last J.eventCount) G :=
-      ⟨by linarith, K.final_initial hfinal⟩
+      ⟨by linarith, K.horizon_slab_initial_metric hfinal⟩
     have hpinchedG := hP' (Fin.last J.eventCount) K.horizon G hG
     have hncFinal : J.TerminalNoncollapsedBefore rfl G hG.2 κ ε K.horizon :=
       K.terminalNoncollapsedBefore_finalSlab hfinal hnc

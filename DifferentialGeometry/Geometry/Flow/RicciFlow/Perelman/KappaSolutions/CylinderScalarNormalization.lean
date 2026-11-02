@@ -39,7 +39,7 @@ theorem roundSphereTwo_metricScalarAt (x : SphereTwo) :
     (I := 𝓡 2) sphereMetric x
   rw [hdim] at hb
   obtain ⟨b, hb⟩ := hb
-  rw [metricScalarAt_eq_sum_sum_rm04_of_orthonormal sphereMetric b hb]
+  rw [metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal sphereMetric b hb]
   change (∑ i : Fin 2, ∑ j : Fin 2,
     metricRm04StandardAt (I := 𝓡 2) sphereMetric x (b j) (b i) (b i) (b j)) = 2
   simp_rw [roundMetric_sec_value, hb]

@@ -22,7 +22,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∃ lam : ℝ, 0 < lam ∧ lam ≤ 1 ∧
@@ -72,8 +72,8 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
   have hsqrtz : Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S time z) ≤ 1 / r ^ 2 :=
     Real.sqrt_le_iff.mpr ⟨by positivity, hρ⟩
   have hscalarz : |(X.term i).S.scalar 0 z| ≤ 2 * Q := by
-    have habs := scalar_abs_le_rm (I := I3) ((X.term i).S.base.metric time) z
-    have hdimx : Module.finrank ℝ (TangentSpace I3 z) = 3 := by
+    have habs := scalar_abs_le_rm (I := ThreeSpaceModel) ((X.term i).S.base.metric time) z
+    have hdimx : Module.finrank ℝ (TangentSpace ThreeSpaceModel z) = 3 := by
       change Module.finrank ℝ ThreeSpace = 3
       simp [ThreeSpace]
     rw [hdimx] at habs
@@ -153,14 +153,14 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
 section Restriction
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-private local instance parabolicRestrictionC1 : IsManifold I3 1 M :=
+private local instance parabolicRestrictionC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 open _root_.MeasureTheory in
 theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
-    {S : SolutionOn (I := I3) (M := M) D}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {kappa rho : ℝ} (h : ParabolicallyKappaNoncollapsedBelowScale S kappa rho)
     (U : TopologicalSpace.Opens M) (hU : IsClosed (U : Set M)) [SigmaCompactSpace U] :
     ParabolicallyKappaNoncollapsedBelowScale (solutionOnRestrictOpen S U) kappa rho := by
@@ -180,10 +180,10 @@ theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
   have hnorm : ∀ (s : ℝ) (x : U), FlowMetricBall.rmNormSq (solutionOnRestrictOpen S U) s x =
       FlowMetricBall.rmNormSq S s x.val := by
     intro s x
-    have hsec : metricRm04 (I := I3) (M := U) ((S.base.metric s).restrictOpen U) x =
-        metricRm04 (I := I3) (M := M) (S.base.metric s) x.val := by
+    have hsec : metricRm04 (I := ThreeSpaceModel) (M := U) ((S.base.metric s).restrictOpen U) x =
+        metricRm04 (I := ThreeSpaceModel) (M := M) (S.base.metric s) x.val := by
       ext slots
-      have heq := metricRm04_restrictOpen_eval (I := I3) (S.base.metric s) U x slots
+      have heq := metricRm04_restrictOpen_eval (I := ThreeSpaceModel) (S.base.metric s) U x slots
       simp only [mfderiv_subtype_val_apply] at heq
       exact heq
     change normSq0S ((S.base.metric s).restrictOpen U) x 4
@@ -203,9 +203,9 @@ theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
         simpa only [riemannianEDistOf] using
           Geometry.Riemannian.continuous_riemannianEDist (S.base.metric t) B'.center
       exact (isOpen_lt hd continuous_const).measurableSet
-    change DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I3) (M := U)
+    change DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := ThreeSpaceModel) (M := U)
         ((S.base.metric t).restrictOpen U) B.set =
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I3) (M := M)
+      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := ThreeSpaceModel) (M := M)
         (S.base.metric t) B'.set
     rw [hpre]
     exact Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset

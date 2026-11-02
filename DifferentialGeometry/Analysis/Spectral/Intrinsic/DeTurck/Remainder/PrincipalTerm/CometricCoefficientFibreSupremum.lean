@@ -287,8 +287,8 @@ private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
   have hdec_0 := deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g₀ g₀
   let ρA : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
   have hρA_def : ρA = traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA := rfl
-  let ρAT : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
-  have hρAT_def : ρAT = traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT := rfl
+  let ρAT : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
+  have hρAT_def : ρAT = traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose := rfl
   let A1 : SmoothCcTensor g₀ 4 2 := reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
     (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 Δt traceHessianSlotPerm) ρA
   have hA1_def : A1 = reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2

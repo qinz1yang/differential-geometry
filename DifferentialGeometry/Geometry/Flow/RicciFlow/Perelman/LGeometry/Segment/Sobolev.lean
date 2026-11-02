@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem isFiniteActionLCurve.exists_timeH1_chart_partition
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) (Ω : Set (M × ℝ))
     (gamma : ℝ → M) (hgamma : isFiniteActionLCurve S T Ω (a ^ 2) (b ^ 2) gamma)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :

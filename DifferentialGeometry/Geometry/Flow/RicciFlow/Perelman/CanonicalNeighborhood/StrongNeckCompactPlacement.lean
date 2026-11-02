@@ -28,11 +28,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 variable {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
-  [RiemannianBundle (fun q : M => TangentSpace I3 q)]
-  [IsRiemannianManifold I3 M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
-  {h : SmoothRiemannianMetric I3 M}
+  [IsManifold ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
+  [RiemannianBundle (fun q : M => TangentSpace ThreeSpaceModel q)]
+  [IsRiemannianManifold ThreeSpaceModel M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {h : SmoothRiemannianMetric ThreeSpaceModel M}
   {marks : ℕ → SpatialNeckSphere} {centers : ℕ → M} {eps eta t : ℝ}
 
 theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_family
@@ -41,13 +41,13 @@ theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_fami
     (strong : ∀ i : ℕ, StrongNeckWitness S (marks i) (centers i) t eps)
     (hsphere : ∀ i : ℕ,
       (strong i).embedding '' spatialNeckCentralDomain eps = (spatial i).centralSphere)
-    (hEnorm : IsMetricNorm (I := I3) h)
+    (hEnorm : IsMetricNorm (I := ThreeSpaceModel) h)
     (heta : eta ≤ spatialNeckControlEpsilon) (heps : eps < 1 / 11)
-    (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I3) h)
+    (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := ThreeSpaceModel) h)
     {c : ℝ≥0 → M} (hc : Isometry c)
     (hcores : Pairwise (fun i j : ℕ => Disjoint (spatial i).core (spatial j).core))
     (hescape : Tendsto centers atTop (cocompact M))
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞) (K : Set M) (hK : IsCompact K) :
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (K : Set M) (hK : IsCompact K) :
     ∃ (i : ℕ) (nk : StrongNeck S eps (centers i) t),
       K ⊆ (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide ∧
       nk.map.source = spatialNeckBuffer eps ∧
@@ -55,7 +55,7 @@ theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_fami
       nk.center = marks i ∧
       (∀ z : spatialNeckBuffer eps, nk.map z.val = (strong i).embedding z) ∧
       nk.map '' (univ ×ˢ ({0} : Set ℝ)) = (spatial i).centralSphere := by
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun q : M => TangentSpace I3 q) :=
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun q : M => TangentSpace ThreeSpaceModel q) :=
     hEnorm.isContinuousRiemannianBundle
   obtain ⟨phi, _, _, hexhaust⟩ :=
     KappaSolutions.exists_outward_spatialNeck_exhaustion spatial sides

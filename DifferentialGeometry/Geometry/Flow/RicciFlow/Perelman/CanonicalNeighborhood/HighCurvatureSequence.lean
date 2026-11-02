@@ -22,11 +22,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
 noncomputable def highCurvatureInterval {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) : RealTimeInterval :=
   RealTimeInterval.closed (-(t i * S.scalar (t i) (x i))) 0
@@ -36,7 +36,7 @@ noncomputable def highCurvatureInterval {T : ℝ} (hT : 0 < T)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem highCurvatureInterval_carrier {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
     (highCurvatureInterval hT S x t htpos hpos i).carrier =
@@ -45,7 +45,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem highCurvatureInterval_regular {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
     (highCurvatureInterval hT S x t htpos hpos i).regular =
@@ -54,7 +54,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem highCurvatureInterval_carrier_subset {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (i : ℕ) :
@@ -79,7 +79,7 @@ theorem highCurvatureInterval_carrier_subset {T : ℝ} (hT : 0 < T)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem highCurvatureInterval_regular_subset {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (i : ℕ) :
@@ -103,7 +103,7 @@ theorem highCurvatureInterval_regular_subset {T : ℝ} (hT : 0 < T)
     Set.mem_Ioo] using ⟨hlow, hhigh⟩
 
 noncomputable def highCurvatureFlowSequence {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) : FlowSequence.{u} where
@@ -111,17 +111,17 @@ noncomputable def highCurvatureFlowSequence {T : ℝ} (hT : 0 < T)
   term i :=
     { M := M
       basepoint := x i
-      S := (parabolicSolution (I := I3) (M := M) S (t i)
+      S := (parabolicSolution (I := ThreeSpaceModel) (M := M) S (t i)
         (S.scalar (t i) (x i)) (hpos i) (htmem i)).timeRestrict
           (highCurvatureInterval hT S x t htpos hpos i)
-      isSolution := isSolutionOn_timeRestrict (I := I3) (M := M)
-        (parabolicSolution_isSolutionOn (I := I3) (M := M) S hS (t i)
+      isSolution := isSolutionOn_timeRestrict (I := ThreeSpaceModel) (M := M)
+        (parabolicSolution_isSolutionOn (I := ThreeSpaceModel) (M := M) S hS (t i)
           (S.scalar (t i) (x i)) (hpos i) (htmem i))
         (highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i)
         (highCurvatureInterval_regular_subset hT S x t htpos hpos htmem i) }
 
 @[simp] theorem highCurvatureFlowSequence_interval {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
@@ -130,7 +130,7 @@ noncomputable def highCurvatureFlowSequence {T : ℝ} (hT : 0 < T)
   rfl
 
 @[simp] theorem highCurvatureFlowSequence_basepoint {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
@@ -139,12 +139,12 @@ noncomputable def highCurvatureFlowSequence {T : ℝ} (hT : 0 < T)
   rfl
 
 @[simp] theorem highCurvatureFlowSequence_metric {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
     ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S.base.metric =
-      rescaledMetric (I := I3) S (t i) (S.scalar (t i) (x i)) (hpos i) :=
+      rescaledMetric (I := ThreeSpaceModel) S (t i) (S.scalar (t i) (x i)) (hpos i) :=
   rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

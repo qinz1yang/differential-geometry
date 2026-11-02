@@ -26,7 +26,7 @@ theorem prefixKappaMinimum_antitone (κ : ℕ → ℝ) : Antitone (prefixKappaMi
   intro n
   exact min_le_left _ _
 
-theorem A07_antitone_positive_envelope (κ : ℕ → ℝ) (hκ : ∀ n, 0 < κ n) :
+theorem _root_.DifferentialGeometry.Analysis.Calculus.exists_antitone_positive_envelope (κ : ℕ → ℝ) (hκ : ∀ n, 0 < κ n) :
     ∃ κ' : ℝ → ℝ, (∀ t, 0 ≤ t → 0 < κ' t) ∧ AntitoneOn κ' (Ici 0) ∧
       ∀ n : ℕ, κ' n ≤ κ n := by
   refine ⟨fun t => prefixKappaMinimum κ (Nat.ceil t), ?_, ?_, ?_⟩

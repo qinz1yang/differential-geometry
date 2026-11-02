@@ -45,7 +45,7 @@ private theorem scalar_eq_of_eventPrefix_P6R8BH (K : RetainedCoreHistory.{u}) (j
   rw [hττ]
   exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
-theorem false_of_selection_eventSlab_lateHI_prefix_cond_dec {η₁ : ℝ}
+theorem false_of_selection_event_slab_late_hamilton_ivey_prefix_conditional_decoupled {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -228,7 +228,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_cond_dec {η₁ : ℝ}
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI_cond
+  obtain ⟨ψ, hψ, hall⟩ := exists_subsequence_traced_extension_late_hamilton_ivey
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI
@@ -274,7 +274,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_cond_dec {η₁ : ℝ}
     (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m))
     ⟨ψ', hψ', hev⟩
 
-theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec {η₁ : ℝ}
+theorem false_of_selection_event_slab_late_hamilton_ivey_closed_conditional_kappa_only_decoupled {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -473,12 +473,12 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec {η₁ : �
       exact div_le_div_of_nonneg_right (div_le_self hL0 (by norm_num)) (Real.sqrt_nonneg _))
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2'
+  have hUVC := ObservedHistory.local_canonical_scalar_control_of_selection_with_variable_threshold (Ctime' := Ctime') (Cg := Cg) hC2'
     (fun n => (K n).toHistory) Tn
     aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR
     (fun Rad B σ₁ σ₂ h12 h2 φ hφ Dw Dd _ _ hDw hDd _ _ _ =>
       (hclosG Rad B σ₁ σ₂ h12 h2 Dw Dd hDw hDd).filter_mono hφ.tendsto_atTop)
-  have hbcadC := ObservedHistory.hbcadC_lateHI_of_slice_data hεcone hκ hphi
+  have hbcadC := ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_uniform_slice_data hεcone hκ hphi
     (le_trans (by norm_num : (1 : ℝ) ≤ 2) hCg) htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK
     (fun n => (K n).toHistory) rfl σ y R hσ hRpos
@@ -556,7 +556,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec {η₁ : �
       (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) :=
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => hslab' n i (Fin.castSucc_lt_last i))
-  have hHI' := fun n => (K n).hHI_prefixAt (j n).castSucc (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (j n).castSucc (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (j n).castSucc (recordsK n) (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (j n).castSucc).eventCount),
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
@@ -590,14 +590,14 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec {η₁ : �
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hcan hqcan hpar
     hθcap hpinch hslab hjt htj hderG hqR' hnot' hT₀' hRt (Cq := Cg) (fun n => Cg * R n) hq2 hqC hW
     hgrad hnc hρ
-  obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI
+  obtain ⟨r₀, hr₀, hctrl⟩ := exists_parabolic_curvature_control_late_hamilton_ivey
     (records := fun n => (K n).prefixLateRecords (j n).castSucc (recordsK n)) hphi hjt htj
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) hHI' hcan hδF' hqcan hpar
     hscale hbirthA' hθcap hpinch hslab hderG hqR' hnot' hT₀' hRt hanchor0 (fun n => (K
     n).toHistory) rfl σ
     y R hσ hyG hRn
   have hctrl' := hctrl r₀ hr₀ le_rfl
-  exact false_of_selection_eventSlab_lateHI_prefix_cond_dec hη hε hεW hεX hεN hC1
+  exact false_of_selection_event_slab_late_hamilton_ivey_prefix_conditional_decoupled hη hε hεW hεX hεN hC1
     hC2 hCt hphi hjt htj
     (records := fun n => (K n).prefixLateRecords (j n).castSucc (recordsK n))
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) hHI' hcan hδF' hqcan hpar
@@ -608,7 +608,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec {η₁ : �
     (qd := fun n => Cg * R n)
     (fun _ => le_rfl) (fun _ => le_rfl) hwitC hderivKC hbcadC hsel
 
-theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_dec {η₁ : ℝ}
+theorem false_of_selected_event_interior_late_hamilton_ivey_conditional_kappa_only_no_cap_window_decoupled {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -809,7 +809,7 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_dec {η₁ : 
       ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) := fun n => by
     rw [← hRn n]
     exact max_lt (hRlt n) (hQR n)
-  exact false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec hη hε hεW hεX hεN
+  exact false_of_selection_event_slab_late_hamilton_ivey_closed_conditional_kappa_only_decoupled hη hε hεW hεX hεN
     hεcone hC1 hC2 hCt hC2' hphi (K := K) (t := fun n => (σ n : ℝ)) hjt htj
     (recordsK := recordsK)
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hqR

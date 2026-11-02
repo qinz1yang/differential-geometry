@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
 
 set_option autoImplicit false

@@ -22,11 +22,11 @@ noncomputable def chartODE (P : E → E →L[ℝ] E →L[ℝ] ℝ)
         (((ContinuousLinearMap.compL ℝ E E (E →L[ℝ] ℝ)).flip q.2.2).comp
           ((koszul (fderiv ℝ P q.2.1)).comp q.2.2)))))
 
-theorem chartODE_O52_apply_fst (P : E → E →L[ℝ] E →L[ℝ] ℝ)
+theorem chartODE_apply_fst (P : E → E →L[ℝ] E →L[ℝ] ℝ)
     (q : ((E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) × (E × (E →L[ℝ] E))) (a : E) :
     (chartODE P q a).1 = q.2.2 a := rfl
 
-theorem chartODE_O52_apply_snd (P : E → E →L[ℝ] E →L[ℝ] ℝ)
+theorem chartODE_apply_snd (P : E → E →L[ℝ] E →L[ℝ] ℝ)
     (q : ((E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) × (E × (E →L[ℝ] E))) (a b : E) :
     (chartODE P q a).2 b = q.2.2 (q.1.1.inverse ((1 / 2 : ℝ) • (koszul q.1.2 a b -
       (koszul (fderiv ℝ P q.2.1) (q.2.2 a) (q.2.2 b)).comp q.2.2))) := by
@@ -100,7 +100,7 @@ theorem fderiv_chartPair_eq [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
   ext a : 1
   refine Prod.ext rfl ?_
   ext b : 1
-  rw [chartODE_O52_apply_snd]
+  rw [chartODE_apply_snd]
   exact secondDeriv_eq hP hΨ2 hsym hA a b
 
 end DifferentialGeometry.RicciFlow.LongTime

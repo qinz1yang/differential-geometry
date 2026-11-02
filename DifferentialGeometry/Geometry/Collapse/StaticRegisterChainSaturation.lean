@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCircleTrivAtOCL
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCoverAtOCL
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeSetEqOCL
+import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
+import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
+import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
 
 set_option autoImplicit false
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -27,14 +27,14 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
 
-theorem goodCut_M₃_saturated (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
+theorem goodCut_M₃_saturated (A : SmoothStageBases S) (hNb : T.Nb = maxNb)
     (hcw : T.cw = maxCw) :
     (S.goodCut B hT hεr).M₃ =
-      S.chain.toGaf02ChainE.cutQ 0 ⁻¹' (S.goodCut B hT hεr).C₁ := by
+      S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' (S.goodCut B hT hεr).C₁ := by
   have hE := R.edpE_numerics hT hNb hcw
   have hg7 := R.numerics hT
   have hfacts := (S.goodCut_facts B hT hεr).2.2.2
@@ -45,7 +45,7 @@ theorem goodCut_M₃_saturated (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
   · rintro ⟨x', hx', hxx'⟩
     have hx'X : x' ∈ S.chain.circleDomain :=
       S.chain.mem_circleDomain_of_projection_mem_base_and_circleRatio (hfacts hx').1 (hfacts hx').2
-    exact S.chain.cutM3_saturated A hg7.1 hg7.2 hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1
+    exact S.chain.cutRemainder_saturated A hg7.1 hg7.2 hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1
       hE.2.2.2.2.1 hE.2.2.2.2.2.1 hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.2
       (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃
       (S.goodCut B hT hεr).D₃_eq (S.goodCut B hT hεr).K₃_req
@@ -68,7 +68,7 @@ theorem cut_M₃_eq_circleRegion (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
       ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
     rfl
   have hR : (S.closedStagesAt B hT hεr A zero).cut.circleRegion =
-      M.ψ '' (S.chain.toGaf02ChainE.cutQ 0 ⁻¹' (S.goodCut B hT hεr).C₁) := by
+      M.ψ '' (S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' (S.goodCut B hT hεr).C₁) := by
     change {x | ∃ hx : x ∈ (S.closedStagesAt B hT hεr A zero).A.circle.parent,
       (S.closedStagesAt B hT hεr A zero).A.circle.proj ⟨x, hx⟩ ∈
         (S.closedStagesAt B hT hεr A zero).cut.C₁} = _
@@ -79,14 +79,14 @@ theorem cut_M₃_eq_circleRegion (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
     (S.goodCut_M₃_saturated B hT hεr A hNb hcw)).trans hR.symm)
 
 def circleCutFactsAt2 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
-    CircleCutFacts74 (S.closedStagesAt B hT hεr A zero).A
+    (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr)) :
+    CircleCutFacts (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut :=
   S.circleCutFactsOfSaturation B hT hεr A zero Htail
     (S.cut_M₃_eq_circleRegion B hT hεr A zero hNb hcw)
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

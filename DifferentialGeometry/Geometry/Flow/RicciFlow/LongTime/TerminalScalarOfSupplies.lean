@@ -26,7 +26,7 @@ private theorem radius_div_le_of_four_mul_le_P6BT {r L s : ℝ}
     2 * r * (2 * s) = (4 * r) * s := by ring
     _ ≤ L * s := mul_le_mul_of_nonneg_right h hs.le
 
-theorem hlocBCD_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cd : ℝ} {Cder Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)

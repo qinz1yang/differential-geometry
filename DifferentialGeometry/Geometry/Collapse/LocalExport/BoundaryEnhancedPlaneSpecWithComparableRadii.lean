@@ -39,14 +39,14 @@ section Spec
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {st : Fin 3} {E : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] {eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E}
-  {row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ}
+  {row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ}
 
 structure BoundaryEnhancedPlaneSpecWithComparableRadii (R : BoundaryStageReferences Φ st E eta row)
     (Γ sg eg : ℝ) : Prop where
-  prune_slot : ∀ a v (i : Fin S.packet.cusp.count),
+  prune_slot : ∀ a v (i : Fin S.boundaryCollar.cusp.count),
     R.planes.prune a v (Sum.inr i) = v (Sum.inr i)
   cloud_subset : Φ.stageCore st ⊆ Φ.stageEnlargement st
-  radius_mcb : ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
+  radius_mcb : ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
       W.pieceInterior ⊤,
     (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
     ∀ L' : ℝ, 0 ≤ L' → L' * sg ≤ 1 / 5 →
@@ -59,13 +59,13 @@ structure BoundaryEnhancedPlaneSpecWithComparableRadii (R : BoundaryStageReferen
     Φ.stageProj st (S.boundaryOriginalMap q₂.val) = x → S.rho q₁ ≤ 5 / 3 * S.rho q₂
   dimension : ∀ x ∈ Φ.stageCloud st,
     Module.finrank ℝ (R.planes.plane x) = gafStageDim st ∧ R.planes.plane x ≤ Φ.stageQ st
-  cloudy : ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
+  cloudy : ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
       W.pieceInterior ⊤,
     (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
     ∀ x ∈ Φ.stageCloud st,
       hausdorffEDist (Φ.stageCloudEnlarged st ∩ ball x (sg * S.rho (sel x) / Γ))
         ((AffineSubspace.mk' x (R.planes.plane x) :
-            Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) ∩
+            Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) ∩
           ball x (sg * S.rho (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * S.rho (sel x)))
   normal : ∀ x ∈ Φ.stageCloud st, ∀ q : W.pieceInterior ⊤,
     Φ.stageProj st (S.boundaryOriginalMap q.val) = x →
@@ -77,14 +77,14 @@ structure BoundaryEnhancedPlaneSpecWithComparableRadii (R : BoundaryStageReferen
     Φ.stageProj st (S.boundaryOriginalMap q.val) = x →
     ∀ m : S.MarkerIdx, S.rho (S.markerCentre m) < S.rho q / 5 →
       R.planes.plane x ≤ LinearMap.ker ((S.markerCLM m :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ))
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ))
   scale_zero : st = 0 → ∀ x ∈ Φ.stageCloud st,
     R.planes.plane x ≤ LinearMap.ker ((S.scaleCLM :
-        BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ))
+        BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ))
   small_block : ∀ x (hx : x ∈ Φ.stageCloud st) (m : S.MarkerIdx),
     S.rho (S.markerCentre m) ≤ smallBlockFactor st * S.rho (R.planes.ref ⟨x, hx⟩) →
       R.planes.plane x ≤ LinearMap.ker ((S.markerBlockCLM m :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)))
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)))
   full_marker : ∀ εc σ : ℝ, 0 < εc → 0 ≤ σ → σ ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
     (m : S.MarkerIdx), S.markerStage m = st → ∀ p ∈ S.markerCore7 m,
     ∀ y ∈ Φ.stageCloud st,
@@ -95,7 +95,7 @@ structure BoundaryEnhancedPlaneSpecWithComparableRadii (R : BoundaryStageReferen
             (Φ.stageProj st (S.boundaryOriginalMap p.val)))).Nonempty →
       S.markerCLM m y = S.rho (S.markerCentre m) ∧
         R.planes.plane y ≤ LinearMap.ker ((S.markerCLM m :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ))
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ))
   zero_block : ∀ εc σ : ℝ, 0 < εc → σ ≤ εc / 10000 → ∀ (x₀ : W.pieceInterior ⊤)
     (k : S.ZeroIdx) (p : W.pieceInterior ⊤),
     Φ.stageProj st (S.boundaryOriginalMap p.val) ∈ Φ.stageCloud st →
@@ -108,7 +108,7 @@ structure BoundaryEnhancedPlaneSpecWithComparableRadii (R : BoundaryStageReferen
             (Φ.stageProj st (S.boundaryOriginalMap p.val)))).Nonempty →
       S.zeroBlockCLM k y = 0 ∧
         R.planes.plane y ≤ LinearMap.ker ((S.zeroBlockCLM k :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)))
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)))
 
 namespace BoundaryEnhancedPlaneSpecWithComparableRadii
 
@@ -125,9 +125,9 @@ theorem prune_comp_model_eq (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R
       ⇑(augmentedPrune (augIntProjCLM.comp ((R.planes.prune a).comp
           augIntInclCLM))) ∘
         augmentedModel (augIntProjCLM ∘ R.planes.model a) (S.boundaryList st a)
-          (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a)) :=
-  (congrArg (fun f : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ]
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) => ⇑f ∘ R.planes.model a)
+          (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a)) :=
+  (congrArg (fun f : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ]
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) => ⇑f ∘ R.planes.model a)
       (hR.prune_eq_augmented a)).trans
     (congrArg (fun m => ⇑(augmentedPrune (augIntProjCLM.comp
       ((R.planes.prune a).comp augIntInclCLM))) ∘ m) (R.model_eq_augmented ha))
@@ -142,14 +142,14 @@ theorem plane_eq_augmented (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R 
         augIntInclCLM)) ∘ (augIntProjCLM ∘ R.planes.model (R.planes.ref ⟨x, hx⟩)))
         (eta (R.planes.ref ⟨x, hx⟩) (R.planes.pre ⟨x, hx⟩)))
       (augmentedBlockDeriv (S.boundaryList st (R.planes.ref ⟨x, hx⟩)) fun i =>
-        fderiv ℝ (bmBlocks (fun i => S.packet.height i (R.planes.ref ⟨x, hx⟩))
+        fderiv ℝ (bmBlocks (fun i => S.boundaryCollar.height i (R.planes.ref ⟨x, hx⟩))
           (S.rho (R.planes.ref ⟨x, hx⟩)) (row (R.planes.ref ⟨x, hx⟩))
           (eta (R.planes.ref ⟨x, hx⟩) (R.planes.ref ⟨x, hx⟩)) i)
           (eta (R.planes.ref ⟨x, hx⟩) (R.planes.pre ⟨x, hx⟩))) :
-        E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) := by
+        E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) := by
   have ha := R.ref_mem ⟨x, hx⟩
   have hF := fderiv_augmented_pruned (J := S.boundaryList st (R.planes.ref ⟨x, hx⟩))
-    (Φb := bmBlocks (fun i => S.packet.height i (R.planes.ref ⟨x, hx⟩))
+    (Φb := bmBlocks (fun i => S.boundaryCollar.height i (R.planes.ref ⟨x, hx⟩))
       (S.rho (R.planes.ref ⟨x, hx⟩)) (row (R.planes.ref ⟨x, hx⟩))
       (eta (R.planes.ref ⟨x, hx⟩) (R.planes.ref ⟨x, hx⟩)))
     _ hd fun i _ => differentiableAt_bmBlocks _ (S.rho_pos _).ne' _ _ _ i
@@ -157,8 +157,8 @@ theorem plane_eq_augmented (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R 
   have hc := R.coord_eq _ ha
   rw [R.planes.plane_of_mem hx]
   simp only [hK, hc]
-  exact congrArg (fun T : E →L[ℝ] BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) =>
-    LinearMap.range (T : E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) hF
+  exact congrArg (fun T : E →L[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) =>
+    LinearMap.range (T : E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) hF
 
 theorem input (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (x₀ : W.pieceInterior ⊤) (m : S.MarkerIdx)
@@ -172,18 +172,18 @@ theorem input (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) {ε
           R.planes.radius x₀ σ (fun q : W.pieceInterior ⊤ => S.rho q)
             (Φ.stageProj st (S.boundaryOriginalMap p.val)))).Nonempty →
       (LinearMap.ker ((S.markerCLM m :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)))ᗮ.starProjection
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)))ᗮ.starProjection
           y =
         (LinearMap.ker ((S.markerCLM m :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)))ᗮ.starProjection
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)))ᗮ.starProjection
           (Φ.stageProj st (S.boundaryOriginalMap p.val)) ∧
       R.planes.plane y ≤ (LinearMap.ker ((S.markerCLM m :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)))ᗮᗮ := by
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)))ᗮᗮ := by
   intro y hy hmeet
   obtain ⟨z, hz1, hz2⟩ := hmeet
   have hF := hR.full_marker εc σ hε hσ hσε x₀ m hm p hp y hy ⟨z, hz1, hz2⟩
   have hv2 := hF.1.trans hvx.symm
-  exact markerLine_input (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+  exact markerLine_input (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     _ _ hv2 hF.2
 
 theorem zeroBlock_starProjection_eq_zero_and_plane_le_orthogonal_orthogonal (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) {εc σ : ℝ} (hε : 0 < εc)
@@ -197,13 +197,13 @@ theorem zeroBlock_starProjection_eq_zero_and_plane_le_orthogonal_orthogonal (hR 
           R.planes.radius x₀ σ (fun q : W.pieceInterior ⊤ => S.rho q)
             (Φ.stageProj st (S.boundaryOriginalMap p.val)))).Nonempty →
       (LinearMap.ker ((S.zeroBlockCLM k :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))))ᗮ.starProjection y = 0 ∧
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))))ᗮ.starProjection y = 0 ∧
       R.planes.plane y ≤ (LinearMap.ker ((S.zeroBlockCLM k :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))))ᗮᗮ := by
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))))ᗮᗮ := by
   intro y hy hmeet
   obtain ⟨z, hz1, hz2⟩ := hmeet
   have hZ := hR.zero_block εc σ hε hσε x₀ k p hx hρp y hy ⟨z, hz1, hz2⟩
-  exact zeroBlock_input (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+  exact zeroBlock_input (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     _ _ hZ.1 hZ.2
 
 end BoundaryEnhancedPlaneSpecWithComparableRadii
@@ -236,11 +236,11 @@ private theorem augmentedModel_apply_inr_of_notMem_BAUGCv3 {ι κ F : Type*}
 
 theorem exists_boundaryEnhancedPlaneSpec (st : Fin 3) {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-    (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) (Γ sg eg : ℝ) :
+    (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ) (Γ sg eg : ℝ) :
     ∃ (Φ : BoundaryInteriorSlots S) (R : BoundaryStageReferences Φ st E eta row),
       BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg ∧ ∀ a, R.planes.model a =
         augmentedModel 0 (S.boundaryList st a)
-          (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a)) := by
+          (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a)) := by
   let Φ₀ : BoundaryInteriorSlots S :=
     { stageTags := fun _ => {S.scaleTag}
       stageCore := fun _ => ∅
@@ -257,7 +257,7 @@ theorem exists_boundaryEnhancedPlaneSpec (st : Fin 3) {E : Type} [NormedAddCommG
           pre := fun x => (hE x.1 x.2).elim
           ref := fun x => (hE x.1 x.2).elim
           model := fun a => augmentedModel 0 (S.boundaryList st a)
-            (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a))
+            (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a))
           prune := fun _ => ContinuousLinearMap.id ℝ _
           coord := eta }
       ref_mem := fun x => (hE x.1 x.2).elim
@@ -267,14 +267,14 @@ theorem exists_boundaryEnhancedPlaneSpec (st : Fin 3) {E : Type} [NormedAddCommG
       model_listed := fun a _ i hi z =>
         augmentedModel_apply_inr_of_mem_BAUGCv3 (ι := S.IntTag) 0
           (S.boundaryList st a)
-          (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a)) z i hi
+          (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a)) z i hi
       model_unlisted := fun a _ i hi z =>
         augmentedModel_apply_inr_of_notMem_BAUGCv3 (ι := S.IntTag) 0
           (S.boundaryList st a)
-          (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a)) z i hi
+          (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a)) z i hi
       prune_boundary := fun _ _ _ => rfl }
   refine ⟨R₀, ?_, fun _ => rfl⟩
-  have hprune_slot : ∀ a v (i : Fin S.packet.cusp.count),
+  have hprune_slot : ∀ a v (i : Fin S.boundaryCollar.cusp.count),
       R₀.planes.prune a v (Sum.inr i) = v (Sum.inr i) := fun _ _ _ => rfl
   clear_value R₀
   exact

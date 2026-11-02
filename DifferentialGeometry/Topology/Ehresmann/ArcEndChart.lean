@@ -1,7 +1,7 @@
 import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Topology.Manifold.LocalExtrema
 import DifferentialGeometry.Topology.Order.LocalExtrema
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import DifferentialGeometry.Geometry.Measure.Area.PiecewiseAreaAREA
+import DifferentialGeometry.Geometry.Measure.Area.LocalBilipschitzArea
 
 set_option autoImplicit false
 noncomputable section

@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Fibration
 variable {M E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
 
-theorem finite_packet_original_image_coverage (F : M → H) (η : M → E) (D : Set M)
+theorem hausdorffDist_image_graph_le (F : M → H) (η : M → E) (D : Set M)
     (Φ : E → H) (P : H →L[ℝ] E) (hP : ∀ z, ‖P z‖ ≤ ‖z‖) (hgraph : ∀ u, P (Φ u) = u)
     (p : M) (hp : p ∈ D) {σ Γ r B e : ℝ} (hσ : 0 < σ) (hΓ : 0 < Γ)
     (hB : 0 ≤ B) (he : 0 ≤ e) (hrlow : σ / 2 ≤ r) (hrhigh : r ≤ 2 * σ)
@@ -44,7 +44,7 @@ end DifferentialGeometry.Geometry.Fibration
 
 namespace DifferentialGeometry.Geometry.Fibration
 
-theorem finite_packet_image_radius {P X ι : Type*} [PseudoMetricSpace P] [PseudoMetricSpace X]
+theorem exists_controlled_marker_radius {P X ι : Type*} [PseudoMetricSpace P] [PseudoMetricSpace X]
     (f : P → X) (ρ : P → ℝ) {Λ : NNReal} (hρ : LipschitzWith Λ ρ)
     (hpos : ∀ p, 0 < ρ p) (marker : ι → X → ℝ) (R : ι → ℝ) (c : ι → P) (C : ι → ℝ)
     (hR : ∀ j, R j = ρ (c j)) (hsmall : ∀ j, Λ * C j ≤ 1 / 4)

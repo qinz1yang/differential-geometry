@@ -650,7 +650,7 @@ theorem exists_parabolicallyRmControlledBall_or_capWindowPoint {p : CutoffParame
     (hslabs : H.EventSlabsDerivative Ctime qcan (H.toHistory.activeStage t))
     (hcurrent : (H.toHistory.event i).incoming.DerivativeBoundBefore Ctime qcan t)
     (hgrad : ∀ w, qcan < (H.toHistory.event i).incoming.flow.scalar t w →
-      ∀ v : TangentSpace I3 w,
+      ∀ v : TangentSpace ThreeSpaceModel w,
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.toHistory.event i).incoming.flow
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *

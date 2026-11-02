@@ -212,7 +212,7 @@ theorem H_envelope :
         1000 * δ ^ 2 < w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2 →
         ∀ p q : W.Carrier, firstVolumeScale g p w - Λ / 2 * (riemannianEDistOf g p q).toReal ≤
           firstVolumeScale g q (w / (2 * (1 + 2 / Λ) ^ 3)) := by
-  obtain ⟨δG, hδG, hG⟩ := G_consumer_clauses.{u}
+  obtain ⟨δG, hδG, hG⟩ := boundary_curvature_and_volume_bounds.{u}
   refine ⟨min δG (1 / 1000), lt_min hδG (by norm_num), ?_⟩
   intro W _ g K δ hK hδ0 hδ B hcoll Λ w n hΛ hw hwc hn hnS hnw hδn hδa p q
   obtain ⟨hnear, hfar⟩ := hG W g K δ hK hδ0 (hδ.trans (min_le_left _ _)) B

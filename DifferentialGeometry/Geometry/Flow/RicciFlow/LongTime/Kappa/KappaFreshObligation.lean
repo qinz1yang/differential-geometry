@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841E2EFresh
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingTowerFresh
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -59,7 +59,7 @@ theorem freshActivation_of_seedWin {nr : ℝ → ℝ} {c : ℕ → ℝ}
     exact hn
 
 theorem seedWin_of_freshActivation_native {H : ℕ → ObservedHistory.{u}}
-    (N : Pre841NativeData H) {rad : ℕ → ℝ}
+    (N : CanonicalCurvatureHypotheses H) {rad : ℕ → ℝ}
     (hband : ∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
       N.params.neckRadius w = rad (k + 1))
     (t : ∀ n, Icc (0 : ℝ) (H n).horizon) {r R : ℕ → ℝ}
@@ -136,10 +136,10 @@ theorem canonicalLateCore_of_regimes {P : OrientedThreeStage.{u}} {g : P.Metric}
       exact absurd hlt (not_lt.mpr hgt.le)
     · exact h3 n t p r hT3 ht hlt ⟨k, hk1, hk2, hk3 ▸ hgt⟩ hs hv y hy hK3
 
-theorem exists_pre841Data_of_retention_freshActivation (P : OrientedThreeStage.{u})
+theorem exists_kappaNoncollapsing_of_retention_freshActivation (P : OrientedThreeStage.{u})
     (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
+      (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       (∀ (k : ℕ) (w : ℝ), (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) →
         N.params.neckRadius w = rad (k + 1)) ∧
@@ -189,7 +189,7 @@ theorem exists_pre841Data_of_retention_freshActivation (P : OrientedThreeStage.{
             ENNReal.ofReal (A * r n)) →
       (∀ n, R n ≤ (N.params.neckRadius (t n) ^ 2)⁻¹) →
       FreshActivation N.params.neckRadius (fun n => (t n : ℝ)) r →
-      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) :=
-  exists_pre841Data_of_retention_fresh P g
+      Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) :=
+  exists_kappaNoncollapsing_of_retention_fresh P g
 
 end DifferentialGeometry.RicciFlow.LongTime

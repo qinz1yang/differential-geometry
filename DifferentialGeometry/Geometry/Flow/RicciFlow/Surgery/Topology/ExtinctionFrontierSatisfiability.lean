@@ -239,7 +239,7 @@ def extinctionHistory {P Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
     fin_cases i
     rfl
   finalSlab := fun h => absurd h (lt_irrefl s)
-  final_initial := fun h => absurd h (lt_irrefl s)
+  horizon_slab_initial_metric := fun h => absurd h (lt_irrefl s)
 
 theorem extinctionHistory_stage_last {P Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
     (E : RetainedCoreEvent P Q 0 s) :

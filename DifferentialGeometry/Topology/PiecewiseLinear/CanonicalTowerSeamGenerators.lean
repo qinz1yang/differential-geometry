@@ -16,7 +16,7 @@ variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → 
 
 theorem IsCanonicalTower.traceCircles_generators_of_nullTraceCount_eq_zero
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ) {L : Set E3}
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ) {L : Set E3}
     (hfin : (traceCircles L (T'' (2 * i))).Finite)
     (hseams : traceCircles L (T'' (2 * i)) ⊆ evenTorusSeams T'' i)
     (hzero : nullTraceCount L (T'' (2 * i)) = 0) :

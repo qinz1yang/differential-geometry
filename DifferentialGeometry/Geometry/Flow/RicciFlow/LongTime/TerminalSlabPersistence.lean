@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSurvivalClosure
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedBallSurvivalDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarControl
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
@@ -90,7 +90,7 @@ theorem seed_closure_of_survival (H : ObservedHistory.{u})
   rw [edist_stage_heq H hact τ _ _ _ x hs hpt] at h
   exact h
 
-theorem ObservedHistory.hclosGF_of_depthExt (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_control_and_depth_extendable (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)

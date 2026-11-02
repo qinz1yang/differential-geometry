@@ -95,10 +95,10 @@ private instance roundSphereFourFact :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private theorem curvatureFormat_eq_vec4 {x : M} (v w : TangentSpace I3 x) :
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
+private theorem curvatureFormat_eq_vec4 {x : M} (v w : TangentSpace ThreeSpaceModel x) :
     (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
   funext i
   fin_cases i <;> simp [vec4]
@@ -113,16 +113,16 @@ theorem secLower_roundMetricSphereThree :
     roundMetric_sec_value (E := EuclideanSpace ℝ (Fin 4)) (n := 3) x v w]
   exact le_of_eq (by ring)
 
-def hasPositiveSecLowerBound (g : SmoothRiemannianMetric I3 M) (U : Set M) : Prop :=
+def hasPositiveSecLowerBound (g : SmoothRiemannianMetric ThreeSpaceModel M) (U : Set M) : Prop :=
   ∃ c : ℝ, 0 < c ∧ SecLower g c U
 
 omit [SigmaCompactSpace M] in
 theorem hasPositiveSecLowerBound_iff_le_leastCurvatureOperatorEigenvalueAt
-    (g : SmoothRiemannianMetric I3 M)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hdim : Module.finrank ℝ ThreeSpace = 3) (U : Set M) :
     hasPositiveSecLowerBound g U ↔ ∃ c : ℝ, 0 < c ∧ ∀ x ∈ U, c ≤
-      leastCurvatureOperatorEigenvalueAt (I := I3) g x
-        (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g x) := by
+      leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel) g x
+        (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) := by
   constructor
   · rintro ⟨c, hc, h⟩
     exact ⟨c, hc, fun x hx =>
@@ -136,7 +136,7 @@ theorem hasPositiveSecLowerBound_roundMetricSphereThree :
   ⟨1, one_pos, secLower_roundMetricSphereThree⟩
 
 noncomputable def positiveComponentOfDiffeomorphSphereThree
-    (e : Diffeomorph (𝓡 3) I3 (Sphere 3) M ∞) :
+    (e : Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞) :
     PositiveComponent (M := M) Set.univ :=
   PositiveComponent.sphere e.toPartialDiffeomorph rfl rfl
 
@@ -150,15 +150,15 @@ noncomputable def realProjectiveThreePresentation :
     local_diffeo := fun a => (D.mfderivToContinuousLinearEquiv (by simp) a).bijective }
 
 noncomputable def positiveComponentOfDiffeomorphProjective
-    (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold I3 ∞ Z]
+    (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold ThreeSpaceModel ∞ Z]
     [T2Space Z] [CompactSpace Z] (P : ProjectivePresentation Z)
-    (e : Diffeomorph I3 I3 Z M ∞) :
+    (e : Diffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞) :
     PositiveComponent (M := M) Set.univ :=
   PositiveComponent.projective Z P e.toPartialDiffeomorph rfl rfl
 
 noncomputable def positiveComponentOfRoundSphereQuotient
     (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) [Subsingleton D.Γ]
-    (e : Diffeomorph (𝓡 3) I3 D.Q M ∞) :
+    (e : Diffeomorph (𝓡 3) ThreeSpaceModel D.Q M ∞) :
     PositiveComponent (M := M) Set.univ :=
   PositiveComponent.sphere
     ((D.sphereDiffeomorphOfSubsingletonDeckGroup).trans e).toPartialDiffeomorph rfl rfl
@@ -171,21 +171,21 @@ theorem nonempty_positiveComponent_sphereThree :
 theorem nonempty_positiveComponent_realProjectiveThree :
     Nonempty (PositiveComponent (M := RealProjectiveThreeSpace) Set.univ) :=
   ⟨positiveComponentOfDiffeomorphProjective RealProjectiveThreeSpace
-    realProjectiveThreePresentation (Diffeomorph.refl I3 RealProjectiveThreeSpace ∞)⟩
+    realProjectiveThreePresentation (Diffeomorph.refl ThreeSpaceModel RealProjectiveThreeSpace ∞)⟩
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem exists_diffeomorph_sphereThree_of_sphericalSpaceFormQuotientModel
-    (P : SphericalSpaceFormQuotientModel I3 M) [Subsingleton P.quotient.Γ] :
-    Nonempty (Diffeomorph (𝓡 3) I3 (Sphere 3) M ∞) :=
+    (P : SphericalSpaceFormQuotientModel ThreeSpaceModel M) [Subsingleton P.quotient.Γ] :
+    Nonempty (Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞) :=
   ⟨(P.quotient.sphereDiffeomorphOfSubsingletonDeckGroup).trans P.equiv.symm⟩
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem nonempty_positiveComponent_of_sphericalSpaceFormQuotientModel
-    (P : SphericalSpaceFormQuotientModel I3 M) [Subsingleton P.quotient.Γ] :
+    (P : SphericalSpaceFormQuotientModel ThreeSpaceModel M) [Subsingleton P.quotient.Γ] :
     Nonempty (PositiveComponent (M := M) Set.univ) :=
   ⟨positiveComponentOfRoundSphereQuotient P.quotient P.equiv.symm⟩
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem nonempty_positiveComponent_of_univ_eq {U : Set M} (h : Set.univ = U)
     (hP : Nonempty (PositiveComponent (M := M) Set.univ)) :
     Nonempty (PositiveComponent (M := M) U) :=
@@ -193,15 +193,15 @@ theorem nonempty_positiveComponent_of_univ_eq {U : Set M} (h : Set.univ = U)
 
 omit [SigmaCompactSpace M] in
 theorem nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     {eps C c : ℝ} {x : M} {t : ℝ}
     (hwhole : Set.univ = connectedComponent x)
-    (e : Diffeomorph (𝓡 3) I3 (Sphere 3) M ∞)
+    (e : Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞)
     (hQ : 0 < S.scalar t x) (hc : C⁻¹ ≤ c)
-    (h : ∀ y ∈ Set.univ, c ≤ leastCurvatureOperatorEigenvalueAt (I := I3)
-      (scaleMetric (I := I3) (S.scalar t x) hQ (S.base.metric t)) y
-      (metricAlgebraicCurvatureTensorAt (I := I3) (M := M)
-        (scaleMetric (I := I3) (S.scalar t x) hQ (S.base.metric t)) y)) :
+    (h : ∀ y ∈ Set.univ, c ≤ leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel)
+      (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) y
+      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M)
+        (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) y)) :
     Nonempty (CanonicalAlternative S eps C x t Set.univ) :=
   canonicalAlternative_positive_of_scaleInvariant_lower_bound S hwhole
     (positiveComponentOfDiffeomorphSphereThree e) hQ hc h
@@ -224,7 +224,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {Z M : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
-def ProjectivePresentation.map (pr : ProjectivePresentation Z) (e : Z ≃ₘ⟮I3, I3⟯ M) :
+def ProjectivePresentation.map (pr : ProjectivePresentation Z) (e : Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M) :
     ProjectivePresentation M where
   quotient := e ∘ pr.quotient
   smooth := e.contMDiff.comp pr.smooth
@@ -237,7 +237,7 @@ def ProjectivePresentation.map (pr : ProjectivePresentation Z) (e : Z ≃ₘ⟮I
     exact (e.mfderivToContinuousLinearEquiv (by simp) (pr.quotient a)).bijective.comp (pr.local_diffeo a)
 
 @[simp] theorem ProjectivePresentation.map_quotient (pr : ProjectivePresentation Z)
-    (e : Z ≃ₘ⟮I3, I3⟯ M) (a : Sphere 3) :
+    (e : Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M) (a : Sphere 3) :
     (pr.map e).quotient a = e (pr.quotient a) := rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

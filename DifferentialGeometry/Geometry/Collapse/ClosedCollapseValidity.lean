@@ -22,7 +22,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 namespace DifferentialGeometry.MetricGeometry
 
-def Cfs15ModulusAt (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) (Γ : ℝ) : Prop :=
+def smoothingModulusAt (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) (Γ : ℝ) : Prop :=
   (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
       ((∃ F : ℕ → ℝ, (∀ m, 0 ≤ F m) ∧
           ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧ ∃ δ₀ : ℝ, 0 < δ₀ ∧
@@ -114,9 +114,9 @@ def Cfs15ModulusAt (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) (Γ : ℝ) : Prop :=
                 (∀ t ∈ ball (0 : P x) (4 * (Ξ Γ)⁻¹ * r x), ∀ j ≤ K + 1,
                   ‖iteratedFDeriv ℝ j (g x) t‖ ≤ ((Ξ Γ) / 3) * r x * ((r x)⁻¹) ^ j)))
 
-theorem cfs15ModulusOut_iff_exists_threshold {k K : ℕ} {B : ℝ} {Ξ : ℝ → ℝ} :
-    Cfs15ModulusOut k K B Ξ ↔ ∃ θ₁ : ℝ, 0 < θ₁ ∧ Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
-      ∀ Γ, 0 < Γ → Γ < θ₁ → Cfs15ModulusAt k K B Ξ Γ :=
+theorem isSmoothingModulus_iff_exists_threshold {k K : ℕ} {B : ℝ} {Ξ : ℝ → ℝ} :
+    isSmoothingModulus k K B Ξ ↔ ∃ θ₁ : ℝ, 0 < θ₁ ∧ Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
+      ∀ Γ, 0 < Γ → Γ < θ₁ → smoothingModulusAt k K B Ξ Γ :=
   Iff.rfl
 
 end DifferentialGeometry.MetricGeometry
@@ -127,7 +127,7 @@ open DifferentialGeometry.MetricGeometry
 
 universe u
 
-def Lpa02WitnessAt {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
+def radialConeWitnessAt {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
     (g : SmoothRiemannianMetric I3 X) (K : ℕ) (ε e δ : ℝ) (p : X) (r s : ℝ)
     (hr : 0 < r) (hs : 0 < s) : Prop :=
   ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace E3 N),
@@ -183,10 +183,10 @@ def Lpa02WitnessAt {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifo
         ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 X Ns ∞,
           Ψ.source = Metric.ball p (ρ' * (s * r)) ∧ Ψ.target = univ
 
-def Lpa02Witness {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
+def radialConeWitness {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
     [CompactSpace X] (g : SmoothRiemannianMetric I3 X) (K : ℕ) (Λ w ε e T V δ : ℝ) : Prop :=
   ∀ (p : X) (r : ℝ) (hr : 0 < r), r ≤ 2 * firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
-    ∃ s ∈ Icc T V, ∃ hs : 0 < s, Lpa02WitnessAt g K ε e δ p r s hr hs
+    ∃ s ∈ Icc T V, ∃ hs : 0 < s, radialConeWitnessAt g K ε e δ p r s hr hs
 
 theorem witness
     {X : ℕ → Type} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
@@ -206,11 +206,11 @@ theorem witness
     {ε δ' e T : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ' : 0 < δ') (he : 0 < e)
     (he1 : e < 1 / 40) :
     ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧
-      ∀ᶠ i in atTop, Lpa02Witness (g i) K Λ w ε e T V δ :=
+      ∀ᶠ i in atTop, radialConeWitness (g i) K Λ w ε e T V δ :=
   uniform_joint_zero_witnesses g hmetric hα hstand K hK A hA hder hΛ hw hwc hε hε1 hδ' he
     he1
 
-def Lc18ExclusionOut {D : ClosedEarlyData} {T : ClosedCollapseThresholds D} (R : ClosedCollapseRegister D T)
+def noThreeSplittingOnCollapseScaleWindow {D : ClosedEarlyData} {T : ClosedCollapseThresholds D} (R : ClosedCollapseRegister D T)
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     (M : ClosedModel W g) : Prop :=
   ∀ (p : M.X) (ρ : ℝ) (hρ : 0 < ρ), firstVolumeScale M.gX p R.later.scale.w / 2 ≤ ρ →
@@ -218,13 +218,13 @@ def Lc18ExclusionOut {D : ClosedEarlyData} {T : ClosedCollapseThresholds D} (R :
     ¬ @HasEuclideanSplitting.{0, 0} M.X (M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)) p 3
       R.later.excl.β₃
 
-theorem lc18ExclusionOut_of_lc09Out {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+theorem noThreeSplittingOnCollapseScaleWindow_of_metric_model {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
     (R : ClosedCollapseRegister D T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g)
     (hσ : R.later.err.σcol ≤ threeSplittingExclusionThreshold.{0, 0})
     (hβ : R.later.excl.β₃ ≤ threeSplittingExclusionThreshold.{0, 0})
-    (h : Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M) :
-    Lc18ExclusionOut R M := by
+    (h : hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M) :
+    noThreeSplittingOnCollapseScaleWindow R M := by
   intro p ρ hρ h1 h2
   obtain ⟨Y, mY, q, hc, -, hdim, hcomp, hseg, ⟨f⟩⟩ := h p ρ hρ h1 h2
   let := M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)
@@ -239,17 +239,17 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X] [C
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 instance instMetricN_VAL2
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 instance instChartedN_VAL2
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 instance instMetricC_VAL2
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -267,11 +267,11 @@ structure WitnessedClosedFamilyInstance (K : ℕ) {D : ClosedEarlyData} {T : Clo
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
     R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz
-  witness : Lpa02Witness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
+  witness : radialConeWitness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
     R.later.split.T₀ R.later.split.V δ
   selected : ∀ c (hc : c ∈ family.zero.centres), ∃ s ∈ Icc R.later.split.T₀ R.later.split.V,
     ∃ hs : 0 < s, (family.zero.zero c hc).radius = s * ρ c ∧
-      Lpa02WitnessAt M.gX K εr R.later.err.co.e₀ δ c (ρ c) s (ρ_pos c) hs
+      radialConeWitnessAt M.gX K εr R.later.err.co.e₀ δ c (ρ c) s (ρ_pos c) hs
 
 def witnessedClosedFamilyOnTail (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
@@ -281,7 +281,7 @@ def witnessedClosedFamilyOnTail (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
       R.later.split.b R.later.split.β₁ ∧
     ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
       Nonempty (WitnessedClosedFamilyInstance K R M δ εr Λz) ∧
-        Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ Lc18ExclusionOut R M
+        hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnCollapseScaleWindow R M
 
 def witnessedClosedFamilyAt (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
@@ -305,9 +305,9 @@ structure PartialClosedThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ
   P_ge_sgp : sgpProfileBound ≤ D.P
   P_ge_zero : zeroProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
-  Ξ_cfs15 : ∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) (D.Ξ j)
-  Ξ_range : ∀ (st : ClosedStage D) j, Cfs15ModulusAt (gafStageDim j) K (5 / 3) (D.Ξ j) (st.Γ j)
-  threeSplittingExclusionBound_le : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
+  Ξ_cfs15 : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
+  Ξ_range : ∀ (st : ClosedStage D) j, smoothingModulusAt (gafStageDim j) K (5 / 3) (D.Ξ j) (st.Γ j)
+  threeSplittingExclusionBound_le : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : T.I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
   standing : ∀ m (p : (Wseq m).Carrier),
     ENNReal.ofReal (T.H m * firstVolumeScale (gseq m) p (T.H m)⁻¹) ≤ curvatureRadius (gseq m) p ∧

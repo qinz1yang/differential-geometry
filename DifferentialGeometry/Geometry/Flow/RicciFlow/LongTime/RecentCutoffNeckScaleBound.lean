@@ -68,7 +68,7 @@ theorem j6_of_recent_seq {P : OrientedThreeStage.{u}} {g : P.Metric}
     linarith
   obtain ⟨-, hrec⟩ := Classical.choose_spec (hrcs η (by positivity))
   have hTr' : recentThr hrcs n ≤ Tno n := (hTr n).trans (hseed n)
-  have key := hpastJ6_of_recent (H := F.tower.history (ind n)) (p := q)
+  have key := retained_boundary_scale_ge_of_recent_window (H := F.tower.history (ind n)) (p := q)
     (T₀ := max (T₀ n) (c n * (σ n - L n / R n))) (σ := Tno n) (N := (n : ℝ) + 1) (c := c n)
     (Tr := recentThr hrcs n) (η := η)
     (fun i' _ => records (ind n) i') hanti (hTno0 n) hN (hc n) hρc hlate hηpos.le hηN hTr'

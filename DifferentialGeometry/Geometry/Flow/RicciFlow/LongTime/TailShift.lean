@@ -47,7 +47,7 @@ theorem shiftTheta (n N : ℕ) :
     (by linarith : (n : ℝ) + 2 ≤ ((n + N : ℕ) : ℝ) + 2)
   linarith
 
-def J10Blk (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
+def depthExtensionBlock (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ) : Prop :=
   ∃ (Cst : ℝ≥0),
     (∀ A T Q : ℝ, 0 < A → 0 < T → 2 ≤ Q → 4 * (Cst : ℝ) * Q * T ≤ 1 →
@@ -79,9 +79,9 @@ def J10Blk (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n
 theorem j10Blk_of_shift {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ} (N : ℕ)
-    (h : J10Blk (fun n => K (n + N)) (fun n => σ (n + N)) (fun n => yK (n + N))
+    (h : depthExtensionBlock (fun n => K (n + N)) (fun n => σ (n + N)) (fun n => yK (n + N))
       (fun n => R (n + N))) :
-    J10Blk K σ yK R := by
+    depthExtensionBlock K σ yK R := by
   obtain ⟨Cst, hsurv, hext⟩ := h
   refine ⟨Cst, fun A T Q hA hT hQ hCQ => ?_, fun σs hσs Tstar M hTs hM hDE hcur => ?_⟩
   · obtain ⟨Kc, hKc, hev⟩ := hsurv A T Q hA hT hQ hCQ
@@ -149,7 +149,7 @@ theorem j10Blk_of_shift {K : ℕ → RetainedCoreHistory.{u}}
       ((Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))) / R (σs i)) (Kc * R (σs i))) N ?_
     exact hev.mono fun i hi => keyT A _ Kc _ _ (hidx i) hi
 
-def J10ResE3 (K : ℕ → RetainedCoreHistory.{u})
+def pointwiseCapWindowAvoidanceResidual (K : ℕ → RetainedCoreHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
     (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
@@ -180,8 +180,8 @@ theorem residual_of_pointwise {K : ℕ → RetainedCoreHistory.{u}}
       GeometricCutoffRecord (K n).toHistory i (qK n)} {a₀K : ℕ → ℝ}
     (ha₀ : ∀ n, 0 < a₀K n) (hDm : ∀ n, StandardCap.transitionEnd + 10 < (qK n).modelRadius)
     (hT₀X : ∀ n, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2)
-    (h3 : J10ResE3 K σ yK qK T₀K recordsK) :
-    J10ResE2 K σ yK qK T₀K recordsK a₀K :=
+    (h3 : pointwiseCapWindowAvoidanceResidual K σ yK qK T₀K recordsK) :
+    capWindowAvoidanceResidual K σ yK qK T₀K recordsK a₀K :=
   ⟨ha₀, hDm, hT₀X, fun j hjt htj yG hyG n => h3 n (j n) (hjt n) (htj n) (yG n) (hyG n)⟩
 
 theorem residual_shift_of_pointwise {K : ℕ → RetainedCoreHistory.{u}}
@@ -193,8 +193,8 @@ theorem residual_shift_of_pointwise {K : ℕ → RetainedCoreHistory.{u}}
     (hN : StandardCap.transitionEnd + 10 < (N : ℝ))
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (qK n).modelRadius)
     (ha₀ : ∀ n, 0 < a₀K n) (hT₀X : ∀ n, T₀K (n + N) ≤ (σ (n + N) : ℝ) - (1 / 100 : ℝ) ^ 2)
-    (h3 : J10ResE3 K σ yK qK T₀K recordsK) :
-    J10ResE2 (fun n => K (n + N)) (fun n => σ (n + N)) (fun n => yK (n + N))
+    (h3 : pointwiseCapWindowAvoidanceResidual K σ yK qK T₀K recordsK) :
+    capWindowAvoidanceResidual (fun n => K (n + N)) (fun n => σ (n + N)) (fun n => yK (n + N))
       (fun n => qK (n + N)) (fun n => T₀K (n + N)) (fun n => recordsK (n + N))
       (fun n => a₀K (n + N)) := by
   refine ⟨fun n => ha₀ (n + N), fun n => ?_, hT₀X, fun j hjt htj yG hyG n => ?_⟩
@@ -224,7 +224,7 @@ theorem trace_depth_block_of_residual_estimate {K : ℕ → RetainedCoreHistory.
     (hev : ∀ n, ∃ j : Fin (K n).eventCount, (K n).time j.castSucc < (σ n : ℝ) ∧
       (σ n : ℝ) < (K n).time j.succ)
     (hJ : rescaledHighScalarCapWindowResidual K σ y R qK T₀K) :
-    J10Blk K σ y R := by
+    depthExtensionBlock K σ y R := by
   choose j hjt htj using hev
   have hact : ∀ n, (K n).toHistory.activeStage (σ n) = (j n).castSucc := fun n =>
     DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.activeStage_eq_of_mem_slab_P6X (K n) (j n) (σ n) (hjt n).le (htj n)
@@ -316,7 +316,7 @@ theorem trace_depth_block_of_residual_estimate {K : ℕ → RetainedCoreHistory.
         tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
       have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
         K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-      exact ObservedHistory.drvSlots_K_of_J10_sepT
+      exact ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
         (H := fun n => (K n).prefixAt (j n).castSucc)
         (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
         (t := fun n => (σ n : ℝ)) (y := yG)
@@ -408,8 +408,8 @@ theorem j10Blk_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     (hev : ∀ n, ∃ j : Fin (K n).eventCount, (K n).time j.castSucc < (σ n : ℝ) ∧
       (σ n : ℝ) < (K n).time j.succ)
     (ha₀ : ∀ n, 0 < a₀K n) (hT₀X : ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2)
-    (h3 : J10ResE3 K σ yK qK T₀K recordsK) :
-    J10Blk K σ yK R := by
+    (h3 : pointwiseCapWindowAvoidanceResidual K σ yK qK T₀K recordsK) :
+    depthExtensionBlock K σ yK R := by
   obtain ⟨N₁, hN₁⟩ := Filter.eventually_atTop.1 hT₀X
   obtain ⟨N₀, hN₀⟩ := exists_nat_gt (StandardCap.transitionEnd + 10)
   have hNd : StandardCap.transitionEnd + 10 < ((N₀ + N₁ : ℕ) : ℝ) := by

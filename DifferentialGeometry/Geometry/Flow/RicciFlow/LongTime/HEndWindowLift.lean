@@ -17,7 +17,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hLTF04_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem uniform_metric_pullback_window_of_slice_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hW : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
@@ -89,7 +89,7 @@ theorem hLTF04_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨fs, hfs0, fun s hs => ⟨(hfs s hs).1, (hfs s hs).2.1, (hfs s hs).2.2, n, first, last,
     ord, a, b, by linarith [hs.1], by linarith [hs.2], hb, stages, φ, hφ, hlift⟩⟩
 
-theorem hLTF04Ico_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem uniform_metric_pullback_window_Ico_of_slice_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hW : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)

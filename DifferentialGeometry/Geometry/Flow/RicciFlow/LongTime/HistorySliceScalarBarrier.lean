@@ -68,7 +68,7 @@ theorem postMetric_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
     rfl
   exact (hmetric _ _ he (max t 0) t (max_eq_left ht)).trans hm
 
-theorem A03a_stageMetric_scalar_lower (H : ObservedHistory.{u}) {p : CutoffParameters}
+theorem _root_.DifferentialGeometry.RicciFlow.LongTime.stageMetric_scalar_lower_bound (H : ObservedHistory.{u}) {p : CutoffParameters}
     (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p) {c : ℝ} (hc : 0 < c)
     (h0 : ∀ y : (H.stage 0).Carrier, -3 / (2 * c) ≤ metricScalarAt (H.initialMetric 0) y) :
     ∀ j : Fin (H.eventCount + 1), ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
@@ -100,7 +100,7 @@ theorem A03a_stageMetric_scalar_lower (H : ObservedHistory.{u}) {p : CutoffParam
       exact hi _ y
     · simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using ht
 
-theorem A03b_postMetric_scalar_lower {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem _root_.DifferentialGeometry.RicciFlow.LongTime.postMetric_scalar_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (records : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i (p n))
@@ -115,7 +115,7 @@ theorem A03b_postMetric_scalar_lower {P : OrientedThreeStage.{u}} {g : P.Metric}
       -3 / (2 * c) ≤ metricScalarAt (H.initialMetric 0) y := by
     have hi := (O.initial (Nat.ceil t)).stageZero_scalarLowerBound h0
     simpa only [ObservedHistory.time_zero, zero_add] using hi
-  have hb := A03a_stageMetric_scalar_lower H (records (Nat.ceil t)) hc hinit
+  have hb := LongTime.stageMetric_scalar_lower_bound H (records (Nat.ceil t)) hc hinit
     (H.activeStage a) t (H.activeStage_mem a)
   exact stageMetricAssertion_of_heq (postStage_prefix O t ht).symm
     (postMetric_prefix O t ht).symm

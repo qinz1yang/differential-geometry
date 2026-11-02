@@ -37,7 +37,7 @@ theorem closed_graph_threshold_at_register_disj (K : ℕ) (A : ℝ → ℝ)
         Nonempty (RawGraphPresentation W) ∨
           ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
             G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
-  obtain ⟨hpos, hlt, hDI⟩ := closed_graph_threshold_at_register_of_consumer K A R hbind consumer
+  obtain ⟨hpos, hlt, hDI⟩ := closed_graph_threshold_at_register K A R hbind consumer
   exact ⟨hpos, hlt, finite_scales_disj_of_raw_or_aux_nonneg hDI⟩
 
 theorem exists_closed_graph_threshold_of_finite_scales_disj_of_binding_weak
@@ -109,7 +109,7 @@ theorem closed_graph_threshold_of_sequence_binding_disj (K : ℕ) (A : ℝ → �
           Nonempty (RawGraphPresentation W) ∨
             ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
-  obtain ⟨w₀, hw₀, hwc, hDI⟩ := closed_graph_threshold_of_sequence_binding_of_consumer K A hseq consumer
+  obtain ⟨w₀, hw₀, hwc, hDI⟩ := closed_graph_threshold_of_sequence_binding K A hseq consumer
   exact ⟨w₀, hw₀, hwc, finite_scales_disj_of_raw_or_aux_nonneg hDI⟩
 
 end DifferentialGeometry.Geometry.Collapse

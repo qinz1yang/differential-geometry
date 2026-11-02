@@ -207,7 +207,7 @@ theorem isPLHomeomorphInto_comp_of_leftInvOn {K W : Set M₁} {p q : M₁ → M�
 
 end Transport
 
-def Moise352Open (n : ℕ) : Prop :=
+def PLApproximationOfOpenSetEmbedding (n : ℕ) : Prop :=
   ∀ {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [SecondCountableTopology M₁]
     [MetricSpace M₂] [SecondCountableTopology M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M₁]
@@ -218,13 +218,13 @@ def Moise352Open (n : ℕ) : Prop :=
     ∀ φ : M₁ → ℝ, ContinuousOn φ U → (∀ x ∈ U, 0 < φ x) →
     ∃ f : M₁ → M₂, IsPLHomeomorphInto n f U ∧ ∀ x ∈ U, dist (f x) (h x) < φ x
 
-theorem moise352Open_of_moise352 {m : ℕ} (h352 : Moise352.{u} (m + 1)) :
-    Moise352Open.{u} (m + 1) := by
+theorem moise352Open_of_moise352 {m : ℕ} (h352 : PLApproximationOfPolyhedralManifold.{u} (m + 1)) :
+    PLApproximationOfOpenSetEmbedding.{u} (m + 1) := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ U hU h hh φ hφ hpos
   exact h352.exists_approx_of_isOpen hU hh φ hφ hpos
 
-theorem moise352_of_inwardPush_of_open {n : ℕ} (hpush : Moise352InwardPush.{u} n)
-    (hopen : Moise352Open.{u} n) : Moise352.{u} n := by
+theorem moise352_of_inwardPush_of_open {n : ℕ} (hpush : PLInwardPush.{u} n)
+    (hopen : PLApproximationOfOpenSetEmbedding.{u} n) : PLApproximationOfPolyhedralManifold.{u} n := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ K hK h hh φ hφ hpos
   obtain ⟨p, q, W, hW, hWint, hpmaps, hppl, hpinj, hqpl, hqmaps, hqp, hclose⟩ :=
     hpush hK hh (fun x => φ x / 2) (hφ.div_const 2) fun x hx => half_pos (hpos x hx)

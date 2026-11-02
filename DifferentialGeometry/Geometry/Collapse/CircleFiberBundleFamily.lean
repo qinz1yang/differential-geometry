@@ -24,7 +24,7 @@ universe uE uH u v w
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem exists_circle_packet_at_scale :
+theorem exists_circleFiberBundle_at_scale :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ (γ : ℝ), 0 < γ → γ < 1 / 10 →
       ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -83,7 +83,7 @@ theorem exists_circle_packet_at_scale :
         ∃ ζ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ζ ∧ HasCompactSupport ζ ∧
           (∀ x, ζ x ∈ Icc 0 1) ∧ (∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → ζ x = 1) ∧
           ∀ x, ζ x ≠ 0 → x ∈ ball q 200 ∧ ‖η x‖ < 9 := by
-  obtain ⟨a₂, ha₂, hX⟩ := exists_early_simultaneous_circle_packet_parameters.{uE, uH, u, v, w}
+  obtain ⟨a₂, ha₂, hX⟩ := exists_uniform_simultaneous_circle_parameters.{uE, uH, u, v, w}
   refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hprod⟩ := hX γ hγ hγone
   refine ⟨min β₀ (1 / 4), lt_min hβ₀ (by norm_num), (min_le_left _ _).trans hβ₀a, ?_⟩
@@ -140,7 +140,7 @@ theorem exists_circle_packet_at_scale :
     _ ≤ (2 + 1 / 4) + 1 / 10 := add_le_add (add_le_add hx2.le hβq) hγone.le
     _ ≤ 8 := by norm_num
 
-theorem exists_circle_packet_family :
+theorem exists_circleFiberBundle_family :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ (γ : ℝ), 0 < γ → γ < 1 / 10 →
       ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (E : Type uE) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -217,7 +217,7 @@ theorem exists_circle_packet_family :
           ∃ ζ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ζ ∧ HasCompactSupport ζ ∧
             (∀ x, ζ x ∈ Icc 0 1) ∧ (∀ x ∈ ball i 200, ‖η x‖ ≤ 8 → ζ x = 1) ∧
             ∀ x, ζ x ≠ 0 → x ∈ ball i 200 ∧ ‖η x‖ < 9 := by
-  obtain ⟨a₂, ha₂, hCF1⟩ := exists_circle_packet_at_scale.{uE, uH, u, v, w}
+  obtain ⟨a₂, ha₂, hCF1⟩ := exists_circleFiberBundle_at_scale.{uE, uH, u, v, w}
   refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hpack⟩ := hCF1 γ hγ hγone
   refine ⟨β₀, hβ₀, hβ₀a, ?_⟩

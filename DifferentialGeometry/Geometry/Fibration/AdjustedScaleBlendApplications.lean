@@ -49,8 +49,8 @@ theorem blend_scale_derivative_bound_numerical
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
     {Nb cw S : ℝ} (hN : 0 ≤ Nb) (hc : 0 ≤ cw) (hS : 0 < S) {z : X → ℝ} :
-    let χ : X → ℝ := fun p => markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
-      (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)
+    let χ : X → ℝ := fun p => markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+      (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
       (cgpGlobalMap P.toLocalChartFamily P.zero p)
     let Cρ : ℝ := 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + Nb * cw / S)
     (∀ p ∈ tsupport χ, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) z p ∧
@@ -67,7 +67,7 @@ theorem blend_scale_derivative_bound_numerical
   have hL0 : 0 ≤ gafDerivativeBound := le_trans zero_le_one one_le_gafDerivativeBound
   have hK₂ : 0 ≤ 80 * Nb * cw * gafDerivativeBound / (3 * S) := by positivity
   obtain ⟨hC1, hC2⟩ := EdgeDisk.adjustedScale_constant_le hL0 gafCutoffConstant_nonneg hN hc hS
-  obtain ⟨hd, hv, hD⟩ := blend_scale_derivative_bound P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hσs
+  obtain ⟨hd, hv, hD⟩ := blend_scale_derivative_bound P.toLocalChartAtlas hΛ hΔ hμ hτ hLΛ hLmax he hT hσs
     hσs1 hσc hγc hεr (by norm_num : (0 : ℝ) ≤ 80 / 3) hK₂ hz p
   have hρp := hρ p
   have hval : |(1 - χ p) * ρ p + χ p * z p - ρ p| ≤ Cρ * Λ * ρ p := by

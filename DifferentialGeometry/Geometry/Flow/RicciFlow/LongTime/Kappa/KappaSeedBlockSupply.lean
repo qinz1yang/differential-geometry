@@ -31,7 +31,7 @@ theorem localKappa_of_weightedMinBoundEnd_block {P : OrientedThreeStage.{u}} {g 
 
 theorem localKappaWideSupply_of_native_end {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hW : WeightedMinBoundEnd F δ α N.params.neckRadius C)
     (hB : SeedRegularBlock F δ α N.params.neckRadius (weightedMinLengthConst C) D κ)
     (hκ : ∀ A, 0 < A → 0 < κ A)
@@ -44,9 +44,9 @@ theorem localKappaWideSupply_of_native_end {P : OrientedThreeStage.{u}} {g : P.M
       (fun A _ => weightedMinLevel_pos C A) hfine)
     (fun _ _ => le_rfl) hB hκ
 
-theorem nonempty_pre841Data_of_native_end {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_kappa_noncollapsing_data_of_native_end {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hW : WeightedMinBoundEnd F δ α N.params.neckRadius C)
     (hB : SeedRegularBlock F δ α N.params.neckRadius (weightedMinLengthConst C) D κ)
     (hκ : ∀ A, 0 < A → 0 < κ A)
@@ -114,13 +114,13 @@ theorem nonempty_pre841Data_of_native_end {P : OrientedThreeStage.{u}} {g : P.Me
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+    Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
   have hloc : LocalKappaSupply F δ α N.params.neckRadius :=
     (localKappaWideSupply_of_native_end N hW hB hκ hδ hact hfine).toLocalKappaSupply
   obtain ⟨κ₁, hκ₁, hW₁⟩ :=
     localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA
   have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
-  exact ⟨pre841Data_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+  exact ⟨noncollapsedCanonicalHypotheses_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
 def UREBlockNodeData (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Cderiv : ℝ≥0)
@@ -206,9 +206,9 @@ theorem seedRegularBlock_of_uniform_regular_block {P : OrientedThreeStage.{u}} {
     hA hr hsmall hvol hbt hb seedTrace s₁ hbs₁ hs₁t hs₁ q₁ hq₁ hlow _ rfl has hat
     nodeA nodeE nodeR nodeQ nodeRho hdata hbud
 
-theorem nonempty_pre841Data_of_native_nodes {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_kappa_noncollapsing_data_of_native_nodes {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (Cderiv : ℝ≥0)
     (hnode : ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
@@ -297,8 +297,8 @@ theorem nonempty_pre841Data_of_native_nodes {P : OrientedThreeStage.{u}} {g : P.
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
-  exact nonempty_pre841Data_of_native_end N
+    Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+  exact nonempty_kappa_noncollapsing_data_of_native_end N
     (weightedMinBoundEnd_of_nodeData N.params N.records Cderiv hnode)
     (seedRegularBlock_of_uniform_regular_block N.params N.records Cderiv hure)
     (fun A _ => ureBlockKappa_pos A) hδ hact hfine hacc hA hκ' hsmallScale ind t p r hlate

@@ -25,10 +25,10 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
 namespace ObservedHistory
 
-theorem hgapJF_cond_noJ10_of_no {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalCutoffFourfoldGapCondition_of_fourfoldGap {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    {T₀ Qt : ℕ → ℝ} (h : hgapJF_no F q ε C1 C2 Ctime T₀ Qt) :
-    hgapJF_cond_no F q ε C1 C2 Ctime T₀ Qt := by
+    {T₀ Qt : ℕ → ℝ} (h : canonicalCutoffFourfoldGap F q ε C1 C2 Ctime T₀ Qt) :
+    canonicalCutoffFourfoldGapCondition F q ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind _ Tno pTo r hr hlate htime hsmallo hvolo _ _ _ Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hfin hlt
@@ -44,11 +44,11 @@ theorem hgapJF_cond_noJ10_of_no {P : OrientedThreeStage.{u}} {g : P.Metric}
     hscaleK, hbirthA, hpinchK0, hpinchF, hslabK, hderF, hT₀a, hnotK, hvol, hpin, hdC, hdW, hκ,
     hclosG, hclosGF⟩
 
-theorem hgapJF8_cond_noJ10_of_no {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalCutoffEightfoldGapConditionWithSpatialCeilings_of_eightfoldGapWithSpatialCeilings {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    {T₀ Qt : ℕ → ℝ} (h : hgapJF8_no F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt) :
-    hgapJF8_cond_no F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
+    {T₀ Qt : ℕ → ℝ} (h : canonicalCutoffEightfoldGapWithSpatialCeilings F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt) :
+    canonicalCutoffEightfoldGapConditionWithSpatialCeilings F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind _ Tno pTo r hr hlate htime hsmallo hvolo _ _ _ Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hfin hlt
@@ -96,7 +96,7 @@ theorem hgapJF_cond_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metri
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJF a₀ records hP5L hδq hanti n ≤ T₀ n)
+    (hT₀ : ∀ n, lateCanonicalCutoffThreshold a₀ records hP5L hδq hanti n ≤ T₀ n)
     (hJ11F : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -478,9 +478,9 @@ theorem hgapJF_cond_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metri
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
-    hgapJF_cond_no F q ε C1 C2 Ctime T₀ Qt :=
-  hgapJF_cond_noJ10_of_no
-    (hgapJF_noJ10_of_producers hanti hδq records hP5L S εcut
+    canonicalCutoffFourfoldGapCondition F q ε C1 C2 Ctime T₀ Qt :=
+  canonicalCutoffFourfoldGapCondition_of_fourfoldGap
+    (canonical_cutoff_fourfold_gap_of_prepared_spatial_chain hanti hδq records hP5L S εcut
       Dcut mcut W hshift hoffset hTower ha₀ hHI hT₀ hJ11F hJ15F hOpenFJ)
 
 theorem hgapJF8_cond_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -515,7 +515,7 @@ theorem hgapJF8_cond_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metr
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJF a₀ records hP5L hδq hanti n ≤ T₀ n)
+    (hT₀ : ∀ n, lateCanonicalCutoffThreshold a₀ records hP5L hδq hanti n ≤ T₀ n)
     (hJ11F8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -906,16 +906,16 @@ theorem hgapJF8_cond_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metr
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
-    hgapJF8_cond_no F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+    canonicalCutoffEightfoldGapConditionWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
-  have h := hgapJF8_noJ10_of_producers
+  have h := canonical_cutoff_eightfold_gap_with_spatial_ceilings_of_prepared_spatial_chain
     (P := P) (g := g) (F := F) (q := q)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (pBase := pBase) (Cc := Cc) (a₀ := a₀) (T₀ := T₀) (Qt := Qt)
     hanti hδq records hP5L S
     εcut Dcut mcut W hshift hoffset hTower ha₀ hHI hT₀ hJ11F8 hJ15F8 hOpenF8J
-  exact hgapJF8_cond_noJ10_of_no
+  exact canonicalCutoffEightfoldGapConditionWithSpatialCeilings_of_eightfoldGapWithSpatialCeilings
     (P := P) (g := g) (F := F) (q := q)
     (η₁ := LongTime.p6FineEta ε)
     (C1₁ := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))

@@ -15,9 +15,9 @@ universe u
 
 def wbar : ℝ := 1 / 10000
 
-theorem wbar_S16_pos : 0 < wbar := by unfold wbar; norm_num
+theorem wbar_pos : 0 < wbar := by unfold wbar; norm_num
 
-theorem wbar_S16_lt_euclideanThreeUnitBallVolume : wbar < euclideanThreeUnitBallVolume := by
+theorem wbar_lt_euclideanThreeUnitBallVolume : wbar < euclideanThreeUnitBallVolume := by
   unfold wbar euclideanThreeUnitBallVolume
   nlinarith [Real.pi_gt_three]
 
@@ -40,11 +40,11 @@ theorem collarNumerics {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 10000) :
     norm_num at hs
     exact hs
 
-theorem wbar_S16_collar_ok :
+theorem wbar_collar_bounds :
     0 < wbar ∧ wbar < euclideanThreeUnitBallVolume ∧
       (1 / 10000 : ℝ) ≤ 1 / 10000 ∧ ((1 / 10000 : ℝ) < 1 / 2 ∧
         (24 : ℝ) ≤ 25 / Real.sqrt ((1 - (1 / 10000 : ℝ))⁻¹)) :=
-  ⟨wbar_S16_pos, wbar_S16_lt_euclideanThreeUnitBallVolume, le_rfl,
+  ⟨wbar_pos, wbar_lt_euclideanThreeUnitBallVolume, le_rfl,
     (collarNumerics (by norm_num) (le_refl _)).1, (collarNumerics (by norm_num) (le_refl _)).2.2.1⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

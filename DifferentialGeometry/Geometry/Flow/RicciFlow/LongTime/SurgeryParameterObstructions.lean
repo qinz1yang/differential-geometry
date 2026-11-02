@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling p6BadCHN badTransitionMargin)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling extendedFirstCeilingTerm extendedSecondCeilingTerm extendedTimeCeiling badSpatialWitnessCeiling badTransitionMargin)
 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.Surgery (PreparedSpatialChain)
@@ -33,13 +33,13 @@ def tupDelta : ℝ≥0 → ℕ → ℝ := fun _ n => 1 / ((n : ℝ) + 1)
 
 def tupRn : ℝ≥0 → ℕ → ℝ := fun _ n => (n : ℝ) + 1
 
-def tupM0 : ℝ≥0 → ℕ → ℕ := fun _ n => n + 2
+def witnessModelOrder : ℝ≥0 → ℕ → ℕ := fun _ n => n + 2
 
 theorem tuple_premises :
     (∀ (C : ℝ≥0) (n : ℕ), 0 < tupCb C n ∧ tupCb C n ≤ 1 / ((n : ℝ) + 1) ^ (2 : ℕ)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), 0 < tupDelta C n ∧ tupDelta C n ≤ 1 / ((n : ℝ) + 1)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), (n : ℝ) + 1 ≤ tupRn C n) ∧
-    (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ tupM0 C n) :=
+    (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ witnessModelOrder C n) :=
   ⟨fun _ n => ⟨by
       unfold tupCb
       exact one_div_pos.mpr (pow_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) 2),
@@ -90,28 +90,28 @@ theorem not_E4_of_not_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
     ¬ HgwResE4 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   fun h => hbad h.1
 
-theorem not_E5_of_not_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem not_driverResidualAtHorizonWithFineRecords_of_not_surgeryParamCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
     {a₀ : ℝ} (hbad : ¬ SurgeryParamCompat q 2) :
-    ¬ HgwResE5 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
+    ¬ driverResidualAtHorizonWithCanonicalWindowSupply F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   fun h => hbad h.1
 
-theorem not_E6_of_not_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem not_localGapDerivativeResidual_of_not_surgeryParamCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
     {a₀ : ℝ} (hbad : ¬ SurgeryParamCompat q 2) :
     ¬ localGapDerivativeResidual F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   fun h => hbad h.1
 
-theorem not_J8H_of_not_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem not_localGapResidualAtEightRadiusWithSelectedCutoffs_of_not_surgeryParamCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
     {a₀ : ℝ} (hbad : ¬ SurgeryParamCompat q 2) :
-    ¬ HgwResJ8H F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
+    ¬ localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   fun h => hbad h.1
 
-theorem not_J8HCHN_of_not_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem not_localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling_of_not_surgeryParamCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
     {a₀ : ℝ} (hbad : ¬ SurgeryParamCompat q 2) :
@@ -147,8 +147,8 @@ theorem false_of_uniform_cutoff_derivative_residual_and_not_surgeryParamCompat (
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       localGapDerivativeResidual F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀)
     {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants} (hfine : LongTime.FineOf.{u} Γf Γ)
@@ -168,7 +168,7 @@ theorem false_of_uniform_cutoff_derivative_residual_and_not_surgeryParamCompat (
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2) : False := by
   obtain ⟨h1, h2, h3, h4⟩ := tuple_premises
-  obtain ⟨Θ, hΘ⟩ := _hresJ tupCb tupRn tupDelta tupDelta tupM0 h1 h2 h2 h3 h4
+  obtain ⟨Θ, hΘ⟩ := _hresJ tupCb tupRn tupDelta tupDelta witnessModelOrder h1 h2 h2 h3 h4
     hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc hrad hord ha₀ hHI
   have hpc := (hΘ (T₀ := Θ) rfl rfl rfl rfl rfl (fun _ => le_rfl)).1
   exact hbad (paramCompat_of_eqOn hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩)
@@ -197,8 +197,8 @@ theorem false_of_uniform_depth_extendability_residual_and_not_surgeryParamCompat
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
       ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀)
     {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants} (hfine : LongTime.FineOf.{u} Γf Γ)
@@ -218,7 +218,7 @@ theorem false_of_uniform_depth_extendability_residual_and_not_surgeryParamCompat
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2) : False := by
   obtain ⟨h1, h2, h3, h4⟩ := tuple_premises
-  obtain ⟨Θ, hΘ⟩ := _hresJ8 tupCb tupRn tupDelta tupDelta tupM0 h1 h2 h2 h3 h4
+  obtain ⟨Θ, hΘ⟩ := _hresJ8 tupCb tupRn tupDelta tupDelta witnessModelOrder h1 h2 h2 h3 h4
     hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc hrad hord ha₀ hHI
   have hpc := (hΘ (T₀ := Θ) rfl rfl rfl rfl rfl (fun _ => le_rfl)).1
   exact hbad (paramCompat_of_eqOn hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩)

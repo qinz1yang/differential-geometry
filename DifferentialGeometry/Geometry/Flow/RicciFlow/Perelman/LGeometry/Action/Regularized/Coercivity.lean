@@ -81,7 +81,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
 theorem exists_uniform_lower_bound_lRegularizedPotential
     [CompactSpace M]
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (hS : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier) :
     ∃ C : Real, ∀ s ∈ Set.uIcc a b, ∀ x : M,
@@ -163,7 +163,7 @@ theorem exists_lRegularizedAction_coercivity_constants
   obtain ⟨c, hc, hmetric⟩ :=
     DifferentialGeometry.metric_lower_icc
       (I := I) (M := M) S.family.metric t0 t1 gRef hquad
-  have hST : ScalarSTContOn (I := I) (M := M) S :=
+  have hST : ScalarContinuousOn (I := I) (M := M) S :=
     ⟨hS.scalarCont⟩
   obtain ⟨C, hscalar⟩ :=
     exists_uniform_lower_bound_lRegularizedPotential (I := I) S hST T a b (by

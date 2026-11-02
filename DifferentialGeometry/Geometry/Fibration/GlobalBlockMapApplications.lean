@@ -31,7 +31,7 @@ theorem edge_cutoff_eq_one_of_coord_height_lt
     {j : X} (hj : j ∈ L.edge.centres) {p : X} (hp : p ∈ ball j (100 * Δ * ρ j))
     (hη : |L.edge.coord j p| < 8 * Δ) (ht : cgpHeight L p < 8 * Δ) : L.edge.cutoff j p = 1 := by
   rw [edge_identity L hj hp hη hΔ, cfsRamp_eq_zero
-    (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num), sub_zero]
+    (fun y hy => edgeTransition_eq_zero hy) (by norm_num), sub_zero]
   rw [div_le_iff₀ hΔ]
   linarith
 

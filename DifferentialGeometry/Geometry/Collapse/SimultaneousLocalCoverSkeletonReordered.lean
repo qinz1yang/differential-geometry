@@ -238,7 +238,7 @@ theorem eventually_simultaneous_local_cover_reordered (hdim : Module.finrank ℝ
   obtain ⟨b₀, hb₀, hE44⟩ := hE44 b hb hbsmall
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   obtain ⟨εz, δ', Λ', hεz, -, hδ', hΛ', hZ⟩ :=
-    exists_selected_zero_packets_with_cutoffs.{u, v} (E := E) (H := H) (I := I) hdim hβ1 hβone
+    exists_zero_splitting_cover_with_cutoffs.{u, v} (E := E) (H := H) (I := I) hdim hβ1 hβone
       hβζ hζone
   refine ⟨εz, δ', Λ', hεz, hδ', hΛ', fun T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand => ?_⟩
   filter_upwards [hS2 w hw hww hwc β (by rw [hβ2]; exact hβ₂) (by rw [hβ2]; exact hβ₂β₀) hβ3 X g

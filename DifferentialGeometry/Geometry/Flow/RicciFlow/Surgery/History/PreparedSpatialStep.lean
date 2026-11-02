@@ -228,13 +228,13 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
       intro V IV pV records hVB hclass
       exact newControl V IV pV records (hVB.trans_eq hcapacity.symm) hclass
     epsilon_strong := L.prepared.epsilon_strong
-    C1strong := C1h
-    C2strong := C2h
+    eventSlabRadiusCoefficient := C1h
+    eventSlabScalarComparison := C2h
     qStrong := qh
-    C1strong_ge_one := hC1h
-    C2strong_ge_one := hC2h
-    C1strong_le := hC1hb
-    C2strong_le := hC2hb
+    eventSlabRadiusCoefficient_ge_one := hC1h
+    eventSlabScalarComparison_ge_one := hC2h
+    eventSlabRadiusCoefficient_le := hC1hb
+    eventSlabScalarComparison_le := hC2hb
     qs_le_qStrong := hqh
     strongControl := by
       intro V IV pV records hVB hclass
@@ -519,9 +519,9 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
         rw [hba]
         ring
       have hstrong := step_strong (H := H) (J := J) (Kp := Kplus) (c := c) (E := E) (B := B)
-        (r := L.radius) (qS := L.prepared.qStrong) (ε := C.epsilon) (C1 := L.C1S) (C2 := L.C2S)
-        (C1c := L.prepared.C1strong) (C2c := L.prepared.C2strong)
-        (C1' := max L.C1S L.prepared.C1strong) (C2' := max L.C2S L.prepared.C2strong)
+        (r := L.radius) (qS := L.prepared.qStrong) (ε := C.epsilon) (C1 := L.spatialRadiusCoefficient) (C2 := L.spatialScalarComparison)
+        (C1c := L.prepared.eventSlabRadiusCoefficient) (C2c := L.prepared.eventSlabScalarComparison)
+        (C1' := max L.spatialRadiusCoefficient L.prepared.eventSlabRadiusCoefficient) (C2' := max L.spatialScalarComparison L.prepared.eventSlabScalarComparison)
         L.parameters.neckRadius pFinal.neckRadius L.horizon_eq hJB' hIJ.1
         (affineEventPrefix_join L.affine IoldH AJ IoldK AK hba) hJhorK
         (finalMetric_join hba hfinalJ hfinalKplus) hcE (fun t ht => (hPast t ht).2.1)
@@ -571,12 +571,12 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           rw [congrFun hFinalDelta t, congrFun hFinalDelta s]
           exact hdeltaAnti hs ht hst
         canonical := hcanonical
-        C1S := max L.C1S L.prepared.C1strong
-        C2S := max L.C2S L.prepared.C2strong
-        C1S_ge_one := le_max_of_le_left L.C1S_ge_one
-        C2S_ge_one := le_max_of_le_left L.C2S_ge_one
-        C1S_le := max_le L.C1S_le L.prepared.C1strong_le
-        C2S_le := max_le L.C2S_le L.prepared.C2strong_le
+        spatialRadiusCoefficient := max L.spatialRadiusCoefficient L.prepared.eventSlabRadiusCoefficient
+        spatialScalarComparison := max L.spatialScalarComparison L.prepared.eventSlabScalarComparison
+        spatialRadiusCoefficient_ge_one := le_max_of_le_left L.spatialRadiusCoefficient_ge_one
+        spatialScalarComparison_ge_one := le_max_of_le_left L.spatialScalarComparison_ge_one
+        spatialRadiusCoefficient_le := max_le L.spatialRadiusCoefficient_le L.prepared.eventSlabRadiusCoefficient_le
+        spatialScalarComparison_le := max_le L.spatialScalarComparison_le L.prepared.eventSlabScalarComparison_le
         strong_threshold_le := hqStrongr
         strong := hstrong }
       have hSuccessor : PreparedSpatialSuccessor L R activation eta d := by

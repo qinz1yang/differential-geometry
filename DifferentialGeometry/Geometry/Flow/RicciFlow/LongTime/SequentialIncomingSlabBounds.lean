@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.hkappaSG_of_fresh_seq {H : ℕ → ObservedHistory.{u}} {Cg : ℝ}
+theorem ObservedHistory.parabolic_noncollapsing_of_fresh_kappa_seed {H : ℕ → ObservedHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0}
     {nr : ℕ → ℝ → ℝ} {Tκ : ℕ → ℝ} {Aκ κ r : ℝ}
     (hWK : ∀ n, KappaSeedWindowFwd (nr n) Aκ κ (Tκ n) (H n))
@@ -187,10 +187,10 @@ theorem ObservedHistory.hnc_window_of_freshG_seq {K : ℕ → RetainedCoreHistor
     refine (hs.const_mul_atTop (by positivity : (0 : ℝ) < r / 200)).congr fun n => ?_
     rw [hRn n]
   · exact hnc_window_sameStageG hCg0 hjt htj σ hσ y yG hyG R hRpos hRn hκ (fun _ => r / 200)
-      (hkappaSG_of_fresh_seq hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
+      (parabolic_noncollapsing_of_fresh_kappa_seed hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
-theorem ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_noProtC_alignedG_seq
+theorem ObservedHistory.incoming_ball_scalar_comparison_of_fresh_kappa_seed_sequence
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -368,7 +368,7 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_theta_ev_noProtC_alignedG_seq
     (fun n => Cg * R n) hCg0 hqC
     hslabs hder hW hgrad hnc hρ
 
-theorem ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq
+theorem ObservedHistory.incoming_ball_scalar_comparison_of_fresh_kappa_seed_and_separation_sequence
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -498,7 +498,7 @@ theorem ObservedHistory.sliceBCBD_kernel_fresh_sep_noProtC_alignedG_seq
     have hC := hc i hi hl A b h3
     have hP := hsep4 n i hi b hl h3
     linarith
-  exact sliceBCBD_kernel_fresh_theta_ev_noProtC_alignedG_seq (hεcone := hεcone) (hC20 := hC20)
+  exact incoming_ball_scalar_comparison_of_fresh_kappa_seed_sequence (hεcone := hεcone) (hC20 := hC20)
     (hphi := hphi) (hθ₀ := hθ₀) (hjt := hjt) (htj := htj) (hcanK := hcanK) (hacc := hacc)
     (hrad := fun n => le_trans (by linarith) (hrad2 n)) (hord := hord) (hpinchK0 := hpinchK0)
     (hnotK := hnotKev) (Kh := fun n => (K n).toHistory) (hKh := rfl) (σ := σ) (hσ := hσ) (y := y)

@@ -22,7 +22,7 @@ theorem exists_closed_realization_with_scale_budget_and_rows (K : ℕ) (hK : 10 
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j) :
     ∃ T : ClosedCollapseThresholds D, (∀ m, T.H m = (m : ℝ) + 2) ∧
-      T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} ∧
+      T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0} ∧
       PartialClosedFamilyAt K Wseq gseq T ∧
       (∀ R : ClosedCollapseRegister D T, ClosedScaleBudget R) ∧
       ∀ (R : ClosedCollapseRegister D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →

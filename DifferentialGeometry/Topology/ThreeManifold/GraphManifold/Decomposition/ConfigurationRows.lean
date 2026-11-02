@@ -1,0 +1,51 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopConfiguration
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutConfiguration
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+
+def sphereRows : Rows zeroW (BoundaryTori.empty zeroW) :=
+  rowsOfDecompositionGeometry sphereStageGeometry sphereCutChoice sphereCutGeometry
+
+theorem sphereRows_link :
+    sphereRows.zero = zeroDomains ∧ sphereRows.edge.edgePiece = ∅ ∧
+      sphereRows.circle.region = ∅ :=
+  let L := rowsOfDecompositionGeometry_link sphereStageGeometry sphereCutChoice sphereCutGeometry
+  ⟨L.zeroSlim.zero_eq,
+    L.edge.edge_piece.trans
+      (slimOnly_edgeSet_eq_empty zeroDomains zeroCusps (SlimSubmersion.empty zeroW) sphereCutChoice),
+    L.circle.circle_region.trans
+      (slimOnly_circleRegion_eq_empty zeroDomains zeroCusps (SlimSubmersion.empty zeroW) sphereCutChoice)⟩
+
+theorem sphereStage_strongCertificate :
+    Nonempty (StrongCertificate zeroW (BoundaryTori.empty zeroW)) :=
+  exists_strongCertificate_of_rows sphereRows
+
+def slimLoopRows : Rows slimWc (BoundaryTori.empty slimWc) :=
+  rowsOfDecompositionGeometry slimLoopDecompositionGeometry slimLoopCutChoice slimLoopCutGeometry
+
+theorem slimLoopRows_link : slimLoopRows.slim.count = 1 ∧ slimLoopRows.slim.union = univ ∧
+    slimLoopRows.edge.edgePiece = ∅ ∧ slimLoopRows.circle.region = ∅ :=
+  let L := rowsOfDecompositionGeometry_link slimLoopDecompositionGeometry slimLoopCutChoice
+    slimLoopCutGeometry
+  ⟨rfl, L.zeroSlim.slim_union.trans slimLoopCutChoice_slimSet,
+    L.edge.edge_piece.trans (slimOnly_edgeSet_eq_empty slimZero slimCusps slimLoopSubmersion
+      slimLoopCutChoice),
+    L.circle.circle_region.trans (slimOnly_circleRegion_eq_empty slimZero slimCusps slimLoopSubmersion
+      slimLoopCutChoice)⟩
+
+theorem slimLoopStage_strongCertificate :
+    Nonempty (StrongCertificate slimWc (BoundaryTori.empty slimWc)) :=
+  exists_strongCertificate_of_rows slimLoopRows
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

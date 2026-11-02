@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarBallProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
@@ -32,12 +32,12 @@ theorem curvatureBoundedWithin_of_terminalParabolicScalarBallBoundAtSameTime
   refine hb i 0 ⟨hstart, le_rfl⟩ y ?_
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
   refine (ENNReal.le_ofReal_iff_toReal_le
-    (riemannianEDistOf_ne_top (I := I3) ((X.term i).S.base.metric 0)
+    (riemannianEDistOf_ne_top (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
       (X.term i).basepoint y) hρ).mpr ?_
   simpa only [metricDistance] using hy.le
 
 theorem exists_pos_curvatureBoundedWithin_of_modelScale {kappa : ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
@@ -49,7 +49,7 @@ theorem exists_pos_curvatureBoundedWithin_of_modelScale {kappa : ℝ}
       (hprop eps heps hle sigma hsigma Phi hPhi X r hr le_rfl)⟩
 
 theorem positiveDistanceCurvatureEscape_of_not_boundedAtDistance_of_modelScale
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorR4B
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalFoldCompetitor
 
 set_option autoImplicit false
 noncomputable section

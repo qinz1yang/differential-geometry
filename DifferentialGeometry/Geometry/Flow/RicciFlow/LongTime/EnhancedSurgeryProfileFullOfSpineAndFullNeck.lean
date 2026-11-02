@@ -74,7 +74,7 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_full_neck (P : OrientedTh
                 G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
-    A12EnhancedFullConclusion P g :=
+    enhancedSurgeryFullExistence P g :=
   exists_enhancedSurgeryProfileFull_of_prepared_chain P g (hpbase_of_provider P g) hK hspine hP6b
     (fun S => hlinkfine_of_chain S) hfull
 

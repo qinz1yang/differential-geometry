@@ -30,19 +30,19 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_boundaryGaf02Bases_of_parts (hc : c 2 < 1 / 100000)
+theorem exists_bases_with_wholeFiberSpec_and_sourceBufferedTen_of_parts (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
-    (Bc : BoundaryGaf02BasesCore C.toChain)
+    (Bc : BoundaryStageBasesCore C.toChain)
     (hplat : ∀ st, ∀ p ∈ Bc.source st,
       (actualSlots S).cutoff st (C.toChain.stage st.castSucc p) = 1)
     (hbase : ∀ st, Bc.base st =
@@ -68,6 +68,6 @@ theorem exists_boundaryGaf02Bases_of_parts (hc : c 2 < 1 / 100000)
     (fun P => ⟨⟨Bc, C.toChain.laterSplit Bc.source Bc.base hplat hbase hemb, P⟩,
       ⟨hcirc, hslim, hedge, hbuf⟩⟩)
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

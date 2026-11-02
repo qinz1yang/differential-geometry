@@ -421,7 +421,7 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_pairing_secondOrder_bou
       simp only [B, S, D]
       ring
 
-theorem exists_ricciCometricFourTraceCastG0_pairing_secondOrder_bound
+theorem exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
@@ -436,8 +436,8 @@ theorem exists_ricciCometricFourTraceCastG0_pairing_secondOrder_bound
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCastG0 (I := I) g gT -
-              ricciCometricFourTraceCastG0 (I := I) g gU) ≤
+            (ricciCometricFourTraceCoefficient (I := I) g gT -
+              ricciCometricFourTraceCoefficient (I := I) g gU) ≤
           (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
             (T - U)‖) ^ 2 := by
   obtain ⟨ρ, C0, hρ, hC0, hlip⟩ :=
@@ -455,8 +455,8 @@ theorem exists_ricciCometricFourTraceCastG0_pairing_secondOrder_bound
     rw [pure_eq, pure_eq]
     exact hlip T U gT gU hTtie hUtie hTn hUn
   have heq :
-      ricciCometricFourTraceCastG0 (I := I) g gT -
-          ricciCometricFourTraceCastG0 (I := I) g gU =
+      ricciCometricFourTraceCoefficient (I := I) g gT -
+          ricciCometricFourTraceCoefficient (I := I) g gU =
         ((1 : ℝ) / 2) •
           (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
                 (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
@@ -471,10 +471,10 @@ theorem exists_ricciCometricFourTraceCastG0_pairing_secondOrder_bound
             reindexCoefficientInputSlots (I := I) (M := M) g 4 2
                 (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
                   cometricDoubleTraceCoefficient (I := I) (M := M) g gU)
-                fourTraceArgPerm2301) := by
-    rw [ricciCometricFourTraceCastG0_eq_reindex_combination
+                fourTraceArgumentDoubleTransposition) := by
+    rw [ricciCometricFourTraceCoefficient_eq_reindex_combination
         (I := I) (M := M) g gT,
-      ricciCometricFourTraceCastG0_eq_reindex_combination
+      ricciCometricFourTraceCoefficient_eq_reindex_combination
         (I := I) (M := M) g gU,
       reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub]
     module
@@ -503,11 +503,11 @@ private theorem ricciConnectionDifferenceQuadraticDerivativeCoefficient_sub_eq_t
     ricciConnectionDifferenceQuadraticDerivativeCoefficient (I := I) (M := M) g gT T -
         ricciConnectionDifferenceQuadraticDerivativeCoefficient (I := I) (M := M) g gU U =
       ccOperatorFieldComp (I := I) (M := M) g 3 4 2
-          (ricciCometricFourTraceCastG0 (I := I) g gT -
-            ricciCometricFourTraceCastG0 (I := I) g gU)
+          (ricciCometricFourTraceCoefficient (I := I) g gT -
+            ricciCometricFourTraceCoefficient (I := I) g gU)
           (ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gT T) +
         ccOperatorFieldComp (I := I) (M := M) g 3 4 2
-          (ricciCometricFourTraceCastG0 (I := I) g gU)
+          (ricciCometricFourTraceCoefficient (I := I) g gU)
           (ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gT T -
             ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gU U) := by
   simp only [ricciConnectionDifferenceQuadraticDerivativeCoefficient, operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
@@ -561,10 +561,10 @@ theorem exists_ricciConnectionDifferenceQuadraticDerivativeCoefficient_pairing_s
   obtain ⟨ρkb, Bk, hρkb, hBk, hkerBdd⟩ :=
     exists_ricciQuadraticKernelDerivativeCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρtp, Ct, hρtp, hCt, htracePair⟩ :=
-    exists_ricciCometricFourTraceCastG0_pairing_secondOrder_bound
+    exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound
       (I := I) (M := M) hDim g
   obtain ⟨ρtb, Bt, hρtb, hBt, htraceBdd⟩ :=
-    exists_ricciCometricFourTraceCastG0_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
+    exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happ⟩ :=
     exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
   let ρ : ℝ := min ρkp (min ρkb (min ρtp ρtb))
@@ -581,9 +581,9 @@ theorem exists_ricciConnectionDifferenceQuadraticDerivativeCoefficient_pairing_s
     hTn hUn R A D2 D3 N hR hA hD2 hD3 hN
     hT2 hU2 hT3 hU3 hTU2 hTU3 hTUn
   let FT : SmoothCcTensor g 4 2 :=
-    ricciCometricFourTraceCastG0 (I := I) g gT
+    ricciCometricFourTraceCoefficient (I := I) g gT
   let FU : SmoothCcTensor g 4 2 :=
-    ricciCometricFourTraceCastG0 (I := I) g gU
+    ricciCometricFourTraceCoefficient (I := I) g gU
   let KT : SmoothCcTensor g 3 4 := ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gT T
   let KU : SmoothCcTensor g 3 4 := ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gU U
   let D : ℝ := D3 + D2 + A * D2 + N

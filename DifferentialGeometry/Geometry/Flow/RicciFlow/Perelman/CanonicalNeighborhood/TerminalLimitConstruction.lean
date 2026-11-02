@@ -25,7 +25,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 def TerminalLimit.ofMetricCompactLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (hPhi : AdmissiblePinchingFunction Phi)
-    (P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0))
+    (P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0))
     (hcanonical : ∀ k, P.convergence.metrics.domain k =
       CanonicalMetricCompactness.canonicalSourceData P.maps k)
     (capture : MetricSourceCapture P.maps)
@@ -35,7 +35,7 @@ def TerminalLimit.ofMetricCompactLimit {eps kappa sigma : ℝ} {Phi : ℝ → �
       (P.maps.partialDiffeomorph (i + 1)).source)
     (orientation : TangentOrientationSection P.limit.M)
     (orientation_preserved : ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-      ∃ hf : Function.Bijective (mfderiv I3 I3 (P.maps.partialDiffeomorph i) y),
+      ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
         PreservesTangentOrientationAt orientation (X.orientation (P.subseq i))
           (P.maps.partialDiffeomorph i) y hf)
     (scalar_bound : ∃ C : ℝ, ∀ x, metricScalarAt P.limit.metric x ≤ C)
@@ -72,7 +72,7 @@ def TerminalLimit.ofMetricCompactLimit {eps kappa sigma : ℝ} {Phi : ℝ → �
 
 theorem terminal_limit_of_metric_compact_limit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (hPhi : AdmissiblePinchingFunction Phi)
-    (P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0))
+    (P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0))
     (hcanonical : ∀ k, P.convergence.metrics.domain k =
       CanonicalMetricCompactness.canonicalSourceData P.maps k)
     (capture : MetricSourceCapture P.maps)
@@ -82,7 +82,7 @@ theorem terminal_limit_of_metric_compact_limit {eps kappa sigma : ℝ} {Phi : �
       (P.maps.partialDiffeomorph (i + 1)).source)
     (orientation : TangentOrientationSection P.limit.M)
     (orientation_preserved : ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-      ∃ hf : Function.Bijective (mfderiv I3 I3 (P.maps.partialDiffeomorph i) y),
+      ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
         PreservesTangentOrientationAt orientation (X.orientation (P.subseq i))
           (P.maps.partialDiffeomorph i) y hf)
     (scalar_bound : ∃ C : ℝ, ∀ x, metricScalarAt P.limit.metric x ≤ C)
@@ -97,7 +97,7 @@ theorem terminal_limit_global_bound_of_frontier {kappa sigma : ℝ} {Phi : ℝ �
     (hcompactness : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X → TerminalDerivativeBounds X →
-        ∃ P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0),
+        ∃ P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0),
           (∀ k, P.convergence.metrics.domain k =
             CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
           ConnectedSpace P.limit.M ∧
@@ -108,7 +108,7 @@ theorem terminal_limit_global_bound_of_frontier {kappa sigma : ℝ} {Phi : ℝ �
             (P.maps.partialDiffeomorph (i + 1)).source) ∧
           (∃ o : TangentOrientationSection P.limit.M,
             ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-              ∃ hf : Function.Bijective (mfderiv I3 I3 (P.maps.partialDiffeomorph i) y),
+              ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
                 PreservesTangentOrientationAt o (X.orientation (P.subseq i))
                   (P.maps.partialDiffeomorph i) y hf) ∧
           (∃ C : ℝ, ∀ x, metricScalarAt P.limit.metric x ≤ C) ∧

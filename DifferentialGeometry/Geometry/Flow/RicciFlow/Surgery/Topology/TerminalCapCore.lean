@@ -80,7 +80,7 @@ theorem TerminalLimitMetric.eventually_spatial_neck_slab_subset_cap_core
   change G.flow.scalar (τ n) x.val < 4 * Q at hsn
   change 0 < G.flow.scalar (τ n) x.val at hRn
   let gt := (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
-  have hupper : ∀ z ∈ K, ∀ v : TangentSpace I3 z,
+  have hupper : ∀ z ∈ K, ∀ v : TangentSpace ThreeSpaceModel z,
       gt.inner z v v ≤ (2 : ℝ)^2 * L.metric.inner z v v := by
     intro z hz v
     have hb := (Geometry.Metric.inner_bounds_of_metricDerivNorm_le
@@ -115,7 +115,7 @@ theorem TerminalLimitMetric.eventually_spatial_neck_slab_subset_cap_core
       (by positivity : 0 < 30 / Real.sqrt Q) (by norm_num : (0 : ℝ) < 2)
       (by intro z hz; trivial) (by
         intro z hz v
-        change gt.inner z (mfderiv I3 I3 id z v) (mfderiv I3 I3 id z v) ≤ _
+        change gt.inner z (mfderiv ThreeSpaceModel ThreeSpaceModel id z v) (mfderiv ThreeSpaceModel ThreeSpaceModel id z v) ≤ _
         simpa only [mfderiv_id, ContinuousLinearMap.id_apply] using hupper z hz v) hdy
     apply (riemannianEDistOf_le_restrictOpen (G.flow.base.metric (τ n))
       G.terminalRegularOpen p y).trans
@@ -353,7 +353,7 @@ theorem exists_uniform_spatial_neck_or_cap_core_on_component
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
       (G : P.IncomingSlab a s), ∃ q : ℝ, 0 < q ∧
       ∀ (L : G.TerminalLimitMetric) (c : G.terminalRegularOpen),
-        let U := connectedComponentOpen (I := I3) c
+        let U := connectedComponentOpen (I := ThreeSpaceModel) c
         ∀ (p x y : U),
           q < metricScalarAt (L.metric.restrictOpen U) x →
           C * metricScalarAt (L.metric.restrictOpen U) y <
@@ -416,7 +416,7 @@ theorem exists_uniform_spatial_neck_or_cap_core_on_noncompact_component
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
       (G : P.IncomingSlab a s), ∃ q : ℝ, 0 < q ∧
       ∀ (L : G.TerminalLimitMetric) (c : G.terminalRegularOpen),
-        let U := connectedComponentOpen (I := I3) c
+        let U := connectedComponentOpen (I := ThreeSpaceModel) c
         ¬ IsCompact (connectedComponent c) → ∀ (p x : U),
           q < metricScalarAt (L.metric.restrictOpen U) x →
           ∀ (nk : SpatialNeck (L.metric.restrictOpen U) δ p) (z : Sphere 2) (level : ℝ),

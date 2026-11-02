@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRowFacesEFE
+import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExplicit
 
 set_option autoImplicit false
@@ -24,8 +24,8 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -34,15 +34,15 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
 variable {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-theorem descended_mfderiv_ne_zero (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
-    (A : SmoothStageBasesOn74 Ĉ.toChain)
-    {N : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
-    {hh : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²) → ℝ}
+theorem descended_mfderiv_ne_zero (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
+    (A : SmoothStageBasis Ĉ.toChain)
+    {N : Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
+    {hh : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
     (hhN : ContDiffOn ℝ ∞ hh N) {F : X → ℝ}
     (hFeq : ∀ y, F y = hh (Ĉ.edgeBlockProj y)) (w : Ĉ.edgeSource)
     (hwN : Ĉ.edgeBlockProj w.1 ∈ N) (hFne : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F w.1 ≠ 0) :
@@ -55,19 +55,19 @@ theorem descended_mfderiv_ne_zero (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   rw [hFcomp, h0, ContinuousLinearMap.zero_comp]
   rfl
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 section ZeroEndpoint
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem edge_zero_face_local_smooth_defining_function
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (A : SmoothStageBasesOn74 C.toChain)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (A : SmoothStageBasis C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
@@ -80,10 +80,10 @@ theorem edge_zero_face_local_smooth_defining_function
       (x : X) ∈ frontier (zspDomain P.toLocalChartFamily P.zero k C.toChain.E) ∧
         C.slimMap x.1 ∉ K₃.carrier) :
     let _ := A.edgeChartedSpace1
-    ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       C.edgeValB c₀ ∈ N ∧
       ContDiffOn ℝ ∞ (zspBaseFun P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k) N ∧
-      (∀ y : X, C.edgeBlockProj y ∈ N → (y ∈ edgeM2 C K₃ ↔
+      (∀ y : X, C.edgeBlockProj y ∈ N → (y ∈ edgeCarrier C K₃ ↔
         0 ≤ zspBaseFun P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k
           (C.edgeBlockProj y))) ∧
       (∀ cc : C.edgeBaseOpens, C.edgeValB cc ∈ N → (cc ∈ edgeC2 C K₃ ↔
@@ -94,7 +94,7 @@ theorem edge_zero_face_local_smooth_defining_function
   intro _
   have hne : ∀ cc : C.edgeBaseOpens, ∃ w : C.edgeSource, C.edgeProj w = cc ∧
       C.edgeHeight w ≤ 4 * Δ := fun cc => by
-    obtain ⟨φ, hφ, hr⟩ := C.toGaf02ChainE.edgeProj_disk hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc
+    obtain ⟨φ, hφ, hr⟩ := C.toStageChainWithPlanes.edgeProj_disk hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc
       hγc1 hβc1 cc
     obtain ⟨-, y, hy⟩ := isPreconnected_range_closedCell hφ.isEmbedding.continuous
     rw [hr] at hy
@@ -103,10 +103,10 @@ theorem edge_zero_face_local_smooth_defining_function
   obtain ⟨w, hwc, hwT⟩ := hne c₀
   obtain ⟨hq, hK⟩ := hk w hwc hwT
   obtain ⟨N, hNo, hqN, hhN, hdef, hdF, hdFne⟩ :=
-    C.toGaf02ChainE.edge_zero_face_descent2 hεr K₃.isCompact_carrier.isClosed k hq hK
+    C.toStageChainWithPlanes.edge_zero_face_descent2 hεr K₃.isCompact_carrier.isClosed k hq hK
   have hvx : C.edgeValB c₀ = C.edgeBlockProj w.1 := by
     rw [← hwc]
-    exact C.toGaf02ChainE.edgeValB_edgeProj w
+    exact C.toStageChainWithPlanes.edgeValB_edgeProj w
   have hcN : C.edgeValB c₀ ∈ N := by
     rw [hvx]
     exact hqN
@@ -114,27 +114,27 @@ theorem edge_zero_face_local_smooth_defining_function
   · constructor
     · rintro ⟨x, ⟨hxM, -⟩, rfl⟩
       have hx : C.edgeBlockProj x.1 ∈ N := by
-        rw [← C.toGaf02ChainE.edgeValB_edgeProj x]
+        rw [← C.toStageChainWithPlanes.edgeValB_edgeProj x]
         exact hcc
       exact (hdef x.1 hx).1 hxM
     · intro h0
       obtain ⟨w', hw'c, hw'T⟩ := hne cc
       have hx : C.edgeBlockProj w'.1 ∈ N := by
-        rw [← C.toGaf02ChainE.edgeValB_edgeProj w', hw'c]
+        rw [← C.toStageChainWithPlanes.edgeValB_edgeProj w', hw'c]
         exact hcc
       have h1 : C.edgeValB (C.edgeProj w') = C.edgeBlockProj w'.1 :=
-        C.toGaf02ChainE.edgeValB_edgeProj w'
+        C.toStageChainWithPlanes.edgeValB_edgeProj w'
       rw [hw'c] at h1
       have h2 : 0 ≤ zspBaseFun P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k
           (C.edgeBlockProj w'.1) := h1 ▸ h0
       exact ⟨w', ⟨(hdef w'.1 hx).2 h2, hw'T⟩, hw'c⟩
   · have hwN : C.edgeBlockProj w.1 ∈ N := hvx ▸ hcN
     rw [← hwc]
-    exact C.toGaf02ChainE.descended_mfderiv_ne_zero A hNo hhN
-      (F := C.toGaf02ChainE.zeroBaseComp k) (fun _ => rfl) w hwN hdFne
+    exact C.toStageChainWithPlanes.descended_mfderiv_ne_zero A hNo hhN
+      (F := C.toStageChainWithPlanes.zeroBaseComp k) (fun _ => rfl) w hwN hdFne
 
 end ZeroEndpoint
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

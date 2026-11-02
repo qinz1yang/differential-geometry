@@ -86,25 +86,25 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN''
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN''
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC''
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem continuous_cgpProjMap_packets
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+theorem continuous_cgpGlobalMap_and_cgpProjMap
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8)
-    (t : Finset (CGPTag P.toLocalChartFamily P.zero)) :
+    (t : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero)) :
     Continuous (cgpGlobalMap P.toLocalChartFamily P.zero) ∧
       Continuous (cgpProjMap P.toLocalChartFamily P.zero t) := by
   have hc : Continuous (cgpGlobalMap P.toLocalChartFamily P.zero) :=
@@ -114,40 +114,40 @@ theorem continuous_cgpProjMap_packets
   exact (ContinuousLinearMap.continuous _).comp hc
 
 theorem exists_finite_circle_cloud_cover
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) {bb sg δc : ℝ} (hbb : 1 ≤ bb) (hsg : 0 < sg)
     (hbsg : 128 * bb * sg ≤ 1 / 5)
-    (plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (hdim : ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero ''
-        fc04Set P.toLocalChartFamily P.zero 7, Module.finrank ℝ (plane x) = 2)
+        circleCloudSet P.toLocalChartFamily P.zero 7, Module.finrank ℝ (plane x) = 2)
     (hδ : 0 < δc) (hds : δc ≤ min (1 / (8 * (5 / 3)))
       (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1)))))
     (hcloud : ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero ''
-        fc04Set P.toLocalChartFamily P.zero 7,
+        circleCloudSet P.toLocalChartFamily P.zero 7,
       hausdorffEDist (cgpGlobalMap P.toLocalChartFamily P.zero ''
-          fc04Set P.toLocalChartFamily P.zero 8 ∩
+          circleCloudSet P.toLocalChartFamily P.zero 8 ∩
           ball x (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x / δc))
         ((AffineSubspace.mk' x (plane x) :
-            Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+            Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
           ball x (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x / δc)) ≤
         ENNReal.ofReal (δc * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x)) :
-    ∃ T' : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-      T' ⊆ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7 ∧
+    ∃ T' : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+      T' ⊆ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7 ∧
       T'.Finite ∧
       T'.PairwiseDisjoint
         (fun i => ball i (scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg i)) ∧
-      (∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7,
+      (∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7,
         ∃ i ∈ T', dist x i < 3 * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg i ∧
           scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x ≤
             2 * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg i) ∧
-      (⋃ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7,
+      (⋃ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7,
         ball x (8 * bb * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x)) ⊆
         ⋃ i ∈ T', ball i (20 * bb * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg i) ∧
       (⋃ i ∈ T', ball i (20 * bb * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg i)) ⊆
         ⋃ i ∈ T', ball i (30 * bb * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg i) ∧
-      ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7,
+      ∀ x ∈ cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7,
         ((T' ∩ {i | (closedBall i (80 * bb *
             scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg i) ∩
           ball x (30 * bb * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x)).Nonempty}
@@ -163,12 +163,12 @@ theorem exists_finite_circle_cloud_cover
           ‖(plane x)ᗮ.starProjection (i - x)‖ ≤
             δc * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x ∧
           ‖(plane i)ᗮ.starProjection - (plane x)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
-  obtain ⟨hc, -⟩ := continuous_cgpProjMap_packets P hΛ hΔ hμ hτ hΔΛ he ∅
+  obtain ⟨hc, -⟩ := continuous_cgpGlobalMap_and_cgpProjMap P hΛ hΔ hμ hτ hΔΛ he ∅
   obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
   obtain ⟨hr, -, hmc⟩ := first_cloud_scale P.toLocalChartFamily P.zero hsg.le hbsg
-  have hsub : cgpGlobalMap P.toLocalChartFamily P.zero '' fc04Set P.toLocalChartFamily P.zero 7 ⊆
+  have hsub : cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7 ⊆
       range (cgpGlobalMap P.toLocalChartFamily P.zero) := image_subset_range _ _
-  refine exists_cloud_cover_of_scale_ratio _ _ (image_mono (fc04Set_mono _ _ (by norm_num)))
+  refine exists_cloud_cover_of_scale_ratio _ _ (image_mono (circleCloudSet_mono _ _ (by norm_num)))
     ((isCompact_range hc).totallyBounded.subset hsub) _ (R := sg * M) (mul_pos hsg hm) ?_ ?_ 2 plane
     hdim hbb
     (fun x hx y hy hd => hmc x (hsub hx) y (hsub hy) hd) hδ hds hcloud
@@ -180,43 +180,43 @@ theorem exists_finite_circle_cloud_cover
     exact mul_le_mul_of_nonneg_left (hmM p).2 hsg.le
 
 theorem exists_finite_edge_cloud_cover
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e ≤ 1 / 8)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (select : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hselect : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero
-        (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 8,
-      cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (select x) = x)
+        (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) '' edgeCloudSet P.toLocalChartFamily 8,
+      cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) (select x) = x)
     {bb sg δc : ℝ} (hbb : 1 ≤ bb) (hsg : 0 < sg) (hbsg : 128 * bb * sg ≤ 1 / 5)
-    (plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-    (hdim : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
-        fc27EdgeSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1)
+    (plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+    (hdim : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
+        edgeCloudSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1)
     (hδ : 0 < δc) (hds : δc ≤ min (1 / (8 * (5 / 3)))
       (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1)))))
     (hcloud : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero
-        (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 7,
+        (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) '' edgeCloudSet P.toLocalChartFamily 7,
       hausdorffEDist (cgpProjMap P.toLocalChartFamily P.zero
-          (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 8 ∩
+          (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) '' edgeCloudSet P.toLocalChartFamily 8 ∩
           ball x (sg * ρ (select x) / δc))
         ((AffineSubspace.mk' x (plane x) :
-            Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+            Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
           ball x (sg * ρ (select x) / δc)) ≤ ENNReal.ofReal (δc * (sg * ρ (select x)))) :
-    ∃ T' : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-      T' ⊆ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
-        fc27EdgeSet P.toLocalChartFamily 7 ∧
+    ∃ T' : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+      T' ⊆ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
+        edgeCloudSet P.toLocalChartFamily 7 ∧
       T'.Finite ∧ T'.PairwiseDisjoint (fun i => ball i (sg * ρ (select i))) ∧
-      (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
-          fc27EdgeSet P.toLocalChartFamily 7,
+      (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
+          edgeCloudSet P.toLocalChartFamily 7,
         ∃ i ∈ T', dist x i < 3 * (sg * ρ (select i)) ∧
           sg * ρ (select x) ≤ 2 * (sg * ρ (select i))) ∧
-      (⋃ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
-          fc27EdgeSet P.toLocalChartFamily 7, ball x (8 * bb * (sg * ρ (select x)))) ⊆
+      (⋃ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
+          edgeCloudSet P.toLocalChartFamily 7, ball x (8 * bb * (sg * ρ (select x)))) ⊆
         ⋃ i ∈ T', ball i (20 * bb * (sg * ρ (select i))) ∧
       (⋃ i ∈ T', ball i (20 * bb * (sg * ρ (select i)))) ⊆
         ⋃ i ∈ T', ball i (30 * bb * (sg * ρ (select i))) ∧
-      ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
-          fc27EdgeSet P.toLocalChartFamily 7,
+      ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) ''
+          edgeCloudSet P.toLocalChartFamily 7,
         ((T' ∩ {i | (closedBall i (80 * bb * (sg * ρ (select i))) ∩
           ball x (30 * bb * (sg * ρ (select x)))).Nonempty}).ncard : ℝ) ≤
           (1 + 2 * (5 / 3) * 165 * bb) ^ 1 ∧
@@ -229,11 +229,11 @@ theorem exists_finite_edge_cloud_cover
           ‖(plane i)ᗮ.starProjection - (plane x)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hsmall]
-  obtain ⟨-, hc⟩ := continuous_cgpProjMap_packets P hΛ hΔ0 hμ hτ hΔΛ he
-    (cgpQ2Tags P.toLocalChartFamily P.zero)
+  obtain ⟨-, hc⟩ := continuous_cgpGlobalMap_and_cgpProjMap P hΛ hΔ0 hμ hτ hΔΛ he
+    (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
   obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
   have hsub := image_mono (f := cgpProjMap P.toLocalChartFamily P.zero
-    (cgpQ2Tags P.toLocalChartFamily P.zero)) (fc27EdgeSet_mono P.toLocalChartFamily hΔ0.le
+    (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) (edgeCloudSet_mono P.toLocalChartFamily hΔ0.le
       (by norm_num : (7 : ℝ) ≤ 8))
   have hmc := edge_cloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall select hselect hsg.le
     (by linarith only [hbb] : (0 : ℝ) ≤ 128 * bb) hbsg
@@ -245,43 +245,43 @@ theorem exists_finite_edge_cloud_cover
     (fun x hx y hy hd => hmc x (hsub hx) y (hsub hy) hd) hδ hds hcloud
 
 theorem exists_finite_slim_cloud_cover
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e ≤ 1 / 8)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (select : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
+    (select : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
     (hselect : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero
-        (cgpQ3Tags P.toLocalChartFamily P.zero) '' fc27SlimSet P.toLocalChartFamily 8,
-      cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) (select x) = x)
+        (cgpSlimProjectionTags P.toLocalChartFamily P.zero) '' slimCloudSet P.toLocalChartFamily 8,
+      cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) (select x) = x)
     {bb sg δc : ℝ} (hbb : 1 ≤ bb) (hsg : 0 < sg) (hbsg : 128 * bb * sg ≤ 1 / 5)
-    (plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-    (hdim : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-        fc27SlimSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1)
+    (plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+    (hdim : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+        slimCloudSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1)
     (hδ : 0 < δc) (hds : δc ≤ min (1 / (8 * (5 / 3)))
       (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1)))))
     (hcloud : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero
-        (cgpQ3Tags P.toLocalChartFamily P.zero) '' fc27SlimSet P.toLocalChartFamily 7,
+        (cgpSlimProjectionTags P.toLocalChartFamily P.zero) '' slimCloudSet P.toLocalChartFamily 7,
       hausdorffEDist (cgpProjMap P.toLocalChartFamily P.zero
-          (cgpQ3Tags P.toLocalChartFamily P.zero) '' fc27SlimSet P.toLocalChartFamily 8 ∩
+          (cgpSlimProjectionTags P.toLocalChartFamily P.zero) '' slimCloudSet P.toLocalChartFamily 8 ∩
           ball x (sg * ρ (select x) / δc))
         ((AffineSubspace.mk' x (plane x) :
-            Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+            Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
           ball x (sg * ρ (select x) / δc)) ≤ ENNReal.ofReal (δc * (sg * ρ (select x)))) :
-    ∃ T' : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-      T' ⊆ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-        fc27SlimSet P.toLocalChartFamily 7 ∧
+    ∃ T' : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+      T' ⊆ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+        slimCloudSet P.toLocalChartFamily 7 ∧
       T'.Finite ∧ T'.PairwiseDisjoint (fun i => ball i (sg * ρ (select i))) ∧
-      (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-          fc27SlimSet P.toLocalChartFamily 7,
+      (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+          slimCloudSet P.toLocalChartFamily 7,
         ∃ i ∈ T', dist x i < 3 * (sg * ρ (select i)) ∧
           sg * ρ (select x) ≤ 2 * (sg * ρ (select i))) ∧
-      (⋃ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-          fc27SlimSet P.toLocalChartFamily 7, ball x (8 * bb * (sg * ρ (select x)))) ⊆
+      (⋃ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+          slimCloudSet P.toLocalChartFamily 7, ball x (8 * bb * (sg * ρ (select x)))) ⊆
         ⋃ i ∈ T', ball i (20 * bb * (sg * ρ (select i))) ∧
       (⋃ i ∈ T', ball i (20 * bb * (sg * ρ (select i)))) ⊆
         ⋃ i ∈ T', ball i (30 * bb * (sg * ρ (select i))) ∧
-      ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-          fc27SlimSet P.toLocalChartFamily 7,
+      ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) ''
+          slimCloudSet P.toLocalChartFamily 7,
         ((T' ∩ {i | (closedBall i (80 * bb * (sg * ρ (select i))) ∩
           ball x (30 * bb * (sg * ρ (select x)))).Nonempty}).ncard : ℝ) ≤
           (1 + 2 * (5 / 3) * 165 * bb) ^ 1 ∧
@@ -294,11 +294,11 @@ theorem exists_finite_slim_cloud_cover
           ‖(plane i)ᗮ.starProjection - (plane x)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hsmall]
-  obtain ⟨-, hc⟩ := continuous_cgpProjMap_packets P hΛ hΔ0 hμ hτ hΔΛ he
-    (cgpQ3Tags P.toLocalChartFamily P.zero)
+  obtain ⟨-, hc⟩ := continuous_cgpGlobalMap_and_cgpProjMap P hΛ hΔ0 hμ hτ hΔΛ he
+    (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
   obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
   have hsub := image_mono (f := cgpProjMap P.toLocalChartFamily P.zero
-    (cgpQ3Tags P.toLocalChartFamily P.zero)) (fc27SlimSet_mono P.toLocalChartFamily hΔ0.le
+    (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) (slimCloudSet_mono P.toLocalChartFamily hΔ0.le
       (by norm_num : (7 : ℝ) ≤ 8))
   have hmc := slim_cloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall select hselect hsg.le
     (by linarith only [hbb] : (0 : ℝ) ≤ 128 * bb) hbsg

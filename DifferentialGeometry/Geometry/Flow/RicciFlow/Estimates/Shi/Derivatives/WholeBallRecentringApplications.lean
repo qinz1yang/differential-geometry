@@ -38,7 +38,7 @@ theorem exists_shi_whole_ball_bound_of_order_le (N : ℕ) {τ C₀ : ℝ} (hτ :
       (pow_nonneg (Real.sqrt_nonneg _) _)
   refine ⟨∑ i ∈ Finset.range (N + 1), c i, Finset.sum_nonneg fun i _ => hc i, ?_⟩
   intro D S hS t s hs hcarrier hregular p hcompact hcurv m hm q hq
-  have h := A11a_shi_whole_ball_of_uniform_bound S hS hτ hs hC₀ hcarrier hregular p hcompact
+  have h := shi_curvDerivNorm_le_on_ball_of_uniform_curvature_bound S hS hτ hs hC₀ hcarrier hregular p hcompact
     hcurv m q hq
   have hle : c m ≤ ∑ i ∈ Finset.range (N + 1), c i :=
     Finset.single_le_sum (fun i _ => hc i) (Finset.mem_range.mpr (Nat.lt_succ_of_le hm))

@@ -9,7 +9,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (I3)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (ThreeSpaceModel)
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -18,14 +18,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem exists_universal_normalized_ancient_curvature_bounds :
     ∃ C : ℝ → ℝ, (∀ A, 0 < C A) ∧
-      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval),
+      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} FiniteHorn.ThreeSpaceModel ancientTimeInterval),
         IsAncientKappaSolution kappa F → PointedFlowScalarAtBase F 1 →
           ∀ A : ℝ, ∀ y : F.M,
-            riemannianEDistOf (I := I3) (F.S.base.metric 0) F.basepoint y ≤
+            riemannianEDistOf (I := FiniteHorn.ThreeSpaceModel) (F.S.base.metric 0) F.basepoint y ≤
               ENNReal.ofReal A → ∀ t : ℝ, t ≤ 0 → F.rmNormSq t y ≤ C A := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨B, hB, hbound⟩ := exists_normalized_klim_local_curvature_constants
-    (I := I3) hdim universalKappaConstant
+    (I := FiniteHorn.ThreeSpaceModel) hdim universalKappaConstant
   refine ⟨fun A => 3 * (max 1 (B A)) ^ 2, fun A => by positivity, ?_⟩
   intro kappa F hF hbase A y hy t ht
   rcases ancientKappaThree_universal_kappa_gap F hF hdim with hround | huniversal

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import Mathlib.Order.CompletePartialOrder

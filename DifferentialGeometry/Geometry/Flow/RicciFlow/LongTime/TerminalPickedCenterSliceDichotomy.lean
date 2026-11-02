@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedPositiveWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLateWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ShortSLTTerminalWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ShortTimeTerminalWindow
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
@@ -21,7 +21,7 @@ universe u
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_both
-    {θ : ℝ} (hS : ShortSLT.{u} θ)
+    {θ : ℝ} (hS : ShortTimeScalarBound.{u} θ)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -167,7 +167,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_both
       (K.prefixAt_time_last _)
     exact hmain (K.prefixAt (Fin.last K.eventCount)) (K.prefixAt_time_last _) ((K.finalSlab
       hfin).restrictIncoming le_rfl hfin le_rfl)
-      (K.final_initial hfin) hv1 hv2 w q ρ hq hqC hΛR hΛt
+      (K.horizon_slab_initial_metric hfin) hv1 hv2 w q ρ hq hqC hΛR hΛt
       T₀ hT₀ (fun i hT => K.geometricCutoffRecordOfPrefix (Fin.last K.eventCount)
         (records (Fin.castLE (Nat.le_of_lt_succ (Fin.last K.eventCount).isLt) i) hT))
       (fun i hT b => hcan (Fin.castLE (Nat.le_of_lt_succ (Fin.last K.eventCount).isLt) i) hT b) hR
@@ -367,7 +367,7 @@ theorem RetainedCoreHistory.slice_dichotomy_short_both
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, -, hζ₀, hmain, hmainF⟩ :=
     Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short_both
-      (shortSLT hθ₀) hεle κ C1 C2 hκ
+      (short_time_scalar_bound hθ₀) hεle κ C1 C2 hκ
       Ctime Cgrad hphi (2 * Dd * Real.sqrt A + 1) hAB Cg
   have hDpos : 0 < Dcap := StandardCap.transitionEnd_pos.trans hD
   have hDD₂ : Dcap < Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) := by

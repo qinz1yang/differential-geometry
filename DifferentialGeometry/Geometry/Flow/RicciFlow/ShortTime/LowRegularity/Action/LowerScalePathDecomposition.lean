@@ -249,7 +249,7 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
             hdelta_lt hdelta hdeltaZ) T +
         operatorFieldApply (I := I) (M := M) g 2 2
           (ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T T hdelta_lt
-            hdelta hdeltaZ ricciDecompositionQA ricciDecompositionQB
+            hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations
               lieDecompositionQ lieDecompositionEps) T := by
   classical
   let S : Set Real := metricPerturbationPathDomain (δ := delta) (δ' := delta)
@@ -263,7 +263,7 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
     rhsDecomposition0 (I := I) (M := M) g g_bg T hdelta hdeltaZ
   let Q : Real → SmoothCcTensor g 2 2 :=
     ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T T hdelta hdeltaZ
-      ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps
+      ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps
   have hA : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2 A
       (δ := delta) (δ' := delta) := by
     simpa only [A] using ricciDeTurckRemainderZeroOrderCoefficient_path_joint (I := I) (M := M)
@@ -276,7 +276,7 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
       (δ := delta) (δ' := delta) := by
     rw [linearizedRicciCovariantJetJointSmoothness]
     exact ricciDeTurckTopOrderPairingCoefficient_joint_contDiff (I := I) (M := M)
-      g T T hdelta hdeltaZ ricciDecompositionQA ricciDecompositionQB
+      g T T hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations
         lieDecompositionQ lieDecompositionEps
   have hcA : ∀ x : M, ContinuousOn (fun t : Real =>
       TensorRSSpace.toModel ((A t).toSection x)) S := fun x =>
@@ -299,7 +299,7 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
           R S hS hSI hR := rfl
   have hPiQ :
       ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T T hdelta_lt
-          hdelta hdeltaZ ricciDecompositionQA ricciDecompositionQB
+          hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations
             lieDecompositionQ lieDecompositionEps =
         pathIntegralCoeffField (I := I) (M := M) g 2 2
           Q S hS hSI hQ := rfl
@@ -335,10 +335,10 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
           (iteratedCovGrad (I := I) g 0 2 2 T) := by
     change operatorFieldApply (I := I) (M := M) g 2 2
         (ricciDeTurckTopOrderPairingCoefficient (I := I) (M := M) g T hdelta hdeltaZ
-          ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s) T = _
+          ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s) T = _
     simpa only [rhsDecomposition2, ricciDecomposition2, lieDecomposition2] using
       ricciDeTurckTopOrderPairingCoefficient_apply (I := I) (M := M) g T hdelta hdeltaZ
-        ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+        ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
   have hpoint :
       operatorFieldApply (I := I) (M := M) g 2 2 (A s) T =
         operatorFieldApply (I := I) (M := M) g 2 2 (R s) T +
@@ -377,7 +377,7 @@ theorem lowerScaleZerothSecondOrderTerms_eq_raw_commutator_decomposition
       hdelta_lt hdelta hdeltaZ
     let Q := fun U : SmoothCcTensor g 0 2 =>
       ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T U hdelta_lt
-        hdelta hdeltaZ ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps
+        hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps
     let LT := oneMinusConnLapSmooth (I := I) g 0 2 T
     let B02 :=
       oneMinusConnLapSmooth (I := I) g 0 2
@@ -437,7 +437,7 @@ theorem lowerScaleZerothSecondOrderTerms_eq_centered_commutator_decomposition
     let LT := oneMinusConnLapSmooth (I := I) g 0 2 T
     let Q := fun U : SmoothCcTensor g 0 2 =>
       ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T U hdelta_lt
-        hdelta hdeltaZ ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps
+        hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps
     let Z := operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
     let Cross :=
       operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T +

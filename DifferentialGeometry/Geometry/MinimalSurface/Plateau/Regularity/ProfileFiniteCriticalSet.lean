@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Metric.BarrierProfile
 open scoped Manifold ContDiff Topology
 
-namespace DiskRegularity.ConsumerAudit
+namespace DiskRegularity
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -131,4 +131,4 @@ theorem profile_boundary_singletons_and_finite_critical_set
   have hbEq : b = z := (hcollar z hlt).1 b hbz
   exact (not_lt_of_ge (hbEq ▸ hBinner b hb)) hlt
 
-end DiskRegularity.ConsumerAudit
+end DiskRegularity

@@ -16,9 +16,9 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Toponogov
 
-variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [SigmaCompactSpace M]
-  (g : SmoothRiemannianMetric I3 M)
+  (g : SmoothRiemannianMetric ThreeSpaceModel M)
   (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
   (hsec : HasNonnegativeSectionalCurvature g)
   {q : UniformSpace.Completion M} (hq : q ∉ range (fun x : M => (x : UniformSpace.Completion M)))

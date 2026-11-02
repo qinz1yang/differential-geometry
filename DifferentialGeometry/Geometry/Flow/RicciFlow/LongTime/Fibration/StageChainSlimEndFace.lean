@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunction
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimBundleEFE
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
 
 set_option autoImplicit false
 
@@ -39,31 +39,31 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem free_end_faces
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) :
     ∃ K₃ D₃ : SmoothCompactOneDomain C.slimBs,
       D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
       C.slimPiece K₃.carrier = C.slimMap ⁻¹' D₃.carrier ∧
-      ∀ (k : Fin D₃.m) (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (k : Fin D₃.m) (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (y = D₃.arc k 0 ∨ y = D₃.arc k 1) →
         y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs) →
         (∃ (U : Set X) (h : X → ℝ), IsOpen U ∧ C.slimMap ⁻¹' {y} ⊆ U ∧
           U ⊆ (interior C.zeroUnion)ᶜ ∧
           Disjoint U (C.slimMap ⁻¹'
             ((⋃ k : Fin D₃.m, ({D₃.arc k 0, D₃.arc k 1} :
-              Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))) \ {y})) ∧
+              Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))) \ {y})) ∧
           ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ h U ∧
           (∀ x ∈ U, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) h x)) ∧
           {x | x ∈ U ∧ h x = 0} = C.slimMap ⁻¹' {y} ∧
@@ -98,18 +98,18 @@ theorem free_end_faces
 
 end Final
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 section Consumer
 
 theorem free_end_faces {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) :
     ∃ K₃ D₃ : SmoothCompactOneDomain C.slimBs,
       D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
-      ∀ (k : Fin D₃.m) (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ (k : Fin D₃.m) (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (y = D₃.arc k 0 ∨ y = D₃.arc k 1) →
         y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs) →
         (∀ x ∈ C.slimMap ⁻¹' {y}, ∃ (U : Set X) (h : X → ℝ), IsOpen U ∧ x ∈ U ∧

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelConsumers
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelSphereJordan
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTypes
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeBinding
 import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation

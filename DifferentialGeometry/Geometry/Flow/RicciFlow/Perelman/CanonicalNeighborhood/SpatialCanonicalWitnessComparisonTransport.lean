@@ -14,8 +14,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
-  [T2Space P] [SigmaCompactSpace P] {g : SmoothRiemannianMetric I3 P}
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+  [T2Space P] [SigmaCompactSpace P] {g : SmoothRiemannianMetric ThreeSpaceModel P}
 
 private theorem two_le_ceil_inv_two_mul {alpha : ℝ} (ha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) : 2 ≤ ⌈(2 * alpha)⁻¹⌉₊ := by
@@ -28,9 +28,9 @@ theorem SpatialNeck.exists_transport_tolerance_of_metricComparisonOn {alpha : �
     (hsmall : 2 * alpha < 1 / 11) (U : TopologicalSpace.Opens P)
     (hout : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map y ∈ U) :
     ∃ delta : ℝ, 0 < delta ∧
-      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
-        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric I3 N)
-        (F : PartialDiffeomorph I3 I3 P N ∞), (U : Set P) ⊆ F.source →
+      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric ThreeSpaceModel N)
+        (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
         MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} ⌈(2 * alpha)⁻¹⌉₊ delta →
         ∃ nk' : SpatialNeck g' (2 * alpha) (F p), nk'.map = nk.map.trans F := by
   set q := metricScalarAt g p
@@ -102,9 +102,9 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
     (htube : L.tube ⊆ riemannianClosedBallOf g x rho)
     (hdeep : ∀ y ∈ L.tube, 10000 / Real.sqrt (metricScalarAt g x) + margin ≤ metricDistance g x y) :
     ∃ delta : ℝ, 0 < delta ∧
-      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
-        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric I3 N)
-        (F : PartialDiffeomorph I3 I3 P N ∞), (U : Set P) ⊆ F.source →
+      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric ThreeSpaceModel N)
+        (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
         MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} ⌈(2 * alpha)⁻¹⌉₊ delta →
         ∃ L' : SpatialLocalCap g' (2 * alpha) (F x) (F '' W),
           L'.tubeMap = L.tubeMap.trans F ∧ L'.tube = F '' L.tube ∧
@@ -155,9 +155,9 @@ theorem SpatialCanonicalAlternative.exists_transport_tolerance_of_metricComparis
       riemannianClosedBallOf g x R ⊆ U ∧ c.tube ⊆ riemannianClosedBallOf g x rho ∧
       ∀ y ∈ c.tube, 10000 / Real.sqrt (metricScalarAt g x) + margin ≤ metricDistance g x y) :
     ∃ delta : ℝ, 0 < delta ∧
-      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
-        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric I3 N)
-        (F : PartialDiffeomorph I3 I3 P N ∞), (U : Set P) ⊆ F.source →
+      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric ThreeSpaceModel N)
+        (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
         MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} ⌈(2 * alpha)⁻¹⌉₊ delta →
         Nonempty (SpatialCanonicalAlternative g' (2 * alpha) C (F x) (F '' W)) := by
   rcases hshape with ⟨n, rfl⟩ | ⟨c, d, rfl⟩

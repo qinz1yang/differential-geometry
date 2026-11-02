@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem comparison_of_complete_metric_segments
     {W : Type u} [TopologicalSpace W] [T2Space W] [ChartedSpace ThreeSpace W]
-    [IsManifold I3 ∞ W] [SigmaCompactSpace W] [ConnectedSpace W]
-    (g : SmoothRiemannianMetric I3 W) (hcomplete : RiemannianMetricComplete g)
+    [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] [ConnectedSpace W]
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (hcomplete : RiemannianMetricComplete g)
     (arm : Fin 2 → ℝ → W) (L : Fin 2 → ℝ) (hL : ∀ k, 0 < L k)
     (hstart : arm 0 0 = arm 1 0)
     (hmetric : ∀ k s, s ∈ Icc 0 (L k) → ∀ t ∈ Icc 0 (L k),
@@ -31,25 +31,25 @@ private theorem comparison_of_complete_metric_segments
     (hsec : ∀ s ∈ Icc 0 (L 0), ∀ t ∈ Icc 0 (L 1), ∀ y : W,
       riemannianEDistOf g (arm 0 s) y + riemannianEDistOf g y (arm 1 t) =
         riemannianEDistOf g (arm 0 s) (arm 1 t) →
-      metricRm04At (I := I3) g y ∈ tensor04SectionalNonnegativeCone (I := I3) (M := W))
+      metricRm04At (I := ThreeSpaceModel) g y ∈ tensor04SectionalNonnegativeCone (I := ThreeSpaceModel) (M := W))
     (a1 a2 b1 b2 : ℝ) (ha1 : 0 < a1) (ha12 : a1 ≤ a2) (haL : a2 ≤ L 0)
     (hb1 : 0 < b1) (hb12 : b1 ≤ b2) (hbL : b2 ≤ L 1) :
     comparisonAngle a2 b2 (riemannianEDistOf g (arm 0 a2) (arm 1 b2)).toReal ≤
       comparisonAngle a1 b1 (riemannianEDistOf g (arm 0 a1) (arm 1 b1)).toReal := by
-  let : IsManifold I3 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
-  let : TopologicalSpace.MetrizableSpace W := Manifold.metrizableSpace I3 W
+  let : IsManifold ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
+  let : TopologicalSpace.MetrizableSpace W := Manifold.metrizableSpace ThreeSpaceModel W
   let : T3Space W := inferInstance
-  let : RiemannianBundle (fun x : W => TangentSpace I3 x) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : W => TangentSpace I3 x) :=
+  let : RiemannianBundle (fun x : W => TangentSpace ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : W => TangentSpace ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : EMetricSpace W := EMetricSpace.ofRiemannianMetric I3 W
+  let : EMetricSpace W := EMetricSpace.ofRiemannianMetric ThreeSpaceModel W
   let : CompleteSpace W := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I3) g :=
+  have hEnorm : IsMetricNorm (I := ThreeSpaceModel) g :=
     fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
-  have hdistOf (x y : W) : riemannianEDistOf g x y = riemannianEDist I3 x y :=
+  have hdistOf (x y : W) : riemannianEDistOf g x y = riemannianEDist ThreeSpaceModel x y :=
     riemannianEDistOf_eq_riemannianEDist g hEnorm x y
   have hnmetric (k : Fin 2) (s t : Icc (0 : ℝ) (L k)) :
-      riemannianEDist I3 (arm k s) (arm k t) = ENNReal.ofReal |(s : ℝ) - t| := by
+      riemannianEDist ThreeSpaceModel (arm k s) (arm k t) = ENNReal.ofReal |(s : ℝ) - t| := by
     rw [← hdistOf]
     exact hmetric k s s.property t t.property
   obtain ⟨u, hu, huall⟩ := exists_intrinsicGeodesic_eq_metric_segment g hEnorm (hL 0)
@@ -57,7 +57,7 @@ private theorem comparison_of_complete_metric_segments
   obtain ⟨v, hv, hvall⟩ := exists_intrinsicGeodesic_eq_metric_segment g hEnorm (hL 1)
     (fun s : Icc (0 : ℝ) (L 1) => arm 1 s) (hnmetric 1)
   let o : W := arm 0 0
-  let v₀ : TangentSpace I3 o := (v : ThreeSpace)
+  let v₀ : TangentSpace ThreeSpaceModel o := (v : ThreeSpace)
   have hv₀ : g.inner o v₀ v₀ = 1 :=
     (congrArg (fun p => g.inner p (v : ThreeSpace) (v : ThreeSpace)) hstart).trans hv
   have hgeo₀ (s : ℝ) (hs : s ∈ Icc 0 (L 0)) :
@@ -68,12 +68,12 @@ private theorem comparison_of_complete_metric_segments
       (congrArg (fun p => intrinsicGeodesic g hEnorm p (v : ThreeSpace) t) hstart.symm)
   have ha2 : 0 < a2 := ha1.trans_le ha12
   have hb2 : 0 < b2 := hb1.trans_le hb12
-  have hminA : (riemannianEDist I3 o (intrinsicGeodesic g hEnorm o u a2)).toReal = a2 := by
+  have hminA : (riemannianEDist ThreeSpaceModel o (intrinsicGeodesic g hEnorm o u a2)).toReal = a2 := by
     rw [← hgeo₀ a2 ⟨ha2.le, haL⟩]
     have h := congrArg ENNReal.toReal (hnmetric 0 ⟨0, ⟨le_rfl, (hL 0).le⟩⟩
       ⟨a2, ⟨ha2.le, haL⟩⟩)
     simpa only [zero_sub, abs_neg, abs_of_pos ha2, ENNReal.toReal_ofReal ha2.le] using h
-  have hminB : (riemannianEDist I3 o (intrinsicGeodesic g hEnorm o v₀ b2)).toReal = b2 := by
+  have hminB : (riemannianEDist ThreeSpaceModel o (intrinsicGeodesic g hEnorm o v₀ b2)).toReal = b2 := by
     rw [← hgeo₁ b2 ⟨hb2.le, hbL⟩]
     have h := congrArg ENNReal.toReal (hnmetric 1 ⟨0, ⟨le_rfl, (hL 1).le⟩⟩
       ⟨b2, ⟨hb2.le, hbL⟩⟩)
@@ -92,13 +92,13 @@ private theorem comparison_of_complete_metric_segments
     ← hdistOf] using h
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem exists_finiteHorn_arm_comparison_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ inner : ℕ,
         ∀ (arm : Fin 2 → ℝ → W) (L : Fin 2 → ℝ), (∀ k, 0 < L k) →
-          (∀ k, ContMDiffOn 𝓘(ℝ, ℝ) I3 ∞ (arm k) (Icc 0 (L k))) →
+          (∀ k, ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k) (Icc 0 (L k))) →
           (∀ k s, s ∈ Icc 0 (L k) → arm k s ∈ H.subend inner) →
           arm 0 0 = arm 1 0 →
           (∀ k s, s ∈ Icc 0 (L k) → ∀ t ∈ Icc 0 (L k),
@@ -136,7 +136,7 @@ theorem exists_finiteHorn_arm_comparison_depth :
   have hsec (s : ℝ) (hs : s ∈ Icc 0 (L 0)) (t : ℝ) (ht : t ∈ Icc 0 (L 1))
       (y : W) (hy : riemannianEDistOf g' (arm 0 s) y + riemannianEDistOf g' y (arm 1 t) =
         riemannianEDistOf g' (arm 0 s) (arm 1 t)) :
-      metricRm04At (I := I3) g' y ∈ tensor04SectionalNonnegativeCone (I := I3) (M := W) := by
+      metricRm04At (I := ThreeSpaceModel) g' y ∈ tensor04SectionalNonnegativeCone (I := ThreeSpaceModel) (M := W) := by
     have hpair := hdata (arm 0 s) (hSarm 0 s hs) (arm 1 t) (hSarm 1 t ht)
     exact auxiliary_sectional_nonnegative_of_distance_add g H g' hU heq hle
       hpair.1 heta.le (fun z hz => hKU ((hpair.2.1 z hz).2)) hy
@@ -150,7 +150,7 @@ theorem exists_finiteHorn_arm_comparison_depth :
 
 omit [SigmaCompactSpace W] in
 theorem finiteHorn_arm_comparison_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (hsave : ∀ a b : EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∃ inner : ℕ,
@@ -207,7 +207,7 @@ theorem finiteHorn_arm_comparison_of_endRay_dist_lt_sum
   have hsec (s : ℝ) (hs : s ∈ Icc 0 (L 0)) (t : ℝ) (ht : t ∈ Icc 0 (L 1))
       (y : W) (hy : riemannianEDistOf g' (arm 0 s) y + riemannianEDistOf g' y (arm 1 t) =
         riemannianEDistOf g' (arm 0 s) (arm 1 t)) :
-      metricRm04At (I := I3) g' y ∈ tensor04SectionalNonnegativeCone (I := I3) (M := W) := by
+      metricRm04At (I := ThreeSpaceModel) g' y ∈ tensor04SectionalNonnegativeCone (I := ThreeSpaceModel) (M := W) := by
     have hpair := hdata (arm 0 s) (hSarm 0 s hs) (arm 1 t) (hSarm 1 t ht)
     exact auxiliary_sectional_nonnegative_of_distance_add g H g' hU heq hle
       hpair.1 heta.le (fun z hz => hKU ((hpair.2.1 z hz).2)) hy

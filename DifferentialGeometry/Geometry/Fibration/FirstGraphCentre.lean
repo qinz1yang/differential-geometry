@@ -101,11 +101,11 @@ section Budget
 
 theorem budget_lt {eg θ Δ Λ c : ℝ} (heg : 0 < eg) (hθ0 : 0 ≤ θ)
     (hθ : θ ≤ eg / (100 * tcpGraphConst ^ 2)) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
-    (hΔΛ : 1000 * tcpGraphConst * Δ * Λ < eg) (hc0 : 0 ≤ c) (hc : c ≤ fc07ActiveBound + 3) :
+    (hΔΛ : 1000 * tcpGraphConst * Δ * Λ < eg) (hc0 : 0 ≤ c) (hc : c ≤ activeSupportBound + 3) :
     Real.sqrt c * tcpTagBudget θ Δ Λ < eg := by
   have hB := one_le_tcpBlockBound
-  have hN := one_le_fc07ActiveBound
-  set NB := fc07ActiveBound with hNB
+  have hN := one_le_activeSupportBound
+  set NB := activeSupportBound with hNB
   set TB := tcpBlockBound with hTB
   have hC : tcpGraphConst = (NB + 3) * TB := rfl
   have hC1 := one_le_tcpGraphConst
@@ -185,23 +185,23 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricNR_TCP05_KA7
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNR_TCP05_KA7
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCR_TCP05_KA7
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
 theorem firstGraph_centre
-    (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) {eg θ : ℝ} (heg : 0 < eg) (hθ0 : 0 < θ)
@@ -213,7 +213,7 @@ theorem firstGraph_centre
         ∀ x ∈ ball i (10 * ρ i),
           ‖(ρ j / ρ i) • cgpCircleCoord P.toLocalChartFamily j hj x -
               A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-              (ρ j / ρ i) • circleRaw P.toLocalChartPacketsD.toLocalChartPackets j i‖ ≤ θ / 2 ∧
+              (ρ j / ρ i) • circleRaw P.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas j i‖ ≤ θ / 2 ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) x,
             ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w -
                 A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
@@ -277,7 +277,7 @@ theorem firstGraph_centre
                   θ / 20 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) ∧
                 |mvfderiv 𝓘(ℝ, E3) (fun y => P.edge.smoothing y / ρ y) x w| ≤
                   2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))) :
-    ∃ Φ : ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+    ∃ Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiff ℝ ∞ Φ ∧
       (∀ j : P.circle.finite_centres.toFinset, j.1 = i → ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1)) ∧
       (∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst) ∧
@@ -300,39 +300,39 @@ theorem firstGraph_centre
     have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
     linarith only [hΛΔ, hLΛ, mul_nonneg hΔ0.le hΛ]
   obtain ⟨hcnt, hcirc, hslim, hedge, -, hzero⟩ :=
-    input_packet P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT i
-  have hγ : 0 ≤ γ := circle_quality_nonneg P.toLocalChartPacketsD.toLocalChartPackets hi
+    localChartFamily_support_bounds P.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  have hγ : 0 ≤ γ := circle_quality_nonneg P.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas hi
   obtain ⟨-, -, hS1, hE1, -, -, -⟩ :=
-    exists_comparison_list_of_circle_centre P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hγ hi
+    exists_comparison_list_of_circle_centre P.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas hΛ hΔ hμ hτ hLΛ hLmax he hT hγ hi
   choose! Acf hAcf using hCrow
   choose! Asf hAsf using hSrow
   choose! Aef hAef using hErow
   choose! Azf hAzf using hZrow
   obtain ⟨τf, Bτ, cτ, hBτ, hcut, hτm, hτx⟩ := height_data
-    P.toLocalChartPacketsD.toLocalChartPackets hΔ hi hθ0'
+    P.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas hΔ hi hθ0'
     (fun j hj hm => (hedge j hj hm).2.2.1.trans (hedge j hj hm).2.2.2.1) hH
   obtain ⟨hcount, hcountE⟩ := tcpListed_card P.toLocalChartFamily P.zero i hcnt
   set S := tcpListedTags P.toLocalChartFamily P.zero i with hSdef
   set Se := tcpListedEdges P.toLocalChartFamily i with hSedef
   set Ac := tcpAcOf P.toLocalChartFamily P.zero Acf with hAcdef
-  set cc := tcpCcOf P.toLocalChartPacketsD.toLocalChartPackets i with hccdef
-  set A1 := tcpA1Of P.toLocalChartFamily P.zero i Asf Aef Azf with hA1def
+  set cc := tcpCcOf P.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i with hccdef
+  set A1 := affineBlockRow P.toLocalChartFamily P.zero i Asf Aef Azf with hA1def
   set c1 := tcpC1Of P.toLocalChartFamily P.zero i with hc1def
   have hown : ∀ j : P.circle.finite_centres.toFinset, j.1 = i →
-      (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S :=
+      (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S :=
     fun j h => (mem_tcpListedTags (i := i)).mpr (Or.inl h)
   have hSe : ∀ j : P.toLocalChartFamily.edge.finite_centres.toFinset,
-      (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero) ∉ S :=
+      (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∉ S :=
     fun j h => (mem_tcpListedTags (i := i)).mp h
   have hClist : ∀ j : P.circle.finite_centres.toFinset, j.1 ≠ i →
-      (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S →
+      (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S →
       (tsupport (P.circle.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty := by
     intro j hji hjS
     rcases (mem_tcpListedTags (i := i)).mp hjS with h | h
     · exact (hji h).elim
     · exact h
   have hzs : ∀ k : P.zero.finite_centres.toFinset,
-      (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero) ∈ S →
+      (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S →
       1 ≤ (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i := by
     intro k hkS
     have hm := (mem_tcpListedTags (i := i)).mp hkS
@@ -342,7 +342,7 @@ theorem firstGraph_centre
       rw [mem_ball, dist_comm]
       have hrpos := (P.zero.zero k.1 hk).radius_pos
       linarith only [hsh, hrpos]
-    have h := LocalChartPacketsR.zero_ratio_of_meets P hT20 hΛ20 hk
+    have h := LocalChartAtlasWithResidual.zero_ratio_of_meets P hT20 hΛ20 hk
       ⟨i, hib, mem_ball_self (by positivity)⟩
     have hTdiv : (1 : ℝ) ≤ T / 20 := by
       rw [le_div_iff₀ (by norm_num)]
@@ -373,13 +373,13 @@ theorem firstGraph_centre
       exact ⟨norm_edge_row_le hr.1 _
         (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ (hAef j.1 hjc hm).1), hr⟩
   · have hx : x ∈ ball i (10 * ρ i) :=
-      mem_ball.mpr (LocalChartPacketsR.dist_lt_of_norm_coord_le P hi (mem_ball.mp hxi) h8)
+      mem_ball.mpr (LocalChartAtlasWithResidual.dist_lt_of_norm_coord_le P hi (mem_ball.mp hxi) h8)
     have hF : MDifferentiableAt 𝓘(ℝ, E3)
-        𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+        𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
         (cgpGlobalMap P.toLocalChartFamily P.zero) x :=
-      (rowE P.toLocalChartPacketsD.toLocalChartPackets.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ
+      (rowE P.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas.toLocalChartFamilyE P.zero hΛ hΔ0 hμ hτ
         hΔΛs he8).mdifferentiableAt (by simp)
-    have hpt := firstGraph_point P.toLocalChartPacketsD.toLocalChartPackets hi S Se Ac cc A1 c1 Bτ cτ
+    have hpt := firstGraph_point P.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas hi S Se Ac cc A1 c1 Bτ cτ
       τf hθ0' hθ1 hΔ hΛ hF hx hxi h8 hown hSe (fun j hji hjS => ?_) (fun j hjS => ?_)
       (fun k hkS => ?_) (fun k => ?_) ?_ hcut
       (fun y hy k hk => image_eq_zero_of_notMem_tsupport

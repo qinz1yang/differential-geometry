@@ -190,7 +190,7 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late {ε : ℝ}
     _ ≤ Q * (2 * Rk) := mul_le_mul_of_nonneg_left hRt'.2.le hQ0
     _ = 2 * Q * Rk := by ring
 
-theorem hlocBCD_of_localSupplies_gate_late {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_bounded_curvature_at_distance_of_local_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Aseed : ℝ}
     {q : CutoffParameters}
     (hεle : ε ≤ coneAccuracy) {κ : ℝ} (hκ : 0 < κ) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
@@ -1094,7 +1094,7 @@ theorem hfootE_of_fresh_late {P : OrientedThreeStage.{u}} {g : P.Metric}
     hε0 hε hC1f hC2f hm0 hm1 hkk
     (exists_cutoff_record_and_scalar_bound_of_local_scalar_bound (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
       (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (Aseed := Aseed) (q := q)
-      (hlocBCD_of_localSupplies_gate_late (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
+      (local_bounded_curvature_at_distance_of_local_supplies (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
         (C2 := C2) (Ctime := Ctime) (Aseed := Aseed) (q := q) (κ := κ) (Cg := Cg)
         (Cder := Cder) (Cgrad := Cgrad) (phi := phi)
         hεle hκ hphi hmargin hrecords hpinch hderivL hgradL

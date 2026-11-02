@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWire
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841E2EFwd
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingTowerForward
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
@@ -27,7 +27,7 @@ theorem blockData_consts_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedB
     (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j)) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (_ : F.tower = T.toChain.tower)
-      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+      (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
       (N.epsilon = Γ.epsilon ∧ N.C1 = chainC1 Γ ∧ N.C2 = chainC2 Γ ∧
         N.Ctime = Γ.Ctime ∧ N.params.fixed = pB.fixed ∧ N.params.modelRadius = pB.modelRadius ∧
@@ -171,7 +171,7 @@ theorem blockData_consts_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedB
       hcap0.trans a4⟩
 
 theorem gap2_of_consts {P : OrientedThreeStage.{u}} {H : ℕ → ObservedHistory.{u}}
-    {pB : CutoffParameters} {Γ : ClosedBirthConstants} (N : Pre841NativeData H)
+    {pB : CutoffParameters} {Γ : ClosedBirthConstants} (N : CanonicalCurvatureHypotheses H)
     (hε : N.epsilon = Γ.epsilon) (hC1 : N.C1 = chainC1 Γ) (hC2 : N.C2 = chainC2 Γ)
     (hacc : N.params.modelAccuracy = pB.modelAccuracy)
     (h : pB.modelAccuracy ≤ epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P) :
@@ -179,7 +179,7 @@ theorem gap2_of_consts {P : OrientedThreeStage.{u}} {H : ℕ → ObservedHistory
   rw [hε, hC1, hC2, hacc]
   exact h
 
-theorem pre841Data_of_certifiedTower_fwd_gap2 {pB : CutoffParameters}
+theorem exists_kappa_noncollapsing_native_data_of_certified_tower {pB : CutoffParameters}
     {Γ : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0}
     {εReserve : ℝ} (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve)
     (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
@@ -187,7 +187,7 @@ theorem pre841Data_of_certifiedTower_fwd_gap2 {pB : CutoffParameters}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hF : F.tower = T.toChain.tower)
     (hacc₀ : pB.modelAccuracy ≤
       epsilon0 Γ.epsilon (chainC1 Γ) (chainC2 Γ) P) :
-    ∃ N : Pre841NativeData (fun n => (F.tower.history n).toHistory),
+    ∃ N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory),
       (∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal T.toChain).delta t ∧
         N.params.neckRadius t = (chainDiagonal T.toChain).neckRadius t) ∧
       (∀ {A : ℝ}, 0 < A → CollarWindowSupply.{u} N.params →
@@ -234,14 +234,14 @@ theorem pre841Data_of_certifiedTower_fwd_gap2 {pB : CutoffParameters}
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
       (∀ᶠ n in atTop, N.params.neckRadius (t n) ≤ r n) →
-      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
+      Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
   obtain ⟨F', hF', N, rad, Df, εf, cap, mf, hconst, hdiagN, hrad, hnr1, hev, hdomK3, hdomE,
     hdomU⟩ := blockData_consts_of_certifiedTower T hcert
   obtain rfl : F' = F := rawSurgery_ext (hF'.trans hF.symm)
   refine ⟨N, hdiagN, ?_⟩
   intro A hA hP3 hprof ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hratio
-  exact nonempty_pre841Data_of_retention_fwd N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE
+  exact nonempty_kappaNoncollapsing_of_retention_fwd N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE
     hdomU hA hP3 hprof
     (gap2_of_consts N hconst.1 hconst.2.1 hconst.2.2.1 hconst.2.2.2.2.2.2.2.1 hacc₀) ind t p r
     hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hratio

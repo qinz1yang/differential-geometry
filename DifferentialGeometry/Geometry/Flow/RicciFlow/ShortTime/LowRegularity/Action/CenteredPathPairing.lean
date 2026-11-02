@@ -187,7 +187,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
       let R0s := rhsDecomposition0 (I := I) (M := M) g g_bg T hdelta hdeltaZ s
       let Qs := fun U : SmoothCcTensor g 0 2 =>
         ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-          ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+          ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
       let Zs := operatorFieldApply (I := I) (M := M) g 2 2 (Qs T) T
       let PairComms := oneMinusConnLapSmooth (I := I) g 0 2 Zs -
         operatorFieldApply (I := I) (M := M) g 2 2 (Qs LT) T -
@@ -202,7 +202,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
     let Crosss := fun s : ℝ =>
       let Qs := fun U : SmoothCcTensor g 0 2 =>
         ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-          ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+          ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
       operatorFieldApply (I := I) (M := M) g 2 2 (Qs LT) T +
         operatorFieldApply (I := I) (M := M) g 2 2 (Qs T) LT
     (Inner.inner ℝ V (B02 + operatorFieldApply (I := I) (M := M) g 2 2 K0 LT) =
@@ -228,7 +228,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
   let HLT := iteratedCovGrad (I := I) g 0 2 2 LT
   let Q : ℝ → SmoothCcTensor g 2 2 := fun s =>
     ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T T hdelta hdeltaZ
-      ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+      ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
   let A0 : ℝ → SmoothCcTensor g 0 2 := fun s =>
     operatorFieldApply (I := I) (M := M) g 2 2 (R s + K0) T
   let Z0 : ℝ → SmoothCcTensor g 0 2 := fun s =>
@@ -251,7 +251,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
       (δ := delta) (δ' := delta) := by
     rw [linearizedRicciCovariantJetJointSmoothness]
     simpa only [Q] using ricciDeTurckTopOrderPairingCoefficient_joint_contDiff (I := I) (M := M)
-      g T T hdelta hdeltaZ ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps
+      g T T hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps
   have hZ0 := operatorFieldApplication_fixed_jointContMDiffOn (I := I) (M := M) g Q T S hQ
   have hC : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 4
       (fun s => Φ s - Φ0) (δ := delta) (δ' := delta) := by
@@ -281,13 +281,13 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
         (fun s => R s + K0) T S metricPerturbationPathDomain_isOpen hSI hRK
   have hZ0Int : operatorFieldApply (I := I) (M := M) g 2 2
         (ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T T hdelta_lt hdelta hdeltaZ
-          ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps) T =
+          ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps) T =
       pathIntegralCoeffField (I := I) (M := M) g 0 2 Z0 S
         metricPerturbationPathDomain_isOpen hSI (by
           simpa only [Z0, operatorFieldComposition_zero_eq_operatorFieldApply] using hZ0) := by
     simpa only [Z0, Q, S, operatorFieldComposition_zero_eq_operatorFieldApply] using
       ricciDeTurckTopOrderPathIntegralCoefficient_apply (I := I) (M := M) g T T T hdelta_lt hdelta hdeltaZ
-        ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps
+        ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps
   have hCInt : rhsTopPathIntegral (I := I) (M := M) g T 0
         hdelta_lt hdelta hdelta_lt hdeltaZ - Φ0 =
       pathIntegralCoeffField (I := I) (M := M) g 4 2
@@ -355,7 +355,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
           oneMinusConnLapSmooth (I := I) g 0 2
             (operatorFieldApply (I := I) (M := M) g 2 2
               (ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T T hdelta_lt hdelta hdeltaZ
-                ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps) T) +
+                ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps) T) +
           oneMinusConnLapSmooth (I := I) g 0 2
             (operatorFieldApply (I := I) (M := M) g 4 2
               (rhsTopPathIntegral (I := I) (M := M) g T 0
@@ -370,7 +370,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
        let R0s := rhsDecomposition0 (I := I) (M := M) g g_bg T hdelta hdeltaZ s
        let Qs := fun U : SmoothCcTensor g 0 2 =>
          ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-           ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+           ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
        let Zs := operatorFieldApply (I := I) (M := M) g 2 2 (Qs T) T
        let PairComms := oneMinusConnLapSmooth (I := I) g 0 2 Zs -
          operatorFieldApply (I := I) (M := M) g 2 2 (Qs LT) T -
@@ -384,7 +384,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
            operatorFieldApply (I := I) (M := M) g 4 2 Cs HLT) - Zs) +
       (let Qs := fun U : SmoothCcTensor g 0 2 =>
          ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-           ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+           ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
        operatorFieldApply (I := I) (M := M) g 2 2 (Qs LT) T +
          operatorFieldApply (I := I) (M := M) g 2 2 (Qs T) LT) =
       oneMinusConnLapSmooth (I := I) g 0 2 (A0 s) +
@@ -416,7 +416,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
             oneMinusConnLapSmooth (I := I) g 0 2
               (operatorFieldApply (I := I) (M := M) g 2 2
                 (ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T T hdelta_lt
-                  hdelta hdeltaZ ricciDecompositionQA ricciDecompositionQB
+                  hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations
                     lieDecompositionQ lieDecompositionEps) T) +
             oneMinusConnLapSmooth (I := I) g 0 2
               (operatorFieldApply (I := I) (M := M) g 4 2
@@ -439,7 +439,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
             let R0s := rhsDecomposition0 (I := I) (M := M) g g_bg T hdelta hdeltaZ s
             let Qs := fun U : SmoothCcTensor g 0 2 =>
               ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-                ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+                ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
             let Zs := operatorFieldApply (I := I) (M := M) g 2 2 (Qs T) T
             let PairComms := oneMinusConnLapSmooth (I := I) g 0 2 Zs -
               operatorFieldApply (I := I) (M := M) g 2 2 (Qs LT) T -
@@ -453,7 +453,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
                 operatorFieldApply (I := I) (M := M) g 4 2 Cs HLT) - Zs) +
             (let Qs := fun U : SmoothCcTensor g 0 2 =>
               ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-                ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+                ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
              operatorFieldApply (I := I) (M := M) g 2 2 (Qs LT) T +
                operatorFieldApply (I := I) (M := M) g 2 2 (Qs T) LT))) =
       fun s : ℝ => Inner.inner ℝ V

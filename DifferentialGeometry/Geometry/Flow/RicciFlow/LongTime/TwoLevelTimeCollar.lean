@@ -34,12 +34,12 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1std p6X2std p6Ctime p6BadC htransMBad)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime
 
-theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g :
+theorem exists_twoLevelCanonicalLateTimeCoreWithCollar_of_localSelection (P : OrientedThreeStage.{u}) (g :
   P.Metric)
     (hkerFx : KernelExpT.{u}) (hkerF8 : KernelDecT.{u})
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
@@ -75,8 +75,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder → ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6.{u} p6X1std.{u} Γ →
-      C2 = C2P6.{u} p6X2std.{u} Γ →
+      C1 = firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ →
+      C2 = secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → (∀ n, Θ n ≤ T₀ n) →
       Qt = (fun _ => (0 : ℝ)) →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -283,8 +283,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder → ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6.{u} p6X1std.{u} Γ →
-      C2 = C2P6.{u} p6X2std.{u} Γ →
+      C1 = firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ →
+      C2 = secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → (∀ n, Θ n ≤ T₀ n) →
       Qt = (fun _ => (0 : ℝ)) →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -489,8 +489,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder → ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6.{u} p6X1std.{u} Γ →
-      C2 = C2P6.{u} p6X2std.{u} Γ →
+      C1 = firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ →
+      C2 = secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → (∀ n, Θ n ≤ T₀ n) →
       Qt = (fun _ => (0 : ℝ)) →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -751,8 +751,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder → ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6.{u} p6X1std.{u} Γ →
-      C2 = C2P6.{u} p6X2std.{u} Γ →
+      C1 = firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ →
+      C2 = secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Csel Γ T F q → (∀ n, Θ n ≤ T₀ n) →
       Qt = (fun _ => (0 : ℝ)) →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -1047,8 +1047,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6.{u} p6X1std.{u} Γ →
-      C2 = C2P6.{u} p6X2std.{u} Γ →
+      C1 = firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ →
+      C2 = secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -1119,8 +1119,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6.{u} p6X1std.{u} Γ →
-      C2 = C2P6.{u} p6X2std.{u} Γ →
+      C1 = firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ →
+      C2 = secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
       ∀ Aseed : ℝ, 1 < Aseed →
         ∀ (T r : ℝ), 0 < T → 0 < r →
@@ -1198,8 +1198,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
     DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q →
     pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
     2 ≤ pB.modelOrder → collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
-    CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
-      (C2P6.{u} p6X2std.{u} Γ) (LongTime.p6Ctime.{u} Γ) := by
+    CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+      (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) (LongTime.p6Ctime.{u} Γ) := by
   have hmargin := @hmargin_slot P g εP6
   have hrecords := @hrecords_slot P g εP6
   have hderivL := @hderivL_slot_of_hgood_stay P g εP6 Cgsel hCg4 hstaySlot
@@ -1228,11 +1228,11 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
   have hFF : F = F₀ := DifferentialGeometry.RicciFlow.LongTime.rawSurgery_ext (hF.trans hF₀.symm)
   subst F₀
   have hOS := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
-    (le_refl (DifferentialGeometry.RicciFlow.Surgery.C1ceil.{u} Γ)) (le_refl (DifferentialGeometry.RicciFlow.Surgery.C2ceil.{u} Γ))
+    (le_refl (DifferentialGeometry.RicciFlow.Surgery.surgeryFirstCeiling.{u} Γ)) (le_refl (DifferentialGeometry.RicciFlow.Surgery.surgerySecondCeiling.{u} Γ))
     (le_refl Γ.Ctime)
   have hcan₁ := DifferentialGeometry.RicciFlow.LongTime.hcan1_of_scrsPlus_fine hS hfine F q hF hq
   obtain ⟨hcb, hL1, hL2, -⟩ := hrestP_bad_numerics.{u} Γ
-    (C1 := C1P6.{u} p6X1std.{u} Γ) (C2 := C2P6.{u} p6X2std.{u} Γ)
+    (C1 := firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (C2 := secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)
     (Ctime := LongTime.p6Ctime.{u} Γ) le_rfl le_rfl le_rfl
   have hdom := DifferentialGeometry.RicciFlow.LongTime.hdomL_bad.{u} Γ
   have hc1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadC.{u} Γ
@@ -1241,14 +1241,14 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
   have hC2f : 1 ≤ 1200 * p6BadC.{u} Γ := by linarith only [hc1]
   have hm1 : htransMBad.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
   have hE := transverse_estimate_of_late_linked_records (F := F) (qc := q₀) (ε := Γ.epsilon)
-    (C1 := C1P6.{u} p6X1std.{u} Γ) (C2 := C2P6.{u} p6X2std.{u} Γ)
+    (C1 := firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (C2 := secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)
     (Ctime := LongTime.p6Ctime.{u} Γ)
     (C1f := max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ))
     (C2f := 1200 * p6BadC.{u} Γ) (m := htransMBad.{u} Γ)
     (η₁ := p6FineEta Γ.epsilon) (C1₁ := p6BadC.{u} Γ) (C2₁ := p6BadC.{u} Γ)
     (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos Γ.epsilon_pos)
     (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le Γ.epsilon)
-    (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS Γ.epsilon)
+    (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness Γ.epsilon)
     hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith only [hdom.2])
   have hCtt : Csel Γ T F q ≤ LongTime.p6Ctime.{u} Γ := hCselLe T F q hfine
   clear hCselLe
@@ -1256,8 +1256,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
       rfl rfl rfl rfl
   obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
       rfl rfl rfl rfl rfl
-  have hfoot := hfootE_of_fresh_hP6bEnv_HIProp (P := P) (g := g) (F := F) (ε := Γ.epsilon)
-    (C1 := C1P6.{u} p6X1std.{u} Γ) (C2 := C2P6.{u} p6X2std.{u} Γ)
+  have hfoot := nonempty_bufferedFootprintData_of_fresh_environment_hamiltonIvey (P := P) (g := g) (F := F) (ε := Γ.epsilon)
+    (C1 := firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (C2 := secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)
     (Ctime := LongTime.p6Ctime.{u} Γ) (q := q)
     (C1f := max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ))
     (C2f := 1200 * p6BadC.{u} Γ) (m := htransMBad.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
@@ -1288,7 +1288,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
   have hbF8 : ∀ n, ΘF8 n ≤ T₀ n := by simpa using hb 3
   have hbnd := DifferentialGeometry.RicciFlow.LongTime.p6Ctime_bounds.{u} Γ
   have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
-    (C1 := C1P6.{u} p6X1std.{u} Γ) (C2 := C2P6.{u} p6X2std.{u} Γ)
+    (C1 := firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (C2 := secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)
     (Ctime := LongTime.p6Ctime.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ)

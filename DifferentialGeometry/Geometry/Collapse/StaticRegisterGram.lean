@@ -38,8 +38,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-def Tcp01GramQuadOutC
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+def circleCoordGramQuadBound
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (κ : ℝ) : Prop :=
   ∀ j (hj : j ∈ P.circle.centres) x, x ∈ ball j (200 * ρ j) → ∀ ξ : ℝ², ‖ξ‖ = 1 →
     (∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ j)⁻¹ ^ 2 * g.inner x w w = 1 →
@@ -50,9 +50,9 @@ def Tcp01GramQuadOutC
       1 - κ ≤ inner ℝ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w) ξ ^ 2
 
 theorem gram_quad
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1 / 10) (hβ0 : 0 ≤ β 2) (hβγ : β 2 ≤ γ / 2)
-    (hβ : β 2 ≤ 1 / 10000000) : Tcp01GramQuadOutC P (3 * γ) := by
+    (hβ : β 2 ≤ 1 / 10000000) : circleCoordGramQuadBound P (3 * γ) := by
   intro j hj x hx
   have h := gram P hγ hβ hj hx
   exact gram_quad_of_singular {w | (ρ j)⁻¹ ^ 2 * g.inner x w w = 1}
@@ -62,9 +62,9 @@ theorem gram_quad
 theorem gram_display {γ' : ℝ} (hγ : 0 < γ') : 3 * γ' < 16 * γ' / 4 := by
   linarith
 
-theorem Tcp01GramQuadOutC.singular_norm
-    {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
-    {κ : ℝ} (hG : Tcp01GramQuadOutC P κ) (hκ : κ ≤ 1 / 10) {j : X} (hj : j ∈ P.circle.centres)
+theorem circleCoordGramQuadBound.singular_norm
+    {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
+    {κ : ℝ} (hG : circleCoordGramQuadBound P κ) (hκ : κ ≤ 1 / 10) {j : X} (hj : j ∈ P.circle.centres)
     {x : X} (hx : x ∈ ball j (200 * ρ j)) :
     (∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ w : TangentSpace 𝓘(ℝ, E3) x, (ρ j)⁻¹ ^ 2 * g.inner x w w = 1 ∧
       9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w) ξ) ∧
@@ -107,7 +107,7 @@ theorem ClosedStaticThresholds.withGram_below {D : ClosedEarlyData} (U : ClosedS
   ΔLow_ge := fun _ _ _ _ => le_rfl
   errorsUp_le := fun _ _ _ => le_rfl
   sectionUp_le := fun _ _ _ _ => le_rfl
-  lfr29W_le := fun _ _ _ _ _ => le_rfl
+  coarseBorderScale_le := fun _ _ _ _ _ => le_rfl
   endpointUp_le := fun _ _ _ _ _ _ => le_rfl
   σcolUp_le := fun _ _ _ _ _ _ _ => le_rfl
   scaleUp_le := fun _ _ _ _ => le_rfl
@@ -142,7 +142,7 @@ theorem ClosedFamilyInstanceAtRegister.gram {K : ℕ} {D : ClosedEarlyData}
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
-    Tcp01GramQuadOutC F.family.toLocalChartPackets (3 * R.later.circle.γ) ∧
+    circleCoordGramQuadBound F.family.toLocalChartAtlas (3 * R.later.circle.γ) ∧
       3 * R.later.circle.γ < 16 * R.later.circle.γ / 4 ∧
       ∀ j (hj : j ∈ F.family.circle.centres) x, x ∈ ball j (200 * F.ρ j) →
         (∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ w : TangentSpace 𝓘(ℝ, E3) x,
@@ -154,7 +154,7 @@ theorem ClosedFamilyInstanceAtRegister.gram {K : ℕ} {D : ClosedEarlyData}
   have hβ0 : 0 ≤ R.β 2 := by
     rw [R.β_two]
     exact R.later.β₂_pos.le
-  have hG := gram_quad F.family.toLocalChartPackets hγ.le (by linarith) hβ0 hβγ
+  have hG := gram_quad F.family.toLocalChartAtlas hγ.le (by linarith) hβ0 hβγ
     (by norm_num at hβ ⊢; linarith)
   exact ⟨hG, gram_display hγ, fun j hj x hx =>
     hG.singular_norm (by linarith) hj hx⟩
@@ -164,7 +164,7 @@ theorem ClosedFamilyInstanceDensity.gram {K : ℕ} {D : ClosedEarlyData}
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceDensity K R M δ εr Λz) :
-    Tcp01GramQuadOutC F.family.toLocalChartPackets (3 * R.later.circle.γ) ∧
+    circleCoordGramQuadBound F.family.toLocalChartAtlas (3 * R.later.circle.γ) ∧
       3 * R.later.circle.γ < 16 * R.later.circle.γ / 4 ∧
       ∀ j (hj : j ∈ F.family.circle.centres) x, x ∈ ball j (200 * F.ρ j) →
         (∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ w : TangentSpace 𝓘(ℝ, E3) x,

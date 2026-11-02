@@ -743,7 +743,7 @@ theorem ricRicciIdAt
         (I := I) (lcAt_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt] using htf x
   have h20 :
-      DifferentialGeometry.Tensor.RicciIdentity.Nabla20SRealizesAt (I := I) 2
+      DifferentialGeometry.Tensor.RicciIdentity.SecondNablaRealizesAt (I := I) 2
         (S.family.connection (t : Real)) (S.ricci (t : Real))
         (solutionNabRic (I := I) S (t : Real)) x
         (solutionNab2Ric (I := I) S (t : Real) x) := by

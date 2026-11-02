@@ -14,31 +14,31 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collar_edist_comm (g : SmoothRiemannianMetric I3 M) (x y : M) :
-    riemannianEDistOf (I := I3) g x y = riemannianEDistOf (I := I3) g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
+private theorem collar_edist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
+    riemannianEDistOf (I := ThreeSpaceModel) g x y = riemannianEDistOf (I := ThreeSpaceModel) g y x := by
+  let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_comm
 
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collar_edist_triangle (g : SmoothRiemannianMetric I3 M) (x y z : M) :
-    riemannianEDistOf (I := I3) g x z ≤
-      riemannianEDistOf (I := I3) g x y + riemannianEDistOf (I := I3) g y z := by
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
+private theorem collar_edist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
+    riemannianEDistOf (I := ThreeSpaceModel) g x z ≤
+      riemannianEDistOf (I := ThreeSpaceModel) g x y + riemannianEDistOf (I := ThreeSpaceModel) g y z := by
+  let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_triangle
 
 theorem collarSectionDiameter_exists :
     ∃ D : ℝ, 0 < D ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric IC Cylinder)
-        (g : ℝ → SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+        (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
         (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
         MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps →
         eps ≤ 1 → 0 ∈ times → U ⊆ F.source → (∀ y : Sphere 2, (y, z) ∈ U) →
@@ -48,10 +48,10 @@ theorem collarSectionDiameter_exists :
   refine ⟨2 * B, by positivity, ?_⟩
   intro M _ _ _ _ _ C h g F U times order eps z cmp hmetric heps heps1 hzero hsource hlevel x y
   obtain ⟨gamma, hstart, hend, hgamma, hlen⟩ := hpaths x y
-  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 (fun s : ℝ => (gamma s, z)) (Set.Icc 0 1) :=
+  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s : ℝ => (gamma s, z)) (Set.Icc 0 1) :=
     hgamma.prodMk contMDiffOn_const
   have hinside : ∀ s ∈ Set.Icc (0 : ℝ) 1, (gamma s, z) ∈ U := fun s _ => hlevel (gamma s)
-  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) I3 1
+  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1
       ((F : Cylinder → M) ∘ (fun s : ℝ => (gamma s, z))) (Set.Icc 0 1) :=
     (F.contMDiffOn_toFun.of_le (by simp)).comp hcyl fun s hs => hsource (hinside s hs)
   have hdist := edistOf_le_metricPathELength (g 0) (by norm_num : (0 : ℝ) ≤ 1) hcomp
@@ -76,10 +76,10 @@ theorem collarSectionDiameter_exists :
 theorem collarAxialBound_exists :
     ∃ V : ℝ, 0 < V ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (C : CylinderReference) (g : ℝ → SmoothRiemannianMetric I3 M)
-        (F : PartialDiffeomorph IC I3 Cylinder M ∞) (U : Set Cylinder) (times : Set ℝ)
-        (order : ℕ) (eps : ℝ) (h : ℝ → SmoothRiemannianMetric IC Cylinder),
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (C : CylinderReference) (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
+        (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) (U : Set Cylinder) (times : Set ℝ)
+        (order : ℕ) (eps : ℝ) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder),
         MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps →
         eps ≤ 1 → 0 ∈ times → U ⊆ F.source →
         Set.univ ×ˢ Set.Icc (-10 : ℝ) 10 ⊆ U →

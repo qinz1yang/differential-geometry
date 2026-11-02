@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateHB
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongCertificateHeadHP
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateHP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowReadyRNUM
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterRowPrerequisites
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryStrongCertificateHeadHP
 
 set_option autoImplicit false
@@ -36,9 +36,9 @@ theorem member_separated_to_labelled_certificate_of_exit_lift {K : ℕ} {hK : 10
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice K hK A hA egOf)
     (Sq : BoundaryStandingSequence K A
-      (bdryThresholdsBA K hK A hA EW.θ EW.νBA).δStar)
-    {V : ℝ} (R : BoundaryRegisterOverXBA EW.early V) {m : ℕ}
-    (hm : BoundaryMemberOutputXBA Sq m R)
+      (bdryThresholdsAugmented K hK A hA EW.θ EW.splittingMargin).δStar)
+    {V : ℝ} (R : BoundaryRegisterOverChainScale EW.early V) {m : ℕ}
+    (hm : BoundaryMemberOutputWithChainScale Sq m R)
     {oM : ManifoldOrientation 𝓘(ℝ, E3) ((Sq.W m).pieceInterior ⊤) 3}
     (Sup : BoundarySupply K A EW.early.β R.βd R.εN EW.early.Λ EW.early.w EW.early.Δ EW.early.σs
       EW.early.σc EW.early.μ EW.early.b EW.early.s EW.early.b' EW.early.s' EW.early.ε
@@ -51,24 +51,24 @@ theorem member_separated_to_labelled_certificate_of_exit_lift {K : ℕ} {hK : 10
     (mr : MemberRowReady EW.early.toBoundaryEarlyOver m)
     (rr : RegisterRowReady R.toBoundaryRegisterOver (c 2))
     (hT : 1000 * EW.early.Δ ≤ EW.early.T)
-    (hσL : (bcf02Sigma EW.early.Δ)⁻¹ ≤ R.Lmax)
-    (hbη : EW.early.b ≤ bcf02Eta EW.early.Δ)
-    (h3b : 3 * EW.early.b ≤ bcf02Sigma EW.early.Δ)
+    (hσL : (edgeReplacementScale EW.early.Δ)⁻¹ ≤ R.Lmax)
+    (hbη : EW.early.b ≤ edgeReplacementCutoff EW.early.Δ)
+    (h3b : 3 * EW.early.b ≤ edgeReplacementScale EW.early.Δ)
     (hbH : EW.early.b * (2 * (20 * EW.early.Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * EW.early.Δ * EW.early.Λ < 1 / 100000)
     (hμΔ : EW.early.μ * EW.early.Δ < 1 / 10000)
     {DP : BoundaryAugmentedPlaneModel Sup (actualSlots Sup) Γ Sg eg}
-    (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
-    (hrim : ∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+    (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+    (hrim : ∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧
         Kc.remainder ∩ frontier Kc.M₂ ⊆
           frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
         Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ⊆
           Kc.remainder)
-    (hlift : ∀ (dec : BoundaryDecompositionV2b C.toChain)
-      (zc : BoundaryZeroCuspExit74b C.toChain dec),
-      ∃ X : BoundaryLandingExits74b C.toChain dec, X.zc = zc) :
+    (hlift : ∀ (dec : BoundaryDecompositionSourceBufferedFive C.toChain)
+      (zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec),
+      ∃ X : BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc) :
     letI := Sq.conn m
     ∃ Et : BoundaryTori (Sq.W m) (Sq.B m).count,
       Nonempty {D : DecompositionCertificate (Sq.W m) Et // D.RimProduct} ∧
@@ -97,7 +97,7 @@ theorem member_separated_to_labelled_certificate_of_exit_lift {K : ℕ} {hK : 10
       div_lt_div_of_pos_right hb' (by norm_num)
     exact (EW.early.s_lt_b'.trans h1).trans
       (by norm_num : ((1 : ℝ) / 1000000) / 100000 < 1 / 1000000)
-  refine labelledCertificate_of_packetLabels Sup ?_
+  refine labelledCertificate_of_cuspComponents Sup ?_
   exact C.boundary_graphPresentation hβ2 hγ hd hK5 mr.index hμ hτ hσc hbA hC hε0 hε
     hγc hγc1 hβc1 hεr he R.rd_pos R.toBoundaryRegisterOver.rd_lt_ten_thousandth
     rr.rd_mul (memberPremise hm) EW.θ_lt hΔ EW.early.Λ_pos.le hT EW.early.σs_pos.le

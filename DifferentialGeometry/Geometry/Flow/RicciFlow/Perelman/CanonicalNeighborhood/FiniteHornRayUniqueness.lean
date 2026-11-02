@@ -71,12 +71,12 @@ private def spliceEndRay {E : UniformSpace.Completion W}
       · simp only [ite_eq_right hst, ite_eq_right hrt]
         exact a.minimizing s hs r hr
 
-variable [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
+variable [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem geodesics_eqOn_of_common_germ
-    (g : SmoothRiemannianMetric I3 W) {f h : ℝ → W} {L q : ℝ}
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) {f h : ℝ → W} {L q : ℝ}
     (hq : q ∈ Ioo 0 L)
     (hf : Geodesic.IsGeodesicOn g f (Ioo 0 L))
     (hh : Geodesic.IsGeodesicOn g h (Ioo 0 L))
@@ -88,7 +88,7 @@ private theorem geodesics_eqOn_of_common_germ
 variable [SigmaCompactSpace W]
 
 theorem finiteHorn_endRay_unique_inward
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint, ∀ t : ℝ,
       0 < t → t < min a.length d → t ≤ b.length → a.point t = b.point t →
       ∀ s ∈ Ioc 0 t, a.point s = b.point s := by

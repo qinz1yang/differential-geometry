@@ -23,75 +23,75 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-structure Gaf02RoughDataJA
+structure RoughChartOutputWithAdjustmentBound
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-    (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (cadj : ℝ) : Prop
-    extends Gaf02RoughData C where
+    (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) (cadj : ℝ) : Prop
+    extends RoughStratumCharts C where
   c_lt_adj : c 2 < cadj
   c_two_lt : c 2 < 1 / 1000
 
-namespace Gaf02RoughDataJA
+namespace RoughChartOutputWithAdjustmentBound
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-  {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw} {cadj : ℝ}
+  {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {cadj : ℝ}
 
-theorem c_two_lt_five_hundred_twelfth (R : Gaf02RoughDataJA C cadj) : c 2 < 1 / 512 :=
+theorem c_two_lt_five_hundred_twelfth (R : RoughChartOutputWithAdjustmentBound C cadj) : c 2 < 1 / 512 :=
   R.c_two_lt.trans (by norm_num)
 
-theorem sigma_le_and_c_two_lt_min (R : Gaf02RoughDataJA C cadj) :
+theorem sigma_le_and_c_two_lt_min (R : RoughChartOutputWithAdjustmentBound C cadj) :
     (∀ j, S j ≤ Ξ j / 10000) ∧ c 2 < min cadj (min (1 / 1000) (1 / 512)) :=
   ⟨fun j => (R.sigma_le j).le, lt_min R.c_lt_adj (lt_min R.c_two_lt R.c_two_lt_five_hundred_twelfth)⟩
 
-end Gaf02RoughDataJA
+end RoughChartOutputWithAdjustmentBound
 
 section Object
 
-structure Gaf02ChainEJA
+structure StageChainWithAdjustmentBound
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) (cadj : ℝ) : Type
-    extends Gaf02ChainE P Kj Ξ Γ S eg c cw where
+    extends StageChainWithPlanes P Kj Ξ Γ S eg c cw where
   c_lt_adj : c 2 < cadj
   c_two_lt : c 2 < 1 / 1000
 
 end Object
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem roughJA (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
-    Gaf02RoughDataJA C.toChain cadj :=
+theorem roughJA (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :
+    RoughChartOutputWithAdjustmentBound C.toChain cadj :=
   { C.rough with c_lt_adj := C.c_lt_adj, c_two_lt := C.c_two_lt }
 
-theorem c_two_lt_five_hundred_twelfth (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) : c 2 < 1 / 512 :=
+theorem c_two_lt_five_hundred_twelfth (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) : c 2 < 1 / 512 :=
   C.roughJA.c_two_lt_five_hundred_twelfth
 
-theorem sigma_le_and_c_two_lt_min (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+theorem sigma_le_and_c_two_lt_min (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :
     (∀ j, S j ≤ Ξ j / 10000) ∧ c 2 < min cadj (min (1 / 1000) (1 / 512)) :=
   C.roughJA.sigma_le_and_c_two_lt_min
 
-theorem toGaf02ChainE_E_scale (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
-    C.toGaf02ChainE.E = C.toChain.E ∧ C.toGaf02ChainE.scale = C.toChain.scale :=
+theorem toChainWithPlanes_map_eq_and_scale_eq (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :
+    C.toStageChainWithPlanes.E = C.toChain.E ∧ C.toStageChainWithPlanes.scale = C.toChain.scale :=
   ⟨rfl, rfl⟩
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-def withJA (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (R : Gaf02RoughDataJA C.toChain cadj) :
-    Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj :=
+def withJA (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (R : RoughChartOutputWithAdjustmentBound C.toChain cadj) :
+    StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj :=
   { C with c_lt_adj := R.c_lt_adj, c_two_lt := R.c_two_lt }
 
-theorem withJA_toGaf02ChainE (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughDataJA C.toChain cadj) : (C.withJA R).toGaf02ChainE = C :=
+theorem withJA_toGaf02ChainE (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
+    (R : RoughChartOutputWithAdjustmentBound C.toChain cadj) : (C.withJA R).toStageChainWithPlanes = C :=
   rfl
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
 end DifferentialGeometry.Geometry.Collapse

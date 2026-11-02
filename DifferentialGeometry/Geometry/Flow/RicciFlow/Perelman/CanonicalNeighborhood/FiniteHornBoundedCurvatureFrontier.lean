@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarBallProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DistanceCurvatureEscape
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
@@ -24,7 +24,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem subsequenceCurvatureEscape_of_not_boundedAtDistance_of_modelScale
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
@@ -55,19 +55,19 @@ abbrev CurvatureEscapeRealization.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : 
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi,
       ¬ BoundedAtDistance X → Nonempty (FiniteControlledRadius X)
 
-abbrev FiniteHornConeLimitProducer.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
+abbrev FiniteHornConeLimitShell.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi,
       Nonempty (RealizedFiniteHorn X.toFlowSequence) →
         Nonempty (ConeFlowLimit X.toFlowSequence)
 
-theorem boundedAtDistance_of_curvatureEscapeRealization_of_finiteHornConstruction_of_coneLimitProducer
+theorem boundedAtDistance_of_curvatureEscapeRealization_of_finiteHornConstruction_of_coneLimit
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hesc : CurvatureEscapeRealization.{u} kappa sigma Phi)
     (hconstruction : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         Nonempty (FiniteControlledRadius X) → Nonempty (RealizedFiniteHorn X.toFlowSequence))
-    (hcone : FiniteHornConeLimitProducer.{u} kappa sigma Phi) :
+    (hcone : FiniteHornConeLimitShell.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, BoundedAtDistance X := by
   obtain ⟨e₁, he₁, h₁⟩ := hesc

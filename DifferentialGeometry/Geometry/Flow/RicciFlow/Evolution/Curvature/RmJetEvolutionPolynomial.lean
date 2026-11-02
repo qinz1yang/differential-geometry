@@ -163,7 +163,7 @@ omit [SigmaCompactSpace M] in
 theorem eval_curvatureJetDriftPoly (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
     {x : M} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (slots : Fin 4 → Fin n) :
     component0S (I := I) basis
-        (ricciDrift04 (I := I) (S.base.metric t) x) slots =
+        (ricciDrift (I := I) (S.base.metric t) x) slots =
       MvPolynomial.eval (curvatureJetPolynomialValues (I := I) (M := M) S 2 t basis)
         (curvatureJetDriftPoly (n := n) slots) := by
   have hrm04 : (S.base.rm04 t) x = metricRm04At (I := I) (M := M) (S.base.metric t) x :=
@@ -197,7 +197,7 @@ theorem eval_curvatureJetDriftPoly (S : SolutionOn (I := I) (M := M) D) (t : ℝ
     funext q
     fin_cases q <;> simp [vec4]
   rw [component0S_apply, hvec]
-  change Tensor0SSpace.eval (ricciDrift04 (I := I) (S.base.metric t) x)
+  change Tensor0SSpace.eval (ricciDrift (I := I) (S.base.metric t) x)
       (vec4 (I := I) (basis (slots 0)) (basis (slots 1)) (basis (slots 2))
         (basis (slots 3))) = _
   rw [ricciDrift_comp (I := I) (S.base.metric t) basis

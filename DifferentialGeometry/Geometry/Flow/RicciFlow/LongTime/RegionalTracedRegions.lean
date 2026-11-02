@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862HG2cR
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL82RegMain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionsOfRegularModelProfile
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalScalarCurvatureBound
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -135,9 +135,9 @@ theorem tracedRegionStep_of_region {P : OrientedThreeStage.{u}} {g : P.Metric}
               (X.point ((sliceTowerHistory s).activeStage w) ((sliceTowerHistory s).activeStage_mono haw)
                 ((sliceTowerHistory s).activeStage_mono hwu))
               (κ * r) (τ₂ * r ^ 2) (K * (r ^ 2)⁻¹))) :=
-  exists_traced_regions_of_seed_and_regional_kl82 Hp (hSeed Hp) (hUR Hp hdec hprof) exists_regionalVolumeAndCurvatureBounds
+  exists_tracedRegion_of_seed_and_regionalCurvatureBound Hp (hSeed Hp) (regular_trace_extension_of_strip_seed Hp hdec hprof) exists_regionalVolumeAndCurvatureBounds
 
-theorem hG2c_R_closed {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_tracedRegion_of_regularSlice {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
@@ -171,6 +171,6 @@ theorem hG2c_R_closed {P : OrientedThreeStage.{u}} {g : P.Metric}
               (X.point (s.history.activeStage u) (s.history.activeStage_mono hau)
                 (s.history.activeStage_mono hut))
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) :=
-  hG2c_R Hp hdec hP2 hprof exists_regionalVolumeAndCurvatureBounds
+  exists_uniform_traced_regions_of_regular_model_profile Hp hdec hP2 hprof exists_regionalVolumeAndCurvatureBounds
 
 end DifferentialGeometry.RicciFlow.LongTime

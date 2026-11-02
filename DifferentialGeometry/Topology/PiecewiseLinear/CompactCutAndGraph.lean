@@ -23,7 +23,7 @@ variable {C V : Set (EuclideanSpace ℝ (Fin 3))}
   {H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
   {env : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
 
-theorem exists_compactCutAndGraph (h331 : Moise331OnTube) (hC : IsPLBall 3 C) (hV : IsOpen V)
+theorem exists_compactCutAndGraph (h331 : PLTubeApproximationExtension) (hC : IsPLBall 3 C) (hV : IsOpen V)
     (hCV : C ⊆ V) (hh : Topology.IsEmbedding (V.domRestrict h)) (hε : 0 < ε) :
     ∃ (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
       (src srcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)))

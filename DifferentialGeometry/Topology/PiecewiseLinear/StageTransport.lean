@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
-import DifferentialGeometry.Topology.PiecewiseLinear.Transition361
+import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
 
 open Set Topology
 
@@ -320,7 +320,7 @@ end LocallyFinitePieceTower
 
 section Obligation
 
-def Moise352StageInjection (n : ℕ) : Prop :=
+def PLApproximationStagewise (n : ℕ) : Prop :=
   ∀ {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [SecondCountableTopology M₁]
     [MetricSpace M₂] [SecondCountableTopology M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M₁]
@@ -369,7 +369,7 @@ variable {n : ℕ} {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁]
   [HasGroupoid M₁ (plGroupoid n)] [HasGroupoid M₂ (plGroupoid n)]
 
 theorem exists_isPLOn_injOn_dist_lt_coreSpace_zero
-    (H : Moise352StageInjection.{u} n) {K : Set M₁} (T : LocallyFinitePieceTower n M₁ K)
+    (H : PLApproximationStagewise.{u} n) {K : Set M₁} (T : LocallyFinitePieceTower n M₁ K)
     (hT : ∀ i, IsCombinatorialManifoldWithBoundary n (T.piece i).piece.complex)
     {h : M₁ → M₂} (hh : Topology.IsEmbedding (K.domRestrict h)) {φ : M₁ → ℝ}
     (hφ : ∃ c : ℝ, 0 < c ∧ ∀ x ∈ T.coreSpace 0, c ≤ φ x) :
@@ -384,7 +384,7 @@ theorem exists_isPLOn_injOn_dist_lt_coreSpace_zero
   exact ⟨f', hf', hinj', fun x hx => lt_of_lt_of_le (hd' x hx) (hcle x hx)⟩
 
 theorem exists_pos_forall_exists_isPLOn_injOn_eqOn_dist_lt_coreSpace_succ
-    (H : Moise352StageInjection.{u} n) {K : Set M₁} (T : LocallyFinitePieceTower n M₁ K)
+    (H : PLApproximationStagewise.{u} n) {K : Set M₁} (T : LocallyFinitePieceTower n M₁ K)
     (hT : ∀ i, IsCombinatorialManifoldWithBoundary n (T.piece i).piece.complex)
     {h : M₁ → M₂} (hh : Topology.IsEmbedding (K.domRestrict h)) (i : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ η > 0, ∀ g : M₁ → M₂, IsPLHomeomorphInto n g (T.coreSpace i) →

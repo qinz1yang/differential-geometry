@@ -26,11 +26,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 private local instance comparisonRestrictionSourceC1
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) : IsManifold I3 1 F.M :=
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private local instance comparisonRestrictionLimitC1
-    (L : PointedRiemannianManifold.{u, 0, 0} (I := I3)) : IsManifold I3 1 L.M :=
+    (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) : IsManifold ThreeSpaceModel 1 L.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private local instance comparisonRestrictionBufferSigma (epsilon : ℝ) :
@@ -39,29 +39,29 @@ private local instance comparisonRestrictionBufferSigma (epsilon : ℝ) :
     (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
 
 private def restrictedCylinderTensor
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := I3)}
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ L.M)
-    (epsilon : ℝ) (A : Tensor0SField (I := I3) (M := L.M) (n := ∞) 2) :
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)}
+    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
+    (epsilon : ℝ) (A : Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2) :
     Tensor0SField (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer epsilon) (n := ∞) 2 :=
   restrictOpen0S (I := SpatialNeckCylinderModel) 2 (V := spatialNeckBuffer epsilon)
     (pullbackTensor02FieldCross e A)
 
 private theorem restrictedCylinderTensor_apply
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := I3)}
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ L.M)
-    (epsilon : ℝ) (A : Tensor0SField (I := I3) (M := L.M) (n := ∞) 2)
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)}
+    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
+    (epsilon : ℝ) (A : Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2)
     (x : spatialNeckBuffer epsilon) (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
     restrictedCylinderTensor e epsilon A x v = A (e x)
-      (fun j => mfderiv SpatialNeckCylinderModel I3 e (x : SpatialNeckCylinder) (v j)) :=
+      (fun j => mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (x : SpatialNeckCylinder) (v j)) :=
   (restrictOpenTensor02Field_apply (spatialNeckBuffer epsilon)
     (pullbackTensor02FieldCross e A) x v).trans
       (pullbackTensor02FieldCross_apply e A (x : SpatialNeckCylinder) v)
 
 private theorem restrictedCylinderTensor_norm
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := I3)}
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ L.M)
-    (epsilon : ℝ) (A : Tensor0SField (I := I3) (M := L.M) (n := ∞) 2)
-    (g : SmoothRiemannianMetric I3 L.M) (a : ℕ) (x : spatialNeckBuffer epsilon) :
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)}
+    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
+    (epsilon : ℝ) (A : Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2)
+    (g : SmoothRiemannianMetric ThreeSpaceModel L.M) (a : ℕ) (x : spatialNeckBuffer epsilon) :
     tensor02CovDerivNormWith a (restrictedCylinderTensor e epsilon A)
         ((DifferentialGeometry.Diffeomorph.pullbackMetricCross g e).restrictOpen
           (spatialNeckBuffer epsilon))
@@ -79,12 +79,12 @@ private theorem restrictedCylinderTensor_norm
       apply tensor02CovDerivNormWith_pullbackTensor02FieldCross
 
 def backwardMetricComparisonCylindricalRestriction
-    (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := I3)} {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := I3) (backwardSliceSequence F tau htau q) L phi)
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ L.M)
-    (epsilon : ℝ) (i : ℕ) {h : ℝ → SmoothRiemannianMetric I3 L.M}
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)} {phi : ℕ → ℕ}
+    (Phi : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) (backwardSliceSequence F tau htau q) L phi)
+    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
+    (epsilon : ℝ) (i : ℕ) {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.M}
     {K : Set L.M} {order : ℕ} {eta : ℝ}
     (C : MetricComparisonOn h (backwardScaledMetric F.S (tau (phi i)) (htau (phi i)))
       (Phi.map i) K (Icc (1 : ℝ) 3) order eta)
@@ -113,8 +113,8 @@ def backwardMetricComparisonCylindricalRestriction
       (v w : TangentSpace SpatialNeckCylinderModel x) :
       (strongNeckBackgroundMetric epsilon (1 - theta)).inner x v w =
         (h theta).inner (e x)
-          (mfderiv SpatialNeckCylinderModel I3 e (x : SpatialNeckCylinder) v)
-          (mfderiv SpatialNeckCylinderModel I3 e (x : SpatialNeckCylinder) w) := by
+          (mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (x : SpatialNeckCylinder) v)
+          (mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (x : SpatialNeckCylinder) w) := by
     rw [hmetric theta htheta]
     exact (SmoothRiemannianMetric.restrictOpen_inner
       (DifferentialGeometry.Diffeomorph.pullbackMetricCross (h theta) e) U x v w).trans
@@ -123,13 +123,13 @@ def backwardMetricComparisonCylindricalRestriction
   have hJvalue (b : ℕ) (theta : ℝ) (htheta : theta ∈ Icc (1 : ℝ) 3)
       (x : U) (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
       J b theta x v = C.jet b theta (e x)
-        (fun j => mfderiv SpatialNeckCylinderModel I3 e (x : SpatialNeckCylinder) (v j)) := by
+        (fun j => mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (x : SpatialNeckCylinder) (v j)) := by
     by_cases hb : b = 0
     · subst b
       rw [hzero, C.jet_zero, hinner theta htheta]
       exact congrArg (fun r : ℝ => r - (h theta).inner (e x)
-        (mfderiv SpatialNeckCylinderModel I3 e (x : SpatialNeckCylinder) (v 0))
-        (mfderiv SpatialNeckCylinderModel I3 e (x : SpatialNeckCylinder) (v 1)))
+        (mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (x : SpatialNeckCylinder) (v 0))
+        (mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (x : SpatialNeckCylinder) (v 1)))
           (restrictedCylinderTensor_apply e epsilon (C.pullback theta) x v)
     · simp only [J, ite_eq_right hb, restrictedCylinderTensor_apply]
   have hJfield (b : ℕ) (theta : ℝ) (htheta : theta ∈ Icc (1 : ℝ) 3) :
@@ -141,16 +141,16 @@ def backwardMetricComparisonCylindricalRestriction
     exact (hJvalue b theta htheta x v).trans
       (restrictedCylinderTensor_apply e epsilon (C.jet b theta) x v).symm
   have hd (x : U) (v : TangentSpace SpatialNeckCylinderModel x) :
-      mfderiv SpatialNeckCylinderModel I3
+      mfderiv SpatialNeckCylinderModel ThreeSpaceModel
           (fun z : U => Phi.map i (e (z : SpatialNeckCylinder))) x v =
-        mfderiv I3 I3 (Phi.map i) (e x)
-          (mfderiv SpatialNeckCylinderModel I3 e (x : SpatialNeckCylinder) v) := by
+        mfderiv ThreeSpaceModel ThreeSpaceModel (Phi.map i) (e x)
+          (mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (x : SpatialNeckCylinder) v) := by
     have he := e.mdifferentiable (by decide) (x : SpatialNeckCylinder)
     have hval : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel
         (Subtype.val : U → SpatialNeckCylinder) x :=
       (contMDiff_subtype_val (I := SpatialNeckCylinderModel) (U := U) (n := ∞)).mdifferentiable
         (by decide) x
-    have hmap : MDifferentiableAt I3 I3 (Phi.map i) (e x) :=
+    have hmap : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (Phi.map i) (e x) :=
       (Phi.partialDiffeomorph i).mdifferentiableAt (by decide) (hsource ⟨x, x.property, rfl⟩)
     have hcomp := mfderiv_comp x hmap (he.comp x hval)
     rw [mfderiv_comp x he hval, mfderiv_subtype_val] at hcomp
@@ -175,7 +175,7 @@ def backwardMetricComparisonCylindricalRestriction
     rw [hinner theta htheta]
     simpa only [pb, restrictedCylinderTensor_apply] using
       C.equivalence theta htheta (e x) (hK x)
-        (mfderiv SpatialNeckCylinderModel I3 e (x : SpatialNeckCylinder) v)
+        (mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (x : SpatialNeckCylinder) v)
   · intro a b hab theta htheta x _hx
     rw [hJfield b theta htheta, hmetric theta htheta]
     exact (restrictedCylinderTensor_norm e epsilon (C.jet b theta) (h theta) a x).le.trans

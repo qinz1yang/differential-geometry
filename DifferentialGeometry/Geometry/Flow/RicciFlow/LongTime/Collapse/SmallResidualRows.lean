@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
+import DifferentialGeometry.Geometry.Collapse.ScaleComparisonConstruction
 import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
 import DifferentialGeometry.Geometry.Collapse.SmallResidualRows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsResidualProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
 
 set_option autoImplicit false
 
@@ -75,13 +75,13 @@ theorem eventually_nonempty_localChartPacketsR_smallSources
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
           ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        Nonempty (LocalChartPacketsR (Y i) (gY i)
+        Nonempty (LocalChartAtlasWithResidual (Y i) (gY i)
           ((S i).metric_aligned (g i) (_hmetric i))
           (ρ ∘ (S i).diffeo) (fun x => hρpos ((S i).diffeo x)) Λ β Δ σs K
           σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
  := by
   classical
-  obtain ⟨a₂, ha₂, hγ⟩ := eventually_nonempty_localChartPacketsR hσs hσs1 K hK A hA
+  obtain ⟨a₂, ha₂, hγ⟩ := eventually_nonempty_localChartCoverWithResidual hσs hσs1 K hK A hA
   refine ⟨a₂, ha₂, ?_⟩
   intro γ hγpos hγone
   obtain ⟨β₀, hβ₀, hβ₀a, hβc⟩ := hγ γ hγpos hγone
@@ -175,7 +175,7 @@ variable (g : SmoothRiemannianMetric I3 M)
   (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
   (ρ : M → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
   (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ)
-  (P : LocalChartPacketsR S.Carrier (S.metric g) (S.metric_aligned g hmetric)
+  (P : LocalChartAtlasWithResidual S.Carrier (S.metric g) (S.metric_aligned g hmetric)
     (ρ ∘ S.diffeo) (fun p => hρ (S.diffeo p)) Λ β Δ σs K
     σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
 

@@ -42,7 +42,7 @@ theorem exists_far_spatialNeck_of_backwardExtension
   have hcomplete0 : RiemannianMetricComplete L.space.metric := ⟨L.complete.complete⟩
   have hsec0 : SectionalBoundedBelow L.space.metric 0 := by
     intro x v w
-    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> simp [vec4]
     simpa only [metricRm04StandardAt_apply, hvec] using L.nonnegative x (mem_univ x) v w

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTSBarrierEvent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -92,7 +92,7 @@ theorem hbarP {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeome
 
 variable {δ : ℝ → ℝ}
 
-theorem hTS {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →

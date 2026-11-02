@@ -1,12 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCompat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.G3bTracedRegion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HScaleExact
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroP5Linked
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventuallyLinkedCanonicalWindows
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -35,17 +35,17 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 
 theorem hasLinkedCanonicalWindows_of_linkedWindows (Hp : AnalyticSurgeryProfile F δ) (h : linkedWindows Hp) : LongTime.hasLinkedCanonicalWindows Hp := h
 
-theorem hasUniformScalarTimeDerivativeBound_of_supply (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (h : P2_C11E Hp Ctime) :
+theorem hasUniformScalarTimeDerivativeBound_of_supply (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (h : profileTimeDerivativeSupply Hp Ctime) :
     LongTime.hasUniformScalarTimeDerivativeBound Hp Ctime := h
 
-theorem allOrderCanonicalCollarWitnesses_of_collarWindowSupply (Hp : AnalyticSurgeryProfile F δ) (h : P3_C11E Hp) : LongTime.hasAllOrderCanonicalCollarWitnesses Hp := h
+theorem allOrderCanonicalCollarWitnesses_of_collarWindowSupply (Hp : AnalyticSurgeryProfile F δ) (h : profileCollarWindowSupply Hp) : LongTime.hasAllOrderCanonicalCollarWitnesses Hp := h
 
-theorem explicitConeToleranceBound_of_coneEpsilonSupply (Hp : AnalyticSurgeryProfile F δ) (h : P4_C11E Hp) : LongTime.hasExplicitConeToleranceBound Hp := h
+theorem explicitConeToleranceBound_of_coneEpsilonSupply (Hp : AnalyticSurgeryProfile F δ) (h : profileConeEpsilonSupply Hp) : LongTime.hasExplicitConeToleranceBound Hp := h
 
-theorem lateLinkedRecords_of_supply (Hp : AnalyticSurgeryProfile F δ) (h : P5Linked_C11E Hp) :
+theorem lateLinkedRecords_of_supply (Hp : AnalyticSurgeryProfile F δ) (h : profileLateLinkedRecordsSupply Hp) :
     LongTime.hasEventuallyLinkedCanonicalWindows Hp := h
 
-theorem hasLateCanonicalNeighbourhoods_of_largerBallSupply (Hp : AnalyticSurgeryProfile F δ) (h : P6_C11E Hp) : LongTime.hasLateCanonicalNeighbourhoods Hp := h
+theorem hasLateCanonicalNeighbourhoods_of_largerBallSupply (Hp : AnalyticSurgeryProfile F δ) (h : profileLargerBallCanonicalLateSupply Hp) : LongTime.hasLateCanonicalNeighbourhoods Hp := h
 
 theorem compatibleUpgradedCapRecords_of_supply (Hp : AnalyticSurgeryProfile F δ)
     (h : CompatibleUpgradedCapRecords Hp) : LongTime.compatibleUpgradedCapRecords Hp := h
@@ -69,7 +69,7 @@ theorem modelConstraints_of_profile (Hp : AnalyticSurgeryProfile F δ) (h : hpro
     Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius := h
 
-theorem epsilonBound_of_coneEpsilonSupply (Hp : AnalyticSurgeryProfile F δ) (h : P4_C11E Hp) :
+theorem epsilonBound_of_coneEpsilonSupply (Hp : AnalyticSurgeryProfile F δ) (h : profileConeEpsilonSupply Hp) :
     13000 * (13000 * Hp.epsilon) ≤
       min (neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64) :=
   heps_of_coneEpsilon h

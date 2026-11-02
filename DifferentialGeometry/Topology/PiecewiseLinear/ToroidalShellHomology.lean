@@ -50,7 +50,7 @@ theorem IsToroidalShell.eulerChar_eq_zero_of_separates_of_fundamentalGroup_map_i
   norm_num
 
 theorem IsToroidalShell.exists_separating_surface_bettiOne_eq_two
-    (h252 : Moise252) (hY : IsToroidalShell Y T₀ T₁) :
+    (h252 : OrientableLoopTheorem) (hY : IsToroidalShell Y T₀ T₁) :
     ∃ (S : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) (hSfin : S.faces.Finite),
       letI := hSfin.to_subtype
       IsCombinatorialManifold 2 S ∧ IsConnected S.space ∧ IsOrientable 2 S ∧

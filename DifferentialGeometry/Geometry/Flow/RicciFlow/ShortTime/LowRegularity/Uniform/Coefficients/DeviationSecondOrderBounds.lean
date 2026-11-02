@@ -90,7 +90,7 @@ theorem phi_dev_h2_uniform
   let ρA : Equiv.Perm (Fin 4) :=
     traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
   let ρAT : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
+    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
   have hdev_eq : Dev =
       reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρA +
         reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρAT -

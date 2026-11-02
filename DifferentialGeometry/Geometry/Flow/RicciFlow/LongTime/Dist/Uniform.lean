@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_hgeom_of_K0_pinching_radius_uniform :
+theorem exists_hgeom_of_pinching_radius_uniform :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (ℓ₀ : ℝ), 0 < ℓ₀ → ℓ₀ ≤ 1 →
     ∀ (Hs : ℕ → ObservedHistory.{u})
@@ -124,7 +124,7 @@ theorem exists_hgeom_of_K0_pinching_radius_uniform :
   intro ℓ₀ hℓ₀1 hℓ₀2 Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate a₀
     ha₀ hpin
     hscal q T₀ records hcan hacc0 hm hDm hsepW D T hD hT
-  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_K0_pinching_radius ℓ₀ ⟨hℓ₀1, hℓ₀2⟩ Hs t p
+  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_pinching_radius ℓ₀ ⟨hℓ₀1, hℓ₀2⟩ Hs t p
     aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate ha₀ hpin hscal D T hD hT
   obtain ⟨C, hC, hevC⟩ := hscal D T hD hT
   refine ⟨ℓ, K, hℓ, hKℓ, ?_⟩

@@ -86,38 +86,38 @@ private def chartInnerRSLinearOuter
     rw [chartTensorInnerPointwise_rs_model_smul_left]
     rfl
 
-def chartTensorInnerRSCLM
+def chartTensorInnerRSBilinearForm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
     TensorRSModel r s ℝ E →L[ℝ] TensorRSModel r s ℝ E →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
     (chartInnerRSLinearOuter (I := I) (M := M) g r s α b)
 
-@[simp] lemma chartTensorInnerRSCLM_apply
+@[simp] lemma chartTensorInnerRSBilinearForm_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
     (T S : TensorRSModel r s ℝ E) :
-    chartTensorInnerRSCLM (I := I) (M := M) g r s α b T S =
+    chartTensorInnerRSBilinearForm (I := I) (M := M) g r s α b T S =
       chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r s α b T S := rfl
 
-lemma chartTensorInnerRSCLM_continuousAt_of_baseSet
+lemma chartTensorInnerRSBilinearForm_continuousAt_of_baseSet
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {b₀ : M} (hb₀ : b₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     ContinuousAt
-      (fun b : M => chartTensorInnerRSCLM (I := I) (M := M) g r s α b) b₀ := by
+      (fun b : M => chartTensorInnerRSBilinearForm (I := I) (M := M) g r s α b) b₀ := by
   classical
   set basis := Module.finBasis ℝ (TensorRSModel r s ℝ E) with hbasis_def
   refine continuousAt_bilin_of_basis_continuousAt
     (F := TensorRSModel r s ℝ E) (N := M) (v := basis)
-    (u := fun b => chartTensorInnerRSCLM (I := I) (M := M) g r s α b)
+    (u := fun b => chartTensorInnerRSBilinearForm (I := I) (M := M) g r s α b)
     (x₀ := b₀) ?_
   intro i j
   have heq : (fun b : M =>
-      chartTensorInnerRSCLM (I := I) (M := M) g r s α b (basis i) (basis j))
+      chartTensorInnerRSBilinearForm (I := I) (M := M) g r s α b (basis i) (basis j))
       = (fun b : M =>
         chartTensorInnerPointwiseRsModel
           (I := I) (M := M) g r s α b (basis i) (basis j)) := by
     funext b
-    rw [chartTensorInnerRSCLM_apply]
+    rw [chartTensorInnerRSBilinearForm_apply]
   rw [heq]
   have hSmooth := chartTensorInnerPointwise_rs_model_contMDiffOn
     (I := I) (M := M) g r s α (basis i) (basis j)
@@ -284,7 +284,7 @@ lemma tensorRSRiemannianInnerCLM_inCoordinates_apply
         (fun b' : M => TensorRSSpace r s I b' →L[ℝ] ℝ)
         α b α b
         (tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b) v w =
-      chartTensorInnerRSCLM (I := I) (M := M) g r s α b v w := by
+      chartTensorInnerRSBilinearForm (I := I) (M := M) g r s α b v w := by
   have hb' : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun b' : M => TensorRSSpace r s I b') α).baseSet := by
     rw [hom_trivializationAt_baseSet]
@@ -338,7 +338,7 @@ theorem tensorRSRiemannianInnerCLM_continuousOn
       (E := (TangentSpace I : M → Type _)) b₀
   have hOpen_b₀ : IsOpen (trivializationAt E (TangentSpace I) b₀).baseSet :=
     (trivializationAt E (TangentSpace I) b₀).open_baseSet
-  have hCont_clm := chartTensorInnerRSCLM_continuousAt_of_baseSet
+  have hCont_clm := chartTensorInnerRSBilinearForm_continuousAt_of_baseSet
     (I := I) (M := M) g r s b₀ hb₀_self
   refine ContinuousAt.congr hCont_clm ?_
   have h_nhds : (trivializationAt E (TangentSpace I) b₀).baseSet ∈ 𝓝 b₀ :=

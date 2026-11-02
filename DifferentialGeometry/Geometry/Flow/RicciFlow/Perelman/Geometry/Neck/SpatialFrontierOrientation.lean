@@ -12,16 +12,16 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem SpatialNeck.exists_outward_graph_orientation
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
-    (f : Sphere 2 → ℝ) (hf : ContMDiff I2 𝓘(ℝ) ∞ f)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    (f : Sphere 2 → ℝ) (hf : ContMDiff SphereModel 𝓘(ℝ) ∞ f)
     (hsmall : ∀ q, |f q| < 1 / 10) (hzero : f nk.center = 0)
     {W S : Set M} (hregular : closure (interior W) = W) (hS : IsClosed S)
     (hfront : frontier W = range (fun q => nk.map (q, f q)) ∪ S)
     (hdisjoint : Disjoint (range (fun q => nk.map (q, f q))) S) :
     ∃ (out : SpatialNeck g eps p) (h : Sphere 2 → ℝ),
       (out = nk ∨ out = nk.axialReflection) ∧
-      ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, |h q| < 1 / 10) ∧ h out.center = 0 ∧
+      ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, |h q| < 1 / 10) ∧ h out.center = 0 ∧
       (∀ q, out.map (q, h q) = nk.map (q, f q)) ∧
       ∃ r > 0, ∀ t, 0 < t → t < r → out.map (out.center, t) ∉ W := by
   let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp

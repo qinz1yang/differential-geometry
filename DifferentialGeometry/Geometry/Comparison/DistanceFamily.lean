@@ -343,7 +343,7 @@ theorem exists_uniform_tensor_quadratic_bound_on_distance_ball
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ J, ∀ y : M,
       riemannianEDistOf (I := I) (g t) O y ≤ ENNReal.ofReal R →
       ∀ v : TangentSpace I y,
-        |quad02 (I := I) (M := M) (A t y) v| ≤ K * (g t).inner y v v := by
+        |tensorQuadraticForm (I := I) (M := M) (A t y) v| ≤ K * (g t).inner y v v := by
   obtain ⟨L, hL, hcover⟩ :=
     exists_compact_riemannianEDistOf_le_of_isCompact (I := I) (M := M)
       g hg hJ Set.Subset.rfl hcomplete O R

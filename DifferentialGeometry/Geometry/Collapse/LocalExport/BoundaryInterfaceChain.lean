@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
-import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
+import DifferentialGeometry.Geometry.Metric.CloudManifold
 
 set_option autoImplicit false
 
@@ -39,14 +39,14 @@ namespace BoundarySupplyCore
 
 def scaleMarker (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz W g δn n B oM) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
+  blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (Sum.inl S.scaleTag)
 
 def heightCoord (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz W g δn n B oM)
-    (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) : ℝ :=
-  (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) : ℝ :=
+  (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (Sum.inl S.edgeTag) z) 0
 
 theorem scaleMarker_boundaryOriginalMap (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s
@@ -60,10 +60,10 @@ end BoundarySupplyCore
 namespace BoundaryInteriorSlots
 
 def adjust (Φ : BoundaryInteriorSlots S) (st : Fin 3)
-    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
+    (a : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
   adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (a y)) (Φ.cutoff st)
 
 theorem adjust_id (Φ : BoundaryInteriorSlots S) (st : Fin 3) :
@@ -78,7 +78,7 @@ end BoundaryInteriorSlots
 
 inductive BoundaryStageSlot (D : BoundaryAugmentedData S Φ) (st : Fin 3) (Kj : ℕ)
     (Ξ sg cw : ℝ) : Type
-  | active (O : Cfs15StageOutput (gafStageDim st) Kj Ξ cw (Φ.stageCloud st)
+  | active (O : CloudManifold (gafStageDim st) Kj Ξ cw (Φ.stageCloud st)
         (Φ.stageCloudEnlarged st) (D.stageRadius st sg) (D.stagePlane st)) :
       Collapse.BoundaryStageSlot D st Kj Ξ sg cw
   | inactive (hcore : Φ.stageCore st = ∅) (henl : Φ.stageEnlargement st = ∅) :
@@ -89,8 +89,8 @@ namespace BoundaryStageSlot
 variable {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
 
 def map : BoundaryStageSlot D st Kj Ξ sg cw →
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)
   | .active O => O.ambient
   | .inactive _ _ => fun y => y
 
@@ -101,7 +101,7 @@ theorem stageCloud_eq_empty_of_inactive (hc : Φ.stageCore st = ∅)
 
 end BoundaryStageSlot
 
-structure BoundaryGaf02Chain (D : BoundaryAugmentedData S Φ) (Kj : ℕ) (Ξ Sg eg c cw : Fin 3 → ℝ)
+structure BoundaryStageChain (D : BoundaryAugmentedData S Φ) (Kj : ℕ) (Ξ Sg eg c cw : Fin 3 → ℝ)
     (bcut bder κ : ℝ) : Type where
   numbers : (∀ j, 0 < Ξ j ∧ 0 < Sg j ∧ 128 * (Ξ j)⁻¹ * Sg j ≤ 1 / 5 ∧ 0 ≤ eg j ∧
       Sg j ≤ Ξ j / 10000 ∧ 0 ≤ cw j) ∧
@@ -154,25 +154,25 @@ structure BoundaryGaf02Chain (D : BoundaryAugmentedData S Φ) (Kj : ℕ) (Ξ Sg 
           t • Φ.adjust 1 (slot 1).map (Φ.adjust 0 (slot 0).map (S.boundaryOriginalMap p)))‖ ≤
           bcut / S.rho p)
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  (C : Collapse.BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
 
-def Ψ (st : Fin 3) : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
+def Ψ (st : Fin 3) : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
   Φ.adjust st (C.slot st).map
 
-def g₁ : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
+def g₁ : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
   C.Ψ 0 ∘ S.boundaryOriginalMap
 
-def g₂ : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
+def g₂ : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
   C.Ψ 1 ∘ C.g₁
 
-def E : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
+def E : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
   C.Ψ 2 ∘ C.g₂
 
-def stage : Fin 4 → W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) :=
+def stage : Fin 4 → W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
   ![S.boundaryOriginalMap, C.g₁, C.g₂, C.E]
 
 def scale (p : W.Carrier) : ℝ :=
@@ -184,15 +184,15 @@ def height (p : W.Carrier) : ℝ :=
 def heightRatio (p : W.Carrier) : ℝ :=
   C.height p / C.scale p
 
-def markerPair (i : Fin S.packet.cusp.count) (p : W.Carrier) : ℝ × ℝ :=
+def markerPair (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier) : ℝ × ℝ :=
   augmentedBoundaryCoord i (C.E p)
 
-def cuspCore (i : Fin S.packet.cusp.count) : Set W.Carrier :=
-  S.packet.toBoundaryCollar.cuspCore i (fun k p => (C.markerPair k p).1)
+def cuspCore (i : Fin S.boundaryCollar.cusp.count) : Set W.Carrier :=
+  S.boundaryCollar.toBoundaryCollar.cuspCore i (fun k p => (C.markerPair k p).1)
     (fun k p => (C.markerPair k p).2)
 
-def cuspFront (i : Fin S.packet.cusp.count) : Set W.Carrier :=
-  S.packet.toBoundaryCollar.cuspFront i (fun k p => (C.markerPair k p).1)
+def cuspFront (i : Fin S.boundaryCollar.cusp.count) : Set W.Carrier :=
+  S.boundaryCollar.toBoundaryCollar.cuspFront i (fun k p => (C.markerPair k p).1)
     (fun k p => (C.markerPair k p).2)
 
 def cuspCores : Set W.Carrier :=
@@ -209,10 +209,10 @@ theorem Ψ_eq_id_of_inactive (st : Fin 3) {hc : Φ.stageCore st = ∅}
   rw [Ψ, h]
   exact Φ.adjust_id st
 
-theorem markerPair_eq (i : Fin S.packet.cusp.count) (p : W.Carrier) :
+theorem markerPair_eq (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier) :
     C.markerPair i p = ((C.E p (Sum.inr i)).fst 0, (C.E p (Sum.inr i)).snd) :=
   rfl
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 end DifferentialGeometry.Geometry.Collapse

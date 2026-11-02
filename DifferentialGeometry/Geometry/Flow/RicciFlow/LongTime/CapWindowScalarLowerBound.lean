@@ -151,7 +151,7 @@ theorem cap_window_scalar_lower_bound_of_diagonal_choice :
     have hGi : (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
         (K n).initialMetric (Fin.last (K n).eventCount) := by
       rw [hG n]
-      exact (K n).final_initial ((htl n).trans (htK n))
+      exact (K n).horizon_slab_initial_metric ((htl n).trans (htK n))
     have hbirth' : max (Q n) 1 ≤ Cb n * q :=
       (hbirth n i hi b).trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
     have hmain := h4 n (K n) (recordsK n) (hcanK n) ((le_max_left _ _).trans (hrad n))

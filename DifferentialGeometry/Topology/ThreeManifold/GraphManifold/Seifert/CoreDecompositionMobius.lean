@@ -452,7 +452,7 @@ theorem contMDiffOn_coreLift (y₀ : D.core.Carrier) :
   refine (D.coreAtlas.contMDiffOn_iff_subtype_val _ _).mpr ?_
   exact contMDiffOn_id.congr fun z hz => coreLift_val D y₀ (le_of_lt hz)
 
-def coreToBPD {M E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
+def coreToSurfacePartialDiffeomorph {M E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''} [TopologicalSpace M]
     [ChartedSpace H'' M] (c : PartialDiffeomorph I'' (𝓡∂ 2) M D.core.Carrier ∞)
     (hpos : ∀ y ∈ c.target, D.level 0 < D.f y.val) (y₀ : D.core.Carrier) :
@@ -489,17 +489,17 @@ def coreToBPD {M E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
       rintro z ⟨y, hy, rfl⟩
       exact hpos y hy }
 
-theorem coreToBPD_apply {M E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
+theorem coreToSurfacePartialDiffeomorph_apply {M E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''} [TopologicalSpace M]
     [ChartedSpace H'' M] (c : PartialDiffeomorph I'' (𝓡∂ 2) M D.core.Carrier ∞)
     (hpos : ∀ y ∈ c.target, D.level 0 < D.f y.val) (y₀ : D.core.Carrier) (q : M) :
-    coreToBPD D c hpos y₀ q = (c q).val := rfl
+    coreToSurfacePartialDiffeomorph D c hpos y₀ q = (c q).val := rfl
 
-theorem coreToBPD_source {M E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
+theorem coreToSurfacePartialDiffeomorph_source {M E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''} [TopologicalSpace M]
     [ChartedSpace H'' M] (c : PartialDiffeomorph I'' (𝓡∂ 2) M D.core.Carrier ∞)
     (hpos : ∀ y ∈ c.target, D.level 0 < D.f y.val) (y₀ : D.core.Carrier) :
-    (coreToBPD D c hpos y₀).source = c.source := rfl
+    (coreToSurfacePartialDiffeomorph D c hpos y₀).source = c.source := rfl
 
 end CompMaps
 

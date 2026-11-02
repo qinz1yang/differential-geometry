@@ -55,7 +55,7 @@ end Reindex
 
 section Main
 
-theorem hdistQC_of_C11G3_eventually :
+theorem traceDistance_le_seedDistance_add_of_tracedRegion :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
       (∀ᶠ n in atTop, (K n).time (j n).castSucc < t n) →
@@ -155,7 +155,7 @@ theorem eventually_two_le_modelOrder {p : ℕ → CutoffParameters}
     (hord : ∀ n : ℕ, n + 2 ≤ (p n).modelOrder) : ∀ᶠ n in atTop, 2 ≤ (p n).modelOrder :=
   Eventually.of_forall fun n => le_trans (Nat.le_add_left 2 n) (hord n)
 
-theorem sepWK_of_smallAtTn_eventually {K : ℕ → RetainedCoreHistory.{u}}
+theorem neckScale_gt_two_mul_max_of_smallNominalRadius {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -180,7 +180,7 @@ theorem sepWK_of_smallAtTn_eventually {K : ℕ → RetainedCoreHistory.{u}}
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
   intro T hT C hC
   refine DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat N ?_
-  exact sepWK_of_smallAtTn (K := fun n => K (n + N)) (j := fun n => j (n + N))
+  exact neck_scale_separation_of_small_at_terminal_time (K := fun n => K (n + N)) (j := fun n => j (n + N))
     (T₀ := fun n => T₀ (n + N)) (p := fun n => p (n + N)) (fun n => recordsK (n + N))
     (s := fun n => s (n + N)) (t := fun n => t (n + N)) (Tn := fun n => Tn (n + N))
     (r := fun n => r (n + N)) (R := fun n => R (n + N)) (ρn := fun n => ρn (n + N))
@@ -188,7 +188,7 @@ theorem sepWK_of_smallAtTn_eventually {K : ℕ → RetainedCoreHistory.{u}}
     (fun n => (hN n).2.2.2.2.1) (hRr.comp hsh) (fun n => (hN n).2.2.2.2.2)
     (hsh.eventually hδ) (fun ε hε => hsh.eventually (hsm ε hε)) T hT C hC
 
-theorem hdistQC_of_C11G3_sepTn_eventually :
+theorem traceDistance_le_seedDistance_add_of_tracedRegion_with_separation :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ),
       (∀ᶠ n in atTop, (K n).time (j n).castSucc < t n) →
@@ -252,13 +252,13 @@ theorem hdistQC_of_C11G3_sepTn_eventually :
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  obtain ⟨ε₀, hε₀, hG⟩ := hdistQC_of_C11G3_eventually.{u}
+  obtain ⟨ε₀, hε₀, hG⟩ := traceDistance_le_seedDistance_add_of_tracedRegion.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL
     hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad ρn htT hsel4 hδ hsm hT₀
   exact hG K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime hR hL
     hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc hord hrad
-    (sepWK_of_smallAtTn_eventually recordsK (s := fun n => (σ n : ℝ))
+    (neckScale_gt_two_mul_max_of_smallNominalRadius recordsK (s := fun n => (σ n : ℝ))
       (Tn := fun n => (Tn n : ℝ)) hjt htT hhalf htime hR hRr hsel4 hδ hsm) hT₀
 
 end Main

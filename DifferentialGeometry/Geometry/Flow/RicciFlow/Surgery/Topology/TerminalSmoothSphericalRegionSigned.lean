@@ -43,7 +43,7 @@ theorem TerminalLimitMetric.exists_smoothSphericalRegion_terminal_component_with
             (∀ x ∈ frontier C, 2 * A < metricScalarAt L.metric x) ∧
             (∀ i z, (S.sphere (label i) z).val = ((neck i.val).map (z, level i.val)).val) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * A < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * A) ∧
@@ -56,7 +56,7 @@ theorem TerminalLimitMetric.exists_smoothSphericalRegion_terminal_component_with
                   (neck i).map (z, level i + σ * t) ∈ C ↔ t ≤ 0) ∧
                 (∀ z, ∀ t ∈ Ioo (-r) r,
                   (neck i).map (z, level i + σ * t) ∈ interior C ↔ t < 0) ∧
-                ∃ c : SmoothTwoSidedCollar I2 ThreeModel
+                ∃ c : SmoothTwoSidedCollar SphereModel ThreeModel
                     (fun z : Sphere 2 => ((neck i).map (z, level i)).val),
                   c.radius < r ∧
                   ∀ q : Sphere 2 × symmetricOpenInterval c.radius,

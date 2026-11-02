@@ -40,8 +40,8 @@ theorem canonicalLateCore_of_jointD_scrsPlus_coarse :
       (∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).delta t ∧
         q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).neckRadius t) →
       ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
-      C1 = DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ →
-      C2 = DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ →
+      C1 = DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = max Γ.Ctime (DifferentialGeometry.RicciFlow.LongTime.p6CoarseC.{u} ε).toNNReal →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -296,7 +296,7 @@ theorem canonicalLateCore_of_jointD_scrsPlus_coarse :
   obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth.{u} hs hW
   obtain ⟨hC, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
   obtain ⟨hanti, hcan, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_ceiling
-    DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u}
+    DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u}
     (DifferentialGeometry.RicciFlow.LongTime.p6CoarseC.{u} Γ.epsilon) hS F q hF hq
   exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ) (le_max_right _ _) hanti hcan hder Ctime₀ T₀

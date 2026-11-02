@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyProducer
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyThresholdEstimates
 
 set_option autoImplicit false
 
@@ -75,7 +75,7 @@ namespace SlimCentre
 variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
 
 def coord (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
-  let P := c.packet
+  let P := c.zeroLevelChart
   letI := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -89,7 +89,7 @@ def coord (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
   P.coord
 
 def cutoff (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
-  let P := c.packet
+  let P := c.zeroLevelChart
   letI := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -106,7 +106,7 @@ theorem abs_coord_lt (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hΔ :
     (hσs1 : σs ≤ 1 / 100) {x : X} (hx : x ∈ ball j (2 * (Δ * ρ j))) : |c.coord x| < 3 * Δ := by
   have hd : (ρ j)⁻¹ * dist x j < 2 * Δ :=
     inv_mul_dist_lt_of_mem_ball (hρ j) (by rwa [← mul_assoc] at hx)
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -122,7 +122,7 @@ theorem cutoff_eq_one (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hΔ 
     (hσs1 : σs ≤ 1 / 100) {x : X} (hx : x ∈ ball j (2 * (Δ * ρ j))) : c.cutoff x = 1 := by
   have hd : (ρ j)⁻¹ * dist x j < 2 * Δ :=
     inv_mul_dist_lt_of_mem_ball (hρ j) (by rwa [← mul_assoc] at hx)
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -138,7 +138,7 @@ theorem tsupport_cutoff_subset (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K
     tsupport c.cutoff ⊆ closedBall j (91 / 100 * (10 ^ 6 * Δ) * ρ j) := by
   intro x hx
   have hr := hρ j
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -160,7 +160,7 @@ theorem contMDiffOn_coord (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
   have hsub : ball j (10 ^ 6 * Δ * ρ j) ⊆
       {x | (ρ j)⁻¹ * dist x j ≤ 10 ^ 6 * Δ} := fun x hx =>
     (inv_mul_dist_lt_of_mem_ball hr hx).le
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -174,7 +174,7 @@ theorem contMDiffOn_coord (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
 
 theorem contMDiff_cutoff (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ c.cutoff := by
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -188,7 +188,7 @@ theorem contMDiff_cutoff (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) :
 
 theorem cutoff_mem_Icc (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (x : X) :
     c.cutoff x ∈ Icc (0 : ℝ) 1 := by
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

@@ -186,9 +186,9 @@ theorem pinchSecFamilyContinuousOnSet
     have hscalarSub :
         Continuous (fun q : {t : Real // t ∈ D.carrier} × M =>
           S.scalar q.1.1 q.2) := by
-      exact ScalarSTContOn.continuous_subtype (I := I) (M := M) (S := S)
+      exact ScalarContinuousOn.continuous_subtype (I := I) (M := M) (S := S)
         ({ scalar_continuousOn := hS.scalarCont } :
-          ScalarSTContOn (I := I) (M := M) S)
+          ScalarContinuousOn (I := I) (M := M) S)
     exact continuous_const.mul hscalarSub
   have hmetric :
       tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
@@ -243,9 +243,9 @@ theorem pinchLipFamilyContinuousOnSet
   have hscalarSub :
       Continuous (fun q : {t : Real // t ∈ D.carrier} × M =>
         S.scalar q.1.1 q.2) := by
-    exact ScalarSTContOn.continuous_subtype (I := I) (M := M) (S := S)
+    exact ScalarContinuousOn.continuous_subtype (I := I) (M := M) (S := S)
       ({ scalar_continuousOn := hS.scalarCont } :
-        ScalarSTContOn (I := I) (M := M) S)
+        ScalarContinuousOn (I := I) (M := M) S)
   have hmetric :
       tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x => metricTensorField (I := I) (S.base.metric t) x) := by
@@ -337,7 +337,7 @@ theorem pinchLip_bound_Icc
       Continuous
         (fun p : MetricUnitTangentTimeSlab (I := I) (M := M) G
             (Set.Icc t0 t1) =>
-          |quad02 (I := I) (M := M)
+          |tensorQuadraticForm (I := I) (M := M)
             (A (MetricUnitTangentTimeSlab.time (I := I) (M := M) p)
               (MetricUnitTangentTimeSlab.base (I := I) (M := M) p))
             (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p)|) := by
@@ -349,7 +349,7 @@ theorem pinchLip_bound_Icc
       (Set.Icc t0 t1) hcompact hcont
   refine ⟨C, hC, ?_⟩
   intro t ht x v
-  simpa [G, A, quad02, vec2_self_eq_const] using hbound t ht x v
+  simpa [G, A, tensorQuadraticForm, vec2_self_eq_const] using hbound t ht x v
 
 theorem pinchSec_tangentBundle_cont
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} {K : Set Real}
@@ -498,11 +498,11 @@ theorem pinchMetricGain
       have hAeval :
           ∀ t, t ∈ Set.Ioc t0 (t0 + deltaRaw) ->
             ∀ x, ∀ v : TangentSpace I x,
-              quad02 (I := I) (M := M) (A t x) v =
+              tensorQuadraticForm (I := I) (M := M) (A t x) v =
                 (-2 : Real) *
                   RicciAtFamily.toTensorField (I := I) S.ricciAt t x v v := by
         intro t ht x v
-        simp [A, quad02, vec2_self_eq_const, RicciAtFamily.toTensorField,
+        simp [A, tensorQuadraticForm, vec2_self_eq_const, RicciAtFamily.toTensorField,
           SolutionOn.ricci, SolutionFamily.ricci, SolutionOn.ricciAt,
           SolutionFamily.ricciAt]
       have hGcont :

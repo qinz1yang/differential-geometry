@@ -24,15 +24,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem roundModelComponentVolume
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {δ κ : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness δ κ S x t)
     (hround : IsShrinkingSphericalSpaceFormFlow W.model)
     (hδ : δ ≤ 1 / 2)
     (hbuffer : 2 * (2 * (Real.pi / Real.sqrt (1 / 6)) + 1) ≤ modelRadius δ) :
     ENNReal.ofReal ((κ / 32) / (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure I3 M (S.base.metric t) (connectedComponent x) := by
+      riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t) (connectedComponent x) := by
   obtain ⟨K,hKuniv⟩ := exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
     W.model hround W.model_scalar_base (eps := 1 / 2) (by norm_num) (by norm_num)
   let _ : ConnectedSpace W.model.M := W.model_ancient.connected
@@ -42,9 +42,9 @@ theorem roundModelComponentVolume
   have hcoef : κ * (2⁻¹ : ℝ)^3 / 4 = κ / 32 := by ring
   simpa only [hcoef] using hv
 
-theorem roundModelBallConsumer (κ C1 C2 : ℝ) (hκ : 0 < κ) :
+theorem exists_ball_volume_of_roundModelWitness (κ C1 C2 : ℝ) (hκ : 0 < κ) :
     ∃ k : ℝ, 0 < k ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-      {S : SolutionOn (I := I3) (M := P.Carrier) D} {δ ε : ℝ} {x : P.Carrier} {t : ℝ}
+      {S : SolutionOn (I := ThreeSpaceModel) (M := P.Carrier) D} {δ ε : ℝ} {x : P.Carrier} {t : ℝ}
       (W : WindowedModelWitness δ κ S x t)
       (V : SpatialCanonicalWitness (S.base.metric t) ε C1 C2 x),
       IsShrinkingSphericalSpaceFormFlow W.model → δ ≤ 1 / 2 →
@@ -53,7 +53,7 @@ theorem roundModelBallConsumer (κ C1 C2 : ℝ) (hκ : 0 < κ) :
       ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x) ≤ 1 →
       ENNReal.ofReal (k * r^3) ≤
-        riemannianVolumeMeasure I3 P.Carrier (S.base.metric t)
+        riemannianVolumeMeasure ThreeSpaceModel P.Carrier (S.base.metric t)
           (riemannianBallOf (S.base.metric t) x r) := by
   obtain ⟨k,hk,hball⟩ := exists_ball_volume_of_normalizedComponentVolume.{u} C1 C2 (κ/32)
     (by positivity)

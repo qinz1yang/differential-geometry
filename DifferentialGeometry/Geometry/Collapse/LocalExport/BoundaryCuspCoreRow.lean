@@ -119,7 +119,7 @@ structure BoundaryCuspCoreComponent (u v : Fin P.cusp.count → W.Carrier → �
     P.cuspCore b u v ⊆ (P.cusp.collar b).toFun '' {q : CuspHalfSpace | q.2.val 0 < 42}
   strict_marker_equivalence :
     P.cuspCore b u v =
-        P.cuspNbhd35 b ∪ {x | (9 / 10 : ℝ) < v b x ∧ u b x ≤ 40 * v b x} ∧
+        P.cuspNeighborhood b ∪ {x | (9 / 10 : ℝ) < v b x ∧ u b x ≤ 40 * v b x} ∧
       P.cuspFront b u v = {x | (9 / 10 : ℝ) < v b x ∧ u b x = 40 * v b x}
 
 theorem boundaryCuspCoreComponent (hε : ε ≤ 1 / 1000)
@@ -204,19 +204,19 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-theorem row_supply {u v : Fin S.packet.cusp.count → W.Carrier → ℝ}
+theorem row_supply {u v : Fin S.boundaryCollar.cusp.count → W.Carrier → ℝ}
     (hu : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u i))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
-    (hBI : ∀ i x, |u i x - (S.packet.block i x).1| < εd ∧ |v i x - (S.packet.block i x).2| < εd)
-    (hBFM : ∀ i, ∀ x ∈ S.packet.safeBand i, v i x = 1)
-    (hBD : ∀ i, ∀ x ∈ S.packet.collarBand i, 38 ≤ S.packet.height i x →
-      S.packet.height i x ≤ 42 →
-      ∀ y : TangentSpace W.model x, |mvfderiv W.model (fun z => u i z - S.packet.height i z) x y| ≤
+    (hBI : ∀ i x, |u i x - (S.boundaryCollar.block i x).1| < εd ∧ |v i x - (S.boundaryCollar.block i x).2| < εd)
+    (hBFM : ∀ i, ∀ x ∈ S.boundaryCollar.safeBand i, v i x = 1)
+    (hBD : ∀ i, ∀ x ∈ S.boundaryCollar.collarBand i, 38 ≤ S.boundaryCollar.height i x →
+      S.boundaryCollar.height i x ≤ 42 →
+      ∀ y : TangentSpace W.model x, |mvfderiv W.model (fun z => u i z - S.boundaryCollar.height i z) x y| ≤
         c₃ * Real.sqrt (g.inner x y y)) :
-    (∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent u v i) ∧
-      BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar u v
+    (∀ i, S.boundaryCollar.toBoundaryCollar.BoundaryCuspCoreComponent u v i) ∧
+      BoundaryCollar.BoundaryGeometricOutput S.boundaryCollar.toBoundaryCollar u v
         S.zeroBall :=
-  S.packet.toBoundaryCollar.cuspCore_row (cuspTolerance_le_thousandth _ _ _) hu
+  S.boundaryCollar.toBoundaryCollar.cuspCore_row (cuspTolerance_le_thousandth _ _ _) hu
     hεd hc₃0 hc₃ hBI hBFM hBD S.zeroBall S.geometric_alternative
 
 end BoundarySupplyCore

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.CurvatureDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WBNLevelAux
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm

@@ -120,7 +120,7 @@ theorem exists_hprot_window :
 
 end ObservedHistory
 
-theorem exists_hgeom_of_K0_pinching :
+theorem exists_epsilon_uniformRmNormSqBound_and_ricciTensorBound_of_pinching :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (Hs : ℕ → ObservedHistory.{u})
       (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier)
@@ -227,7 +227,7 @@ theorem exists_hgeom_of_K0_pinching :
   refine ⟨ε₀, hε₀, ?_⟩
   intro Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate a₀ ha₀ hpin
     hscal q T₀ records hcan hacc0 hm hDm hsepW D T hD hT
-  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := hgeom_smooth_ric_of_K0_pinching Hs t p aSeed haT seedTrace
+  obtain ⟨ℓ, K, hℓ, hKℓ, hev⟩ := exists_uniformRmNormSqBound_and_ricciTensorBound_of_pinching Hs t p aSeed haT seedTrace
     s hst has y R r hR hsmall hclock hX hwin hlate ha₀ hpin hscal D T hD hT
   obtain ⟨C, hC, hevC⟩ := hscal D T hD hT
   refine ⟨ℓ, K, hℓ, hKℓ, ?_⟩
@@ -252,7 +252,7 @@ theorem exists_hgeom_of_K0_pinching :
   exact ⟨hi, hP (Hs n) (haT n) (hsmall n) (hclock n) (seedTrace n) (y n) (records n) (hcan n)
     (hacc0 n) (hm n) (hDm n) hsep hslab, hiii⟩
 
-theorem hrate_of_K0_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_distanceRate_of_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q₀ : CutoffParameters}
     (hP5 : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q₀)
     (ind : ℕ → ℕ)
@@ -330,7 +330,7 @@ theorem hrate_of_K0_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
               (tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4) +
             ENNReal.ofReal (c * Real.sqrt (R n) * ((Hs n).time e.succ - τ))) := by
   subst hHs
-  obtain ⟨ε₀, hε₀, hB⟩ := exists_hgeom_of_K0_pinching.{u}
+  obtain ⟨ε₀, hε₀, hB⟩ := exists_epsilon_uniformRmNormSqBound_and_ricciTensorBound_of_pinching.{u}
   obtain ⟨T₀, q, records, hcan, hacc, hacc0, hm, hDm, hpar⟩ :=
     DifferentialGeometry.RicciFlow.LongTime.exists_late_cutoff_records_of_linked_supply hP5 hε₀
   have hR : ∀ᶠ n in atTop, 0 < R n := hR1.mono fun n h => by linarith
@@ -377,7 +377,7 @@ theorem hrate_of_K0_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => hcan (ind n)) (fun n => hacc (ind n)) (fun n => hDm (ind n)) hT₀ hgeom
   exact hrate
 
-theorem hwit_of_K0_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_exists_spatialCanonicalWitness_of_high_scalar {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q₀ : CutoffParameters}
     (hP5 : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q₀)
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (ind : ℕ → ℕ)
@@ -452,7 +452,7 @@ theorem hwit_of_K0_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
           Wt.capTubeHasNeckChart eps := by
   have hR : ∀ᶠ n in atTop, 0 < R n := hR1.mono fun n h => by linarith
   exact hwit_of_selection Hs t p aSeed haT seedTrace s hst has y R L hR hL hgood hwin
-    (hrate_of_K0_pinching hP5 ind Hs hHs t p aSeed haT seedTrace s hst has y R r hR1
+    (exists_distanceRate_of_pinching hP5 ind Hs hHs t p aSeed haT seedTrace s hst has y R r hR1
       hsmall hclock htime hlateT hX hwin ha₀ hpin hscal hsep)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

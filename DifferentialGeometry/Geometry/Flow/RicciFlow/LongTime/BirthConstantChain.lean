@@ -23,10 +23,10 @@ universe u
 def p6EtaN (Γ : ClosedBirthConstants) : ℝ :=
   neckModelTolerance (Γ.epsilon / 2)
 
-def p6C1f (Γ : ClosedBirthConstants) : ℝ :=
+def fineFirstComparisonConstant (Γ : ClosedBirthConstants) : ℝ :=
   max (p6FineC.{u} Γ.epsilon) 9 + Real.sqrt (p6FineC.{u} Γ.epsilon)
 
-def p6C2f (Γ : ClosedBirthConstants) : ℝ :=
+def fineSecondComparisonConstant (Γ : ClosedBirthConstants) : ℝ :=
   1200 * p6FineC.{u} Γ.epsilon
 
 def p6M (Γ : ClosedBirthConstants) : ℝ :=
@@ -44,18 +44,18 @@ theorem sqrt_fineC_pos (Γ : ClosedBirthConstants) :
 
 theorem chain01_coarse (Γ : ClosedBirthConstants) :
     1 ≤ p6CoarseC.{u} Γ.epsilon ∧
-      p6CoarseC.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      p6CoarseC.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ :=
+      p6CoarseC.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      p6CoarseC.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
   ⟨one_le_p6CoarseC _, DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard Γ, DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard Γ⟩
 
 theorem chain02_capGood (Γ : ClosedBirthConstants) :
-    p6CapCs.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      p6CapCs.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ :=
+    p6CapCs.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      p6CapCs.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
   ⟨DifferentialGeometry.RicciFlow.LongTime.capWitnessConstant_le_firstClosedTermCeiling_at_standard Γ, DifferentialGeometry.RicciFlow.LongTime.capWitnessConstant_le_secondClosedTermCeiling_at_standard Γ⟩
 
 theorem chain03_ceil (Γ : ClosedBirthConstants) :
-    C1ceil.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      C2ceil.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ :=
+    surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      surgerySecondCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
   ⟨surgeryFirstCeiling_le_firstCeiling Γ, surgerySecondCeiling_le_secondCeiling Γ⟩
 
 theorem chain04_etaFine (Γ : ClosedBirthConstants) :
@@ -68,12 +68,12 @@ theorem chain04_etaFine (Γ : ClosedBirthConstants) :
   linarith [hε.2]
 
 theorem chain05_recover (Γ : ClosedBirthConstants) :
-    2 * p6C1f.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      1000 * p6C2f.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ :=
-  ⟨two_mul_fineCX_le Γ, thousand_mul_fineCX_le Γ⟩
+    2 * fineFirstComparisonConstant.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      1000 * fineSecondComparisonConstant.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
+  ⟨two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling Γ, thousand_mul_fineCX_le Γ⟩
 
 theorem chain06_footprintFields (Γ : ClosedBirthConstants) :
-    Γ.epsilon < 1 / 11 ∧ 1 ≤ p6C1f.{u} Γ ∧ 1 ≤ p6C2f.{u} Γ ∧ 0 < p6M.{u} Γ ∧
+    Γ.epsilon < 1 / 11 ∧ 1 ≤ fineFirstComparisonConstant.{u} Γ ∧ 1 ≤ fineSecondComparisonConstant.{u} Γ ∧ 0 < p6M.{u} Γ ∧
       p6M.{u} Γ ≤ 1 / 2 ∧ max 2 ⌈Γ.epsilon⁻¹⌉₊ ≤ p6kk Γ := by
   have hc := one_le_fineC.{u} Γ.epsilon
   have hs := Real.sqrt_nonneg (p6FineC.{u} Γ.epsilon)
@@ -89,27 +89,27 @@ theorem chain06_footprintFields (Γ : ClosedBirthConstants) :
 
 def Footprint (Γ : ClosedBirthConstants) {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : Topology.MetricCutCapEvent P Q a s) (p : P.Carrier) (q : Q.Carrier) : Prop :=
-  Nonempty (E.BufferedFootprintData p q Γ.epsilon (p6C1f.{u} Γ) (p6C2f.{u} Γ)
+  Nonempty (E.BufferedFootprintData p q Γ.epsilon (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ)
     (p6M.{u} Γ) (p6kk Γ))
 
 def p6FootprintRadius (Γ : ClosedBirthConstants) : ℝ :=
-  8 * p6C1f.{u} Γ + 3 * ((Γ.epsilon / 2)⁻¹ + 7) * Real.sqrt (p6C2f.{u} Γ)
+  8 * fineFirstComparisonConstant.{u} Γ + 3 * ((Γ.epsilon / 2)⁻¹ + 7) * Real.sqrt (fineSecondComparisonConstant.{u} Γ)
 
 theorem p6FootprintRadius_pos (Γ : ClosedBirthConstants) :
     0 < p6FootprintRadius.{u} Γ := by
   have h1 := (chain06_footprintFields.{u} Γ).2.1
   have h2 := (chain06_footprintFields.{u} Γ).2.2.1
   have hε := (epsilon_mem Γ).1
-  have hs : 0 < Real.sqrt (p6C2f.{u} Γ) := Real.sqrt_pos.mpr (lt_of_lt_of_le one_pos h2)
+  have hs : 0 < Real.sqrt (fineSecondComparisonConstant.{u} Γ) := Real.sqrt_pos.mpr (lt_of_lt_of_le one_pos h2)
   have hi : 0 < (Γ.epsilon / 2)⁻¹ := inv_pos.mpr (by linarith)
   unfold p6FootprintRadius
-  have : 0 < 3 * ((Γ.epsilon / 2)⁻¹ + 7) * Real.sqrt (p6C2f.{u} Γ) := by positivity
+  have : 0 < 3 * ((Γ.epsilon / 2)⁻¹ + 7) * Real.sqrt (fineSecondComparisonConstant.{u} Γ) := by positivity
   linarith
 
 theorem chain08_neck (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon) :
-    p6FineEta Γ.epsilon ≤ p6EtaN Γ ∧ max C₁ 9 ≤ p6C1f.{u} Γ ∧
-      C₂ ≤ p6C2f.{u} Γ ∧ p6M.{u} Γ ≤ 1 / 20 := by
+    p6FineEta Γ.epsilon ≤ p6EtaN Γ ∧ max C₁ 9 ≤ fineFirstComparisonConstant.{u} Γ ∧
+      C₂ ≤ fineSecondComparisonConstant.{u} Γ ∧ p6M.{u} Γ ≤ 1 / 20 := by
   have hc := one_le_fineC.{u} Γ.epsilon
   have hs := Real.sqrt_nonneg (p6FineC.{u} Γ.epsilon)
   refine ⟨?_, ?_, ?_, min_le_left _ _⟩
@@ -128,7 +128,7 @@ theorem chain09_capPrecision (Γ : ClosedBirthConstants) :
 
 theorem chain10_capAmplify (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon) :
-    max C₁ 9 + Real.sqrt C₂ ≤ p6C1f.{u} Γ ∧ 1200 * C₂ ≤ p6C2f.{u} Γ := by
+    max C₁ 9 + Real.sqrt C₂ ≤ fineFirstComparisonConstant.{u} Γ ∧ 1200 * C₂ ≤ fineSecondComparisonConstant.{u} Γ := by
   refine ⟨?_, ?_⟩
   · exact add_le_add (max_le_max hC₁ le_rfl) (Real.sqrt_le_sqrt hC₂)
   · change 1200 * C₂ ≤ 1200 * p6FineC.{u} Γ.epsilon
@@ -150,13 +150,13 @@ theorem chain11_margin (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤
 theorem chain12_positive (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂)
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon) :
     1 ≤ C₁ ∧ 1 ≤ C₂ ∧ 0 < Γ.epsilon ∧ Γ.epsilon < 1 ∧
-      2 * C₁ ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      1000 * C₂ ≤ C2P6.{u} p6X2std.{u} Γ := by
+      2 * C₁ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      1000 * C₂ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
   have hε := epsilon_mem Γ
   have hc := one_le_fineC.{u} Γ.epsilon
   have hs := Real.sqrt_nonneg (p6FineC.{u} Γ.epsilon)
   have hm : p6FineC.{u} Γ.epsilon ≤ max (p6FineC.{u} Γ.epsilon) 9 := le_max_left _ _
-  have h5 := two_mul_fineCX_le.{u} Γ
+  have h5 := two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling.{u} Γ
   have h6 := thousand_mul_fineCX_le.{u} Γ
   refine ⟨h1, h2, hε.1, by linarith [hε.2], ?_, ?_⟩
   · linarith
@@ -166,17 +166,17 @@ theorem chain13_round (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon) :
     0 < p6FineEta Γ.epsilon ∧ p6FineEta Γ.epsilon < Γ.epsilon ∧ Γ.epsilon ≤ 1 / 2 ∧
       p6FineEta Γ.epsilon ≤ backgroundJetSmallness ThreeSpace ⌈Γ.epsilon⁻¹⌉₊ ∧
-      2 * C₁ ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      1000 * C₂ ≤ C2P6.{u} p6X2std.{u} Γ := by
+      2 * C₁ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      1000 * C₂ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
   have hε := epsilon_mem Γ
   have hc := one_le_fineC.{u} Γ.epsilon
   have hs := Real.sqrt_nonneg (p6FineC.{u} Γ.epsilon)
   have hm : p6FineC.{u} Γ.epsilon ≤ max (p6FineC.{u} Γ.epsilon) 9 := le_max_left _ _
-  have h5 := two_mul_fineCX_le.{u} Γ
+  have h5 := two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling.{u} Γ
   have h6 := thousand_mul_fineCX_le.{u} Γ
   have hle := p6FineEta_le Γ.epsilon
   refine ⟨p6FineEta_pos hε.1, by linarith, by linarith [hε.2],
-    fineEta_le_bJS Γ.epsilon, ?_, ?_⟩
+    smallEta_le_backgroundJetSmallness Γ.epsilon, ?_, ?_⟩
   · linarith
   · linarith
 
@@ -208,21 +208,21 @@ theorem chain18_threshold {R x : ℝ} (hR : 0 ≤ R) (h : 8 * R ≤ x) : 4 * R �
   linarith
 
 theorem chain19_ceilingTerms (Γ : ClosedBirthConstants) :
-    2 * p6C1f.{u} Γ ≤ p6X1std.{u} Γ ∧
-      1000 * p6C2f.{u} Γ ≤ p6X2std.{u} Γ := by
-  refine ⟨two_mul_fine_le_p6X1std.{u} Γ, ?_⟩
-  change 1000 * (1200 * p6FineC.{u} Γ.epsilon) ≤ p6X2std.{u} Γ
-  have := mul1200k_fine_le_p6X2std.{u} Γ
+    2 * fineFirstComparisonConstant.{u} Γ ≤ firstStandardAdditionalCeiling.{u} Γ ∧
+      1000 * fineSecondComparisonConstant.{u} Γ ≤ secondStandardAdditionalCeiling.{u} Γ := by
+  refine ⟨two_mul_max_smallEtaCeiling_add_sqrt_le_firstStandardAdditionalCeiling.{u} Γ, ?_⟩
+  change 1000 * (1200 * p6FineC.{u} Γ.epsilon) ≤ secondStandardAdditionalCeiling.{u} Γ
+  have := smallEtaCeiling_mul_le_secondStandardAdditionalCeiling.{u} Γ
   linarith
 
 theorem chain20_capFine (Γ : ClosedBirthConstants) :
     p6CapCs.{u} (p6FineEta Γ.epsilon) ≤ p6FineC.{u} Γ.epsilon ∧
-      p6FineC.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      p6FineC.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ ∧
-      p6CapCs.{u} (p6FineEta Γ.epsilon) ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      p6CapCs.{u} (p6FineEta Γ.epsilon) ≤ C2P6.{u} p6X2std.{u} Γ ∧
-      capCollarCs.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      capCollarCs.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ :=
+      p6FineC.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      p6FineC.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ∧
+      p6CapCs.{u} (p6FineEta Γ.epsilon) ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      p6CapCs.{u} (p6FineEta Γ.epsilon) ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ∧
+      capCollarCs.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      capCollarCs.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
   ⟨capFine_le_fineC Γ.epsilon, fineC_le Γ, fineConstant_le_secondCeiling Γ,
     capFine_le Γ, capFineConstant_le_secondCeiling Γ, cap_collar_constant_le_first_ceiling Γ,
     capCollarCeiling_le_secondCeiling Γ⟩
@@ -233,14 +233,14 @@ def CutTubeDisjoint {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : Topology.Met
 
 section Consumers
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
 
 theorem fineGood_neck (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
     (hgood : ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
       W.capTubeHasNeckChart (p6FineEta Γ.epsilon)) :
-    (∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (p6C1f.{u} Γ) (p6C2f.{u} Γ) x,
+    (∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
         W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ)) ∨
       ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
         W.capTubeHasNeckChart (p6FineEta Γ.epsilon) ∧
@@ -255,12 +255,12 @@ theorem fineMarginGood_cap (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1
     (W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x)
     (hW : W.capTubeHasNeckChart (p6FineEta Γ.epsilon))
     (hcap : ∃ c d, W.alternative = .cap c d) :
-    ∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (p6C1f.{u} Γ) (p6C2f.{u} Γ) x,
+    ∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
       W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ) := by
   have h10 := chain10_capAmplify.{u} Γ hC₁ hC₂
   have h11 := chain11_margin.{u} Γ h1 h2 hC₁ hC₂
   have h9 := chain09_capPrecision Γ
-  have h10' : max C₁ 9 + Real.sqrt C₂ ≤ p6C1f.{u} Γ := h10.1
+  have h10' : max C₁ 9 + Real.sqrt C₂ ≤ fineFirstComparisonConstant.{u} Γ := h10.1
   exact fineMarginGood_of_cap h9.1 h9.2 (le_trans (add_le_add (le_max_left C₁ 9) le_rfl) h10')
     h10.2 h11.1 W hW hcap
 
@@ -279,7 +279,7 @@ theorem fineGood_cxcc (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ 
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
     (hgood : ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
       W.capTubeHasNeckChart (p6FineEta Γ.epsilon)) :
-    (∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (p6C1f.{u} Γ) (p6C2f.{u} Γ) x,
+    (∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
         W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ)) ∨
       ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
         W.capTubeHasNeckChart (p6FineEta Γ.epsilon) ∧
@@ -294,7 +294,7 @@ theorem fineGood_cxcc_fixed (Γ : ClosedBirthConstants)
       (p6CoarseC.{u} (p6FineEta Γ.epsilon))
       (p6CoarseC.{u} (p6FineEta Γ.epsilon)) x,
       W.capTubeHasNeckChart (p6FineEta Γ.epsilon)) :
-    (∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (p6C1f.{u} Γ) (p6C2f.{u} Γ) x,
+    (∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
         W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ)) ∨
       ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon)
         (p6CoarseC.{u} (p6FineEta Γ.epsilon))
@@ -315,9 +315,9 @@ theorem frequently_whole (Γ : ClosedBirthConstants) {E : Topology.MetricCutCapE
     (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
-      (C1P6.{u} p6X1std.{u} Γ) (C2P6.{u} p6X2std.{u} Γ) q,
+      (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon) :
-    ∃ D : E.BufferedFootprintData p q Γ.epsilon (p6C1f.{u} Γ) (p6C2f.{u} Γ)
+    ∃ D : E.BufferedFootprintData p q Γ.epsilon (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ)
       (p6M.{u} Γ) (p6kk Γ),
     ∃ᶠ n in atTop, ∀ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p, W.capTubeHasNeckChart (p6FineEta Γ.epsilon) →
@@ -334,9 +334,9 @@ theorem frequently_neckFree (Γ : ClosedBirthConstants) {E : Topology.MetricCutC
     {p : P.Carrier} {q : Q.Carrier} (hfoot : Footprint.{u} Γ E p q) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
-      (C1P6.{u} p6X1std.{u} Γ) (C2P6.{u} p6X2std.{u} Γ) q,
+      (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon) :
-    ∃ D : E.BufferedFootprintData p q Γ.epsilon (p6C1f.{u} Γ) (p6C2f.{u} Γ)
+    ∃ D : E.BufferedFootprintData p q Γ.epsilon (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ)
       (p6M.{u} Γ) (p6kk Γ),
     ∃ᶠ n in atTop, ∀ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p, ¬ ∃ nn, W.alternative = .neck nn := by
@@ -355,7 +355,7 @@ theorem frequently_not_wholeComponent (Γ : ClosedBirthConstants)
     (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
-      (C1P6.{u} p6X1std.{u} Γ) (C2P6.{u} p6X2std.{u} Γ) q,
+      (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon) :
     ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p,
@@ -373,7 +373,7 @@ theorem wholeComponent_positive (Γ : ClosedBirthConstants)
     (hfine : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p, ∃ wh d sc, W.alternative = .positive wh d sc) :
     ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
-      (C1P6.{u} p6X1std.{u} Γ) (C2P6.{u} p6X2std.{u} Γ) q,
+      (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon ∧ W.domain.carrier = connectedComponent q ∧
         ∃ wh d sc, W.alternative = .positive wh d sc := by
   have h12 := chain12_positive.{u} Γ h1 h2 hC₁ hC₂

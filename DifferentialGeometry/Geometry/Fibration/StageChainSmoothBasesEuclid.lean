@@ -60,14 +60,14 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-namespace SmoothStageBasesOn74
+namespace SmoothStageBasis
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-  {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw}
+  {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw}
 
 @[reducible]
-def edgeChartedSpace1 (A : SmoothStageBasesOn74 C) :
+def edgeChartedSpace1 (A : SmoothStageBasis C) :
     ChartedSpace (EuclideanSpace ℝ (Fin 1)) (C.finalBase 1) :=
   continuousLinearChartedSpace (C.finalBase 1) _ _ _ (11 / 2 * Δ)
     (fun _ => isOpen_markedCondition _ _ _ _)
@@ -95,7 +95,7 @@ def edgeChartedSpace1 (A : SmoothStageBasesOn74 C) :
     A.charts.edge_cover
 
 @[reducible]
-def slimChartedSpace1 (A : SmoothStageBasesOn74 C) :
+def slimChartedSpace1 (A : SmoothStageBasis C) :
     ChartedSpace (EuclideanSpace ℝ (Fin 1)) (C.finalBase 2) :=
   continuousLinearChartedSpace (C.finalBase 2) _ _ _ (11 / 2 * (10 ^ 5 * Δ))
     (fun _ => isOpen_markedCondition _ _ _ _)
@@ -125,13 +125,13 @@ def slimChartedSpace1 (A : SmoothStageBasesOn74 C) :
       A.charts.slim_smooth A.charts.slim_param A.charts.slim_coord).2.2
     A.charts.slim_cover
 
-theorem edge_isManifold1 (A : SmoothStageBasesOn74 C) :
+theorem edge_isManifold1 (A : SmoothStageBasis C) :
     let _ := A.edgeChartedSpace1
     IsManifold (𝓡 1) ∞ (C.finalBase 1) ∧
-      ContMDiff (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+      ContMDiff (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         (Subtype.val : C.finalBase 1 → _) ∧
       ∀ y, Injective (mfderiv (𝓡 1)
-        𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+        𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase 1 → _) y) :=
   by
     let κ := fun j : P.edge.finite_centres.toFinset =>
@@ -151,13 +151,13 @@ theorem edge_isManifold1 (A : SmoothStageBasesOn74 C) :
       mfderiv_subtypeVal_injective_of_continuousLinearChart (C.finalBase 1) κ' φ' O (11 / 2 * Δ)
         (fun _ => isOpen_markedCondition _ _ _ _) ht.1 ht.2.1 ht.2.2 A.charts.edge_cover⟩
 
-theorem slim_isManifold1 (A : SmoothStageBasesOn74 C) :
+theorem slim_isManifold1 (A : SmoothStageBasis C) :
     let _ := A.slimChartedSpace1
     IsManifold (𝓡 1) ∞ (C.finalBase 2) ∧
-      ContMDiff (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+      ContMDiff (𝓡 1) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         (Subtype.val : C.finalBase 2 → _) ∧
       ∀ y, Injective (mfderiv (𝓡 1)
-        𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+        𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase 2 → _) y) :=
   by
     let κ := fun j : P.slim.finite_centres.toFinset =>
@@ -177,6 +177,6 @@ theorem slim_isManifold1 (A : SmoothStageBasesOn74 C) :
       mfderiv_subtypeVal_injective_of_continuousLinearChart (C.finalBase 2) κ' φ' O (11 / 2 * (10 ^ 5 * Δ))
         (fun _ => isOpen_markedCondition _ _ _ _) ht.1 ht.2.1 ht.2.2 A.charts.slim_cover⟩
 
-end SmoothStageBasesOn74
+end SmoothStageBasis
 
 end DifferentialGeometry.Geometry.Collapse

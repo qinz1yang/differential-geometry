@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreA2Inputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862DepthReach
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862Enlarge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862UnscathedRegion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorSectionalBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDepthReach
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfBackwardTrace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCurvatureBound
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -168,7 +168,7 @@ theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeSt
   obtain ⟨τ', hτ', hτ'1, hreach⟩ := depth_reach.{u} hw
   obtain ⟨θ, hθ, hθ4, hsel⟩ := child_select.{u} hw hε
   obtain ⟨τ₀, c₀, T₁, ρ, B₀, hτ₀, hτ₀1, hc₀, hcτ, hT₁, hρ, hB₀, henl⟩ :=
-    enlarged_rm_kl82.{u} Hp 1 one_pos hw
+    enlarged_rm_bound_of_analytic_surgery_profile.{u} Hp 1 one_pos hw
   obtain ⟨Phi, hPhi, hpinch⟩ := pinching_prefix Hp
   have hσ : 0 < τ' / 2 := half_pos hτ'
   have hσ1 : τ' / 2 ≤ 1 := by linarith only [hτ'1]

@@ -448,16 +448,16 @@ theorem hfootE_of_fresh_late_guarded {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro Aseed hA
   have hAs : 0 < Aseed := by linarith
   obtain ⟨κ, hκ, Tf, hsup⟩ := hsupA Aseed hA
-  exact hfootE_of_terminalBCD_gate hε0 hε hC1f hC2f hm0 hm1 hkk
-    (hBCDE_of_localBCD_gate
-      (hlocBCD_of_localSupplies_gate_late_guarded hεle hκ hphi hmargin hrecords hpinch hderivL
+  exact nonempty_bufferedFootprintData_of_terminalScalarBound_and_neckScaleWindow hε0 hε hC1f hC2f hm0 hm1 hkk
+    (terminalScalarBound_of_localScalarBound_and_neckScaleWindow
+      (local_terminal_scalar_bound_of_local_supplies hεle hκ hphi hmargin hrecords hpinch hderivL
         hgradL
         (hkappaL_of_fresh (nr := fun s => q.neckRadius (4 * s / 3)) hAs hκ hsup
           (hfpL_of_gate (nr := fun s => q.neckRadius (4 * s / 3)) hAs hmargin
             (hdistLA Aseed hA))))
       hscaleSep)
 
-theorem hfootE_of_fresh_hP6bEnv_late_guarded {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_nonempty_bufferedFootprintData_of_freshLateCanonicalCore {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
     {C1f C2f m : ℝ} {kk : ℕ}
     (hεle : ε ≤ coneAccuracy) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
@@ -892,10 +892,10 @@ theorem hfootE_of_fresh_hP6bEnv_late_guarded {P : OrientedThreeStage.{u}} {g : P
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk) := by
   exact hfootE_of_fresh_late_guarded hεle hphi hmargin hrecords hpinch hderivL hgradL
-    (DifferentialGeometry.RicciFlow.LongTime.hsupA_of_hP6bEnv hεP6 hcollar Tw hcert F q hF hq hacc hrad hord)
+    (DifferentialGeometry.RicciFlow.LongTime.exists_kappaSeedWindowFwd_rescaled_of_certifiedTower hεP6 hcollar Tw hcert F q hF hq hacc hrad hord)
     hdistLA hscaleSep hε0 hε hC1f hC2f hm0 hm1 hkk
 
-theorem hfootE_of_fresh_hP6bEnv_HIProp_guarded {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_nonempty_bufferedFootprintData_of_freshHamiltonIveyCanonicalCore {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
     {C1f C2f m : ℝ} {kk : ℕ}
     (hεle : ε ≤ coneAccuracy) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
@@ -1295,9 +1295,9 @@ theorem hfootE_of_fresh_hP6bEnv_HIProp_guarded {P : OrientedThreeStage.{u}} {g :
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk) := by
-  obtain ⟨phi, hphi, hpinch, -⟩ := hpinch_slot_of_HIProp (ε := ε) (C1 := C1) (C2 := C2)
+  obtain ⟨phi, hphi, hpinch, -⟩ := exists_admissiblePinchingFunction_with_eventual_slab_control_of_hamiltonIvey (ε := ε) (C1 := C1) (C2 := C2)
     (Ctime := Ctime) F hinit hrecT
-  exact hfootE_of_fresh_hP6bEnv_late_guarded hεle hphi hmargin hrecords hpinch hderivL hgradL
+  exact eventually_nonempty_bufferedFootprintData_of_freshLateCanonicalCore hεle hphi hmargin hrecords hpinch hderivL hgradL
     hεP6
     hcollar Tw hcert hF hq hacc hrad hord hdistLA hscaleSep hε0 hε hC1f hC2f hm0 hm1 hkk
 

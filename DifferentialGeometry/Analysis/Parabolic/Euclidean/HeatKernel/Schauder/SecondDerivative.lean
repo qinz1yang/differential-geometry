@@ -454,7 +454,7 @@ theorem heatD2Holder_one_half (t : Real) (x : V) :
   norm_num [Real.sqrt_eq_rpow]
 
 theorem holderHeatScale_one_half (t : Real) :
-    holderHeatScale (1 / 2 : NNReal) t = heatScale34 t := by
-  norm_num [holderHeatScale, heatScale34]
+    holderHeatScale (1 / 2 : NNReal) t = heatScaleThreeQuartersInv t := by
+  norm_num [holderHeatScale, heatScaleThreeQuartersInv]
 
 end DifferentialGeometry.Analysis.Parabolic.Euclidean

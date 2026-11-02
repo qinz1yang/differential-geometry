@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.A13
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyEventualDerivativeBounds
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -24,7 +24,7 @@ theorem late_derivative_tests_of_flow_of_enhanced {P : OrientedThreeStage.{u}} {
     (L : LateCutFamily F K slices) : L.hasEventualDerivativeBounds := by
   have hadm' : hasAnalyticAdmissibility F δ := hasAnalyticAdmissibility_of_full hadm
   obtain ⟨E⟩ := hadm
-  exact LongTime.A13_of_supplies (F := F) (K := K) (hK := hK) (δ := δ) (hadm := hadm')
+  exact LongTime.lateCutFamily_hasEventualDerivativeBounds_of_canonicalNeckSupplies (F := F) (K := K) (hK := hK) (δ := δ) (hadm := hadm')
     (hdec := hdec) (slices := slices) (htimes := htimes) (hnonempty := hnonempty) (L := L)
     (Hp := E.toAnalyticSurgeryProfile)
     (hP1 := hasLinkedCanonicalWindows_of_linkedWindows _ E.linked_windows) (Ctime := E.Ctime)

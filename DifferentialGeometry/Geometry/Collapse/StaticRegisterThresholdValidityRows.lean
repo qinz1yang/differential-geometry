@@ -28,22 +28,22 @@ def closedRowConclusions {K : ℕ} {D : ClosedEarlyData} {T : ClosedStaticThresh
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) : Prop :=
-  Tcp01GramOut F.family.toLocalChartPackets ∧
-  Tcp02Out F.family.toLocalChartPackets R.later.circle.E ∧
-  Tcp03ZeroOut F.family.toLocalChartPacketsZ R.later.circle.θ₂ ∧
-  Tcp04Out F.family.toLocalChartPackets R.later.circle.θ₂ ∧
-  Tcp05Out F.family (R.stage.e 0) ∧
-  Tcp06Out F.family (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) ∧
-  Egp03Out F.family.toLocalChartFamilyE R.later.circle.E ∧
-  Egp04Out F.family.toLocalChartPacketsRVZ R.later.circle.θe ∧
-  Egp06Out F.family.toLocalChartPacketsRVZ (R.stage.e 1) ∧
-  Egp07Out F.family (R.stage.Γ 1) (R.stage.Sig 1) (R.stage.e 1) ∧
-  Sgp01Out F.family.toLocalChartPacketsR ∧
-  Sgp02Out F.family.toLocalChartFamilyQ R.later.circle.E ∧
-  Sgp03ZeroOut F.family.toLocalChartPacketsRVZ R.later.circle.θs
+  circleCoordDifferentialAlmostIsometry F.family.toLocalChartAtlas ∧
+  circleRawAlignment F.family.toLocalChartAtlas R.later.circle.E ∧
+  circleZeroCoisometricComparison F.family.toLocalChartAtlasWithZeroShell R.later.circle.θ₂ ∧
+  circleEdgeSmoothingDichotomy F.family.toLocalChartAtlas R.later.circle.θ₂ ∧
+  circleGraphApproximation F.family (R.stage.e 0) ∧
+  circlePlaneApproximation F.family (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) ∧
+  edgeRawSignAlignment F.family.toLocalChartFamilyE R.later.circle.E ∧
+  edgeCoordinateComparison F.family.toLocalChartAtlasWithSlimValueAndZeroShell R.later.circle.θe ∧
+  edgeGraphApproximation F.family.toLocalChartAtlasWithSlimValueAndZeroShell (R.stage.e 1) ∧
+  edgePlaneApproximation F.family (R.stage.Γ 1) (R.stage.Sig 1) (R.stage.e 1) ∧
+  slimComparison F.family.toLocalChartAtlasWithResidual ∧
+  slimRawSignAlignment F.family.toLocalChartFamilyQ R.later.circle.E ∧
+  slimZeroComparison F.family.toLocalChartAtlasWithSlimValueAndZeroShell R.later.circle.θs
     (R.later.circle.θs ^ 2 / (2 * 10 ^ 6)) ∧
-  Sgp04Out F.family.toLocalChartPacketsRVZ (R.stage.e 2) ∧
-  Sgp06Out F.family (R.stage.Γ 2) (R.stage.Sig 2) (R.stage.e 2)
+  slimGraphApproximation F.family.toLocalChartAtlasWithSlimValueAndZeroShell (R.stage.e 2) ∧
+  slimPlaneApproximation F.family (R.stage.Γ 2) (R.stage.Sig 2) (R.stage.e 2)
 
 def closedScaleBudget {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (R : ClosedStaticRegister D T) : Prop :=
@@ -90,7 +90,7 @@ theorem graph_derivative_le_C
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (hF : closedRowConclusions F) (i : M.X)
     (hi : i ∈ F.family.circle.centres) :
-    ∃ Φ : ℝ² → BlockSpace (fun _ : CGPTag F.family.toLocalChartFamily F.family.zero => ℝ²),
+    ∃ Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily F.family.zero => ℝ²),
       ContDiff ℝ ∞ Φ ∧ ∀ a, ‖fderiv ℝ Φ a‖ ≤ D.C 0 ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ D.C 0 := by
   obtain ⟨Φ, hΦ, -, hb, -⟩ := hF.2.2.2.2.1 i hi
   have hC : tcpGraphConst ≤ D.C 0 := hv.C_ge 0

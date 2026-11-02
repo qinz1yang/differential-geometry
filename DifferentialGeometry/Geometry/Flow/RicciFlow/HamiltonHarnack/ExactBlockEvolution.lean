@@ -375,7 +375,7 @@ theorem hamiltonBlock_heat_product_eq_pre_square
         (hamiltonMEvolutionReactionComponent clock R Ric nablaRic nablaP
           (fun a b => ∑ e, nablaP e e a b))
         (fun e a b c d => nablaR e a b d c) nablaP nablaM
-        (hamiltonTestJetDU clock Ric (fun a b => if a = b then 1 else 0) W)
+        (hamiltonTestJetDerivU clock Ric (fun a b => if a = b then 1 else 0) W)
         (fun _ => 0) (fun _ _ => 0)
         (fun a => (1 / clock.elapsed) * W a) U W =
       hamiltonBlockPreSquare
@@ -416,7 +416,7 @@ theorem hamiltonBlock_heat_product_eq_j_add_sigma_square
         (hamiltonMEvolutionReactionComponent clock R Ric nablaRic nablaP
           (fun a b => ∑ e, nablaP e e a b))
         (fun e a b c d => nablaR e a b d c) nablaP nablaM
-        (hamiltonTestJetDU clock Ric (fun a b => if a = b then 1 else 0) W)
+        (hamiltonTestJetDerivU clock Ric (fun a b => if a = b then 1 else 0) W)
         (fun _ => 0) (fun _ _ => 0)
         (fun a => (1 / clock.elapsed) * W a) U W =
       hamiltonBlockJ

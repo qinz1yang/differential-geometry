@@ -21,8 +21,8 @@ open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {x : M}
 
 private theorem hasDerivWithinAt_ricci_component_of_metric_jet
@@ -52,16 +52,16 @@ private def StrongNeck.domainMap (nk : StrongNeck S eps x t) : cylinderDomain ep
 
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem StrongNeck.domainMap_isLocalDiffeomorph (nk : StrongNeck S eps x t) :
-    IsLocalDiffeomorph IC I3 ∞ nk.domainMap := by
+    IsLocalDiffeomorph CylinderModel ThreeSpaceModel ∞ nk.domainMap := by
   intro z
   exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val (cylinderDomain eps) z).comp
-    I3 M (nk.map.isLocalDiffeomorphAt IC I3 ∞ (nk.domain z.property))
+    ThreeSpaceModel M (nk.map.isLocalDiffeomorphAt CylinderModel ThreeSpaceModel ∞ (nk.domain z.property))
 
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem StrongNeck.domainMap_mfderiv (nk : StrongNeck S eps x t)
-    (z : cylinderDomain eps) (v : TangentSpace IC z) :
-    mfderiv IC I3 nk.domainMap z v = mfderiv IC I3 nk.map z.val v := by
-  change mfderiv IC I3 (nk.map ∘ (Subtype.val : cylinderDomain eps → Cylinder)) z v = _
+    (z : cylinderDomain eps) (v : TangentSpace CylinderModel z) :
+    mfderiv CylinderModel ThreeSpaceModel nk.domainMap z v = mfderiv CylinderModel ThreeSpaceModel nk.map z.val v := by
+  change mfderiv CylinderModel ThreeSpaceModel (nk.map ∘ (Subtype.val : cylinderDomain eps → Cylinder)) z v = _
   have hd := (nk.map.contMDiffOn_toFun.contMDiffAt
     (nk.map.open_source.mem_nhds (nk.domain z.property))).mdifferentiableAt
       (by decide : (∞ : WithTop ℕ∞) ≠ 0)
@@ -72,7 +72,7 @@ private theorem StrongNeck.domainMap_mfderiv (nk : StrongNeck S eps x t)
 private theorem StrongNeck.scalar_derivWithin_normalized_ge
     (hS : IsSolutionOn S) (nk : StrongNeck S eps x t)
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular) :
-    ∃ P : SolutionOn (I := IC) (M := cylinderDomain eps)
+    ∃ P : SolutionOn (I := CylinderModel) (M := cylinderDomain eps)
         (RealTimeInterval.closed (-1) 0 (by norm_num)),
       (∀ r (z : cylinderDomain eps), P.scalar r z =
         (S.scalar t x)⁻¹ * S.scalar (t + r / S.scalar t x) (nk.map z.val)) ∧
@@ -109,7 +109,7 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
     rfl
   refine ⟨P, hscalar, ?_⟩
   intro z
-  have hinner (r : ℝ) (v : Fin 2 → TangentSpace IC z) :
+  have hinner (r : ℝ) (v : Fin 2 → TangentSpace CylinderModel z) :
       (P.base.metric r).inner z (v 0) (v 1) = nk.comparison.pullback r z.val v := by
     rw [nk.comparison.pullback_eq r z.val z.property v]
     rw [← hPdef]
@@ -117,19 +117,19 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
       nk.domainMap_isLocalDiffeomorph).inner z (v 0) (v 1) = _
     rw [localPullMetric_inner, nk.domainMap_mfderiv, nk.domainMap_mfderiv]
     rfl
-  have hmetric (r : ℝ) (hr : r ∈ Icc (-1 : ℝ) 0) (v w : TangentSpace IC z) :
+  have hmetric (r : ℝ) (hr : r ∈ Icc (-1 : ℝ) 0) (v w : TangentSpace CylinderModel z) :
       HasDerivWithinAt (fun s => (P.base.metric s).inner z v w)
         (-2 * P.ricciAt r z (vec2 v w)) (Icc (-1) 0) r :=
     metric_inner_hasDerivWithinAt_on_closed_interval P hP (by norm_num)
       Subset.rfl Subset.rfl hr z v w
-  let B0 : Tensor0SSpace (I := IC) 2 z := nk.comparison.jet 2 0 z.val
+  let B0 : Tensor0SSpace (I := CylinderModel) 2 z := nk.comparison.jet 2 0 z.val
   generalize hBdef : B0 = B
-  have hRic (v : Fin 2 → TangentSpace IC z) :
+  have hRic (v : Fin 2 → TangentSpace CylinderModel z) :
       HasDerivWithinAt (fun r => P.ricciAt r z v) (- (1 / 2 : ℝ) * B v)
         (Icc (-1 : ℝ) 0) 0 := by
     let A := inner ℝ
-      (show ThreeSpace from mfderiv I2 I3 (fun w : Sphere 2 => (w : ThreeSpace)) z.val.1 (v 0).1)
-      (show ThreeSpace from mfderiv I2 I3 (fun w : Sphere 2 => (w : ThreeSpace)) z.val.1 (v 1).1)
+      (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun w : Sphere 2 => (w : ThreeSpace)) z.val.1 (v 0).1)
+      (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun w : Sphere 2 => (w : ThreeSpace)) z.val.1 (v 1).1)
     have hvec : vec2 (v 0) (v 1) = v := by funext k; fin_cases k <;> rfl
     apply hasDerivWithinAt_ricci_component_of_metric_jet (A := 2 * A + (v 0).2 * (v 1).2)
       (B := -2 * A) (e0 := fun r => nk.comparison.jet 0 r z.val v)
@@ -147,14 +147,14 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
   have htrace : |metricTracePair0SAt (x := z) (P.base.metric 0) B| ≤ 4 * eps := by
     generalize hCdef : ((nk.cylinder.metric 0).restrictOpen (cylinderDomain eps)) = C
     have hcmp := nk.comparison.equivalence 0 (by norm_num) z.val z.property
-    have hlo (v : TangentSpace IC z) :
+    have hlo (v : TangentSpace CylinderModel z) :
         (1 - eps) * C.inner z v v ≤
           (P.base.metric 0).inner z v v := by
       rw [← hCdef, SmoothRiemannianMetric.restrictOpen_inner, hinner 0 (fun _ => v)]
       exact (hcmp v).1
     have hb : Real.sqrt (normSq0S C z 2 B) ≤ eps := by
       rw [← hCdef]
-      erw [normSq0S_restrictOpen_apply (I := IC) (nk.cylinder.metric 0)
+      erw [normSq0S_restrictOpen_apply (I := CylinderModel) (nk.cylinder.metric 0)
         (cylinderDomain eps) 2 z B, ← hBdef]
       exact nk.comparison.close 0 2 (by
         have hh : (4 : ℝ) ≤ eps⁻¹ := by

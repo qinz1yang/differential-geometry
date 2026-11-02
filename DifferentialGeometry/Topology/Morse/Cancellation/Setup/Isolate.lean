@@ -480,7 +480,7 @@ theorem exists_rescaled (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') 
                 r₀ := (D.chart p hp).r₀
                 hr₀ := (D.chart p hp).hr₀
                 hr₀R := (hRn p hp).1
-                hRR' := (hRn p hp).2.trans_lt (D.chart p hp).hRR'
+                normalFormRadius_lt_chartBallRadius := (hRn p hp).2.trans_lt (D.chart p hp).normalFormRadius_lt_chartBallRadius
                 hχ0 := (D.chart p hp).hχ0
                 hball := (D.chart p hp).hball
                 hsrc := fun y hy => (D.chart p hp).hsrc y (hy.trans (hRn p hp).2)
@@ -1271,7 +1271,7 @@ theorem exists_restrict (D : GradientLikeStrip I f a b crit) {a' b' : ℝ} (ha :
                 r₀ := (D.chart r (hsub r hr)).r₀
                 hr₀ := (D.chart r (hsub r hr)).hr₀
                 hr₀R := (hRn r hr).1
-                hRR' := (hR'n r hr).1
+                normalFormRadius_lt_chartBallRadius := (hR'n r hr).1
                 hχ0 := (D.chart r (hsub r hr)).hχ0
                 hball := (Metric.ball_subset_ball (hR'n r hr).2).trans (D.chart r (hsub r hr)).hball
                 hsrc := fun y hy => (D.chart r (hsub r hr)).hsrc y (hy.trans (hRn r hr).2)
@@ -2210,7 +2210,7 @@ theorem exists_isolated_pair [SigmaCompactSpace M] [DecidableEq M] (hf : MorseSt
       · change (D₁.chart r (hsub r hr)).R / (n + 1) ≤ (D₁.chart r (hsub r hr)).R'
         have h1 : (D₁.chart r (hsub r hr)).R / (n + 1) ≤ (D₁.chart r (hsub r hr)).R :=
           div_le_self (D₁.chart r (hsub r hr)).R_pos.le (by linarith)
-        exact h1.trans (D₁.chart r (hsub r hr)).hRR'.le)
+        exact h1.trans (D₁.chart r (hsub r hr)).normalFormRadius_lt_chartBallRadius.le)
     (fun r hr => ⟨by linarith [hr₀Rn r hr, (D₁.chart r (hsub r hr)).hr₀], hRnrm r hr, le_rfl⟩)
     (fun r hr => by
       rintro _ ⟨y, hy, rfl⟩

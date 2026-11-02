@@ -144,7 +144,7 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
         D.flow s ((D.chart q hq).χ y) ∉ D.closedSmallBall x hx := by
   have hr₀pos := (D.chart q hq).hr₀
   have hR'pos : 0 < (D.chart q hq).R' := by
-    linarith only [(D.chart q hq).hRR', (D.chart q hq).hr₀R, hr₀pos]
+    linarith only [(D.chart q hq).normalFormRadius_lt_chartBallRadius, (D.chart q hq).hr₀R, hr₀pos]
   have hmsq : ∀ y ∈ (D.chart q hq).leftModelSphere ε', ∀ c : ℝ,
       morseNorm n (c • y) ^ 2 = c ^ 2 * (2 * ε') := by
     intro y hy c
@@ -929,7 +929,7 @@ theorem isCancellingPair_of_fine [DecidableEq M] (hf : MorseStrip I f a b)
     (fun r hr => (D.chart r (hsub r hr)).R) (fun r hr => (D.chart r (hsub r hr)).R')
     (fun r hr => D.rm r (hsub r hr))
     (fun r hr => ⟨(D.chart r (hsub r hr)).hr₀R, le_rfl⟩)
-    (fun r hr => ⟨(D.chart r (hsub r hr)).hRR', le_rfl⟩)
+    (fun r hr => ⟨(D.chart r (hsub r hr)).normalFormRadius_lt_chartBallRadius, le_rfl⟩)
     (fun r hr => ⟨(D.hrm r (hsub r hr)).1, le_rfl, (D.hrm r (hsub r hr)).2⟩)
     hinStrip hnotcrit
   have hp' : p ∈ ({p, q} : Finset M) := mem_pair_left p q
@@ -1009,7 +1009,7 @@ private theorem meetsRightOnce_of_shrunk_partner
   have hRεq : 2 * ε < (D.chart q hq).R ^ 2 := by
     linarith only [hε, hrmq, hrmRq]
   have hRR'q : (D.chart q hq).R ^ 2 < (D.chart q hq).R' ^ 2 :=
-    pow_lt_pow_left₀ (D.chart q hq).hRR' (D.chart q hq).R_pos.le two_ne_zero
+    pow_lt_pow_left₀ (D.chart q hq).normalFormRadius_lt_chartBallRadius (D.chart q hq).R_pos.le two_ne_zero
   have hcl : ∀ y, f y ∈ Icc (f p + ε) (f q - ε) → ∀ x (hx : x ∈ crit),
       y ∉ D.closedSmallBall x hx := by
     intro y hy x hx hmem
@@ -1327,7 +1327,7 @@ theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
     (fun x hx => min (D₁.chart x hx).R (δ / 2)) (fun x hx => min (D₁.chart x hx).R' δ)
     (fun x hx => min (D₁.rm x hx) (min (D₁.chart x hx).R (δ / 2)))
     (fun x hx => ⟨hr₀ρ x hx, min_le_left _ _⟩)
-    (fun x hx => ⟨lt_min (lt_of_le_of_lt (min_le_left _ _) (D₁.chart x hx).hRR')
+    (fun x hx => ⟨lt_min (lt_of_le_of_lt (min_le_left _ _) (D₁.chart x hx).normalFormRadius_lt_chartBallRadius)
         (lt_of_le_of_lt (min_le_right _ _) (by linarith)), min_le_left _ _⟩)
     (fun x hx => ⟨lt_min (D₁.hrm x hx).1 (by linarith [hr₀ρ x hx, (D₁.chart x hx).hr₀]),
         min_le_left _ _, min_le_right _ _⟩)

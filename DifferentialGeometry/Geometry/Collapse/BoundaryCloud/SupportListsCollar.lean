@@ -69,7 +69,7 @@ theorem one_le_edist_of_mem_tsupport_block (P : BoundaryCollar W g K A w₀ ε)
     ENNReal.ofReal 1 ≤ riemannianEDistOf g x y := by
   obtain ⟨p, -, rfl, -, hp⟩ := P.exists_of_mem_tsupport_block hx
   obtain ⟨q, -, rfl, -, hq⟩ := P.exists_of_mem_tsupport_block hy
-  exact P.cusp.bcp03b_heights (by linarith [P.threshold]) hdisj
+  exact P.cusp.one_le_edist_of_disjoint_collar_images (by linarith [P.threshold]) hdisj
     ⟨p, show p.2.val 0 ≤ 181 / 2 by linarith, rfl⟩ ⟨q, show q.2.val 0 < 92 by linarith, rfl⟩
 
 theorem subsingleton_supports_of_edist_lt_one (P : BoundaryCollar W g K A w₀ ε)
@@ -235,7 +235,7 @@ theorem norm_mvfderiv_block_le (P : BoundaryCollar W g K A w₀ ε) (hε : ε �
       rw [mvfderiv_congr_of_eventuallyEq hev u]
       exact h2
     rw [hval]
-    have hd := ((P.cusp.collar b).bcp01b_differential_of_contract (by linarith [P.threshold])
+    have hd := ((P.cusp.collar b).smooth_height_differential_bounds_of_contract (by linarith [P.threshold])
       (P.contMDiff_height b) P.tolerance_pos.le hε hp
       (P.height_contract b p hp (by linarith) (by linarith)).2.1).1 u
     calc ‖fderiv ℝ boundaryBlock (P.height b ((P.cusp.collar b).toFun p))

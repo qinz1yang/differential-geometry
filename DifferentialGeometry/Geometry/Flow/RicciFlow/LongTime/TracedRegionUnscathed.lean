@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862Enlarge
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfBackwardTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862UnscathedRegion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCurvatureBound
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -158,7 +158,7 @@ theorem of_unscathed {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hω : 0 < euclideanUnitBallVolume 3 := euclideanUnitBallVolume_pos 3
   have hw : 0 < (1 - ε) * euclideanUnitBallVolume 3 := mul_pos (by linarith) hω
   obtain ⟨τ₀, c, T₁, ρ, B, hτ₀, hτ₀1, hc, hcτ, hT₁, hρ, hB, henl⟩ :=
-    enlarged_rm_kl82.{u} Hp 1 one_pos hw
+    enlarged_rm_bound_of_analytic_surgery_profile.{u} Hp 1 one_pos hw
   obtain ⟨σ, τ₆', hσ, hσ1, hτ₆', hU1⟩ := hU ε hε hε2 τ₀ hτ₀ hτ₀1
   have hBp : 0 < B + 16 := by linarith
   have hσ2 : 0 < σ ^ 2 := by positivity

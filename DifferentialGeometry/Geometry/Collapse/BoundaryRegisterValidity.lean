@@ -56,7 +56,7 @@ def BoundaryCollarLocalModel (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
         (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) ∧
       letI := inducedMetricSpace ĝ
       ∃ _ : CompleteSpace (W.pieceInterior ⊤),
-      ∃ F : LocalPacketsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+      ∃ F : LocalChartFamilyWithZeroModelsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
           (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
           T V {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
           {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x},
@@ -90,7 +90,7 @@ def BoundaryCollarLocalModel (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
             riemannianBallOf g z.val (F.zero.zero z hz).radius)
           (⋃ i, tsupport (P.toBoundaryCollar.block i)))))
 
-def BoundaryPacketsOut (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+def hasBoundaryCollarLocalModel (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn : ℝ)
     (B : NearlyCuspidalBoundary W g K δn) (εB Λ w : ℝ) (β : ℕ → ℝ)
     (Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ) : Prop :=
@@ -114,7 +114,7 @@ def BoundaryFamilyAt (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData} {T : Bo
     (B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar m)) : Prop :=
   ∃ M : BoundaryModel W g B, ∃ δ εr : ℝ, 0 < δ ∧ 0 < εr ∧ εr < 1 / 4 ∧
     letI := M.connected₀
-    BoundaryPacketsOut M.W₀ M.g₀ K A (boundaryCounterexampleRatio D.δStar m) M.B₀ R.famεB
+    hasBoundaryCollarLocalModel M.W₀ M.g₀ K A (boundaryCounterexampleRatio D.δStar m) M.B₀ R.famεB
       R.later.scale.Λ R.later.scale.w R.toClosedRegister.famβ R.later.excl.Δ
       R.toClosedRegister.famσs R.toClosedRegister.famσc R.later.err.μ R.later.split.b
       R.toClosedRegister.fams R.toClosedRegister.famb' R.toClosedRegister.fams'
@@ -127,8 +127,8 @@ structure BoundaryThresholdValidity (K : ℕ) (A : ℝ → ℝ) (D : BoundaryEar
   N_ge : gafMultiplicity ≤ D.N
   P_ge : cgpProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
-  Ξ_cfs15 : ∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) (D.Ξ j)
-  threshold_le_threeSplittingExclusionThreshold : ∀ ϑ sh bc, (T.interior ϑ sh bc).lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
+  Ξ_cfs15 : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
+  threshold_le_threeSplittingExclusionThreshold : ∀ ϑ sh bc, (T.interior ϑ sh bc).beta3UpperBound ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : ∀ ϑ sh bc, (T.interior ϑ sh bc).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
   family : ∀ (R : BoundaryRegister D T) (m : ℕ), max 2 R.tail ≤ m →
     ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]

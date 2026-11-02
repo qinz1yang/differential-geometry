@@ -57,7 +57,7 @@ theorem fiber_mul3_l632
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] in
-theorem fiber_mul3_linf22
+theorem fiber_tripleProduct_linfty_l2_l2_integral_le
     (g : SmoothRiemannianMetric I M)
     (rInf sInf r2a s2a r2b s2b : ℕ)
     (A : SmoothCcTensor g rInf sInf)
@@ -126,7 +126,7 @@ theorem abs_inner_le_of_pointwise_fiberNorm_le_mul_linf
   have hdom :=
     DifferentialGeometry.Analysis.Integral.L2.abs_inner_le_integral_of_pointwise_fiberNorm_le
       (I := I) (M := M) g r s Q B rA sA rC sC A C K hQ
-  have hholder := fiber_mul3_linf22 (I := I) (M := M) g
+  have hholder := fiber_tripleProduct_linfty_l2_l2_integral_le (I := I) (M := M) g
     rA sA r s rC sC A B C KA hKA hA
   calc
     |Inner.inner ℝ Q B| ≤

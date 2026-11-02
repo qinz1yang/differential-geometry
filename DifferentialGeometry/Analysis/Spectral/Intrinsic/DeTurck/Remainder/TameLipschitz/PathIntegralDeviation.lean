@@ -55,11 +55,11 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField
   deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
   deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection
-  deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib
-  domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA
-  deTurckLieSecondOrderDivSlotPermAT traceHessianCoeff_toSection)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA deTurckLieSecondOrderDivSlotPermATranspose traceHessianCoeff_toSection)
+
+
+
+
 
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
@@ -131,7 +131,7 @@ theorem deTurckPhiTotPathIntegral_deviation_fibreWeighted_jetL2_ballUniform
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt
   have hSopen : IsOpen (metricPerturbationPathDomain (δ := δ) (δ' := δ')) := metricPerturbationPathDomain_isOpen
   set ρA : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA with hρA_def
-  set ρAT : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
+  set ρAT : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
     with hρAT_def
   set Ψdev : ℝ → SmoothCcTensor g₀ 4 2 := fun s =>
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -608,8 +608,8 @@ theorem deTurckRHSCovariantTermDifference_eq_pathIntegralCoeff_triple_of_symm
       smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
     (hT'symm : ∀ (x : M) (v w : TangentSpace I x),
       smoothCcTensorBilinForm (I := I) g₀ T' x v w = smoothCcTensorBilinForm (I := I) g₀ T' x w v) :
-    deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ -
-        deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ' =
+    deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ -
+        deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ' =
       operatorFieldApply (I := I) (M := M) g₀ 2 2
           (deTurckPhiZeroPathIntegral (I := I) (M := M) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ')
           (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
@@ -692,15 +692,15 @@ theorem deTurckRHSCovariantTermDifference_eq_pathIntegralCoeff_triple_of_symm
   set g₁' := tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ' with hg₁'
   rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub (I := I) g₀ 2 _ _ x, sub_apply]
   rw [show (unitModel (I := I) (M := M) g₀ 2
-        (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ) x) v =
+        (deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ) x) v =
       deTurckRicciRHS (I := I) g_bg g₁ x (vt 0) (vt 1) from
     unitModel_of_deTurckRHSSection_realize (I := I) g₀ g_bg T hδ_lt hδ
-      (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ) rfl x v]
+      (deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ) rfl x v]
   rw [show (unitModel (I := I) (M := M) g₀ 2
-        (deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ') x) v =
+        (deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ') x) v =
       deTurckRicciRHS (I := I) g_bg g₁' x (vt 0) (vt 1) from
     unitModel_of_deTurckRHSSection_realize (I := I) g₀ g_bg T' hδ'_lt hδ'
-      (deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ') rfl x v]
+      (deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ') rfl x v]
   have hsplit : ∀ (g : SmoothRiemannianMetric I M),
       deTurckRicciRHS (I := I) g_bg g x (vt 0) (vt 1) =
         ((-2 : ℝ) • ricciTensor (I := I) g x (vt 0) (vt 1)) +

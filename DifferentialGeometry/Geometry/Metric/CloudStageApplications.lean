@@ -21,7 +21,7 @@ open Set Metric DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.MetricGeometry
 
-theorem actualCloud_stage_preservation_consumer :
+theorem adjustmentMap_preserves_coordinatePlane :
     let e : Fin 3 → EuclideanSpace ℝ (Fin 3) := fun j => EuclideanSpace.single j 1
     let V : Fin 3 → Submodule ℝ (EuclideanSpace ℝ (Fin 3)) := fun j => ℝ ∙ e j
     let Pst : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) := fun z => z 0 • e 0

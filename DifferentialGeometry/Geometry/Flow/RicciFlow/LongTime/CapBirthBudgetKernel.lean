@@ -32,7 +32,7 @@ theorem kernelDelta_shrink {Λ : ℝ} (hΛ : 0 < Λ) {δ₀ Cb : ℕ → ℝ} (h
       rwa [Real.sq_sqrt (by linarith [hCb n])] at this
     linarith
 
-theorem hJ7_loc_of_kernelDelta {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem capBirthScaleBound_of_kernel_delta {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     {Cb δ₀ : ℕ → ℝ} (hδ₀K : ∀ n, q.recenterConstant * δ₀ n ≤ 1 / 2 ∧ 2 * δ₀ n ^ 2 ≤ Cb n)

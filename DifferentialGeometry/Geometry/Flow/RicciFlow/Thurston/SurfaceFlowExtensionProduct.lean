@@ -35,7 +35,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Unif
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
 import DifferentialGeometry.Geometry.Metric.AddCircle
 import DifferentialGeometry.Geometry.Metric.ModelChange
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Algebra
+import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import DifferentialGeometry.Topology.Manifold.Paths

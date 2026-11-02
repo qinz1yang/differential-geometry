@@ -47,22 +47,22 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_RFC23
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_RFC23
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_RFC23
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem circle_tests
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100))
     (hdij : dist j i ≤ 214 * ρ i) {x : X} (hx : x ∈ ball i (10 * ρ i))
     (hβ : β 2 ≤ 1 / 1000) (ξ : ℝ²) (hξ : ‖ξ‖ = 1) :
@@ -94,7 +94,7 @@ theorem circle_tests
   linarith
 
 theorem edge_tests
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hj : j ∈ P.edge.centres) (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100))
     {x : X} (hx : x ∈ ball i (10 * ρ i)) (hxj : x ∈ ball j ((14 * Δ + 4 * 10) * ρ j))
     (hΔ : 3 ≤ Δ) (hb : b ≤ 1 / (1000 * Δ)) :
@@ -165,7 +165,7 @@ theorem edge_tests
     by linarith only [hri], ht, z, hxz, hzy, hzi, hgz⟩
 
 theorem slim_tests
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hj : j ∈ P.slim.centres) (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100))
     {x : X} (hx : x ∈ ball i (10 * ρ i))
     (hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j)) (hΔ : 1 ≤ Δ)
@@ -247,7 +247,7 @@ theorem slim_tests
     by linarith only [hri], ht, z, hxz, hzy, hzi, hgz⟩
 
 theorem items12_circle
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 3 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hb : b ≤ 1 / (1000 * Δ))
@@ -259,7 +259,7 @@ theorem items12_circle
           (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         {j | j ∈ P.edge.centres ∧
           (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
-        (zeroMeetingList P.zero i 10).ncard ≤ fc07ActiveBound) ∧
+        (zeroMeetingList P.zero i 10).ncard ≤ activeSupportBound) ∧
     (∀ j (hj : j ∈ P.circle.centres), (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (cgpCircleCoord P.toLocalChartFamily j hj)
@@ -338,7 +338,7 @@ theorem items12_circle
     fun j hj hmeet => (h1.2.2.1 j hj hmeet).1
   clear h1 hγ
   obtain ⟨-, hcircle, hslim, hedge, -, -⟩ :=
-    input_packet P hΛ hΔ1 hμ hτ hLΛ hLmax he hT i
+    localChartFamily_support_bounds P hΛ hΔ1 hμ hτ hLΛ hLmax he hT i
   refine ⟨?_, ?_, ?_⟩
   · intro j hj hmeet x hx
     have hC := hcircle j hj hmeet
@@ -354,7 +354,7 @@ theorem items12_circle
       hΔ1 hσs hσs12 hβ1
 
 theorem edge_short_long
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 3 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hb : b ≤ 1 / (1000 * Δ))

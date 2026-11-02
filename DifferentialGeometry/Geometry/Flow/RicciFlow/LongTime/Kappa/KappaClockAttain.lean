@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizerGM
+import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizingGeodesic
 
 set_option autoImplicit false
 

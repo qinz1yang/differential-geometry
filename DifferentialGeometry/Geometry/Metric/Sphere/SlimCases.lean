@@ -21,7 +21,7 @@ from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem exists_slimCylinder_packet_model_surface (τ : ℝ) (hτ : 0 < τ) :
+theorem exists_slimCylinder_modelSurface (τ : ℝ) (hτ : 0 < τ) :
     ∃ Δ β : ℝ, 1 ≤ Δ ∧ 0 < β ∧ β < τ ∧ β < 1 ∧
       ∃ (Y : Type) (mY : MetricSpace Y), letI factorMetric := mY
       ∃ (y : Y) (p : sphereCylinderRechart)

@@ -18,40 +18,40 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem boundary_pair_of_neck_or_cap
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {δ : ℝ} {v : M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {δ : ℝ} {v : M}
     (K : CompactDomain M) (nk : SpatialNeck g δ v)
     (hgeom : (K.carrier = nk.map '' (univ ×ˢ Icc (-3 : ℝ) 3) ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, -3)) ∪
           range (fun q : Sphere 2 => nk.map (q, 3)) ∧
         Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
           (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-        (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
-        ∃ (cneg : SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, -3)))
-          (cpos : SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, 3))),
+        (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
+        ∃ (cneg : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
+          (cpos : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
           cneg.radius < 1 ∧ cpos.radius < 1 ∧
           (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
             (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
           (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
             (cpos.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
       (frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-        IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-        ∃ c : SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, 1 / 2)),
+        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+        ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
           c.radius < 1 / 4 ∧ ∀ q,
             c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
               (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) :
     ∃ (level sign : Fin 2 → ℝ)
-      (collar : ∀ j, SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, level j))),
+      (collar : ∀ j, SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, level j))),
       frontier K.carrier = ⋃ j, range (fun q : Sphere 2 => nk.map (q, level j)) ∧
       ∀ j, |level j| ≤ 3 ∧ (sign j = 1 ∨ sign j = -1) ∧
-        IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q, level j)) ∧
+        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, level j)) ∧
         (collar j).radius < 1 ∧ ∀ q,
           (collar j).toFun q = nk.map (q.1, level j + sign j * (q.2 : ℝ)) ∧
             ((collar j).toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0) := by
   rcases hgeom with ⟨_, hf, _, hs, cm, cp, hcm, hcp, hm, hp⟩ | ⟨hf, hs, c, hc, hm⟩
   · let level : Fin 2 → ℝ := ![-3, 3]
     let sign : Fin 2 → ℝ := ![-1, 1]
-    let collar : ∀ j, SmoothTwoSidedCollar I2 I3 (fun q : Sphere 2 => nk.map (q, level j)) :=
+    let collar : ∀ j, SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, level j)) :=
       fun j => Fin.cases cm (fun j => Fin.cases cp (fun k => Fin.elim0 k) j) j
     refine ⟨level, sign, collar, ?_, ?_⟩
     · rw [hf]
@@ -100,7 +100,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_of_canonic
       ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
         (neck : ∀ p, SpatialNeck L.metric δ (v p))
         (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-        (collar : ∀ i, SmoothTwoSidedCollar I2 I3
+        (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel
           (fun z : Sphere 2 => (neck i.1).map (z, level i))),
         (∀ p, frontier (K p.val).carrier =
           ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
@@ -114,7 +114,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_of_canonic
             {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
           ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
         (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-          IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+          IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
           (collar i).radius < 1 ∧ ∀ z,
             (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
               ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧
@@ -133,7 +133,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_of_canonic
   let lev : {p // p ∈ s} × Fin 2 → ℝ := fun i => level i.1 i.2
   let sgn : {p // p ∈ s} × Fin 2 → ℝ := fun i => sign i.1 i.2
   let col : ∀ i : {p // p ∈ s} × Fin 2,
-      SmoothTwoSidedCollar I2 I3 (fun z : Sphere 2 => (neck i.1).map (z, lev i)) :=
+      SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun z : Sphere 2 => (neck i.1).map (z, lev i)) :=
     fun i => collar i.1 i.2
   have hunion : (⋃ p ∈ s, frontier (K p).carrier) =
       ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, lev i)) := by
@@ -180,7 +180,7 @@ theorem exists_uniform_finite_recorded_spherical_barriers
           ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
             (neck : ∀ p, SpatialNeck L.metric δ (v p))
             (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-            (collar : ∀ i, SmoothTwoSidedCollar I2 I3
+            (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel
               (fun z : Sphere 2 => (neck i.1).map (z, level i))),
             (∀ p, frontier (K p.val).carrier =
               ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
@@ -194,7 +194,7 @@ theorem exists_uniform_finite_recorded_spherical_barriers
                 {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
               ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
             (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
               (collar i).radius < 1 ∧ ∀ z,
                 (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
                   ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧
@@ -233,7 +233,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers
           ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
             (neck : ∀ p, SpatialNeck L.metric δ (v p))
             (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-            (collar : ∀ i, SmoothTwoSidedCollar I2 I3
+            (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel
               (fun z : Sphere 2 => (neck i.1).map (z, level i))),
             (∀ p, frontier (K p.val).carrier =
               ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
@@ -247,7 +247,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers
                 {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
               ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
             (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
               (collar i).radius < 1 ∧ ∀ z,
                 (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
                   ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧

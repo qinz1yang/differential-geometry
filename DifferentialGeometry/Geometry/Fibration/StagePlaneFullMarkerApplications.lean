@@ -62,27 +62,27 @@ theorem FirstStagePlanes.marker_contributor_input
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hηp : ‖cgpCircleCoord P.toLocalChartFamily i.1
         ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 7)
-    {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+    {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) p =
       x) :
     ∀ y ∈ gafCloud P.toLocalChartFamily P.zero 0,
       (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
         ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty →
-      (LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (LinearMap.ker ((blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i)) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace
-                    (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection y =
-        (LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+                    (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection y =
+        (LinearMap.ker ((blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i)) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace
-                    (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection x ∧
+                    (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection x ∧
       A.plane y ≤ (LinearMap.ker ((blockMarkerCLM (V
-          := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i)) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-                BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮᗮ := by
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+                BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮᗮ := by
   intro y hy hmeet
   obtain ⟨hvy, hpl⟩ := A.full_marker hΔ hΛ hLΛ heg0 heg hε hσ hσε x₀ i hpi hηp hpx hy hmeet
   have hcutp : P.circle.cutoff i.1 p = 1 :=
@@ -103,27 +103,27 @@ theorem EdgeStagePlanes.marker_contributor_input
     (i : P.toLocalChartFamily.edge.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (100 * Δ * ρ i.1)) (hηp : |P.edge.coord i.1 p| ≤ 7 * Δ)
     (htp : cgpHeight P.toLocalChartFamily p ≤ 7 * Δ) {x :
-        BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) p =
       x) :
     ∀ y ∈ gafCloud P.toLocalChartFamily P.zero 1,
       (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
         ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty →
-      (LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (LinearMap.ker ((blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace
-                    (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection y =
-        (LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+                    (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection y =
+        (LinearMap.ker ((blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace
-                    (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection x ∧
+                    (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection x ∧
       A.plane y ≤ (LinearMap.ker ((blockMarkerCLM (V
-          := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-                BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮᗮ := by
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+                BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮᗮ := by
   intro y hy hmeet
   obtain ⟨hvy, hpl⟩ := A.full_marker hΔ hΛ hLΛ heg0 heg hε hσ hσε x₀ i hpi hηp htp hpx hy hmeet
   have hΔ0 : 0 < Δ := by linarith
@@ -133,7 +133,7 @@ theorem EdgeStagePlanes.marker_contributor_input
   have hvx : cgpMarker P.toLocalChartFamily P.zero (.inr (.inr i)) x = ρ i.1 := by
     rw [← hpx, cgpMarker_projMap P.toLocalChartFamily P.zero
       (t := gafStageTags P.toLocalChartFamily P.zero 1)
-      (edge_mem_cgpQ2Tags P.toLocalChartFamily P.zero i)]
+      (edge_marker_mem_cgpEdgeProjectionTags P.toLocalChartFamily P.zero i)]
     change ρ i.1 * P.edge.cutoff i.1 p = ρ i.1
     rw [hcutp, mul_one]
   exact markerLine_input _ _ (hvy.trans hvx.symm) hpl
@@ -146,27 +146,27 @@ theorem SlimStagePlanes.marker_contributor_input
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hηp : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 7 * (10 ^ 5 * Δ))
-    {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+    {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hpx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) p =
       x) :
     ∀ y ∈ gafCloud P.toLocalChartFamily P.zero 2,
       (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
         ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty →
-      (LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (LinearMap.ker ((blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i))) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace
-                    (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection y =
-        (LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+                    (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection y =
+        (LinearMap.ker ((blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i))) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace
-                    (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection x ∧
+                    (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection x ∧
       A.plane y ≤ (LinearMap.ker ((blockMarkerCLM (V
-          := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i))) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-                BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮᗮ := by
+            BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+                BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮᗮ := by
   intro y hy hmeet
   obtain ⟨hvy, hpl⟩ := A.full_marker hΔ hΛ hLΛ heg0 heg hε hσ hσε x₀ i hpi hηp hpx hy hmeet
   have hi := (Set.Finite.mem_toFinset _).mp i.2
@@ -176,7 +176,7 @@ theorem SlimStagePlanes.marker_contributor_input
   have hvx : cgpMarker P.toLocalChartFamily P.zero (.inr (.inl i)) x = ρ i.1 := by
     rw [← hpx, cgpMarker_projMap P.toLocalChartFamily P.zero
       (t := gafStageTags P.toLocalChartFamily P.zero 2)
-      (slim_mem_cgpQ3Tags P.toLocalChartFamily P.zero i)]
+      (slim_marker_mem_cgpSlimProjectionTags P.toLocalChartFamily P.zero i)]
     change ρ i.1 * P.slim.cutoff i.1 p = ρ i.1
     rw [hcutp, mul_one]
   exact markerLine_input _ _ (hvy.trans hvx.symm) hpl

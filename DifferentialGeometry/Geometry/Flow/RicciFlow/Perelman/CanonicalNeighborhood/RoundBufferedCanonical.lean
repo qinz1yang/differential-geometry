@@ -19,9 +19,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem exists_bufferedCanonical_of_shrinkingSphericalSpaceFormFlow
-    (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) P)
-    (hbase : PointedFlowScalarAtBase (I := I3) P 1)
+    (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P)
+    (hbase : PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1)
     {alpha : ℝ} (ha : 0 < alpha) (H : ℝ) :
     Nonempty (BufferedCanonical P.S alpha
       (max (2 * (Real.pi / Real.sqrt (1 / 6)) + 1) 2 + 1) H P.basepoint 0) := by

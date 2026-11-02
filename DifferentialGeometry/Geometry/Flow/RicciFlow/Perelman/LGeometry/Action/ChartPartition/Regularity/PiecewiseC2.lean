@@ -47,7 +47,7 @@ theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_two
     ∀ i, ContDiffOn Real 2 (u i).toFun
       (Icc (0 : Real) (partitionIntervalLength t i)) := by
   classical
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   intro i
   have hpos : t i.castSucc < t i.succ :=
     ht Fin.castSucc_lt_succ
@@ -221,7 +221,7 @@ theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_two_of_spatial_deriv
     ∀ i, ContDiffOn Real 2 (u i).toFun
       (Ioo (0 : Real) (partitionIntervalLength t i)) := by
   classical
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   intro i
   have hpos : t i.castSucc < t i.succ :=
     ht Fin.castSucc_lt_succ

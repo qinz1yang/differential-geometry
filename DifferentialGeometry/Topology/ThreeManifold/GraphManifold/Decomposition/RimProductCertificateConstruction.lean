@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 def strongCertificateOfRemaining (Rw : Rows W E) (GF : GlobalFaceFunctionsWithLocalCorners Rw)
-    (safe : ProducerSafeNeighbourhoods Rw) (V : VertexLayer W) (vlink : VertexModelLink Rw V)
+    (safe : SafeNeighbourhoods Rw) (V : VertexLayer W) (vlink : VertexModelLink Rw V)
     (O : PortLayer W E V) (A : AdaptedEdgeRimWithLocalCorners ⟨Rw, GF⟩ safe)
     (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Rw V vlink O S F safe.shared) (HE : HandleEndLayer W V A.edges F)
@@ -27,8 +27,8 @@ def strongCertificateOfRemaining (Rw : Rows W E) (GF : GlobalFaceFunctionsWithLo
   strongCertificateOfLayersWithCorners ⟨Rw, GF⟩ safe A V vlink O S F sf HE
     (rimRegionLayer_of_adaptedEdgeRim ⟨Rw, GF⟩ safe A V vlink HE hHE) Arc
 
-theorem strongCertificateOfRemaining_GFIN_eq (Rw : Rows W E) (GF : GlobalFaceFunctionsWithLocalCorners Rw)
-    (safe : ProducerSafeNeighbourhoods Rw) (V : VertexLayer W) (vlink : VertexModelLink Rw V)
+theorem strongCertificateOfRemaining_eq_strongCertificateOfLayersWithCorners (Rw : Rows W E) (GF : GlobalFaceFunctionsWithLocalCorners Rw)
+    (safe : SafeNeighbourhoods Rw) (V : VertexLayer W) (vlink : VertexModelLink Rw V)
     (O : PortLayer W E V) (A : AdaptedEdgeRimWithLocalCorners ⟨Rw, GF⟩ safe)
     (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Rw V vlink O S F safe.shared) (HE : HandleEndLayer W V A.edges F)
@@ -39,8 +39,8 @@ theorem strongCertificateOfRemaining_GFIN_eq (Rw : Rows W E) (GF : GlobalFaceFun
       strongCertificateOfLayersWithCorners ⟨Rw, GF⟩ safe A V vlink O S F sf HE RR Arc :=
   rfl
 
-theorem strongCertificateOfRemaining_GFIN_handleEnd_index (Rw : Rows W E)
-    (GF : GlobalFaceFunctionsWithLocalCorners Rw) (safe : ProducerSafeNeighbourhoods Rw) (V : VertexLayer W)
+theorem strongCertificateOfRemaining_handleEnd_index (Rw : Rows W E)
+    (GF : GlobalFaceFunctionsWithLocalCorners Rw) (safe : SafeNeighbourhoods Rw) (V : VertexLayer W)
     (vlink : VertexModelLink Rw V) (O : PortLayer W E V) (A : AdaptedEdgeRimWithLocalCorners ⟨Rw, GF⟩ safe)
     (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Rw V vlink O S F safe.shared) (HE : HandleEndLayer W V A.edges F)
@@ -51,17 +51,17 @@ theorem strongCertificateOfRemaining_GFIN_handleEnd_index (Rw : Rows W E)
   hHE h b
 
 def strongCertificateOfRemainingLabelled (Rw : Rows W E) (GF : GlobalFaceFunctionsWithLocalCorners Rw)
-    (safe : ProducerSafeNeighbourhoods Rw) (V : VertexLayer W) (vlink : VertexModelLink Rw V)
+    (safe : SafeNeighbourhoods Rw) (V : VertexLayer W) (vlink : VertexModelLink Rw V)
     (O : PortLayer W E V) (A : AdaptedEdgeRimWithLocalCorners ⟨Rw, GF⟩ safe)
     (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Rw V vlink O S F safe.shared)
     (Arc : ArcLayer W A.edges A.circ F (A.handleEndLayer vlink sf) A.rims) :
     StrongCertificate W E :=
   strongCertificateOfRemaining Rw GF safe V vlink O A S F sf (A.handleEndLayer vlink sf)
-    (A.handleEndLayer_GHR_index vlink sf) Arc
+    (A.handleEndLayer_index_eq_handleEndOwner vlink sf) Arc
 
-theorem strongCertificateOfRemaining_GFIN_congr (Rw : Rows W E)
-    (GF : GlobalFaceFunctionsWithLocalCorners Rw) (safe : ProducerSafeNeighbourhoods Rw) (V : VertexLayer W)
+theorem strongCertificateOfRemaining_handleEndLayer_congr (Rw : Rows W E)
+    (GF : GlobalFaceFunctionsWithLocalCorners Rw) (safe : SafeNeighbourhoods Rw) (V : VertexLayer W)
     (vlink : VertexModelLink Rw V) (O : PortLayer W E V) (A : AdaptedEdgeRimWithLocalCorners ⟨Rw, GF⟩ safe)
     (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Rw V vlink O S F safe.shared) {HE HE' : HandleEndLayer W V A.edges F}
@@ -82,9 +82,9 @@ theorem strongCertificate_of_remaining_layers (Rw : Rows W E)
       ∃ S : SeamLayer W V circ, ∃ F : FaceLayer W E V S O,
         Nonempty (SeamFacesLink Rw V vlink O S F N))
     (globalFaces : ∀ Rw : Rows W E, Nonempty (GlobalFaceFunctionsWithLocalCorners Rw))
-    (adapted : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows),
+    (adapted : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : SafeNeighbourhoods Pr.rows),
       Nonempty (AdaptedEdgeRimWithLocalCorners Pr safe))
-    (arc : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows)
+    (arc : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : SafeNeighbourhoods Pr.rows)
       (A : AdaptedEdgeRimWithLocalCorners Pr safe) (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
       (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O),
       SeamFacesLink Pr.rows V vlink O S F safe.shared → ∀ HE : HandleEndLayer W V A.edges F,
@@ -106,9 +106,9 @@ theorem strongCertificate_of_prepared_remaining_layers (Pr : PreparedGraphManifo
       ∀ N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier, SharedSafe Rw N →
       ∃ S : SeamLayer W V circ, ∃ F : FaceLayer W E V S O,
         Nonempty (SeamFacesLink Rw V vlink O S F N))
-    (adapted : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows),
+    (adapted : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : SafeNeighbourhoods Pr.rows),
       Nonempty (AdaptedEdgeRimWithLocalCorners Pr safe))
-    (arc : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows)
+    (arc : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : SafeNeighbourhoods Pr.rows)
       (A : AdaptedEdgeRimWithLocalCorners Pr safe) (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
       (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O),
       SeamFacesLink Pr.rows V vlink O S F safe.shared → ∀ HE : HandleEndLayer W V A.edges F,
@@ -130,9 +130,9 @@ theorem strongCertificate_of_prepared_with_remaining_layers (Pr : Prepared W E)
       ∀ N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier, SharedSafe Rw N →
       ∃ S : SeamLayer W V circ, ∃ F : FaceLayer W E V S O,
         Nonempty (SeamFacesLink Rw V vlink O S F N))
-    (adapted : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows),
+    (adapted : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : SafeNeighbourhoods Pr.rows),
       Nonempty (AdaptedEdgeRimWithLocalCorners Pr safe))
-    (arc : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows)
+    (arc : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : SafeNeighbourhoods Pr.rows)
       (A : AdaptedEdgeRimWithLocalCorners Pr safe) (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
       (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O),
       SeamFacesLink Pr.rows V vlink O S F safe.shared → ∀ HE : HandleEndLayer W V A.edges F,

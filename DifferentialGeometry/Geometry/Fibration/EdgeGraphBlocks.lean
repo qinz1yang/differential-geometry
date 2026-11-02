@@ -94,7 +94,7 @@ theorem own_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j))
-    {i : X} (hi : i ∈ L.edge.centres) (sgn c : CGPTag L Z → ℝ)
+    {i : X} (hi : i ∈ L.edge.centres) (sgn c : GlobalBlockIndex L Z → ℝ)
     (j : L.edge.finite_centres.toFinset) (hj : j.1 = i) {x : X}
     (hx : x ∈ ball i (100 * Δ * ρ i)) (hη : |L.edge.coord i x| ≤ 8 * Δ)
     (ht : cgpHeight L x ≤ 8 * Δ) (w : TangentSpace 𝓘(ℝ, E3) x) :
@@ -148,7 +148,7 @@ theorem edge_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j))
-    {i : X} (sgn c : CGPTag L Z → ℝ) (j : L.edge.finite_centres.toFinset) (hji : j.1 ≠ i)
+    {i : X} (sgn c : GlobalBlockIndex L Z → ℝ) (j : L.edge.finite_centres.toFinset) (hji : j.1 ≠ i)
     (hjl : j.1 ∈ egpEdgeList L i) (hs : 99 / 100 ≤ ρ j.1 / ρ i) {θ : ℝ} (hθ1 : θ ≤ 1)
     (hσ : |sgn (.inr (.inr (.inl j)))| ≤ 1) {x : X} (hxj : x ∈ ball j.1 (100 * Δ * ρ j.1))
     (ht : cgpHeight L x ≤ 8 * Δ) (w : TangentSpace 𝓘(ℝ, E3) x)
@@ -236,7 +236,7 @@ theorem edge_tag
 theorem slim_tag {Lmax : ℝ}
     (L : LocalChartFamilyQ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) {i : X}
-    (sgn c : CGPTag L.toLocalChartFamily Z → ℝ) (j : L.slim.finite_centres.toFinset)
+    (sgn c : GlobalBlockIndex L.toLocalChartFamily Z → ℝ) (j : L.slim.finite_centres.toFinset)
     (hjl : j.1 ∈ egpSlimList L.toLocalChartFamily i) (hs : 99 / 100 ≤ ρ j.1 / ρ i) {θ : ℝ}
     (hθ1 : θ ≤ 1) (hσ : |sgn (.inr (.inl j))| ≤ 1) {x : X}
     (hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1)) (w : TangentSpace 𝓘(ℝ, E3) x)
@@ -328,7 +328,7 @@ theorem slim_tag {Lmax : ℝ}
 theorem zero_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {i : X}
-    (sgn c : CGPTag L Z → ℝ) (k : Z.finite_centres.toFinset)
+    (sgn c : GlobalBlockIndex L Z → ℝ) (k : Z.finite_centres.toFinset)
     (hkl : k.1 ∈ zeroMeetingList Z i (20 * Δ))
     (hs : 1 ≤ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i) {θ : ℝ}
     (hθ1 : θ ≤ 1) (hσ : |sgn (.inr (.inr (.inr (.inl k))))| ≤ 1) {x : X}
@@ -409,7 +409,7 @@ theorem zero_tag
 theorem unlisted_tag
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
-    (sgn c : CGPTag L Z → ℝ) (t : CGPTag L Z) (hl : ¬ egpModelListed L Z i t) {x : X}
+    (sgn c : GlobalBlockIndex L Z → ℝ) (t : GlobalBlockIndex L Z) (hl : ¬ egpModelListed L Z i t) {x : X}
     (hx : x ∉ tsupport (cgpCutoff L Z t)) (w : TangentSpace 𝓘(ℝ, E3) x) :
     (ρ i)⁻¹ • cgpGlobalMap L Z x t - egpModelComponent L Z i sgn c t (L.edge.coord i x) = 0 ∧
       (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap L Z y t) x w -

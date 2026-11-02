@@ -15,19 +15,19 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Metric (cylinderAxialDiffeomorph)
 
 private theorem translated_spatial_neck_map
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {p q : M} {eps alpha a : ℝ}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p q : M} {eps alpha a : ℝ}
     (nk : SpatialNeck g eps p) (out : SpatialNeck g alpha q)
     (hmap : out.map = partialDiffeomorphTransMixed
-      (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
+      (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
       nk.map) (z : Cylinder) : out.map z = nk.map (z.1, a + z.2) := by
   rw [hmap]
   change nk.map (z.1, a + 1 * z.2) = _
   rw [one_mul]
 
 private theorem spatial_neck_map_cast
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {p q : M} {eps : ℝ}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p q : M} {eps : ℝ}
     (h : p = q) (nk : SpatialNeck g eps p) : (h ▸ nk).map = nk.map := by
   cases h
   rfl
@@ -38,13 +38,13 @@ theorem exists_spatial_neck_level_graph_tolerance_of_error (d : ℝ) (hd : 0 < d
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u₀ u₁ : Sphere 2) (a b : ℝ), |a| ≤ 4 → |b| ≤ 4 →
           nk₀.map (u₀, a) = nk₁.map (u₁, b) →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧
             (∀ q, |h q - b| < d) ∧ h u₁ = b ∧
             (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
             ∀ q, nk₁.map (q, h q) = nk₀.map (η q, a) := by
@@ -75,7 +75,7 @@ theorem exists_spatial_neck_level_graph_tolerance_of_error (d : ℝ) (hd : 0 < d
     hasmall (show 13000 * eps ≤ alpha from le_rfl) u₁ hb
   let out₀' : SpatialNeck g alpha (nk₁.map (u₁, b)) := hmeet ▸ out₀
   have hm₀' : out₀'.map = partialDiffeomorphTransMixed
-      (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
+      (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
       nk₀.map := by
     exact (spatial_neck_map_cast hmeet out₀).trans hm₀
   obtain ⟨η, k, hk, hkbound, hkzero, hkmem, hkeq⟩ :=
@@ -108,13 +108,13 @@ theorem exists_spatial_neck_level_graph_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u₀ u₁ : Sphere 2) (a b : ℝ), |a| ≤ 4 → |b| ≤ 4 →
           nk₀.map (u₀, a) = nk₁.map (u₁, b) →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧
             (∀ q, |h q - b| < 1 / 10) ∧ h u₁ = b ∧
             (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
             ∀ q, nk₁.map (q, h q) = nk₀.map (η q, a) := by

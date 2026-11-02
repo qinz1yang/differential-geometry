@@ -40,7 +40,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
 def torLift (Λ : TorusPeriods) (j : Tor Λ) : E3 :=
   (torPi_surjective Λ j).choose
@@ -83,7 +83,7 @@ theorem mem_image_ellDom_of_dist_lt (pt : E3) (q : Tor Λ) {r : ℝ}
 include hR hβ2 hβ2s hLp in
 theorem contMDiffOn_torEta (j : Tor Λ) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (torEta Λ R j)
-      (@ball _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace j 200) := by
+      (@ball _ ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace j 200) := by
   have hLp' := torLp_ge Λ hR hβ2 hβ2s hLp
   have hsm : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (torEta Λ R j)
       (torPi Λ '' ellDom Λ (torLift Λ j)) := by
@@ -176,17 +176,17 @@ theorem torEta_dist_le (j q q' : Tor Λ) (hq : dist q j < 200 * R)
 
 include hR in
 theorem torRescaledBall {x j : Tor Λ} {r : ℝ}
-    (h : @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < r) :
+    (h : @dist _ ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < r) :
     dist x j < r * R := by
   rw [mul_comm r R]
   exact (inv_mul_lt_iff₀ hR).mp h
 
 include hR hβ2 hβ2s hLp in
 theorem torEta_lipschitz (j x y : Tor Λ)
-    (hx : @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200)
-    (hy : @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist y j < 200) :
+    (hx : @dist _ ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200)
+    (hy : @dist _ ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist y j < 200) :
     dist (torEta Λ R j x) (torEta Λ R j y) ≤
-      2 * @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x y := by
+      2 * @dist _ ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x y := by
   have h := torEta_dist_le Λ hR hβ2 hβ2s hLp j x y
     (by simpa using torRescaledBall Λ hR hx)
     (by simpa using torRescaledBall Λ hR hy)
@@ -194,13 +194,13 @@ theorem torEta_lipschitz (j x y : Tor Λ)
 
 include hR hβ2 hβ2s hL2 hLp in
 theorem torEta_enclosure (j x : Tor Λ) {a : ℝ}
-    (hx : @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200)
+    (hx : @dist _ ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200)
     (h : ‖torEta Λ R j x‖ < a) :
-    @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < a + 1 / 10 ^ 7 := by
+    @dist _ ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < a + 1 / 10 ^ 7 := by
   have hb := (torEta_dist_bounds Λ hR hβ2 hβ2s hLp j x j
     (torRescaledBall Λ hR hx)
     (by
-      rw [@dist_self _ (torMS Λ).toPseudoMetricSpace j]
+      rw [@dist_self _ (torusMetricSpace Λ).toPseudoMetricSpace j]
       exact mul_pos (by norm_num) hR)).2
   rw [torEta_center, sub_zero] at hb
   change R⁻¹ * dist x j < a + 1 / 10 ^ 7
@@ -208,23 +208,23 @@ theorem torEta_enclosure (j x : Tor Λ) {a : ℝ}
 
 include hR hβ2 hβ2s hL2 hLp in
 def torChart (j : Tor Λ) :
-    letI := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    letI := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     CircleChart 𝓘(ℝ, E3) (Tor Λ) := by
   have hRi := inv_pos.mpr hR
   have hMc : CompleteSpace (Tor Λ) := complete_of_compact
   have hrank : ∀ x : Tor Λ,
-      @dist _ ((torMS Λ).rescale R⁻¹ hRi).toDist x j < 200 →
+      @dist _ ((torusMetricSpace Λ).rescale R⁻¹ hRi).toDist x j < 200 →
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (torEta Λ R j) x) := fun x hx =>
     surjective_mfderiv_torEta Λ hR hβ2 hβ2s hLp j x
       (by simpa using torRescaledBall Λ hR hx)
-  letI := (torMS Λ).rescale R⁻¹ hRi
+  letI := (torusMetricSpace Λ).rescale R⁻¹ hRi
   letI := radialScaledBundle (torMetric Λ) R⁻¹ hRi
   letI : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
     radialScaledContinuous (torMetric Λ) R⁻¹ hRi
   letI : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
-    radialScaledManifold (m := torMS Λ) (torMetric Λ) (torMS_hmetric Λ) R⁻¹ hRi
+    radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹ hRi
   letI : CompleteSpace (Tor Λ) :=
-    ((torMS Λ).rescale_completeSpace_iff R⁻¹ hRi).mpr hMc
+    ((torusMetricSpace Λ).rescale_completeSpace_iff R⁻¹ hRi).mpr hMc
   let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor Λ) :=
     scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (torMetric Λ)
   have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := Tor Λ) gR :=

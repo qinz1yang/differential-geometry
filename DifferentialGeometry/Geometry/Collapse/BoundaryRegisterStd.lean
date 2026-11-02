@@ -8,18 +8,18 @@ open Set Function Filter
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem BoundaryEarlyOver.icc {Θ : BoundaryProducerThresholds}
+theorem BoundaryEarlyOver.icc {Θ : BoundaryParameterThresholds}
     (E : BoundaryEarlyOver Θ) :
     E.σs ∈ Icc (0 : ℝ) 1 ∧ E.σc ∈ Icc (0 : ℝ) 1 ∧ E.γc ∈ Icc (0 : ℝ) 1 ∧
       E.εr ∈ Icc (0 : ℝ) 1 := by
   have h1 := E.σs_le
   have h2 := E.γc_lt
   have h3 := E.εr_pos
-  have h4 : E.εr < 1 / 4 := Θ.ER_lt _
+  have h4 : E.εr < 1 / 4 := Θ.epsilonRUpperBound_lt _
   exact ⟨⟨E.σs_pos.le, by linarith⟩, ⟨E.σc_pos.le, E.σc_lt.le⟩, ⟨E.γc_pos.le, by linarith⟩,
     ⟨h3.le, by linarith⟩⟩
 
-theorem BoundaryRegisterOverX.std_block {Θ : BoundaryProducerThresholds}
+theorem BoundaryRegisterOverX.std_block {Θ : BoundaryParameterThresholds}
     {χ : BoundaryChainThresholds} {E : BoundaryEarlyOverX Θ χ} {V : ℝ}
     (R : BoundaryRegisterOverX E V) :
     0 ≤ E.Λ ∧ 0 < E.Δ ∧ E.μ ≤ 1 / 100 ∧ E.τ ≤ 1 / 100 ∧ 100 * E.Δ * E.Λ ≤ 1 / 100 ∧ 0 ≤ V ∧

@@ -62,7 +62,7 @@ theorem row_nearest_shared (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
         ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
-          Cfs15ModulusAt (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
+          smoothingModulusAt (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
           Γ * ((80 * (5 / 3) + 31) * (Ξ st Γ)⁻¹ + 2) < 1 ∧ ∃ cw : ℝ, 0 ≤ cw ∧
           ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
             [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -73,23 +73,23 @@ theorem row_nearest_shared (K : ℕ) :
               εr e T V vs ζ Λz),
             0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
             1000000 * Δ * Λ < 1 / 100000 →
-            ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+            ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
               cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
                 (sel x) = x) →
             ∀ sg : ℝ, 0 < sg → sg ≤ Ξ st Γ / 640 →
-            ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-              Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+            ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+              Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
               Module.finrank ℝ (plane x) = gafStageDim st) →
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
               hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
                   ball x (sg * ρ (sel x) / Γ))
                 ((AffineSubspace.mk' x (plane x) :
-                    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) →
-            ∃ a : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-                BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+            ∃ a : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+                BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
               ContDiffOn ℝ ∞ a (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st,
                 ball x (sg * ρ (sel x))) ∧
               ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∀ z ∈ ball x (sg * ρ (sel x)),
@@ -97,19 +97,19 @@ theorem row_nearest_shared (K : ℕ) :
                 DifferentiableAt ℝ a z ∧
                 ‖fderiv ℝ a z - (plane x).starProjection‖ ≤ Ξ st Γ ∧
                 (∀ (Kk : Submodule ℝ
-                    (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-                  (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+                    (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+                  (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
                   (∀ i ∈ gafCloud P.toLocalChartFamily P.zero st,
                     (closedBall i (80 * (Ξ st Γ)⁻¹ * (sg * ρ (sel i))) ∩
                       ball x (8 * (Ξ st Γ)⁻¹ * (sg * ρ (sel x)))).Nonempty →
                     Kk.starProjection i = c ∧ plane i ≤ Kkᗮ) →
                   Kk.starProjection (a z) = c) ∧
-                ∀ ℓ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ,
+                ∀ ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ,
                   (∀ i ∈ gafCloud P.toLocalChartFamily P.zero st,
                     (closedBall i (80 * (Ξ st Γ)⁻¹ * (sg * ρ (sel i))) ∩
                       ball x (8 * (Ξ st Γ)⁻¹ * (sg * ρ (sel x)))).Nonempty →
                     plane i ≤ LinearMap.ker (ℓ : BlockSpace
-                      (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) →
+                      (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) →
                   ∀ R₀ β : ℝ,
                   (∀ i ∈ gafCloud P.toLocalChartFamily P.zero st,
                     (closedBall i (80 * (Ξ st Γ)⁻¹ * (sg * ρ (sel i))) ∩
@@ -162,7 +162,7 @@ theorem row_nearest_shared (K : ℕ) :
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ plane hdim hcloud
   have hmo : 128 * (Ξ st Γ)⁻¹ * sg ≤ 1 / 5 :=
     shared_budget_radius_bound_GAFS4 hΞ hsgΞ
-  have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞ hsg
+  have hin := stage_inputs P.toLocalChartAtlas hΛ hΔ hμ hτ he hLΛ st sel hsel hΞ hsg
     hmo
   have hR := Classical.choose_spec (Classical.choose_spec hin.2.2.1)
   apply habs
@@ -179,7 +179,7 @@ theorem row_nearest_shared_budget (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (cwb : Fin 3 → ℝ → ℝ),
       (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
         ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
-          Cfs15ModulusAt (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
+          smoothingModulusAt (gafStageDim st) K (5 / 3) (Ξ st) Γ ∧
           Γ * ((80 * (5 / 3) + 31) * (Ξ st Γ)⁻¹ + 2) < 1 ∧ 0 ≤ cwb st (Ξ st Γ)⁻¹ ∧
           ∃ cw : ℝ, 0 ≤ cw ∧
           ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -191,23 +191,23 @@ theorem row_nearest_shared_budget (K : ℕ) :
               εr e T V vs ζ Λz),
             0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
             1000000 * Δ * Λ < 1 / 100000 →
-            ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+            ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
               cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
                 (sel x) = x) →
             ∀ sg : ℝ, 0 < sg → sg ≤ Ξ st Γ / 640 →
-            ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-              Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+            ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+              Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
               Module.finrank ℝ (plane x) = gafStageDim st) →
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
               hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
                   ball x (sg * ρ (sel x) / Γ))
                 ((AffineSubspace.mk' x (plane x) :
-                    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) →
-            (∃ a : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-                BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+            (∃ a : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+                BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
               ContDiffOn ℝ ∞ a (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st,
                 ball x (sg * ρ (sel x))) ∧
               ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∀ z ∈ ball x (sg * ρ (sel x)),
@@ -215,19 +215,19 @@ theorem row_nearest_shared_budget (K : ℕ) :
                 DifferentiableAt ℝ a z ∧
                 ‖fderiv ℝ a z - (plane x).starProjection‖ ≤ Ξ st Γ ∧
                 (∀ (Kk : Submodule ℝ
-                    (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-                  (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+                    (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+                  (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
                   (∀ i ∈ gafCloud P.toLocalChartFamily P.zero st,
                     (closedBall i (80 * (Ξ st Γ)⁻¹ * (sg * ρ (sel i))) ∩
                       ball x (8 * (Ξ st Γ)⁻¹ * (sg * ρ (sel x)))).Nonempty →
                     Kk.starProjection i = c ∧ plane i ≤ Kkᗮ) →
                   Kk.starProjection (a z) = c) ∧
-                ∀ ℓ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ,
+                ∀ ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ,
                   (∀ i ∈ gafCloud P.toLocalChartFamily P.zero st,
                     (closedBall i (80 * (Ξ st Γ)⁻¹ * (sg * ρ (sel i))) ∩
                       ball x (8 * (Ξ st Γ)⁻¹ * (sg * ρ (sel x)))).Nonempty →
                     plane i ≤ LinearMap.ker (ℓ : BlockSpace
-                      (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) →
+                      (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) →
                   ∀ R₀ β : ℝ,
                   (∀ i ∈ gafCloud P.toLocalChartFamily P.zero st,
                     (closedBall i (80 * (Ξ st Γ)⁻¹ * (sg * ρ (sel i))) ∩
@@ -235,7 +235,7 @@ theorem row_nearest_shared_budget (K : ℕ) :
                     |ℓ i - R₀| ≤ β) →
                   |ℓ (a z) - R₀| ≤ β ∧
                     ‖ℓ.comp (fderiv ℝ a z)‖ ≤ 2 * cw * β / (sg * ρ (sel x))) ∧
-            ∀ (I : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+            ∀ (I : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
               (hI : I.Finite), I ⊆ gafCloud P.toLocalChartFamily P.zero st →
               I.PairwiseDisjoint (fun i => ball i (sg * ρ (sel i))) →
               (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,

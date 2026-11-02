@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSegmentExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKernelEventContradictionSpatialCeilings
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalSlabKernelContradictionSpatialCeilings
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixCanonicalWitnessResidual
@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos p6FineEta_le)
 open DifferentialGeometry.RicciFlow.LongTime (epsW)
 namespace ObservedHistory
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
+open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem exists_joint_prefix_coarse_constants_closed_target_spatial_witness :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
@@ -39,7 +39,7 @@ theorem exists_joint_prefix_coarse_constants_closed_target_spatial_witness :
       ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
         {q : CutoffParameters} {C1f C2f m : ℝ} {kk : ℕ} (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ),
       let ηf : ℝ := LongTime.p6FineEta ε
-      let Cf : ℝ := LongTime.p6CoarseCHN.{u} ηf
+      let Cf : ℝ := LongTime.coarseSpatialWitnessCeiling.{u} ηf
       ∀ {cb : ℝ}, Cf ≤ cb →
       2 * (max cb 9 + Real.sqrt cb) ≤ C1 → 1200000 * cb ≤ C2 →
       AntitoneOn q.neckRadius (Ici 0) → Monotone T₀ → Monotone Qt → Ctime₀ ≤ Ctime →
@@ -72,9 +72,9 @@ theorem exists_joint_prefix_coarse_constants_closed_target_spatial_witness :
           ∀ (hRpos : ∀ k, 0 < R k), (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ (2 : ℕ) / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,
@@ -509,9 +509,9 @@ theorem exists_joint_prefix_coarse_constants_closed_target_spatial_witness :
           ∀ (hRpos : ∀ k, 0 < R k), (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
           Tendsto L atTop atTop →
           (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl (LongTime.p6FineEta ε)
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε))
-            (LongTime.p6CoarseCHN.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+            (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal (σ k) (y k)) →
           (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
             (σ k : ℝ) - L k ^ (2 : ℕ) / R k ≤ (v : ℝ) →
             ∀ z : ((Kh k).stageAt v).Carrier,
@@ -887,7 +887,7 @@ theorem exists_joint_prefix_coarse_constants_closed_target_spatial_witness :
               (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) ηf cb cb p',
               W.capTubeHasNeckChart ηf) →
       (hcan₁ : DifferentialGeometry.RicciFlow.LongTime.HistoryCanonicalSupply F q.neckRadius ηf cb cb) →
-      (hCt₁ : (LongTime.p6CoarseCHN.{u} ηf).toNNReal ≤ Ctime) →
+      (hCt₁ : (LongTime.coarseSpatialWitnessCeiling.{u} ηf).toNNReal ≤ Ctime) →
       ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -948,7 +948,7 @@ theorem exists_joint_prefix_coarse_constants_closed_target_spatial_witness :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ :=
-      false_of_jointPrefix_eventRerun8_loc_KC_CHN.{u}
+      false_of_joint_prefix_and_local_kernel_event_with_spatial_ceilings.{u}
   obtain ⟨hepsW, hF⟩ := not_finalSegmentFailure.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
@@ -959,7 +959,7 @@ theorem exists_joint_prefix_coarse_constants_closed_target_spatial_witness :
   have hC2' : 0 ≤ C2 := (zero_le_one.trans hC).trans hC2
   have hηε : ηf ≤ ε := (LongTime.p6FineEta_le ε).trans (half_le_self hε.le)
   have hηs : ηf < 1 / 11 := hηε.trans_lt hsmall
-  have hcb1 : 1 ≤ cb := (DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseCHN.{u} ηf).trans hcb
+  have hcb1 : 1 ≤ cb := (DifferentialGeometry.RicciFlow.LongTime.one_le_coarseSpatialWitnessCeiling.{u} ηf).trans hcb
   have hcbC1 : cb ≤ C1 := by
     have hs := Real.sqrt_nonneg cb
     have hm : cb ≤ max cb 9 := le_max_left _ _
@@ -974,11 +974,11 @@ theorem exists_joint_prefix_coarse_constants_closed_target_spatial_witness :
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all le_rfl hηs hcb hcb le_rfl hg
   have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hCtt hgapJ8
-  have hF8 := false_of_jointPrefix_finalRerun8_KFP_CHN hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
+  have hF8 := false_of_joint_prefix_and_terminal_slab_kernel_event_with_spatial_ceilings hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
   exact hrestP_of_slots_gate (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-      (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hL1 hL2)
+      (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))

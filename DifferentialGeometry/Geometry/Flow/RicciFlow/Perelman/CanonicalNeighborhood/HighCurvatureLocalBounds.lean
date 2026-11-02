@@ -17,9 +17,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
     ∃ C : ℝ → ℕ → ℝ, (∀ r m, 0 < C r m) ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-        [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+        [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+        (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
         IsSolutionOn S → TangentOrientationSection M →
         ∀ r A : ℝ, 0 < r → 0 ≤ A →
         ∃ Q0 : ℝ, ∃ hQ0 : 0 < Q0, ∀ x t, t ∈ Ico 0 T →
@@ -97,9 +97,9 @@ theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
 theorem exists_high_curvature_rescaled_curvature_bounds :
     ∃ C : ℝ → ℝ, (∀ r, 0 < C r) ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-        [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT)), IsSolutionOn S → TangentOrientationSection M →
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+        [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+        (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT)), IsSolutionOn S → TangentOrientationSection M →
         ∀ r A : ℝ, 0 < r → 0 ≤ A →
         ∃ Q0 : ℝ, ∃ hQ0 : 0 < Q0, ∀ x t, t ∈ Ico 0 T →
           ∀ hQ : Q0 ≤ S.scalar t x,

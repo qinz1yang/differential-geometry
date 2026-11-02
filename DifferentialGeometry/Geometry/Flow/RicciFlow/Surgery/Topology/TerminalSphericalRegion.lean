@@ -41,7 +41,7 @@ theorem exists_uniform_disjoint_spherical_region_of_canonical_neighborhoods :
             frontier K = ⋃ i ∈ b, range (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
             (∀ x ∈ frontier K, 2 * A < metricScalarAt L.metric x) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * A < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * A) ∧
@@ -174,7 +174,7 @@ theorem exists_uniform_disjoint_spherical_region :
             frontier K = ⋃ i ∈ b, range (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
             (∀ x ∈ frontier K, 2 * A < metricScalarAt L.metric x) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * A < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * A) ∧
@@ -220,7 +220,7 @@ theorem TerminalLimitMetric.exists_disjoint_spherical_region
             frontier K = ⋃ i ∈ b, range (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
             (∀ x ∈ frontier K, 2 * A < metricScalarAt L.metric x) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * A < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * A) ∧
@@ -260,11 +260,11 @@ theorem TerminalLimitMetric.exists_disjoint_spherical_region_with_boundary_atlas
             (∃ charts : ChartedSpace (EuclideanHalfSpace 3) K,
               let _ := charts
               IsManifold (𝓡∂ 3) ∞ K ∧
-                IsSmoothEmbedding (𝓡∂ 3) I3 ∞ (Subtype.val : K → G.terminalRegularOpen) ∧
+                IsSmoothEmbedding (𝓡∂ 3) ThreeSpaceModel ∞ (Subtype.val : K → G.terminalRegularOpen) ∧
                 Subtype.val '' ((𝓡∂ 3).boundary K) = frontier K ∧
                 Subtype.val '' ((𝓡∂ 3).interior K) = interior K) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * A < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * A) ∧
@@ -294,7 +294,7 @@ theorem TerminalLimitMetric.exists_disjoint_spherical_region_with_boundary_atlas
     exact ((hnecks i.val i.property).1).trans_lt hlen
   apply exists_isManifold_of_finite_spatial_neck_levels L.metric
     (fun i : {i // i ∈ b} => v i.val) (fun i => neck i.val)
-    (fun i => level i.val) hlevel (fun _ => Diffeomorph.refl I2 (Sphere 2) ∞)
+    (fun i => level i.val) hlevel (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞)
   · intro i j hij
     simpa only [Diffeomorph.coe_refl, id_eq] using
       hdisjoint i.property j.property (fun heq => hij (Subtype.ext heq))
@@ -339,11 +339,11 @@ theorem TerminalLimitMetric.exists_connected_spherical_region
             (∃ charts : ChartedSpace (EuclideanHalfSpace 3) C,
               let _ := charts
               IsManifold (𝓡∂ 3) ∞ C ∧
-                IsSmoothEmbedding (𝓡∂ 3) I3 ∞ (Subtype.val : C → G.terminalRegularOpen) ∧
+                IsSmoothEmbedding (𝓡∂ 3) ThreeSpaceModel ∞ (Subtype.val : C → G.terminalRegularOpen) ∧
                 Subtype.val '' ((𝓡∂ 3).boundary C) = frontier C ∧
                 Subtype.val '' ((𝓡∂ 3).interior C) = interior C) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * A < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * A) ∧
@@ -414,7 +414,7 @@ theorem TerminalLimitMetric.exists_connected_spherical_region
   have hatlasC : ∃ charts : ChartedSpace (EuclideanHalfSpace 3) C,
       let _ := charts
       IsManifold (𝓡∂ 3) ∞ C ∧
-        IsSmoothEmbedding (𝓡∂ 3) I3 ∞ (Subtype.val : C → G.terminalRegularOpen) ∧
+        IsSmoothEmbedding (𝓡∂ 3) ThreeSpaceModel ∞ (Subtype.val : C → G.terminalRegularOpen) ∧
         Subtype.val '' ((𝓡∂ 3).boundary C) = frontier C ∧
         Subtype.val '' ((𝓡∂ 3).interior C) = interior C := by
     have hlevel (i : {i // i ∈ b'}) : |level i.val| < δ⁻¹ := by
@@ -424,7 +424,7 @@ theorem TerminalLimitMetric.exists_connected_spherical_region
       exact ((hnecks i.val (hb'sub i.property)).1).trans_lt hlen
     apply exists_isManifold_of_finite_spatial_neck_levels L.metric
       (fun i : {i // i ∈ b'} => v i.val) (fun i => neck i.val)
-      (fun i => level i.val) hlevel (fun _ => Diffeomorph.refl I2 (Sphere 2) ∞)
+      (fun i => level i.val) hlevel (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞)
     · intro i j hij
       simpa only [Diffeomorph.coe_refl, id_eq] using
         hselected i.property j.property (fun heq => hij (Subtype.ext heq))
@@ -467,7 +467,7 @@ theorem exists_uniform_disjoint_spherical_region_with_low_anchors_of_le :
             (∀ x ∈ interior K, ∃ a ∈ connectedComponentIn (interior K) x,
               metricScalarAt L.metric a ≤ A) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * B < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * B) ∧
@@ -570,7 +570,7 @@ theorem TerminalLimitMetric.exists_disjoint_spherical_region_with_low_anchors_of
             (∀ x ∈ interior K, ∃ a ∈ connectedComponentIn (interior K) x,
               metricScalarAt L.metric a ≤ A) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * B < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * B) ∧
@@ -610,7 +610,7 @@ theorem TerminalLimitMetric.exists_disjoint_spherical_region_with_low_anchors
             (∀ x ∈ interior K, ∃ a ∈ connectedComponentIn (interior K) x,
               metricScalarAt L.metric a ≤ A) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * A < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * A) ∧
@@ -652,7 +652,7 @@ theorem exists_uniform_disjoint_spherical_region_with_scalar_gap :
               metricScalarAt L.metric a ≤ A ∧
               ∀ z ∈ frontier K, C * metricScalarAt L.metric a < metricScalarAt L.metric z) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
               (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
                 2 * (C * A) < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * (C * A)) ∧

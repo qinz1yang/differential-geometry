@@ -151,7 +151,7 @@ theorem edge_rowE
   have hS' : tsupport (L.edge.cutoff j) ⊆ closedBall j ((14 * Δ) * ρ j) := by
     rw [show (14 * Δ) * ρ j = 14 * Δ * ρ j by ring]
     exact hS
-  exact DifferentialGeometry.Geometry.Fibration.finite_packet_support_scale_buffer
+  exact DifferentialGeometry.Geometry.Fibration.support_scale_buffer_of_lipschitz
     L.lipschitz_scale (hρ p) (hρ j) hR (by linarith) (by rwa [Real.coe_toNNReal _ hΛ]) hgap hS'
     (by rw [show 100 * Δ * ρ j = (100 * Δ) * ρ j by ring]) hmeet
 
@@ -173,7 +173,7 @@ theorem rowE
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L.toLocalChartFamily Z => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily Z => ℝ²)) ∞
       (cgpGlobalMap L.toLocalChartFamily Z) :=
   contMDiff_cgpGlobalMap L.toLocalChartFamily Z hΔ he (edge_margin_rowE L hΛ hΔ hμ hτ hΔΛ)
 

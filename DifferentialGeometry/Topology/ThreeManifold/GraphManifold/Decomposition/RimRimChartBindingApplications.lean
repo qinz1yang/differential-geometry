@@ -19,7 +19,7 @@ local instance diskChartsRCBA : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 theorem PreparedGraphManifoldRows.exists_handleRimChartFamily (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) :
+    (safe : SafeNeighbourhoods Pr.rows) :
     ∃ (H : Fin Pr.rows.edgeModels.intervalCount → EdgeHandle W)
       (lam : Fin Pr.rows.edgeModels.intervalCount → Bool → ℝ)
       (κ : Fin Pr.rows.edgeModels.intervalCount → Bool →
@@ -74,7 +74,7 @@ theorem PreparedGraphManifoldRows.exists_handleRimChartFamily (Pr : PreparedGrap
   exact ⟨H, lam, κ, χ, fun i => ⟨(hH i).1, (hH i).2.1, (hH i).2.2.1, (hH i).2.2.2.1⟩, hlkc⟩
 
 theorem PreparedGraphManifoldRows.rimTargets_disjoint (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) {e e' : Pr.rows.edge.EdgeEnd} (hne : e ≠ e')
+    (safe : SafeNeighbourhoods Pr.rows) {e e' : Pr.rows.edge.EdgeEnd} (hne : e ≠ e')
     {χ χ' : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞}
     (h : closure χ.target ⊆ safe.corner e) (h' : closure χ'.target ⊆ safe.corner e') :
     Disjoint χ.target χ'.target :=

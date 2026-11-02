@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitFrontierInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarBoundProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarUpperBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalScalarEscape
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
@@ -50,7 +50,7 @@ theorem
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hsigma : 0 < sigma)
     (hPhi : AdmissiblePinchingFunction Phi)
     (hdiam : BoundedDistanceToBasepointShell.{u} kappa sigma Phi)
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := I3) kappa)
+    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
     (hescape : NoSubsequenceCurvatureEscapeShell.{u} kappa sigma Phi) :
     UniformTerminalScalarUpperBoundShell.{u} kappa sigma Phi :=
   uniform_terminal_scalar_bound_of_bounded_distance_and_no_curvature_escape
@@ -96,9 +96,9 @@ theorem terminalSlabAnalyticShell_of_slabInputShell {kappa sigma : ℝ} {Phi : �
     rw [Subsingleton.elim hb' hb]
     exact han⟩
 
-theorem terminalSlabInputShell_iff_terminalSlabAnalyticShell_of_uniformRmNormSqBoundProducer
+theorem terminalSlabInputShell_iff_terminalSlabAnalyticShell_of_uniformRmNormSqBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hrm : UniformRmNormSqBoundProducer.{u} kappa sigma Phi) :
+    (hrm : UniformRmNormSqBoundShell.{u} kappa sigma Phi) :
     TerminalSlabInputShell.{u} kappa sigma Phi ↔ TerminalSlabAnalyticShell.{u} kappa sigma Phi := by
   refine ⟨terminalSlabAnalyticShell_of_slabInputShell, fun h => ?_⟩
   obtain ⟨e₁, he₁, hrm₁⟩ := hrm
@@ -111,9 +111,9 @@ theorem terminalSlabInputShell_iff_terminalSlabAnalyticShell_of_uniformRmNormSqB
       (hrm₁ eps heps (le_trans hle (min_le_left e₁ e₂)) X), hdpos, ?_⟩
   exact hall _
 
-theorem first_backward_slab_of_uniformRmNormSqBoundProducer_and_terminalSlabAnalyticShell
+theorem first_backward_slab_of_uniformRmNormSqBoundShell_and_terminalSlabAnalyticShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hrm : UniformRmNormSqBoundProducer.{u} kappa sigma Phi)
+    (hrm : UniformRmNormSqBoundShell.{u} kappa sigma Phi)
     (h : TerminalSlabAnalyticShell.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X),
@@ -140,9 +140,9 @@ theorem not_forall_window_subset_all_carriers {eps kappa sigma : ℝ} {Phi : ℝ
   rw [X.carrier_eq 0] at hmem
   linarith [hmem.1, X.depth_pos 0]
 
-theorem terminalSlabAnalyticShell_of_uniformRmNormSqBoundProducer_and_terminalSlabJetInputs
+theorem terminalSlabAnalyticShell_of_uniformRmNormSqBoundShell_and_terminalSlabJetInputs
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hrm : UniformRmNormSqBoundProducer.{u} kappa sigma Phi)
+    (hrm : UniformRmNormSqBoundShell.{u} kappa sigma Phi)
     (h : TerminalSlabJetInputs.{u} kappa sigma Phi) :
     TerminalSlabAnalyticShell.{u} kappa sigma Phi := by
   obtain ⟨e₁, he₁, hrm₁⟩ := hrm
@@ -159,7 +159,7 @@ theorem exists_terminalLimit_and_backwardExtension_of_frontiers
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
     (hcompact : TerminalLimitCompactnessFrontier.{u} kappa sigma Phi)
     (hscal : UniformTerminalScalarUpperBoundShell.{u} kappa sigma Phi)
-    (hrm : UniformRmNormSqBoundProducer.{u} kappa sigma Phi)
+    (hrm : UniformRmNormSqBoundShell.{u} kappa sigma Phi)
     (hslab : TerminalSlabAnalyticShell.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -171,7 +171,7 @@ theorem exists_terminalLimit_and_backwardExtension_of_frontiers
     terminal_limit_global_bound_of_compactnessFrontier_and_uniformTerminalScalarUpperBoundShell
       hPhi hcompact hscal
   obtain ⟨e₂, he₂, h₂⟩ :=
-    first_backward_slab_of_uniformRmNormSqBoundProducer_and_terminalSlabAnalyticShell hrm hslab
+    first_backward_slab_of_uniformRmNormSqBoundShell_and_terminalSlabAnalyticShell hrm hslab
   refine ⟨min e₁ e₂, lt_min he₁ he₂, fun eps heps hle X hb hderiv => ?_⟩
   obtain ⟨L⟩ := h₁ eps heps (le_trans hle (min_le_left e₁ e₂)) X hb hderiv
   obtain ⟨delta, hdpos, hB⟩ := h₂ eps heps (le_trans hle (min_le_right e₁ e₂)) X L

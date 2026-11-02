@@ -19,18 +19,18 @@ private local instance (V : Opens ThreeSpace) : SigmaCompactSpace V :=
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_spatial_cap_frontier_of_window_metric_close
     (D r eps : ℝ) (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (hr : transitionEnd + eps⁻¹ + 1 < r) (hfit : r + eps⁻¹ + 1 ≤ D)
     {s : ℝ} (hs : s ∈ Ioo (-eps⁻¹) eps⁻¹)
     (g : SmoothRiemannianMetric (𝓡 3) (standardCapWindow D))
-    (h : SmoothRiemannianMetric I3 M)
-    (Φ : standardCapWindow D → M) (hΦ : IsLocalDiffeomorph I3 I3 ∞ Φ)
+    (h : SmoothRiemannianMetric ThreeSpaceModel M)
+    (Φ : standardCapWindow D → M) (hΦ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ Φ)
     (hinj : Injective Φ)
-    (hmetric : ∀ (x : standardCapWindow D) (v w : TangentSpace I3 x),
-      g.inner x v w = h.inner (Φ x) (mfderiv I3 I3 Φ x v) (mfderiv I3 I3 Φ x w))
+    (hmetric : ∀ (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+      g.inner x v w = h.inner (Φ x) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x w))
     {η : ℝ} (hη : 0 < η) (hηsmall : η ≤ 1 / 40000) (hηeps : 20000 * η ≤ eps)
     (hclose : metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹}
       ⌈eps⁻¹⌉₊ g (metric.restrictOpen (standardCapWindow D))
@@ -43,7 +43,7 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
         (∀ w : neckBuffer eps, ∃ x : standardCapWindow D,
           x.val = (r+w.val.2) • (w.val.1 : ThreeSpace) ∧ nk.map w.val = Φ x) ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q,s)) ∧
-        IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
+        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
         (∀ q : Sphere 2, ∀ t : ℝ, s+t ∈ Ioo (-eps⁻¹) eps⁻¹ →
           (nk.map (q,s+t) ∈ K.carrier ↔ t ≤ 0)) ∧
         |metricScalarAt h (Φ p) - 1| ≤ 4323 * η ∧
@@ -66,7 +66,7 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
   · let dil := (LinearEquiv.smulOfNeZero ℝ ThreeSpace (r+s)
       hrs.ne').toContinuousLinearEquiv.toDiffeomorph
     let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := I3) (standardCapWindow D) ⟨z⟩
+      (I := ThreeSpaceModel) (standardCapWindow D) ⟨z⟩
     have hinc : inc.target = (standardCapWindow D : Set ThreeSpace) :=
       (standardCapWindow D).openPartialHomeomorphSubtypeCoe_target ⟨z⟩
     let B := dil.toPartialDiffeomorph.trans inc.symm
@@ -160,18 +160,18 @@ theorem eventually_spatial_cap_frontier_of_metric_cp_convergence
     (D r eps : ℝ) (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (hr : transitionEnd + eps⁻¹ + 1 < r) (hfit : r + eps⁻¹ + 1 ≤ D)
     (N : ℕ) (hN : ⌈eps⁻¹⌉₊ ≤ N)
-    (g : ℕ → SmoothRiemannianMetric I3 (standardCapWindow D))
+    (g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹} N g
       (metric.restrictOpen (standardCapWindow D))
       (metric.restrictOpen (standardCapWindow D)))
     (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-    [∀ n, IsManifold I3 ∞ (P n)] [∀ n, T2Space (P n)]
-    (h : ∀ n, SmoothRiemannianMetric I3 (P n))
+    [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+    (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n))
     (Φ : ∀ n, standardCapWindow D → P n)
-    (hΦ : ∀ n, IsLocalDiffeomorph I3 I3 ∞ (Φ n)) (hinj : ∀ n, Injective (Φ n))
-    (hmetric : ∀ n (x : standardCapWindow D) (v w : TangentSpace I3 x),
+    (hΦ : ∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) (hinj : ∀ n, Injective (Φ n))
+    (hmetric : ∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
       (g n).inner x v w = (h n).inner (Φ n x)
-        (mfderiv I3 I3 (Φ n) x v) (mfderiv I3 I3 (Φ n) x w)) :
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) :
     ∀ᶠ n in Filter.atTop,
       ∃ (p z : standardCapWindow D), p.val = r • (spherePoint : ThreeSpace) ∧ z.val = 0 ∧
         ∃ (nk : SpatialNeck (h n) eps (Φ n p)) (K : CompactDomain (P n)),
@@ -182,7 +182,7 @@ theorem eventually_spatial_cap_frontier_of_metric_cp_convergence
           (∀ w : neckBuffer eps, ∃ x : standardCapWindow D,
             x.val = (r+w.val.2) • (w.val.1 : ThreeSpace) ∧ nk.map w.val = Φ n x) ∧
           frontier K.carrier = range (fun q : Sphere 2 => nk.map (q,0)) ∧
-          IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q,0)) ∧
+          IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,0)) ∧
           (∀ q : Sphere 2, ∀ t : ℝ, t ∈ Ioo (-eps⁻¹) eps⁻¹ →
             (nk.map (q,t) ∈ K.carrier ↔ t ≤ 0)) ∧
           |metricScalarAt (h n) (Φ n p) - 1| ≤ eps ∧
@@ -235,18 +235,18 @@ theorem eventually_spatial_cap_frontier_with_ball_of_metric_cp_convergence
     (hr : transitionEnd + eps⁻¹ + 1 < r) (hfit : r + eps⁻¹ + 1 ≤ D)
     (hdepth : 2 * transitionEnd + depth < r / 2)
     (N : ℕ) (hN : ⌈eps⁻¹⌉₊ ≤ N)
-    (g : ℕ → SmoothRiemannianMetric I3 (standardCapWindow D))
+    (g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹} N g
       (metric.restrictOpen (standardCapWindow D))
       (metric.restrictOpen (standardCapWindow D)))
     (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-    [∀ n, IsManifold I3 ∞ (P n)] [∀ n, T2Space (P n)]
-    (h : ∀ n, SmoothRiemannianMetric I3 (P n))
+    [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+    (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n))
     (Φ : ∀ n, standardCapWindow D → P n)
-    (hΦ : ∀ n, IsLocalDiffeomorph I3 I3 ∞ (Φ n)) (hinj : ∀ n, Injective (Φ n))
-    (hmetric : ∀ n (x : standardCapWindow D) (v w : TangentSpace I3 x),
+    (hΦ : ∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) (hinj : ∀ n, Injective (Φ n))
+    (hmetric : ∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
       (g n).inner x v w = (h n).inner (Φ n x)
-        (mfderiv I3 I3 (Φ n) x v) (mfderiv I3 I3 (Φ n) x w)) :
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) :
     ∀ᶠ n in Filter.atTop,
       ∃ (p z : standardCapWindow D), p.val = r • (spherePoint : ThreeSpace) ∧ z.val = 0 ∧
         ∃ (nk : SpatialNeck (h n) eps (Φ n p)) (K : CompactDomain (P n)),
@@ -258,7 +258,7 @@ theorem eventually_spatial_cap_frontier_with_ball_of_metric_cp_convergence
           (∀ w : neckBuffer eps, ∃ x : standardCapWindow D,
             x.val = (r+w.val.2) • (w.val.1 : ThreeSpace) ∧ nk.map w.val = Φ n x) ∧
           frontier K.carrier = range (fun q : Sphere 2 => nk.map (q,0)) ∧
-          IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q,0)) ∧
+          IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,0)) ∧
           (∀ q : Sphere 2, ∀ t : ℝ, t ∈ Ioo (-eps⁻¹) eps⁻¹ →
             (nk.map (q,t) ∈ K.carrier ↔ t ≤ 0)) ∧
           |metricScalarAt (h n) (Φ n p) - 1| ≤ eps ∧

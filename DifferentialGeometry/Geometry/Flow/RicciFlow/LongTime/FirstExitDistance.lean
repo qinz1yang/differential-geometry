@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SmoothDistortion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUSC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUpperSemicontinuity
 import DifferentialGeometry.Analysis.ODE.FirstExit
 
 set_option autoImplicit false

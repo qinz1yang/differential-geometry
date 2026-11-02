@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistNK
+import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistance
 import DifferentialGeometry.Geometry.Curvature.CurvatureKernel
 
 set_option autoImplicit false

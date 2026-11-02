@@ -38,7 +38,7 @@ theorem lRampAction_uniform_bound_on_compact
           (Cg / 2) * (‖z - y‖ ^ 2 / L) + Cs * L := by
   obtain ⟨Cg, hCg⟩ := chartGramOp_bound (I := I) hS.smoothMetric hreg
     isCompact_Icc p hKchart hKc
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   let Lm : Set M := (extChartAt I p).symm '' K
   have hLc : IsCompact Lm := hKc.image_of_continuousOn
     ((continuousOn_extChartAt_symm p).mono

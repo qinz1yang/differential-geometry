@@ -21,38 +21,38 @@ universe u
 
 section PartialTower
 
-variable {L : Type u} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifold I3 ∞ L]
+variable {L : Type u} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifold ThreeSpaceModel ∞ L]
   [T2Space L] [SigmaCompactSpace L]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace L] [T2Space P] [SigmaCompactSpace P] in
-theorem exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph I3 I3 L P ∞)
+theorem exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L P ∞)
     {K : Set L} (hK : IsCompact K) (hKG : K ⊆ G.source)
-    (A : Tensor0SField (I := I3) (M := P) (n := ∞) 2) :
-    ∃ B : Tensor0SField (I := I3) (M := L) (n := ∞) 2, ∀ y ∈ K,
-      ∀ v : Fin 2 → TangentSpace I3 y,
-        B y v = A (G y) (fun j => mfderiv I3 I3 G y (v j)) := by
+    (A : Tensor0SField (I := ThreeSpaceModel) (M := P) (n := ∞) 2) :
+    ∃ B : Tensor0SField (I := ThreeSpaceModel) (M := L) (n := ∞) 2, ∀ y ∈ K,
+      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
+        B y v = A (G y) (fun j => mfderiv ThreeSpaceModel ThreeSpaceModel G y (v j)) := by
   let U : TopologicalSpace.Opens L := ⟨G.source, G.open_source⟩
   let V : TopologicalSpace.Opens P :=
     ⟨G '' (U : Set L), DifferentialGeometry.image_opens_isOpen G (U := U) subset_rfl⟩
   let psi := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo G (U := U) subset_rfl
-  let C := pullbackTensor02FieldCross psi (restrictOpen0S (I := I3) 2 (V := V) A)
+  let C := pullbackTensor02FieldCross psi (restrictOpen0S (I := ThreeSpaceModel) 2 (V := V) A)
   obtain ⟨B, hB⟩ := DifferentialGeometry.exists_tensor0SField_eqOn_openSubtype 2 U hK hKG C
   refine ⟨B, fun y hy v => ?_⟩
   refine (hB ⟨y, hKG hy⟩ hy v).trans ?_
   refine (pullbackTensor02FieldCross_apply psi _ ⟨y, hKG hy⟩ v).trans ?_
-  change A (G y) (fun j => mfderiv I3 I3 psi ⟨y, hKG hy⟩ (v j)) = _
+  change A (G y) (fun j => mfderiv ThreeSpaceModel ThreeSpaceModel psi ⟨y, hKG hy⟩ (v j)) = _
   congr 1
   funext j
   exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo G subset_rfl _ (v j)
 
-def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric I3 P}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : P → M} {V : Set P} {order' : ℕ} {eps : ℝ}
-    (c : MetricComparisonOn k g F V {0} order' eps) (h : ℝ → SmoothRiemannianMetric I3 L)
-    (G : PartialDiffeomorph I3 I3 L P ∞) (hsrc : G.source = univ) {order : ℕ} {alpha : ℝ}
+def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M} {V : Set P} {order' : ℕ} {eps : ℝ}
+    (c : MetricComparisonOn k g F V {0} order' eps) (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel L)
+    (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L P ∞) (hsrc : G.source = univ) {order : ℕ} {alpha : ℝ}
     (c₁ : MetricComparisonOn h k G univ {0} order alpha) (hV : ∀ y, G y ∈ V)
     (horder : order ≤ order') (heps : 0 ≤ eps) (halpha : 0 < alpha)
     (halpha' : alpha ≤ backgroundJetSmallness ThreeSpace order) :
@@ -67,7 +67,7 @@ def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric I3 P}
       succ_eq := by
         intro b s hs y _ v
         have hfun : (fun a => B b a y v) =
-            fun a => c.jet b a (G y) (fun q => mfderiv I3 I3 G y (v q)) :=
+            fun a => c.jet b a (G y) (fun q => mfderiv ThreeSpaceModel ThreeSpaceModel G y (v q)) :=
           funext fun a => hB b a y (mem_univ y) v
         rw [hB (b + 1) s y (mem_univ y) v, hfun]
         exact c.jet_succ b s hs (G y) (hV y) _
@@ -80,12 +80,12 @@ def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric I3 P}
           (fun z _ v => hB b s z (mem_univ z) v) hale (mem_univ y)
         refine hbound.trans ?_
         have hterm : ∀ j ∈ Finset.range (a + 1),
-            tensor02CovDerivNormWith (I := I3) j (c.jet b s) (k s) (k s) (G y) ≤ eps := by
+            tensor02CovDerivNormWith (I := ThreeSpaceModel) j (c.jet b s) (k s) (k s) (G y) ≤ eps := by
           intro j hj
           have hjle : j ≤ a := by have := Finset.mem_range.mp hj; omega
           exact c.close j b (by omega) s hs (G y) (hV y)
         have hsum : (∑ j ∈ Finset.range (a + 1),
-            tensor02CovDerivNormWith (I := I3) j (c.jet b s) (k s) (k s) (G y)) ≤
+            tensor02CovDerivNormWith (I := ThreeSpaceModel) j (c.jet b s) (k s) (k s) (G y)) ≤
               ((a : ℝ) + 1) * eps := by
           have h1 := Finset.sum_le_card_nsmul (Finset.range (a + 1)) _ eps hterm
           rw [Finset.card_range, nsmul_eq_mul] at h1
@@ -105,15 +105,15 @@ end PartialTower
 
 section RoundTransport
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
+  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 omit [T2Space N] [SigmaCompactSpace N] in
-theorem SpatialRoundComponent.transport {g : SmoothRiemannianMetric I3 P}
-    {g' : SmoothRiemannianMetric I3 N} {epsR : ℝ} {x : P} {U : Set P}
-    (R : SpatialRoundComponent g epsR x U) (F : PartialDiffeomorph I3 I3 P N ∞)
+theorem SpatialRoundComponent.transport {g : SmoothRiemannianMetric ThreeSpaceModel P}
+    {g' : SmoothRiemannianMetric ThreeSpaceModel N} {epsR : ℝ} {x : P} {U : Set P}
+    (R : SpatialRoundComponent g epsR x U) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞)
     (hQ' : 0 < metricScalarAt g' (F x)) {order' : ℕ} {eps : ℝ}
     (cmp : MetricComparisonOn
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) R.Q_pos g)
@@ -127,7 +127,7 @@ theorem SpatialRoundComponent.transport {g : SmoothRiemannianMetric I3 P}
     Nonempty (SpatialRoundComponent g' eps' (F x) ((F : P → N) '' U)) := by
   let _ : TopologicalSpace R.Z := R.topology
   let _ : ChartedSpace ThreeSpace R.Z := R.charted
-  let _ : IsManifold I3 ∞ R.Z := R.smooth
+  let _ : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
   let _ : T2Space R.Z := R.t2
   let _ : CompactSpace R.Z := R.compact
   let _ : ConnectedSpace R.Z := R.connected
@@ -139,9 +139,9 @@ theorem SpatialRoundComponent.transport {g : SmoothRiemannianMetric I3 P}
   have hc₁ : MetricComparisonOn (fun _ => R.metric)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) R.Q_pos g)
       (R.map : R.Z → P) univ {0} order epsR := R.comparison.mono (subset_refl _) horderR le_rfl
-  have hG : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt I3 I3 (R.map : R.Z → P) y :=
+  have hG : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (R.map : R.Z → P) y :=
     fun y _ => R.map.mdifferentiableAt (by decide) (by rw [R.source_eq]; trivial)
-  have hF : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt I3 I3 (F : P → N) (R.map y) :=
+  have hF : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (F : P → N) (R.map y) :=
     fun y _ => F.mdifferentiableAt (by decide) (hUF (hV y))
   have hcc := hc₁.trans cmp
     (partialTower cmp (fun _ => R.metric) R.map R.source_eq hc₁ hV horder heps hepsR
@@ -232,10 +232,10 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
     (hδθ : δ * (243 * (Rlow⁻¹ + 3 * C2)) ≤ 1 / (2 * C2)) (hδK : 40 * δ ≤ C2 * Rlow)
     {order' : ℕ} {epsc : ℝ}
     (hδc : δ * (2 * (max 1 Rlow⁻¹) ^ order' + 243 * (Rlow⁻¹ + 3 * C2) * Real.sqrt 3) ≤ epsc)
-    (g : SmoothRiemannianMetric I3 P) (x : P) {eps : ℝ}
+    (g : SmoothRiemannianMetric ThreeSpaceModel P) (x : P) {eps : ℝ}
     (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hround : ∃ wh R, W.alternative = .round wh R) (hRx : Rlow ≤ metricScalarAt g x)
-    (g' : SmoothRiemannianMetric I3 N) (F : PartialDiffeomorph I3 I3 P N ∞)
+    (g' : SmoothRiemannianMetric ThreeSpaceModel N) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞)
     (horder2 : 2 ≤ order') (hsrc : connectedComponent x ⊆ F.source)
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F (connectedComponent x) {0} order' δ)
     (order : ℕ) {eps' C1' C2' : ℝ} (horderR : order ≤ ⌈eps⁻¹⌉₊) (heps0 : 0 < eps)
@@ -243,8 +243,8 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
     (hge : backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * epsc ≤ eps' - eps)
     (horder' : ⌈eps'⁻¹⌉₊ ≤ order) (heps'half : eps' ≤ 1 / 2) (hC1' : 2 * C1 ≤ C1')
     (hC2' : 1000 * C2 ≤ C2')
-    (hgrad : ∀ v : TangentSpace I3 (F x),
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
+    (hgrad : ∀ v : TangentSpace ThreeSpaceModel (F x),
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') (F x) v)| ≤
         C2' * metricScalarAt g' (F x) * Real.sqrt (metricScalarAt g' (F x)) *
           Real.sqrt (g'.inner (F x) v v)) :
     ∃ W' : SpatialCanonicalWitness g' eps' C1' C2' (F x), W'.capTubeHasNeckChart eps' ∧
@@ -260,7 +260,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
   have hdomF : W.domain.carrier ⊆ F.source := whole ▸ hsrc
   have hxc : x ∈ connectedComponent x := mem_connectedComponent
   have hrmW : ∀ y ∈ connectedComponent x,
-      Real.sqrt (normSq0S (I := I3) g y 4 (metricRm04At g y)) ≤ C2 * Q := by
+      Real.sqrt (normSq0S (I := ThreeSpaceModel) g y 4 (metricRm04At g y)) ≤ C2 * Q := by
     intro y hy
     have h := W.rm_bound y (whole ▸ hy)
     rwa [metricRm04_apply] at h
@@ -294,14 +294,14 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
     exact image_connectedComponent F hcK hsrc
-  have hin : riemannianBallOf (I := I3) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
+  have hin : riemannianBallOf (I := ThreeSpaceModel) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
     exact riemannianBallOf_subset_connectedComponent g' (F x) r'
-  have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := I3) g' (F x) (2 * r') := by
+  have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) g' (F x) (2 * r') := by
     have hRb : 0 < 8 * W.radius := by positivity
-    have hball : riemannianClosedBallOf (I := I3) g x (8 * W.radius) ⊆ connectedComponent x :=
+    have hball : riemannianClosedBallOf (I := ThreeSpaceModel) g x (8 * W.radius) ⊆ connectedComponent x :=
       riemannianClosedBallOf_subset_connectedComponent g x _
-    have hcpt : IsCompact (riemannianClosedBallOf (I := I3) g x (8 * W.radius)) :=
+    have hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x (8 * W.radius)) :=
       hcK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x _) hball
     have hsp : Real.sqrt (1 + δ) ≤ 1 + δ := by
       rw [Real.sqrt_le_left (by linarith)]
@@ -319,9 +319,9 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
     rintro _ ⟨y, hy, rfl⟩
     have hyb := W.inside_ball hy
     change riemannianEDistOf g x y < ENNReal.ofReal (2 * W.radius) at hyb
-    have hy2 : y ∈ riemannianClosedBallOf (I := I3) g x (2 * W.radius) := hyb.le
-    have hx2 : x ∈ riemannianClosedBallOf (I := I3) g x (2 * W.radius) := by
-      change riemannianEDistOf (I := I3) g x x ≤ _
+    have hy2 : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * W.radius) := hyb.le
+    have hx2 : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x (2 * W.radius) := by
+      change riemannianEDistOf (I := ThreeSpaceModel) g x x ≤ _
       rw [riemannianEDistOf_self]
       exact zero_le
     have hfin : riemannianEDistOf g x y ≠ ⊤ := ne_top_of_lt hyb
@@ -345,7 +345,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
     exact scalar_bounds_real hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
       (W.scalar_bounds y hy).2 (hscal y (whole ▸ hy)) hQ'2 hQ'4
   have hrm : ∀ y ∈ (F : P → N) '' W.domain.carrier,
-      Real.sqrt (normSq0S (I := I3) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
+      Real.sqrt (normSq0S (I := ThreeSpaceModel) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
     rintro _ ⟨y, hy, rfl⟩
     have hyc : y ∈ connectedComponent x := whole ▸ hy
     have hK : 40 * δ ≤ C2 * Q := hδK.trans (mul_le_mul_of_nonneg_left hRx hC2p.le)
@@ -446,13 +446,13 @@ theorem gradient_bound_of_frequently (E : MetricCutCapEvent P Q a s) {p : P.Carr
     {q : Q.Carrier} (hcross : E.RegularCrossing p q) {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s)
     (hvt : Tendsto v atTop (𝓝 s)) (hQ : 0 < metricScalarAt E.outputMetric q) {C2 C2out : ℝ}
     (hC : C2 ≤ C2out)
-    (hfine : ∃ᶠ n in atTop, ∀ u : TangentSpace I3 p,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (E.incoming.flow.base.metric (v n))) p u)| ≤
+    (hfine : ∃ᶠ n in atTop, ∀ u : TangentSpace ThreeSpaceModel p,
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (E.incoming.flow.base.metric (v n))) p u)| ≤
         C2 * metricScalarAt (E.incoming.flow.base.metric (v n)) p *
           Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (v n)) p) *
           Real.sqrt ((E.incoming.flow.base.metric (v n)).inner p u u)) :
-    ∀ w : TangentSpace I3 q,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
+    ∀ w : TangentSpace ThreeSpaceModel q,
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
         C2out * metricScalarAt E.outputMetric q * Real.sqrt (metricScalarAt E.outputMetric q) *
           Real.sqrt (E.outputMetric.inner q w w) := by
   intro w

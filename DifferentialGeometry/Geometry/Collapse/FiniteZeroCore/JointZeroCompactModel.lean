@@ -84,7 +84,7 @@ theorem exists_curvature_scale_along_of_eventual {X : ℕ → Type u} [∀ i, Me
     rw [ENNReal.ofReal_of_nonpos (not_lt.mp hpos)] at hlt
     exact ENNReal.not_lt_zero hlt
 
-theorem finite_joint_zero_packet_compact_tier
+theorem finite_joint_zero_compactness_compact_limit
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
     {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
     [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)]

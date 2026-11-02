@@ -22,7 +22,7 @@ section Bridges
 
 end Bridges
 
-theorem A11b_shi_whole_ball_of_isTracedRegion (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) {τ s C₀ : ℝ}
     (hτ : 0 < τ) (hs : 0 < s) (hC₀ : 0 < C₀)
     (htr : H.isTracedRegion t p (2 * s) (τ * s ^ 2) (C₀ / s ^ 2)) (m : ℕ) :

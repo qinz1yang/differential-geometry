@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedScaleC11Q4b
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolume
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -258,12 +258,12 @@ theorem seedReducedVolumeScaled_of_fwd {P : OrientedThreeStage.{u}} {g : P.Metri
   exact h5 n t p r hr hacc hsmall hvol ⟨t, le_rfl, by nlinarith [sq_nonneg r], hscale⟩ x hx ϱ₀
     hϱ₀ hball
 
-theorem localKappaP6B_of_fwdChain {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaSupply_of_forwardChain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ D κ : ℝ → ℝ}
     (hκ : ∀ A, 0 < A → 0 < κ A) (hK4 : BoundedReducedLengthFwd F δ α nr C₄)
     (hB : SeedRegularBlock F δ α nr C₄ D κ) :
     LocalKappaSupply F δ α nr :=
-  localKappaP6B_of_reducedVolumeScaled
+  localKappaSupply_of_reduced_volume_scaled
     (seedReducedVolumeScaled_of_fwd (seedReducedVolumeFwd_of_block hκ hK4 hB))
 
 end DifferentialGeometry.RicciFlow.LongTime

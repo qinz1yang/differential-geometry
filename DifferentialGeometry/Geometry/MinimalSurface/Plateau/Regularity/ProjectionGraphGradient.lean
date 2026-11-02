@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
-theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_graph_gradient
+theorem DiskRegularity.morrey_branched_coordinate_with_projection_graph_gradient
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -97,7 +97,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_
                     fderiv ℝ h (F (e.symm w)) =
                       Analysis.complexPowerNormalizedGradient m Hroot w := by
   obtain ⟨m, B, hB, hBne, hfactor, hpositive, hrest⟩ :=
-    DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_normalized_gradient_bounds
+    _root_.DiskRegularity.morrey_branched_coordinate_with_normalized_gradient_bounds
       hu hγ ha
   obtain ⟨r, δ, hr, hδ, hsub, hchart, hreg, hcenter, hgap, hcover, hcard,
     ρ, hρ, hρr, e, hesource, he, hea, hederiv, heC1, heiC1,

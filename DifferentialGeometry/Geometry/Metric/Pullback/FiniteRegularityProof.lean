@@ -223,7 +223,7 @@ end Smooth
 
 set_option linter.unusedSectionVars false in
 @[nolint unusedArguments]
-theorem exists_pullback_metric_of_finite_diffeomorph_proved
+theorem exists_pullbackMetric_of_contMDiffDiffeomorph
     (K s r : ℕ) (hrK : r ≤ K) (hrs : r + 1 ≤ s)
     (g : ContMDiffRiemannianMetric J (K : WithTop ℕ∞) F (TangentSpace J : N → Type _))
     (f : Diffeomorph I J M N (s : WithTop ℕ∞)) :

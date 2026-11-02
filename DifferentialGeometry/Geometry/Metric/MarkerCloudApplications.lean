@@ -142,7 +142,7 @@ theorem marker_support_scales_on_original_domains
   intro i p hp
   exact scale_bounds_on_closedBall hρ (hpositive i) hsmall (hU i (hsupport i p hp))
 
-theorem packet_cutoff_support_scales
+theorem cutoff_support_scale_bounds
     {M : Type*} [PseudoMetricSpace M] (f : M → H) (ρ : M → ℝ)
     {Λ : NNReal} (hρ : LipschitzWith Λ ρ) (center : MI → M)
     (ζ : MI → M → ℝ) (marker : MI → H → ℝ) {D : ℝ}
@@ -167,7 +167,7 @@ theorem packet_cutoff_support_scales
     obtain ⟨i, hi⟩ := hp
     exact ⟨i, by rw [hmarker i p, hi, mul_one]⟩
 
-theorem constant_marker_halfTube_consumer (p q : ℝ) {σ e : ℝ}
+theorem constant_marker_halfTube_containment (p q : ℝ) {σ e : ℝ}
     (hσ : 0 < σ) (he : e ≤ 3 * σ / 10) (hf : |q - p| ≤ e) :
     Metric.ball q (σ / 2) ⊆ Metric.ball p σ ∧
       segment ℝ p q ⊆ Metric.ball p σ := by

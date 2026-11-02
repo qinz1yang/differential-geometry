@@ -17,12 +17,12 @@ universe u
 
 variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ M] [IsManifold I3 ∞ N] [T2Space M] [T2Space N] [SigmaCompactSpace N]
+  [IsManifold ThreeSpaceModel ∞ M] [IsManifold ThreeSpaceModel ∞ N] [T2Space M] [T2Space N] [SigmaCompactSpace N]
 
-private local instance comparisonCurvatureSourceC1 : IsManifold I3 1 M :=
+private local instance comparisonCurvatureSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance comparisonCurvatureModelC1 : IsManifold I3 1 N :=
+private local instance comparisonCurvatureModelC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private theorem comparison_constant_le {eps K : ℝ} (heps : 0 ≤ eps)
@@ -40,10 +40,10 @@ private theorem comparison_constant_le {eps K : ℝ} (heps : 0 ≤ eps)
   linarith
 
 theorem MetricComparisonOn.rmNormSq_le_on_closedBall
-    (g₀ : SmoothRiemannianMetric I3 N) (hcomplete : RiemannianMetricComplete g₀)
+    (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hcomplete : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
-    {h : ℝ → SmoothRiemannianMetric I3 N} {g : ℝ → SmoothRiemannianMetric I3 M}
-    {F : PartialDiffeomorph I3 I3 N M ∞} {times : Set ℝ} {order : ℕ} {eps K : ℝ}
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {times : Set ℝ} {order : ℕ} {eps K : ℝ}
     (C : MetricComparisonOn h g F (riemannianClosedBallOf g₀ p R) times order eps)
     (heps : 0 ≤ eps) (heps4 : eps ≤ 1 / 4) (horder : 2 ≤ order) (hK : 0 ≤ K)
     {s : ℝ} (hs : s ∈ times) {y : N} (hysrc : y ∈ F.source)
@@ -54,12 +54,12 @@ theorem MetricComparisonOn.rmNormSq_le_on_closedBall
   have heps1 : eps < 1 := by linarith
   let y' : sourceOpen F := ⟨y, hysrc⟩
   let : SigmaCompactSpace (sourceOpen F) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (sourceOpen F).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (sourceOpen F).isOpen)
   have hmodelnorm : normSq0S (witnessModelMetric F h s) y' 4
       (metricRm04At (witnessModelMetric F h s) y') ≤ K ^ 2 := by
     rw [witnessModelMetric, rmNormSq_restrictOpen (h s) (sourceOpen F) y']
     exact hrm
-  have hKb : ∀ a b c : TangentSpace I3 y',
+  have hKb : ∀ a b c : TangentSpace ThreeSpaceModel y',
       (witnessModelMetric F h s).inner y'
         (riemannOp (cov := LeviCivita (witnessModelMetric F h s)) y' a b c)
         (riemannOp (cov := LeviCivita (witnessModelMetric F h s)) y' a b c) ≤
@@ -67,7 +67,7 @@ theorem MetricComparisonOn.rmNormSq_le_on_closedBall
           (witnessModelMetric F h s).inner y' b b * (witnessModelMetric F h s).inner y' c c :=
     fun a b c => riemannOp_normSq_le_of_rmNormSq_le (witnessModelMetric F h s) y' hmodelnorm a b c
   let Cop := witnessLambda eps ^ 2 * (witnessRiemannC eps + Real.sqrt (K ^ 2))
-  have hT2 : ∀ a b c : TangentSpace I3 y',
+  have hT2 : ∀ a b c : TangentSpace ThreeSpaceModel y',
       Real.sqrt ((witnessPullbackMetric F g s).inner y'
         (riemannOp (cov := LeviCivita (witnessPullbackMetric F g s)) y' a b c)
         (riemannOp (cov := LeviCivita (witnessPullbackMetric F g s)) y' a b c)) ≤

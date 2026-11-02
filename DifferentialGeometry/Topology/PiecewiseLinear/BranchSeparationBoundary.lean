@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BranchSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideEndpoint
+import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideChartForward
 
 open Set Topology
 open scoped Manifold

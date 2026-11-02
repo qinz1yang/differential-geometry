@@ -14,12 +14,12 @@ universe u
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
 
-theorem CuspEmbedding.exists_inner_collar_bcp03 {X : Set W.Carrier} (e : CuspEmbedding W g K δ X)
+theorem CuspEmbedding.exists_inner_collar_function {X : Set W.Carrier} (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) :
     ∃ F : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F ∧ (∀ x ∈ X, F x ≤ 90) ∧
       ∀ y, F y ≤ 90 → y ∈ e.toFun '' {p : CuspHalfSpace | p.2.val 0 ≤ 181 / 2} := by
   obtain ⟨η, F, a, har, hη, hF, hb, -, hchar, -⟩ :=
-    e.bcp01 hK hδ0 hδ (ε := 1 / 1000) (by norm_num) le_rfl
+    e.exists_smooth_height_and_sublevel_diffeomorph_with_c2_bounds hK hδ0 hδ (ε := 1 / 1000) (by norm_num) le_rfl
   refine ⟨F, hF, fun x hx => ?_, fun y hy => ?_⟩
   · obtain ⟨t, rfl⟩ := (Set.ext_iff.mp e.boundary_image x).mpr hx
     refine (hchar _).mpr ⟨(t, halfZero), ?_, rfl, Or.inl ?_⟩
@@ -37,7 +37,7 @@ theorem CuspEmbedding.exists_inner_collar_bcp03 {X : Set W.Carrier} (e : CuspEmb
       · have h := (hb p hp h2.le h98).1
         linarith [(abs_lt.mp h).1]
 
-theorem NearlyCuspidalBoundary.bcp03b_inner_collars (B : NearlyCuspidalBoundary W g K δ)
+theorem NearlyCuspidalBoundary.exists_inner_collar_functions_of_disjoint_collar_images (B : NearlyCuspidalBoundary W g K δ)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {i j : Fin B.count}
     (hdisj : Disjoint ((B.collar i).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92})
       ((B.collar j).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92})) :
@@ -45,9 +45,9 @@ theorem NearlyCuspidalBoundary.bcp03b_inner_collars (B : NearlyCuspidalBoundary 
       ContMDiff W.model 𝓘(ℝ, ℝ) ∞ Fj ∧ (∀ x ∈ B.component i, Fi x ≤ 90) ∧
       (∀ x ∈ B.component j, Fj x ≤ 90) ∧ Disjoint {x | Fi x ≤ 90} {y | Fj y ≤ 90} ∧
       ∀ x y, Fi x ≤ 90 → Fj y ≤ 90 → ENNReal.ofReal 1 ≤ riemannianEDistOf g x y := by
-  obtain ⟨Fi, hFi, hXi, hsubi⟩ := (B.collar i).exists_inner_collar_bcp03 hK hδ0 hδ
-  obtain ⟨Fj, hFj, hXj, hsubj⟩ := (B.collar j).exists_inner_collar_bcp03 hK hδ0 hδ
-  obtain ⟨hd, hsep⟩ := B.bcp03b (by linarith) hdisj hsubi hsubj
+  obtain ⟨Fi, hFi, hXi, hsubi⟩ := (B.collar i).exists_inner_collar_function hK hδ0 hδ
+  obtain ⟨Fj, hFj, hXj, hsubj⟩ := (B.collar j).exists_inner_collar_function hK hδ0 hδ
+  obtain ⟨hd, hsep⟩ := B.disjoint_sublevels_and_one_le_edist_of_disjoint_collar_images (by linarith) hdisj hsubi hsubj
   exact ⟨Fi, Fj, hFi, hFj, hXi, hXj, hd, hsep⟩
 
 end DifferentialGeometry.Geometry.Collapse

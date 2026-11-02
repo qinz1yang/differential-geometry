@@ -47,7 +47,7 @@ theorem exists_scalar_derivative_bounds_of_windowedModelWitness :
         Ioo (t - (eps * G.flow.scalar t y)⁻¹) t ⊆ Ioo a s →
       ∀ Ctime Cgrad : ℝ≥0, Cw ≤ Ctime → 2 * Cw ≤ Cgrad →
         |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-        ∀ v : TangentSpace I3 y,
+        ∀ v : TangentSpace ThreeSpaceModel y,
           |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
             Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
               Real.sqrt ((G.flow.base.metric t).inner y v v) := by
@@ -228,7 +228,7 @@ theorem exists_cap_window_scalar_derivative_gradient_constants (τQ : ℝ) (hτQ
       Ioo (t - (eps * G.flow.scalar t y)⁻¹) t ⊆ Ioo a s →
     ∀ Ctime Cgrad : ℝ≥0, Ctime₀ ≤ Ctime → Cgrad₀ ≤ Cgrad →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace I3 y,
+      ∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
           Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
             Real.sqrt ((G.flow.base.metric t).inner y v v)) ∧
@@ -258,7 +258,7 @@ theorem exists_cap_window_scalar_derivative_gradient_constants (τQ : ℝ) (hτQ
       1 ≤ a₀ * ((records j).static b).neck.scale →
     ∀ Ctime Cgrad : ℝ≥0, Ctime₀ ≤ Ctime → Cgrad₀ ≤ Cgrad →
       |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤ Ctime * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace I3 y,
+      ∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.base.metric t).inner y v v) := by

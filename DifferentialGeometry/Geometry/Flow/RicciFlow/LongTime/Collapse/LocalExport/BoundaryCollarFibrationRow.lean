@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsApplicationsBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFromEdgeAndSlimCharts
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFibrationRows
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsFromBases
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithWholeFiberSpec
 
 set_option autoImplicit false
 
@@ -38,9 +38,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
-variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem fibration_row_of_bases (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K) (hn : 32 * (1000000 * Δ) ≤ (n : ℝ))
@@ -51,15 +51,15 @@ theorem fibration_row_of_bases (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    type_of% (C.fibration_row (C.exists_boundaryGaf02BasesV2b hβ2 hγ hd hK hn hμ hτ
+    type_of% (C.fibration_row (C.exists_boundaryBases_with_wholeFiberSpec hβ2 hγ hd hK hn hμ hτ
       hσc hb hc hC hε0 hε hγc hγc1 hβc1) hrd hrd4 hrdc hprem hθ) :=
-  C.fibration_row (C.exists_boundaryGaf02BasesV2b hβ2 hγ hd hK hn hμ hτ hσc hb hc hC
+  C.fibration_row (C.exists_boundaryBases_with_wholeFiberSpec hβ2 hγ hd hK hn hμ hτ hσc hb hc hC
     hε0 hε hγc hγc1 hβc1) hrd hrd4 hrdc hprem hθ
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 theorem exists_boundary_collar_certificate_of_nonempty
-    (h : Nonempty (BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj))
+    (h : Nonempty (BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj))
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K) (hn : 32 * (1000000 * Δ) ≤ (n : ℝ))
     (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
@@ -69,9 +69,9 @@ theorem exists_boundary_collar_certificate_of_nonempty
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    type_of% (exists_boundary_collar_certificate h (fun C => C.exists_boundaryGaf02BasesV2b hβ2 hγ hd
+    type_of% (exists_boundary_collar_certificate h (fun C => C.exists_boundaryBases_with_wholeFiberSpec hβ2 hγ hd
       hK hn hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1) hrd hrd4 hrdc hprem hθ) :=
-  exists_boundary_collar_certificate h (fun C => C.exists_boundaryGaf02BasesV2b hβ2 hγ hd hK hn hμ hτ
+  exists_boundary_collar_certificate h (fun C => C.exists_boundaryBases_with_wholeFiberSpec hβ2 hγ hd hK hn hμ hτ
     hσc hb hc hC hε0 hε hγc hγc1 hβc1) hrd hrd4 hrdc hprem hθ
 
 end DifferentialGeometry.Geometry.Collapse

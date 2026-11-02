@@ -104,7 +104,7 @@ local instance homBilinearModelNormedSpace :
 
 theorem contMDiff_hilbertSchmidtInnerSL :
     ContMDiff IB (IB.prod 𝓘(ℝ, (FU →L[ℝ] FV) →L[ℝ] (FU →L[ℝ] FV) →L[ℝ] ℝ)) n
-      (fun x => (⟨x, ContinuousLinearMap.hilbertSchmidtInnerSL (U := U x) (V := V x)⟩ :
+      (fun x => (⟨x, ContinuousLinearMap.hilbertSchmidtInnerBilinear (U := U x) (V := V x)⟩ :
         TotalSpace ((FU →L[ℝ] FV) →L[ℝ] (FU →L[ℝ] FV) →L[ℝ] ℝ)
           (fun x => (U x →L[ℝ] V x) →L[ℝ] (U x →L[ℝ] V x) →L[ℝ] ℝ))) := by
   classical
@@ -135,7 +135,7 @@ theorem contMDiff_hilbertSchmidtInnerSL :
   have hsum := ContMDiffOn.sum_section (s := Finset.univ) (fun i _ => hbil i)
   have heq (x : B) (hx : x ∈ S) :
       (∑ i, (g x).bilinearComp (ev i x) (ev i x)) =
-        ContinuousLinearMap.hilbertSchmidtInnerSL (U := U x) (V := V x) := by
+        ContinuousLinearMap.hilbertSchmidtInnerBilinear (U := U x) (V := V x) := by
     let t₀ := trivializationAt FU U x₀
     let t := trivializationAt FU U x
     have hdim : Fintype.card (Fin (Module.finrank ℝ (U x₀))) = Module.finrank ℝ (U x) := by
@@ -146,7 +146,7 @@ theorem contMDiff_hilbertSchmidtInnerSL :
       ((heON x hx).linearIndependent.span_eq_top_of_card_eq_finrank' hdim).ge
     ext A C
     simp only [sum_apply, ContinuousLinearMap.bilinearComp_apply,
-      ContinuousLinearMap.hilbertSchmidtInnerSL_apply]
+      ContinuousLinearMap.hilbertSchmidtInnerBilinear_apply]
     rw [ContinuousLinearMap.hilbertSchmidtInner_eq_sum bx]
     apply Finset.sum_congr rfl
     intro i _
@@ -161,15 +161,15 @@ theorem contMDiff_hilbertSchmidtInnerSL :
 
 def homContMDiffRiemannianMetric :
     ContMDiffRiemannianMetric IB n (FU →L[ℝ] FV) (fun x => U x →L[ℝ] V x) where
-  inner x := ContinuousLinearMap.hilbertSchmidtInnerSL
+  inner x := ContinuousLinearMap.hilbertSchmidtInnerBilinear
   symm x A C := by
-    simp only [ContinuousLinearMap.hilbertSchmidtInnerSL_apply]
+    simp only [ContinuousLinearMap.hilbertSchmidtInnerBilinear_apply]
     exact ContinuousLinearMap.hilbertSchmidtInner_comm A C
   pos x A hA := by
-    simp only [ContinuousLinearMap.hilbertSchmidtInnerSL_apply]
+    simp only [ContinuousLinearMap.hilbertSchmidtInnerBilinear_apply]
     exact ContinuousLinearMap.hilbertSchmidtInner_self_pos hA
   isVonNBounded x := by
-    simpa only [homRiemannianMetric_inner, ContinuousLinearMap.hilbertSchmidtInnerSL_apply]
+    simpa only [homRiemannianMetric_inner, ContinuousLinearMap.hilbertSchmidtInnerBilinear_apply]
       using (homRiemannianMetric U V).isVonNBounded x
   contMDiff := contMDiff_hilbertSchmidtInnerSL U V
 
@@ -177,7 +177,7 @@ def homContMDiffRiemannianMetric :
 theorem homContMDiffRiemannianMetric_inner (x : B) (A C : U x →L[ℝ] V x) :
     (homContMDiffRiemannianMetric (IB := IB) (n := n) (FU := FU) (FV := FV) U V).inner x A C =
       ContinuousLinearMap.hilbertSchmidtInner A C :=
-  ContinuousLinearMap.hilbertSchmidtInnerSL_apply A C
+  ContinuousLinearMap.hilbertSchmidtInnerBilinear_apply A C
 
 @[simp]
 theorem homContMDiffRiemannianMetric_toRiemannianMetric :

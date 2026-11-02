@@ -103,10 +103,10 @@ theorem hmodel (H : FiniteVolumeHyperbolicModel.{u}) :
       (interiorChart (𝓡 3) ∞ c).contMDiffOn_invFun
   obtain ⟨r, P', hr, hrU, hP'c, hP'eq⟩ :=
     exists_cutoff hK (interiorChart (𝓡 3) ∞ c).open_target hKU hP
-  have hΘ := thetaS112_contDiff hP'c
+  have hΘ := theta_contDiff hP'c
   choose Cl hCl0 hCl using fun l =>
     DifferentialGeometry.Analysis.exists_iteratedFDeriv_comp_zero_le
-      (K := K) hK hΘ (thetaS112_zero P') l
+      (K := K) hK hΘ (theta_eq_zero_at_identity P') l
   refine ⟨min (r / 2) (1 / 2), 2 * ∑ l ∈ Finset.range (k + 1), Cl l,
     lt_min (by positivity) (by norm_num),
     mul_nonneg (by norm_num) (Finset.sum_nonneg fun l _ => hCl0 l), ?_⟩

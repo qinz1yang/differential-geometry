@@ -13,10 +13,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem SpatialNeck.edist_lower_of_scalar_gt
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {z x : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {z x : M}
     (N : SpatialNeck g eps z)
     (hscalar : (1 + 4323 * eps) * metricScalarAt g z < metricScalarAt g x) :
     ENNReal.ofReal (Real.sqrt (1-eps) / Real.sqrt (metricScalarAt g z)) ≤
@@ -36,7 +36,7 @@ theorem SpatialNeck.edist_lower_of_scalar_gt
   exact (not_lt_of_ge (N.scalar_bounds_on_image_window hwindow).2) hscalar
 
 theorem edist_lower_of_scalar_gt_on_neck_centers
-    {g : SmoothRiemannianMetric I3 M} {eps B : ℝ}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps B : ℝ}
     (Z : Set M) (hneck : ∀ z ∈ Z, Nonempty (SpatialNeck g eps z))
     (hscalar : ∀ z ∈ Z, metricScalarAt g z ≤ B)
     (x : M) (hx : (1 + 4323 * eps) * B < metricScalarAt g x) :
@@ -53,8 +53,8 @@ theorem edist_lower_of_scalar_gt_on_neck_centers
 
 theorem eventually_scaled_ball_disjoint_neck_centers
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
-    [∀ n, IsManifold I3 ∞ (A n)] [∀ n, T2Space (A n)]
-    (g : ∀ n, SmoothRiemannianMetric I3 (A n)) (x : ∀ n, A n)
+    [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
+    (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (x : ∀ n, A n)
     (Z : ∀ n, Set (A n)) {eps B : ℝ} (heps : eps < 1) (hB : 0 < B)
     (hneck : ∀ n z, z ∈ Z n → Nonempty (SpatialNeck (g n) eps z))
     (hscalar : ∀ n z, z ∈ Z n → metricScalarAt (g n) z ≤ B)
@@ -87,8 +87,8 @@ theorem eventually_scaled_ball_disjoint_neck_centers
 
 theorem eventually_scaled_ball_disjoint_spatial_neck_sphere
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
-    [∀ n, IsManifold I3 ∞ (A n)] [∀ n, T2Space (A n)]
-    (g : ∀ n, SmoothRiemannianMetric I3 (A n)) (p x : ∀ n, A n)
+    [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
+    (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (p x : ∀ n, A n)
     {eps B : ℝ} (heps : eps ≤ 1 / 156000) (hB : 0 < B)
     (neck : ∀ n, SpatialNeck (g n) eps (p n))
     (level : ℕ → ℝ) (hlevel : ∀ n, |level n| ≤ 4)
@@ -119,8 +119,8 @@ theorem eventually_scaled_ball_disjoint_spatial_neck_sphere
 
 theorem eventually_scaled_closedBall_subset_of_frontier_necks
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
-    [∀ n, IsManifold I3 ∞ (A n)] [∀ n, T2Space (A n)]
-    (g : ∀ n, SmoothRiemannianMetric I3 (A n)) (x : ∀ n, A n)
+    [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
+    (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (x : ∀ n, A n)
     (U : ∀ n, Set (A n)) (hx : ∀ n, x n ∈ interior (U n))
     {eps B : ℝ} (heps : eps < 1) (hB : 0 < B)
     (hneck : ∀ n z, z ∈ frontier (U n) → Nonempty (SpatialNeck (g n) eps z))
@@ -146,8 +146,8 @@ theorem eventually_scaled_closedBall_subset_of_frontier_necks
 
 theorem eventually_scaled_closedBall_subset_of_spatial_neck_frontier
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
-    [∀ n, IsManifold I3 ∞ (A n)] [∀ n, T2Space (A n)]
-    (g : ∀ n, SmoothRiemannianMetric I3 (A n)) (p x : ∀ n, A n)
+    [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
+    (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (p x : ∀ n, A n)
     {eps B : ℝ} (heps : eps ≤ 1 / 156000) (hB : 0 < B)
     (neck : ∀ n, SpatialNeck (g n) eps (p n))
     (level : ℕ → ℝ) (hlevel : ∀ n, |level n| ≤ 4)

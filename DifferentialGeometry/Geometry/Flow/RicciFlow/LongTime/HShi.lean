@@ -81,7 +81,7 @@ theorem hShi_gen (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : ℕ) (h
   have hck : ∀ (j : ℕ) (y : U), metricPullbackError H (g t) t⁻¹ f j y = metricDerivNorm j (S.base.metric 0) G G y :=
     fun j y => by
       as_aux_lemma =>
-        exact (ckErr_S45_eq_metricDerivNorm H (g t) t⁻¹ (inv_pos.2 ht) f U hF hinj j y).trans
+        exact (metricPullbackError_eq_metricDerivNorm H (g t) t⁻¹ (inv_pos.2 ht) f U hF hinj j y).trans
           (congrArg (fun g₀ => metricDerivNorm j g₀ G G y) hg0.symm)
   have hhalf : ∀ y : U, metricDerivNorm 0 (S.base.metric 0) G G y ≤ 1 / 2 := fun y => by
     as_aux_lemma =>

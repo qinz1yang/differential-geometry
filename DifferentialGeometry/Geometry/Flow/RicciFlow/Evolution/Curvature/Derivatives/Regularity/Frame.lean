@@ -103,7 +103,7 @@ theorem frameTowerSmooth
         funext q
         rfl
       rw [← hargs]
-      exact iterRmLF_eq_nabla (I := I) S p.1 frame hframe1 hu k hp.1 idx
+      exact iteratedRmComp_eq_nablaKRm04Field_of_isLocalFrameOn (I := I) S p.1 frame hframe1 hu k hp.1 idx
     _ = A (fun q =>
           ∑ j : CoordinateIdx (𝕜 := Real) E,
             coeff (idx q) j p.2 • coordinateFrameAt (I := I) x0 j p.2) := by

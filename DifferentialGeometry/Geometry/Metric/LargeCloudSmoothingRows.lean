@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
+import DifferentialGeometry.Geometry.Metric.CloudManifold
 
 set_option autoImplicit false
 
@@ -139,29 +139,29 @@ theorem exists_finite_cover_zeroSet_properly_embedded
     hint hscale hcloud
   simpa only [one_mul] using h
 
-theorem Cfs15StageOutput.clauses {H : Type*} [NormedAddCommGroup H]
+theorem CloudManifold.structure_properties {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : ℝ} {S T : Set H}
-    {r : H → ℝ} {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) :
-    O.Z ⊆ cfs15Tube ε r O.I ∧
-      IsProperMap (fun z : O.Z => (⟨z.1, z.2.1⟩ : cfs15Tube ε r O.I)) ∧
+    {r : H → ℝ} {P : H → Submodule ℝ H} (O : CloudManifold k K ε cw S T r P) :
+    O.zeroSet ⊆ cloudTube ε r O.I ∧
+      IsProperMap (fun z : O.zeroSet => (⟨z.1, z.2.1⟩ : cloudTube ε r O.I)) ∧
       (let _ := O.cs
-       IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ O.Z ∧
-        _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : O.Z → H)) ∧
+       IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ O.zeroSet ∧
+        _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : O.zeroSet → H)) ∧
       ∀ x : S,
         ContDiffOn ℝ ∞ (O.g x) (ball 0 (4 * ε⁻¹ * r x)) ∧
         (∀ t ∈ ball (0 : P x) (4 * ε⁻¹ * r x), ‖O.g x t‖ ≤ r x / 4 ∧
-          (x : H) + orthogonalCoordinateSum (P x) (t, O.g x t) ∈ O.Z) ∧
+          (x : H) + orthogonalCoordinateSum (P x) (t, O.g x t) ∈ O.zeroSet) ∧
         (∀ t ∈ ball (0 : P x) (4 * ε⁻¹ * r x), ∀ n ∈ closedBall (0 : (P x)ᗮ) (r x),
-          cfs15Section ε r P O.hI ((x : H) + orthogonalCoordinateSum (P x) (t, n)) = 0 ↔
+          cloudSpectralSection ε r P O.hI ((x : H) + orthogonalCoordinateSum (P x) (t, n)) = 0 ↔
             n = O.g x t) ∧
-        O.Z ∩ ball (x : H) (3 * ε⁻¹ * r x) =
+        O.zeroSet ∩ ball (x : H) (3 * ε⁻¹ * r x) =
           {z : H | ∃ t ∈ ball (0 : P x) (4 * ε⁻¹ * r x),
             z = (x : H) + orthogonalCoordinateSum (P x) (t, O.g x t)} ∩
             ball (x : H) (3 * ε⁻¹ * r x) ∧
         ∀ j ≤ K + 1, ∀ t ∈ ball (0 : P x) (4 * ε⁻¹ * r x),
           ‖iteratedFDeriv ℝ j (O.g x) t‖ ≤ (ε / 3) * r x * ((r x)⁻¹) ^ j :=
   ⟨fun _ hz => hz.1, O.proper, ⟨O.isManifold, O.embedding⟩, fun x =>
-    ⟨O.graph_smooth x, O.graph_mem x, fun _ ht _ hn => Cfs15StageOutput.graph_unique_iff ht hn,
+    ⟨O.graph_smooth x, O.graph_mem x, fun _ ht _ hn => CloudManifold.graph_unique_iff ht hn,
       O.graph_eq x, fun j hj t ht => O.graph_jets x t ht j hj⟩⟩
 
 end DifferentialGeometry.MetricGeometry

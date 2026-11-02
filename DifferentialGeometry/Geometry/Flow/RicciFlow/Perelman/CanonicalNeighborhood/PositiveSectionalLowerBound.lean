@@ -20,46 +20,46 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (three_bivector_quad
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem secLower_iff_le_leastCurvatureOperatorEigenvalueAt
-    (g : SmoothRiemannianMetric I3 M)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hdim : Module.finrank ℝ ThreeSpace = 3) (c : ℝ) (U : Set M) :
     SecLower g c U ↔ ∀ x ∈ U, c ≤
-      leastCurvatureOperatorEigenvalueAt (I := I3) g x
-        (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g x) := by
+      leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel) g x
+        (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) := by
   constructor
   · intro h x hx
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I3) g x hdim
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) g x hdim
     obtain ⟨cvec, hid, hop⟩ :=
       exists_leastCurvatureOperatorEigenvalueAt_rayleigh_minimizer
-        (I := I3) g x basis horth
-        (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g x)
+        (I := ThreeSpaceModel) g x basis horth
+        (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x)
     obtain ⟨a, b, hgram, hval⟩ :=
-      three_bivector_quadratic_realized (I := I3) g x hdim
-        (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g x) cvec
+      three_bivector_quadratic_realized (I := ThreeSpaceModel) g x hdim
+        (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) cvec
         (fun i => basis (bivectorIndex3 i).1) (fun i => basis (bivectorIndex3 i).2)
     rw [hid] at hgram
     have hsec : c * (g.inner x a a * g.inner x b b - (g.inner x a b) ^ 2) ≤
-        metricRm04StandardAt (I := I3) (M := M) g x a b b a := h x hx a b
-    have hval' : metricRm04StandardAt (I := I3) (M := M) g x a b b a =
-        algebraicCurvatureOperatorQuadraticEval (I := I3) (M := M)
-          (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g x) cvec
+        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x a b b a := h x hx a b
+    have hval' : metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x a b b a =
+        algebraicCurvatureOperatorQuadraticEval (I := ThreeSpaceModel) (M := M)
+          (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) cvec
           (fun i => basis (bivectorIndex3 i).1) (fun i => basis (bivectorIndex3 i).2) := by
       simpa only [metricRm04StandardAt, metricAlgebraicCurvatureTensorAt_coe] using hval
     rw [hval', hop, hgram, mul_one] at hsec
     exact hsec
   · intro h x hx v w
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I3) g x hdim
-    have hray := leastCurvatureOperatorEigenvalueAt_mul_identity_le (I := I3) g x basis
-      horth (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g x)
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) g x hdim
+    have hray := leastCurvatureOperatorEigenvalueAt_mul_identity_le (I := ThreeSpaceModel) g x basis
+      horth (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x)
       (fun _ : Fin 1 => (1 : ℝ)) (fun _ => v) (fun _ => w)
-    have hnn := algebraicCurvatureIdentityQuadraticEval_nonneg (I := I3) g x
+    have hnn := algebraicCurvatureIdentityQuadraticEval_nonneg (I := ThreeSpaceModel) g x
       (fun _ : Fin 1 => (1 : ℝ)) (fun _ => v) (fun _ => w) basis horth
     have hle := (mul_le_mul_of_nonneg_right (h x hx) hnn).trans hray
     have hmain : c * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2) ≤
-        metricRm04StandardAt (I := I3) (M := M) g x v w w v := by
+        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x v w w v := by
       simpa only [algebraicCurvatureIdentityQuadraticEval,
       algebraicCurvatureOperatorQuadraticEval, Fin.sum_univ_one, one_mul,
       metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt, metricRm04StandardAt_apply,
@@ -68,129 +68,129 @@ theorem secLower_iff_le_leastCurvatureOperatorEigenvalueAt
 
 omit [SigmaCompactSpace M] in
 theorem secLower_iff_curvatureOperatorLowerBoundAt
-    (g : SmoothRiemannianMetric I3 M)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hdim : Module.finrank ℝ ThreeSpace = 3) (c : ℝ) (U : Set M) :
-    SecLower g c U ↔ ∀ x ∈ U, curvatureOperatorLowerBoundAt (I := I3) g x
-      (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g x) (-c) := by
+    SecLower g c U ↔ ∀ x ∈ U, curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) g x
+      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) (-c) := by
   rw [secLower_iff_le_leastCurvatureOperatorEigenvalueAt g hdim c U]
   constructor
   · intro h x hx
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I3) g x hdim
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) g x hdim
     refine (curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
-      (I := I3) g x basis horth
-      (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g x) (-c)).mpr ?_
+      (I := ThreeSpaceModel) g x basis horth
+      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) (-c)).mpr ?_
     linarith [h x hx]
   · intro h x hx
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I3) g x hdim
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) g x hdim
     have hle := (curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
-      (I := I3) g x basis horth
-      (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g x) (-c)).mp
+      (I := ThreeSpaceModel) g x basis horth
+      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) (-c)).mp
       (h x hx)
     linarith [hle]
 
 omit [SigmaCompactSpace M] in
 theorem secLower_scaleMetric_iff {a c : ℝ} (ha : 0 < a)
-    (g : SmoothRiemannianMetric I3 M) (U : Set M) :
-    SecLower (scaleMetric (I := I3) a ha g) c U ↔ SecLower g (c * a) U := by
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (U : Set M) :
+    SecLower (scaleMetric (I := ThreeSpaceModel) a ha g) c U ↔ SecLower g (c * a) U := by
   constructor
   · intro h x hx v w
     have hh : c * (a * g.inner x v v * (a * g.inner x w w) - (a * g.inner x v w) ^ 2) ≤
-        metricRm04StandardAt (I := I3) (M := M) (scaleMetric (I := I3) a ha g)
+        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) (scaleMetric (I := ThreeSpaceModel) a ha g)
           x v w w v := h x hx v w
-    rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := I3) a ha g x v w w v] at hh
+    rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := ThreeSpaceModel) a ha g x v w w v] at hh
     have hmul : a * (c * a * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2)) ≤
-        a * metricRm04StandardAt (I := I3) (M := M) g x v w w v := by
+        a * metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x v w w v := by
       nlinarith [hh]
     have hgoal : c * a * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2) ≤
-        metricRm04StandardAt (I := I3) (M := M) g x v w w v :=
+        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x v w w v :=
       le_of_mul_le_mul_left hmul ha
     exact hgoal
   · intro h x hx v w
     have hh : c * a * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2) ≤
-        metricRm04StandardAt (I := I3) (M := M) g x v w w v := h x hx v w
+        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x v w w v := h x hx v w
     have hmul := mul_le_mul_of_nonneg_right hh ha.le
     have hgoal : c * (a * g.inner x v v * (a * g.inner x w w) - (a * g.inner x v w) ^ 2) ≤
-        metricRm04StandardAt (I := I3) (M := M) (scaleMetric (I := I3) a ha g)
+        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) (scaleMetric (I := ThreeSpaceModel) a ha g)
           x v w w v := by
-      rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := I3) a ha g x v w w v]
+      rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := ThreeSpaceModel) a ha g x v w w v]
       nlinarith [hmul]
     exact hgoal
 
 omit [SigmaCompactSpace M] in
 theorem secLower_of_scaleInvariant_lower_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     {x : M} {t c C : ℝ} {U : Set M} (hQ : 0 < S.scalar t x) (hc : C⁻¹ ≤ c)
-    (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := I3)
-      (scaleMetric (I := I3) (S.scalar t x) hQ (S.base.metric t)) y
-      (metricAlgebraicCurvatureTensorAt (I := I3) (M := M)
-        (scaleMetric (I := I3) (S.scalar t x) hQ (S.base.metric t)) y)) :
+    (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel)
+      (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) y
+      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M)
+        (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) y)) :
     SecLower (S.base.metric t) (C⁻¹ * S.scalar t x) U := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hscaled : SecLower
-      (scaleMetric (I := I3) (S.scalar t x) hQ (S.base.metric t)) c U :=
+      (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) c U :=
     (secLower_iff_le_leastCurvatureOperatorEigenvalueAt
-      (scaleMetric (I := I3) (S.scalar t x) hQ (S.base.metric t)) hdim c U).mpr h
+      (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) hdim c U).mpr h
   have hunscaled : SecLower (S.base.metric t) (c * S.scalar t x) U :=
     (secLower_scaleMetric_iff hQ (S.base.metric t) U).mp hscaled
   exact hunscaled.mono (mul_le_mul_of_nonneg_right hc hQ.le)
 
 omit [SigmaCompactSpace M] in
 theorem canonicalAlternative_positive_of_scaleInvariant_lower_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     {eps C : ℝ} {x : M} {t : ℝ} {U : Set M}
     (hwhole : U = connectedComponent x) (data : PositiveComponent U)
     {c : ℝ} (hQ : 0 < S.scalar t x) (hc : C⁻¹ ≤ c)
-    (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := I3)
-      (scaleMetric (I := I3) (S.scalar t x) hQ (S.base.metric t)) y
-      (metricAlgebraicCurvatureTensorAt (I := I3) (M := M)
-        (scaleMetric (I := I3) (S.scalar t x) hQ (S.base.metric t)) y)) :
+    (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel)
+      (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) y
+      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M)
+        (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) y)) :
     Nonempty (CanonicalAlternative S eps C x t U) :=
   ⟨CanonicalAlternative.positive hwhole data
     (secLower_of_scaleInvariant_lower_bound S hQ hc h)⟩
 
 omit [SigmaCompactSpace M] in
 theorem secLower_of_ricci_lower_bound_of_scalar_upper
-    (g : SmoothRiemannianMetric I3 M) (hdim : Module.finrank ℝ ThreeSpace = 3)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (hdim : Module.finrank ℝ ThreeSpace = 3)
     {rho S₀ : ℝ} {U : Set M}
-    (hric : ∀ y ∈ U, ∀ v : TangentSpace I3 y,
-      rho * g.inner y v v ≤ ricciTensor (I := I3) g y v v)
-    (hscal : ∀ y ∈ U, metricScalarAt (I := I3) (M := M) g y ≤ S₀) :
+    (hric : ∀ y ∈ U, ∀ v : TangentSpace ThreeSpaceModel y,
+      rho * g.inner y v v ≤ ricciTensor (I := ThreeSpaceModel) g y v v)
+    (hscal : ∀ y ∈ U, metricScalarAt (I := ThreeSpaceModel) (M := M) g y ≤ S₀) :
     SecLower g (2 * rho - S₀ / 2) U := by
   intro y hy v w
-  have hR : metricScalarAt (I := I3) (M := M) g y ≤ S₀ := hscal y hy
-  have hA : 0 ≤ g.inner y v v := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := I3) g y v
-  have hB : 0 ≤ g.inner y w w := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := I3) g y w
+  have hR : metricScalarAt (I := ThreeSpaceModel) (M := M) g y ≤ S₀ := hscal y hy
+  have hA : 0 ≤ g.inner y v v := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := ThreeSpaceModel) g y v
+  have hB : 0 ≤ g.inner y w w := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := ThreeSpaceModel) g y w
   have hgram : 0 ≤ g.inner y v v * g.inner y w w - g.inner y v w ^ 2 :=
     sub_nonneg.mpr
       (DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-        (I := I3) g y v w)
-  have hb : 0 ≤ ricciTensor (I := I3) g y w w - rho * g.inner y w w :=
+        (I := ThreeSpaceModel) g y v w)
+  have hb : 0 ≤ ricciTensor (I := ThreeSpaceModel) g y w w - rho * g.inner y w w :=
     sub_nonneg.mpr (hric y hy w)
-  have hquad : ∀ t : ℝ, 0 ≤ (ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-      + 2 * t * (ricciTensor (I := I3) g y v w - rho * g.inner y v w)
-      + t ^ 2 * (ricciTensor (I := I3) g y w w - rho * g.inner y w w) := by
+  have hquad : ∀ t : ℝ, 0 ≤ (ricciTensor (I := ThreeSpaceModel) g y v v - rho * g.inner y v v)
+      + 2 * t * (ricciTensor (I := ThreeSpaceModel) g y v w - rho * g.inner y v w)
+      + t ^ 2 * (ricciTensor (I := ThreeSpaceModel) g y w w - rho * g.inner y w w) := by
     intro t
-    have hexp : ricciTensor (I := I3) g y (v + t • w) (v + t • w)
+    have hexp : ricciTensor (I := ThreeSpaceModel) g y (v + t • w) (v + t • w)
         - rho * g.inner y (v + t • w) (v + t • w)
-        = (ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-          + 2 * t * (ricciTensor (I := I3) g y v w - rho * g.inner y v w)
-          + t ^ 2 * (ricciTensor (I := I3) g y w w - rho * g.inner y w w) := by
+        = (ricciTensor (I := ThreeSpaceModel) g y v v - rho * g.inner y v v)
+          + 2 * t * (ricciTensor (I := ThreeSpaceModel) g y v w - rho * g.inner y v w)
+          + t ^ 2 * (ricciTensor (I := ThreeSpaceModel) g y w w - rho * g.inner y w w) := by
       simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul, g.symm y w v,
-        ricciTensor_symm (I := I3) g y w v]
+        ricciTensor_symm (I := ThreeSpaceModel) g y w v]
       ring
     rw [← hexp]
     exact sub_nonneg.mpr (hric y hy (v + t • w))
-  have hspart : 0 ≤ (ricciTensor (I := I3) g y v v - rho * g.inner y v v) * g.inner y w w
-      + (ricciTensor (I := I3) g y w w - rho * g.inner y w w) * g.inner y v v
-      - 2 * (ricciTensor (I := I3) g y v w - rho * g.inner y v w) * g.inner y v w :=
+  have hspart : 0 ≤ (ricciTensor (I := ThreeSpaceModel) g y v v - rho * g.inner y v v) * g.inner y w w
+      + (ricciTensor (I := ThreeSpaceModel) g y w w - rho * g.inner y w w) * g.inner y v v
+      - 2 * (ricciTensor (I := ThreeSpaceModel) g y v w - rho * g.inner y v w) * g.inner y v w :=
     DifferentialGeometry.Analysis.Matrix.trace_mul_nonneg_of_posSemidef hb hA hB hgram hquad
-  have hRm := metricRm04StdAt_eq_ricci3 (I := I3) (M := M) g y hdim v w w v
-  have hRic (a b : TangentSpace I3 y) : metricRicciAt (I := I3) (M := M) g y (vec2 a b)
-      = ricciTensor (I := I3) g y a b := metricRicciAt_apply_eq_ricciTensor (I := I3) g y a b
+  have hRm := metricRm04StdAt_eq_ricci3 (I := ThreeSpaceModel) (M := M) g y hdim v w w v
+  have hRic (a b : TangentSpace ThreeSpaceModel y) : metricRicciAt (I := ThreeSpaceModel) (M := M) g y (vec2 a b)
+      = ricciTensor (I := ThreeSpaceModel) g y a b := metricRicciAt_apply_eq_ricciTensor (I := ThreeSpaceModel) g y a b
   simp only [hRic] at hRm
-  rw [g.symm y w v, ricciTensor_symm (I := I3) g y w v] at hRm
+  rw [g.symm y w v, ricciTensor_symm (I := ThreeSpaceModel) g y w v] at hRm
   change (2 * rho - S₀ / 2) * (g.inner y v v * g.inner y w w - g.inner y v w ^ 2) ≤
-    metricRm04StandardAt (I := I3) (M := M) g y v w w v
+    metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g y v w w v
   rw [hRm]
   nlinarith only [hspart, mul_nonneg (sub_nonneg.mpr hR) hgram]
 
@@ -205,41 +205,41 @@ open scoped _root_.Manifold ContDiff
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem scalar_nonneg_of_secLower_zero
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     {t : ℝ} {U : Set M} (hsec : SecLower (S.base.metric t) 0 U)
     {x : M} (hx : x ∈ U) :
     0 ≤ S.scalar t x := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hnonnegative : curvatureOperatorLowerBoundAt (I := I3) (S.base.metric t) x
+  have hnonnegative : curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) (S.base.metric t) x
       ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I3) (S.base.metric t) x⟩ 0 := by
+        (I := ThreeSpaceModel) (S.base.metric t) x⟩ 0 := by
     simpa only [neg_zero, metricAlgebraicCurvatureTensorAt, SolutionFamily.rm04,
       metricRm04_apply] using
       (secLower_iff_curvatureOperatorLowerBoundAt (S.base.metric t) hdim 0 U).mp hsec x hx
   have hroot := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
-    (I := I3) S hdim t x hnonnegative
+    (I := ThreeSpaceModel) S hdim t x hnonnegative
   have hproduct : 0 ≤ Real.sqrt 3 * S.scalar t x := (Real.sqrt_nonneg _).trans hroot
   exact nonneg_of_mul_nonneg_right hproduct (Real.sqrt_pos.mpr (by norm_num))
 
 omit [SigmaCompactSpace M] in
 theorem rmNormSq_le_of_secLower_zero_of_scalar_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     {t B : ℝ} {U : Set M} (hsec : SecLower (S.base.metric t) 0 U)
     {x : M} (hx : x ∈ U) (hscalar : S.scalar t x ≤ B) :
-    FlowMetricBall.rmNormSq (I := I3) S t x ≤ 3 * B ^ 2 := by
+    FlowMetricBall.rmNormSq (I := ThreeSpaceModel) S t x ≤ 3 * B ^ 2 := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hnonnegative : curvatureOperatorLowerBoundAt (I := I3) (S.base.metric t) x
+  have hnonnegative : curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) (S.base.metric t) x
       ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I3) (S.base.metric t) x⟩ 0 := by
+        (I := ThreeSpaceModel) (S.base.metric t) x⟩ 0 := by
     simpa only [neg_zero, metricAlgebraicCurvatureTensorAt, SolutionFamily.rm04,
       metricRm04_apply] using
       (secLower_iff_curvatureOperatorLowerBoundAt (S.base.metric t) hdim 0 U).mp hsec x hx
   have hroot := (sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
-    (I := I3) S hdim t x hnonnegative).trans
+    (I := ThreeSpaceModel) S hdim t x hnonnegative).trans
     (mul_le_mul_of_nonneg_left hscalar (Real.sqrt_nonneg 3))
   calc
     _ ≤ (Real.sqrt 3 * B) ^ 2 := (Real.sqrt_le_iff.mp hroot).2
@@ -262,10 +262,10 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
 
 theorem exists_pos_secLower_of_compact_positive_sectional
-    (g : SmoothRiemannianMetric I3 M) (hsec : HasPositiveSectionalCurvature g) :
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (hsec : HasPositiveSectionalCurvature g) :
     ∃ c : ℝ, 0 < c ∧ SecLower g c univ := by
   obtain ⟨c, hc, hbound⟩ := hsec.exists_uniform_sectional_quotient_bound
   refine ⟨c, hc, ?_⟩

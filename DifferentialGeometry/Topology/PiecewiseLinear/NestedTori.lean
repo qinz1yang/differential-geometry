@@ -10,7 +10,7 @@ import DifferentialGeometry.Topology.FundamentalGroup.Circle
 import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.Moise308NestedShell
+import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellInclusionHomotopyEquiv
 import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShell
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ToroidalShell
 

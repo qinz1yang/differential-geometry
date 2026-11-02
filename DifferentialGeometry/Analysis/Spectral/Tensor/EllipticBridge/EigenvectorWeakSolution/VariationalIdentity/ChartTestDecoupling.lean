@@ -412,7 +412,7 @@ noncomputable def crossRightTestValueCoeff
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) m y *
         (euclidPartial (E := E) m
             (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-          lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ m Q y)
+          lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q y)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma crossRightTestValueCoeff_def
@@ -424,7 +424,7 @@ lemma crossRightTestValueCoeff_def
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) m y *
           (euclidPartial (E := E) m
               (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-            lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ m Q y) := rfl
+            lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q y) := rfl
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -460,9 +460,9 @@ theorem crossRightTestValueCoeff_contDiffOn
     euclidPartial_contDiffOn_target (I := I) (M := M) α m
       (gramInvEntry_contDiffOn (I := I) (M := M) g r s α Q P₀)
   have hLO : ContDiffOn ℝ ∞
-      (lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ m Q)
+      (lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    lowerOrderRotationLOCoeff_contDiffOn (I := I) (M := M) g r s α P₀ m Q
+    lowerOrderRotationCoeff_contDiffOn (I := I) (M := M) g r s α P₀ m Q
   exact hgrad.mul (hGinvPartial.add hLO)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -509,7 +509,7 @@ theorem tensorComponentEuclid_covDerivAlongGrad_rotatedTestSection_eqOn
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) m y *
             (euclidPartial (E := E) m
                 (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-              lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ m Q y) *
+              lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ m Q y) *
           chartPushedRaw I α χ y +
         gradChartCoeffEuclid (I := I) (M := M) g α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) m y *

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsEZ
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
 import DifferentialGeometry.Geometry.Fibration.StageChainBasesApplications
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainRowsEZ
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
 
 set_option autoImplicit false
 
@@ -21,22 +21,22 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
-namespace ClosedBases74
+namespace ClosedStageBases
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-  {S : ClosedChainEZRowsSource K R M δ εr Λz}
+  {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
 
-end ClosedBases74
+end ClosedStageBases
 
 theorem register_yields_bases (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
@@ -49,14 +49,14 @@ theorem register_yields_bases (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
-          ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ B : ClosedBases74 S, B = S.bases74 ∧
+          ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
+            ∃ B : ClosedStageBases S, B = S.bases74 ∧
               (∀ j p, S.toE.toRowsSource.stageMap j p =
                 S.chain.toChain.laterTransport j (S.chain.toChain.stageMap j p)) ∧
               ∀ j, MapsTo (S.toE.toRowsSource.stageMap j)
-                (gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets j)
+                (gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas j)
                 (S.chain.toChain.finalBase j) := by
-  obtain ⟨T, hTU, hv, hNb, hcw, hR⟩ := exists_closedChainEZRowsSource K hK A hA Wseq gseq hf hg
+  obtain ⟨T, hTU, hv, hNb, hcw, hR⟩ := exists_closedFamily_with_oriented_chain K hK A hA Wseq gseq hf hg
   refine ⟨T, hTU, hv, hNb, hcw, fun R => ?_⟩
   obtain ⟨εr, δ, Λz, ht⟩ := hR R
   refine ⟨εr, δ, Λz, fun m hm => ?_⟩

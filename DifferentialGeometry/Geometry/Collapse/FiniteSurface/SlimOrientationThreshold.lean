@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorProducer
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorph
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
@@ -118,7 +118,7 @@ theorem slimChart_oriented_zeroFibre_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (h
   exact ⟨P, oN, hoN, hsrc, hdist, hchart, Q, L, hL, hO,
     slimSurfaceFactor_zeroFibre_diffeomorph hK hΔ P Q⟩
 
-theorem slimChart_oriented_packet_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
+theorem slimChart_oriented_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) {ε : ℝ} (hε : 0 < ε) (R : ℝ) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, 0 < β → β < β₀ →

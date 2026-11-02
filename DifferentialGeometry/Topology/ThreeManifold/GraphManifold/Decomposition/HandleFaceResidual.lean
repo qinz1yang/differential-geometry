@@ -163,7 +163,7 @@ end Labelled
 
 section Adapted
 
-variable {Pr : Prepared W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
+variable {Pr : Prepared W E} {safe : SafeNeighbourhoods Pr.rows}
   {V : VertexLayer W} {circ' : CircleRegion W} {S : SeamLayer W V circ'}
   {O : PortLayer W E V} {F : FaceLayer W E V S O}
   {N : Pr.rows.SharedFace → TopologicalSpace.Opens W.Carrier}

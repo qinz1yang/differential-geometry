@@ -83,7 +83,7 @@ theorem hcloseF_plus_dec {η₁ : ℝ}
       (R : ℕ → ℝ) → (_ : ∀ n, (σ n : ℝ) = t n) → (_ : ∀ n, HEq (y n) (yG n)) →
       (_ : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (_ : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
+      (_ : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) →
       (_ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -273,10 +273,10 @@ theorem hcloseF_plus_dec {η₁ : ℝ}
     exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _)
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
-  have hUVG := ObservedHistory.hUVG_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2'
+  have hUVG := ObservedHistory.global_canonical_scalar_control_of_selection_with_variable_threshold (Ctime' := Ctime') (Cg := Cg) hC2'
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR hclosG
-  have hUVGF := ObservedHistory.hUVGF_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2' hfin
+  have hUVGF := ObservedHistory.terminal_slab_canonical_control_of_selection_with_variable_threshold (Ctime' := Ctime') (Cg := Cg) hC2' hfin
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF hclosGF
   have hbcad := ObservedHistory.boundedCurvatureAtDistance_of_sliceData_lastSlab hεcone hκ hphi
     (by linarith only [hCg])
@@ -357,7 +357,7 @@ theorem hcloseF_plus_dec {η₁ : ℝ}
       (qcan n) (Fin.last ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) :=
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => hslab' n i (Fin.castSucc_lt_last i))
-  have hHI' := fun n => (K n).hHI_prefixAt (Fin.last (K n).eventCount) (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (Fin.last (K n).eventCount) (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n)
     (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount),
@@ -366,7 +366,7 @@ theorem hcloseF_plus_dec {η₁ : ℝ}
         1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi
   obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq d.volume_ge
-  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841 d
+  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_noncollapsedCanonicalHypotheses d
   have hC20 : 0 ≤ C2' := hC2'
   have hnc := hnc_window hfin hG htl σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop :=
@@ -385,7 +385,7 @@ theorem hcloseF_plus_dec {η₁ : ℝ}
   have hGi : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n => by
     rw [hG n]
-    exact (K n).final_initial ((htl n).trans (htK n))
+    exact (K n).horizon_slab_initial_metric ((htl n).trans (htK n))
   have hanchor0 := RetainedCoreHistory.hanchor0_lateW
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount)) (G := G)
     (s := fun n => (K n).horizon) (y := yG) (ρ := ρnc) hεcone d.kappa_pos hphi
@@ -399,17 +399,17 @@ theorem hcloseF_plus_dec {η₁ : ℝ}
   have hctrl' := hctrl r₀ hr₀ le_rfl
   obtain ⟨hwit, hderivK⟩ := hwit_hderiv_of_selection_Cg (fun n => (K n).toHistory) Tn aSeed σ
     haT hsT has pT seedTrace y R L hRpos hL hgood hwin hdist
-  exact false_of_selection_finalSlab_lateHI_prefix_dec hη hε hεW hεX hεN hC1 hC2 hCt
+  exact false_of_selection_terminal_slab_late_hamilton_ivey_prefix_decoupled hη hε hεW hεX hεN hC1 hC2 hCt
     hphi htl htK hG
     (records := fun n => (K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
     hpar hscale hbirthA' hθcap hpinch hslab hderG hqR' hnot' hT₀' hRt hanchor0
-    (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ d.kappa_pos (hseed_of_pre841 d hr₀
+    (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ d.kappa_pos (eventually_riemannianBall_volume_ge_of_parabolic_rm_control d hr₀
       hctrl')
     d.kappa_pos ρnc hradii hkappa hPhi hpinchK (Cs := Cg) (Cq := Cg) (qs := fun n => Cg * R n)
     (qd := fun n => Cg * R n) (fun _ => le_rfl) (fun _ => le_rfl) hwit hderivK hbcad hsel
 
-theorem hrerunF8 {η₁ : ℝ}
+theorem false_of_eightfoldGap {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -496,7 +496,7 @@ theorem hrerunF8 {η₁ : ℝ}
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) →
         (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) ∧
-          Nonempty (DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) ∧
+          Nonempty (DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),

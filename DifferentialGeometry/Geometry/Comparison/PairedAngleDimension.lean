@@ -28,7 +28,7 @@ theorem PairedAngleComparison.card_le_dimH
     have h := (le_div_iff₀ (show 0 < 200 * (Fintype.card ι : ℝ) by positivity)).mp hβm
     nlinarith
   obtain ⟨V, _, _, hV, _, _, _, _, _, _, hd⟩ :=
-    exists_open_distanceCoordinates_of_pointwise_packet hcurves hp hcomp hΩ hanchors
+    exists_open_distanceCoordinates_of_pointwise_pairedAngleComparison hcurves hp hcomp hΩ hanchors
       (show 0 < 2 * β by positivity) hquality hcomplete
   exact hd.trans (dimH_mono hV)
 

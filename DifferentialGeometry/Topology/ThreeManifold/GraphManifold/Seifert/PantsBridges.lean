@@ -68,30 +68,30 @@ def holeInvIm (X Y : ℝ) : ℝ := Y / (4 * (X ^ 2 + Y ^ 2))
 
 def wallTwo (x y : ℝ) : ℝ := x ^ 2 + y ^ 2 - x / 2
 
-def bridgeP0 (x y : ℝ) : ℝ :=
+def bridgeZeroRadialFactor (x y : ℝ) : ℝ :=
   8 * (x ^ 2 + 2 * y ^ 2) / ((1 + 4 * y ^ 2) * (4 * (x ^ 2 + y ^ 2) ^ 2 + y ^ 2))
 
-def bridgeQ0 (x y : ℝ) : ℝ :=
-  bridgeP0 x y * (3 / 2 + bridgeRho y - bridgeSigma (heightOne x y)) *
+def bridgeZeroImagSq (x y : ℝ) : ℝ :=
+  bridgeZeroRadialFactor x y * (3 / 2 + bridgeRho y - bridgeSigma (heightOne x y)) *
     ((bridgeRho y + bridgeSigma (heightOne x y)) ^ 2 - 9 / 4) / 9
 
 def bridgeRe0 (x y : ℝ) : ℝ :=
   (bridgeRho y ^ 2 - bridgeSigma (heightOne x y) ^ 2 + 9 / 4) / 3
 
-def bridgeIm0 (x y : ℝ) : ℝ := x * Real.sqrt (bridgeQ0 x y)
+def bridgeIm0 (x y : ℝ) : ℝ := x * Real.sqrt (bridgeZeroImagSq x y)
 
-def bridgeP2 (x y : ℝ) : ℝ :=
+def bridgeTwoRadialFactor (x y : ℝ) : ℝ :=
   8 * (4 * ((1 / 2 - x) ^ 2 + y ^ 2) * (x ^ 2 + y ^ 2) + y ^ 2) /
     ((4 * ((1 / 2 - x) ^ 2 + y ^ 2) ^ 2 + y ^ 2) * (4 * (x ^ 2 + y ^ 2) ^ 2 + y ^ 2))
 
-def bridgeQ2 (x y : ℝ) : ℝ :=
-  bridgeP2 x y * (bridgeSigma (heightOne (1 / 2 - x) y) + bridgeSigma (heightOne x y) + 3) *
+def bridgeTwoImagSq (x y : ℝ) : ℝ :=
+  bridgeTwoRadialFactor x y * (bridgeSigma (heightOne (1 / 2 - x) y) + bridgeSigma (heightOne x y) + 3) *
     (9 - (bridgeSigma (heightOne (1 / 2 - x) y) - bridgeSigma (heightOne x y)) ^ 2) / 36
 
 def bridgeRe2 (x y : ℝ) : ℝ :=
   (bridgeSigma (heightOne (1 / 2 - x) y) ^ 2 - bridgeSigma (heightOne x y) ^ 2) / 6
 
-def bridgeIm2 (x y : ℝ) : ℝ := wallTwo x y * Real.sqrt (bridgeQ2 x y)
+def bridgeIm2 (x y : ℝ) : ℝ := wallTwo x y * Real.sqrt (bridgeTwoImagSq x y)
 
 def bridgeZero (z : ℂ) : ℂ := ⟨bridgeRe0 z.re z.im, bridgeIm0 z.re z.im⟩
 
@@ -169,57 +169,57 @@ theorem holeInv_holeX {x y : ℝ} (hy : 0 < y) :
   · field_simp
 
 theorem bridge_identity_zero {x y : ℝ} (hy : 0 < y) :
-    3 / 2 - bridgeRho y + bridgeSigma (heightOne x y) = x ^ 2 * bridgeP0 x y := by
+    3 / 2 - bridgeRho y + bridgeSigma (heightOne x y) = x ^ 2 * bridgeZeroRadialFactor x y := by
   have hs : 0 < x ^ 2 + y ^ 2 := by positivity
-  unfold bridgeRho bridgeSigma heightOne bridgeP0
+  unfold bridgeRho bridgeSigma heightOne bridgeZeroRadialFactor
   field_simp
   ring
 
 theorem bridge_identity_two {x y : ℝ} (hy : 0 < y) :
     bridgeSigma (heightOne (1 / 2 - x) y) + bridgeSigma (heightOne x y) - 3 =
-      wallTwo x y ^ 2 * bridgeP2 x y := by
+      wallTwo x y ^ 2 * bridgeTwoRadialFactor x y := by
   have hs : 0 < x ^ 2 + y ^ 2 := by positivity
   have hs' : 0 < (1 / 2 - x) ^ 2 + y ^ 2 := by positivity
-  unfold bridgeSigma heightOne bridgeP2 wallTwo
+  unfold bridgeSigma heightOne bridgeTwoRadialFactor wallTwo
   field_simp
   ring
 
-theorem bridgeP0_pos {x y : ℝ} (hy : 0 < y) : 0 < bridgeP0 x y := by
-  unfold bridgeP0
+theorem bridgeZeroRadialFactor_pos {x y : ℝ} (hy : 0 < y) : 0 < bridgeZeroRadialFactor x y := by
+  unfold bridgeZeroRadialFactor
   positivity
 
-theorem bridgeQ0_pos {x y : ℝ} (hy : 0 < y) : 0 < bridgeQ0 x y := by
-  unfold bridgeQ0
+theorem bridgeZeroImagSq_pos {x y : ℝ} (hy : 0 < y) : 0 < bridgeZeroImagSq x y := by
+  unfold bridgeZeroImagSq
   have h1 := two_le_bridgeRho y
   have h2 := bridgeSigma_le (heightOne x y)
   have h3 := half_lt_bridgeSigma (heightOne x y)
   have h4 : 0 < 3 / 2 + bridgeRho y - bridgeSigma (heightOne x y) := by linarith
   have h5 : 0 < (bridgeRho y + bridgeSigma (heightOne x y)) ^ 2 - 9 / 4 := by nlinarith
-  have := bridgeP0_pos (x := x) hy
+  have := bridgeZeroRadialFactor_pos (x := x) hy
   positivity
 
-theorem bridgeP2_pos {x y : ℝ} (hy : 0 < y) : 0 < bridgeP2 x y := by
-  unfold bridgeP2
+theorem bridgeTwoRadialFactor_pos {x y : ℝ} (hy : 0 < y) : 0 < bridgeTwoRadialFactor x y := by
+  unfold bridgeTwoRadialFactor
   positivity
 
-theorem bridgeQ2_pos {x y : ℝ} (hy : 0 < y) : 0 < bridgeQ2 x y := by
-  unfold bridgeQ2
+theorem bridgeTwoImagSq_pos {x y : ℝ} (hy : 0 < y) : 0 < bridgeTwoImagSq x y := by
+  unfold bridgeTwoImagSq
   have h1 := bridgeSigma_le (heightOne (1 / 2 - x) y)
   have h2 := bridgeSigma_le (heightOne x y)
   have h3 := half_lt_bridgeSigma (heightOne (1 / 2 - x) y)
   have h4 := half_lt_bridgeSigma (heightOne x y)
   have h5 : 0 < 9 - (bridgeSigma (heightOne (1 / 2 - x) y) - bridgeSigma (heightOne x y)) ^ 2 := by
     nlinarith
-  have := bridgeP2_pos (x := x) hy
+  have := bridgeTwoRadialFactor_pos (x := x) hy
   have h6 : 0 < bridgeSigma (heightOne (1 / 2 - x) y) + bridgeSigma (heightOne x y) + 3 := by
     linarith
   positivity
 
 theorem bridgeRe0_sq_add_bridgeIm0_sq {x y : ℝ} (hy : 0 < y) :
     bridgeRe0 x y ^ 2 + bridgeIm0 x y ^ 2 = bridgeRho y ^ 2 := by
-  have hq := (bridgeQ0_pos (x := x) hy).le
+  have hq := (bridgeZeroImagSq_pos (x := x) hy).le
   have hI := bridge_identity_zero (x := x) hy
-  rw [bridgeIm0, mul_pow, Real.sq_sqrt hq, bridgeRe0, bridgeQ0]
+  rw [bridgeIm0, mul_pow, Real.sq_sqrt hq, bridgeRe0, bridgeZeroImagSq]
   set a := bridgeRho y
   set b := bridgeSigma (heightOne x y)
   linear_combination ((1 / 9) * (3 / 2 + a - b) * ((a + b) ^ 2 - 9 / 4)) * hI.symm
@@ -234,9 +234,9 @@ theorem bridgeRe0_sub_sq_add_bridgeIm0_sq {x y : ℝ} (hy : 0 < y) :
 
 theorem bridgeRe2_sub_sq_add_bridgeIm2_sq {x y : ℝ} (hy : 0 < y) :
     (bridgeRe2 x y - 3 / 2) ^ 2 + bridgeIm2 x y ^ 2 = bridgeSigma (heightOne x y) ^ 2 := by
-  have hq := (bridgeQ2_pos (x := x) hy).le
+  have hq := (bridgeTwoImagSq_pos (x := x) hy).le
   have hI := bridge_identity_two (x := x) hy
-  rw [bridgeIm2, mul_pow, Real.sq_sqrt hq, bridgeRe2, bridgeQ2]
+  rw [bridgeIm2, mul_pow, Real.sq_sqrt hq, bridgeRe2, bridgeTwoImagSq]
   set a := bridgeSigma (heightOne (1 / 2 - x) y)
   set b := bridgeSigma (heightOne x y)
   linear_combination ((1 / 36) * (a + b + 3) * (9 - (a - b) ^ 2)) * hI.symm

@@ -318,7 +318,7 @@ theorem RetainedCoreHistory.traceDt_finalCenter_T {eps C1' C2' : ℝ} {Ctime' : 
   have hg2 := (hgood vI hvIa (hvIJ.trans hvJσ) hLτ _ hd hRm).2 htv hvh
   exact K.toHistory.deriv_of_stage_of_real_bound i hactI v' _ _ hpt hg2
 
-theorem ObservedHistory.hUVCF_of_selection_Cg_sepRho_T {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem ObservedHistory.terminalSlabUniformVariationControl_of_separatedRadius {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
@@ -605,7 +605,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_sepRho_T {eps C1' C2' : ℝ} {Ctim
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
   · intro x hx v' hv' hBv' hRx
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (K n).deriv_of_hgood_final_P6SD (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (K n).abs_deriv_within_scalar_le_of_good_terminal_slab (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hBv' hv'.2.le hv'.1) hRx.le
   · intro i first hf z hz Btr v' hv' hBv' hg hRx
@@ -684,7 +684,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_sepRho_T {eps C1' C2' : ℝ} {Ctim
       (hacc1.trans (min_le_right _ _)) hDm' hncK hsepQ hκdef hLρ hLc hv1 hv2 hvσ hwin0.1 hwinJ w
       h1 h2 hwseed hRw i first hf z hz Btr hv' ha hLτ hT₀v' hg hRx hA
 
-theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_separatedRadius {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -938,7 +938,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T {eps C1' C2' : ℝ} {Ctime
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
   · intro x hx v' hv' hBv' hRx
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (Kh n).deriv_of_hgood_slab_Cg_P6SD (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (Kh n).scalar_deriv_le_of_good_slab (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) j' v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hBv' hv'.2.le hv'.1) hRx.le
   · intro i first hf hij z hz Btr v' hv' hBv' hg hRx

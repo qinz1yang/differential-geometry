@@ -228,7 +228,7 @@ private theorem actual_tower_bound_at
       inverseContractionAffineRecurrenceConstant
         (Real.sqrt (Module.finrank ℝ E : ℝ) / ell + 1) (3 / 2) (B + 1) m * (1 + B) := by
   classical
-  obtain ⟨basis, hON⟩ := exists_trivONBasis G x
+  obtain ⟨basis, hON⟩ := exists_trivialization_orthonormalBasis G x
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   let frame := fun d y => e.localFrame basis d y
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageJunctions74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
 
 set_option autoImplicit false
 
@@ -14,12 +14,12 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+  {D : CutChoice A}
 
-theorem residualSet_disjoint [IsEmpty (Fin n)] (R : StageCutRows74 A D)
+theorem residualSet_disjoint [IsEmpty (Fin n)] (R : CutRows A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet)
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ D.M₂)
     {Fl Fl' : R.slimPieces.ResidualFace} (hne : Fl ≠ Fl') :
     Disjoint (R.slimPieces.residualSet Fl) (R.slimPieces.residualSet Fl') := by
@@ -40,8 +40,8 @@ theorem residualSet_disjoint [IsEmpty (Fin n)] (R : StageCutRows74 A D)
         exact mem_iUnion.2 ⟨e.1.1.1, R.slimPieces.endSet_subset e.1 hxe⟩
       have hrel := hKR i ⟨hbd, hsl⟩
       have hM : (A.zero.piece i).map p ∈ D.M₂ := hNew e hxe
-      exact (hM : (A.zero.piece i).map p ∈ regionM1 A.zero A.cusp \
-        relInt (regionM1 A.zero A.cusp) D.slimSet).2 hrel
+      exact (hM : (A.zero.piece i).map p ∈ zeroCuspComplement A.zero A.cusp \
+        relInt (zeroCuspComplement A.zero A.cusp) D.slimSet).2 hrel
     · exact (IsEmpty.false b).elim
   rcases Fl with ⟨F, hF⟩ | e <;> rcases Fl' with ⟨F', hF'⟩ | e'
   · rcases F with ⟨i, Fm⟩ | ⟨b, -⟩
@@ -66,20 +66,20 @@ theorem residualSet_disjoint [IsEmpty (Fin n)] (R : StageCutRows74 A D)
       (R.slimPieces.endSet_disjoint (e := e.1) (e' := e'.1)
         (fun h => hne (congrArg Sum.inr (Subtype.ext h)))) hx hx'
 
-namespace StageCutRows74
+namespace CutRows
 
-variable (R : StageCutRows74 A D)
+variable (R : CutRows A D)
 
 theorem edge_inter_residualSet (horizontal : R.edge.EdgeEnd → R.slimPieces.ResidualFace)
     (horizontal_disk : ∀ e, R.edge.disk e.1 ⊆ R.slimPieces.residualSet (horizontal e))
-    (hfr : frontier D.M₂ = R.slimPieces.boundaryM2)
+    (hfr : frontier D.M₂ = R.slimPieces.residualBoundary)
     (hcover : ∀ x ∈ D.edgeSet ∩ frontier D.M₂, ∃ e : R.edge.EdgeEnd, x ∈ R.edge.disk e.1)
     (hdisj : ∀ {Fl Fl' : R.slimPieces.ResidualFace}, Fl ≠ Fl' →
       Disjoint (R.slimPieces.residualSet Fl) (R.slimPieces.residualSet Fl'))
     (Fl : R.slimPieces.ResidualFace) :
     D.edgeSet ∩ R.slimPieces.residualSet Fl =
       ⋃ (e : R.edge.EdgeEnd) (_ : horizontal e = Fl), R.edge.disk e.1 := by
-  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundle74 R.edgeFacts
+  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundleOfCut R.edgeFacts
   ext x
   constructor
   · rintro ⟨hxE, hxF⟩
@@ -98,6 +98,6 @@ theorem edge_inter_residualSet (horizontal : R.edge.EdgeEnd → R.slimPieces.Res
     rw [← hedge]
     exact ⟨z, ⟨hz1 ▸ R.edge.frontier_cbase_subset e.2, hz2⟩, hzx⟩
 
-end StageCutRows74
+end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

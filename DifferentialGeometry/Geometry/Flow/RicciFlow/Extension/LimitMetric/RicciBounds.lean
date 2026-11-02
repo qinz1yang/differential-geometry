@@ -120,7 +120,7 @@ theorem ricciEdgeMetric
     · exact ((g t).pos x v hv).le
   have huAbs := hupper t ht x v
   have hlAbs := hlower t ht x v
-  simp only [quad02, Tensor0SBundle.metricTensorField_apply] at huAbs hlAbs
+  simp only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply] at huAbs hlAbs
   have hu : (g t).inner x v v ≤ C₁ * (g a).inner x v v :=
     (le_abs_self _).trans huAbs
   have hl : (g a).inner x v v ≤ C₂ * (g t).inner x v v :=

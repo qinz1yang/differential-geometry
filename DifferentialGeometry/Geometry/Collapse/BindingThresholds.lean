@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem raw_or_aux_nonneg_of_closedCertificate_of_consumer
+theorem rawGraphPresentation_or_sectionalBoundedBelow_of_closedCertificate
     (consumer : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ}
       {E : BoundaryTori W n}, DecompositionCertificate W E →
         Nonempty (RawGraphPresentation W) ∨
@@ -25,7 +25,7 @@ theorem raw_or_aux_nonneg_of_closedCertificate_of_consumer
         Riemannian.SectionalBoundedBelow g' 0) :=
   consumer W D.cert
 
-theorem exists_boundary_presentation_of_certificate_of_consumer
+theorem exists_boundary_presentation_of_certificate
     (consumer : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ}
       {E : BoundaryTori W n}, DecompositionCertificate W E →
         Nonempty (RawGraphPresentation W) ∨
@@ -46,7 +46,7 @@ theorem exists_boundary_presentation_of_certificate_of_consumer
     rw [hclosed, Set.subset_empty_iff] at hi
     exact ((B.connected ⟨0, B.count_pos⟩).nonempty.ne_empty hi).elim
 
-theorem closed_graph_threshold_at_register_of_consumer (K : ℕ) (A : ℝ → ℝ)
+theorem closed_graph_threshold_at_register (K : ℕ) (A : ℝ → ℝ)
     {D : ClosedEarlyData} {T : ClosedThresholds D} (R : ClosedRegister D T)
     (hbind : ∀ n : ℕ, max 2 R.later.tail ≤ n →
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -71,9 +71,9 @@ theorem closed_graph_threshold_at_register_of_consumer (K : ℕ) (A : ℝ → �
   refine ⟨closedCounterexampleRatio_pos (by omega), closedCounterexampleRatio_lt_volume _, ?_⟩
   intro W _ g hfin hcol
   obtain ⟨Dc⟩ := hbind _ le_rfl W g hfin hcol
-  exact raw_or_aux_nonneg_of_closedCertificate_of_consumer consumer W Dc
+  exact rawGraphPresentation_or_sectionalBoundedBelow_of_closedCertificate consumer W Dc
 
-theorem boundary_graph_threshold_at_register_of_consumer (K : ℕ) (A : ℝ → ℝ)
+theorem boundary_graph_threshold_at_register (K : ℕ) (A : ℝ → ℝ)
     {D : BoundaryEarlyData} {T : BoundaryThresholds D} (R : BoundaryRegister D T)
     (hbind : ∀ n : ℕ, max 2 R.tail ≤ n →
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -102,7 +102,7 @@ theorem boundary_graph_threshold_at_register_of_consumer (K : ℕ) (A : ℝ → 
     boundaryCounterexampleRatio_lt_volume _ _, ?_⟩
   intro W _ g B hvol hder
   obtain ⟨E, ⟨Dc⟩, -⟩ := hbind _ le_rfl W g B hvol hder
-  exact exists_boundary_presentation_of_certificate_of_consumer consumer W B Dc
+  exact exists_boundary_presentation_of_certificate consumer W B Dc
 
 theorem exists_closed_graph_threshold_of_finite_scales_or_aux_nonneg_of_binding_weak
     (K : ℕ) (A : ℝ → ℝ)
@@ -126,7 +126,7 @@ theorem exists_closed_graph_threshold_of_finite_scales_or_aux_nonneg_of_binding_
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0) := by
   obtain ⟨_, _, R, hbind⟩ := binding
-  exact ⟨_, closed_graph_threshold_at_register_of_consumer K A R hbind consumer⟩
+  exact ⟨_, closed_graph_threshold_at_register K A R hbind consumer⟩
 
 theorem exists_boundary_graph_threshold_of_boundary_binding (K : ℕ) (A : ℝ → ℝ)
     (binding : ∃ D : BoundaryEarlyData, ∃ T : BoundaryThresholds D,
@@ -154,9 +154,9 @@ theorem exists_boundary_graph_threshold_of_boundary_binding (K : ℕ) (A : ℝ �
             ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
   obtain ⟨D, T, hbind⟩ := binding
   obtain ⟨R⟩ := exists_boundaryRegister D T
-  exact ⟨_, boundary_graph_threshold_at_register_of_consumer K A R (hbind R) consumer⟩
+  exact ⟨_, boundary_graph_threshold_at_register K A R (hbind R) consumer⟩
 
-theorem closed_graph_threshold_of_sequence_binding_of_consumer (K : ℕ) (A : ℝ → ℝ)
+theorem closed_graph_threshold_of_sequence_binding (K : ℕ) (A : ℝ → ℝ)
     (hseq : ∀ (W : ℕ → CompactCarrier.{u}) [∀ m, ConnectedSpace (W m).Carrier]
       (g : ∀ m, SmoothRiemannianMetric (W m).model (W m).Carrier),
       (∀ m, (∀ p, curvatureRadius (g m) p ≠ ⊤) ∧
@@ -182,6 +182,6 @@ theorem closed_graph_threshold_of_sequence_binding_of_consumer (K : ℕ) (A : �
   obtain ⟨N, hN⟩ := @hseq W hW g fun m => ⟨(hdata m).1, (hdata m).2.1⟩
   obtain ⟨Dc⟩ := hN N (by omega)
   have := hW N
-  exact (hdata N).2.2.1 (raw_or_aux_nonneg_of_closedCertificate_of_consumer consumer (W N) Dc)
+  exact (hdata N).2.2.1 (rawGraphPresentation_or_sectionalBoundedBelow_of_closedCertificate consumer (W N) Dc)
 
 end DifferentialGeometry.Geometry.Collapse

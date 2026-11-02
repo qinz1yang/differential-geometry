@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.StabilityRadiusIF
+import DifferentialGeometry.Analysis.ODE.StabilityRadius
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistPropsNK
+import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistanceProperties
 
 set_option autoImplicit false
 noncomputable section

@@ -82,8 +82,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def tcp01AugInteriorList
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+def circleEdgeSlimAugmentedInteriorList
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {M : Type*} (f : X → M) (D : Set M) : Set (X ⊕ (X ⊕ X)) :=
   augmentedSupportList
     (imageMeetingList f F.circle.centres (fun k => tsupport (F.circle.cutoff k)) D)
@@ -91,33 +91,33 @@ def tcp01AugInteriorList
       (imageMeetingList f F.edgeB.centres (fun k => tsupport (F.edgeB.cutoff k)) D)
       (imageMeetingList f F.slim.centres (fun k => tsupport (F.slim.cutoff k)) D))
 
-def egp02AugInteriorList
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+def edgeSlimAugmentedInteriorList
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {M : Type*} (f : X → M) (D : Set M) : Set (X ⊕ X) :=
   augmentedSupportList
     (imageMeetingList f F.edgeB.centres (fun k => tsupport (F.edgeB.cutoff k)) D)
     (imageMeetingList f F.slim.centres (fun k => tsupport (F.slim.cutoff k)) D)
 
-def sgp01AugInteriorList
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+def slimAugmentedInteriorList
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {M : Type*} (f : X → M) (D : Set M) : Set X :=
   imageMeetingList f F.slim.centres (fun k => tsupport (F.slim.cutoff k)) D
 
-namespace LocalPacketsOnB
+namespace LocalChartFamilyWithEdgeFamilyOn
 
-variable (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+variable (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
   V vs U₁ U₂ Ue₁ Ue₂)
 
-theorem ncard_tcp01AugInteriorList {M : Type*} {f : X → M} (hf : Injective f) {p : X}
+theorem ncard_circleEdgeSlimAugmentedInteriorList {M : Type*} {f : X → M} (hf : Injective f) {p : X}
     {r : ℝ} {D : Set M} (hD : f '' ball p r = D) :
-    (tcp01AugInteriorList F f D).ncard = (bdCircleList F p r).ncard +
+    (circleEdgeSlimAugmentedInteriorList F f D).ncard = (bdCircleList F p r).ncard +
       (bdEdgeBList F p r).ncard + (bdSlimList F p r).ncard := by
   have hc := imageMeetingList_eq hf F.circle.centres (fun k => tsupport (F.circle.cutoff k)) hD
   have he := imageMeetingList_eq hf F.edgeB.centres
     (fun k => tsupport (F.edgeB.cutoff k)) hD
   have hs := imageMeetingList_eq hf F.slim.centres
     (fun k => tsupport (F.slim.cutoff k)) hD
-  unfold tcp01AugInteriorList
+  unfold circleEdgeSlimAugmentedInteriorList
   rw [hc, he, hs]
   change (augmentedSupportList (bdCircleList F p r)
     (augmentedSupportList (bdEdgeBList F p r) (bdSlimList F p r))).ncard = _
@@ -128,33 +128,33 @@ theorem ncard_tcp01AugInteriorList {M : Type*} {f : X → M} (hf : Injective f) 
       (F.bdSlimList_finite p r)]
   ring
 
-theorem ncard_egp02AugInteriorList {M : Type*} {f : X → M} (hf : Injective f) {p : X}
+theorem ncard_edgeSlimAugmentedInteriorList {M : Type*} {f : X → M} (hf : Injective f) {p : X}
     {r : ℝ} {D : Set M} (hD : f '' ball p r = D) :
-    (egp02AugInteriorList F f D).ncard =
+    (edgeSlimAugmentedInteriorList F f D).ncard =
       (bdEdgeBList F p r).ncard + (bdSlimList F p r).ncard := by
   have he := imageMeetingList_eq hf F.edgeB.centres
     (fun k => tsupport (F.edgeB.cutoff k)) hD
   have hs := imageMeetingList_eq hf F.slim.centres
     (fun k => tsupport (F.slim.cutoff k)) hD
-  unfold egp02AugInteriorList
+  unfold edgeSlimAugmentedInteriorList
   rw [he, hs]
   exact ncard_augmentedSupportList (F.bdEdgeBList_finite p r)
     (F.bdSlimList_finite p r)
 
-theorem sgp01AugInteriorList_eq {M : Type*} {f : X → M} (hf : Injective f) {p : X}
+theorem slimAugmentedInteriorList_eq {M : Type*} {f : X → M} (hf : Injective f) {p : X}
     {r : ℝ} {D : Set M} (hD : f '' ball p r = D) :
-    sgp01AugInteriorList F f D = bdSlimList F p r :=
+    slimAugmentedInteriorList F f D = bdSlimList F p r :=
   imageMeetingList_eq hf F.slim.centres (fun k => tsupport (F.slim.cutoff k)) hD
 
-end LocalPacketsOnB
+end LocalChartFamilyWithEdgeFamilyOn
 
 end RowLists
 
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-attribute [local instance] LocalPacketsOn.instMetricN LocalPacketsOn.instChartedN
-  LocalPacketsOn.instMetricC
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN LocalChartFamilyWithZeroModelsOn.instChartedN
+  LocalChartFamilyWithZeroModelsOn.instMetricC
 
 theorem ncard_augmented_zero_slot_le {α γ κ : Type*} {S : Set α} {Z : Set γ} {Jb : Set κ}
     {N : ℕ} (hS : S.Finite) (hSN : S.ncard ≤ N) (hZ : Z.Finite) (hZ1 : Z.ncard ≤ 1)
@@ -189,7 +189,7 @@ theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     letI := inducedMetricSpace ĝ
     ∀ (_ : CompleteSpace (W.pieceInterior ⊤))
       (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3)
-      (F : LocalPacketsOnBFRZ (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      (F : BoundaryLocalChartFamilyWithZeroSublevelTypes (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
           {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
           {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
@@ -203,25 +203,25 @@ theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
           ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) →
       (∀ j ∈ F.circle.centres,
         (augmentedSupportList (augmentedSupportList
-            (tcp01AugInteriorList F.toLocalPacketsOnB Subtype.val
+            (circleEdgeSlimAugmentedInteriorList F.toLocalChartFamilyWithEdgeFamilyOn Subtype.val
               (riemannianBallOf g j.val (10 * ρ j)))
             (zeroImageMeetingList F.zero Subtype.val (riemannianBallOf g j.val (10 * ρ j))))
-          (P.boundarySupportList j.val (10 * ρ j))).ncard ≤ tcp01SupportBound + 1) ∧
+          (P.boundarySupportList j.val (10 * ρ j))).ncard ≤ supportCountBound + 1) ∧
       (∀ j ∈ F.edgeB.centres,
         (augmentedSupportList (augmentedSupportList
-            (egp02AugInteriorList F.toLocalPacketsOnB Subtype.val
+            (edgeSlimAugmentedInteriorList F.toLocalChartFamilyWithEdgeFamilyOn Subtype.val
               (riemannianBallOf g j.val (20 * Δ * ρ j)))
             (zeroImageMeetingList F.zero Subtype.val
               (riemannianBallOf g j.val (20 * Δ * ρ j))))
-          (P.boundarySupportList j.val (20 * Δ * ρ j))).ncard ≤ tcp01SupportBound + 1) ∧
+          (P.boundarySupportList j.val (20 * Δ * ρ j))).ncard ≤ supportCountBound + 1) ∧
       ∀ j ∈ F.slim.centres,
         (augmentedSupportList (augmentedSupportList
-            (sgp01AugInteriorList F.toLocalPacketsOnB Subtype.val
+            (slimAugmentedInteriorList F.toLocalChartFamilyWithEdgeFamilyOn Subtype.val
               (riemannianBallOf g j.val (950000 * Δ * ρ j)))
             (zeroImageMeetingList F.zero Subtype.val
               (riemannianBallOf g j.val (950000 * Δ * ρ j))))
           (P.boundarySupportList j.val (950000 * Δ * ρ j))).ncard ≤
-            tcp01SupportBound + 1 := by
+            supportCountBound + 1 := by
   intro _ oM F hzball hsep
   let instM_BCNT : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ
@@ -236,7 +236,7 @@ theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     intro Ca hCa hCaΔ j hj
     have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j :=
       lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by norm_num)) hj
-    have h := (consumer_domain_completion W g ĝ heq ρ hρ (C := Ca / 4) (by positivity) hbcp
+    have h := (subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ (C := Ca / 4) (by positivity) hbcp
       (by linarith only [hCaΔ, hn]) j hj5).1
     rwa [show 4 * (Ca / 4) * ρ j = Ca * ρ j by ring] at h
   have hzero : ∀ (Ca : ℝ), Ca ≤ 95 / 100 * (1000000 * Δ) → ∀ j : W.pieceInterior ⊤,
@@ -271,7 +271,7 @@ theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   · have hjU : j ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} :=
       (F.circle.centres_subset hj).1
     have hD := hball 10 (by norm_num) h10Δ j hjU
-    have hS := F.toLocalPacketsOnB.ncard_tcp01AugInteriorList Subtype.val_injective hD
+    have hS := F.toLocalChartFamilyWithEdgeFamilyOn.ncard_circleEdgeSlimAugmentedInteriorList Subtype.val_injective hD
     have hcount := (support_count F hΛ.le hΔ hLΛ hLmax he hT j).1
     obtain ⟨hZ1, hZf⟩ := hzone 10 (by norm_num) h10Δ j hjU
     refine ncard_augmented_zero_slot_le ?_ (hS.symm ▸ hcount) hZf hZ1
@@ -284,7 +284,7 @@ theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       have h20 := F.edgeB.centres_subset hj
       exact lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by norm_num)) h20
     have hD := hball (20 * Δ) (by positivity) h20Δ j hjU
-    have hS := F.toLocalPacketsOnB.ncard_egp02AugInteriorList Subtype.val_injective hD
+    have hS := F.toLocalChartFamilyWithEdgeFamilyOn.ncard_edgeSlimAugmentedInteriorList Subtype.val_injective hD
     have hcount := (whole_count F hΛ.le hΔ hLΛ hLmax he hT j).1
     obtain ⟨hZ1, hZf⟩ := hzone (20 * Δ) (by positivity) h20Δ j hjU
     refine ncard_augmented_zero_slot_le ?_ (hS.symm ▸ hcount) hZf hZ1
@@ -295,7 +295,7 @@ theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   · have hjU : j ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} :=
       (F.slim.centres_subset hj).1
     have hD := hball (950000 * Δ) (by positivity) le_rfl j hjU
-    have hS := F.toLocalPacketsOnB.sgp01AugInteriorList_eq Subtype.val_injective hD
+    have hS := F.toLocalChartFamilyWithEdgeFamilyOn.slimAugmentedInteriorList_eq Subtype.val_injective hD
     have hcount := (slim_count_le F hΛ.le hΔ hLΛ hLmax he hT j).1
     obtain ⟨hZ1, hZf⟩ := hzone (950000 * Δ) (by positivity) le_rfl j hjU
     refine ncard_augmented_zero_slot_le ?_ (hS.symm ▸ hcount) hZf hZ1
@@ -329,7 +329,7 @@ theorem augmented_count_le_N {Kv : ℕ} {Av : ℝ → ℝ} {Dr : BoundaryEarlyDa
     letI := inducedMetricSpace ĝ
     ∀ (_ : CompleteSpace (W.pieceInterior ⊤))
       (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3)
-      (F : LocalPacketsOnBFRZ (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      (F : BoundaryLocalChartFamilyWithZeroSublevelTypes (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
           {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
           {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
@@ -343,26 +343,26 @@ theorem augmented_count_le_N {Kv : ℕ} {Av : ℝ → ℝ} {Dr : BoundaryEarlyDa
           ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) →
       (∀ j ∈ F.circle.centres,
         (augmentedSupportList (augmentedSupportList
-            (tcp01AugInteriorList F.toLocalPacketsOnB Subtype.val
+            (circleEdgeSlimAugmentedInteriorList F.toLocalChartFamilyWithEdgeFamilyOn Subtype.val
               (riemannianBallOf g j.val (10 * ρ j)))
             (zeroImageMeetingList F.zero Subtype.val (riemannianBallOf g j.val (10 * ρ j))))
           (P.boundarySupportList j.val (10 * ρ j))).ncard ≤ Dr.N) ∧
       (∀ j ∈ F.edgeB.centres,
         (augmentedSupportList (augmentedSupportList
-            (egp02AugInteriorList F.toLocalPacketsOnB Subtype.val
+            (edgeSlimAugmentedInteriorList F.toLocalChartFamilyWithEdgeFamilyOn Subtype.val
               (riemannianBallOf g j.val (20 * Δ * ρ j)))
             (zeroImageMeetingList F.zero Subtype.val
               (riemannianBallOf g j.val (20 * Δ * ρ j))))
           (P.boundarySupportList j.val (20 * Δ * ρ j))).ncard ≤ Dr.N) ∧
       ∀ j ∈ F.slim.centres,
         (augmentedSupportList (augmentedSupportList
-            (sgp01AugInteriorList F.toLocalPacketsOnB Subtype.val
+            (slimAugmentedInteriorList F.toLocalChartFamilyWithEdgeFamilyOn Subtype.val
               (riemannianBallOf g j.val (950000 * Δ * ρ j)))
             (zeroImageMeetingList F.zero Subtype.val
               (riemannianBallOf g j.val (950000 * Δ * ρ j))))
           (P.boundarySupportList j.val (950000 * Δ * ρ j))).ncard ≤ Dr.N := by
   intro hc oM F hzball hsep
-  have hN : tcp01SupportBound + 1 ≤ Dr.N := tcp01SupportBound_add_one ▸ hv.N_ge
+  have hN : supportCountBound + 1 ≤ Dr.N := supportCountBound_add_one ▸ hv.N_ge
   obtain ⟨h1, h2, h3⟩ := augmented_count W g P hεB hdisj ρ hρ hΛ hΔ hβ₁ hlip
     hcol hΛΔ hreq hLΛ hLmax he hT hbcp hn ĝ O hO4 hOeq hc oM F hzball hsep
   exact ⟨fun j hj => (h1 j hj).trans hN, fun j hj => (h2 j hj).trans hN,

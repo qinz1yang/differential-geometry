@@ -86,7 +86,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_with_compa
       ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
         (neck : ∀ p, SpatialNeck L.metric δ (v p))
         (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-        (collar : ∀ i, SmoothTwoSidedCollar I2 I3
+        (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel
           (fun z : Sphere 2 => (neck i.1).map (z, level i))),
         (∀ p, frontier (K p.val).carrier =
           ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
@@ -100,7 +100,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_with_compa
             {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
           ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
         (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-          IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+          IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
           (collar i).radius < 1 ∧ ∀ z,
             (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
               ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧
@@ -158,7 +158,7 @@ theorem exists_uniform_finite_recorded_spherical_barriers_with_compact_component
           ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
             (neck : ∀ p, SpatialNeck L.metric δ (v p))
             (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-            (collar : ∀ i, SmoothTwoSidedCollar I2 I3
+            (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel
               (fun z : Sphere 2 => (neck i.1).map (z, level i))),
             (∀ p, frontier (K p.val).carrier =
               ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
@@ -172,7 +172,7 @@ theorem exists_uniform_finite_recorded_spherical_barriers_with_compact_component
                 {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
               ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
             (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
               (collar i).radius < 1 ∧ ∀ z,
                 (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
                   ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧
@@ -219,7 +219,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_with_compa
           ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
             (neck : ∀ p, SpatialNeck L.metric δ (v p))
             (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-            (collar : ∀ i, SmoothTwoSidedCollar I2 I3
+            (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel
               (fun z : Sphere 2 => (neck i.1).map (z, level i))),
             (∀ p, frontier (K p.val).carrier =
               ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
@@ -233,7 +233,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_with_compa
                 {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
               ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
             (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-              IsSmoothEmbedding I2 I3 ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
               (collar i).radius < 1 ∧ ∀ z,
                 (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
                   ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧

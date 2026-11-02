@@ -232,7 +232,7 @@ def DrvResF {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometr
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-theorem hDextJF_of_drvResF {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_subseq_forall_depthExtendable_of_driverResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ}
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})

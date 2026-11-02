@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInst
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyProducer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyConstruction
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 
 set_option autoImplicit false

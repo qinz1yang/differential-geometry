@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorProducer
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
 
 set_option autoImplicit false

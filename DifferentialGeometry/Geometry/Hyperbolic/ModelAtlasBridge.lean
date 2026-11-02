@@ -13,7 +13,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓡 3) ∞ M]
 
-theorem hasConstantSectionalCurvature.toGC
+theorem hasConstantSectionalCurvature.to_canonical
     {g : SmoothRiemannianMetric (𝓡 3) M} {K : ℝ}
     (h : hasConstantSectionalCurvature g K) :
     DifferentialGeometry.Geometry.HasConstantSectionalCurvature g K :=

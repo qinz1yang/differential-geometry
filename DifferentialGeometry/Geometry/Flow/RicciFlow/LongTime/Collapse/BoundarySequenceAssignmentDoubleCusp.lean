@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsumers
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsequences
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtDoubleCusp
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBFRZ
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterExt
 
 set_option autoImplicit false
@@ -37,7 +37,7 @@ theorem exists_boundarySequenceAssignmentX_doubleCusp (K : ℕ) (hK : 10 ≤ K) 
             {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Kf : ℕ}
             (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ E.Λ E.β E.Δ E.σs Kf E.σc E.μ E.b E.s E.b'
               E.s' E.ε E.γc E.βc R.Lmax E.τ E.γ R.δlocal E.εr E.e E.T V E.vs E.ζ E.Λz) (x₀ : X),
-            ∃ C : Gaf02ChainE P Kj (fun j => Ξ j (Γ j)) Γ Sg χ.eg c cw, C.x₀ = x₀ := by
+            ∃ C : StageChainWithPlanes P Kj (fun j => Ξ j (Γ j)) Γ Sg χ.eg c cw, C.x₀ = x₀ := by
   obtain ⟨A, hApos, hseq⟩ := exists_doubleCusp_standing_sequence_ratio K
   have hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w := fun w _ _ => hApos w
   obtain ⟨Ξ, c, Γ, Sg, cw, χ, hc2, hchain⟩ := exists_chainThresholds_chainE Kj hcadj

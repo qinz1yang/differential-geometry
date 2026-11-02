@@ -23,7 +23,7 @@ private local instance (priority := 2000) instStageCarrierManifoldOne_P6HBCFHT
     (P : OrientedThreeStage.{u}) : IsManifold ThreeModel 1 P.Carrier :=
   IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
 
-theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
+theorem ObservedHistory.terminalSlabUniformVariationControl_of_guardedSelection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
     : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
@@ -376,7 +376,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T {eps C1' C2' : ℝ} {Cti
         hτv' hτ1') τ le_rfl hτv hτ1 hτ2 z ⟨hz, hg⟩
   · intro x hx v' hv' hBv' hRx hg
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (K n).deriv_of_hgood_final_P6SD hfL (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (K n).abs_deriv_within_scalar_le_of_good_terminal_slab hfL (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hg hv'.2.le hv'.1) hRx.le
   · intro i first hf z hz Btr v' hv' hBv' hg hRx
@@ -434,7 +434,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T {eps C1' C2' : ℝ} {Cti
       hwseed2 (DifferentialGeometry.riemannianBallOf_mono _ _ hrrx hz) i first hf Btr v' hv' ha hLτ (hT₀n.trans e1)
       ((hT₀X n).trans ha) ((hRa n).trans (mul_le_mul_of_nonneg_left ha hRn.le)) hg hRx
 
-theorem ObservedHistory.hsliceR_lateHI_core_localGT
+theorem ObservedHistory.terminalSlabEstimates_of_hamiltonIveyEventSlabs
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -897,7 +897,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_localGT
   have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 (hRpos n)
   rw [← add_div]
 
-theorem ObservedHistory.hbcadC_lateHI_of_slice_data_cond_localGT
+theorem ObservedHistory.backwardScalarBound_of_conditionalHamiltonIveySlices
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -1171,7 +1171,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_cond_localGT
   refine hB K σ y R hRpos hR1 ?_
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
-    Topology.ObservedHistory.hsliceR_lateHI_core_localGT hεle hκ hphi hCg hη₃ hLc hG recordsF
+    Topology.ObservedHistory.terminalSlabEstimates_of_hamiltonIveyEventSlabs hεle hκ hphi hCg hη₃ hLc hG recordsF
       hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos hRn1
       hT₀
       Tn aSeed haT hsT hTnK has pT seedTrace L hL hwin ρV hρV A Dd hA hDd
@@ -1351,16 +1351,16 @@ theorem ObservedHistory.hbcadC_of_guarded2T
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   subst hKh
-  have hUVC := Topology.ObservedHistory.hUVC_of_selection_Cg_guarded (Ctime' := Ctime') (Cg := Cg) hC2
+  have hUVC := Topology.ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection (Ctime' := Ctime') (Cg := Cg) hC2
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hTnK hT₀ hrX hsmall hclock
     aP haP hpin hRa T₀X hT₀X hOldX
-  have hUVCF := Topology.ObservedHistory.hUVCF_of_selection_Cg_guarded2T (Ctime' := Ctime') (Cg := Cg)
+  have hUVCF := Topology.ObservedHistory.terminalSlabUniformVariationControl_of_guardedSelection (Ctime' := Ctime') (Cg := Cg)
       hC2
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF
     hCg hRn1 hrX hsmall hclock aP haP hpin hRa hcanK hacc hrad hord hscaleK hslabK hderF hTnK hT₀
     T₀X hT₀X hOldX
-  exact Topology.ObservedHistory.hbcadC_lateHI_of_slice_data_cond_localGT hεle hκ hphi hCg hG
+  exact Topology.ObservedHistory.backwardScalarBound_of_conditionalHamiltonIveySlices hεle hκ hphi hCg hG
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
     hRn1 hT₀ Tn aSeed haT hsT hTnK has pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
 

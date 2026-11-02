@@ -202,7 +202,7 @@ theorem eventual_scalar_bound_of_fine_records_at_event {P : OrientedThreeStage.{
     have e2 := ((records (ind (φ l)) i).static b).rescale_scale (c (φ l)) (hc (φ l))
     rw [hscf l (ind (φ l)) i h' b] at e1
     exact e1.trans e2.symm
-  have hG := hanchor0_hPN_frame hεcone hC2 hanti hder (fun l => T₀o (φ l)) hsupA hphi hθ₀
+  have hG := eventually_metricScalarAt_le_mul_on_ball_of_localCanonicalWindows hεcone hC2 hanti hder (fun l => T₀o (φ l)) hsupA hphi hθ₀
     records hA (fun l => ind (φ l)) (fun l => Tno (φ l)) (fun l => pTo (φ l)) (fun l => r (φ l))
     (fun l => hr (φ l)) (fun l => (hφ1 l).trans (hNT (φ l))) (fun l => htime (φ l))
     (fun l => hsmallo (φ l)) (fun l => hvolo (φ l)) (fun l => aSeed (φ l)) (fun l => haT (φ l))

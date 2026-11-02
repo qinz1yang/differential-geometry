@@ -33,24 +33,24 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_poleEndpoint_shrinker_limit
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop) :
     ∃ (b : ℝ) (_ : b < 0) (hbmem : b ∈ ancientTimeInterval.carrier)
       (q : ℕ → F.M) (N : ℕ) (hsigma : ∀ i, 0 < tau (i + N) + b)
-      (P : PointedRiemannianManifold.{u, 0, 0} I3) (phi : ℕ → ℕ)
+      (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (phi : ℕ → ℕ)
       (Phi : PointedCGHMaps
         (poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
           (fun i => tau (i + N)) (fun i => q (i + N)) hsigma) P phi)
-      (R : SmoothRiemannianMetric I3 P.M) (bf : BumpFamily Phi)
+      (R : SmoothRiemannianMetric ThreeSpaceModel P.M) (bf : BumpFamily Phi)
       (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
       (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt),
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
-        MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold I3)) ∧
+        MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold ThreeSpaceModel)) ∧
       IsSolutionOn ({ base := { metric := co.gInf } } :
-        SolutionOn (I := I3) (M := P.M) ancientTimeInterval) ∧
-      (∃ f : C^∞⟮I3, P.M; ℝ⟯, gradientRicciSoliton (co.gInf 0) f 1 ∧
+        SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) ∧
+      (∃ f : C^∞⟮ThreeSpaceModel, P.M; ℝ⟯, gradientRicciSoliton (co.gInf 0) f 1 ∧
         IsHamiltonNormalizedPotential (co.gInf 0) f ∧
         normalizedShrinkerMass (co.gInf 0) f = asymptoticReducedVolume F.S b p ∧
         normalizedShrinkerMass (co.gInf 0) f < 1) ∧
@@ -68,7 +68,7 @@ theorem exists_poleEndpoint_shrinker_limit
           (backwardScaledMetric F.S (tau (phi (co.φ i) + N)) (htau (phi (co.φ i) + N)))
           (Phi.map (co.φ i)) K (Icc (1 : ℝ) 3) order eps)) ∧
       ∃ Psi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q)
-          ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I3)
+          ({ P with metric := co.gInf 0 } : PointedRiemannianManifold ThreeSpaceModel)
           (fun i => phi (co.φ i) + N),
         (∀ i, Psi.partialDiffeomorph i = Phi.partialDiffeomorph (co.φ i)) ∧
         ∃ C : MetricConvergenceData Psi,
@@ -103,7 +103,7 @@ theorem exists_poleEndpoint_shrinker_limit
     HalfLineMetricConvergenceData.exists_poleEndpoint_terminal_normalized_soliton_of_ancient
       F hF.carrier_eq hF.regular_eq b hbmem tauN qN hsigma Phi R hR bf hsrc htgt co
         hcomplete0 inferInstance (fun _ => kappa) hancient hb hF p hbase htauTop hphi
-  let f : C^∞⟮I3, P.M; ℝ⟯ :=
+  let f : C^∞⟮ThreeSpaceModel, P.M; ℝ⟯ :=
     ⟨fun y => ellC (y, (⟨1, (le_rfl : (1 : ℝ) ≤ 1)⟩ : Ici (1 : ℝ))), hf⟩
   have hnormalized : normalizedGradientRicciSoliton (co.gInf 0) f := by
     refine ⟨⟨hcomplete0⟩, hsol, ?_⟩
@@ -117,7 +117,7 @@ theorem exists_poleEndpoint_shrinker_limit
     exists_backwardSlice_canonical_metric_convergence_of_poleEndpoint
       F hF.carrier_eq hF.regular_eq b hbmem tauN (fun i => htau (i + N)) qN hsigma
         Phi R bf hsrc htgt co hphi htauTop
-  let Q : PointedRiemannianManifold.{u, 0, 0} I3 := { P with metric := co.gInf 0 }
+  let Q : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel := { P with metric := co.gInf 0 }
   let PsiOriginal : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) Q
       (fun i => phi (co.φ i) + N) :=
     { partialDiffeomorph := Psi.partialDiffeomorph

@@ -50,7 +50,7 @@ theorem radial_shared_false (e : SharedFace radialSlims) : e.val.val.2 = false :
   · simp [radialSlimKind, hb] at he
 
 theorem radial_shared_removed (e : SharedFace radialSlims) :
-    radialSlims.endSet e.val ⊆ relInt (regionM1 radialZeros radialCuspCores)
+    radialSlims.endSet e.val ⊆ relInt (zeroCuspComplement radialZeros radialCuspCores)
       radialSlims.union := by
   intro p hp
   rw [radial_end_height, radial_shared_false e] at hp
@@ -71,9 +71,9 @@ theorem radial_residual_height (F : radialSlims.ResidualFace) :
     exact (hn rfl).elim
   | inr e => exact radial_new_end_height e
 
-theorem radial_boundary_height : radialSlims.boundaryM2 =
+theorem radial_boundary_height : radialSlims.residualBoundary =
     {p | height p = -(1 / 2 : ℝ)} := by
-  unfold SlimPieces.boundaryM2
+  unfold SlimPieces.residualBoundary
   ext p
   constructor
   · intro hp
@@ -86,11 +86,11 @@ theorem radial_boundary_height : radialSlims.boundaryM2 =
     rw [radial_residual_height]
     exact hp
 
-theorem radial_frontier_boundary : frontier (regionM2 radialSlims) =
-    radialSlims.boundaryM2 := by
-  rw [radial_M2_frontier, radial_boundary_height]
+theorem radial_frontier_boundary : frontier (slimExcisedRegion radialSlims) =
+    radialSlims.residualBoundary := by
+  rw [radialSlimRegion_frontier_eq_height, radial_boundary_height]
 
-theorem radial_slim : radialSlims.union ∩ regionM2 radialSlims =
+theorem radial_slim : radialSlims.union ∩ slimExcisedRegion radialSlims =
     ⋃ e : radialSlims.NewEnd, radialSlims.endSet e.val := by
   have he : (⋃ e : radialSlims.NewEnd, radialSlims.endSet e.val) =
       {p | height p = -(1 / 2 : ℝ)} := by
@@ -105,7 +105,7 @@ theorem radial_slim : radialSlims.union ∩ regionM2 radialSlims =
       refine ⟨radialNewEnd, ?_⟩
       rw [radial_new_end_height]
       exact hp
-  rw [he, radial_slim_union, slimToCarrier_range, radial_M2_height]
+  rw [he, radial_slim_union, slimToCarrier_range, radialSlimRegion_eq_height_le]
   ext p
   constructor
   · intro hp
@@ -136,11 +136,11 @@ theorem radial_horizontal_empty : radialEdgeBundle.horizontalDisks =
   unfold EdgeBundle.horizontalDisks
   simp
 
-theorem radial_region_boundary : radialCircleBundle.region ∩ radialSlims.boundaryM2 =
-    radialSlims.boundaryM2 \
-      relInt radialSlims.boundaryM2 radialEdgeBundle.horizontalDisks := by
+theorem radial_region_boundary : radialCircleBundle.region ∩ radialSlims.residualBoundary =
+    radialSlims.residualBoundary \
+      relInt radialSlims.residualBoundary radialEdgeBundle.horizontalDisks := by
   rw [radial_horizontal_empty]
-  have hi : relInt radialSlims.boundaryM2 (∅ : Set carrier.Carrier) = ∅ := by
+  have hi : relInt radialSlims.residualBoundary (∅ : Set carrier.Carrier) = ∅ := by
     unfold relInt
     simp
   rw [hi, sdiff_empty, radial_boundary_height, radialCircleBundle_region]

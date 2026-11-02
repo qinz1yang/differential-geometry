@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVKappaClosure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGoodCg
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLocal
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
@@ -36,7 +36,7 @@ theorem deriv_of_stage_of_real_bound (H : ObservedHistory.{u}) (j : Fin H.eventC
   simp only [ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-theorem deriv_of_hgood_slab_Cg_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem scalar_deriv_le_of_good_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -95,7 +95,7 @@ theorem deriv_of_hgood_slab_Cg_P6SD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg :
 
 end ObservedHistory
 
-theorem ObservedHistory.hsliceR_lateHI_core_derivative
+theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core_derivative
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -401,7 +401,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_derivative
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
-theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_local
+theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_of_uniform_local_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -567,7 +567,7 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_local
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   have hcore0 :=
-    Topology.ObservedHistory.hsliceR_lateHI_core_derivative (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+    Topology.ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core_derivative (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
       hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK
       hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed haT
       hsT
@@ -586,7 +586,7 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_local
   rw [sub_eq_add_neg, ← neg_div]
   linarith only [h1, hv]
 
-theorem ObservedHistory.hbcadC_lateHI_of_slice_data_local
+theorem ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_uniform_local_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -736,7 +736,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_local
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
     Topology.ObservedHistory.hbcadC_of_slice_dichotomy_open.{u}
-  have hsl := Topology.ObservedHistory.hsliceRC_lateHI_of_slice_data_local hεle hκ hphi hCg hη₃ hLc htj
+  have hsl := Topology.ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_of_uniform_local_slice_data hεle hκ hphi hCg hη₃ hLc htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1
     hT₀ Tn aSeed haT
     hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
@@ -750,7 +750,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_local
     exact (htj n).trans_le ((K n).toHistory.time_strictMono.monotone (Fin.le_last _))
   exact hB Kh σ y R hRpos hR1 hlast hsl
 
-theorem ObservedHistory.hUVC_of_selection_Cg_local {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.uniform_volume_control_of_no_canonical_time_control {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -988,7 +988,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_local {eps C1' C2' : ℝ} {Ctime' :
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
   · intro x hx v' hv' hBv' hRx
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (Kh n).deriv_of_hgood_slab_Cg_P6SD (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (Kh n).scalar_deriv_le_of_good_slab (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) j' v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hBv' hv'.2.le hv'.1) hRx.le
   · intro i first hf hij z hz Btr v' hv' hBv' hg hRx
@@ -1007,7 +1007,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_local {eps C1' C2' : ℝ} {Ctime' :
       rw [← hact]
       exact (Kh n).activeStage_mono (show aSeed n ≤ vI from ha)
     have h2' : i.castSucc ≤ (Kh n).activeStage (Tn n) := hij.le.trans h2
-    exact (Kh n).deriv_of_hgood_slab_Cg_P6SD (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (Kh n).scalar_deriv_le_of_good_slab (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) i v' hv'.1 hv'.2 ha (hv'v.le.trans hvσ) hLτ h1' h2' _
       (hst' i first hf hij z hz Btr v' hv' hBv' hg hRx h1' h2') hRx.le
 
@@ -1202,11 +1202,11 @@ theorem ObservedHistory.hbcadC_of_hclosC_local
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  refine Topology.ObservedHistory.hbcadC_lateHI_of_slice_data_local
+  refine Topology.ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_uniform_local_slice_data
     (C1 := C1) (C2 := C2) (Cgrad := C2.toNNReal) hεle hκ hphi hCg htj recordsF hHI
     hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed
     haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC ?_
-  exact Topology.ObservedHistory.hUVC_of_selection_Cg_local (Ctime' := Ctime') (Cg := Cg) hC2 Kh
+  exact Topology.ObservedHistory.uniform_volume_control_of_no_canonical_time_control (Ctime' := Ctime') (Cg := Cg) hC2 Kh
     Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR hclosC
     hstaySlC
 

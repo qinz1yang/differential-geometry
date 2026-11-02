@@ -1185,7 +1185,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
         (M := M) 3 (S.base.connection t) (nablaA t) (nabla2A t))
     (hdu : ∀ t,
       DifferentialGeometry.Geometry.Operator.DuFieldRealizes (I := I)
-        (fun y : M => DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (S.base.metric t) y
+        (fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.base.metric t) y
           (A t y))
         (du t))
     (hHess : ∀ t x,

@@ -16,7 +16,7 @@ import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciLower
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationApplications
 import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackHom
 import DifferentialGeometry.Geometry.Connection.ModelNorm
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity

@@ -84,7 +84,7 @@ theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeSt
                 G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
-    A12EnhancedFullConclusion P g := by
+    enhancedSurgeryFullExistence P g := by
   obtain ⟨Cdist, Γ, hmake⟩ := hpbase
   obtain ⟨εκ, hεκ, hKp⟩ := hK
   obtain ⟨εsp, hεsp, hspinep⟩ := hspine

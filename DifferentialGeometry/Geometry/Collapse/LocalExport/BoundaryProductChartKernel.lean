@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
-import DifferentialGeometry.Geometry.Fibration.StageChainGaf07Trivial
+import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
 
 set_option autoImplicit false
 

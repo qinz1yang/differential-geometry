@@ -25,34 +25,34 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [BoundarylessManifold I M] in
-theorem conjA1_on
+theorem exists_conjugateHeatPotentialOperator_bound_on_interval
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
     {h : Real}
     (hreg : ∀ s ∈ Set.Icc (0 : Real) h, (T : Real) - s ∈ D.regular) :
     ∃ C1 : NNReal,
-      ContinuousOn (fun s : Real ↦ conjA1 (I := I) (M := M) S T s)
+      ContinuousOn (fun s : Real ↦ conjugateHeatPotentialOperator (I := I) (M := M) S T s)
         (Set.Icc (0 : Real) h) ∧
       ∀ s ∈ Set.Icc (0 : Real) h,
-        ‖conjA1 (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
+        ‖conjugateHeatPotentialOperator (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
   let : SeminormedAddCommGroup
       (TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 1 →L[Real]
         TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
   have hcont : ContinuousOn
-      (fun s : Real ↦ conjA1 (I := I) (M := M) S T s)
+      (fun s : Real ↦ conjugateHeatPotentialOperator (I := I) (M := M) S T s)
       (Set.Icc (0 : Real) h) :=
-    conjA1_cont (I := I) (M := M) S hS T hreg
+    continuousOn_conjugateHeatPotentialOperator (I := I) (M := M) S hS T hreg
   have hnorm : ContinuousOn
-      (fun s : Real ↦ ‖conjA1 (I := I) (M := M) S T s‖)
+      (fun s : Real ↦ ‖conjugateHeatPotentialOperator (I := I) (M := M) S T s‖)
       (Set.Icc (0 : Real) h) :=
     continuous_norm.comp_continuousOn hcont
   obtain ⟨C, hC⟩ := isCompact_Icc.bddAbove_image hnorm
   let C1 : NNReal := ⟨max C 0, le_max_right _ _⟩
   refine ⟨C1, hcont, ?_⟩
   intro s hs
-  change ‖conjA1 (I := I) (M := M) S T s‖ ≤ max C 0
+  change ‖conjugateHeatPotentialOperator (I := I) (M := M) S T s‖ ≤ max C 0
   exact (hC ⟨s, hs, rfl⟩).trans (le_max_left _ _)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]

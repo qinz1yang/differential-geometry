@@ -43,7 +43,7 @@ theorem cylinderAxialReflectionShift_trans_target (c d : ℝ) :
     cylinderAxialReflectionShift_target]
   simp
 
-theorem CylinderFiberPreserving.symm_of_apply_fst {Θ : PartialDiffeomorph IC IC Cylinder Cylinder ∞}
+theorem CylinderFiberPreserving.symm_of_apply_fst {Θ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
     (hfst : ∀ z : Cylinder, (Θ z).1 = z.1) (htgt : ∀ y : Cylinder, y ∈ Θ.target) :
     CylinderFiberPreserving Θ.symm := by
   intro y a
@@ -90,7 +90,7 @@ theorem cylinderAxialReflectionShift_trans_coOriented (c d : ℝ) :
       rw [cylinderAxialReflectionShift_trans_axial_fderiv c d y]
       norm_num⟩
 
-theorem CylinderCoOriented.trans_reflectionShift_trans {Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞}
+theorem CylinderCoOriented.trans_reflectionShift_trans {Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
     (hΨ : CylinderCoOriented Ψ) (c d : ℝ) :
     CylinderCoOriented
       (Ψ.trans ((cylinderAxialReflectionShift c).trans (cylinderAxialReflectionShift d))) :=

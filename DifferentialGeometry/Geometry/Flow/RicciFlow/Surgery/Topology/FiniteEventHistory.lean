@@ -34,7 +34,7 @@ def ofEvents : RetainedCoreHistory.{u} where
   event_initial := hinitial
   event_output := houtput
   finalSlab h := False.elim (lt_irrefl _ h)
-  final_initial h := False.elim (lt_irrefl _ h)
+  horizon_slab_initial_metric h := False.elim (lt_irrefl _ h)
 
 def ofEventsInitialIdentification :
     InitialIdentification (stage 0) (metric 0)

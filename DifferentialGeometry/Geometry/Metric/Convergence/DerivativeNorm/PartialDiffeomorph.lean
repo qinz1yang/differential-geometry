@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.GeneralHGI
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Invariance
 
 set_option autoImplicit false
 noncomputable section
@@ -132,7 +132,7 @@ theorem metricDerivNorm_relative_pullback
   have heqnorm : metricDerivNorm (I := I) a AΦ GΦ GΦ x =
       metricDerivNorm (I := I) a GΨ GΦ GΦ x :=
     metricDerivNorm_eq_of_metric_eventuallyEq (I := I) a AΦ GΨ GΦ GΦ x hinner
-  have hnorm := HGI.metricDerivNorm_eq_of_partialDiffeomorph_inner_of_sigmaCompact Φ hΦ A g g AΦ GΦ GΦ hAΦ hGΦ hGΦ a x
+  have hnorm := MetricDerivativeNorm.metricDerivNorm_eq_of_partialDiffeomorph_inner_of_sigmaCompact Φ hΦ A g g AΦ GΦ GΦ hAΦ hGΦ hGΦ a x
   exact hnorm.symm.trans heqnorm
 
 end DifferentialGeometry.CheegerGromovCompactness

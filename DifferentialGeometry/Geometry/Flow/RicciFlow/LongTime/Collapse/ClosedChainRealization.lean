@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Fibration.StageChainEdp01
+import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainInstance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 
@@ -38,7 +38,7 @@ theorem register_yields_chain (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
         (3 * R.later.circle.βc < R.later.excl.β₂ ∧
           R.later.excl.β₂ < R.later.circle.γc / 1000 ∧
           3 * R.later.excl.β₂ < R.later.circle.δ ∧
-          Lfr29NumericC R.later.excl.Δ R.later.err.bd.τ R.later.err.wk.b' R.later.err.wk.s'
+          edgeStripNumericBounds R.later.excl.Δ R.later.err.bd.τ R.later.err.wk.b' R.later.err.wk.s'
             R.later.err.s R.later.scale.Λ R.later.split.b ∧
           (0 < R.later.circle.γ ∧ R.later.circle.γ < 1 / 100 ∧ R.β 2 ≤ R.later.circle.γ / 2 ∧
             R.β 2 ≤ 1 / 10 ^ 7) ∧
@@ -48,19 +48,19 @@ theorem register_yields_chain (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
         ∃ εr δ'cone Λz : ℝ, ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m),
             ∃ F : ClosedFamilyInstanceDensity K R M δcone εr Λz,
-              Tcp02RawBufferOutC F.family.toLocalChartPackets R.later.circle.δ ∧
-              Tcp01GramQuadOutC F.family.toLocalChartPackets (3 * R.later.circle.γ) ∧
+              circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ ∧
+              circleCoordGramQuadBound F.family.toLocalChartAtlas (3 * R.later.circle.γ) ∧
               (∀ p : M.X, 0 < closedStaticVStar T R.later.scale ∧
                 closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3) ∧
-              tcp01SupportBound + 1 ≤ (earlyDataShared K).N ∧
+              supportCountBound + 1 ≤ (earlyDataShared K).N ∧
               (∀ i : M.X,
-                (tcp01CircleList F.family.toLocalChartFamily i).ncard +
-                    (tcp01EdgeList F.family.toLocalChartFamily i).ncard +
-                    (tcp01SlimList F.family.toLocalChartFamily i).ncard ≤ tcp01SupportBound ∧
+                (circleSupportCentres F.family.toLocalChartFamily i).ncard +
+                    (edgeSupportCentres F.family.toLocalChartFamily i).ncard +
+                    (slimSupportCentres F.family.toLocalChartFamily i).ncard ≤ supportCountBound ∧
                   (zeroMeetingList F.family.zero i 10).ncard ≤ 1 ∧
-                  (tcp01CircleList F.family.toLocalChartFamily i).ncard +
-                      (tcp01EdgeList F.family.toLocalChartFamily i).ncard +
-                      (tcp01SlimList F.family.toLocalChartFamily i).ncard +
+                  (circleSupportCentres F.family.toLocalChartFamily i).ncard +
+                      (edgeSupportCentres F.family.toLocalChartFamily i).ncard +
+                      (slimSupportCentres F.family.toLocalChartFamily i).ncard +
                       (zeroMeetingList F.family.zero i 10).ncard ≤ (earlyDataShared K).N) ∧
               (∀ j ∈ F.family.edge.centres,
                 ∃ (Y : Type) (mY : MetricSpace Y) (q : Y) (C : ℝ) (hC : 0 ≤ C),
@@ -70,22 +70,22 @@ theorem register_yields_chain (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
                       (WithLp.toLp 2 ((0 : ℝ), q)) R.later.split.b)
                     (Gj : @KleinerLottApprox Y (Icc (0 : ℝ) C) mY _ q ⟨0, le_rfl, hC⟩
                       R.later.err.s),
-                    Lfr32OutC hC F.ρ F.ρ_pos Fj Gj R.later.excl.Δ R.later.err.bd.τ
+                    edgeStripModel hC F.ρ F.ρ_pos Fj Gj R.later.excl.Δ R.later.err.bd.τ
                       R.later.err.wk.b' R.later.err.wk.s' ∧
                     ∀ a : M.X, dist a j ≤ 101 * R.later.excl.Δ * F.ρ j →
                       dist (@KleinerLottApprox.toFun M.X (WithLp 2 (ℝ × Y))
                         (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) _ j _
                         R.later.split.b Fj a).snd q < 2 * R.later.split.b →
-                      @Lfr31OutC M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY
+                      @KleinerLottProductApprox M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY
                         j q C R.later.split.b R.later.err.s hC Fj Gj a (F.ρ a / F.ρ j)⁻¹
                         (inv_pos.mpr (div_pos (F.ρ_pos a) (F.ρ_pos j))) R.later.excl.Δ
                         R.later.err.wk.b' R.later.err.wk.s') ∧
-              ∀ sel : Fin 3 → BlockSpace (fun _ : CGPTag F.family.toLocalChartFamily
+              ∀ sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily
                   F.family.zero => ℝ²) → M.X,
                 (∀ st, ∀ x ∈ gafCloudEnlarged F.family.toLocalChartFamily F.family.zero st,
                   cgpProjMap F.family.toLocalChartFamily F.family.zero
                     (gafStageTags F.family.toLocalChartFamily F.family.zero st) (sel st x) = x) →
-                ∃ C : Gaf02Chain F.family.toLocalChartPackets K
+                ∃ C : StageChain F.family.toLocalChartAtlas K
                     (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
                     R.stage.e R.stage.c (stageCwAt R.stage),
                   C.sel = sel ∧ ∀ p : M.X,

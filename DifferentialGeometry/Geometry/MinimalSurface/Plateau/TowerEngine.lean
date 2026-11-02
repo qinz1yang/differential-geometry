@@ -1,6 +1,6 @@
 import Mathlib.Topology.Covering.Basic
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFIX
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 

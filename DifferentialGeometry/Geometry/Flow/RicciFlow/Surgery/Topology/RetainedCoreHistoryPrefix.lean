@@ -30,7 +30,7 @@ def prefixAt (k : Fin (H.eventCount + 1)) : RetainedCoreHistory.{u} where
   event_initial := fun i => H.event_initial (Fin.castLE (Nat.le_of_lt_succ k.isLt) i)
   event_output := fun i => H.event_output (Fin.castLE (Nat.le_of_lt_succ k.isLt) i)
   finalSlab := fun h => absurd h (lt_irrefl _)
-  final_initial := fun h => absurd h (lt_irrefl _)
+  horizon_slab_initial_metric := fun h => absurd h (lt_irrefl _)
 
 theorem prefixAt_time_last (k : Fin (H.eventCount + 1)) :
     (H.prefixAt k).time (Fin.last (H.prefixAt k).eventCount) = (H.prefixAt k).horizon := by

@@ -140,7 +140,7 @@ theorem thickness_of_reparametrized_isotopy {P : OrientedThreeStage.{u}} {g : P.
   exact hth s (le_trans hTt hs.1) (f s hs) R' hR₀ hsm hinj
     (fun k'' hk'' p hp => lt_of_lt_of_le (herr k'' (le_trans hk'' hk') p hp) hε') _ hmem
 
-theorem thickWB_of_thickW {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thicknessWithInjectivity_of_thickness {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hthickW :
       ∃ (ε₀ R₀ T₀ : ℝ) (k₀ : ℕ), 0 < ε₀ ∧ ∃ hT₀ : 0 < T₀,

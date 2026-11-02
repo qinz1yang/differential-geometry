@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesLabel
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimSlim
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainSlimEndFreeOCL
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimEndFacePointCriterion
 
 set_option autoImplicit false
 
@@ -22,7 +22,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -30,11 +30,11 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
 
-variable (B : ClosedBases74 S)
+variable (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
   (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
   (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
 
@@ -65,6 +65,6 @@ variable (zero : ZeroDomainExit S)
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

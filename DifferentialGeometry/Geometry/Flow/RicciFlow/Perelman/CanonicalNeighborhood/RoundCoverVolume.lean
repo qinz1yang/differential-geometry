@@ -16,21 +16,21 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u
 variable {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-  [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z] [ConnectedSpace Z]
+  [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z] [ConnectedSpace Z]
 
-theorem round_cover_with_fundamental_degree (h : SmoothRiemannianMetric I3 Z) (z₀ : Z)
-    (hcc : ∀ z (v w : TangentSpace I3 z),
+theorem round_cover_with_fundamental_degree (h : SmoothRiemannianMetric ThreeSpaceModel Z) (z₀ : Z)
+    (hcc : ∀ z (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At h z (fun i : Fin 4 => ![v,w,w,v] i) =
         (1/6 : ℝ) * (h.inner z v v * h.inner z w w - (h.inner z v w)^2)) :
     Finite (FundamentalGroup Z z₀) ∧
     0 < Nat.card (FundamentalGroup Z z₀) ∧
-    ∃ (p : RoundSphereThree → Z) (hp : IsLocalDiffeomorph I3 I3 ∞ p),
+    ∃ (p : RoundSphereThree → Z) (hp : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ p),
       Function.Surjective p ∧ IsCoveringMap p ∧
       localPullMetric h p hp = roundSphereThreeMetric ∧
       ∀ z : Z, {x : RoundSphereThree | p x = z}.encard =
         (Nat.card (FundamentalGroup Z z₀) : ℕ∞) := by
-  have hsec : ∀ z (v w : TangentSpace I3 z),
-      metricRm04StandardAt (I := I3) (M := Z) h z v w w v =
+  have hsec : ∀ z (v w : TangentSpace ThreeSpaceModel z),
+      metricRm04StandardAt (I := ThreeSpaceModel) (M := Z) h z v w w v =
         (1/6 : ℝ) * (h.inner z v v * h.inner z w w - h.inner z v w * h.inner z v w) := by
     intro z v w
     have hv : vec4 v w w v = (fun i : Fin 4 => ![v,w,w,v] i) := by
@@ -50,16 +50,16 @@ theorem round_cover_with_fundamental_degree (h : SmoothRiemannianMetric I3 Z) (z
   exact ⟨hfinite, hpos, p, hp, hsurj, hcover, hpull', hcard⟩
 
 theorem round_volume_lower_div_fundamental_degree
-    (h : SmoothRiemannianMetric I3 Z) (z₀ : Z)
-    (hcc : ∀ z (v w : TangentSpace I3 z),
+    (h : SmoothRiemannianMetric ThreeSpaceModel Z) (z₀ : Z)
+    (hcc : ∀ z (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At h z (fun i : Fin 4 => ![v,w,w,v] i) =
         (1/6 : ℝ) * (h.inner z v v * h.inner z w w - (h.inner z v w)^2)) :
     Finite (FundamentalGroup Z z₀) ∧ 0 < Nat.card (FundamentalGroup Z z₀) ∧
     ENNReal.ofReal ((8 * Real.sqrt 6 * Real.pi) /
       (Nat.card (FundamentalGroup Z z₀) : ℝ)) ≤
-      riemannianVolumeMeasure I3 Z h univ := by
-  have hsec : ∀ z (v w : TangentSpace I3 z),
-      metricRm04StandardAt (I := I3) (M := Z) h z v w w v =
+      riemannianVolumeMeasure ThreeSpaceModel Z h univ := by
+  have hsec : ∀ z (v w : TangentSpace ThreeSpaceModel z),
+      metricRm04StandardAt (I := ThreeSpaceModel) (M := Z) h z v w w v =
         (1/6 : ℝ) * (h.inner z v v * h.inner z w w - h.inner z v w * h.inner z v w) := by
     intro z v w
     have hv : vec4 v w w v = (fun i : Fin 4 => ![v,w,w,v] i) := by
@@ -79,8 +79,8 @@ theorem round_volume_lower_div_fundamental_degree
   have hk0 : (Nat.card (FundamentalGroup Z z₀) : ℝ≥0∞) ≠ 0 := by
     exact_mod_cast (Nat.ne_of_gt hpos)
   have hktop : (Nat.card (FundamentalGroup Z z₀) : ℝ≥0∞) ≠ ⊤ := ENNReal.natCast_ne_top _
-  have hvol' : riemannianVolumeMeasure I3 Z h Set.univ =
-      riemannianVolumeMeasure I3 RoundSphereThree roundSphereThreeMetric Set.univ /
+  have hvol' : riemannianVolumeMeasure ThreeSpaceModel Z h Set.univ =
+      riemannianVolumeMeasure ThreeSpaceModel RoundSphereThree roundSphereThreeMetric Set.univ /
         Nat.card (FundamentalGroup Z z₀) := by
     simpa only [heq] using hvol
   have hbound := ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_roundSphereThree_univ

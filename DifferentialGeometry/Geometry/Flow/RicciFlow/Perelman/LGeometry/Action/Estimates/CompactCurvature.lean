@@ -147,6 +147,6 @@ theorem lRicci_bound
     simp only [DifferentialGeometry.Geometry.Curvature.vec2]
     split <;> rfl
   rw [hv]
-  simpa only [G, A, quad02] using hbound t ht x v
+  simpa only [G, A, tensorQuadraticForm] using hbound t ht x v
 
 end DifferentialGeometry.RicciFlow.Perelman

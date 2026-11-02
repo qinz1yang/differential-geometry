@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsEZ
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainRowsEZ
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
 
 set_option autoImplicit false
 
@@ -19,7 +19,7 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem staticEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_closedStaticRegister_with_rows_source (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -32,16 +32,16 @@ theorem staticEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m),
           M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
-          ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
+          ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
   obtain ⟨T, hTU, hv, hNb, hcw, hR⟩ :=
-    exists_closedChainEZRowsSource K hK A hA Wseq gseq hf hg
+    exists_closedFamily_with_oriented_chain K hK A hA Wseq gseq hf hg
   refine ⟨T, hTU, hv, hNb, hcw, exists_closedStaticRegister _ T, fun R => ?_⟩
   obtain ⟨εr, δ, Λz, ht⟩ := hR R
   refine ⟨εr, δ, Λz, fun m hm => ?_⟩
   obtain ⟨M, hne, hS⟩ := ht m hm
   exact ⟨M, M.metric_eq, hne, hS⟩
 
-theorem reductionEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x)
+theorem closed_collapse_threshold_or_counterexample_sequence (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x)
     (Good : CompactCarrier.{u} → Prop) :
     (∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -58,7 +58,7 @@ theorem reductionEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 <
         Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
         ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
-            ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
+            ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
   by_cases h : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
@@ -68,7 +68,7 @@ theorem reductionEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 <
   obtain ⟨W, hW, g, hseq⟩ := exists_closed_standing_sequence_of_no_threshold K A Good h
   have hf : ∀ m, ClosedMemberFacts (W m) := fun m => ⟨(hseq m).2.1.1, hW m⟩
   obtain ⟨T, hTU, hv, -, -, hreg, hR⟩ :=
-    staticEZ K hK A hA W g hf (fun m => (hseq m).2.1)
+    exists_closedStaticRegister_with_rows_source K hK A hA W g hf (fun m => (hseq m).2.1)
   refine ⟨W, g, fun m => ⟨hf m, (hseq m).1, (hseq m).2.1, (hseq m).2.2.1⟩, T, hTU, hv, hreg,
     fun R => ?_⟩
   obtain ⟨εr, δ, Λz, ht⟩ := hR R
@@ -76,7 +76,7 @@ theorem reductionEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 <
   obtain ⟨M, -, hne, hS⟩ := ht m hm
   exact ⟨M, hne, hS⟩
 
-theorem closed_bindingEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_closedStaticRegister_with_stage_bounds (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -100,8 +100,8 @@ theorem closed_bindingEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
         R.later.err.co.ε < 1 ∧ R.later.circle.γc < 1 / 100 ∧ R.later.circle.βc < 1 / 100000 ∧
         ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
-            ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
-  obtain ⟨T, hTU, hv, hNb, hcw, hreg, hR⟩ := staticEZ K hK A hA Wseq gseq hf hg
+            ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
+  obtain ⟨T, hTU, hv, hNb, hcw, hreg, hR⟩ := exists_closedStaticRegister_with_rows_source K hK A hA Wseq gseq hf hg
   have hb := hTU.below
   refine ⟨T, hTU, hv, hreg, fun R => ?_⟩
   obtain ⟨-, -, -, hsig, hcwn⟩ := R.stage.choice

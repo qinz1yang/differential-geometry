@@ -16,12 +16,12 @@ universe v
 
 theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitness :
     ∃ D : ℝ, 0 < D ∧ ∀ {M N : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [TopologicalSpace N]
-      [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N] [T2Space N]
-      (g : SmoothRiemannianMetric I3 M) (h0 : SmoothRiemannianMetric I3 N) {f : N → M}
-      (hf : IsLocalDiffeomorph I3 I3 ∞ f), Injective f → ∀ (z : N) {r L eps C1 C2 : ℝ},
+      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [TopologicalSpace N]
+      [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
+      (g : SmoothRiemannianMetric ThreeSpaceModel M) (h0 : SmoothRiemannianMetric ThreeSpaceModel N) {f : N → M}
+      (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f), Injective f → ∀ (z : N) {r L eps C1 C2 : ℝ},
       0 < r → 0 < L → IsCompact (riemannianClosedBallOf h0 z r) →
-      (∀ y ∈ riemannianClosedBallOf h0 z r, ∀ u : TangentSpace I3 y,
+      (∀ y ∈ riemannianClosedBallOf h0 z r, ∀ u : TangentSpace ThreeSpaceModel y,
         h0.inner y u u ≤ L ^ 2 * (localPullMetric g f hf).inner y u u) →
       ∀ W : SpatialCanonicalWitness g eps C1 C2 (f z), W.capTubeHasNeckChart eps →
       L * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) * Real.sqrt (max (2 * |C1|) C2)) <
@@ -50,8 +50,8 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
   have hΦf : (Φ : N → M) = f := hΦ
   have hsrc : Φ.source = univ := hs
   have htgt : Φ.target = range f := by rw [← image_univ]; exact ht
-  have hiso : ∀ y ∈ Φ.source, ∀ v w : TangentSpace I3 y,
-      g.inner (Φ y) (mfderiv I3 I3 Φ y v) (mfderiv I3 I3 Φ y w) = gp.inner y v w := by
+  have hiso : ∀ y ∈ Φ.source, ∀ v w : TangentSpace ThreeSpaceModel y,
+      g.inner (Φ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w) = gp.inner y v w := by
     intro y _ v w
     rw [hgp, localPullMetric_inner, hΦf]
   have hisoS := isometryOn_symm_of_isometryOn Φ hiso

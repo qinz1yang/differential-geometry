@@ -39,8 +39,8 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
 
 def zeroSet : BoundaryStageSlot D st Kj Ξ sg cw →
-    Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
-  | .active O => O.Z
+    Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+  | .active O => O.zeroSet
   | .inactive _ _ => ∅
 
 end BoundaryStageSlot
@@ -51,11 +51,11 @@ variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
   ζ Λz W g δn n B oM)
 
 def edgeAxis (j : S.EdgeIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
   (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).comp (S.edgeVector j)
 
 def slimAxis (j : S.SlimIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
   (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).comp (S.slimVector j)
 
 theorem edgeKappa_eq_inv_rho_smul_edgeAxis (j : S.EdgeIdx) :
@@ -69,15 +69,15 @@ theorem slimKappa_eq_inv_rho_smul_slimAxis (j : S.SlimIdx) :
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
-def markedPatchUnion : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+def markedPatchUnion : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   ![⋃ i : S.CircleIdx, markedPatch (C.toChain.slot 0).zeroSet
       (S.circleVector i) (S.circleMarker i) (S.rho i.1) 1,
     ⋃ i : S.EdgeIdx, markedPatch (C.toChain.slot 1).zeroSet
@@ -86,16 +86,16 @@ def markedPatchUnion : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.packet.cus
       (S.slimAxis i) (S.slimMarker i) (S.rho i.1) (10 ^ 5 * Δ)]
 
 def laterMarkedPatch (st : Fin 3) :
-    Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+    Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   C.toChain.later st '' C.markedPatchUnion st
 
 structure BoundaryBaseChartCover
     (σc : S.CircleIdx → ℝ² →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (σe : S.EdgeIdx → ℝ →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (σs : S.SlimIdx → ℝ →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) : Prop where
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) : Prop where
   base_eq : ∀ st, C.baseSet st = C.laterMarkedPatch st ∩ S.ratioSet st
   circle_smooth : ∀ i, ContDiffOn ℝ ∞ (σc i) (ball 0 (11 / 2 * 1))
   circle_mem : ∀ i, ∀ b ∈ ball (0 : ℝ²) (11 / 2 * 1),
@@ -143,6 +143,6 @@ theorem baseSource_eq_empty_of_isEmpty [IsEmpty S.CircleIdx] [IsEmpty S.EdgeIdx]
   · obtain ⟨j, -⟩ := Set.mem_iUnion.mp hp.1
     exact isEmptyElim j
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullConsumer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimatesNK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -117,7 +117,7 @@ theorem enhancedConclusion_of_chain_compatible {pBase : CutoffParameters}
         LateLinkedRecordsSupply F q ∧ LargerBallCanonicalLateSupply F ε C1 C2 ∧
         strongCanonicalSupply F q.neckRadius ε C1 C2 ∧
         q.delta 0 ≤ 1 / 8646 ∧ FrontierCollarSupply F q) :
-    A12EnhancedConclusion P g := by
+    enhancedSurgeryExistence P g := by
   obtain ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
     h13, h14, h15, h16, h17, h18, hδ0, h20⟩ := hext
   exact a12Enhanced_of_chain hP3 hprof ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3, h4,
@@ -145,7 +145,7 @@ theorem a12EnhancedFull_of_chain_with_delta_le {pBase : CutoffParameters}
         LateLinkedRecordsSupply F q ∧ LargerBallCanonicalLateSupply F ε C1 C2 ∧
         strongCanonicalSupply F q.neckRadius ε C1 C2 ∧
         q.delta 0 ≤ 1 / 8646 ∧ FrontierCollarSupplyFull F q) :
-    A12EnhancedFullConclusion P g := by
+    enhancedSurgeryFullExistence P g := by
   obtain ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
     h13, h14, h15, h16, h17, h18, hδ0, h20⟩ := hext
   exact a12EnhancedFull_of_chain hP3 hprof ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3,

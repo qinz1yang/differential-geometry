@@ -311,7 +311,7 @@ private theorem diagonalProductGrid_riemannianFiberNormSq_integral_ballUniform_s
 
 open DifferentialGeometry.Analysis.Spectral.DeTurck in
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert in
-theorem cometricCastG0_order0sup_jetL2_succ
+theorem cometricDoubleTraceCast_fiberNormSq_sup_and_jetL2_bound_of_uniform_jet_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -392,7 +392,7 @@ theorem cometricCastG0_order0sup_jetL2_succ
         with hW_def
       have hid : cometricCastG0 (I := I) g₀ g₁ =
           Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W := by
-        have h := cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+        have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
         rw [← hΦ_def, ← hW_def] at h
         exact h
       have hΛT : ∀ x : M,
@@ -1324,7 +1324,7 @@ theorem metricLoweredConnectionDifference_lowOrder_iteratedCovGrad_norm_sq_succ_
           ‖iteratedCovGrad (I := I) g₀ 0 3 q (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g_bg)‖)]
     exact Finset.sum_le_sum hterm
 
-theorem cometricCastG0_riemannianFiberNormSq_lowOrder_le (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
+theorem cometricDoubleTraceCast_fiberNormSq_lowOrder_le_of_uniform_jet_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Λ : ℕ → ℝ, (∀ n, 0 ≤ Λ n) ∧
@@ -1409,7 +1409,7 @@ theorem cometricCastG0_riemannianFiberNormSq_lowOrder_le (g₀ : SmoothRiemannia
           exact mul_le_mul_of_nonneg_left hgrid (hC_base_nn l)
   have hid : cometricCastG0 (I := I) g₀ g₁ =
       Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W33 := by
-    have h := cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+    have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
     rw [← hΦ_def, ← hW33_def] at h
     exact h
   have hsplit : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + n) x
@@ -1485,9 +1485,9 @@ theorem deTurckVectorFieldCovector_lowOrder_iteratedCovGrad_norm_sq_succ_le
               F i) := by
   classical
   obtain ⟨ΛCsup, FC, hΛCsup_nn, hFC_nn, hCgen⟩ :=
-    cometricCastG0_order0sup_jetL2_succ (I := I) (M := M) g₀ a ha_super hR hδ₀
+    cometricDoubleTraceCast_fiberNormSq_sup_and_jetL2_bound_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨ΛClow, hΛClow_nn, hClow⟩ :=
-    cometricCastG0_riemannianFiberNormSq_lowOrder_le (I := I) (M := M) g₀ a ha_super hR hδ₀
+    cometricDoubleTraceCast_fiberNormSq_lowOrder_le_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨ΛX, FX, hΛX_nn, hFX_nn, hXgen⟩ :=
     metricLoweredConnectionDifference_lowOrder_iteratedCovGrad_norm_sq_succ_le (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
   have hTA_ex : ∀ q : ℕ, ∃ C : ℝ, 0 ≤ C ∧

@@ -20,7 +20,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1HN p6X2HN p6CtimeHN p6Bad htransMBadHN)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling retainedFirstParameter retainedSecondParameter retainedTimeCeiling p6Bad retainedTransitionMargin)
 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
@@ -40,9 +40,9 @@ theorem regularCrossing_seed_trace_edist_le_add_with_witness_ceiling (P : Orient
       pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = LongTime.C1P6.{u} LongTime.p6X1HN.{u} Γ →
-      C2 = LongTime.C2P6.{u} LongTime.p6X2HN.{u} Γ →
-      Ctime = LongTime.p6CtimeHN.{u} Γ →
+      C1 = LongTime.firstClosedTermCeiling.{u} LongTime.retainedFirstParameter.{u} Γ →
+      C2 = LongTime.secondClosedTermCeiling.{u} LongTime.retainedSecondParameter.{u} Γ →
+      Ctime = LongTime.retainedTimeCeiling.{u} Γ →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
@@ -96,13 +96,13 @@ theorem regularCrossing_seed_trace_edist_le_add_with_witness_ceiling (P : Orient
   have hFF : F = F₀ := DifferentialGeometry.RicciFlow.LongTime.rawSurgery_ext (hF.trans hF₀.symm)
   subst F₀
   obtain ⟨-, hcanS, -, -⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q₀ hF hq₀
-    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling LongTime.p6X1HN.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling LongTime.p6X2HN.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.Ctime_le_p6CtimeHN.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling LongTime.retainedFirstParameter.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling LongTime.retainedSecondParameter.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.birthTime_le_retainedTimeCeiling.{u} Γ)
   have hΓ : Γ.epsilon < 1 / 11 := by
     have := Γ.epsilon_small
     linarith
-  exact hmargin_of_supplies F (Ctime := LongTime.p6CtimeHN.{u} Γ) Γ.epsilon_pos hΓ
+  exact hmargin_of_supplies F (Ctime := LongTime.retainedTimeCeiling.{u} Γ) Γ.epsilon_pos hΓ
     (DifferentialGeometry.RicciFlow.LongTime.capCollar_le Γ) (DifferentialGeometry.RicciFlow.LongTime.capCollarCeiling_le_retainedSecondCeiling Γ)
     hP5L₀ hδ₀ hcanS le_rfl le_rfl le_rfl
 end ObservedHistory

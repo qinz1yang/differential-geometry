@@ -33,7 +33,7 @@ private theorem rampDown_add {L : Real} (hL : 0 < L) (z w : E) :
 
 private def rampDownLM (L : Real) (hL : 0 < L) :
     E →ₗ[Real] timeH1 E L :=
-  timeH1.rampDownLM L hL
+  timeH1.rampDownLinearMap L hL
 
 omit [NeZero (Module.finrank Real E)] in
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
@@ -61,7 +61,7 @@ omit [CompactSpace M] in
 theorem chart_head_act_lim
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a c : Real) (hac : a < c) (p : M) (gamma : Real → M)
     (u₀ : timeH1 E (c - a))
     (hsrc₀ : MapsTo gamma (Icc a c) (chartAt H p).source)

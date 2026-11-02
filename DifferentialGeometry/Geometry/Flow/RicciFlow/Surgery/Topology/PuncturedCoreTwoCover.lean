@@ -191,26 +191,26 @@ namespace SmoothCutCapTransition
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-def PuncturedCoreCutChainProducer : Prop :=
+def HasPuncturedCoreCutChain : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
     SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
       ∃ d : E.trace.tubes.PuncturedCoreCutChain (E.childCoreComponent c),
         SimplyConnectedSpace ↥(d.W 0)
 
-theorem middleSphereCuttingSeparation_of_cutChainProducer
-    (h : E.PuncturedCoreCutChainProducer) : E.middleSphereCuttingSeparation :=
+theorem middleSphereCuttingSeparation_of_hasPuncturedCoreCutChain
+    (h : E.HasPuncturedCoreCutChain) : E.middleSphereCuttingSeparation :=
   fun c hparent =>
     (h c hparent).elim fun d hbase =>
       E.trace.tubes.simplyConnectedSpace_puncturedCoreComponent_of_cutChain d hbase
 
-theorem componentwisePuncturedCoreOfParent_of_cutChainProducer
-    (h : E.PuncturedCoreCutChainProducer) : E.ComponentwisePuncturedCoreOfParent :=
-  E.middleSphereCuttingSeparation_of_cutChainProducer h
+theorem componentwisePuncturedCoreOfParent_of_hasPuncturedCoreCutChain
+    (h : E.HasPuncturedCoreCutChain) : E.ComponentwisePuncturedCoreOfParent :=
+  E.middleSphereCuttingSeparation_of_hasPuncturedCoreCutChain h
 
-theorem childCoreSimplyConnectedOfParent_of_cutChainProducer
-    (h : E.PuncturedCoreCutChainProducer) : E.childCoreSimplyConnectedOfParent :=
+theorem childCoreSimplyConnectedOfParent_of_hasPuncturedCoreCutChain
+    (h : E.HasPuncturedCoreCutChain) : E.childCoreSimplyConnectedOfParent :=
   E.childCoreSimplyConnectedOfParent_of_middleSphereCuttingSeparation
-    (E.middleSphereCuttingSeparation_of_cutChainProducer h)
+    (E.middleSphereCuttingSeparation_of_hasPuncturedCoreCutChain h)
 
 end SmoothCutCapTransition
 

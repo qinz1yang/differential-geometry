@@ -56,11 +56,11 @@ theorem ObservedHistory.ricci_seed_or_scal (H : ObservedHistory.{u})
         j.castSucc hk h1 h2 z hzr
       rw [ObservedHistory.stageMetric_castSucc_apply] at h
       exact h.trans hKr
-    · have hfix := H.inFixedHI_stage hpin τI j.castSucc hk z
+    · have hfix := H.inFixedHamiltonIveyRegion_stage hpin τI j.castSucc hk z
       rw [ObservedHistory.stageMetric_castSucc_apply] at hfix
       have hsc : metricScalarAt ((H.event j).incoming.flow.base.metric s) z ≤ C * Q :=
         hscal z hz
-      exact (sqrt_rmNormSq_le_of_HI_scalar _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
+      exact (sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
   have hg : 0 ≤ ((H.event j).incoming.flow.base.metric s).inner z ξ ξ :=
     metric_inner_self_nonneg _ z ξ
   have hK' : K ≤ 1 / ℓ ^ 2 := by

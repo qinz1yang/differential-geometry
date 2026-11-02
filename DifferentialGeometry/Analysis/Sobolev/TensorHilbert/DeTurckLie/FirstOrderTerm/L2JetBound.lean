@@ -176,7 +176,7 @@ theorem lieFirstOrderPiece_connectionDifference_metricPerturbationPath_jetL2_per
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ').toSection x) ≤
           (Real.sqrt Λcom) ^ 2 := by
         intro x
-        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq]
+        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq]
         exact (hLich T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x).2
       have hFS : ∑ n ∈ Finset.range (i + 1),
           ‖iteratedCovGrad (I := I) g₀ 4 2 n
@@ -185,7 +185,7 @@ theorem lieFirstOrderPiece_connectionDifference_metricPerturbationPath_jetL2_per
           ∑ n ∈ Finset.range (i + 1), Q n := by
         refine Finset.sum_le_sum fun n hn => ?_
         have hn_le : n ≤ a := by have := Finset.mem_range.mp hn; omega
-        rw [lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq]
+        rw [lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq]
         exact hQ T T' hδ_le hδ hδ'_le hδ' hTball hT'ball n hn_le s hs
       have hT0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2
@@ -324,7 +324,7 @@ theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturbationPath
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ').toSection x) ≤
           (Real.sqrt Λcom) ^ 2 := by
         intro x
-        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq]
+        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq]
         exact (hLich T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x).2
       have hFS : ∑ n ∈ Finset.range (i + 1),
           ‖iteratedCovGrad (I := I) g₀ 4 2 n
@@ -333,7 +333,7 @@ theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturbationPath
           ∑ n ∈ Finset.range (i + 1), Q n := by
         refine Finset.sum_le_sum fun n hn => ?_
         have hn_le : n ≤ a := by have := Finset.mem_range.mp hn; omega
-        rw [lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq]
+        rw [lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq]
         exact hQ T T' hδ_le hδ hδ'_le hδ' hTball hT'ball n hn_le s hs
       have hΨ0_nn : (0 : ℝ) ≤ 2 * Λcd + 2 * Λfx := by linarith
       have hT0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
@@ -436,7 +436,7 @@ theorem lieFirstOrderPiece_psiB_metricPerturbationPath_jetL2_perOrder_ballUnifor
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ').toSection x) ≤
           (Real.sqrt Λcom) ^ 2 := by
         intro x
-        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq]
+        rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq]
         exact (hLich T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x).2
       have hFS : ∑ n ∈ Finset.range (i + 1),
           ‖iteratedCovGrad (I := I) g₀ 4 2 n
@@ -445,7 +445,7 @@ theorem lieFirstOrderPiece_psiB_metricPerturbationPath_jetL2_perOrder_ballUnifor
           ∑ n ∈ Finset.range (i + 1), Q n := by
         refine Finset.sum_le_sum fun n hn => ?_
         have hn_le : n ≤ a := by have := Finset.mem_range.mp hn; omega
-        rw [lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq]
+        rw [lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq]
         exact hQ T T' hδ_le hδ hδ'_le hδ' hTball hT'ball n hn_le s hs
       have hT0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2
@@ -529,7 +529,7 @@ theorem lieFirstOrderPiece_connectionDifference_pointwise_perturbation_bound
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         ((deTurckLieTraceCoeff (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ').toSection x) ≤ Λcom := by
-      rw [lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq]
+      rw [lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq]
       exact (hLich T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x).2
     have h2 : (Module.finrank ℝ E : ℝ) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
@@ -590,7 +590,7 @@ theorem lieFirstOrderPiece_connectionDifferenceBackground_pointwise_perturbation
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         ((deTurckLieTraceCoeff (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ').toSection x) ≤ Λcom := by
-      rw [lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq]
+      rw [lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq]
       exact (hLich T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x).2
     have hΨ0 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
         ((deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀
@@ -658,7 +658,7 @@ theorem lieFirstOrderPiece_psiB_metricPerturbationPath_riemannianFiberNormSq_ord
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         ((deTurckLieTraceCoeff (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ').toSection x) ≤ Λcom := by
-      rw [lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq]
+      rw [lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq]
       exact (hLich T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x).2
     have h2 : (Module.finrank ℝ E : ℝ) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x

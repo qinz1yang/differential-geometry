@@ -1017,7 +1017,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     have hMapCont : ContinuousOn (mapped n) (Icc a b) := by
       exact (Phi.partialDiffeomorph (co.φ n)).contMDiffOn_toFun.continuousOn.comp
         (hAlphaCont n) hSource
-    have hSc : ScalarSTContOn (I := I)
+    have hSc : ScalarContinuousOn (I := I)
         (M := (X.term (subseq (co.φ n))).M)
         (X.term (subseq (co.φ n))).S :=
       ⟨(X.term (subseq (co.φ n))).isSolution.scalarCont⟩

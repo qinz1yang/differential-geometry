@@ -27,7 +27,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
           Tendsto ell atTop (𝓝 rho) → 0 < tau → tau < rho →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
             metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
-          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := I3))
+          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
             (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
             (C : MetricConvergenceData maps),
             (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
@@ -47,18 +47,18 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
     rw [hcanonical n]
     rfl
   have hupper (K : Set L.M) (hK : IsCompact K) (D : ℝ) (hD : 1 < D) :
-      ∀ᶠ n in atTop, ∀ y ∈ K, ∀ v : TangentSpace I3 y,
+      ∀ᶠ n in atTop, ∀ y ∈ K, ∀ v : TangentSpace ThreeSpaceModel y,
         ((X.term (f n)).S.base.metric 0).inner (maps.partialDiffeomorph n y)
-          (mfderiv I3 I3 (maps.partialDiffeomorph n) y v)
-          (mfderiv I3 I3 (maps.partialDiffeomorph n) y v) ≤ D ^ 2 * L.metric.inner y v v := by
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) y v)
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) y v) ≤ D ^ 2 * L.metric.inner y v v := by
     obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control
       C hreference K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro y hy v
     have hh := (abs_le.mp ((hN n hn).2 y hy v)).2
     change ((X.term (f n)).S.base.metric 0).inner (maps.partialDiffeomorph n y)
-      (mfderiv I3 I3 (maps.partialDiffeomorph n) y v)
-      (mfderiv I3 I3 (maps.partialDiffeomorph n) y v) - L.metric.inner y v v ≤
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) y v)
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) y v) - L.metric.inner y v v ≤
         (D ^ 2 - 1) * L.metric.inner y v v at hh
     nlinarith only [hh]
   have hdist := maps.tendsto_edist_map_zero hupper hconv
@@ -88,7 +88,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_near_scalar_blowup_endpoi
           (ell : ℕ → ℝ) (rho : ℝ), 0 < rho → Tendsto ell atTop (𝓝 rho) →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
             metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
-          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := I3))
+          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
             (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
             (C : MetricConvergenceData maps),
             (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →

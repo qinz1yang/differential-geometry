@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExten
 
 namespace ObservedHistory
 
-theorem drvSlots_Hs_of_J10_sepT
+theorem depthExtensionBlock_of_derivativeSlots_and_separation
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -141,7 +141,7 @@ theorem drvSlots_Hs_of_J10_sepT
     (Ctime' := Ctime') (Cg := Cg) hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT
     hsmall hclock seedTrace a₀X ha₀X hpinX ys R L hR hRlim hL hgood hwin hRa qX T₀X hT₀X recordsX
     hOldX hcanX hDmX haccX hmX hsepT hfinX
-  have hextE := crossingDepthHI_extend_noJ10_sepT hphi recordsF hHI hend hGi hcan hδF hqcan hpar
+  have hextE := depthExtendable_of_lateHamiltonIvey hphi recordsF hHI hend hGi hcan hδF hqcan hpar
     hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
     hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX
     hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepT hfinX

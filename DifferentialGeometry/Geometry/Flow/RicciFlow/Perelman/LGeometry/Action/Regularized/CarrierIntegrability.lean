@@ -21,7 +21,7 @@ variable {D : RealTimeInterval}
 theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_of_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) (hab : a ≤ b) (p : M) (gamma : Real → M)
     (u : timeH1 E (b - a))
     (hsrc : MapsTo gamma (Icc a b) (chartAt H p).source)
@@ -43,7 +43,7 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_of_carrier
 theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_partition_of_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
     (p : Fin m → M) (gamma : Real → M)
@@ -77,7 +77,7 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_partition_of_carrie
 theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) (hab : a ≤ b) (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :

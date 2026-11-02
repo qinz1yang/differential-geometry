@@ -39,7 +39,7 @@ private theorem sum_ite_mul
 
 private theorem metricNabla2Ric_nabla20SRealizesAt
     (g : SmoothRiemannianMetric I M) (x : M) :
-    Nabla20SRealizesAt (I := I) 2 (metricCov g)
+    SecondNablaRealizesAt (I := I) 2 (metricCov g)
       (metricRicci g) (metricNablaRic g) x ((metricNabla2Ric g) x) := by
   constructor
   · intro x X slots
@@ -154,7 +154,7 @@ private theorem ricciSquare_apply_orthonormal
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   rw [ricciSquare_apply_def, metricTraceFirstTwo0STensor_apply,
     metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis delta hinv]
-  unfold metricTrace0S2InBasis ricciQuadraticAt oneUp02CompAt
+  unfold metricTrace0S2InBasis ricciQuadraticAt raisedSecondCompAt
   simp only [delta, identityInvMetric, diagonalInvMetric]
   simp only [Tensor0SSpace.domDomCongr_apply, Tensor0SSpace.product_apply]
   have hleft (i j : Idx) :

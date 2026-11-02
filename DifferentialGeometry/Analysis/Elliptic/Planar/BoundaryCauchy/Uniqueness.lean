@@ -27,7 +27,7 @@ private theorem pair_eq_zero_on_half_ball_of_dbar_bound
   have hAB : ∀ᵐ z : closedBall a R ∂(volume.comap ((↑) : closedBall a R → ℂ)),
       ‖A z‖ ≤ C := Eventually.of_forall fun z => hAbound z
   obtain ⟨P, _, hnear, _, hrep, hunit, hweak⟩ :=
-    DiskRegularity.ConsumerAudit.bounded_measurable_unit_gauge_with_weak_equation
+    DiskRegularity.bounded_measurable_unit_gauge_with_weak_equation
       a R hR (fun z : closedBall a R => A z) hAR C hC hAB hk
   let P₀ : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) := fun z =>
     1 + diskCauchyIntegral (fun w : closedBall a R => A w * P w) z

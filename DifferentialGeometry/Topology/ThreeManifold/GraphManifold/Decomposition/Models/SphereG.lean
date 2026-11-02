@@ -17,7 +17,7 @@ def spherePrepared : PreparedGraphManifoldRows sphereW (BoundaryTori.empty spher
 theorem spherePrepared_rows : spherePrepared.rows = sphereRowsW sphereJunctions :=
   (exists_prepared (sphereRowsW sphereJunctions)).choose_spec
 
-def sphereSafe : ProducerSafeNeighbourhoods spherePrepared.rows :=
+def sphereSafe : SafeNeighbourhoods spherePrepared.rows :=
   (exists_safeNeighbourhoods spherePrepared.rows).some
 
 def sphereAdapted : AdaptedEdgeRimWithLocalCorners spherePrepared sphereSafe :=
@@ -148,7 +148,7 @@ theorem sphereCertificate_rimProduct : sphereCertificate.1.RimProduct :=
   sphereCertificate.2
 
 theorem sphereCertificate_fibre : sphereCertificate.1.EdgeCircleFibreCompatible :=
-  strongCertificateOfAdapted_GFIN_edgeCircleFibreCompatible _ _ _
+  strongCertificateOfAdapted_edgeCircleFibreCompatible _ _ _
 
 theorem sphereCertificate_twoHandles : sphereCertificate.1.handleCount = 2 := by
   have h := Fintype.card_congr sphereAdapted.components.handleEquiv

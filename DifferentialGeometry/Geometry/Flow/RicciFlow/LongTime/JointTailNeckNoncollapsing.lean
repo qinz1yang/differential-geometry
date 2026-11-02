@@ -89,7 +89,7 @@ theorem j10ResE3_of_seq {K : ℕ → RetainedCoreHistory.{u}}
             (σ n : ℝ) - ((K n).prefixAt (j n).castSucc).time i.succ ≤
               (1 - 1 / ((n : ℝ) + 2)) * ((((K n).prefixLateRecords (j n).castSucc (recordsK n) i
                 hi).static b).neck.scale)⁻¹) :
-    J10ResE3 K σ yK qK T₀K recordsK := by
+    pointwiseCapWindowAvoidanceResidual K σ yK qK T₀K recordsK := by
   classical
   intro n jn hjt htj yG hyG
   choose jc hjtc htjc using hev

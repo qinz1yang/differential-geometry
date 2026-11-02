@@ -273,7 +273,7 @@ lemma norm_signFlipFun {n : ℕ} [NeZero n]
   · change ‖signFlipFun n y j‖ ^ 2 = ‖y j‖ ^ 2
     rw [signFlipFun_apply_ne _ _ hj]
 
-def signFlipLIE (n : ℕ) [NeZero n] :
+def signFlipLinearIsometryEquiv (n : ℕ) [NeZero n] :
     EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n) where
   toLinearEquiv :=
     { toFun := signFlipFun n
@@ -284,17 +284,17 @@ def signFlipLIE (n : ℕ) [NeZero n] :
       right_inv := signFlipFun_signFlipFun }
   norm_map' := norm_signFlipFun
 
-@[simp] lemma signFlipLIE_apply {n : ℕ} [NeZero n]
+@[simp] lemma signFlipLinearIsometryEquiv_apply {n : ℕ} [NeZero n]
     (y : EuclideanSpace ℝ (Fin n)) :
-    signFlipLIE n y = signFlipFun n y := rfl
+    signFlipLinearIsometryEquiv n y = signFlipFun n y := rfl
 
-@[simp] lemma signFlipLIE_symm_apply {n : ℕ} [NeZero n]
+@[simp] lemma signFlipLinearIsometryEquiv_symm_apply {n : ℕ} [NeZero n]
     (y : EuclideanSpace ℝ (Fin n)) :
-    (signFlipLIE n).symm y = signFlipFun n y := rfl
+    (signFlipLinearIsometryEquiv n).symm y = signFlipFun n y := rfl
 
 lemma continuous_signFlipFun {n : ℕ} [NeZero n] :
     Continuous (signFlipFun n) :=
-  (signFlipLIE n).toContinuousLinearEquiv.continuous
+  (signFlipLinearIsometryEquiv n).toContinuousLinearEquiv.continuous
 
 lemma measurable_signFlipFun {n : ℕ} [NeZero n] :
     Measurable (signFlipFun n) :=
@@ -304,7 +304,7 @@ lemma measurePreserving_signFlipFun {n : ℕ} [NeZero n] :
     MeasurePreserving (signFlipFun n)
       (volume : Measure (EuclideanSpace ℝ (Fin n)))
       (volume : Measure (EuclideanSpace ℝ (Fin n))) := by
-  have h := (signFlipLIE n).measurePreserving
+  have h := (signFlipLinearIsometryEquiv n).measurePreserving
   exact h
 
 lemma signFlipFun_image_openHalfSpace_eq {n : ℕ} [NeZero n] :
@@ -715,7 +715,7 @@ theorem memLp_evenReflectGrad_of_contDiff_hasCompactSupport
 
 lemma contDiff_signFlipFun {n : ℕ} [NeZero n] {k : WithTop ℕ∞} :
     ContDiff ℝ k (signFlipFun n) :=
-  (signFlipLIE n).toContinuousLinearEquiv.contDiff
+  (signFlipLinearIsometryEquiv n).toContinuousLinearEquiv.contDiff
 
 lemma contDiff_comp_signFlipFun {n : ℕ} [NeZero n]
     {f : EuclideanSpace ℝ (Fin n) → ℝ} {k : WithTop ℕ∞} (hf : ContDiff ℝ k f) :
@@ -845,7 +845,7 @@ theorem fderiv_evenReflect_apply_single_eq_evenReflectGrad
   rw [fderiv_fun_add hf_diff.differentiableAt hg_diff.differentiableAt]
   rw [add_apply]
   set iso : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
-    (signFlipLIE n).toContinuousLinearEquiv with hiso_def
+    (signFlipLinearIsometryEquiv n).toContinuousLinearEquiv with hiso_def
   have h_iso_apply : ∀ z, (iso : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) z =
     signFlipFun n z := by
     intro z; rfl
@@ -1010,19 +1010,19 @@ private noncomputable def basisE0 (n : ℕ) [NeZero n] :
     EuclideanSpace ℝ (Fin n) :=
   EuclideanSpace.single (0 : Fin n) (1 : ℝ)
 
-@[simp] lemma basisE0_apply_zero {n : ℕ} [NeZero n] :
+@[simp] lemma basisZero_apply_zero {n : ℕ} [NeZero n] :
     (basisE0 n) 0 = 1 := by
   unfold basisE0
   rw [PiLp.single_apply]
   simp
 
-@[simp] lemma basisE0_apply_ne {n : ℕ} [NeZero n] {j : Fin n} (hj : j ≠ 0) :
+@[simp] lemma basisZero_apply_ne {n : ℕ} [NeZero n] {j : Fin n} (hj : j ≠ 0) :
     (basisE0 n) j = 0 := by
   unfold basisE0
   rw [PiLp.single_apply]
   simp [hj]
 
-lemma norm_basisE0 {n : ℕ} [NeZero n] : ‖basisE0 n‖ = 1 := by
+lemma norm_basisZero {n : ℕ} [NeZero n] : ‖basisE0 n‖ = 1 := by
   unfold basisE0
   simp
 
@@ -1030,25 +1030,25 @@ private noncomputable def shiftDownE0 {n : ℕ} [NeZero n] (δ : ℝ) :
     EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) :=
   fun y => y - δ • basisE0 n
 
-@[simp] lemma shiftDownE0_apply_zero {n : ℕ} [NeZero n]
+@[simp] lemma shiftDownBasisZero_apply_zero {n : ℕ} [NeZero n]
     (δ : ℝ) (y : EuclideanSpace ℝ (Fin n)) :
     (shiftDownE0 δ y) 0 = y 0 - δ := by
   unfold shiftDownE0
-  rw [PiLp.sub_apply, PiLp.smul_apply, basisE0_apply_zero, smul_eq_mul, mul_one]
+  rw [PiLp.sub_apply, PiLp.smul_apply, basisZero_apply_zero, smul_eq_mul, mul_one]
 
-@[simp] lemma shiftDownE0_apply_ne {n : ℕ} [NeZero n]
+@[simp] lemma shiftDownBasisZero_apply_ne {n : ℕ} [NeZero n]
     (δ : ℝ) (y : EuclideanSpace ℝ (Fin n)) {j : Fin n} (hj : j ≠ 0) :
     (shiftDownE0 δ y) j = y j := by
   unfold shiftDownE0
-  rw [PiLp.sub_apply, PiLp.smul_apply, basisE0_apply_ne hj, smul_eq_mul, mul_zero,
+  rw [PiLp.sub_apply, PiLp.smul_apply, basisZero_apply_ne hj, smul_eq_mul, mul_zero,
     sub_zero]
 
-lemma contDiff_shiftDownE0 {n : ℕ} [NeZero n] (δ : ℝ) {k : WithTop ℕ∞} :
+lemma contDiff_shiftDownBasisZero {n : ℕ} [NeZero n] (δ : ℝ) {k : WithTop ℕ∞} :
     ContDiff ℝ k (shiftDownE0 (n := n) δ) := by
   unfold shiftDownE0
   exact contDiff_id.sub contDiff_const
 
-lemma fderiv_shiftDownE0 {n : ℕ} [NeZero n] (δ : ℝ)
+lemma fderiv_shiftDownBasisZero {n : ℕ} [NeZero n] (δ : ℝ)
     (y : EuclideanSpace ℝ (Fin n)) :
     fderiv ℝ (shiftDownE0 (n := n) δ) y =
       ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
@@ -1063,7 +1063,7 @@ private noncomputable def shiftDownFun {n : ℕ} [NeZero n] (δ : ℝ)
 lemma contDiff_shiftDownFun {n : ℕ} [NeZero n] (δ : ℝ) {k : WithTop ℕ∞}
     {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : ContDiff ℝ k f) :
     ContDiff ℝ k (shiftDownFun (n := n) δ f) :=
-  hf.comp (contDiff_shiftDownE0 (n := n) δ)
+  hf.comp (contDiff_shiftDownBasisZero (n := n) δ)
 
 lemma fderiv_shiftDownFun_apply
     {n : ℕ} [NeZero n] (δ : ℝ)
@@ -1074,12 +1074,12 @@ lemma fderiv_shiftDownFun_apply
   classical
   have hf_diff : Differentiable ℝ f := hf.differentiable (by simp)
   have hg_diff : Differentiable ℝ (shiftDownE0 (n := n) δ) :=
-    (contDiff_shiftDownE0 (n := n) (k := (1 : WithTop ℕ∞)) δ).differentiable_one
+    (contDiff_shiftDownBasisZero (n := n) (k := (1 : WithTop ℕ∞)) δ).differentiable_one
   have h_fun_eq : shiftDownFun (n := n) δ f = f ∘ shiftDownE0 δ := rfl
   rw [h_fun_eq]
   rw [fderiv_comp y hf_diff.differentiableAt hg_diff.differentiableAt]
   rw [ContinuousLinearMap.coe_comp, Function.comp_apply]
-  rw [fderiv_shiftDownE0]
+  rw [fderiv_shiftDownBasisZero]
   simp
 
 private noncomputable def shiftDownE0Homeo {n : ℕ} [NeZero n] (δ : ℝ) :
@@ -1089,7 +1089,7 @@ private noncomputable def shiftDownE0Homeo {n : ℕ} [NeZero n] (δ : ℝ) :
   left_inv := by intro y; unfold shiftDownE0; simp
   right_inv := by intro y; unfold shiftDownE0; simp
   continuous_toFun :=
-    (contDiff_shiftDownE0 (n := n) (k := (0 : WithTop ℕ∞)) δ).continuous
+    (contDiff_shiftDownBasisZero (n := n) (k := (0 : WithTop ℕ∞)) δ).continuous
   continuous_invFun := continuous_id.add continuous_const
 
 private lemma shiftDownFun_eq_comp {n : ℕ} [NeZero n] (δ : ℝ)
@@ -1126,7 +1126,7 @@ lemma tsupport_shiftDownFun_subset_openHalfSpace
       DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace :=
     hf_support hy
   have h0 : (0 : ℝ) ≤ (shiftDownE0 δ y) 0 := h_y_in_closed
-  rw [shiftDownE0_apply_zero] at h0
+  rw [shiftDownBasisZero_apply_zero] at h0
   change (0 : ℝ) < y 0
   linarith
 
@@ -1185,7 +1185,7 @@ lemma tsupport_shiftDownFun_subset_ball
     have hdist_eq' : dist (shiftDownE0 δ y) x₀ = ‖shiftDownE0 δ y - x₀‖ :=
       dist_eq_norm _ _
     have h_norm_e0 : ‖δ • basisE0 (n := n)‖ = δ := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hδ, norm_basisE0, mul_one]
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hδ, norm_basisZero, mul_one]
     calc dist y x₀ = ‖y - x₀‖ := hdist_eq
       _ = ‖(shiftDownE0 δ y - x₀) + δ • basisE0 n‖ := by rw [h_eq]
       _ ≤ ‖shiftDownE0 δ y - x₀‖ + ‖δ • basisE0 n‖ := norm_add_le _ _
@@ -1355,14 +1355,14 @@ lemma norm_evenReflectGrad_shiftDownFun_apply_le_sup
     norm_evenReflectGrad_apply_le (shiftDownFun (n := n) δ f) y i
   have hf_diff : Differentiable ℝ f := hf.differentiable (by simp)
   have hg_diff : Differentiable ℝ (shiftDownE0 (n := n) δ) :=
-    (contDiff_shiftDownE0 (n := n) (k := (1 : WithTop ℕ∞)) δ).differentiable_one
+    (contDiff_shiftDownBasisZero (n := n) (k := (1 : WithTop ℕ∞)) δ).differentiable_one
   have h_fderiv_eq :
       fderiv ℝ (shiftDownFun (n := n) δ f) (evenReflectFun n y) =
         fderiv ℝ f (shiftDownE0 δ (evenReflectFun n y)) := by
     have h_fun_eq : shiftDownFun (n := n) δ f = f ∘ shiftDownE0 δ := rfl
     rw [h_fun_eq]
     rw [fderiv_comp _ hf_diff.differentiableAt hg_diff.differentiableAt]
-    rw [fderiv_shiftDownE0]
+    rw [fderiv_shiftDownBasisZero]
     ext v
     simp
   rw [h_fderiv_eq] at h_bound

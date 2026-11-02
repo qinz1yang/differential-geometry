@@ -17,19 +17,19 @@ open DifferentialGeometry.Topology.Manifold
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_ball_chart_eqOn_tube_neighborhood_of_core_ball_chart
     (cap : LocalCap S eps x t U)
-    (A : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+    (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (hA : Metric.closedBall (0 : ThreeSpace) 1 ⊆ A.source)
     (hcore : A '' Metric.closedBall (0 : ThreeSpace) 1 = cap.core.carrier) :
-    ∃ B : PartialDiffeomorph I3 I3 ThreeSpace M ∞,
+    ∃ B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source ∧
       B '' Metric.closedBall (0 : ThreeSpace) 1 = U ∧
-      ∃ F : ThreeSpace ≃ₘ⟮I3, I3⟯ ThreeSpace,
+      ∃ F : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace,
         F '' Metric.closedBall (0 : ThreeSpace) 1 = Metric.closedBall (0 : ThreeSpace) 1 ∧
         (∀ z ∈ Metric.closedBall (0 : ThreeSpace) 1, B ((1 / 2 : ℝ) • z) = A (F z)) ∧
         (∀ q : Sphere 2, ∀ a ∈ Icc (0 : ℝ) 1,
@@ -54,13 +54,13 @@ theorem LocalCap.exists_ball_chart_eqOn_tube_neighborhood_of_core_ball_chart
 
 theorem LocalCap.exists_ball_chart_of_core_ball_chart
     (cap : LocalCap S eps x t U)
-    (A : PartialDiffeomorph I3 I3 ThreeSpace M ∞)
+    (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (hA : Metric.closedBall (0 : ThreeSpace) 1 ⊆ A.source)
     (hcore : A '' Metric.closedBall (0 : ThreeSpace) 1 = cap.core.carrier) :
-    ∃ B : PartialDiffeomorph I3 I3 ThreeSpace M ∞,
+    ∃ B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source ∧
       B '' Metric.closedBall (0 : ThreeSpace) 1 = U ∧
-      ∃ F : ThreeSpace ≃ₘ⟮I3, I3⟯ ThreeSpace,
+      ∃ F : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace,
         F '' Metric.closedBall (0 : ThreeSpace) 1 = Metric.closedBall (0 : ThreeSpace) 1 ∧
         (∀ z ∈ Metric.closedBall (0 : ThreeSpace) 1, B ((1 / 2 : ℝ) • z) = A (F z)) ∧
         ∀ q : Sphere 2, ∀ a ∈ Icc (0 : ℝ) 1,

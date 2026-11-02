@@ -45,7 +45,7 @@ def chartTensorInnerPointwise0sBilin
     (fun c S T =>
       chartTensorInnerPointwise_0s_smul_right (I := I) (M := M) g α b s c S T)
 
-@[simp] lemma chartTensorInnerPointwise_0sBilin_apply
+@[simp] lemma chartTensorInnerPointwise_bilinear_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (α b : M)
     (S T : Tensor0SModel s ℝ E) :
     chartTensorInnerPointwise0sBilin (I := I) (M := M) g s α b S T =
@@ -74,7 +74,7 @@ noncomputable def chartTensorInnerPointwise0sCLM
         rw [chartTensorInnerPointwise_0s_smul_left]
         rfl }
 
-@[simp] lemma chartTensorInnerPointwise_0sCLM_apply
+@[simp] lemma chartTensorInnerPointwise_continuousLinearMap_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (α b : M)
     (S T : Tensor0SModel s ℝ E) :
     chartTensorInnerPointwise0sCLM (I := I) (M := M) g s α b S T =
@@ -151,7 +151,7 @@ private lemma chartTensorInnerPointwise_0sCLM_succ_eq
   intro S
   refine ContinuousLinearMap.ext ?_
   intro T
-  rw [chartTensorInnerPointwise_0sCLM_apply, chartTensorInnerPointwise_0s_succ]
+  rw [chartTensorInnerPointwise_continuousLinearMap_apply, chartTensorInnerPointwise_0s_succ]
   rw [sum_apply, sum_apply]
   refine Finset.sum_congr rfl ?_
   intro i _
@@ -160,7 +160,7 @@ private lemma chartTensorInnerPointwise_0sCLM_succ_eq
   intro j _
   rw [smul_apply, smul_apply,
     composeCurryAtIJ_apply, smul_eq_mul,
-    chartTensorInnerPointwise_0sCLM_apply]
+    chartTensorInnerPointwise_continuousLinearMap_apply]
 
 end Tensor0SRiemannian
 end Tensor

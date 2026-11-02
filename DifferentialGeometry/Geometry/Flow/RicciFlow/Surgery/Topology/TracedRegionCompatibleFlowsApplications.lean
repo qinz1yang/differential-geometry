@@ -16,7 +16,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
-theorem A12_compatible_common_flows_of_common_depth (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_compatible_common_flows_of_common_depth (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (ρ : ℕ → ℝ) {τ K : ℝ}
     (h : ∀ k, H.isTracedRegion t p (ρ k) τ K) :
     ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t), a.val = t.val - τ ∧
@@ -34,7 +34,7 @@ theorem A12_compatible_common_flows_of_common_depth (H : ObservedHistory.{u})
           ((S k).base.metric v).restrictOpenOfSubset (inf_le_left : U k ⊓ U l ≤ U k) =
             ((S l).base.metric v).restrictOpenOfSubset (inf_le_right : U k ⊓ U l ≤ U l) := by
   obtain ⟨a, hat, ha, U, S, hU, hS, hcurrent, hRm, hcompat⟩ :=
-    A12_compatible_common_flows H t p ρ (fun _ => τ) (fun _ => K) h
+    ObservedHistory.exists_compatible_common_flows H t p ρ (fun _ => τ) (fun _ => K) h
   have hval : ∀ k, (a k).val = (a 0).val := fun k => by rw [ha k, ha 0]
   have hwin : ∀ k, Icc (a 0).val t.val = Icc (a k).val t.val := fun k => by rw [hval k]
   refine ⟨a 0, hat 0, ha 0, U,

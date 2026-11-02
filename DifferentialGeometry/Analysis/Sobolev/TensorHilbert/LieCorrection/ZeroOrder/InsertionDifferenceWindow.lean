@@ -65,7 +65,7 @@ private theorem omegaDiffAntidiagonalTupleGridWindow
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := by
   classical
   obtain ⟨Kcg, hKcg_nn, hcg⟩ :=
-    riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
+    riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   let Wfix : SmoothCcTensor g₀ 0 3 := metricLoweredConnectionDifference (I := I) (M := M) g₀ g_bg g₀
   choose S hS_nn hS using fun i : ℕ =>
     exists_bound_riemannianFiberNormSq_smoothCcTensor

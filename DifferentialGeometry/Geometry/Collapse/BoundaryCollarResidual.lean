@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerT3
-import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeq
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBoundCuspConstructionInputs
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletion
 
 set_option autoImplicit false
 
@@ -28,7 +28,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-def BoundaryPacketRestBFR_BQ2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+def BoundaryCollarCompletionResidual (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn : ℝ) (idx : ℝ)
     (Λ w : ℝ) (β : ℕ → ℝ)
     (Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN : ℝ)
@@ -127,7 +127,7 @@ def BoundaryPacketRestBFR_BQ2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier
         (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v) ∧
       letI := inducedMetricSpace ĝ
       ∃ _ : CompleteSpace (W.pieceInterior ⊤),
-      ∃ F : LocalPacketsOnBFR (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+      ∃ F : LocalChartFamilyWithRankBoundOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
           (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
           T V vs ζ Λ' {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
           {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
@@ -219,29 +219,29 @@ def BoundaryPacketRestBFR_BQ2 (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier
             riemannianBallOf g z.val (F.zero.zero z hz).radius)
           (⋃ i, tsupport (P.toBoundaryCollar.block i))))
 
-theorem boundaryPacketsOutBFR_iff_rest {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+theorem boundaryCollarCompletion_iff_residual {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {δn : ℝ}
     {B : NearlyCuspidalBoundary W g K δn} {idx : ℝ} {Λ w : ℝ} {β : ℕ → ℝ}
     {Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN : ℝ} :
-    BoundaryPacketsOutBFR W g K A δn B idx Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    BoundaryCollarCompletion W g K A δn B idx Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
         vs ζ Λ' βd εN ↔
       ∃ P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN), P.cusp = B ∧
-        BoundaryPacketRestBFR_BQ2 W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+        BoundaryCollarCompletionResidual W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
           T V vs ζ Λ' βd εN P :=
   ⟨fun h => h, fun h => h⟩
 
-namespace BoundaryPacketRestBFR_BQ2
+namespace BoundaryCollarCompletionResidual
 
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {δn idx Λ w : ℝ}
   {β : ℕ → ℝ} {Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN : ℝ}
   {P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN)}
 
-theorem ratio_le (h : BoundaryPacketRestBFR_BQ2 W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε γc
+theorem ratio_le (h : BoundaryCollarCompletionResidual W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN P) : δn ≤ βd ^ 2 / 1000 :=
   h.1
 
-theorem alternative (h : BoundaryPacketRestBFR_BQ2 W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε
+theorem alternative (h : BoundaryCollarCompletionResidual W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN P) :
     (∃ (i j : Fin P.cusp.count), i ≠ j ∧
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
@@ -259,6 +259,6 @@ theorem alternative (h : BoundaryPacketRestBFR_BQ2 W g K A δn idx Λ w β Δ σ
   rcases h with h | ⟨h, -, -⟩
   exacts [Or.inl h, Or.inr h]
 
-end BoundaryPacketRestBFR_BQ2
+end BoundaryCollarCompletionResidual
 
 end DifferentialGeometry.Geometry.Collapse

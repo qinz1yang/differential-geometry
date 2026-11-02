@@ -68,7 +68,7 @@ theorem coneWord_prod {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 ≤ p₂
   | zero => rw [h0, zero_add, pow_one]
   | succ n ih => rw [coneWord, Monoid.CoprodI.NeWord.append_prod, ih, h0, ← pow_succ]
 
-theorem coneXY_zpow_injective {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 ≤ p₂) :
+theorem coneX_mul_coneY_zpow_injective {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 ≤ p₂) :
     Function.Injective fun m : ℤ => (coneX p₁ p₂ * coneY p₁ p₂) ^ m := by
   intro m m' h
   simp only at h
@@ -216,7 +216,7 @@ theorem twoFillingPort_injective {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ :
     pantsDetect_apply] at h'
   have h2 := congrArg Prod.snd h'
   simp only [map_zpow, map_mul, FreeGroup.lift_apply_of] at h2
-  have hm : toAdd v.1 = toAdd v'.1 := coneXY_zpow_injective hp₁ hp₂ h2
+  have hm : toAdd v.1 = toAdd v'.1 := coneX_mul_coneY_zpow_injective hp₁ hp₂ h2
   have h1 := congrArg (fun z => toAdd z.1) h'
   simp only [map_zpow, map_mul, FreeGroup.lift_apply_of, toAdd_mul, toAdd_zpow, toAdd_ofAdd,
     hm] at h1

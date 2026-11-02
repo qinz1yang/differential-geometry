@@ -9,7 +9,7 @@ open Set
 
 namespace DifferentialGeometry.Geometry.Fibration
 
-theorem finite_packet_parameters {ι κ : Type*} [Finite ι] {r : ι → ι → Prop}
+theorem exists_dependent_parameter_selection {ι κ : Type*} [Finite ι] {r : ι → ι → Prop}
     (hacyclic : ∀ i, ¬ Relation.TransGen r i i) (mode : ι → Fin 3)
     (upper lower : ι → Finset κ)
     (bound : ∀ i, (∀ j, r j i → ℝ) → κ → ℝ)

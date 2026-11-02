@@ -191,7 +191,7 @@ variable [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace
   [hNonempty : Nonempty M] [SigmaCompactSpace M]
 
 omit hNonempty in
-theorem rfs_csf_boundary_isotopy_of_producerOnSuperwindow {α β : ℝ}
+theorem boundary_isotopy_of_velocityExtension_on_superwindow {α β : ℝ}
     (hα : α ≤ a) (hβ : b ≤ β)
     (h : ∀ γ : ℝ → ContinuousFreeLoop M,
       (curveOfLoopFamily γ).SmoothOn (I := I) (Icc α β) →

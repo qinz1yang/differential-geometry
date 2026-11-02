@@ -60,7 +60,7 @@ theorem exclusion_inputs
   have henc := (P.toLocalChartFamilyE.edge_enclosure hΔ hμ hτ hlam hi (a := 401 / 100)
     (by norm_num) (by norm_num) hq hηq htq).2 (by norm_num)
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := hlam.trans (by norm_num)
-  exact ⟨henc, fun h0 => zero_exclusion P.toLocalChartPackets hΔ hΛ hΔΛ hT h0 henc,
+  exact ⟨henc, fun h0 => zero_exclusion P.toLocalChartAtlas hΔ hΛ hΔΛ hT h0 henc,
     fun h1 hsl => slim_exclusion P.toLocalChartFamily hΔ hΛ hΔΛ hσs hσs1 h1 hsl henc⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -14,15 +14,15 @@ universe u
 
 namespace ObservedHistory
 
-open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_CXOU2_pos p6CoarseC)
+open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos p6CoarseC)
 
 theorem exists_uniform_constants_of_coarse_body_exclusion (h : NotKKernelExpT.{u}) : NotKKernelT.{u} :=
-  ⟨LongTime.epsW.{u}, epsW_CXOU2_pos.{u}, fun ε hε hs hW hX hN hc =>
+  ⟨LongTime.epsW.{u}, LongTime.epsW_pos.{u}, fun ε hε hs hW hX hN hc =>
     ⟨LongTime.p6CoarseC.{u} ε, DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC.{u} ε,
       h ε hε hs hW hX hN hc⟩⟩
 
 theorem exists_uniform_constants_of_last_slab_body_exclusion (h : KernelExpT.{u}) : KernelT.{u} :=
-  ⟨LongTime.epsW.{u}, epsW_CXOU2_pos.{u}, fun ε hε hs hW hX hN hc =>
+  ⟨LongTime.epsW.{u}, LongTime.epsW_pos.{u}, fun ε hε hs hW hX hN hc =>
     ⟨LongTime.p6CoarseC.{u} ε, DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC.{u} ε,
       h ε hε hs hW hX hN hc⟩⟩
 

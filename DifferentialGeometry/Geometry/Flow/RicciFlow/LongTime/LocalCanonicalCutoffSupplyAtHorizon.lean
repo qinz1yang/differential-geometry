@@ -159,7 +159,7 @@ theorem finalSlabDerivative_qcanSup {pBase : CutoffParameters}
   intro y t ht hR
   exact h.2 n hK y t ht ((DifferentialGeometry.RicciFlow.LongTime.qcanSup_mono S ht.2.le).trans_lt hR)
 
-def lateThrJF {P : OrientedThreeStage.{u}} {g : P.Metric}
+def lateCanonicalCutoffThreshold {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (a₀ : ℝ)
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : CutoffParameters,
@@ -188,7 +188,7 @@ def lateThrJF {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 namespace ObservedHistory
 
-theorem hgapJF_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonical_cutoff_fourfold_gap_at_horizon_of_prepared_spatial_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -220,7 +220,7 @@ theorem hgapJF_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJF a₀ records hP5L hδq hanti n ≤ T₀ n)
+    (hT₀ : ∀ n, lateCanonicalCutoffThreshold a₀ records hP5L hδq hanti n ≤ T₀ n)
     (hJ11F : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -855,7 +855,7 @@ theorem hgapJF_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
       (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti
   have hT₀' : ∀ n, Classical.choose pch n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    unfold lateThrJF at h
+    unfold lateCanonicalCutoffThreshold at h
     simp only [eq_true ha₀, dite_true] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
@@ -907,7 +907,7 @@ theorem hgapJF_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale (c n) (hc n),
     fun n => q.rescale (c n) (hc n), fun n => (Ho n).recordsKRescale (hc n) (recordsK n),
     fun n => a₀ / c n, ⟨fun n i => (records (ind n) i).rescale (c n) (hc n)⟩, hPhi,
-    fun n => (Ho n).hHI_rescale (hc n) (hHI (ind n)),
+    fun n => (Ho n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI (ind n)),
     fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcan n),
     fun n => (Ho n).hδF_rescale (hc n) (hδ n), hacc, hrad, hord,
     fun n => (Ho n).hscaleK_rescale (hc n) (recordsK n) (hJ6 n),
@@ -925,7 +925,7 @@ theorem hgapJF_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     hJ10, hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
-theorem hgapJF8_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_at_horizon_of_prepared_spatial_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -957,7 +957,7 @@ theorem hgapJF8_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     {T₀ Qt : ℕ → ℝ}
-    (hT₀ : ∀ n, lateThrJF a₀ records hP5L hδq hanti n ≤ T₀ n)
+    (hT₀ : ∀ n, lateCanonicalCutoffThreshold a₀ records hP5L hδq hanti n ≤ T₀ n)
     (hJ11F8 : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -1604,7 +1604,7 @@ theorem hgapJF8_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
       (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti
   have hT₀' : ∀ n, Classical.choose pch n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    unfold lateThrJF at h
+    unfold lateCanonicalCutoffThreshold at h
     simp only [eq_true ha₀, dite_true] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
@@ -1656,7 +1656,7 @@ theorem hgapJF8_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale (c n) (hc n),
     fun n => q.rescale (c n) (hc n), fun n => (Ho n).recordsKRescale (hc n) (recordsK n),
     fun n => a₀ / c n, ⟨fun n i => (records (ind n) i).rescale (c n) (hc n)⟩, hPhi,
-    fun n => (Ho n).hHI_rescale (hc n) (hHI (ind n)),
+    fun n => (Ho n).inFixedHamiltonIveyRegion_rescale (hc n) (hHI (ind n)),
     fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcan n),
     fun n => (Ho n).hδF_rescale (hc n) (hδ n), hacc, hrad, hord,
     fun n => (Ho n).hscaleK_rescale (hc n) (recordsK n) (hJ6 n),

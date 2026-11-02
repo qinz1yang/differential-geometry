@@ -53,8 +53,8 @@ theorem exists_twoLevel_guard_necked_ray
               ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
                 ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
         CanonicalLateTimeCore F Γ.epsilon
-          (C1P6.{u} p6X1std.{u} Γ)
-          (C2P6.{u} p6X2std.{u} Γ) (p6Ctime.{u} Γ) →
+          (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+          (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) (p6Ctime.{u} Γ) →
       ∃ Hbase : ℝ, 4 ≤ Hbase ∧
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory

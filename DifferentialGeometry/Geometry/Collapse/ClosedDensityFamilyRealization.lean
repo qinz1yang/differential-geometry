@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducer
+import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
 
 set_option autoImplicit false
@@ -45,7 +45,7 @@ def PartialClosedFamilyOnTail (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
       R.later.split.b R.later.split.β₁ ∧
     ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
       Nonempty (PartialClosedFamilyInstance K R M δ εr Λz) ∧
-        Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ Lc18ExclusionOut R M
+        hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnCollapseScaleWindow R M
 
 def PartialClosedFamilyAt (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}

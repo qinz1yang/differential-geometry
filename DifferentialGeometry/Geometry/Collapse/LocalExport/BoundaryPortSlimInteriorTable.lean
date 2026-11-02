@@ -206,7 +206,7 @@ theorem port_slim_interior_table {Γ sg eg : ℝ} (hΓ : 0 < Γ)
             |S.slimEta (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
           dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
           S.slimEta (ref ⟨x, hx⟩) q = S.slimEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
-      (∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+      (∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
         (∀ x ∈ (actualSlots S).stageCloudEnlarged 2,
           (actualSlots S).stageProj 2 (S.boundaryOriginalMap (sel x).val) = x) →
         ∀ L' : ℝ, 0 ≤ L' → L' * sg ≤ 1 / 5 →

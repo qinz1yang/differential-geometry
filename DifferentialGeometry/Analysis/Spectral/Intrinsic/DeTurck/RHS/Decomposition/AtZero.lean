@@ -29,12 +29,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-def ricciDecompositionQA : Fin 4 → Equiv.Perm (Fin 4) :=
+def ricciDecompositionPermutations : Fin 4 → Equiv.Perm (Fin 4) :=
   ![Equiv.swap (0 : Fin 4) 2, Equiv.swap (1 : Fin 4) 3,
     Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3, 1]
 
-def ricciDecompositionQB : Fin 4 → Equiv.Perm (Fin 4) :=
-  fun k => Equiv.swap (0 : Fin 4) 1 * ricciDecompositionQA k
+def ricciDecompositionPairedPermutations : Fin 4 → Equiv.Perm (Fin 4) :=
+  fun k => Equiv.swap (0 : Fin 4) 1 * ricciDecompositionPermutations k
 
 def lieDecompositionQ : Fin 3 → Equiv.Perm (Fin 4) :=
   ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -49,7 +49,7 @@ def ricciDecomposition0
     SmoothCcTensor g 2 2 :=
   ricciOrderZeroRiemannCoeff (I := I) (M := M) g g +
     (2 : ℝ) •
-      (ricciOrderZeroAACommCoeffField (I := I) (M := M) g g₁ +
+      (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g g₁ +
         (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
             (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g g₁ -
               ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g g)
@@ -66,7 +66,7 @@ def ricciDecomposition2
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
     (s : ℝ) : SmoothCcTensor g 4 2 :=
   (2 : ℝ) • riemannPalatiniDecompositionC2Family
-    (I := I) (M := M) g T hδ hδZ ricciDecompositionQA ricciDecompositionQB s
+    (I := I) (M := M) g T hδ hδZ ricciDecompositionPermutations ricciDecompositionPairedPermutations s
 
 def lieDecomposition0
     (g g₁ g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -152,7 +152,7 @@ private lemma ricciDecomposition2_eq
   rw [ricciDecomposition2,
     Geometry.Operator.riemannPalatiniDecomposition_eq_curvatureActionKernel_symm
       (I := I) (M := M) g T hδ hδZ
-      ricciDecompositionQA ricciDecompositionQB (fun _ => rfl) s,
+      ricciDecompositionPermutations ricciDecompositionPairedPermutations (fun _ => rfl) s,
     hsymm, smul_smul]
   rfl
 

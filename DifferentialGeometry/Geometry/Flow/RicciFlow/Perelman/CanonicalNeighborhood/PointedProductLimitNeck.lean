@@ -156,8 +156,8 @@ theorem eventually_exists_localNeck_of_pointed_product_limit
     exact ((derivNorm_le_sup hA' hm _ _ _ (hpreA z hz)).trans_lt hfclose).le)
 
 theorem SpatialCanonicalWitness.exists_neck_of_scaleMetric {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {g : SmoothRiemannianMetric I3 M} {eps C1 C2 c : ℝ} {x : M} (hc : 0 < c)
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 c : ℝ} {x : M} (hc : 0 < c)
     (W : SpatialCanonicalWitness g eps C1 C2 x)
     (h : ∃ neck : SpatialLocalNeck (DifferentialGeometry.scaleMetric c hc g) eps x
       (W.scaleMetric c hc).domain.carrier,
@@ -185,7 +185,7 @@ theorem eventually_exists_localNeck_of_scaled_pointed_product_limit
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), ThreeModel⟯ L.M)
     (hemetric : Diffeomorph.pullbackMetricCross L.metric e = h.prod (euclideanMetric (E := ℝ)))
-    (g : ∀ k, SmoothRiemannianMetric I3 (X.obj k).M) {c : ℕ → ℝ} (hc : ∀ k, 0 < c k)
+    (g : ∀ k, SmoothRiemannianMetric ThreeSpaceModel (X.obj k).M) {c : ℕ → ℝ} (hc : ∀ k, 0 < c k)
     (hX : ∀ k, (X.obj k).metric = DifferentialGeometry.scaleMetric (c k) (hc k) (g k))
     {q A C1 C2 : ℝ} (hq : 0 < q) :
     ∀ᶠ k in atTop, ∀ x : (X.obj (subseq k)).M,

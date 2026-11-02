@@ -18,13 +18,13 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
 
-def quad02
+def tensorQuadraticForm
     {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (v : TangentSpace I x) : Real :=
   A (fun _ : Fin 2 => v)
 
-def eval02
+def tensorBilinearEval
     {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (v w : TangentSpace I x) : Real :=
@@ -35,8 +35,8 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
     {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (v : TangentSpace I x) :
-    eval02 (I := I) (M := M) A v v = quad02 (I := I) (M := M) A v := by
-  unfold eval02 quad02
+    tensorBilinearEval (I := I) (M := M) A v v = tensorQuadraticForm (I := I) (M := M) A v := by
+  unfold tensorBilinearEval tensorQuadraticForm
   congr 1
   funext i
   by_cases hi : i = 0
@@ -48,8 +48,8 @@ theorem tensor02_smul2
     {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (a : Real) (v : TangentSpace I x) :
-    quad02 (I := I) (M := M) A (a • v) =
-      a * a * quad02 (I := I) (M := M) A v := by
+    tensorQuadraticForm (I := I) (M := M) A (a • v) =
+      a * a * tensorQuadraticForm (I := I) (M := M) A v := by
   have hmap := A.map_smul_univ (fun _ : Fin 2 => a) (fun _ : Fin 2 => v)
   have hslots :
       (fun i : Fin 2 => (fun _ : Fin 2 => a) i • (fun _ : Fin 2 => v) i) =
@@ -57,7 +57,7 @@ theorem tensor02_smul2
     funext i
     simp
   rw [hslots] at hmap
-  simpa [quad02, Fin.prod_univ_two, pow_two, smul_eq_mul,
+  simpa [tensorQuadraticForm, Fin.prod_univ_two, pow_two, smul_eq_mul,
     mul_assoc, mul_comm, mul_left_comm] using hmap
 
 end Quadratic
@@ -96,7 +96,7 @@ noncomputable def tensor02EvalCLM {x : M} (v w : TangentSpace I x) :
 @[simp]
 theorem tensor02EvalCLM_apply {x : M} (v w : TangentSpace I x)
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
-    tensor02EvalCLM (I := I) (M := M) v w A = eval02 (I := I) (M := M) A v w :=
+    tensor02EvalCLM (I := I) (M := M) v w A = tensorBilinearEval (I := I) (M := M) A v w :=
   rfl
 
 noncomputable def tensor02EvalSelfCLM {x : M} (v : TangentSpace I x) :
@@ -107,7 +107,7 @@ noncomputable def tensor02EvalSelfCLM {x : M} (v : TangentSpace I x) :
 @[simp]
 theorem tensor02EvalSelfCLM_apply {x : M} (v : TangentSpace I x)
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
-    tensor02EvalSelfCLM (I := I) (M := M) v A = quad02 (I := I) (M := M) A v :=
+    tensor02EvalSelfCLM (I := I) (M := M) v A = tensorQuadraticForm (I := I) (M := M) A v :=
   rfl
 
 end ContinuousEvaluation

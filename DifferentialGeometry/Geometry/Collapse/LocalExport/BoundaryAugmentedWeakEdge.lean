@@ -30,9 +30,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-namespace LocalPacketsOnB
+namespace LocalChartFamilyWithEdgeFamilyOn
 
-variable (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+variable (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
   V vs U₁ U₂ Ue₁ Ue₂)
 
 def edgeBHeight (x : X) : ℝ :=
@@ -42,7 +42,7 @@ def edgeBSum (x : X) : ℝ :=
   ∑ j : F.edgeB.finite_centres.toFinset, F.edgeB.cutoff j x
 
 def edgeBMarker (x : X) : ℝ :=
-  cgpEdgeH (F.edgeBHeight x / Δ) * cfsRamp lc87EdgeTransition (1 / 2) 1 (F.edgeBSum x)
+  cgpEdgeH (F.edgeBHeight x / Δ) * cfsRamp edgeTransition (1 / 2) 1 (F.edgeBSum x)
 
 def edgeBDomain : Set X :=
   {x | ∃ j ∈ F.edgeB.centres, x ∈ ball j (100 * Δ * ρ j) ∧ |F.edgeB.coord j x| < 10 * Δ ∧
@@ -105,7 +105,7 @@ theorem contMDiff_edgeBMarker (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ F.edgeBMarker := by
   let H : X → ℝ := fun x => cgpEdgeH (F.edgeBHeight x / Δ)
-  let ζ : X → ℝ := fun x => cfsRamp lc87EdgeTransition (1 / 2) 1 (F.edgeBSum x)
+  let ζ : X → ℝ := fun x => cfsRamp edgeTransition (1 / 2) 1 (F.edgeBSum x)
   let U : Set X := F.edgeBDomain ∪
     ({x | 1 / 2 < F.edgeBSum x} ∪
       ({x | F.edgeBHeight x < Δ / 5} ∪ {x | 9 * Δ < F.edgeBHeight x}))
@@ -161,7 +161,7 @@ theorem contMDiff_edgeBMarker (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 
     · exact (hH_zero_low hxlow).contMDiffWithinAt
     · exact (hH_zero_high hxhigh).contMDiffWithinAt
   have hζ : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ζ :=
-    (contDiff_cfsRamp lc87EdgeTransition_contDiff (1 / 2) 1).contMDiff.comp
+    (contDiff_cfsRamp edgeTransition_contDiff (1 / 2) 1).contMDiff.comp
       (F.contMDiff_edgeBSum hΛ hΔ hμ hτ hΔΛ)
   have hsupp : tsupport ζ ⊆ U := by
     intro x hx
@@ -172,7 +172,7 @@ theorem contMDiff_edgeBMarker (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 
       intro y hy
       rw [Function.mem_support] at hy
       by_contra hlt
-      exact hy (cfsRamp_eq_zero (fun t ht => lc87EdgeTransition_eq_zero ht) (by norm_num)
+      exact hy (cfsRamp_eq_zero (fun t ht => edgeTransition_eq_zero ht) (by norm_num)
         (le_of_not_ge hlt))
     by_cases hgt : 1 / 2 < F.edgeBSum x
     · exact Or.inr (Or.inl hgt)
@@ -202,7 +202,7 @@ theorem edgeBMarker_ne_zero (hΔ : 0 < Δ) {x : X} (hx : F.edgeBMarker x ≠ 0) 
       1 / 2 ≤ F.edgeBSum x := by
   rw [edgeBMarker] at hx
   have hH : cgpEdgeH (F.edgeBHeight x / Δ) ≠ 0 := left_ne_zero_of_mul hx
-  have hR : cfsRamp lc87EdgeTransition (1 / 2) 1 (F.edgeBSum x) ≠ 0 :=
+  have hR : cfsRamp edgeTransition (1 / 2) 1 (F.edgeBSum x) ≠ 0 :=
     right_ne_zero_of_mul hx
   refine ⟨?_, ?_, ?_⟩
   · by_contra hlt
@@ -216,7 +216,7 @@ theorem edgeBMarker_ne_zero (hΔ : 0 < Δ) {x : X} (hx : F.edgeBMarker x ≠ 0) 
     rw [le_div_iff₀ hΔ]
     linarith only [hΔ, not_le.mp hlt]
   · by_contra hlt
-    exact hR (cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num1)
+    exact hR (cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num1)
       (not_le.mp hlt).le)
 
 theorem tsupport_edgeBMarker_subset_domain (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
@@ -261,7 +261,7 @@ theorem tsupport_edgeBMarker_subset_region (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ 
 
 theorem edgeBMarker_mem_Icc (x : X) : F.edgeBMarker x ∈ Icc (0 : ℝ) 1 := by
   have h1 := cgpEdgeH_mem_Icc (F.edgeBHeight x / Δ)
-  have h2 := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 2) 1 (F.edgeBSum x)
+  have h2 := cfsRamp_mem_Icc edgeTransition_mem_Icc (1 / 2) 1 (F.edgeBSum x)
   rw [edgeBMarker]
   constructor
   · exact mul_nonneg h1.1 h2.1
@@ -300,7 +300,7 @@ theorem tsupport_weakEdgeBlockOn_subset :
   rw [weakEdgeBlockOn, h0, mul_zero, mul_zero]
   rfl
 
-end LocalPacketsOnB
+end LocalChartFamilyWithEdgeFamilyOn
 
 end Carrier
 
@@ -316,7 +316,7 @@ variable {W : CompactCarrier.{0}} (g : SmoothRiemannianMetric W.model W.Carrier)
 theorem contMDiff_weakEdgeBlockW :
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]
-      (F : LocalPacketsOnB (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) ρ hρ Λ β Δ σs K σc
+      (F : LocalChartFamilyWithEdgeFamilyOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) ρ hρ Λ β Δ σs K σc
         μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         {x | ENNReal.ofReal 10 < distanceToBoundary W g x} U₂ Ue₁ Ue₂),
       0 ≤ Λ → 0 < Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 100 * Δ * Λ ≤ 1 / 100 →
@@ -334,7 +334,7 @@ theorem contMDiff_weakEdgeBlockW :
 theorem weakEdgeBlockW_edgePrime_formula :
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]
-      (F : LocalPacketsOnB (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) ρ hρ Λ β Δ σs K σc
+      (F : LocalChartFamilyWithEdgeFamilyOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) ρ hρ Λ β Δ σs K σc
         μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         {x | ENNReal.ofReal 10 < distanceToBoundary W g x} U₂ Ue₁ Ue₂) (x : W.pieceInterior ⊤),
       Subtype.val.extend F.weakEdgeBlockOn 0 x.val =
@@ -345,7 +345,7 @@ theorem weakEdgeBlockW_edgePrime_formula :
 theorem weakEdgeBlockW_eq_zero_of_notMem :
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]
-      (F : LocalPacketsOnB (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) ρ hρ Λ β Δ σs K σc
+      (F : LocalChartFamilyWithEdgeFamilyOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) ρ hρ Λ β Δ σs K σc
         μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         {x | ENNReal.ofReal 10 < distanceToBoundary W g x} U₂ Ue₁ Ue₂) {y : W.Carrier},
       y ∉ (W.pieceInterior ⊤ : Set W.Carrier) →

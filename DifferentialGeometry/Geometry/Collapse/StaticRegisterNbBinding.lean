@@ -96,23 +96,23 @@ theorem nb_cw_slots_max {D : ClosedEarlyData} (S : ClosedStage D) (j : Fin 3) :
         εr e T V vs ζ Λz),
       0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
       1000000 * Δ * Λ < 1 / 100000 →
-      ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+      ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
       (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero j,
         cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero j)
           (sel x) = x) →
       ∀ sg : ℝ, 0 < sg → 128 * stageBufferAt S j * sg ≤ 1 / 5 →
       ∀ Γ : ℝ, 0 < Γ → Γ * ((80 * (5 / 3) + 31) * stageBufferAt S j + 2) < 1 →
-      ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-        Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+        Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
       (∀ x ∈ gafCloud P.toLocalChartFamily P.zero j,
         Module.finrank ℝ (plane x) = gafStageDim j) →
       (∀ x ∈ gafCloud P.toLocalChartFamily P.zero j,
         hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero j ∩
             ball x (sg * ρ (sel x) / Γ))
           ((AffineSubspace.mk' x (plane x) :
-              Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+              Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
             ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) →
-      ∀ (I : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+      ∀ (I : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
         (hI : I.Finite), I ⊆ gafCloud P.toLocalChartFamily P.zero j →
         I.PairwiseDisjoint (fun i => ball i (sg * ρ (sel i))) →
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero j,
@@ -163,7 +163,7 @@ theorem rowsStrategyNbMaxC_below (D : ClosedEarlyData) :
   ΔLow_ge := fun _ _ _ _ => le_rfl
   errorsUp_le := fun _ _ _ => le_rfl
   sectionUp_le := fun _ _ _ _ => le_rfl
-  lfr29W_le := fun _ _ _ _ _ => le_rfl
+  coarseBorderScale_le := fun _ _ _ _ _ => le_rfl
   endpointUp_le := fun _ _ _ _ _ _ => le_rfl
   σcolUp_le := fun _ _ _ _ _ _ _ => le_rfl
   scaleUp_le := fun _ _ _ _ => le_rfl
@@ -192,7 +192,7 @@ theorem ClosedStaticRegister.scaleConstant_maxNb {D : ClosedEarlyData} {T : Clos
 
 theorem ClosedStaticThresholds.inf_constants {D : ClosedEarlyData} (U₁ U₂ : ClosedStaticThresholds D) :
     (U₁.inf U₂).Nb = U₁.Nb ∧ (U₁.inf U₂).cw = U₁.cw ∧ (U₁.inf U₂).I₁ = U₁.I₁ ∧
-      (U₁.inf U₂).lpa02V = U₁.lpa02V ∧ (U₁.inf U₂).H = U₁.H :=
+      (U₁.inf U₂).volumeScale = U₁.volumeScale ∧ (U₁.inf U₂).H = U₁.H :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem closedScaleConstant_inf_ge_right {D : ClosedEarlyData} {U₁ U₂ : ClosedStaticThresholds D}
@@ -225,8 +225,8 @@ theorem rowsStrategy_constants (D : ClosedEarlyData) :
       (rowsStrategy D).Nb = (circleRowsStrategy D).Nb ∧
       (rowsStrategy D).cw = (staticPartialRowsStrategy D).cw ∧
       (rowsStrategy D).cw = (circleRowsStrategy D).cw ∧
-      (rowsStrategy D).lpa02V = (staticPartialRowsStrategy D).lpa02V ∧
-      (rowsStrategy D).lpa02V = (circleRowsStrategy D).lpa02V ∧
+      (rowsStrategy D).volumeScale = (staticPartialRowsStrategy D).volumeScale ∧
+      (rowsStrategy D).volumeScale = (circleRowsStrategy D).volumeScale ∧
       (rowsStrategy D).H = (staticPartialRowsStrategy D).H ∧
       (rowsStrategy D).H = (circleRowsStrategy D).H ∧
       (rowsStrategy D).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 ∧

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreA2Inputs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorSectionalBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SliceLocalCGv3
 import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 import DifferentialGeometry.Topology.ThreeManifold.EventData

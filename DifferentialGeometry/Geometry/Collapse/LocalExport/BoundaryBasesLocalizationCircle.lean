@@ -48,13 +48,13 @@ theorem circleKappa_boundaryOriginalMap (j : S.CircleIdx) (q : W.pieceInterior �
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem c_two_le : c 2 ≤ 1 / 512 :=
@@ -116,7 +116,7 @@ theorem circle_loc (j : S.CircleIdx) {p : W.Carrier}
       S.rho j.1 * S.circleCutoffW j q.val :=
     (S.circleBlock_boundaryOriginalMap j q.val).2
   have hv1 : ‖(S.circleMarker j :
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   obtain ⟨-, ha⟩ := loc_of_piece hR le_rfl (S.norm_circleKappa_le j) hv1 herr hzv hzk hp
   refine ⟨q, rfl, ?_, by linarith only [ha]⟩
@@ -148,7 +148,7 @@ theorem circle_orig_piece (j : S.CircleIdx) {q : W.pieceInterior ⊤}
   have hzv : S.circleMarker j (S.boundaryOriginalMap q.val) = S.rho j.1 * 1 := by
     rw [(S.circleBlock_boundaryOriginalMap j q.val).2, hone]
   have hv1 : ‖(S.circleMarker j :
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   have hE : C.toChain.stageMap 0 q.val = C.toChain.E q.val :=
     DifferentialGeometry.Geometry.Collapse.stageProj_zero S (C.toChain.E q.val)
@@ -156,6 +156,6 @@ theorem circle_orig_piece (j : S.CircleIdx) {q : W.pieceInterior ⊤}
   exact piece_of_orig hR le_rfl (S.norm_circleKappa_le j) hv1 herr hzv hzk
     (by linarith only [hη])
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

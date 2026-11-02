@@ -56,11 +56,11 @@ theorem exists_localized_distance_smoothing_finite_of_arccos [CompleteSpace M] {
       tsupport (fun x => F x - Metric.infDist x Y) ⊆ U ∧
       ∀ x ∈ O, ∀ v ∈ finiteMinimizingDirectionsTo g Y x, ∀ w : TangentSpace I x,
         |mvfderiv (I := I) F x w + g.inner x v w| ≤ ε / 25 * Real.sqrt (g.inner x w w) :=
-  exists_localized_distance_smoothing_lfr02 g hr hnorm hε hY hYne hU hUY
+  exists_localized_distance_smoothing_with_gradient_bound g hr hnorm hε hY hYne hU hUY
     (fun q hq v hv v' hv' => (sqrt_finite_inner_sub_le_arccos g hv.1 hv'.1).trans_lt
       (hdir q hq v hv v' hv')) hC hCU he
 
-theorem exists_localized_point_distance_smoothing_lfr02 [CompleteSpace M] {r : ℕ∞}
+theorem exists_localized_point_distance_smoothing_with_gradient_bound [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -76,7 +76,7 @@ theorem exists_localized_point_distance_smoothing_lfr02 [CompleteSpace M] {r : �
       HasCompactSupport (fun x => F x - dist x p) ∧ tsupport (fun x => F x - dist x p) ⊆ U ∧
       ∀ x ∈ O, ∀ v ∈ finiteMinimizingDirectionsTo g {p} x, ∀ w : TangentSpace I x,
         |mvfderiv (I := I) F x w + g.inner x v w| ≤ ε / 25 * Real.sqrt (g.inner x w w) := by
-  have h := exists_localized_distance_smoothing_lfr02 g hr hnorm hε isClosed_singleton
+  have h := exists_localized_distance_smoothing_with_gradient_bound g hr hnorm hε isClosed_singleton
     (singleton_nonempty p) hU (Set.subset_compl_singleton_iff.mpr hpU) hdiam hC hCU he
   simp only [Metric.infDist_singleton] at h
   exact h

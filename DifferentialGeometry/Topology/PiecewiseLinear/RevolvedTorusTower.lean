@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.IsSpineRevolutionOfOfMemCellInterior
 import DifferentialGeometry.Topology.PiecewiseLinear.RevolutionOfCellInteriorSubsetInterior
-import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFaceBIF
+import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
 
 open Set Topology Metric
 

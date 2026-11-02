@@ -257,7 +257,7 @@ lemma slotCurvSumFib_smul_right (g : SmoothRiemannianMetric I M) (s : ℕ) (x : 
       (riemannOp (LeviCivita (I := I) g) x u w)]
   rw [← Finset.smul_sum, ← smul_neg]
 
-def slotFreeCurvWCLM (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
+def slotFreeCurvSecondCLM (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (A : Tensor0SSpace s I x) (u : TangentSpace I x) :
     TangentSpace I x →L[ℝ] Tensor0SSpace s I x :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
@@ -273,49 +273,49 @@ def slotFreeCurvWCLM (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
         rfl }
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-@[simp] lemma slotFreeCurvWCLM_apply (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
+@[simp] lemma slotFreeCurvSecondCLM_apply (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (A : Tensor0SSpace s I x) (u w : TangentSpace I x) :
-    slotFreeCurvWCLM (I := I) (M := M) g s x A u w =
+    slotFreeCurvSecondCLM (I := I) (M := M) g s x A u w =
       curvatureTensorActionFib (I := I) (M := M) g s x u w A := by
-  rw [slotFreeCurvWCLM, LinearMap.coe_toContinuousLinearMap']
+  rw [slotFreeCurvSecondCLM, LinearMap.coe_toContinuousLinearMap']
   rfl
 
-def slotFreeCurvUCLM (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
+def slotFreeCurvFirstCLM (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (A : Tensor0SSpace s I x) :
     TangentSpace I x →L[ℝ] Tensor0SSpace (s + 1) I x :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   LinearMap.toContinuousLinearMap
     { toFun := fun u => (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm
-        (slotFreeCurvWCLM (I := I) (M := M) g s x A u)
+        (slotFreeCurvSecondCLM (I := I) (M := M) g s x A u)
       map_add' := fun u u' => by
-        have hW : slotFreeCurvWCLM (I := I) (M := M) g s x A (u + u') =
-            slotFreeCurvWCLM (I := I) (M := M) g s x A u +
-              slotFreeCurvWCLM (I := I) (M := M) g s x A u' := by
+        have hW : slotFreeCurvSecondCLM (I := I) (M := M) g s x A (u + u') =
+            slotFreeCurvSecondCLM (I := I) (M := M) g s x A u +
+              slotFreeCurvSecondCLM (I := I) (M := M) g s x A u' := by
           apply ContinuousLinearMap.ext
           intro w
-          rw [add_apply, slotFreeCurvWCLM_apply, slotFreeCurvWCLM_apply,
-            slotFreeCurvWCLM_apply, slotCurvSumFib_add_left (I := I) (M := M) g s x u u' w,
+          rw [add_apply, slotFreeCurvSecondCLM_apply, slotFreeCurvSecondCLM_apply,
+            slotFreeCurvSecondCLM_apply, slotCurvSumFib_add_left (I := I) (M := M) g s x u u' w,
             add_apply]
         rw [hW, map_add ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm)]
       map_smul' := fun c u => by
-        have hW : slotFreeCurvWCLM (I := I) (M := M) g s x A (c • u) =
-            c • slotFreeCurvWCLM (I := I) (M := M) g s x A u := by
+        have hW : slotFreeCurvSecondCLM (I := I) (M := M) g s x A (c • u) =
+            c • slotFreeCurvSecondCLM (I := I) (M := M) g s x A u := by
           apply ContinuousLinearMap.ext
           intro w
-          rw [smul_apply, slotFreeCurvWCLM_apply, slotFreeCurvWCLM_apply,
+          rw [smul_apply, slotFreeCurvSecondCLM_apply, slotFreeCurvSecondCLM_apply,
             slotCurvSumFib_smul_left (I := I) (M := M) g s x c u w,
             smul_apply]
         rw [hW, map_smul ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm)]
         rfl }
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-@[simp] lemma slotFreeCurvUCLM_apply (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
+@[simp] lemma slotFreeCurvFirstCLM_apply (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (A : Tensor0SSpace s I x) (u : TangentSpace I x) :
-    slotFreeCurvUCLM (I := I) (M := M) g s x A u =
+    slotFreeCurvFirstCLM (I := I) (M := M) g s x A u =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm
-        (slotFreeCurvWCLM (I := I) (M := M) g s x A u) := by
-  rw [slotFreeCurvUCLM, LinearMap.coe_toContinuousLinearMap']
+        (slotFreeCurvSecondCLM (I := I) (M := M) g s x A u) := by
+  rw [slotFreeCurvFirstCLM, LinearMap.coe_toContinuousLinearMap']
   rfl
 
 def curvatureOperatorOnTensorFib (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M) :
@@ -326,38 +326,38 @@ def curvatureOperatorOnTensorFib (g : SmoothRiemannianMetric I M) (s : ℕ) (x :
     ContinuousLinearMap.module
   LinearMap.toContinuousLinearMap
     { toFun := fun A => (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x).symm
-        (slotFreeCurvUCLM (I := I) (M := M) g s x A)
+        (slotFreeCurvFirstCLM (I := I) (M := M) g s x A)
       map_add' := fun A A' => by
-        have hU : slotFreeCurvUCLM (I := I) (M := M) g s x (A + A') =
-            slotFreeCurvUCLM (I := I) (M := M) g s x A +
-              slotFreeCurvUCLM (I := I) (M := M) g s x A' := by
+        have hU : slotFreeCurvFirstCLM (I := I) (M := M) g s x (A + A') =
+            slotFreeCurvFirstCLM (I := I) (M := M) g s x A +
+              slotFreeCurvFirstCLM (I := I) (M := M) g s x A' := by
           apply ContinuousLinearMap.ext
           intro u
-          have hW : slotFreeCurvWCLM (I := I) (M := M) g s x (A + A') u =
-              slotFreeCurvWCLM (I := I) (M := M) g s x A u +
-                slotFreeCurvWCLM (I := I) (M := M) g s x A' u := by
+          have hW : slotFreeCurvSecondCLM (I := I) (M := M) g s x (A + A') u =
+              slotFreeCurvSecondCLM (I := I) (M := M) g s x A u +
+                slotFreeCurvSecondCLM (I := I) (M := M) g s x A' u := by
             apply ContinuousLinearMap.ext
             intro w
-            rw [add_apply, slotFreeCurvWCLM_apply, slotFreeCurvWCLM_apply,
-              slotFreeCurvWCLM_apply]
+            rw [add_apply, slotFreeCurvSecondCLM_apply, slotFreeCurvSecondCLM_apply,
+              slotFreeCurvSecondCLM_apply]
             exact (curvatureTensorActionFib (I := I) (M := M) g s x u w).map_add A A'
-          rw [add_apply, slotFreeCurvUCLM_apply, slotFreeCurvUCLM_apply,
-            slotFreeCurvUCLM_apply, hW]
+          rw [add_apply, slotFreeCurvFirstCLM_apply, slotFreeCurvFirstCLM_apply,
+            slotFreeCurvFirstCLM_apply, hW]
           exact ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm).map_add _ _
         rw [hU]
         exact ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x).symm).map_add _ _
       map_smul' := fun c A => by
-        have hU : slotFreeCurvUCLM (I := I) (M := M) g s x (c • A) =
-            c • slotFreeCurvUCLM (I := I) (M := M) g s x A := by
+        have hU : slotFreeCurvFirstCLM (I := I) (M := M) g s x (c • A) =
+            c • slotFreeCurvFirstCLM (I := I) (M := M) g s x A := by
           apply ContinuousLinearMap.ext
           intro u
-          have hW : slotFreeCurvWCLM (I := I) (M := M) g s x (c • A) u =
-              c • slotFreeCurvWCLM (I := I) (M := M) g s x A u := by
+          have hW : slotFreeCurvSecondCLM (I := I) (M := M) g s x (c • A) u =
+              c • slotFreeCurvSecondCLM (I := I) (M := M) g s x A u := by
             apply ContinuousLinearMap.ext
             intro w
-            rw [smul_apply, slotFreeCurvWCLM_apply, slotFreeCurvWCLM_apply,
+            rw [smul_apply, slotFreeCurvSecondCLM_apply, slotFreeCurvSecondCLM_apply,
               (curvatureTensorActionFib (I := I) (M := M) g s x u w).map_smul]
-          rw [smul_apply, slotFreeCurvUCLM_apply, slotFreeCurvUCLM_apply,
+          rw [smul_apply, slotFreeCurvFirstCLM_apply, slotFreeCurvFirstCLM_apply,
             hW, ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm).map_smul]
         rw [hU, ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x).symm).map_smul]
         rfl }
@@ -371,7 +371,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
     (A : Tensor0SSpace s I x) :
     curvatureOperatorOnTensorFib (I := I) (M := M) g s x A =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x).symm
-        (slotFreeCurvUCLM (I := I) (M := M) g s x A) := by
+        (slotFreeCurvFirstCLM (I := I) (M := M) g s x A) := by
   rw [curvatureOperatorOnTensorFib, LinearMap.coe_toContinuousLinearMap']
   rfl
 
@@ -387,13 +387,13 @@ lemma slotFreeCurvOpFib_apply_eval (g : SmoothRiemannianMetric I M) (s : ℕ) (x
     (vs := Fin.cons w m)]
   have hcurry1 : tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x
       (curvatureOperatorOnTensorFib (I := I) (M := M) g s x A) =
-      slotFreeCurvUCLM (I := I) (M := M) g s x A := by
+      slotFreeCurvFirstCLM (I := I) (M := M) g s x A := by
     rw [slotFreeCurvOpFib_apply, ContinuousLinearEquiv.apply_symm_apply]
-  rw [hcurry1, slotFreeCurvUCLM_apply]
+  rw [hcurry1, slotFreeCurvFirstCLM_apply]
   rw [← tensor0S_curry_apply_eval (I := I) (M := M) (n := s)
     (T := (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm
-      (slotFreeCurvWCLM (I := I) (M := M) g s x A u)) (v0 := w) (vs := m)]
-  rw [ContinuousLinearEquiv.apply_symm_apply, slotFreeCurvWCLM_apply]
+      (slotFreeCurvSecondCLM (I := I) (M := M) g s x A u)) (v0 := w) (vs := m)]
+  rw [ContinuousLinearEquiv.apply_symm_apply, slotFreeCurvSecondCLM_apply]
   exact slotCurvSumFib_apply_eval (I := I) (M := M) g s x u w A m
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -442,17 +442,17 @@ private theorem slotFreeCurvWCLM_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
         (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace s I z) x
-        (slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x))) := by
+        (slotFreeCurvSecondCLM (I := I) (M := M) g s x (Y x) (U x))) := by
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
     (F₁ := E) (V₁ := fun z : M => TangentSpace I z)
     (F₂ := Tensor0SModel s ℝ E) (V₂ := fun z : M => Tensor0SSpace s I z)
-    (φ := fun x => slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x))
+    (φ := fun x => slotFreeCurvSecondCLM (I := I) (M := M) g s x (Y x) (U x))
   intro W
   refine (curvatureTensorActionFib_contMDiff_apply (I := I) (M := M) g s Y U W).congr ?_
   intro x
   exact congrArg (TotalSpace.mk' (Tensor0SModel s ℝ E)
     (E := fun z : M => Tensor0SSpace s I z) x)
-    (slotFreeCurvWCLM_apply (I := I) (M := M) g s x (Y x) (U x) (W x)).symm
+    (slotFreeCurvSecondCLM_apply (I := I) (M := M) g s x (Y x) (U x) (W x)).symm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem slotFreeCurvUCLM_contMDiff
@@ -461,19 +461,19 @@ private theorem slotFreeCurvUCLM_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel (s + 1) ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel (s + 1) ℝ E)
         (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace (s + 1) I z) x
-        (slotFreeCurvUCLM (I := I) (M := M) g s x (Y x))) := by
+        (slotFreeCurvFirstCLM (I := I) (M := M) g s x (Y x))) := by
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
     (F₁ := E) (V₁ := fun z : M => TangentSpace I z)
     (F₂ := Tensor0SModel (s + 1) ℝ E) (V₂ := fun z : M => Tensor0SSpace (s + 1) I z)
-    (φ := fun x => slotFreeCurvUCLM (I := I) (M := M) g s x (Y x))
+    (φ := fun x => slotFreeCurvFirstCLM (I := I) (M := M) g s x (Y x))
   intro U
   refine (contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
-    (fun x : M => slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x))
+    (fun x : M => slotFreeCurvSecondCLM (I := I) (M := M) g s x (Y x) (U x))
     (slotFreeCurvWCLM_contMDiff (I := I) (M := M) g s Y U)).congr ?_
   intro x
   exact congrArg (TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
     (E := fun z : M => Tensor0SSpace (s + 1) I z) x)
-    (slotFreeCurvUCLM_apply (I := I) (M := M) g s x (Y x) (U x)).symm
+    (slotFreeCurvFirstCLM_apply (I := I) (M := M) g s x (Y x) (U x)).symm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem slotFreeCurvOpFib_contMDiff (g : SmoothRiemannianMetric I M) (s : ℕ) :
@@ -487,7 +487,7 @@ theorem slotFreeCurvOpFib_contMDiff (g : SmoothRiemannianMetric I M) (s : ℕ) :
     (φ := fun x => curvatureOperatorOnTensorFib (I := I) (M := M) g s x)
   intro Y
   refine (contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
-    (fun x : M => slotFreeCurvUCLM (I := I) (M := M) g s x (Y x))
+    (fun x : M => slotFreeCurvFirstCLM (I := I) (M := M) g s x (Y x))
     (slotFreeCurvUCLM_contMDiff (I := I) (M := M) g s Y)).congr ?_
   intro x
   exact congrArg (TotalSpace.mk' (Tensor0SModel (s + 2) ℝ E)

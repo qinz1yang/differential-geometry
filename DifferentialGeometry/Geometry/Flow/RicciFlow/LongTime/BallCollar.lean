@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WBCore
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
@@ -40,7 +40,7 @@ theorem ball_subset_ballLevel (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H
     linarith
   exact riemannianBallOf_mono H.metric H.basepoint h1 hx
 
-theorem ballLevel_succ_subset_S82_trans (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier)
+theorem ballLevel_subset_zero (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier)
     {R : ℝ} (hR : 0 < R) (k : ℕ) {j : ℕ} {x : U} (hx : x ∈ ballLevel H U R k j) :
     x ∈ ballLevel H U R k 0 := by
   induction j with
@@ -90,7 +90,7 @@ theorem wbCoreBall (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologic
   exact wbCore H g f U hF hinj k (ballLevel H U R k) (ballLevel_succ_subset H U hR k)
     hℓ hB hε ht S' hS hreg hgram hmet hRef hgeo hdef0
     (fun i hi y hy => h0 i hi y (ballLevel_zero_subset H U R k
-      (ballLevel_succ_subset_S82_trans H U hR k hy))) j hj s hs x
+      (ballLevel_subset_zero H U hR k hy))) j hj s hs x
     (ball_subset_ballLevel H U hR k hx)
 
 end DifferentialGeometry.RicciFlow.LongTime

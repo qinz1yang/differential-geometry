@@ -239,7 +239,7 @@ omit [SigmaCompactSpace M] in
 theorem nabla20SRealizesAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
-    DifferentialGeometry.Tensor.RicciIdentity.Nabla20SRealizesAt (I := I) 4
+    DifferentialGeometry.Tensor.RicciIdentity.SecondNablaRealizesAt (I := I) 4
       (S.family.connection t) (S.base.rm04 t) (nablaRm04Field (I := I) S t) x
       (nabla2Rm04Field (I := I) S t x) := by
   refine ⟨nabla0SSectionRealizes (I := I) S t, ?_⟩
@@ -251,7 +251,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaRm04_nabla20SRealizesAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
-    DifferentialGeometry.Tensor.RicciIdentity.Nabla20SRealizesAt (I := I) 5
+    DifferentialGeometry.Tensor.RicciIdentity.SecondNablaRealizesAt (I := I) 5
       (S.family.connection t) (nablaRm04Field (I := I) S t)
       (nabla2Rm04Field (I := I) S t) x
       (nabla3Rm04Field (I := I) S t x) := by

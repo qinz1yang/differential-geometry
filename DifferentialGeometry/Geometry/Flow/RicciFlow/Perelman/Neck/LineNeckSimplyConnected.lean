@@ -17,7 +17,7 @@ open TopologicalSpace (Opens)
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
   {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
@@ -34,8 +34,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 end LineNotCompact
 
 theorem SpatialNeck.simplyConnectedSpace_of_line [ConnectedSpace M]
-    (g : SmoothRiemannianMetric I3 M) (hg : RiemannianMetricComplete g)
-    (hRic : ∀ (x : M) (v : TangentSpace I3 x), 0 ≤ ricciTensor g x v v)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (hg : RiemannianMetricComplete g)
+    (hRic : ∀ (x : M) (v : TangentSpace ThreeSpaceModel x), 0 ≤ ricciTensor g x v v)
     {gamma : ℝ → M}
     (hline : ∀ s t : ℝ, riemannianEDistOf g (gamma s) (gamma t) = ENNReal.ofReal |s - t|)
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 1000) :
@@ -69,8 +69,8 @@ theorem SpatialNeck.simplyConnectedSpace_of_line [ConnectedSpace M]
   exact Phi.symm.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace
 
 theorem SpatialNeck.simplyConnectedSpace_of_line_of_scaleMetric [ConnectedSpace M]
-    (g : SmoothRiemannianMetric I3 M) (hg : RiemannianMetricComplete g)
-    (hRic : ∀ (x : M) (v : TangentSpace I3 x), 0 ≤ ricciTensor g x v v)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (hg : RiemannianMetricComplete g)
+    (hRic : ∀ (x : M) (v : TangentSpace ThreeSpaceModel x), 0 ≤ ricciTensor g x v v)
     {gamma : ℝ → M}
     (hline : ∀ s t : ℝ, riemannianEDistOf g (gamma s) (gamma t) = ENNReal.ofReal |s - t|)
     {c : ℝ} (hc : 0 < c) {eps : ℝ} {p : M}

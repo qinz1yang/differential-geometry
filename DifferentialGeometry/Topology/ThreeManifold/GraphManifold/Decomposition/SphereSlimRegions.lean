@@ -229,9 +229,9 @@ theorem sphere_interior_zero :
   exact h
 
 theorem sphere_regionM1 :
-    regionM1 sphereZeroDomains sphereCuspCores =
+    zeroCuspComplement sphereZeroDomains sphereCuspCores =
       {x | -15 / 17 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by
-  rw [regionM1, sphere_zero_union, sphere_interior_zero]
+  rw [zeroCuspComplement, sphere_zero_union, sphere_interior_zero]
   ext x
   simp only [mem_compl_iff, mem_union, mem_ofPred_eq, not_or, not_lt]
 
@@ -247,7 +247,7 @@ theorem sphereSlimPieces_union :
     exact ⟨(0 : Fin 1), h⟩
 
 theorem sphere_relInt_slim :
-    relInt (regionM1 sphereZeroDomains sphereCuspCores) sphereSlimPieces.union =
+    relInt (zeroCuspComplement sphereZeroDomains sphereCuspCores) sphereSlimPieces.union =
       {x | -15 / 17 ≤ sphereHeight x ∧ sphereHeight x < -3 / 5} := by
   have hc := contMDiff_sphereHeight.continuous
   rw [sphere_regionM1, sphereSlimPieces_union]
@@ -279,8 +279,8 @@ theorem sphere_relInt_slim :
     exact ⟨hz.1, hz'.le⟩
 
 theorem sphere_regionM2 :
-    regionM2 sphereSlimPieces = {x | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by
-  rw [regionM2, sphere_relInt_slim, sphere_regionM1]
+    slimExcisedRegion sphereSlimPieces = {x | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by
+  rw [slimExcisedRegion, sphere_relInt_slim, sphere_regionM1]
   ext x
   simp only [Set.mem_sdiff, mem_ofPred_eq, not_and, not_lt]
   constructor
@@ -290,7 +290,7 @@ theorem sphere_regionM2 :
     exact ⟨⟨by linarith, h2⟩, fun _ => h1⟩
 
 theorem sphere_slim :
-    sphereSlimPieces.union ∩ regionM2 sphereSlimPieces =
+    sphereSlimPieces.union ∩ slimExcisedRegion sphereSlimPieces =
       ⋃ e : sphereSlimPieces.NewEnd, sphereSlimPieces.endSet e.1 := by
   rw [sphereSlimPieces_union, sphere_regionM2]
   ext x
@@ -308,7 +308,7 @@ theorem sphere_slim :
 
 theorem sphere_shared_removed (σ : SharedFace sphereSlimPieces) :
     sphereSlimPieces.endSet σ.1 ⊆
-      relInt (regionM1 sphereZeroDomains sphereCuspCores) sphereSlimPieces.union := by
+      relInt (zeroCuspComplement sphereZeroDomains sphereCuspCores) sphereSlimPieces.union := by
   rw [eq_sphereSharedFace σ, sphereSharedFace_set, sphere_relInt_slim]
   intro x hx
   change sphereHeight x = -15 / 17 at hx
@@ -378,7 +378,7 @@ theorem sphere_interior :
   exact h
 
 theorem sphere_frontier :
-    frontier (regionM2 sphereSlimPieces) = sphereSlimPieces.boundaryM2 := by
+    frontier (slimExcisedRegion sphereSlimPieces) = sphereSlimPieces.residualBoundary := by
   have hc := contMDiff_sphereHeight.continuous
   have hcl : IsClosed {x : sphereW.Carrier | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} :=
     (isClosed_le continuous_const hc).inter (isClosed_le hc continuous_const)
@@ -395,7 +395,7 @@ theorem sphere_frontier :
 theorem sphereSharedSeam_slimSide_removed (z : ClosureSphere.{0}) {s : ℝ} (hs : 0 ≤ s)
     (hs' : s < 1) :
     sphereSharedSeam.collar (z, s) ∈
-      relInt (regionM1 sphereZeroDomains sphereCuspCores) sphereSlimPieces.union := by
+      relInt (zeroCuspComplement sphereZeroDomains sphereCuspCores) sphereSlimPieces.union := by
   have hS := sphereSharedSeam_pos_mem z hs hs'
   change _ ∈ range slimMap at hS
   rw [range_slimMap] at hS
@@ -408,7 +408,7 @@ theorem sphereSharedSeam_slimSide_removed (z : ClosureSphere.{0}) {s : ℝ} (hs 
   exact ⟨hS.1, by linarith⟩
 
 theorem sphereSharedSeam_target_disjoint :
-    Disjoint sphereSharedSeam.collar.target (regionM2 sphereSlimPieces) := by
+    Disjoint sphereSharedSeam.collar.target (slimExcisedRegion sphereSlimPieces) := by
   rw [sphere_regionM2, Set.disjoint_left]
   rintro x hx ⟨h1, -⟩
   have := sphereHeight_le_of_mem_sharedSeam hx

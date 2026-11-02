@@ -76,9 +76,9 @@ theorem selected_sublevel_types_withCarrier
             CircleSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} ∨
             ProjectiveSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} ∨
             KleinSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ ρ'} := by
-  have hLFR54 := ZeroModel.classified_finite_zero_packet.{0, 0, 0, 0, 0, 0, 0, 0, 0}
+  have hLFR54 := ZeroModel.finite_zero_model_classification.{0, 0, 0, 0, 0, 0, 0, 0, 0}
   obtain ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', h⟩ :=
-    selected_zero_packets_with_witnesses_withCarrierMetric hβ hβone hβζ hζone
+    exists_uniform_zeroModelFamily_with_carrierMetric hβ hβone hβζ hζone
   refine ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', ?_⟩
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder oX Λ w hΛ hw hwc
   obtain ⟨V₀, hTV, δ₀, hδ0, hδδ', hW⟩ := h T hT hTΛ e he he1 X g hmetric α hα hstand K hK A hA

@@ -27,7 +27,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 def CompactDomain.ofSphereSides
     {A : Set M}
-    (he : Manifold.IsSmoothEmbedding I2 I3 ∞ e)
+    (he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
     (d : SphereSides A) (hA : Set.range e = A) : CompactDomain M where
   carrier := closure d.compactSide
   compact := d.isCompact_closure_compactSide
@@ -45,7 +45,7 @@ def CompactDomain.ofSphereSides
       subst A
       exact compactSideNormalChart_nonempty he d z
     obtain ⟨c⟩ := hcharts
-    let φ : PartialDiffeomorph I3 I3 M ThreeSpace ∞ :=
+    let φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞ :=
       { c.base.normalForm.codChart.toPartialEquiv with
         open_source := c.base.normalForm.codChart.open_source
         open_target := c.base.normalForm.codChart.open_target
@@ -56,7 +56,7 @@ def CompactDomain.ofSphereSides
     let L : ThreeSpace ≃L[ℝ] ThreeSpace :=
       (c.base.normalForm.equiv.symm.trans c.orientation.tangentNormalEquiv).trans
         (ContinuousLinearEquiv.neg ℝ)
-    let F : PartialDiffeomorph I3 I3 M ThreeSpace ∞ :=
+    let F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞ :=
       (DifferentialGeometry.Topology.PartialDiffeomorph.restrict φ
         c.base.neighborhood c.base.isOpen_neighborhood).trans
           L.toDiffeomorph.toPartialDiffeomorph
@@ -75,7 +75,7 @@ def CompactDomain.ofSphereSides
 
 @[simp] theorem CompactDomain.ofSphereSides_carrier
     {A : Set M}
-    (he : Manifold.IsSmoothEmbedding I2 I3 ∞ e)
+    (he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
     (d : SphereSides A) (hA : Set.range e = A) :
     (CompactDomain.ofSphereSides he d hA).carrier = closure d.compactSide := rfl
 
@@ -104,21 +104,21 @@ open DifferentialGeometry.Topology.SphereSeparation
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {v : M}
 
 namespace StrongNeck
 
 def compactSideDomain (nk : StrongNeck S eps v t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞) (c : AxialInterval eps⁻¹) :
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (c : AxialInterval eps⁻¹) :
     CompactDomain M :=
   CompactDomain.ofSphereSides
     (isSmoothEmbedding_bicollarSliceMap nk.bicollar nk.bicollar_isSmoothEmbedding c)
     (nk.bicollarSides ψ c) (range_bicollarSliceMap nk.bicollar c)
 
 @[simp] theorem compactSideDomain_carrier (nk : StrongNeck S eps v t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞) (c : AxialInterval eps⁻¹) :
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (c : AxialInterval eps⁻¹) :
     (nk.compactSideDomain ψ c).carrier = closure (nk.bicollarSides ψ c).compactSide := rfl
 
 theorem bicollar_slice (nk : StrongNeck S eps v t) (a : AxialInterval eps⁻¹) :
@@ -133,7 +133,7 @@ theorem bicollar_slice (nk : StrongNeck S eps v t) (a : AxialInterval eps⁻¹) 
     exact (congrArg nk.map hcoord).trans hpy
 
 def localCapOfCompactSide (nk : StrongNeck S eps v t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞)
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞)
     (ho : IsAxiallyOriented nk.bicollar (nk.bicollarSides ψ))
     (core : CapCore (closure
       (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide)) (p : M)
@@ -206,7 +206,7 @@ def localCapOfCompactSide (nk : StrongNeck S eps v t)
     exact (d b).compactSide_disjoint_sphere.mono_left (ho.slice_subset_later_compact hab)
 
 theorem localCapOfCompactSide_selected_neck (nk : StrongNeck S eps v t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞)
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞)
     (ho : IsAxiallyOriented nk.bicollar (nk.bicollarSides ψ))
     (core : CapCore (closure
       (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide)) (p : M)
@@ -221,7 +221,7 @@ theorem localCapOfCompactSide_selected_neck (nk : StrongNeck S eps v t)
   exact ⟨(nk.center, 0), ⟨mem_univ _, by norm_num⟩, nk.center_eq⟩
 
 theorem exists_localCap_of_capCore (nk : StrongNeck S eps v t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞)
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞)
     (core : CapCore (closure
       (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide)) (p : M)
     (hp : p ∈ (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide) :
@@ -284,17 +284,17 @@ open DifferentialGeometry.Topology.SphereSeparation
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {v : M}
 
 namespace StrongNeck
 
 theorem nonempty_capCore_compactSide (nk : StrongNeck S eps v t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞) (c : AxialInterval eps⁻¹) :
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (c : AxialInterval eps⁻¹) :
     Nonempty (CapCore (closure (nk.bicollarSides ψ c).compactSide)) := by
   let e : SphereTwo → M := bicollarSliceMap nk.bicollar c
-  have he : Manifold.IsSmoothEmbedding (𝓡 2) I3 ∞ e :=
+  have he : Manifold.IsSmoothEmbedding (𝓡 2) ThreeSpaceModel ∞ e :=
     isSmoothEmbedding_bicollarSliceMap nk.bicollar nk.bicollar_isSmoothEmbedding c
   have hSch : smoothSchoenfliesThree := by
     intro f hf
@@ -317,14 +317,14 @@ theorem nonempty_capCore_compactSide (nk : StrongNeck S eps v t)
       ψ '' closure (nk.bicollarSides ψ c).compactSide := by
     rw [← hfill, hside]
     exact (ψ.toHomeomorph.image_closure _).symm
-  let G : Diffeomorph I3 I3 ThreeSpace M ∞ := F.trans ψ.symm
+  let G : Diffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞ := F.trans ψ.symm
   refine ⟨CapCore.ball G.toPartialDiffeomorph (subset_univ _) ?_⟩
   change (ψ.symm ∘ F) '' Metric.closedBall (0 : ThreeSpace) 1 = _
   rw [image_comp, hcore]
   exact ψ.toHomeomorph.symm_image_image _
 
 theorem exists_localCap_of_mem_compactSide (nk : StrongNeck S eps v t)
-    (ψ : Diffeomorph I3 I3 M ThreeSpace ∞) (p : M)
+    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (p : M)
     (hp : p ∈ (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide) :
     ∃ (neck : StrongNeck S eps v t) (U : Set M) (cap : LocalCap S eps p t U),
       (neck = nk ∨ neck = nk.axialReflection) ∧
@@ -365,10 +365,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_busemann_upper_bound_on_compactSide :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
+      ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
         (eps time : ℝ) (v : M) (nk : StrongNeck S eps v time)
-        (psi : Diffeomorph I3 I3 M ThreeSpace ∞),
+        (psi : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞),
         (∀ x y : M, dist x y = metricDistance (S.base.metric time) x y) →
         ∀ c : ℝ≥0 → M, Isometry c →
           ∀ x ∈ closure (nk.bicollarSides psi (axialZero (inv_pos.mpr nk.eps_pos))).compactSide,
@@ -381,12 +381,12 @@ theorem exists_busemann_upper_bound_on_compactSide :
   let _ : SigmaCompactSpace M := psi.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let _ : ConnectedSpace M := psi.toHomeomorph.connectedSpace_iff.mpr inferInstance
   let g := S.base.metric time
-  let : RiemannianBundle (fun x : M => TangentSpace I3 x) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace I3 x) :=
+  let : RiemannianBundle (fun x : M => TangentSpace ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  have hnorm : Geometry.Riemannian.IsMetricNorm (I := I3) g :=
+  have hnorm : Geometry.Riemannian.IsMetricNorm (I := ThreeSpaceModel) g :=
     Geometry.Riemannian.isMetricNorm_of_riemannianBundle g
-  let : IsRiemannianManifold I3 M := by
+  let : IsRiemannianManifold ThreeSpaceModel M := by
     refine ⟨fun y z => ?_⟩
     rw [edist_dist, hintrinsic]
     rw [metricDistance, riemannianEDistOf_eq_riemannianEDist g hnorm]
@@ -414,10 +414,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_busemann_upper_bound_on_localCapOfCompactSide :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
+      ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
         (eps time : ℝ) (v : M) (nk : StrongNeck S eps v time)
-        (psi : Diffeomorph I3 I3 M ThreeSpace ∞)
+        (psi : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞)
         (ho : DifferentialGeometry.Topology.SphereSeparation.IsAxiallyOriented
           nk.bicollar (nk.bicollarSides psi))
         (core : CapCore (closure

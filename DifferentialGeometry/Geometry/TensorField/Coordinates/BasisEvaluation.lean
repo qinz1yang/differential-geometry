@@ -100,15 +100,15 @@ noncomputable def eval0SLinearEquiv (n : ℕ) :
     eval0SLinearEquiv (E := E) n Φ φ =
       Φ (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) := rfl
 
-noncomputable def eval0SCLE (n : ℕ) :
+noncomputable def eval0SContinuousLinearEquiv (n : ℕ) :
     Tensor0SModel n ℝ E ≃L[ℝ]
       ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) :=
   (eval0SLinearEquiv (E := E) n).toContinuousLinearEquiv
 
-@[simp] lemma eval0SCLE_apply (n : ℕ)
+@[simp] lemma eval0SContinuousLinearEquiv_apply (n : ℕ)
     (Φ : Tensor0SModel n ℝ E)
     (φ : Fin n → Fin (Module.finrank ℝ E)) :
-    eval0SCLE (E := E) n Φ φ =
+    eval0SContinuousLinearEquiv (E := E) n Φ φ =
       Φ (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) := rfl
 
 noncomputable def evalAtBasisLinearTensorRSModel (r s : ℕ) :
@@ -116,7 +116,7 @@ noncomputable def evalAtBasisLinearTensorRSModel (r s : ℕ) :
       ((Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)) → ℝ) where
   toFun := fun T p =>
-    (T ((eval0SCLE (E := E) r).symm (Pi.single p.1 (1 : ℝ))))
+    (T ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single p.1 (1 : ℝ))))
       (fun k : Fin s => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (p.2 k))
   map_add' T₁ T₂ := by
     funext p
@@ -130,7 +130,7 @@ noncomputable def evalAtBasisLinearTensorRSModel (r s : ℕ) :
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     evalAtBasisLinearTensorRSModel (E := E) r s T (Idx, Jdx) =
-      (T ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))))
+      (T ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))))
         (fun k : Fin s => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx k)) := rfl
 
 private lemma evalAtBasisLinear_TensorRSModel_injective (r s : ℕ) :
@@ -138,8 +138,8 @@ private lemma evalAtBasisLinear_TensorRSModel_injective (r s : ℕ) :
   intro T₁ T₂ h
   have h_pt :
       ∀ Idx : Fin r → Fin (Module.finrank ℝ E),
-        T₁ ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))) =
-        T₂ ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))) := by
+        T₁ ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))) =
+        T₂ ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))) := by
     intro Idx
     apply eval0SLinear_injective (E := E) s
     funext Jdx
@@ -154,11 +154,11 @@ private lemma evalAtBasisLinear_TensorRSModel_injective (r s : ℕ) :
   have h_basis :
       ∀ Idx : Fin r → Fin (Module.finrank ℝ E),
         bTen Idx =
-        (eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)) := by
+        (eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)) := by
     intro Idx
     have : bPi Idx = Pi.single Idx (1 : ℝ) := by
       simp [bPi, Pi.basisFun_apply]
-    simp [bTen, Module.Basis.map_apply, this, eval0SCLE]
+    simp [bTen, Module.Basis.map_apply, this, eval0SContinuousLinearEquiv]
   have h_linear :
       (T₁ : Tensor0SModel r ℝ E →ₗ[ℝ] Tensor0SModel s ℝ E) =
       (T₂ : Tensor0SModel r ℝ E →ₗ[ℝ] Tensor0SModel s ℝ E) := by
@@ -221,7 +221,7 @@ noncomputable def evalAtBasisCLETensorRSModel (r s : ℕ) :
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     evalAtBasisCLETensorRSModel (E := E) r s T (Idx, Jdx) =
-      (T ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))))
+      (T ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))))
         (fun k : Fin s => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx k)) := rfl
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

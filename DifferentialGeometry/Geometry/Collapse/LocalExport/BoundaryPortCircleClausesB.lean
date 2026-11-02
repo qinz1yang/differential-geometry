@@ -81,9 +81,9 @@ theorem circle_cutoff_eq_one (j : S.CircleIdx) {q : W.pieceInterior ⊤}
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   rw [S.circleEta_eq_cgpCircleCoord j] at hη
-  exact cutoff_eq_one_of_coord_le S.family.toLocalPacketsOnB S.family.zero j hd hη
+  exact cutoff_eq_one_of_coord_le S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero j hd hη
 
-theorem circle_full_marker {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+theorem circle_full_marker {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hx : x ∈ (actualSlots S).stageCloudEnlarged 0) :
     ∃ j : S.CircleIdx, S.circleMarker j x = S.rho j.1 := by
   obtain ⟨j, p, hd, hη, rfl⟩ := S.exists_core_of_mem_stageCloudEnlarged_zero hx
@@ -173,13 +173,13 @@ theorem circleModelOf_marker_fderiv (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ 
       WithLp.toLp 2 ((S.rho j.1 * 1) • S.circleEta j.1 q, S.rho j.1 * 1) := by
     rw [S.interiorMapOn_circle_block j q, hcq]
   have hTG' : ‖(S.rho a.1)⁻¹ • S.interiorMapOn q -
-      tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ
+      tcpPrunedModel S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 Ac cc A1 c1 Bτ cτ
         (S.circleEta a.1 q)‖ < eg := by
     simpa only [S.circleModelOf_eq] using hTG
-  have h : blockMarkerCLM (.inl j : BlockTag S.family.toLocalPacketsOnB S.family.zero)
-      (fderiv ℝ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ)
+  have h : blockMarkerCLM (.inl j : BlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)
+      (fderiv ℝ (tcpPrunedModel S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 Ac cc A1 c1 Bτ cτ)
         (S.circleEta a.1 q) v) = 0 :=
-    tcpPrunedModel_marker_fderiv S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1
+    tcpPrunedModel_marker_fderiv S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 Ac cc A1
       c1 Bτ cτ j hs heg0 heg hηq hy hTG' v
   rw [S.circleModelOf_eq, S.markerTag_circle]
   rw [blockMarkerCLM_apply] at h
@@ -189,7 +189,7 @@ theorem circle_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) {eg : ℝ}
     (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) {εc σ' : ℝ} (hε : 0 < εc) (hσ : 0 ≤ σ')
     (hσε : σ' ≤ εc / 10000) (j : S.CircleIdx) {p q ry rx : W.pieceInterior ⊤}
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hpd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 200 * S.rho j.1)
     (hpη : ‖S.circleEta j.1 p‖ ≤ 7)
     (hqd : letI := inducedMetricSpace S.completion.metric; dist q a.1 < 200 * S.rho a.1)
@@ -272,16 +272,16 @@ theorem circleModelOf_zero_eq_zero (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ <
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   have hΛ10 : Λ * 10 ≤ 1 / 4 := by nlinarith only [hΛΔ, hΛ, hΔ1]
-  have habs := zero_not_listed S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hΛ hΛ10 hT he
+  have habs := zero_not_listed S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hΛ hΛ10 hT he
     (i := a.1) k hρa
-  exact tcpPrunedModel_zero_of_not_listed S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc
+  exact tcpPrunedModel_zero_of_not_listed S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 Ac cc
     A1 c1 Bτ cτ k habs u
 
 theorem circle_zero_block_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (hT : 1600 * (1000000 * Δ) ≤ T) (he : e < 1 / 40) {εc σ' : ℝ} (hε : 0 < εc)
     (hσε : σ' ≤ εc / 10000) (k : S.ZeroIdx) {p q ry rx : W.pieceInterior ⊤}
-    {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hp : (actualSlots S).stageProj 0 (S.boundaryOriginalMap p.val) ∈
       (actualSlots S).stageCloud 0)
     (hρp : 200 * S.zeroRadius k / T < S.rho p)

@@ -34,7 +34,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem HasFiniteCollaredTrace.exists_nullTraceCount_eq_zero
     {I H K R T L O F : Set E3} (h : HasFiniteCollaredTrace L T) (hT : IsPLTorus T)
-    (h303 : Moise303) (hI : IsOpen I) (hIc : IsConnected I)
+    (h303 : SeparationPreservingAnnularSplit) (hI : IsOpen I) (hIc : IsConnected I)
     (hHI : H ⊆ I) (hKI : K ⊆ I) (hHK : Disjoint H K)
     (hH : IsClosed (((↑) : I → E3) ⁻¹' H)) (hK : IsClosed (((↑) : I → E3) ⁻¹' K))
     (hCI : R ∪ (T ∪ L) ⊆ I) (hC : IsSeparatorIn I (R ∪ (T ∪ L)) H K)

@@ -19,9 +19,9 @@ namespace DifferentialGeometry.LiouvilleRigidity
 
 variable {m : ℕ} (hm : 3 ≤ m)
 
-abbrev ES (m : ℕ) := EuclideanSpace ℝ (Fin m)
+abbrev EuclideanModelSpace (m : ℕ) := EuclideanSpace ℝ (Fin m)
 
-noncomputable def stdBasis (m : ℕ) : OrthonormalBasis (Fin m) ℝ (ES m) :=
+noncomputable def stdBasis (m : ℕ) : OrthonormalBasis (Fin m) ℝ (EuclideanModelSpace m) :=
   EuclideanSpace.basisFun (Fin m) ℝ
 
 theorem stdBasis_inner (i j : Fin m) :
@@ -30,17 +30,17 @@ theorem stdBasis_inner (i j : Fin m) :
   rw [orthonormal_iff_ite] at h
   exact h i j
 
-variable (F : ES m → ES m) {U : Set (ES m)}
+variable (F : EuclideanModelSpace m → EuclideanModelSpace m) {U : Set (EuclideanModelSpace m)}
 
-noncomputable def confFactor (F : ES m → ES m) (x : ES m) : ℝ :=
+noncomputable def confFactor (F : EuclideanModelSpace m → EuclideanModelSpace m) (x : EuclideanModelSpace m) : ℝ :=
   ‖fderiv ℝ F x (stdBasis m ⟨0, by omega⟩)‖
 
-noncomputable def confFactorSq (F : ES m → ES m) (x : ES m) : ℝ :=
+noncomputable def confFactorSq (F : EuclideanModelSpace m → EuclideanModelSpace m) (x : EuclideanModelSpace m) : ℝ :=
   (confFactor hm F x) ^ 2
 
 theorem confFactorSq_eq (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) :
-    ∃ c : ℝ, 0 < c ∧ (∀ u v : ES m, ⟪fderiv ℝ F x u, fderiv ℝ F x v⟫_ℝ = c * ⟪u, v⟫_ℝ)
+    {x : EuclideanModelSpace m} (hx : x ∈ U) :
+    ∃ c : ℝ, 0 < c ∧ (∀ u v : EuclideanModelSpace m, ⟪fderiv ℝ F x u, fderiv ℝ F x v⟫_ℝ = c * ⟪u, v⟫_ℝ)
       ∧ confFactorSq hm F x = c := by
   obtain ⟨c, hc, huv⟩ := (isConformalMap_iff _).1 (hconf x hx)
   refine ⟨c, hc, huv, ?_⟩
@@ -50,27 +50,27 @@ theorem confFactorSq_eq (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
 
 theorem inner_fderiv_eq_confFactorSq_mul
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) (u v : ES m) :
+    {x : EuclideanModelSpace m} (hx : x ∈ U) (u v : EuclideanModelSpace m) :
     ⟪fderiv ℝ F x u, fderiv ℝ F x v⟫_ℝ = confFactorSq hm F x * ⟪u, v⟫_ℝ := by
   obtain ⟨c, hc, huv, hsq⟩ := confFactorSq_eq hm F hconf hx
   rw [huv, hsq]
 
 theorem confFactor_pos (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) : 0 < confFactor hm F x := by
+    {x : EuclideanModelSpace m} (hx : x ∈ U) : 0 < confFactor hm F x := by
   obtain ⟨c, hc, huv, hsq⟩ := confFactorSq_eq hm F hconf hx
   have hpos : 0 < confFactorSq hm F x := hsq ▸ hc
   rw [confFactorSq] at hpos
   exact lt_of_le_of_ne' (norm_nonneg _) (sq_pos_iff.1 hpos)
 
 theorem confFactor_ne_zero (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) : confFactor hm F x ≠ 0 :=
+    {x : EuclideanModelSpace m} (hx : x ∈ U) : confFactor hm F x ≠ 0 :=
   (confFactor_pos hm F hconf hx).ne'
 
 theorem fderiv_inj (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) : Function.Injective (fderiv ℝ F x) :=
+    {x : EuclideanModelSpace m} (hx : x ∈ U) : Function.Injective (fderiv ℝ F x) :=
   (hconf x hx).injective
 
-noncomputable def pF (i : Fin m) (x : ES m) : ES m :=
+noncomputable def pF (i : Fin m) (x : EuclideanModelSpace m) : EuclideanModelSpace m :=
   fderiv ℝ F x (stdBasis m i)
 
 theorem contDiff_fderiv (hF : ContDiff ℝ 3 F) : ContDiff ℝ 2 (fderiv ℝ F) :=
@@ -96,34 +96,34 @@ theorem differentiable_confFactorSq (hF : ContDiff ℝ 3 F) :
   (contDiff_confFactorSq hm F hF).differentiable (by norm_num)
 
 theorem inner_pF (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) (i j : Fin m) :
+    {x : EuclideanModelSpace m} (hx : x ∈ U) (i j : Fin m) :
     ⟪pF F i x, pF F j x⟫_ℝ = confFactorSq hm F x * (if i = j then 1 else 0) := by
   rw [pF, pF, inner_fderiv_eq_confFactorSq_mul hm F hconf hx, stdBasis_inner]
 
-noncomputable def HessF (x : ES m) : ES m →L[ℝ] ES m →L[ℝ] ES m :=
+noncomputable def HessF (x : EuclideanModelSpace m) : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m :=
   fderiv ℝ (fderiv ℝ F) x
 
-theorem HessF_symm (hF : ContDiff ℝ 3 F) (x : ES m) (v w : ES m) :
+theorem HessF_symm (hF : ContDiff ℝ 3 F) (x : EuclideanModelSpace m) (v w : EuclideanModelSpace m) :
     HessF F x v w = HessF F x w v := by
   have h : IsSymmSndFDerivAt ℝ F x :=
     (hF.contDiffAt).isSymmSndFDerivAt (by
       rw [minSmoothness_of_isRCLikeNormedField]; norm_num)
   exact h v w
 
-theorem fderiv_pF_apply (hF : ContDiff ℝ 3 F) (i : Fin m) (x v : ES m) :
+theorem fderiv_pF_apply (hF : ContDiff ℝ 3 F) (i : Fin m) (x v : EuclideanModelSpace m) :
     fderiv ℝ (pF F i) x v = HessF F x v (stdBasis m i) := by
   have hd : DifferentiableAt ℝ (fderiv ℝ F) x :=
     (contDiff_fderiv F hF).differentiable (by norm_num) x
-  have hc : DifferentiableAt ℝ (fun _ : ES m => stdBasis m i) x := differentiableAt_const _
+  have hc : DifferentiableAt ℝ (fun _ : EuclideanModelSpace m => stdBasis m i) x := differentiableAt_const _
   have h := fderiv_clm_apply hd hc
-  have hconst : fderiv ℝ (fun _ : ES m => stdBasis m i) x = 0 := (hasFDerivAt_const _ _).fderiv
+  have hconst : fderiv ℝ (fun _ : EuclideanModelSpace m => stdBasis m i) x = 0 := (hasFDerivAt_const _ _).fderiv
   rw [hconst, ContinuousLinearMap.comp_zero, zero_add] at h
   have h2 : fderiv ℝ (pF F i) x = (HessF F x).flip (stdBasis m i) := h
   rw [h2, ContinuousLinearMap.flip_apply]
 
 theorem metric_rel_deriv (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) (i j : Fin m) (v : ES m) :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) (i j : Fin m) (v : EuclideanModelSpace m) :
     ⟪HessF F x v (stdBasis m i), pF F j x⟫_ℝ + ⟪HessF F x v (stdBasis m j), pF F i x⟫_ℝ
       = fderiv ℝ (confFactorSq hm F) x v * (if i = j then 1 else 0) := by
   have hEq : (fun y => ⟪pF F i y, pF F j y⟫_ℝ) =ᶠ[𝓝 x]
@@ -152,7 +152,7 @@ theorem metric_rel_deriv (hF : ContDiff ℝ 3 F)
 
 theorem christoffel (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) (i j k : Fin m) :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) (i j k : Fin m) :
     ⟪HessF F x (stdBasis m j) (stdBasis m i), pF F k x⟫_ℝ
       = (fderiv ℝ (confFactorSq hm F) x (stdBasis m i) * (if j = k then 1 else 0)
         + fderiv ℝ (confFactorSq hm F) x (stdBasis m j) * (if i = k then 1 else 0)
@@ -166,7 +166,7 @@ theorem christoffel (hF : ContDiff ℝ 3 F)
   linarith
 
 theorem pF_linearIndependent (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) : LinearIndependent ℝ (fun i => pF F i x) := by
+    {x : EuclideanModelSpace m} (hx : x ∈ U) : LinearIndependent ℝ (fun i => pF F i x) := by
   have hinj : LinearMap.ker (fderiv ℝ F x).toLinearMap = ⊥ :=
     LinearMap.ker_eq_bot.2 (fderiv_inj F hconf hx)
   have h := (stdBasis m).toBasis.linearIndependent.map' (fderiv ℝ F x).toLinearMap hinj
@@ -175,12 +175,12 @@ theorem pF_linearIndependent (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F 
   exact h
 
 theorem pF_span (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) : Submodule.span ℝ (Set.range (fun i => pF F i x)) = ⊤ := by
+    {x : EuclideanModelSpace m} (hx : x ∈ U) : Submodule.span ℝ (Set.range (fun i => pF F i x)) = ⊤ := by
   apply (pF_linearIndependent F hconf hx).span_eq_top_of_card_eq_finrank'
   rw [finrank_euclideanSpace, Fintype.card_fin]
 
 noncomputable def onbF (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) : OrthonormalBasis (Fin m) ℝ (ES m) :=
+    {x : EuclideanModelSpace m} (hx : x ∈ U) : OrthonormalBasis (Fin m) ℝ (EuclideanModelSpace m) :=
   OrthonormalBasis.mk (v := fun i => (confFactor hm F x)⁻¹ • pF F i x)
     (by
       rw [orthonormal_iff_ite]
@@ -202,12 +202,12 @@ noncomputable def onbF (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩))
 
 theorem onbF_apply (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) (i : Fin m) :
+    {x : EuclideanModelSpace m} (hx : x ∈ U) (i : Fin m) :
     onbF hm F hconf hx i = (confFactor hm F x)⁻¹ • pF F i x :=
   congrFun (OrthonormalBasis.coe_mk _ _) i
 
 theorem frame_parseval (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) (u v : ES m) :
+    {x : EuclideanModelSpace m} (hx : x ∈ U) (u v : EuclideanModelSpace m) :
     ⟪u, v⟫_ℝ = (confFactorSq hm F x)⁻¹ *
       ∑ i, ⟪u, pF F i x⟫_ℝ * ⟪pF F i x, v⟫_ℝ := by
   have hcf : confFactor hm F x ≠ 0 := confFactor_ne_zero hm F hconf hx
@@ -220,36 +220,36 @@ theorem frame_parseval (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
   intro i _
   field_simp
 
-noncomputable def D3F (x u v w : ES m) : ES m :=
+noncomputable def thirdFDeriv (x u v w : EuclideanModelSpace m) : EuclideanModelSpace m :=
   fderiv ℝ (fderiv ℝ (fderiv ℝ F)) x u v w
 
 theorem contDiff_HessF (hF : ContDiff ℝ 3 F) : ContDiff ℝ 1 (HessF F) :=
   (contDiff_fderiv F hF).fderiv_right (m := 1) (by norm_num)
 
-theorem D3F_symm12 (hF : ContDiff ℝ 3 F) (x u v w : ES m) :
-    D3F F x u v w = D3F F x v u w := by
+theorem thirdFDeriv_symm_first_two (hF : ContDiff ℝ 3 F) (x u v w : EuclideanModelSpace m) :
+    thirdFDeriv F x u v w = thirdFDeriv F x v u w := by
   have h : IsSymmSndFDerivAt ℝ (fderiv ℝ F) x :=
     (contDiff_fderiv F hF).contDiffAt.isSymmSndFDerivAt
       (by rw [minSmoothness_of_isRCLikeNormedField])
-  exact congrArg (fun T : ES m →L[ℝ] ES m => T w) (h u v)
+  exact congrArg (fun T : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m => T w) (h u v)
 
-theorem fderiv_HessF_apply (hF : ContDiff ℝ 3 F) (a b : Fin m) (x v : ES m) :
+theorem fderiv_HessF_apply (hF : ContDiff ℝ 3 F) (a b : Fin m) (x v : EuclideanModelSpace m) :
     fderiv ℝ (fun y => HessF F y (stdBasis m a) (stdBasis m b)) x v
-      = D3F F x v (stdBasis m a) (stdBasis m b) := by
+      = thirdFDeriv F x v (stdBasis m a) (stdBasis m b) := by
   have hd : DifferentiableAt ℝ (HessF F) x :=
     (contDiff_HessF F hF).differentiable (by norm_num) x
   have hga_diff : DifferentiableAt ℝ (fun y => HessF F y (stdBasis m a)) x :=
     hd.clm_apply (differentiableAt_const _)
-  have hcb : DifferentiableAt ℝ (fun _ : ES m => stdBasis m b) x := differentiableAt_const _
+  have hcb : DifferentiableAt ℝ (fun _ : EuclideanModelSpace m => stdBasis m b) x := differentiableAt_const _
   have hga : fderiv ℝ (fun y => HessF F y (stdBasis m a)) x
       = (fderiv ℝ (HessF F) x).flip (stdBasis m a) := by
-    have hca : DifferentiableAt ℝ (fun _ : ES m => stdBasis m a) x := differentiableAt_const _
+    have hca : DifferentiableAt ℝ (fun _ : EuclideanModelSpace m => stdBasis m a) x := differentiableAt_const _
     have hh := fderiv_clm_apply hd hca
-    have hc0 : fderiv ℝ (fun _ : ES m => stdBasis m a) x = 0 := (hasFDerivAt_const _ _).fderiv
+    have hc0 : fderiv ℝ (fun _ : EuclideanModelSpace m => stdBasis m a) x = 0 := (hasFDerivAt_const _ _).fderiv
     rw [hc0, ContinuousLinearMap.comp_zero, zero_add] at hh
     exact hh
   have hh := fderiv_clm_apply hga_diff hcb
-  have hcb0 : fderiv ℝ (fun _ : ES m => stdBasis m b) x = 0 := (hasFDerivAt_const _ _).fderiv
+  have hcb0 : fderiv ℝ (fun _ : EuclideanModelSpace m => stdBasis m b) x = 0 := (hasFDerivAt_const _ _).fderiv
   rw [hcb0, ContinuousLinearMap.comp_zero, zero_add] at hh
   rw [hga] at hh
   rw [hh]
@@ -269,10 +269,10 @@ theorem sum_delta_mul_delta (a b : Fin m) :
   · subst hab; simp
   · rw [ite_eq_right hab, ite_eq_right (fun h => hab h.symm)]
 
-noncomputable def dc2 (l : Fin m) (x : ES m) : ℝ :=
+noncomputable def dc2 (l : Fin m) (x : EuclideanModelSpace m) : ℝ :=
   fderiv ℝ (confFactorSq hm F) x (stdBasis m l)
 
-noncomputable def ddc2 (l q : Fin m) (x : ES m) : ℝ :=
+noncomputable def ddc2 (l q : Fin m) (x : EuclideanModelSpace m) : ℝ :=
   fderiv ℝ (dc2 hm F l) x (stdBasis m q)
 
 theorem contDiff_dc2 (hF : ContDiff ℝ 3 F) (l : Fin m) : ContDiff ℝ 1 (dc2 hm F l) := by
@@ -285,16 +285,16 @@ theorem differentiable_dc2 (hF : ContDiff ℝ 3 F) (l : Fin m) : Differentiable 
 
 theorem christoffel' (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) (i j k : Fin m) :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) (i j k : Fin m) :
     ⟪HessF F x (stdBasis m j) (stdBasis m i), pF F k x⟫_ℝ
       = (dc2 hm F i x * (if j = k then 1 else 0)
         + dc2 hm F j x * (if i = k then 1 else 0)
         - dc2 hm F k x * (if i = j then 1 else 0)) / 2 :=
   christoffel hm F hF hconf hU hx i j k
 
-theorem inner_HessF_pF_deriv (hF : ContDiff ℝ 3 F) (a b c : Fin m) (x v : ES m) :
+theorem inner_HessF_pF_deriv (hF : ContDiff ℝ 3 F) (a b c : Fin m) (x v : EuclideanModelSpace m) :
     fderiv ℝ (fun y => ⟪HessF F y (stdBasis m a) (stdBasis m b), pF F c y⟫_ℝ) x v
-      = ⟪D3F F x v (stdBasis m a) (stdBasis m b), pF F c x⟫_ℝ
+      = ⟪thirdFDeriv F x v (stdBasis m a) (stdBasis m b), pF F c x⟫_ℝ
         + ⟪HessF F x (stdBasis m a) (stdBasis m b), HessF F x v (stdBasis m c)⟫_ℝ := by
   have h1 : DifferentiableAt ℝ (fun y => HessF F y (stdBasis m a) (stdBasis m b)) x :=
     (((contDiff_HessF F hF).differentiable_one x).clm_apply
@@ -309,9 +309,9 @@ theorem inner_HessF_pF_deriv (hF : ContDiff ℝ 3 F) (a b c : Fin m) (x v : ES m
 include hm in
 theorem relA (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {i j k : Fin m}
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {i j k : Fin m}
     (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
-    ⟪D3F F x (stdBasis m i) (stdBasis m j) (stdBasis m i), pF F k x⟫_ℝ
+    ⟪thirdFDeriv F x (stdBasis m i) (stdBasis m j) (stdBasis m i), pF F k x⟫_ℝ
       + ⟪HessF F x (stdBasis m j) (stdBasis m i), HessF F x (stdBasis m i) (stdBasis m k)⟫_ℝ
       = 0 := by
   have hzero : (fun y => ⟪HessF F y (stdBasis m j) (stdBasis m i), pF F k y⟫_ℝ)
@@ -331,8 +331,8 @@ theorem relA (hF : ContDiff ℝ 3 F)
 
 theorem relB (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {i j k : Fin m} (hik : i ≠ k) :
-    ⟪D3F F x (stdBasis m j) (stdBasis m i) (stdBasis m i), pF F k x⟫_ℝ
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {i j k : Fin m} (hik : i ≠ k) :
+    ⟪thirdFDeriv F x (stdBasis m j) (stdBasis m i) (stdBasis m i), pF F k x⟫_ℝ
       + ⟪HessF F x (stdBasis m i) (stdBasis m i), HessF F x (stdBasis m j) (stdBasis m k)⟫_ℝ
       = -(ddc2 hm F k j x) / 2 := by
   have hEq : (fun y => ⟪HessF F y (stdBasis m i) (stdBasis m i), pF F k y⟫_ℝ)
@@ -359,7 +359,7 @@ theorem relB (hF : ContDiff ℝ 3 F)
 
 theorem inner_HessF_HessF (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) (a b c d : Fin m) :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) (a b c d : Fin m) :
     ⟪HessF F x (stdBasis m a) (stdBasis m b), HessF F x (stdBasis m c) (stdBasis m d)⟫_ℝ
       = (confFactorSq hm F x)⁻¹ *
         ∑ l : Fin m,
@@ -388,9 +388,9 @@ theorem sum_delta (a : Fin m) : ∑ l : Fin m, (if a = l then (1:ℝ) else 0) = 
   · intro l _ hla; rw [ite_eq_right (Ne.symm hla)]
   · intro ha; exact (ha (Finset.mem_univ a)).elim
 
-theorem inner_HH_relA (hF : ContDiff ℝ 3 F)
+theorem inner_HessF_HessF_mixed_indices (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {i j k : Fin m}
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {i j k : Fin m}
     (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
     ⟪HessF F x (stdBasis m j) (stdBasis m i), HessF F x (stdBasis m i) (stdBasis m k)⟫_ℝ
       = dc2 hm F j x * dc2 hm F k x / (4 * confFactorSq hm F x) := by
@@ -445,9 +445,9 @@ theorem sum_const_mul_mul_delta (C : ℝ) (f : Fin m → ℝ) (b : Fin m) :
     ∑ l : Fin m, C * (f l * (if b = l then (1:ℝ) else 0)) = C * f b := by
   rw [← Finset.mul_sum, sum_mul_delta]
 
-theorem inner_HH_relB (hF : ContDiff ℝ 3 F)
+theorem inner_HessF_HessF_diagonal_mixed_indices (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {i j k : Fin m}
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {i j k : Fin m}
     (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
     ⟪HessF F x (stdBasis m i) (stdBasis m i), HessF F x (stdBasis m j) (stdBasis m k)⟫_ℝ
       = -(dc2 hm F j x * dc2 hm F k x) / (2 * confFactorSq hm F x) := by
@@ -498,7 +498,7 @@ theorem exists_third (hm : 3 ≤ m) (j k : Fin m) : ∃ i : Fin m, i ≠ j ∧ i
 
 theorem offdiag_liouville (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {j k : Fin m} (hjk : j ≠ k) :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {j k : Fin m} (hjk : j ≠ k) :
     2 * confFactorSq hm F x * ddc2 hm F k j x
       = 3 * dc2 hm F j x * dc2 hm F k x := by
   obtain ⟨i, hij, hik⟩ := exists_third hm j k
@@ -506,13 +506,13 @@ theorem offdiag_liouville (hF : ContDiff ℝ 3 F)
   have hc2 : confFactorSq hm F x ≠ 0 := by rw [confFactorSq]; exact pow_ne_zero 2 hcf
   have hA := relA hm F hF hconf hU hx hij hjk hik
   have hB := relB (i := i) (j := j) (k := k) hm F hF hconf hU hx hik
-  have hPA := inner_HH_relA hm F hF hconf hU hx hij hjk hik
-  have hPB := inner_HH_relB hm F hF hconf hU hx hij hik hjk
-  have hsymm : D3F F x (stdBasis m i) (stdBasis m j) (stdBasis m i)
-      = D3F F x (stdBasis m j) (stdBasis m i) (stdBasis m i) :=
-    D3F_symm12 F hF x (stdBasis m i) (stdBasis m j) (stdBasis m i)
-  have hsymm2 : ⟪D3F F x (stdBasis m i) (stdBasis m j) (stdBasis m i), pF F k x⟫_ℝ
-      = ⟪D3F F x (stdBasis m j) (stdBasis m i) (stdBasis m i), pF F k x⟫_ℝ :=
+  have hPA := inner_HessF_HessF_mixed_indices hm F hF hconf hU hx hij hjk hik
+  have hPB := inner_HessF_HessF_diagonal_mixed_indices hm F hF hconf hU hx hij hik hjk
+  have hsymm : thirdFDeriv F x (stdBasis m i) (stdBasis m j) (stdBasis m i)
+      = thirdFDeriv F x (stdBasis m j) (stdBasis m i) (stdBasis m i) :=
+    thirdFDeriv_symm_first_two F hF x (stdBasis m i) (stdBasis m j) (stdBasis m i)
+  have hsymm2 : ⟪thirdFDeriv F x (stdBasis m i) (stdBasis m j) (stdBasis m i), pF F k x⟫_ℝ
+      = ⟪thirdFDeriv F x (stdBasis m j) (stdBasis m i) (stdBasis m i), pF F k x⟫_ℝ :=
     congrArg (fun w => ⟪w, pF F k x⟫_ℝ) hsymm
   rw [hPA] at hA
   rw [hPB] at hB
@@ -521,24 +521,24 @@ theorem offdiag_liouville (hF : ContDiff ℝ 3 F)
   linarith
 
 theorem confFactorSq_pos (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) : 0 < confFactorSq hm F x := by
+    {x : EuclideanModelSpace m} (hx : x ∈ U) : 0 < confFactorSq hm F x := by
   rw [confFactorSq]
   exact pow_pos (confFactor_pos hm F hconf hx) 2
 
 theorem confFactorSq_ne_zero (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {x : ES m} (hx : x ∈ U) : confFactorSq hm F x ≠ 0 :=
+    {x : EuclideanModelSpace m} (hx : x ∈ U) : confFactorSq hm F x ≠ 0 :=
   (confFactorSq_pos hm F hconf hx).ne'
 
-theorem hasFDerivAt_confFactorSq (hF : ContDiff ℝ 3 F) (x : ES m) :
+theorem hasFDerivAt_confFactorSq (hF : ContDiff ℝ 3 F) (x : EuclideanModelSpace m) :
     HasFDerivAt (confFactorSq hm F) (fderiv ℝ (confFactorSq hm F) x) x :=
   (differentiable_confFactorSq hm F hF x).hasFDerivAt
 
-noncomputable def recipConfFactor (hm : 3 ≤ m) (F : ES m → ES m) (x : ES m) : ℝ :=
+noncomputable def recipConfFactor (hm : 3 ≤ m) (F : EuclideanModelSpace m → EuclideanModelSpace m) (x : EuclideanModelSpace m) : ℝ :=
   (confFactorSq hm F x) ^ (-(1/2 : ℝ))
 
 theorem hasFDerivAt_recipConfFactor (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {y : ES m} (hy : y ∈ U) :
+    {y : EuclideanModelSpace m} (hy : y ∈ U) :
     HasFDerivAt (recipConfFactor hm F)
       ((-(1/2 : ℝ) * (confFactorSq hm F y) ^ (-(3/2 : ℝ))) •
         fderiv ℝ (confFactorSq hm F) y) y := by
@@ -550,7 +550,7 @@ theorem hasFDerivAt_recipConfFactor (hF : ContDiff ℝ 3 F)
 
 theorem dRecip_eq (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    {y : ES m} (hy : y ∈ U) (a : Fin m) :
+    {y : EuclideanModelSpace m} (hy : y ∈ U) (a : Fin m) :
     fderiv ℝ (recipConfFactor hm F) y (stdBasis m a)
       = -(1/2 : ℝ) * (confFactorSq hm F y) ^ (-(3/2 : ℝ)) * dc2 hm F a y := by
   rw [(hasFDerivAt_recipConfFactor hm F hF hconf hy).fderiv]
@@ -559,14 +559,14 @@ theorem dRecip_eq (hF : ContDiff ℝ 3 F)
 
 theorem dRecip_eventually (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) (a : Fin m) :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) (a : Fin m) :
     (fun y => fderiv ℝ (recipConfFactor hm F) y (stdBasis m a))
       =ᶠ[𝓝 x] fun y => -(1/2 : ℝ) * (confFactorSq hm F y) ^ (-(3/2 : ℝ)) * dc2 hm F a y := by
   filter_upwards [hU.mem_nhds hx] with y hy using dRecip_eq hm F hF hconf hy a
 
 theorem recipConfFactor_offdiag (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {j k : Fin m} (hjk : j ≠ k) :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {j k : Fin m} (hjk : j ≠ k) :
     fderiv ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (stdBasis m k)) x (stdBasis m j) = 0 := by
   have hs : 0 < confFactorSq hm F x := confFactorSq_pos hm F hconf hx
   have hne : confFactorSq hm F x ≠ 0 := hs.ne'
@@ -603,9 +603,9 @@ theorem sum_const_delta (C : ℝ) (a : Fin m) :
     ∑ l : Fin m, C * (if a = l then (1:ℝ) else 0) = C := by
   rw [← Finset.mul_sum, sum_delta, mul_one]
 
-theorem inner_HH_relC (hF : ContDiff ℝ 3 F)
+theorem inner_HessF_HessF_diagonal_pair (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {a b : Fin m}
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {a b : Fin m}
     (hab : a ≠ b) :
     ⟪HessF F x (stdBasis m b) (stdBasis m b), HessF F x (stdBasis m a) (stdBasis m a)⟫_ℝ
       = (∑ l : Fin m, (dc2 hm F l x)^2 - 2*(dc2 hm F a x)^2 - 2*(dc2 hm F b x)^2)
@@ -645,9 +645,9 @@ theorem inner_HH_relC (hF : ContDiff ℝ 3 F)
   field_simp
   ring
 
-theorem inner_HH_relD (hF : ContDiff ℝ 3 F)
+theorem inner_HessF_HessF_offdiag_pair (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {a b : Fin m}
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {a b : Fin m}
     (hab : a ≠ b) :
     ⟪HessF F x (stdBasis m a) (stdBasis m b), HessF F x (stdBasis m b) (stdBasis m a)⟫_ℝ
       = ((dc2 hm F a x)^2 + (dc2 hm F b x)^2) / (4 * confFactorSq hm F x) := by
@@ -689,8 +689,8 @@ theorem inner_HH_relD (hF : ContDiff ℝ 3 F)
 
 theorem relD (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {a b : Fin m} (hab : a ≠ b) :
-    ⟪D3F F x (stdBasis m b) (stdBasis m a) (stdBasis m b), pF F a x⟫_ℝ
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {a b : Fin m} (hab : a ≠ b) :
+    ⟪thirdFDeriv F x (stdBasis m b) (stdBasis m a) (stdBasis m b), pF F a x⟫_ℝ
       + ⟪HessF F x (stdBasis m a) (stdBasis m b), HessF F x (stdBasis m b) (stdBasis m a)⟫_ℝ
       = (ddc2 hm F b b x) / 2 := by
   have hEq : (fun y => ⟪HessF F y (stdBasis m a) (stdBasis m b), pF F a y⟫_ℝ)
@@ -717,18 +717,18 @@ theorem relD (hF : ContDiff ℝ 3 F)
 
 theorem pairdiag (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {a b : Fin m} (hab : a ≠ b) :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {a b : Fin m} (hab : a ≠ b) :
     2 * confFactorSq hm F x * (ddc2 hm F a a x + ddc2 hm F b b x)
       = 3 * ((dc2 hm F a x)^2 + (dc2 hm F b x)^2) - ∑ l : Fin m, (dc2 hm F l x)^2 := by
   have hc2 : confFactorSq hm F x ≠ 0 := confFactorSq_ne_zero hm F hconf hx
-  have hsymm : ⟪D3F F x (stdBasis m a) (stdBasis m b) (stdBasis m b), pF F a x⟫_ℝ
-      = ⟪D3F F x (stdBasis m b) (stdBasis m a) (stdBasis m b), pF F a x⟫_ℝ :=
+  have hsymm : ⟪thirdFDeriv F x (stdBasis m a) (stdBasis m b) (stdBasis m b), pF F a x⟫_ℝ
+      = ⟪thirdFDeriv F x (stdBasis m b) (stdBasis m a) (stdBasis m b), pF F a x⟫_ℝ :=
     congrArg (fun w => ⟪w, pF F a x⟫_ℝ)
-      (D3F_symm12 F hF x (stdBasis m a) (stdBasis m b) (stdBasis m b))
+      (thirdFDeriv_symm_first_two F hF x (stdBasis m a) (stdBasis m b) (stdBasis m b))
   have hrelC := relB hm F hF hconf hU hx (i := b) (j := a) (k := a) hab.symm
   have hrelD := relD hm F hF hconf hU hx hab
-  have hPA := inner_HH_relC hm F hF hconf hU hx hab
-  have hPB := inner_HH_relD hm F hF hconf hU hx hab
+  have hPA := inner_HessF_HessF_diagonal_pair hm F hF hconf hU hx hab
+  have hPB := inner_HessF_HessF_offdiag_pair hm F hF hconf hU hx hab
   rw [hPA] at hrelC
   rw [hPB] at hrelD
   rw [hsymm] at hrelC
@@ -737,7 +737,7 @@ theorem pairdiag (hF : ContDiff ℝ 3 F)
 
 theorem diag_liouville (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) {j k : Fin m} :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) {j k : Fin m} :
     2 * confFactorSq hm F x * ddc2 hm F j j x - 3 * (dc2 hm F j x)^2
       = 2 * confFactorSq hm F x * ddc2 hm F k k x - 3 * (dc2 hm F k x)^2 := by
   obtain ⟨i, hij, hik⟩ := exists_third hm j k
@@ -747,7 +747,7 @@ theorem diag_liouville (hF : ContDiff ℝ 3 F)
 
 theorem ddRecip_eq (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) (a b : Fin m) :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) (a b : Fin m) :
     fderiv ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (stdBasis m a)) x (stdBasis m b)
       = -(1/2 : ℝ) * (confFactorSq hm F x) ^ (-(3/2 : ℝ)) * ddc2 hm F a b x
         + (3/4 : ℝ) * (confFactorSq hm F x) ^ (-(5/2 : ℝ)) * dc2 hm F a x * dc2 hm F b x := by
@@ -779,7 +779,7 @@ theorem ddRecip_eq (hF : ContDiff ℝ 3 F)
 
 theorem recipConfFactor_diag (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
-    (hU : IsOpen U) {x : ES m} (hx : x ∈ U) (a b : Fin m) :
+    (hU : IsOpen U) {x : EuclideanModelSpace m} (hx : x ∈ U) (a b : Fin m) :
     fderiv ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (stdBasis m a)) x (stdBasis m a)
       = fderiv ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (stdBasis m b)) x (stdBasis m b) := by
   have hs : 0 < confFactorSq hm F x := confFactorSq_pos hm F hconf hx

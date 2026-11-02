@@ -21,14 +21,14 @@ theorem CylinderReference.height_edist_le (C : CylinderReference) (x y : Cylinde
     ENNReal.ofReal |x.2 - y.2| ≤ riemannianEDistOf (C.metric 0) x y := by
   apply ofReal_abs_sub_le_riemannianEDistOf (C.metric 0) Prod.snd contMDiff_snd
   intro z v
-  change (show ℝ from mfderiv IC 𝓘(ℝ, ℝ) Prod.snd z v) *
-    (show ℝ from mfderiv IC 𝓘(ℝ, ℝ) Prod.snd z v) ≤ _
+  change (show ℝ from mfderiv CylinderModel 𝓘(ℝ, ℝ) Prod.snd z v) *
+    (show ℝ from mfderiv CylinderModel 𝓘(ℝ, ℝ) Prod.snd z v) ≤ _
   rw [mfderiv_snd, C.inner_eq 0 le_rfl]
   change v.2 * v.2 ≤ 2 * (1 - 0) * inner ℝ
-    (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1)
-    (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1) + v.2 * v.2
+    (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1)
+    (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1) + v.2 * v.2
   nlinarith [real_inner_self_nonneg (x :=
-    (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1))]
+    (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1))]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -37,33 +37,33 @@ theorem CylinderReference.axial_metricPathELength_le (C : CylinderReference) (p 
     metricPathELength (C.metric 0) (fun u : ℝ => ((p, u) : Cylinder)) a b ≤
       ENNReal.ofReal (b - a) := by
   have hderiv : ∀ u : ℝ,
-      mfderiv 𝓘(ℝ, ℝ) IC (fun v : ℝ => ((p, v) : Cylinder)) u 1 =
-        ((0, 1) : TangentSpace IC ((p, u) : Cylinder)) := by
+      mfderiv 𝓘(ℝ, ℝ) CylinderModel (fun v : ℝ => ((p, v) : Cylinder)) u 1 =
+        ((0, 1) : TangentSpace CylinderModel ((p, u) : Cylinder)) := by
     intro u
     rw [mfderiv_prod_right (x₀ := p) (y₀ := u)]
     rfl
   have hinner : ∀ u : ℝ, (C.metric 0).inner ((p, u) : Cylinder)
-      (mfderiv 𝓘(ℝ, ℝ) IC (fun v : ℝ => ((p, v) : Cylinder)) u 1)
-      (mfderiv 𝓘(ℝ, ℝ) IC (fun v : ℝ => ((p, v) : Cylinder)) u 1) = 1 := by
+      (mfderiv 𝓘(ℝ, ℝ) CylinderModel (fun v : ℝ => ((p, v) : Cylinder)) u 1)
+      (mfderiv 𝓘(ℝ, ℝ) CylinderModel (fun v : ℝ => ((p, v) : Cylinder)) u 1) = 1 := by
     intro u
     have h := C.inner_eq 0 le_rfl ((p, u) : Cylinder)
-      (((0, 1)) : TangentSpace IC ((p, u) : Cylinder))
-      (((0, 1)) : TangentSpace IC ((p, u) : Cylinder))
+      (((0, 1)) : TangentSpace CylinderModel ((p, u) : Cylinder))
+      (((0, 1)) : TangentSpace CylinderModel ((p, u) : Cylinder))
     rw [hderiv u]
     rw [h]
     change 2 * (1 - 0) * inner ℝ
-        ((mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) p)
-          (0 : TangentSpace I2 p))
-        ((mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) p)
-          (0 : TangentSpace I2 p)) + (1 : ℝ) * 1 = 1
+        ((mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) p)
+          (0 : TangentSpace SphereModel p))
+        ((mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) p)
+          (0 : TangentSpace SphereModel p)) + (1 : ℝ) * 1 = 1
     rw [map_zero]
     simp
   rw [metricPathELength_eq]
   refine le_of_eq ?_
   calc ∫⁻ u in Set.Ioo a b, ENNReal.ofReal (Real.sqrt
         ((C.metric 0).inner ((p, u) : Cylinder)
-          (mfderiv 𝓘(ℝ, ℝ) IC (fun v : ℝ => ((p, v) : Cylinder)) u 1)
-          (mfderiv 𝓘(ℝ, ℝ) IC (fun v : ℝ => ((p, v) : Cylinder)) u 1)))
+          (mfderiv 𝓘(ℝ, ℝ) CylinderModel (fun v : ℝ => ((p, v) : Cylinder)) u 1)
+          (mfderiv 𝓘(ℝ, ℝ) CylinderModel (fun v : ℝ => ((p, v) : Cylinder)) u 1)))
       = ∫⁻ _u in Set.Ioo a b, ENNReal.ofReal 1 := by
         refine setLIntegral_congr_fun measurableSet_Ioo fun u _ => ?_
         rw [hinner u, Real.sqrt_one]
@@ -73,12 +73,12 @@ theorem CylinderReference.axial_metricPathELength_le (C : CylinderReference) (p 
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
 theorem collar_axial_segment_edist_le (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ}
-    {order : ℕ} {eps : ℝ} {h : ℝ → SmoothRiemannianMetric IC Cylinder}
+    {order : ℕ} {eps : ℝ} {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
     (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (hzero : 0 ∈ times) (hsource : U ⊆ F.source)
     (p : Sphere 2) {a b : ℝ} (hsegment : ∀ u ∈ uIcc a b, (p, u) ∈ U) :
@@ -88,14 +88,14 @@ theorem collar_axial_segment_edist_le (C : CylinderReference)
       riemannianEDistOf (g 0) (F (p, a)) (F (p, b)) ≤
         ENNReal.ofReal (Real.sqrt (1 + eps) * (b - a)) := by
     intro a b hab hU
-    have hconst : ContMDiffOn 𝓘(ℝ, ℝ) I2 1 (fun _ : ℝ => p) (Set.Icc a b) :=
+    have hconst : ContMDiffOn 𝓘(ℝ, ℝ) SphereModel 1 (fun _ : ℝ => p) (Set.Icc a b) :=
       contMDiffOn_const
     have hid : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 1 (fun u : ℝ => u) (Set.Icc a b) :=
       contMDiffOn_id
-    have hgamma : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 (fun u : ℝ => ((p, u) : Cylinder))
+    have hgamma : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun u : ℝ => ((p, u) : Cylinder))
         (Set.Icc a b) :=
       hconst.prodMk hid
-    have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) I3 1
+    have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1
         ((F : Cylinder → M) ∘ (fun u : ℝ => ((p, u) : Cylinder))) (Set.Icc a b) :=
       (F.contMDiffOn_toFun.of_le (by simp)).comp hgamma fun u hu => hsource (hU u hu)
     have hedge := edistOf_le_metricPathELength (g 0) hab hFgamma
@@ -125,9 +125,9 @@ theorem collar_axial_segment_edist_le (C : CylinderReference)
     simpa only [abs_of_nonneg (sub_nonneg.mpr hba)] using hh
 
 theorem collar_axial_edist_le (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ}
-    {order : ℕ} {eps R : ℝ} {h : ℝ → SmoothRiemannianMetric IC Cylinder}
+    {order : ℕ} {eps R : ℝ} {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
     (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (hzero : 0 ∈ times) (hsource : U ⊆ F.source)
     (hslab : Set.univ ×ˢ Set.Icc (-R) R ⊆ U) (p : Sphere 2) {k : ℝ}
@@ -146,19 +146,19 @@ theorem collar_axial_edist_le (C : CylinderReference)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem collar_pathELength_bounds (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    {h : ℝ → SmoothRiemannianMetric IC Cylinder}
+    {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
     (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (heps1 : eps ≤ 1) (hzero : 0 ∈ times)
     (hsource : U ⊆ F.source) {gamma : ℝ → Cylinder} {a b : ℝ}
-    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 gamma (Icc a b))
+    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 gamma (Icc a b))
     (hU : ∀ s ∈ Icc a b, gamma s ∈ U) :
     ENNReal.ofReal (Real.sqrt (1 - eps)) * metricPathELength (C.metric 0) gamma a b ≤
         metricPathELength (g 0) ((F : Cylinder → M) ∘ gamma) a b ∧
       metricPathELength (g 0) ((F : Cylinder → M) ∘ gamma) a b ≤
         ENNReal.ofReal (Real.sqrt (1 + eps)) * metricPathELength (C.metric 0) gamma a b := by
-  have hFd : ∀ s ∈ Ioo a b, MDifferentiableAt IC I3 F (gamma s) := by
+  have hFd : ∀ s ∈ Ioo a b, MDifferentiableAt CylinderModel ThreeSpaceModel F (gamma s) := by
     intro s hs
     exact (F.contMDiffOn_toFun.contMDiffAt
       (F.open_source.mem_nhds (hsource (hU s ⟨hs.1.le, hs.2.le⟩)))).mdifferentiableAt
@@ -178,13 +178,13 @@ theorem collar_pathELength_bounds (C : CylinderReference)
     rwa [hmetric, cmp.pullback_eq 0 (gamma s) (hU s ⟨hs.1.le, hs.2.le⟩)] at hh
 
 theorem collar_crossing_length_lower (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    {h : ℝ → SmoothRiemannianMetric IC Cylinder}
+    {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
     (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (heps1 : eps ≤ 1) (hzero : 0 ∈ times)
     (hsource : U ⊆ F.source) {gamma : ℝ → Cylinder} {a b : ℝ} (hab : a ≤ b)
-    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 gamma (Icc a b))
+    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 gamma (Icc a b))
     (hU : ∀ s ∈ Icc a b, gamma s ∈ U) :
     ENNReal.ofReal (Real.sqrt (1 - eps) * |(gamma a).2 - (gamma b).2|) ≤
       metricPathELength (g 0) ((F : Cylinder → M) ∘ gamma) a b := by
@@ -197,7 +197,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem CylinderReference.transverse_length_le (C : CylinderReference)
     (z : ℝ) {gamma : ℝ → Sphere 2} {a b : ℝ}
-    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I2 1 gamma (Icc a b)) :
+    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) SphereModel 1 gamma (Icc a b)) :
     metricPathELength (C.metric 0) (fun s => (gamma s, z)) a b ≤
       ENNReal.ofReal (Real.sqrt 2) *
         metricPathELength (Geometry.roundMetric (E := ThreeSpace) (n := 2)) gamma a b := by
@@ -206,8 +206,8 @@ theorem CylinderReference.transverse_length_le (C : CylinderReference)
     (fun y : Sphere 2 => (y, z)) (Real.sqrt_nonneg _) hgamma
     (fun _ _ => mdifferentiableAt_id.prodMk mdifferentiableAt_const)
   intro s _hs v
-  let w : TangentSpace IC (gamma s, z) := (v, (0 : ℝ))
-  have hder : mfderiv I2 IC (fun y : Sphere 2 => (y, z)) (gamma s) v = w := by
+  let w : TangentSpace CylinderModel (gamma s, z) := (v, (0 : ℝ))
+  have hder : mfderiv SphereModel CylinderModel (fun y : Sphere 2 => (y, z)) (gamma s) v = w := by
     rw [mfderiv_prod_left]
     rfl
   have hinner : (C.metric 0).inner (gamma s, z) w w =
@@ -226,66 +226,66 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_roundSphere_path_length_bound :
     ∃ B : ℝ, 0 < B ∧ ∀ x y : Sphere 2,
       ∃ gamma : ℝ → Sphere 2, gamma 0 = x ∧ gamma 1 = y ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) I2 1 gamma (Icc (0 : ℝ) 1) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) SphereModel 1 gamma (Icc (0 : ℝ) 1) ∧
         metricPathELength (Geometry.roundMetric (E := ThreeSpace) (n := 2)) gamma 0 1 <
           ENNReal.ofReal B := by
   let h := Geometry.roundMetric (E := ThreeSpace) (n := 2)
-  let : RiemannianBundle (fun x : Sphere 2 => TangentSpace I2 x) :=
+  let : RiemannianBundle (fun x : Sphere 2 => TangentSpace SphereModel x) :=
     ⟨h.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
-      (fun x : Sphere 2 => TangentSpace I2 x) :=
+      (fun x : Sphere 2 => TangentSpace SphereModel x) :=
     ⟨⟨h.inner, h.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank
       (by simp [ThreeSpace] : 1 < Module.finrank ℝ ThreeSpace)) (0 : ThreeSpace)
       (by norm_num : (0 : ℝ) ≤ 1))
   let p : Sphere 2 := Classical.arbitrary _
-  have hfinite (x y : Sphere 2) : Manifold.riemannianEDist I2 x y ≠ ⊤ :=
-    Geometry.Riemannian.Exponential.riemannianEDist_ne_top (I := I2) x y
-  have hcont : Continuous (fun x : Sphere 2 => (Manifold.riemannianEDist I2 p x).toReal) := by
-    have hc : Continuous (fun x : Sphere 2 => Manifold.riemannianEDist I2 p x) :=
-      (Geometry.Riemannian.Exponential.continuous_riemannianEDist_to (I := I2) p).congr
+  have hfinite (x y : Sphere 2) : Manifold.riemannianEDist SphereModel x y ≠ ⊤ :=
+    Geometry.Riemannian.Exponential.riemannianEDist_ne_top (I := SphereModel) x y
+  have hcont : Continuous (fun x : Sphere 2 => (Manifold.riemannianEDist SphereModel p x).toReal) := by
+    have hc : Continuous (fun x : Sphere 2 => Manifold.riemannianEDist SphereModel p x) :=
+      (Geometry.Riemannian.Exponential.continuous_riemannianEDist_to (I := SphereModel) p).congr
         (fun _ => Manifold.riemannianEDist_comm)
     apply continuous_iff_continuousAt.mpr
     intro x
     exact (ENNReal.continuousAt_toReal (hfinite p x)).comp hc.continuousAt
   obtain ⟨B, hB⟩ := (isCompact_univ : IsCompact (univ : Set (Sphere 2))).bddAbove_image hcont.continuousOn
-  have hradial (x : Sphere 2) : Manifold.riemannianEDist I2 p x ≤ ENNReal.ofReal (max B 0) := by
+  have hradial (x : Sphere 2) : Manifold.riemannianEDist SphereModel p x ≤ ENNReal.ofReal (max B 0) := by
     rw [← ENNReal.ofReal_toReal (hfinite p x)]
     exact ENNReal.ofReal_le_ofReal ((hB ⟨x, mem_univ _, rfl⟩).trans (le_max_left B 0))
   refine ⟨2 * max B 0 + 1, by positivity, ?_⟩
   intro x y
   apply exists_lt_of_edistOf_lt h
-  change Manifold.riemannianEDist I2 x y < _
+  change Manifold.riemannianEDist SphereModel x y < _
   calc
-    _ ≤ Manifold.riemannianEDist I2 x p + Manifold.riemannianEDist I2 p y :=
+    _ ≤ Manifold.riemannianEDist SphereModel x p + Manifold.riemannianEDist SphereModel p y :=
       Manifold.riemannianEDist_triangle
-    _ = Manifold.riemannianEDist I2 p x + Manifold.riemannianEDist I2 p y := by
-      rw [Manifold.riemannianEDist_comm (I := I2) (x := x) (y := p)]
+    _ = Manifold.riemannianEDist SphereModel p x + Manifold.riemannianEDist SphereModel p y := by
+      rw [Manifold.riemannianEDist_comm (I := SphereModel) (x := x) (y := p)]
     _ ≤ ENNReal.ofReal (max B 0) + ENNReal.ofReal (max B 0) := add_le_add (hradial x) (hradial y)
     _ = ENNReal.ofReal (2 * max B 0) := by
       rw [two_mul, ENNReal.ofReal_add (le_max_right _ _) (le_max_right _ _)]
     _ < _ := (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by linarith)
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] in
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] in
 theorem exists_transverse_shortcuts_uniform_in_manifold :
     ∃ D : ℝ, 0 < D ∧ ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M], ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric IC Cylinder)
-      (g : ℝ → SmoothRiemannianMetric I3 M)
-      (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+      [IsManifold ThreeSpaceModel ∞ M], ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
+      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 → 0 ∈ times → U ⊆ F.source →
       (∀ y : Sphere 2, (y, z) ∈ U) → ∀ x y : Sphere 2,
       ∃ gamma : ℝ → M, gamma 0 = F (x, z) ∧ gamma 1 = F (y, z) ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) I3 1 gamma (Icc (0 : ℝ) 1) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) ∧
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ ({z} : Set ℝ))) ∧
         metricPathELength (g 0) gamma 0 1 ≤ ENNReal.ofReal D := by
   obtain ⟨B, hB, hpaths⟩ := exists_roundSphere_path_length_bound
   refine ⟨2 * B, by positivity, ?_⟩
   intro M _ _ _ C h g F U times order eps z cmp hmetric heps heps1 hzero hsource hlevel x y
   obtain ⟨gamma, hstart, hend, hgamma, hlength⟩ := hpaths x y
-  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 (fun s => (gamma s, z)) (Icc (0 : ℝ) 1) :=
+  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s => (gamma s, z)) (Icc (0 : ℝ) 1) :=
     hgamma.prodMk contMDiffOn_const
   have hinside : ∀ s ∈ Icc (0 : ℝ) 1, (gamma s, z) ∈ U := fun _ _ => hlevel _
   refine ⟨fun s => F (gamma s, z), by dsimp; rw [hstart], by dsimp; rw [hend], ?_, ?_, ?_⟩
@@ -307,15 +307,15 @@ theorem exists_transverse_shortcuts_uniform_in_manifold :
           Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), ← ENNReal.ofReal_mul (by norm_num)]
 
 theorem exists_uniform_transverse_shortcuts :
-    ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric IC Cylinder)
-      (g : ℝ → SmoothRiemannianMetric I3 M)
-      (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
+      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 → 0 ∈ times → U ⊆ F.source →
       (∀ y : Sphere 2, (y, z) ∈ U) → ∀ x y : Sphere 2,
       ∃ gamma : ℝ → M, gamma 0 = F (x, z) ∧ gamma 1 = F (y, z) ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) I3 1 gamma (Icc (0 : ℝ) 1) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) ∧
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ ({z} : Set ℝ))) ∧
         metricPathELength (g 0) gamma 0 1 ≤ ENNReal.ofReal D := by
   obtain ⟨D, hD, hshortcuts⟩ := exists_transverse_shortcuts_uniform_in_manifold

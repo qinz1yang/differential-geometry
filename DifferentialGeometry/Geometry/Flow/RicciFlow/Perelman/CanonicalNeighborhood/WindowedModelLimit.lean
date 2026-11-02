@@ -29,11 +29,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  [T2Space (TangentBundle I3 M)]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [T2Space (TangentBundle ThreeSpaceModel M)]
 
 theorem WindowedModelWitness.exists_blowup_limit
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     {delta : ℕ → ℝ} {kappa : ℝ} {x : ℕ → M} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa S (x i) (t i))
@@ -41,7 +41,7 @@ theorem WindowedModelWitness.exists_blowup_limit
     (hregular : interior D.carrier ⊆ D.regular) :
     Nonempty (BlowupLimit S o kappa x t) := by
   classical
-  let models : ℕ → PointedFlowData.{u, 0, 0} I3 ancientTimeInterval := fun i => (W i).model
+  let models : ℕ → PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval := fun i => (W i).model
   obtain ⟨L, phi, hphi, Phi, hL, hnorm, _hKL, _hmetric, hcmp⟩ :=
     KappaSolutions.exists_ancientKappa_fixed_kappa_compactness models
       (fun i => (W i).model_ancient) (fun i => (W i).model_scalar_base)
@@ -56,7 +56,7 @@ theorem WindowedModelWitness.exists_blowup_limit
     exact ((W i).normalized_window (by
       simpa only [interior_Icc] using
         (interior_mono (W i).window_mem).trans hregular)).2 hs
-  let Psi : ∀ i, PartialDiffeomorph I3 I3 L.M M ∞ := fun i =>
+  let Psi : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M M ∞ := fun i =>
     partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   have hcomp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop, K ⊆ (Psi i).source ∧
@@ -67,7 +67,7 @@ theorem WindowedModelWitness.exists_blowup_limit
     exact WindowedModelWitness.eventually_composed_comparison (fun _ => hS) W hdelta hreg L hcomplete hphi.tendsto_atTop F
       (fun K hK A hA order alpha halpha =>
         hcmp (-A) 0 (by linarith) le_rfl K hK order alpha halpha) hK hA order heta
-  let X : PointedRiemannianSeq.{u, 0, 0} I3 := ⟨fun i => {
+  let X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel := ⟨fun i => {
     M := M
     basepoint := x i
     metric := rescaledMetric S (t i) (S.scalar (t i) (x i)) (W i).scalar_pos 0 }⟩
@@ -95,23 +95,23 @@ theorem WindowedModelWitness.exists_blowup_limit
     intro r hr
     let R : ℝ := 2 * r + 1
     have hR : 0 < R := by dsimp only [R]; positivity
-    have hc : RiemannianMetricComplete (I := I3) (L.S.base.metric 0) :=
+    have hc : RiemannianMetricComplete (I := ThreeSpaceModel) (L.S.base.metric 0) :=
       ⟨MetricComplete.complete _ hcomplete⟩
     have hK := hc.closedEBall_isCompact L.basepoint R
     filter_upwards [hGcomp _ hK 1 zero_lt_one 0 (1 / 2) (by norm_num)] with i hi
     obtain ⟨hsrc, ⟨C⟩⟩ := hi
     have hsqrt : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr two_pos
     have hlower : ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint R,
-        ∀ v : TangentSpace I3 y,
+        ∀ v : TangentSpace ThreeSpaceModel y,
           (L.S.base.metric 0).inner y v v ≤ Real.sqrt 2 ^ 2 *
             (X.obj ((phi ∘ sigma) i)).metric.inner (G.map i y)
-              (mfderiv I3 I3 (G.map i) y v) (mfderiv I3 I3 (G.map i) y v) := by
+              (mfderiv ThreeSpaceModel ThreeSpaceModel (G.map i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (G.map i) y v) := by
       intro y hy v
       have hh := (C.equivalence 0 (by norm_num) y hy v).1
       rw [C.pullback_eq 0 y hy (fun _ => v)] at hh
       have hh' : (1 - 1 / 2) * (L.S.base.metric 0).inner y v v ≤
           (X.obj ((phi ∘ sigma) i)).metric.inner (G.map i y)
-            (mfderiv I3 I3 (G.map i) y v) (mfderiv I3 I3 (G.map i) y v) := hh
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (G.map i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (G.map i) y v) := hh
       rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
       linarith
     have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (L.S.base.metric 0)

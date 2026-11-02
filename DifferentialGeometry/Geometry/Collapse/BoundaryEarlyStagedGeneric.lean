@@ -13,11 +13,11 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem exists_boundaryEarlyOver_staged (Θ : BoundaryProducerThresholds) (t : C14Tol)
+theorem exists_boundaryEarlyOver_staged (Θ : BoundaryParameterThresholds) (t : LocalChartFamilyTolerances)
     (ϑ : Fin 3 → ℝ) (hϑ : ∀ j, 0 < ϑ j) (c₃ : ℝ) (hc₃ : 0 ≤ c₃) (Pstar : ℝ) (hP : 1 ≤ Pstar)
-    (N : ℕ) (hN : tcp01SupportBound + 1 ≤ N) (Rq : C14StagedRequestsSTG) :
+    (N : ℕ) (hN : supportCountBound + 1 ≤ N) (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
     ∃ E : BoundaryEarlyOver Θ, E.ϑ = ϑ ∧ E.c₃ = c₃ ∧ E.Pstar = Pstar ∧ E.N = N ∧
-      ∃ P : C14Pre, P.toC14Tol = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
+      ∃ P : LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
         E.toBoundaryEarlyParams = P.toBdryParams := by
   obtain ⟨a₂, ha₂e⟩ : ∃ a₂ : ℝ, Θ.a₂ = a₂ := ⟨_, rfl⟩
   have ha₂ : 0 < a₂ := ha₂e ▸ Θ.a₂_pos
@@ -27,7 +27,7 @@ theorem exists_boundaryEarlyOver_staged (Θ : BoundaryProducerThresholds) (t : C
   obtain ⟨p1, rfl, rfl, h1γ, e1, h⟩ :=
     c14_stage_circ t ha₂ (RqB.γ_pos t) h0
   obtain ⟨p2, rfl, h2βc, h2γc, e2σ, e2Δ, h⟩ := exists_collar_parameter_refinement p1
-    (fun g => min (RqB.βc g.toC14PreCirc)
+    (fun g => min (RqB.βc g.toLocalChartFamilyCircleParameters)
       (c14β₂Value RqB g / 3))
     (fun g => lt_min (RqB.βc_pos _)
       (div_pos (c14β₂Value_pos _ g) zero_lt_three))
@@ -67,7 +67,7 @@ theorem exists_boundaryEarlyOver_staged (Θ : BoundaryProducerThresholds) (t : C
   have hM : RqB.toStagedRequests.Meets P :=
     ⟨h1γ, h2γc, h2βc.trans (min_le_left _ _), h3β₂, h4Δ, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s',
       h6Λ, h7w, h8b, h9σs, h9vs, h10ζ, h10β, h11cap, h12T, h12e⟩
-  obtain ⟨hMR, hw2, hvs8⟩ := C14StagedRequestsSTG.meets_of_withBdryCaps hM
+  obtain ⟨hMR, hw2, hvs8⟩ := LocalChartFamilyCollarScaleToleranceBounds.meets_of_withBdryCaps hM
   have hcap := boundaryVolumeCap_pos
   have hϑ2 := hϑ 2
   refine ⟨{ toBoundaryEarlyParams := P.toBdryParams
@@ -149,12 +149,12 @@ theorem exists_boundaryEarlyOver_staged (Θ : BoundaryProducerThresholds) (t : C
             vs_lt_ϑ := hvs8.trans_lt (by linarith only [hϑ2]) }, rfl, rfl, rfl, rfl, P, rfl, hMR,
     by rw [P.β_two]; exact h3βc, rfl⟩
 
-theorem exists_boundaryEarlyOverX_staged_layer (Θ : BoundaryProducerThresholds)
+theorem exists_boundaryEarlyOverX_staged_layer (Θ : BoundaryParameterThresholds)
     (χ : BoundaryChainThresholds) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀1 : θ₀ < 1 / 100)
-    (hθ₀ϑ : θ₀ ≤ χ.ϑ₀) (Rq : C14StagedRequestsSTG) :
-    ∃ E : BoundaryEarlyOverX Θ χ, E.ϑ = (fun _ => θ₀) ∧ ∃ P : C14Pre,
+    (hθ₀ϑ : θ₀ ≤ χ.ϑ₀) (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
+    ∃ E : BoundaryEarlyOverX Θ χ, E.ϑ = (fun _ => θ₀) ∧ ∃ P : LocalChartFamilyParameters,
       Rq.toStagedRequests.Meets P ∧ E.toBoundaryEarlyParams = P.toBdryParams := by
-  let t : C14Tol :=
+  let t : LocalChartFamilyTolerances :=
     { γT := 1
       θs := 1 / 2
       θe := 1 / 2
@@ -175,11 +175,11 @@ theorem exists_boundaryEarlyOverX_staged_layer (Θ : BoundaryProducerThresholds)
       C₁_pos := one_pos }
   obtain ⟨E, hEϑ, -, -, -, P, -, hM', -, hEP⟩ :=
     exists_boundaryEarlyOver_staged Θ t (fun _ => θ₀)
-      (fun _ => hθ₀) 0 le_rfl 1 le_rfl (tcp01SupportBound + 1) le_rfl
+      (fun _ => hθ₀) 0 le_rfl 1 le_rfl (supportCountBound + 1) le_rfl
       ((chiRequests χ).inf Rq)
-  rw [C14StagedRequestsSTG.toC14_inf] at hM'
-  have hM : (chiRequests χ).toStagedRequests.Meets P := C14StagedRequests.Meets.inf_left hM'
-  have hMR : Rq.toStagedRequests.Meets P := C14StagedRequests.Meets.inf_right hM'
+  rw [LocalChartFamilyCollarScaleToleranceBounds.toToleranceBounds_inf] at hM'
+  have hM : (chiRequests χ).toStagedRequests.Meets P := LocalChartFamilyToleranceBounds.Meets.inf_left hM'
+  have hMR : Rq.toStagedRequests.Meets P := LocalChartFamilyToleranceBounds.Meets.inf_right hM'
   have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams => q.γ) hEP
   have eβc : E.βc = P.βc := congrArg (fun q : BoundaryEarlyParams => q.βc) hEP
   have eγc : E.γc = P.γc := congrArg (fun q : BoundaryEarlyParams => q.γc) hEP
@@ -216,8 +216,8 @@ theorem exists_boundaryEarlyOverX_staged_layer (Θ : BoundaryProducerThresholds)
   have hΛ : P.Λ ≤ min (χ.eg 0 / (2000 * tcpGraphConst * P.Δ))
       (min (χ.eg 1 / (2000 * egpGraphConst * P.Δ)) (χ.eg 2 / (2000 * sgpGraphBound * P.Δ))) :=
     hM.Λ_le
-  have hb : P.b ≤ min (bcf02Eta P.Δ)
-      (min (bcf02Sigma P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
+  have hb : P.b ≤ min (edgeReplacementCutoff P.Δ)
+      (min (edgeReplacementScale P.Δ / 3) (min (χ.η₁ P.β₂ P.Δ) (χ.η₀₁ P.β₂ P.Δ))) := hM.b_le
   have hσs : P.σs ≤ min (χ.θt ^ 2 / 1000)
       (min ((χ.eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) (χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6))) :=
     hM.σs_le
@@ -347,9 +347,9 @@ theorem exists_boundaryEarlyOverX_staged_layer (Θ : BoundaryProducerThresholds)
               rw [hϑ0, hϑ1, hϑ2, hϑmin]
               exact hθ₀ϑ }, hEϑ, P, hMR, hEP⟩
 
-theorem exists_boundaryEarlyOverX_staged (Θ : BoundaryProducerThresholds)
-    (χ : BoundaryChainThresholds) (Rq : C14StagedRequestsSTG) :
-    ∃ E : BoundaryEarlyOverX Θ χ, ∃ P : C14Pre, Rq.toStagedRequests.Meets P ∧
+theorem exists_boundaryEarlyOverX_staged (Θ : BoundaryParameterThresholds)
+    (χ : BoundaryChainThresholds) (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
+    ∃ E : BoundaryEarlyOverX Θ χ, ∃ P : LocalChartFamilyParameters, Rq.toStagedRequests.Meets P ∧
       E.toBoundaryEarlyParams = P.toBdryParams := by
   obtain ⟨E, -, P, hM, hEP⟩ := exists_boundaryEarlyOverX_staged_layer Θ χ
     (θ₀ := min (1 / 200 : ℝ) χ.ϑ₀) (lt_min (by norm_num) χ.ϑ₀_pos)

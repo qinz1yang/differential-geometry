@@ -28,7 +28,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 theorem edgeB_deriv_pair
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
       Lmax τ γ δ εr e
       T V vs U₁ U₂ Ue₁ Ue₂)
     {θ E a : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hΛ : 0 ≤ Λ)
@@ -61,10 +61,10 @@ theorem edgeB_derivative_region {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
         {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
         {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
         {U₁ U₂ Ue₁ Ue₂ : Set X} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-        (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+        (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
           Lmax τ γ δ
           εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM),
-        let L := F.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB
+        let L := F.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn
         b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
         σc ≤ θ ^ 2 / 10 ^ 8 → μ * Δ < θ / 100 →
@@ -81,7 +81,7 @@ theorem edgeB_derivative_region {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
     Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM F
   dsimp only
   intro hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ i hi j hj
-  let L := F.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB
+  let L := F.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn
   obtain ⟨a, ha, hEC⟩ := hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ
     γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂ L hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ
     i hi j hj
@@ -103,12 +103,12 @@ theorem edgeB_derivative {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
         (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)),
         letI := inducedMetricSpace ĝ
         ∀ (_ : CompleteSpace (W.pieceInterior ⊤))
-          (F : LocalPacketsOnBFRZ (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+          (F : BoundaryLocalChartFamilyWithZeroSublevelTypes (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
             (fun x => ρ x) (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc
             Lmax τ γ δ εr e
             T V vs ζ Λz
             {x | ENNReal.ofReal 10 < distanceToBoundary W g x} U₂ Ue₁ Ue₂ oM),
-          let L := F.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB
+          let L := F.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn
           b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
           1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
           σc ≤ θ ^ 2 / 10 ^ 8 → μ * Δ < θ / 100 →

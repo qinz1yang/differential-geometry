@@ -83,7 +83,7 @@ theorem eventually_eq_zero_of_norm_complexDbar_le_mul_norm
   have hA'bound : ∀ᵐ z ∂(volume.comap ((↑) : closedBall b R → ℂ)),
       ‖A' z‖ ≤ C := Eventually.of_forall fun z => hAbound z
   obtain ⟨P, _, hnear, _, hrep, hunitP, hweak⟩ :=
-    DiskRegularity.ConsumerAudit.bounded_measurable_unit_gauge_with_weak_equation
+    DiskRegularity.bounded_measurable_unit_gauge_with_weak_equation
       b R hR A' hA'meas C hC hA'bound hk
   let P₀ : ℂ → V →L[ℂ] V := fun z =>
     1 + diskCauchyIntegral (fun w : closedBall b R => A w * P w) z

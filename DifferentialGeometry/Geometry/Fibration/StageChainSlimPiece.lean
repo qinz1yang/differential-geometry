@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
-import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoice
 
 set_option autoImplicit false
 
@@ -20,8 +20,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -30,16 +30,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-def Gaf02ChainE.slimPiece
+def StageChainWithPlanes.slimPiece
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
-    (Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) : Set X :=
+      V vs ζ Λz} (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
+    (Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) : Set X :=
   C.slimMap ⁻¹' (Kb ∩ C.slimC3)
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 private theorem slimPiece_topological_spec_ZSP35
@@ -176,8 +176,8 @@ private theorem slimPiece_topological_spec_ZSP35
     hcov, hfr2, hdisj, hshared, hd1, hd2, hd3⟩
 
 theorem slimPiece_spec
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (hεr : εr < 1 / 2) {Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (hεr : εr < 1 / 2) {Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
     (hKc : IsCompact Kb) (hKB : Kb ⊆ C.slimBs)
     (hFK : C.slimFacePoints ⊆
       Subtype.val '' interior (Subtype.val ⁻¹' Kb : Set C.slimBs))
@@ -209,10 +209,10 @@ theorem slimPiece_spec
   obtain ⟨hsatEq, hC3B, -, -, -⟩ := C.slim_saturated hεr
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
       IsClosed (zspDomain P.toLocalChartFamily P.zero k C.E) := fun k =>
-    (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).1.isClosed
+    (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed
   obtain ⟨-, hfrU⟩ := frontier_disjoint_iUnion
     (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k C.E)
-    hclk (fun k k' hkk => C.toGaf02ChainE.disjoint hεr hkk)
+    hclk (fun k k' hkk => C.toStageChainWithPlanes.disjoint hεr hkk)
   exact slimPiece_topological_spec_ZSP35 C.slimMap C.zeroUnion
     C.slimBs C.slimC3 C.slimFacePoints Kb
     (fun k : P.zero.finite_centres.toFinset =>
@@ -226,7 +226,7 @@ theorem slimPiece_spec
     hKc hKB hFK hDreg
 
 theorem exists_slim_piece
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
       C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
@@ -242,7 +242,7 @@ theorem exists_slim_piece
       IsCompact (C.slimPiece K₃.carrier) ∧
       closure (interior (C.slimPiece K₃.carrier)) = C.slimPiece K₃.carrier ∧
       C.slimMap '' C.slimPiece K₃.carrier = K₃.carrier ∩ C.slimC3 ∧
-      zsp04SlimSlabs P.toLocalChartPackets ∩ (interior C.zeroUnion)ᶜ ⊆
+      slimSlabCover P.toLocalChartAtlas ∩ (interior C.zeroUnion)ᶜ ⊆
         C.slimPiece K₃.carrier ∧
       C.slimPiece K₃.carrier ∩ frontier (interior C.zeroUnion)ᶜ ⊆
         Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece K₃.carrier :
@@ -296,7 +296,7 @@ theorem exists_slim_piece
     exact (Set.eq_empty_iff_forall_notMem.mp h0) _ hi
 
 theorem exists_remainder_decomposition
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
       C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
@@ -325,12 +325,12 @@ theorem exists_remainder_decomposition
   exact ⟨K₃, h04.1, h04.2.1, h04.2.2.2.2.2.1, h04.2.2.2.2.2.2.1,
     hspec.2.2.2.2.2.2⟩
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
-theorem zsp0405 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem exists_compact_slim_piece_and_remainder {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     ∃ K₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
       C.toChain.slimSlabImage ⊆

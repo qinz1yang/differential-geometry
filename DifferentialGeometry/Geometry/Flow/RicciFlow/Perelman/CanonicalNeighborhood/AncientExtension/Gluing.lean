@@ -41,7 +41,7 @@ theorem exists_isHalfLineExtension_of_compatible_slabs
     (diagonal : ℕ → ℕ) (hdiag : StrictMono diagonal)
     (hfactor : ∀ n, ∃ k : ℕ, ∃ r : ℕ → ℕ, StrictMono r ∧
       ∀ i, B.subseq (diagonal (k + i)) = (F n).subseq (r i)) :
-    ∃ g : ℝ → SmoothRiemannianMetric I3 L.space.M,
+    ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M,
       IsHalfLineExtension B g ∧
       ∀ n, Set.EqOn g (F n).solution.base.metric (D n).carrier := by
   classical
@@ -49,7 +49,7 @@ theorem exists_isHalfLineExtension_of_compatible_slabs
     intro t ht
     obtain ⟨n, hn⟩ := hcover t t le_rfl ht
     exact ⟨n, hn ⟨le_rfl, le_rfl⟩⟩
-  let g : ℝ → SmoothRiemannianMetric I3 L.space.M := fun t =>
+  let g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M := fun t =>
     if ht : t ≤ 0 then (F (hc t ht).choose).solution.base.metric t else L.space.metric
   have hgn : ∀ n, Set.EqOn g (F n).solution.base.metric (D n).carrier := by
     intro n t ht
@@ -98,7 +98,7 @@ theorem exists_isHalfLineExtension_of_nested_compatible_slabs
     (q : ℕ → ℕ → ℕ) (hq : ∀ n, StrictMono (q n))
     (hsubseq : ∀ n, (F n).subseq = B.subseq ∘ q n)
     (hnest : ∀ n, Set.range (q (n + 1)) ⊆ Set.range (q n)) :
-    ∃ g : ℝ → SmoothRiemannianMetric I3 L.space.M,
+    ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M,
       IsHalfLineExtension B g ∧
       ∀ n, Set.EqOn g (F n).solution.base.metric (D n).carrier := by
   obtain ⟨diagonal, hd, hr⟩ := exists_strictMono_diagonal_of_nested_ranges q hq hnest
@@ -154,7 +154,7 @@ theorem exists_ancientExtension_of_cofinal_backwardExtensions
   obtain ⟨g, hlim, hgn⟩ := exists_isHalfLineExtension_of_nested_compatible_slabs
     B₀ (fun n => RealTimeInterval.closed (a n) 0 (ha n).le) B
     (fun _ => Icc_subset_Iic_self) hcover hcompatible hJ hagree q hq hsubseq hnest
-  let S : SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval := { base.metric := g }
+  let S : SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval := { base.metric := g }
   have hsol : IsSolutionOn S := by
     apply isSolutionOn_of_local_time_restrictions S
     intro t ht

@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedPackets
+import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedAngles
 import DifferentialGeometry.Geometry.Comparison.BairePairedComparisons
 import DifferentialGeometry.Geometry.Comparison.DirectionAngleSum
 import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
@@ -33,7 +33,7 @@ theorem exists_dense_isGδ_orthogonal_direction_frames_of_local_comparison_and_d
             dist (v (i, s)) (v (j, t)) = Real.pi / 2 := by
   classical
   obtain ⟨m, hmn, hglobal, hopen, hpackets⟩ :=
-    exists_global_rank_paired_packets_of_local_comparison_and_dimH hcurves hdim hlocal
+    exists_global_rank_paired_angle_comparison_of_local_comparison_and_dimH hcurves hdim hlocal
   obtain ⟨S, hS, hSdense, hSframes⟩ := exists_dense_isGδ_all_paired_qualities
     (m := m) (by
       intro ε hε O hO hOne

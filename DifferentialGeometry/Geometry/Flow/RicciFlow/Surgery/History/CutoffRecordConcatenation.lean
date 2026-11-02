@@ -869,7 +869,7 @@ private theorem finite_history_concatenation_with_presentations
       exact (transport_closed_metric L.stage_eq.symm L.time_eq.symm rfl S₀ _).trans
         ((heq_of_eq (congrArg (fun t => S₀.flow.base.metric t) L.time_eq)).trans
         ((heq_of_eq ((K.finalSlab ht).timeTranslate_initial_metric c)).trans
-        ((heq_of_eq (K.final_initial ht)).trans L.metric_heq.symm)))
+        ((heq_of_eq (K.horizon_slab_initial_metric ht)).trans L.metric_heq.symm)))
     let J := L.history.extendHorizon (K.horizon + c) hhor S hi
     refine ⟨J, ⟨A.extendHorizon _ hhor S hi⟩, ⟨I.extendHorizon _ hhor S hi⟩,
       L.isPrefix.trans (closed_extension_preserves_prefix L.history hhor S hi),

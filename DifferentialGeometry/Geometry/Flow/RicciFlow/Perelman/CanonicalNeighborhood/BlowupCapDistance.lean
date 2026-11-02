@@ -21,8 +21,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {o : TangentOrientationSection M} {kappa : ℝ} {x : ℕ → M} {t : ℕ → ℝ}
 
 omit [SigmaCompactSpace M] in
@@ -84,10 +84,10 @@ theorem BlowupLimit.eventually_deep_image
   obtain ⟨_, hsource, ⟨cmp⟩⟩ := hi
   let gi := rescaledMetric S (t (L.subseq i))
     (S.scalar (t (L.subseq i)) (x (L.subseq i))) (L.scale_pos i) 0
-  have hequiv : ∀ y ∈ riemannianClosedBallOf g p R, ∀ v : TangentSpace I3 y,
+  have hequiv : ∀ y ∈ riemannianClosedBallOf g p R, ∀ v : TangentSpace ThreeSpaceModel y,
       (1 - (1 / 4 : ℝ)) * g.inner y v v ≤
-        gi.inner (L.map i y) (mfderiv I3 I3 (L.map i) y v) (mfderiv I3 I3 (L.map i) y v) ∧
-      gi.inner (L.map i y) (mfderiv I3 I3 (L.map i) y v) (mfderiv I3 I3 (L.map i) y v) ≤
+        gi.inner (L.map i y) (mfderiv ThreeSpaceModel ThreeSpaceModel (L.map i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (L.map i) y v) ∧
+      gi.inner (L.map i y) (mfderiv ThreeSpaceModel ThreeSpaceModel (L.map i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (L.map i) y v) ≤
         (1 + (1 / 4 : ℝ)) * g.inner y v v := by
     intro y hy v
     have hh := cmp.equivalence 0 (by norm_num) y hy v

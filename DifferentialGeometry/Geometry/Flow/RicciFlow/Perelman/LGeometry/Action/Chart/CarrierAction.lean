@@ -35,7 +35,7 @@ variable {D : RealTimeInterval}
 theorem lRegularizedAction_chart_of_carrier
     (S : SolutionOn (I := I) (M := N) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := N) S)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)

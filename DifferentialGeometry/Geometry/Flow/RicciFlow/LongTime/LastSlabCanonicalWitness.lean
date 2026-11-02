@@ -167,7 +167,7 @@ theorem hnc_window
         t n - B / (G n).flow.scalar (t n) (yG n) ≤ T →
         let Bh := ((K n).prefixAt (Fin.last (K n).eventCount)).extendHorizon T
           ((K n).prefixAt_time_last _ ▸ hT.le)
-          ((G n).closedPrefix T hT hTs) (by rw [hG n]; exact (K n).final_initial (hfin n))
+          ((G n).closedPrefix T hT hTs) (by rw [hG n]; exact (K n).horizon_slab_initial_metric (hfin n))
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (Fin.last (K n).eventCount)).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩

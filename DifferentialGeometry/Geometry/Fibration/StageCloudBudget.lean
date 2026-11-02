@@ -128,24 +128,24 @@ theorem nb_cw_stage_cloud :
           εr e T V vs ζ Λz),
         0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
         1000000 * Δ * Λ < 1 / 100000 →
-        ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+        ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
         (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
             (sel x) = x) →
         ∀ sg : ℝ, 0 < sg → 128 * bb * sg ≤ 1 / 5 →
         ∀ Γ : ℝ, 0 < Γ → Γ ≤ min (1 / (8 * (5 / 3)))
           (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1)))) →
-        ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-          Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+        ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+          Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
           Module.finrank ℝ (plane x) = gafStageDim st) →
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
           hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
               ball x (sg * ρ (sel x) / Γ))
             ((AffineSubspace.mk' x (plane x) :
-                Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
               ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) →
-        (∃ T' : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+        (∃ T' : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           T' ⊆ gafCloud P.toLocalChartFamily P.zero st ∧ T'.Finite ∧
           T'.PairwiseDisjoint (fun i => ball i (sg * ρ (sel i))) ∧
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∃ i ∈ T',
@@ -154,7 +154,7 @@ theorem nb_cw_stage_cloud :
             ⋃ i ∈ T', ball i (20 * bb * (sg * ρ (sel i))) ∧
           (⋃ i ∈ T', ball i (20 * bb * (sg * ρ (sel i)))) ⊆
             ⋃ i ∈ T', ball i (30 * bb * (sg * ρ (sel i)))) ∧
-        ∀ (I : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+        ∀ (I : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
           (hI : I.Finite), I ⊆ gafCloud P.toLocalChartFamily P.zero st →
           I.PairwiseDisjoint (fun i => ball i (sg * ρ (sel i))) →
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
@@ -183,10 +183,10 @@ theorem nb_cw_stage_cloud :
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hbsg Γ hΓ hds plane hdim hcloud
   have hbinv : 0 < bb⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hbb)
   have hmo : 128 * bb⁻¹⁻¹ * sg ≤ 1 / 5 := by rwa [inv_inv]
-  have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hbinv
+  have hin := stage_inputs P.toLocalChartAtlas hΛ hΔ hμ hτ he hLΛ st sel hsel hbinv
     hsg hmo
   have hR := Classical.choose_spec (Classical.choose_spec hin.2.2.1)
-  exact hK (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+  exact hK (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
     hin.1 hin.2.1 (fun x => sg * ρ (sel x)) _ _ hR.1 hR.2.1 hR.2.2 plane hdim
     (fun x hx y hy hd => hin.2.2.2 x (hin.1 hx) y (hin.1 hy) (by rwa [inv_inv])) Γ hΓ hds hcloud

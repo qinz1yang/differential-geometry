@@ -28,7 +28,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem lapA20_span
+theorem lapDiff_short_time_uniform_bound_core_apply
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
@@ -109,13 +109,13 @@ theorem lapA20_span
     intro s hs
     exact hab (hvar s hs)
   have hA2cont : ContinuousOn
-      (fun s : Real ↦ lapDiffA2 (I := I) (M := M) g_fam T s)
+      (fun s : Real ↦ lapDiffL2 (I := I) (M := M) g_fam T s)
       (Set.Icc (0 : Real) h) :=
-    lapDiffA2_cont (I := I) (M := M) g_fam hG T hreg hsmall
+    lapDiffL2_continuousOn (I := I) (M := M) g_fam hG T hreg hsmall
   have hA20cont : ContinuousOn
       (fun s : Real ↦ lapDiff (I := I) (M := M) g_fam T s)
       (Set.Icc (0 : Real) h) :=
-    lapDiffA20_cont_of (I := I) (M := M) g_fam T hA2cont
+    lapDiff_continuousOn_of_lapDiffL2 (I := I) (M := M) g_fam T hA2cont
   have hnorm : ContinuousOn
       (fun s : Real ↦ ‖lapDiff (I := I) (M := M) g_fam T s‖)
       (Set.Icc (0 : Real) h) :=
@@ -136,8 +136,8 @@ theorem lapA20_span
           lapDiffCore (I := I) (M := M) (g_fam (T : Real))
             (g_fam ((T : Real) - s)) v := by
     intro s hs v
-    rw [lapDiffA20_apply, LinearIsometryEquiv.apply_symm_apply]
-    simpa only [lapDiffA2] using
+    rw [lapDiff_apply, LinearIsometryEquiv.apply_symm_apply]
+    simpa only [lapDiffL2] using
       lapDiffOp_apply_scalarH2Core (I := I) (M := M)
         (g_fam (T : Real)) (g_fam ((T : Real) - s)) v (hsmall s hs)
   exact ⟨hreg, hA20cont, C2, hbound, hcore⟩

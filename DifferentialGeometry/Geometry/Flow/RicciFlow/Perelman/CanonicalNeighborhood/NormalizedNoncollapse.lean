@@ -20,7 +20,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem NormalizedSequence.metric_noncollapsed_of_canonical_convergence
     {eps kappa sigma kappa' : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (hnc : X.TerminalSliceNoncollapsed kappa')
-    (P : PointedRiemannianManifold.{u, 0, 0} I3) (f : ℕ → ℕ) (hf : StrictMono f)
+    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) P f)
     (conv : MetricConvergenceData F)
     (hcanonical : ∀ k,
@@ -54,7 +54,7 @@ theorem NormalizedSequence.TerminalSliceNoncollapsed.eventually_metricNoncollaps
         kappa' (Ioc 0 (Real.sqrt Q)) := by
   filter_upwards [hnc.2] with i hi
   intro Q hQ p
-  let _ : IsManifold I3 1 (X.term i).M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 (X.term i).M := IsManifold.of_le (n := ∞) (by decide)
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq]
     exact ⟨by linarith [X.depth_pos i], le_rfl⟩
@@ -87,7 +87,7 @@ theorem NormalizedSequence.TerminalSliceNoncollapsed.eventually_metricNoncollaps
   have hv := parabolicBall_kappa (X.term i).S 0 Q hQ hzero ⟨0, hPzero⟩ _ kappa' hk₀
   rw [parabolicBall_back] at hv
   have hvol : ENNReal.ofReal (kappa' * r ^ 3) ≤
-      riemannianVolumeMeasure I3 (X.term i).M (P.base.metric 0)
+      riemannianVolumeMeasure ThreeSpaceModel (X.term i).M (P.base.metric 0)
         (riemannianBallOf (P.base.metric 0) y r) := by
     rw [ENNReal.ofReal_mul hv.1.le, ENNReal.ofReal_pow hr.le]
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]

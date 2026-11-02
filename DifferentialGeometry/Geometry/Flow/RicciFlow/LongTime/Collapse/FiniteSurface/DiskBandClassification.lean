@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopologyConsumers
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopologyApplications
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.DiskBand
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
 

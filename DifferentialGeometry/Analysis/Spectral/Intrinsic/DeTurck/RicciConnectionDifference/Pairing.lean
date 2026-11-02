@@ -231,13 +231,13 @@ theorem ricciKer_split (g gm : SmoothRiemannianMetric I M) :
 def ricciConnectionDifferenceQuadraticTerm (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-    (ricciCometricFourTraceCastG0 (I := I) g gm)
+    (ricciCometricFourTraceCoefficient (I := I) g gm)
     (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gm)
 
 def ricciCovariantDerivativeConnectionDifferenceTerm (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-    (ricciCometricFourTraceCastG0 (I := I) g gm)
+    (ricciCometricFourTraceCoefficient (I := I) g gm)
     (ricciCovariantDerivativeConnectionDifferenceKernel (I := I) (M := M) g gm)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
@@ -295,14 +295,14 @@ theorem ricciCovariantDerivativeConnectionDifferenceKernel_fiber_apply (g gm : S
           (ricciCovariantDerivativeConnectionDifferenceKernel (I := I) (M := M) g gm).toSection x) T)
         v =
       -Tensor0SSpace.toModel T
-          ![rs13ContrVec (I := I) (M := M) x
+          ![tensorRSContractFirstSlot (I := I) (M := M) x
               (show TensorRSSpace 1 3 I x from
                 (covGrad (I := I) (M := M) g 1 2
                   (connectionDifferenceSection (I := I) gm g)).toSection x)
               ![v 0, v 1, v 2], v 3] -
         Tensor0SSpace.toModel T
           ![v 2,
-            rs13ContrVec (I := I) (M := M) x
+            tensorRSContractFirstSlot (I := I) (M := M) x
               (show TensorRSSpace 1 3 I x from
                 (covGrad (I := I) (M := M) g 1 2
                   (connectionDifferenceSection (I := I) gm g)).toSection x)
@@ -325,7 +325,7 @@ theorem ricciCovariantDerivativeConnectionDifferenceKernel_fiber_apply (g gm : S
     fin_cases i <;> rfl
   rw [hv]
   rw [ricPerm3012_eval, ricPerm2013_eval]
-  rw [connContr12_insert, connContr12_insert]
+  rw [connectionContraction_one_two_insert, connectionContraction_one_two_insert]
   rw [ricPerm2_eval]
   simp
   simp only [DA]
@@ -558,7 +558,7 @@ theorem ricciConnectionDifferenceCovariantDerivativeTensor_pairing (g gm : Smoot
     (r p u v : TangentSpace I x) :
     g.inner x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-          (rs13ContrVec (I := I) (M := M) x
+          (tensorRSContractFirstSlot (I := I) (M := M) x
           (show TensorRSSpace 1 3 I x from
             (covGrad (I := I) (M := M) g 1 2
               (connectionDifferenceSection (I := I) gm g)).toSection x)
@@ -590,14 +590,14 @@ theorem ricciConnectionDifferenceCovariantDerivativeTensor_pairing (g gm : Smoot
     ![tangentSpaceModelContinuousLinearEquiv (I := I) x p,
       tangentSpaceModelContinuousLinearEquiv (I := I) x u,
       tangentSpaceModelContinuousLinearEquiv (I := I) x v]
-  let R : E := rs13ContrVec (I := I) (M := M) x B q
+  let R : E := tensorRSContractFirstSlot (I := I) (M := M) x B q
   change g.inner x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm R) r =
     Tensor0SSpace.toModel D
       ![tangentSpaceModelContinuousLinearEquiv (I := I) x r,
         tangentSpaceModelContinuousLinearEquiv (I := I) x p,
         tangentSpaceModelContinuousLinearEquiv (I := I) x u,
         tangentSpaceModelContinuousLinearEquiv (I := I) x v]
-  have hp := toModel_rs13ContrVec_pairing (I := I) (M := M) x B
+  have hp := toModel_tensorRSSpace_apply_eq_toModel_contractionVector_pairing (I := I) (M := M) x B
     (g0FlatCLM (I := I) g x r) q
   have hleft :
       Tensor0SSpace.toModel
@@ -660,7 +660,7 @@ private lemma ricL_self (g gm : SmoothRiemannianMetric I M) (x : M)
 def connectionDifferenceCovariantDerivativeContraction (g gm : SmoothRiemannianMetric I M) (x : M)
     (a b c : TangentSpace I x) : TangentSpace I x :=
   (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-    (rs13ContrVec (I := I) (M := M) x
+    (tensorRSContractFirstSlot (I := I) (M := M) x
       (show TensorRSSpace 1 3 I x from
         (covGrad (I := I) (M := M) g 1 2
           (connectionDifferenceSection (I := I) gm g)).toSection x)
@@ -729,10 +729,10 @@ theorem connectionDifferenceCovariantDerivativeContraction_symm (g gm : SmoothRi
   have hX : X x = a := smoothExtensionTangent_eq (I := I) x a
   have hY : Y x = b := smoothExtensionTangent_eq (I := I) x b
   have hZ : Z x = c := smoothExtensionTangent_eq (I := I) x c
-  have h1 := rs13ContrVec_covGrad_eq (I := I) (M := M) gm g X Y Z x
-  have h2 := rs13ContrVec_covGrad_eq (I := I) (M := M) gm g X Z Y x
+  have h1 := tensorRSContractFirstSlot_covGrad_eq (I := I) (M := M) gm g X Y Z x
+  have h2 := tensorRSContractFirstSlot_covGrad_eq (I := I) (M := M) gm g X Z Y x
   have h1' :
-      rs13ContrVec (I := I) (M := M) x
+      tensorRSContractFirstSlot (I := I) (M := M) x
           (show TensorRSSpace 1 3 I x from
             (covGrad (I := I) (M := M) g 1 2
               (connectionDifferenceSection (I := I) gm g)).toSection x)
@@ -743,7 +743,7 @@ theorem connectionDifferenceCovariantDerivativeContraction_symm (g gm : SmoothRi
           (fun y => X y) (fun y => Z y) (fun y => Y y) x := by
     simpa only [hX, hY, hZ, tangentSpaceModelContinuousLinearEquiv_apply] using h1
   have h2' :
-      rs13ContrVec (I := I) (M := M) x
+      tensorRSContractFirstSlot (I := I) (M := M) x
           (show TensorRSSpace 1 3 I x from
             (covGrad (I := I) (M := M) g 1 2
               (connectionDifferenceSection (I := I) gm g)).toSection x)
@@ -754,7 +754,7 @@ theorem connectionDifferenceCovariantDerivativeContraction_symm (g gm : SmoothRi
           (fun y => X y) (fun y => Y y) (fun y => Z y) x := by
     simpa only [hX, hY, hZ, tangentSpaceModelContinuousLinearEquiv_apply] using h2
   unfold connectionDifferenceCovariantDerivativeContraction
-  rw [h1', h2', covDerivConnectionDifference_symm23 (I := I) (M := M) gm g X Y Z x]
+  rw [h1', h2', covDerivConnectionDifference_symm_second_third (I := I) (M := M) gm g X Y Z x]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
@@ -1055,7 +1055,7 @@ theorem ricFour_eval (g gm : SmoothRiemannianMetric I M)
     (Z : SmoothCcTensor g 0 4) (x : M) (v : Fin 2 → E) :
     unitModel (I := I) (M := M) g 2
         (operatorFieldApply (I := I) (M := M) g 4 2
-          (ricciCometricFourTraceCastG0 (I := I) g gm) Z) x v =
+          (ricciCometricFourTraceCoefficient (I := I) g gm) Z) x v =
       (1 / 2 : Real) *
         (unitModel (I := I) (M := M) g 2
             (operatorFieldApply (I := I) (M := M) g 4 2
@@ -1093,7 +1093,7 @@ theorem ricFour_eval (g gm : SmoothRiemannianMetric I M)
     fourTraceDoubleTranspositionPerm Z Z3
     (fun y => domDomCongrSection_unitModel (I := I) g
       fourTraceDoubleTranspositionPerm Z y) x
-  rw [ricciCometricFourTraceCastG0_eq_reindex_combination]
+  rw [ricciCometricFourTraceCoefficient_eq_reindex_combination]
   simp only [operatorFieldApplication_smul_left, operatorFieldApplication_add_left, operatorFieldApplication_sub_left]
   rw [ricUnit_smul, unitModel_sub, unitModel_sub, unitModel_add]
   simp only [smul_apply,

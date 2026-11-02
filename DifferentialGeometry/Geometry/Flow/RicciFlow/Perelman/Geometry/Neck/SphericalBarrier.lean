@@ -22,21 +22,21 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 private theorem SpatialNeck.slice_isSmoothEmbedding (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-eps⁻¹) eps⁻¹) :
-    IsSmoothEmbedding I2 I3 ∞ (fun y : Sphere 2 => nk.map (y,t)) := by
+    IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y,t)) := by
   have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isSmoothEmbedding_slice
-    (I := I2) (J := I3) (B := Sphere 2) (M := M) nk.map t
+    (I := SphereModel) (J := ThreeSpaceModel) (B := Sphere 2) (M := M) nk.map t
     (fun y => nk.domain ⟨mem_univ y, ht.1, ht.2⟩)
   exact (fun (_ : T2Space M) => h) inferInstance
 
 omit [T2Space M] in
 private theorem SpatialNeck.exists_slice_collar (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-eps⁻¹) eps⁻¹) :
-    ∃ c : SmoothTwoSidedCollar I2 I3 (fun y : Sphere 2 => nk.map (y,t)),
+    ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y,t)),
       c.radius < 1 ∧ ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
         c.toFun q = nk.map (q.1,t+(q.2 : ℝ)) := by
   obtain ⟨c, hc, -, hcoord⟩ :=
@@ -55,15 +55,15 @@ theorem SpatialNeck.exists_short_spherical_barrier
         range (fun y : Sphere 2 => nk.map (y,3)) ∧
       Disjoint (range (fun y : Sphere 2 => nk.map (y,-3)))
         (range (fun y : Sphere 2 => nk.map (y,3))) ∧
-      (∀ t ∈ ({-3,3} : Set ℝ), IsSmoothEmbedding I2 I3 ∞ (fun y : Sphere 2 => nk.map (y,t))) ∧
+      (∀ t ∈ ({-3,3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y,t))) ∧
       (∀ y ∈ K.carrier, 2*A < metricScalarAt g y ∧ metricScalarAt g y ≤ 8*C2^2*A) ∧
       (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
         2*A < metricScalarAt g (nk.map z) ∧ metricScalarAt g (nk.map z) ≤ 8*C2^2*A) ∧
       nk.cylindricalChart.metricCloseOn g eps
         {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ y t, t ∈ Icc (-101 : ℝ) 101 → (y,t) ∈ nk.cylindricalChart.domain) ∧
-      ∃ (cneg : SmoothTwoSidedCollar I2 I3 (fun y : Sphere 2 => nk.map (y,-3)))
-        (cpos : SmoothTwoSidedCollar I2 I3 (fun y : Sphere 2 => nk.map (y,3))),
+      ∃ (cneg : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y,-3)))
+        (cpos : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y,3))),
         cneg.radius < 1 ∧ cpos.radius < 1 ∧
         (∀ q : Sphere 2 × symmetricOpenInterval cneg.radius,
           cneg.toFun q = nk.map (q.1,-3-(q.2 : ℝ)) ∧ (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
@@ -77,8 +77,8 @@ theorem SpatialNeck.exists_short_spherical_barrier
     exact nk.domain ⟨hz.1,(neg_lt_neg h3).trans_le hz.2.1,hz.2.2.trans_lt h3⟩
   obtain ⟨K,hK⟩ := exists_compactDomain_of_cylinder_slab nk.map (by norm_num : (-3 : ℝ)<3) hsrc
   have hband : ∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
-      2*A < metricScalarAt (I := I3) g (nk.map z) ∧
-        metricScalarAt (I := I3) g (nk.map z) ≤ 8*C2^2*A := by
+      2*A < metricScalarAt (I := ThreeSpaceModel) g (nk.map z) ∧
+        metricScalarAt (I := ThreeSpaceModel) g (nk.map z) ≤ 8*C2^2*A := by
     intro z hz
     have hs := nk.scalar_bounds_on_image_window
       ⟨z,⟨hz.1,by linarith only [hlen,hz.2.1],by linarith only [hlen,hz.2.2]⟩,rfl⟩

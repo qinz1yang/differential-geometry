@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -31,16 +31,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem slim_arc_end_kinds
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hKF : Disjoint (K₃.carrier \
         Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
@@ -57,9 +57,9 @@ theorem slim_arc_end_kinds
       C.slimMap ⁻¹' (K₃.carrier ∩ C.slimFacePoints))
     (hfp : frontier (C.slimPiece K₃.carrier) = C.slimMap ⁻¹' (D₃.carrier \
       Subtype.val '' interior (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)))
-    (k : Fin D₃.m) {y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+    (k : Fin D₃.m) {y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hy : y ∈ ({D₃.arc k 0, D₃.arc k 1} :
-      Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))) :
+      Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))) :
     (y ∈ C.slimFacePoints ∧
         y ∈ Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∧
         C.slimMap ⁻¹' {y} ⊆ C.slimPiece K₃.carrier ∩ frontier C.zeroUnion) ∨
@@ -108,7 +108,7 @@ theorem slim_arc_end_kinds
     exact hxm.2
 
 theorem slim_piece_facts
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
     (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
@@ -153,13 +153,13 @@ theorem slim_piece_facts
   exact ⟨hSD, hSeq, hSc, hreg, hD ▸ himg, hcollar, h4, hfaces, hfp⟩
 
 theorem slim_piece_slab
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (K₃ : SmoothCompactOneDomain C.slimBs)
     (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
       Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs))
     (hSeq : C.slimPiece K₃.carrier =
       (interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' K₃.carrier) :
-    zsp04SlimSlabs P.toLocalChartPackets ∩ (interior C.zeroUnion)ᶜ ⊆
+    slimSlabCover P.toLocalChartAtlas ∩ (interior C.zeroUnion)ᶜ ⊆
       C.slimPiece K₃.carrier := by
   rintro p ⟨hp, hpM⟩
   rw [hSeq]
@@ -170,8 +170,8 @@ theorem slim_piece_slab
   exact hOK ⟨hwO, hwB⟩
 
 theorem slim_piece_empty
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (hεr : εr < 1 / 2) (Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (hεr : εr < 1 / 2) (Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (h0 : P.slim.centres = ∅) : C.slimPiece Kb = ∅ := by
   obtain ⟨-, hC3B, -, -, -⟩ := C.slim_saturated hεr
   refine eq_empty_iff_forall_notMem.mpr fun p hp => ?_
@@ -181,7 +181,7 @@ theorem slim_piece_empty
 
 end Final
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 section Consumer
 

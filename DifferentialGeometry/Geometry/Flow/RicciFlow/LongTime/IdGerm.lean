@@ -26,7 +26,7 @@ theorem ckErr_eq_zero_of_eq_id (H : FiniteVolumeHyperbolicModel.{u})
     intro y hy
     rw [hd y hy, mfderiv_id]
     exact fun a b h => h
-  rw [ckErr_S45_eq_metricDerivNorm H H.metric 1 one_pos F U hF hinj j ⟨p, hp⟩]
+  rw [metricPullbackError_eq_metricDerivNorm H H.metric 1 one_pos F U hF hinj j ⟨p, hp⟩]
   rw [metricDerivNorm_eq_of_metric_eventuallyEq j _ (H.metric.restrictOpen U)
     (H.metric.restrictOpen U) (H.metric.restrictOpen U) ⟨p, hp⟩ (Filter.Eventually.of_forall
       fun z v w => ?_)]

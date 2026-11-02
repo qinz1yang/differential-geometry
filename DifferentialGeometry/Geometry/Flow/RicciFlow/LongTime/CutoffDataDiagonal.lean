@@ -185,7 +185,7 @@ theorem not_exists_capWindowTrace_of_diagonalCutoffData :
   obtain ⟨c, hc, hall⟩ := hnotK_of_diagonal_cws.{u}
   refine ⟨c, hc, fun C {P g F q} hanti hP5L hδq records ind Q hslab => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, hdiag⟩ := hall C
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   obtain ⟨Tmin, hT⟩ := diagonalPack_of_lateKdata (H := F.tower.history) (q := q) Cb Rn ζ δ₀
     m₀ hCb (fun n => (hζ n).1) (fun n => (hδ n).1) ha₀ Q hP5L hδq hanti
   refine ⟨Tmin, fun T₀ hT₀ => ?_⟩

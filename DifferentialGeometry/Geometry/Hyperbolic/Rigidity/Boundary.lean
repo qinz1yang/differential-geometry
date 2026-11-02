@@ -637,7 +637,7 @@ theorem exists_conj_of_equivariant_smoothConformal_boundary (n : ℕ) (hn : 4 �
     (hequiv : ∀ (γ : Γ) (ξ : BoundaryH n),
       φ ((poBoundaryMulAction (by omega : 1 ≤ n)).smul (γ : PO n 1) ξ)
         = (poBoundaryMulAction (by omega : 1 ≤ n)).smul (f γ : PO n 1) (φ ξ))
-    (F : LiouvilleRigidity.ES (n - 1) → LiouvilleRigidity.ES (n - 1)) (hF : ContDiff ℝ 3 F)
+    (F : LiouvilleRigidity.EuclideanModelSpace (n - 1) → LiouvilleRigidity.EuclideanModelSpace (n - 1)) (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x, IsConformalMap (fderiv ℝ F x))
     (hφF : ∀ x : Fin (n-1) → ℝ,
       φ ((DifferentialGeometry.LiouvilleBoundary.boundaryHCongr (by omega : (n-1)+1 = n)) (MobiusBoundary.horo x))

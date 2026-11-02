@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 

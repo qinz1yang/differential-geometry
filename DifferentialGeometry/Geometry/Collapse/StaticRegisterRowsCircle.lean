@@ -41,64 +41,64 @@ def circleRowThreeEtaOne (θ ν : ℝ) : ℝ :=
       (circle_zero_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2).2
   else 1
 
-def tcp04σ (θ ν : ℝ) : ℝ :=
+def circleSmoothingSigma (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (circle_height_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)
   else 1
 
-def tcp04η₂ (θ ν : ℝ) : ℝ :=
+def circleSmoothingBetaTwoThreshold (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (circle_height_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2
   else 1
 
-def tcp04γ₀ (θ ν : ℝ) : ℝ :=
+def circleSmoothingGammaThreshold (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec
       (circle_height_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2
   else 1
 
-def tcp04ηc (θ ν : ℝ) : ℝ :=
+def circleSmoothingBetaCThreshold (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
       (circle_height_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2).2
   else 1
 
-def tcp05σ (eg ν : ℝ) : ℝ :=
+def circleGraphApproximationSigma (eg ν : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2)
   else 1
 
-def tcp05η₂ (eg ν : ℝ) : ℝ :=
+def circleGraphApproximationBetaTwoThreshold (eg ν : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2
   else 1
 
-def tcp05γ₀ (eg ν : ℝ) : ℝ :=
+def circleGraphApproximationGammaThreshold (eg ν : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec
       (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2)
   else 1
 
-def tcp05ηc (eg ν : ℝ) : ℝ :=
+def circleGraphApproximationBetaCThreshold (eg ν : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
       (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2))
   else 1
 
-def tcp05θ (eg ν : ℝ) : ℝ :=
+def circleGraphApproximationTheta (eg ν : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
       (Classical.choose_spec (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2)))
   else 1
 
-def tcp05η₁ (eg ν Δ : ℝ) : ℝ :=
+def circleGraphApproximationBetaOneThreshold (eg ν Δ : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 ∧ 1200 ≤ Δ then
     Classical.choose ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
       (Classical.choose_spec (Classical.choose_spec
         (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1)).2.2)))).2.2.2.2.2 Δ h.2.2.2.2)
   else 1
 
-def tcp06σ (Γ sg eg ν : ℝ) : ℝ :=
+def circlePlaneApproximationSigma (Γ sg eg ν : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (exists_circle_plane_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1
@@ -106,7 +106,7 @@ def tcp06σ (Γ sg eg ν : ℝ) : ℝ :=
         h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2)
   else 1
 
-def tcp06η₂ (Γ sg eg ν : ℝ) : ℝ :=
+def circlePlaneApproximationBetaTwoThreshold (Γ sg eg ν : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (exists_circle_plane_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1
@@ -114,7 +114,7 @@ def tcp06η₂ (Γ sg eg ν : ℝ) : ℝ :=
         h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2)).2.2
   else 1
 
-def tcp06γ₀ (Γ sg eg ν : ℝ) : ℝ :=
+def circlePlaneApproximationGammaThreshold (Γ sg eg ν : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (exists_circle_plane_approximation h.1 h.2.1
@@ -122,7 +122,7 @@ def tcp06γ₀ (Γ sg eg ν : ℝ) : ℝ :=
         h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2)).2.2)
   else 1
 
-def tcp06ηc (Γ sg eg ν : ℝ) : ℝ :=
+def circlePlaneApproximationBetaCThreshold (Γ sg eg ν : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
@@ -130,7 +130,7 @@ def tcp06ηc (Γ sg eg ν : ℝ) : ℝ :=
         h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2)).2.2))
   else 1
 
-def tcp06θ (Γ sg eg ν : ℝ) : ℝ :=
+def circlePlaneApproximationTheta (Γ sg eg ν : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
@@ -139,7 +139,7 @@ def tcp06θ (Γ sg eg ν : ℝ) : ℝ :=
         h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2)).2.2)))
   else 1
 
-def tcp06η₁ (Γ sg eg ν Δ : ℝ) : ℝ :=
+def circlePlaneApproximationBetaOneThreshold (Γ sg eg ν Δ : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 ∧ 1200 ≤ Δ then
     Classical.choose ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
@@ -154,39 +154,39 @@ def circleRowsStrategy (D : ClosedEarlyData) : ClosedStaticThresholds D where
   Nb_nonneg := fun _ => le_rfl
   cw := fun _ => 0
   cw_nonneg := fun _ => le_rfl
-  lc18 := 1 / 2
+  threeSplittingExclusionBound := 1 / 2
   threeSplittingExclusionBound_pos := by norm_num
   circleUp := fun st β₃ _ _ θ₂ => min (posOr (circleRowThreeGammaZero θ₂ (β₃ / 3)))
-    (min (posOr (tcp04γ₀ θ₂ (β₃ / 3)))
-    (min (posOr (tcp04ηc θ₂ (β₃ / 3)))
-    (min (posOr (tcp05γ₀ (st.e 0) (β₃ / 3)))
-    (min (posOr (tcp05ηc (st.e 0) (β₃ / 3)))
-    (min (posOr (tcp06γ₀ (st.Γ 0) (st.Sig 0) (st.e 0) (β₃ / 3)))
-      (posOr (tcp06ηc (st.Γ 0) (st.Sig 0) (st.e 0) (β₃ / 3))))))))
+    (min (posOr (circleSmoothingGammaThreshold θ₂ (β₃ / 3)))
+    (min (posOr (circleSmoothingBetaCThreshold θ₂ (β₃ / 3)))
+    (min (posOr (circleGraphApproximationGammaThreshold (st.e 0) (β₃ / 3)))
+    (min (posOr (circleGraphApproximationBetaCThreshold (st.e 0) (β₃ / 3)))
+    (min (posOr (circlePlaneApproximationGammaThreshold (st.Γ 0) (st.Sig 0) (st.e 0) (β₃ / 3)))
+      (posOr (circlePlaneApproximationBetaCThreshold (st.Γ 0) (st.Sig 0) (st.e 0) (β₃ / 3))))))))
   circleUp_pos := fun _ _ _ _ _ => by simp only [lt_min_iff, posOr_pos, and_self]
   β₂Up := fun st ci β₃ => min (posOr (circleRowThreeSigma ci.θ₂ (β₃ / 3)) / 3)
     (min (posOr (circleRowThreeEtaTwo ci.θ₂ (β₃ / 3)))
-    (min (posOr (tcp04σ ci.θ₂ (β₃ / 3)) / 3)
-    (min (posOr (tcp04η₂ ci.θ₂ (β₃ / 3)))
-    (min (posOr (tcp05σ (st.e 0) (β₃ / 3)) / 3)
-    (min (posOr (tcp05η₂ (st.e 0) (β₃ / 3)))
-    (min (posOr (tcp06σ (st.Γ 0) (st.Sig 0) (st.e 0) (β₃ / 3)) / 3)
-      (posOr (tcp06η₂ (st.Γ 0) (st.Sig 0) (st.e 0) (β₃ / 3)))))))))
+    (min (posOr (circleSmoothingSigma ci.θ₂ (β₃ / 3)) / 3)
+    (min (posOr (circleSmoothingBetaTwoThreshold ci.θ₂ (β₃ / 3)))
+    (min (posOr (circleGraphApproximationSigma (st.e 0) (β₃ / 3)) / 3)
+    (min (posOr (circleGraphApproximationBetaTwoThreshold (st.e 0) (β₃ / 3)))
+    (min (posOr (circlePlaneApproximationSigma (st.Γ 0) (st.Sig 0) (st.e 0) (β₃ / 3)) / 3)
+      (posOr (circlePlaneApproximationBetaTwoThreshold (st.Γ 0) (st.Sig 0) (st.e 0) (β₃ / 3)))))))))
   β₂Up_pos := fun _ _ _ => by
     simp only [lt_min_iff, posOr_pos, and_self, div_pos (posOr_pos _) three_pos]
   ΔLow := fun _ _ _ _ => 0
   errorsUp := fun st ci ex => min (posOr (ci.θ₂ ^ 2 / 1000))
     (min (posOr (ci.θ₂ / 100))
-    (min (posOr (tcp05θ (st.e 0) (ex.β₃ / 3) ^ 2 / 1000))
-    (min (posOr (tcp05θ (st.e 0) (ex.β₃ / 3) / 100))
-    (min (posOr (tcp06θ (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3) ^ 2 / 1000))
-    (min (posOr (tcp06θ (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3) / 100)) 1)))))
+    (min (posOr (circleGraphApproximationTheta (st.e 0) (ex.β₃ / 3) ^ 2 / 1000))
+    (min (posOr (circleGraphApproximationTheta (st.e 0) (ex.β₃ / 3) / 100))
+    (min (posOr (circlePlaneApproximationTheta (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3) ^ 2 / 1000))
+    (min (posOr (circlePlaneApproximationTheta (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3) / 100)) 1)))))
   errorsUp_pos := fun _ _ _ => by simp only [lt_min_iff, posOr_pos, and_self, zero_lt_one]
-  sectionUp := fun st _ ex _ => min (posOr (tcp05θ (st.e 0) (ex.β₃ / 3) / 100 / ex.Δ))
-    (posOr (tcp06θ (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3) / 100 / ex.Δ))
+  sectionUp := fun st _ ex _ => min (posOr (circleGraphApproximationTheta (st.e 0) (ex.β₃ / 3) / 100 / ex.Δ))
+    (posOr (circlePlaneApproximationTheta (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3) / 100 / ex.Δ))
   sectionUp_pos := fun _ _ _ _ => by simp only [lt_min_iff, posOr_pos, and_self]
-  lfr29W := fun _ _ _ _ _ => 1
-  lfr29W_pos := fun _ _ _ _ _ => one_pos
+  coarseBorderBound := fun _ _ _ _ _ => 1
+  coarseBorderBound_pos := fun _ _ _ _ _ => one_pos
   endpointUp := fun _ _ _ _ _ _ => 1
   endpointUp_pos := fun _ _ _ _ _ _ => one_pos
   σcolUp := fun _ _ _ _ _ _ _ => 1
@@ -197,21 +197,21 @@ def circleRowsStrategy (D : ClosedEarlyData) : ClosedStaticThresholds D where
   scaleUp_pos := fun _ _ _ _ => one_pos
   wUp := fun _ _ _ _ _ => 1
   wUp_pos := fun _ _ _ _ _ => one_pos
-  splitUp := fun st _ ex _ _ => min (posOr (tcp05η₁ (st.e 0) (ex.β₃ / 3) ex.Δ))
-    (posOr (tcp06η₁ (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3) ex.Δ))
+  splitUp := fun st _ ex _ _ => min (posOr (circleGraphApproximationBetaOneThreshold (st.e 0) (ex.β₃ / 3) ex.Δ))
+    (posOr (circlePlaneApproximationBetaOneThreshold (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3) ex.Δ))
   splitUp_pos := fun _ _ _ _ _ => by simp only [lt_min_iff, posOr_pos, and_self]
   β₁Up := fun st ci ex _ _ _ => min (posOr (circleRowThreeEtaOne ci.θ₂ (ex.β₃ / 3)))
-    (min (posOr (tcp05η₁ (st.e 0) (ex.β₃ / 3) ex.Δ))
-      (posOr (tcp06η₁ (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3) ex.Δ)))
+    (min (posOr (circleGraphApproximationBetaOneThreshold (st.e 0) (ex.β₃ / 3) ex.Δ))
+      (posOr (circlePlaneApproximationBetaOneThreshold (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3) ex.Δ)))
   β₁Up_pos := fun _ _ _ _ _ _ => by simp only [lt_min_iff, posOr_pos, and_self]
   T₀Low := fun _ _ _ _ _ _ _ => 0
-  lpa02V := fun _ _ _ _ _ _ _ T₀ => T₀
+  volumeScale := fun _ _ _ _ _ _ _ T₀ => T₀
   T₀_le_lpa02V := fun _ _ _ _ _ _ _ _ => le_rfl
   LmaxLow := fun st ci ex _ _ _ => max (4 * (10 + 2 * (2000000 * ex.Δ) + ex.Δ / 3))
     (max (circleRowThreeSigma ci.θ₂ (ex.β₃ / 3))⁻¹
-    (max (tcp04σ ci.θ₂ (ex.β₃ / 3))⁻¹
-    (max (tcp05σ (st.e 0) (ex.β₃ / 3))⁻¹
-      (tcp06σ (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3))⁻¹)))
+    (max (circleSmoothingSigma ci.θ₂ (ex.β₃ / 3))⁻¹
+    (max (circleGraphApproximationSigma (st.e 0) (ex.β₃ / 3))⁻¹
+      (circlePlaneApproximationSigma (st.Γ 0) (st.Sig 0) (st.e 0) (ex.β₃ / 3))⁻¹)))
   tailLow := fun _ _ _ _ _ _ _ => 0
   H := fun m => (m : ℝ)
   H_tendsto := tendsto_natCast_atTop_atTop
@@ -228,7 +228,7 @@ private theorem circle_row03_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
       R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
-    Tcp03ZeroOut P.toLocalChartPacketsZ R.later.circle.θ₂ := by
+    circleZeroCoisometricComparison P.toLocalChartAtlasWithZeroShell R.later.circle.θ₂ := by
   have hΔ1 : 1 ≤ R.later.excl.Δ :=
     ((by norm_num : (1 : ℝ) < 100).trans R.later.hundred_lt_Δ).le
   have hβ₃0 := R.later.β₃_pos
@@ -294,7 +294,7 @@ private theorem circle_row03_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
     lt_of_lt_posOr_dite hc sσ ((lt_div_iff₀' three_pos).mp hσ3)
   have hθ2 : 0 < R.later.circle.θ₂ ^ 2 / 1000 :=
     div_pos (sq_pos_of_pos hθ₂0) (by norm_num)
-  exact s5.2 P.toLocalChartPacketsZ hΛ0 hΔ1 hLΛ he40 hT1600 hν3 hβ3 (R.β_two ▸ hσ.le)
+  exact s5.2 P.toLocalChartAtlasWithZeroShell hΛ0 hΔ1 hLΛ he40 hT1600 hν3 hβ3 (R.β_two ▸ hσ.le)
     (R.β_two ▸ (lt_of_lt_posOr_dite hc s3.1 hη3).le)
     (lt_of_lt_posOr_dite hc s4.1 hγ3).le
     (R.β_one.trans_le (lt_of_lt_posOr_dite hc s5.1 h1η3).le) hζ0
@@ -313,7 +313,7 @@ private theorem circle_row04_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
       R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
-    Tcp04Out P.toLocalChartPackets R.later.circle.θ₂ := by
+    circleEdgeSmoothingDichotomy P.toLocalChartAtlas R.later.circle.θ₂ := by
   have hΔ12 : 1200 ≤ R.later.excl.Δ := R.later.twelve_hundred_le_Δ
   have hβ₃0 := R.later.β₃_pos
   have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.threshold_le_threeSplittingExclusionThreshold
@@ -376,7 +376,7 @@ private theorem circle_row04_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   have hσ : 3 * R.later.excl.β₂ <
       Classical.choose (circle_height_row_out hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
     lt_of_lt_posOr_dite hc sσ ((lt_div_iff₀' three_pos).mp hσ4)
-  exact s5.2 P.toLocalChartPackets hΛ0 hΔ12 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le
+  exact s5.2 P.toLocalChartAtlas hΛ0 hΔ12 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le
     R.later.qe_lt_one.le hν3 hβ3 (R.β_two ▸ hσ.le)
     (R.β_two ▸ (lt_of_lt_posOr_dite hc s3.1 hη4).le)
     (lt_of_lt_posOr_dite hc s4.1 hγ4).le hγc0 (lt_of_lt_posOr_dite hc s4.1 hγc4).le
@@ -394,7 +394,7 @@ private theorem circle_row05_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
       R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
-    Tcp05Out P (R.stage.e 0) := by
+    circleGraphApproximation P (R.stage.e 0) := by
   have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos
   have hΔ12 : 1200 ≤ R.later.excl.Δ := R.later.twelve_hundred_le_Δ
   have hβ₃0 := R.later.β₃_pos
@@ -473,7 +473,7 @@ private theorem circle_row05_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   have hc1 : 0 < R.stage.e 0 ∧ R.stage.e 0 < 1 / 100 ∧ 0 < R.later.excl.β₃ / 3 ∧
       R.later.excl.β₃ / 3 < 1 ∧ 1200 ≤ R.later.excl.Δ := ⟨hc.1, hc.2.1, hc.2.2.1, hc.2.2.2, hΔ12⟩
   have F := Classical.choose_spec (s7 _ hΔ12)
-  have e : tcp05θ (R.stage.e 0) (R.later.excl.β₃ / 3) = Classical.choose E4 :=
+  have e : circleGraphApproximationTheta (R.stage.e 0) (R.later.excl.β₃ / 3) = Classical.choose E4 :=
     dite_eq_left hc
   rw [e] at hζ5 hqs5 hqe5 hve5 hε₀5 hμ5
   have hσ : 3 * R.later.excl.β₂ <
@@ -503,7 +503,7 @@ private theorem circle_row06_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
       R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
-    Tcp06Out P (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) := by
+    circlePlaneApproximation P (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) := by
   have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos
   have hΔ12 : 1200 ≤ R.later.excl.Δ := R.later.twelve_hundred_le_Δ
   have hβ₃0 := R.later.β₃_pos
@@ -594,7 +594,7 @@ private theorem circle_row06_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
       0 < R.later.excl.β₃ / 3 ∧ R.later.excl.β₃ / 3 < 1 ∧ 1200 ≤ R.later.excl.Δ :=
     ⟨r1, r2, r3, r4, r5, r6, r7, r8, hν0, hν1, hΔ12⟩
   have F := Classical.choose_spec (s7 _ hΔ12)
-  have e : tcp06θ (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) (R.later.excl.β₃ / 3) =
+  have e : circlePlaneApproximationTheta (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) (R.later.excl.β₃ / 3) =
       Classical.choose E4 := dite_eq_left hc
   rw [e] at hζ6 hqs6 hqe6 hve6 hε₀6 hμ6
   have hσ : 3 * R.later.excl.β₂ < Classical.choose hrow :=
@@ -623,10 +623,10 @@ theorem circleRowOuts_of_below {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst 
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
       R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
-    Tcp03ZeroOut P.toLocalChartPacketsZ R.later.circle.θ₂ ∧
-    Tcp04Out P.toLocalChartPackets R.later.circle.θ₂ ∧
-    Tcp05Out P (R.stage.e 0) ∧
-    Tcp06Out P (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) := by
+    circleZeroCoisometricComparison P.toLocalChartAtlasWithZeroShell R.later.circle.θ₂ ∧
+    circleEdgeSmoothingDichotomy P.toLocalChartAtlas R.later.circle.θ₂ ∧
+    circleGraphApproximation P (R.stage.e 0) ∧
+    circlePlaneApproximation P (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) := by
   exact ⟨circle_row03_of_below_VAL6 hC hTU R hεr hΛz P,
     circle_row04_of_below_VAL6 hC hTU R hεr hΛz P,
     circle_row05_of_below_VAL6 hC hTU R hεr hΛz P,

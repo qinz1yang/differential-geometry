@@ -390,7 +390,7 @@ theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
 
-theorem ObservedHistory.hkappaSG_of_fresh {H : ℕ → ObservedHistory.{u}} {Cg : ℝ}
+theorem ObservedHistory.parabolic_volume_lower_bound_of_fresh_kappa_seed_window {H : ℕ → ObservedHistory.{u}} {Cg : ℝ}
     {Ctime' : ℝ≥0}
     {nr : ℝ → ℝ} {Aκ κ Tκ r : ℝ}
     (hWK : ∀ n, KappaSeedWindowFwd nr Aκ κ Tκ (H n))
@@ -701,7 +701,7 @@ theorem ObservedHistory.hnc_window_of_freshG {K : ℕ → RetainedCoreHistory.{u
     refine (hs.const_mul_atTop (by positivity : (0 : ℝ) < r / 200)).congr fun n => ?_
     rw [hRn n]
   · exact hnc_window_sameStageG hCg0 hjt htj σ hσ y yG hyG R hRpos hRn hκ (fun _ => r / 200)
-      (hkappaSG_of_fresh hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
+      (parabolic_volume_lower_bound_of_fresh_kappa_seed_window hWK Tn aSeed σ haT hsT has pT seedTrace y R L hRpos hL hTκ
         htimeS hsmallS hvolS hnrS hclock hwinF hgate hdistWG)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

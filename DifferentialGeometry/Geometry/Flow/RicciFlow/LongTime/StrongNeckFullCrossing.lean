@@ -18,10 +18,10 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness CanonicalWitness I3
-  eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit
-  exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen
-  isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness CanonicalWitness ThreeSpaceModel eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+
+
+
 
 open private ObservedHistory.mem_Icc_of_mem_window from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
@@ -42,7 +42,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 def crossingStrongEpsW : ℝ :=
   Classical.choose exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}
 
-theorem crossingStrongEpsW_C12X_pos : 0 < crossingStrongEpsW.{u} :=
+theorem boundedAncientPointedFlowLimitAccuracy_pos : 0 < crossingStrongEpsW.{u} :=
   (Classical.choose_spec
     exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}).1
 

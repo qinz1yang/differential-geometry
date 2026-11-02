@@ -57,7 +57,7 @@ theorem timeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation_of_timeD
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ} (h : DrvResE4 F q records ε C1 C2 Ctime T₀ Qt a₀) :
-    DrvResE4_DT_Th F q records ε C1 C2 Ctime T₀ Qt := by
+    extendedTimeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation F q records ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -67,7 +67,7 @@ theorem timeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation_of_timeD
       hball hdistσ hev hlt
   exact ⟨θ₀, hθ₀, hθ⟩
 
-theorem drvResE4_DT_of_Th {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem extendedDriverResidualEstimate_of_eventTimeNeckSeparation {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
@@ -89,7 +89,7 @@ theorem drvResE4_DT_of_Th {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT : ∀ n, thetaJ.{u} records hrcs hanti hδq hfine ha₀ hHI0 hε hε' Ctime n ≤ T₀ n)
-    (h : DrvResE4_DT_Th F q records ε C1 C2 Ctime T₀ Qt) :
+    (h : extendedTimeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation F q records ε C1 C2 Ctime T₀ Qt) :
     DrvResE4 F q records ε C1 C2 Ctime T₀ Qt a₀ := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
@@ -140,7 +140,7 @@ theorem drvResE4_DT_of_Th {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hbirthA : ∀ᶠ n in atTop, ∀ i hi b,
       1 ≤ a₀ / c n * ((recK n i hi).static b).neck.scale :=
     Filter.Eventually.of_forall fun n i hi b => hbirthAK n i hi b
-  have hJ2 : J10ResE2 K σ y qK T₀K recK (fun n => a₀ / c n) := by
+  have hJ2 : capWindowAvoidanceResidual K σ y qK T₀K recK (fun n => a₀ / c n) := by
     refine ⟨ha₀K, fun n => ?_, hT0X, ?_⟩
     · have h11 := (hspec.2.2.2.2.1 n).trans (hradK n)
       change StandardCap.transitionEnd + 10 < (p n).modelRadius

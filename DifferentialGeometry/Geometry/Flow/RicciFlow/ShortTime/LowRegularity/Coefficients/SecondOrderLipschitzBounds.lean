@@ -3614,7 +3614,7 @@ private noncomputable def phiDiff
   reindexCoefficientInputSlots (I := I) (M := M) g 4 2 H
       (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA) +
     reindexCoefficientInputSlots (I := I) (M := M) g 4 2 H
-      (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT) -
+      (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose) -
     ricci2Diff (I := I) (M := M) g gT gU
 
 private theorem sub_base_alg
@@ -3714,9 +3714,9 @@ private theorem metricPrincipalDefect_diff_eq
           reindexCoefficientInputSlots (I := I) (M := M) g 4 2 HU
             (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)) +
         (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 HT
-            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT) -
+            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose) -
           reindexCoefficientInputSlots (I := I) (M := M) g 4 2 HU
-            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)) -
+            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose)) -
         ((RT + RT) - (RU + RU)) := by
       rw [deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g gT,
         deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g gU]
@@ -3726,7 +3726,7 @@ private theorem metricPrincipalDefect_diff_eq
         reindexCoefficientInputSlots (I := I) (M := M) g 4 2 (HT - HU)
             (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA) +
           reindexCoefficientInputSlots (I := I) (M := M) g 4 2 (HT - HU)
-            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT) -
+            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose) -
           ((RT + RT) - (RU + RU)) := by
       rw [reindex_sub_c2, reindex_sub_c2]
     _ = phiDiff (I := I) (M := M) g gT gU := by
@@ -3763,7 +3763,7 @@ private theorem metricPrincipalDefect_pair_lip
   let A := reindexCoefficientInputSlots (I := I) (M := M) g 4 2 Hc
     (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
   let B := reindexCoefficientInputSlots (I := I) (M := M) g 4 2 Hc
-    (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)
+    (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose)
   let R1 := reindexCoefficientInputSlots (I := I) (M := M) g 4 2 D koszulSlotPerm
   let R2 := reindexCoefficientInputSlots (I := I) (M := M) g 4 2
     (rsDomDomCongrSection (I := I) (M := M) g 4 2

@@ -28,7 +28,7 @@ def TerminalLimitCompactnessFrontier (kappa sigma : ℝ) (Phi : ℝ → ℝ) : P
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       BoundedAtDistance X → TerminalDerivativeBounds X →
-        ∃ P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0),
+        ∃ P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0),
           (∀ k, P.convergence.metrics.domain k =
             CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
           ConnectedSpace P.limit.M ∧ MetricSourceCapture P.maps ∧
@@ -38,7 +38,7 @@ def TerminalLimitCompactnessFrontier (kappa sigma : ℝ) (Phi : ℝ → ℝ) : P
             (P.maps.partialDiffeomorph (i + 1)).source) ∧
           (∃ o : TangentOrientationSection P.limit.M,
             ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-              ∃ hf : Function.Bijective (mfderiv I3 I3 (P.maps.partialDiffeomorph i) y),
+              ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
                 PreservesTangentOrientationAt o (X.orientation (P.subseq i))
                   (P.maps.partialDiffeomorph i) y hf) ∧
           (∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed P.limit kappa' (Set.Ioc 0 1))
@@ -47,7 +47,7 @@ def TerminalLimitScalarBoundFrontier (kappa sigma : ℝ) (Phi : ℝ → ℝ) : P
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       BoundedAtDistance X → TerminalDerivativeBounds X →
-        ∀ P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0),
+        ∀ P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0),
           (∀ k, P.convergence.metrics.domain k =
             CanonicalMetricCompactness.canonicalSourceData P.maps k) →
           (hconn : ConnectedSpace P.limit.M) → MetricSourceCapture P.maps →
@@ -57,7 +57,7 @@ def TerminalLimitScalarBoundFrontier (kappa sigma : ℝ) (Phi : ℝ → ℝ) : P
             (P.maps.partialDiffeomorph (i + 1)).source) →
           (∃ o : TangentOrientationSection P.limit.M,
             ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-              ∃ hf : Function.Bijective (mfderiv I3 I3 (P.maps.partialDiffeomorph i) y),
+              ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
                 PreservesTangentOrientationAt o (X.orientation (P.subseq i))
                   (P.maps.partialDiffeomorph i) y hf) →
           (∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed P.limit kappa' (Set.Ioc 0 1)) →
@@ -90,7 +90,7 @@ theorem terminal_limit_compactness_frontier_of_terminal_limit_exists {kappa sigm
   obtain ⟨e, he, hmain⟩ := h
   refine ⟨e, he, fun eps heps hle X hb hd => ?_⟩
   obtain ⟨L⟩ := hmain eps heps hle X hb hd
-  let P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0) :=
+  let P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0) :=
     { subseq := L.subseq
       strictMono := L.strictMono
       limit := L.space
@@ -101,17 +101,17 @@ theorem terminal_limit_compactness_frontier_of_terminal_limit_exists {kappa sigm
     L.nested, ⟨L.orientation, L.orientation_preserved⟩, L.noncollapse⟩
 
 theorem exists_metricScalarAt_upper_bound_of_compactSpace
-    (P : PointedRiemannianManifold.{u, 0, 0} I3) [CompactSpace P.M] :
+    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) [CompactSpace P.M] :
     ∃ C : ℝ, ∀ x : P.M, metricScalarAt P.metric x ≤ C := by
   obtain ⟨x₀, -, hmax⟩ := isCompact_univ.exists_isMaxOn ⟨P.basepoint, Set.mem_univ _⟩
-    (metricScalar_smooth (I := I3) P.metric).continuous.continuousOn
+    (metricScalar_smooth (I := ThreeSpaceModel) P.metric).continuous.continuousOn
   exact ⟨metricScalarAt P.metric x₀, fun x => hmax (Set.mem_univ x)⟩
 
 def TerminalLimitCompactLimitSpaceFrontier (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       BoundedAtDistance X → TerminalDerivativeBounds X →
-        ∀ P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0),
+        ∀ P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0),
           (∀ k, P.convergence.metrics.domain k =
             CanonicalMetricCompactness.canonicalSourceData P.maps k) →
           (hconn : ConnectedSpace P.limit.M) → MetricSourceCapture P.maps →
@@ -121,7 +121,7 @@ def TerminalLimitCompactLimitSpaceFrontier (kappa sigma : ℝ) (Phi : ℝ → �
             (P.maps.partialDiffeomorph (i + 1)).source) →
           (∃ o : TangentOrientationSection P.limit.M,
             ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-              ∃ hf : Function.Bijective (mfderiv I3 I3 (P.maps.partialDiffeomorph i) y),
+              ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
                 PreservesTangentOrientationAt o (X.orientation (P.subseq i))
                   (P.maps.partialDiffeomorph i) y hf) →
           (∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed P.limit kappa' (Set.Ioc 0 1)) →
@@ -131,7 +131,7 @@ def TerminalLimitNoncompactScalarBoundFrontier (kappa sigma : ℝ) (Phi : ℝ �
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       BoundedAtDistance X → TerminalDerivativeBounds X →
-        ∀ P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0),
+        ∀ P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0),
           (∀ k, P.convergence.metrics.domain k =
             CanonicalMetricCompactness.canonicalSourceData P.maps k) →
           (hconn : ConnectedSpace P.limit.M) → MetricSourceCapture P.maps →
@@ -141,7 +141,7 @@ def TerminalLimitNoncompactScalarBoundFrontier (kappa sigma : ℝ) (Phi : ℝ �
             (P.maps.partialDiffeomorph (i + 1)).source) →
           (∃ o : TangentOrientationSection P.limit.M,
             ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-              ∃ hf : Function.Bijective (mfderiv I3 I3 (P.maps.partialDiffeomorph i) y),
+              ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
                 PreservesTangentOrientationAt o (X.orientation (P.subseq i))
                   (P.maps.partialDiffeomorph i) y hf) →
           (∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed P.limit kappa' (Set.Ioc 0 1)) →
@@ -177,11 +177,11 @@ theorem terminal_limit_global_bound_of_noncompact_frontier {kappa sigma : ℝ} {
 
 def SlabLimitSpatialJets {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsSlabLimit L delta hd g →
+  ∀ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
     ∀ (p : L.space.M) (r : ℕ) (i j : Fin (Module.finrank ℝ ThreeSpace)),
       ContinuousOn (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
-        (chartGramOnE (I := I3) (g q.1) p i j) q.2)
-        (Set.Icc (-delta) 0 ×ˢ (extChartAt I3 p).target)
+        (chartGramOnE (I := ThreeSpaceModel) (g q.1) p i j) q.2)
+        (Set.Icc (-delta) 0 ×ˢ (extChartAt ThreeSpaceModel p).target)
 
 theorem slabLimit_isSolutionOn_of_spatialJets {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}

@@ -282,7 +282,7 @@ theorem centredPlane_ball_cover (x : E3) (R : ℝ) (hR : 0 < R)
   refine ⟨z, hxa ▸ hz, ?_⟩
   rw [centredPlane, he, add_sub_cancel_left]
 
-noncomputable def actualPlaneKL (x : E3)
+noncomputable def actualPlaneKleinerLott (x : E3)
     (hx : 100 + capExampleEpsilon * transitionEnd < axisRadius x) :
     DifferentialGeometry.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
   refine ⟨by norm_num, by norm_num, centredPlane x, ?_, ?_, ?_⟩
@@ -323,11 +323,11 @@ theorem planeComparison_local (p x y : E3) (Δ : ℝ) (hΔ : 1 ≤ Δ)
   rw [DifferentialGeometry.MetricGeometry.planeComparisonMap_of_mem hm, inv_one, one_smul]
   rfl
 
-noncomputable def actualPlaneComparisonKL (p x : E3) (Δ : ℝ) (hΔ : 1 ≤ Δ)
+noncomputable def actualPlaneComparisonKleinerLott (p x : E3) (Δ : ℝ) (hΔ : 1 ≤ Δ)
     (hxball : x ∈ Metric.ball p (100 * Δ))
     (hx : 100 + capExampleEpsilon * transitionEnd < axisRadius x) :
     DifferentialGeometry.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
-  let K := actualPlaneKL x hx
+  let K := actualPlaneKleinerLott x hx
   refine ⟨by norm_num, by norm_num,
     DifferentialGeometry.MetricGeometry.planeComparisonMap physicalPlane p x Δ 1, ?_, ?_, ?_⟩
   · rw [planeComparison_local p x x Δ hΔ hxball (by simp)]
@@ -373,14 +373,14 @@ theorem internal_collar_margin (x : E3) (hx : capExampleDelta / 10 ≤ capExampl
   unfold capExampleDelta at hx
   nlinarith
 
-noncomputable def capCollarPlaneKL (p x : E3)
+noncomputable def capCollarPlaneKleinerLott (p x : E3)
     (hxball : x ∈ Metric.ball p (100 * capExampleDelta))
     (hx : capExampleDelta / 10 ≤ capExampleF x) :
     DifferentialGeometry.MetricGeometry.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) :=
-  actualPlaneComparisonKL p x capExampleDelta
+  actualPlaneComparisonKleinerLott p x capExampleDelta
     (by linarith [capExampleDelta_large]) hxball (internal_collar_margin x hx)
 
-noncomputable def capCollarPlaneKL_native (p x : E3)
+noncomputable def capCollarPlaneKleinerLottNative (p x : E3)
     (hxball : x ∈ Metric.ball p (100 * capExampleDelta))
     (hx : capExampleDelta / 10 ≤ capExampleF x) :
     @DifferentialGeometry.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
@@ -390,9 +390,9 @@ noncomputable def capCollarPlaneKL_native (p x : E3)
       capExampleMetricSpace := by
     simpa using MetricSpace.rescale_one capExampleMetricSpace
   rw [hm]
-  exact capCollarPlaneKL p x hxball hx
+  exact capCollarPlaneKleinerLott p x hxball hx
 
-theorem exists_capCollarPlaneKL_native (p x : E3)
+theorem exists_capCollarPlaneKleinerLott_native (p x : E3)
     (hxball : x ∈ Metric.ball p (100 * capExampleDelta))
     (hx : capExampleDelta / 10 ≤ capExampleF x) :
     ∃ Φ : @DifferentialGeometry.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
@@ -406,7 +406,7 @@ theorem exists_capCollarPlaneKL_native (p x : E3)
       capExampleMetricSpace := by
     simpa using MetricSpace.rescale_one capExampleMetricSpace
   rw [hm]
-  exact ⟨capCollarPlaneKL p x hxball hx, fun _ => rfl⟩
+  exact ⟨capCollarPlaneKleinerLott p x hxball hx, fun _ => rfl⟩
 
 theorem capF_ray (θ : AddCircle (1 : ℝ)) (a : ℝ × ℝ)
     (ha : 0 ≤ a.2) (hend : 9 * capExampleEpsilon ≤ a.2) :
@@ -425,12 +425,12 @@ theorem realCollarPoint_height : capExampleF realCollarPoint = capExampleDelta /
   exact capF_ray 0 (0, capExampleDelta / 5) (by positivity)
     (by linarith [capExampleDelta_height_error])
 
-theorem realCollarPoint_nativeKL :
+theorem realCollarPoint_nativeKleinerLott :
     Nonempty (@DifferentialGeometry.MetricGeometry.KleinerLottApprox E3 (WithLp 2 (ℝ × ℝ))
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) inferInstance
       realCollarPoint (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100)) := by
   have hd : 0 < capExampleDelta := by linarith [capExampleDelta_large]
-  exact ⟨capCollarPlaneKL_native realCollarPoint realCollarPoint
+  exact ⟨capCollarPlaneKleinerLottNative realCollarPoint realCollarPoint
     (Metric.mem_ball_self (by positivity)) (by rw [realCollarPoint_height]; linarith)⟩
 
 end DifferentialGeometry.Geometry.Collapse.EdgeCapPlane

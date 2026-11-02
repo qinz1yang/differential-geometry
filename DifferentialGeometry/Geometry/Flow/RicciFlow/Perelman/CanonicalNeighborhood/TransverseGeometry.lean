@@ -14,14 +14,14 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
 structure TransversePath (p z : M) (sphere : Set M) where
   curve : ℝ → M
   continuous : ContinuousOn curve (Set.Icc 0 1)
   start : curve 0 = p
   finish : curve 1 = z
-  collar : PartialDiffeomorph IC I3 Cylinder M ∞
+  collar : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞
   collar_domain : Set.univ ×ˢ Set.Icc (-1) 1 ⊆ collar.source
   central_eq : sphere = collar '' (Set.univ ×ˢ ({0} : Set ℝ))
   crossings : Finset ℝ

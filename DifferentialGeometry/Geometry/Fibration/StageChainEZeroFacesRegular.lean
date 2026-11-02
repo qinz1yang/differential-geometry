@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -31,8 +31,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem ChartPacketsWithZeroSublevelTypes.zero_face_model_boundary
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem LocalChartFamilyWithZeroSublevelTypes.zero_face_model_boundary
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {c : X} (hc : c ∈ P.zero.centres) {a : ℝ} (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
     {x | (P.zero.zero c hc).radial x ≤ a} = univ ∨
     ∃ Ψ : PartialDiffeomorph I3 I3 X (P.N (P.zero.zero c hc).model) ∞,
@@ -62,34 +62,34 @@ theorem ChartPacketsWithZeroSublevelTypes.zero_face_model_boundary
     exact ⟨Ψ, _, T₀, hT₀, continuous_discCoreRadius_of_isContMDiffRiemannianBundle D, hAs, hΨA,
       hfr ▸ hfA⟩
 
-theorem Gaf02ChainE.defining_global
+theorem StageChainWithPlanes.defining_global
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+      V vs ζ Λz} (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (k : P.zero.finite_centres.toFinset) :
     ∃ (hH : ContMDiff I3 𝓘(ℝ,
         ℝ) ∞ (fun z => (zspPsi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp
             k.2)).radial z) +
           zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
+            (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))))
       (hreg : ∀ x, (zspPsi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) +
           zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) *
-            (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E x) + 2 / 5 -
+            (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E x) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x)) = 2 / 5 →
         Surjective (mfderiv I3 𝓘(ℝ,
             ℝ) (fun z => (zspPsi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp
                 k.2)).radial z) +
           zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
+            (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) x)),
       {z | (zspPsi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
           zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
+            (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) ≤ 2 / 5} =
                   zspDomain P.toLocalChartFamily P.zero k Ĉ.E ∧
       {z | (zspPsi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
           zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
+            (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) = 2 / 5} =
                   zspFace P.toLocalChartFamily P.zero k Ĉ.E ∧
       (∀ f : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} → X, IsSmoothEmbedding (𝓡 2) I3 ∞ f →
@@ -97,13 +97,13 @@ theorem Gaf02ChainE.defining_global
           letI := regularFiberChartedSpace (fun z => (zspPsi ((P.zero.zero k.1
               ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
           zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
+            (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) (2 / 5) hH hreg
           ∃ Θ : Diffeomorph (𝓡 2) 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
             DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0} {z : X // (zspPsi ((P.zero.zero k.1
                 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
           zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
+            (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) = 2 / 5} ∞,
             ∀ t, (Θ t).val = f t) ∧
       (∀ f : Topology.Torus → X, IsSmoothEmbedding torusModel I3 ∞ f →
@@ -111,13 +111,13 @@ theorem Gaf02ChainE.defining_global
           letI := regularFiberChartedSpace (fun z => (zspPsi ((P.zero.zero k.1
               ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
           zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
+            (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) (2 / 5) hH hreg
           ∃ Θ : Diffeomorph torusModel 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
             Topology.Torus {z : X // (zspPsi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp
                 k.2)).radial z) +
           zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
+            (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) = 2 / 5} ∞,
             ∀ t, (Θ t).val = f t) := by
   obtain ⟨hf, hF, hδ₀, hZE, ⟨Hd, hHd, hder⟩, he⟩ := Ĉ.inputs
@@ -128,12 +128,12 @@ theorem Gaf02ChainE.defining_global
       (fun r : ℝ =>
         zspPsi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) + r)
       (one_mul (zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-        (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
+        (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
           (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))))
   have hreg := fun (x : X)
       (hx : (zspPsi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) +
           zspChi ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) *
-            (zspQCLM P.toLocalChartFamily P.zero k (Ĉ.E x) + 2 / 5 -
+            (zeroBlockRadialFunctional P.toLocalChartFamily P.zero k (Ĉ.E x) + 2 / 5 -
               (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x)) = 2 / 5) => by
     have h1 := zsp_level_transversal P.toLocalChartFamily P.zero k Ĉ.E hf hF hδ₀ (hZE k)
       hHd hder hεr (τ := 1) ⟨zero_le_one, le_rfl⟩ (p := x) (by rw [one_mul]; exact hx)
@@ -154,9 +154,9 @@ theorem Gaf02ChainE.defining_global
       (hr.trans hlev.symm) hdt⟩
 
 theorem face_defining
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
+    (Ĉ : StageChainWithPlanes P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) :
     ((zspFace P.toLocalChartFamily P.zero k Ĉ.E = ∅ ∧
         zspDomain P.toLocalChartFamily P.zero k Ĉ.E = univ) ∨

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdLarge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86Spatial
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AlmostEuclideanScalarBound
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanRegularity
@@ -52,9 +52,9 @@ theorem slice_top_scalar_le_of_almost_euclidean {P : OrientedThreeStage.{u}} {g 
     have hj' : Fin.last s.history.eventCount = j := s.history.activeStage_at_horizon.symm.trans hj
     subst hj'
     intro x0 r0 hr0 hrad ε hε hEuc y hy
-    have hg : RiemannianMetricComplete (I := I3) s.metric := RiemannianMetricComplete.of_compact _
+    have hg : RiemannianMetricComplete (I := ThreeSpaceModel) s.metric := RiemannianMetricComplete.of_compact _
     have h := DifferentialGeometry.Geometry.metricScalarAt_le_of_almost_euclidean_balls
-      (I := I3) (by simp [ThreeSpace]) L hL
+      (I := ThreeSpaceModel) (by simp [ThreeSpace]) L hL
       s.metric hg ((Hp.parameters.neckRadius s.time ^ 2)⁻¹)
       (fun z hz => by
         obtain ⟨W, hW⟩ := slice_canonical_above_neck Hp s z hz

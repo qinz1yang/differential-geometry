@@ -26,11 +26,11 @@ def foldB₁ : ℝ := (σ.vertexOne.im + 3 * σ.foldH) / 4
 
 def sinhRad (η : ℝ) : ℝ := (η ^ 2 - σ.vertexOne.im ^ 2) / (2 * η * σ.vertexOne.im)
 
-def foldSD : ℝ := σ.sinhRad σ.foldH
+def foldSinhDistance : ℝ := σ.sinhRad σ.foldH
 
-def foldPhiA : ℝ := σ.θ₁ - Real.arcsin (7 / 50 / σ.foldSD)
+def foldPhiA : ℝ := σ.θ₁ - Real.arcsin (7 / 50 / σ.foldSinhDistance)
 
-def foldPhiB : ℝ := σ.θ₁ - Real.arcsin (1 / 10 / σ.foldSD)
+def foldPhiB : ℝ := σ.θ₁ - Real.arcsin (1 / 10 / σ.foldSinhDistance)
 
 def foldY₁ : ℝ := 41 / 42 * Real.sqrt σ.constK
 
@@ -135,10 +135,10 @@ theorem sinhRad_pos {η : ℝ} (hη : σ.vertexOne.im < η) : 0 < σ.sinhRad η 
   apply div_pos <;> nlinarith
 
 include h₁ h₂ in
-theorem foldSD_pos : 0 < σ.foldSD := σ.sinhRad_pos (σ.vertexOne_im_lt_foldH h₁ h₂)
+theorem foldSinhDistance_pos : 0 < σ.foldSinhDistance := σ.sinhRad_pos (σ.vertexOne_im_lt_foldH h₁ h₂)
 
 include h₁ h₂ in
-theorem window_lt_foldSD_mul : 7 / 50 < σ.foldSD * Real.sin σ.θ₁ := by
+theorem windowEnd_lt_foldSinhDistance_mul_sin_thetaOne : 7 / 50 < σ.foldSinhDistance * Real.sin σ.θ₁ := by
   have hw := (ConeLayout.window_before_wallOne σ h₁ h₂).2
   have hv := σ.vertexOne_im_pos
   have hH := σ.foldH_pos
@@ -168,50 +168,50 @@ theorem window_lt_foldSD_mul : 7 / 50 < σ.foldSD * Real.sin σ.θ₁ := by
   have key' : 2 * σ.foldH * σ.vertexOne.im * (7 / 50) <
       (σ.foldH ^ 2 - σ.vertexOne.im ^ 2) * Real.sin σ.θ₁ :=
     lt_of_pow_lt_pow_left₀ 2 hpos.le key
-  unfold foldSD sinhRad
+  unfold foldSinhDistance sinhRad
   rw [div_mul_eq_mul_div, lt_div_iff₀ (by positivity)]
   linarith
 
 include h₁ h₂ in
-theorem window_lt_foldSD : 7 / 50 < σ.foldSD := by
-  have h := σ.window_lt_foldSD_mul h₁ h₂
+theorem windowEnd_lt_foldSinhDistance : 7 / 50 < σ.foldSinhDistance := by
+  have h := σ.windowEnd_lt_foldSinhDistance_mul_sin_thetaOne h₁ h₂
   have hs := _root_.Real.sin_le_one σ.θ₁
-  have hD := σ.foldSD_pos h₁ h₂
+  have hD := σ.foldSinhDistance_pos h₁ h₂
   nlinarith
 
 include h₁ h₂ in
-theorem arg_mem_one {c : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ 7 / 50) : c / σ.foldSD ∈ Set.Icc (-1) 1 := by
-  have hD := σ.foldSD_pos h₁ h₂
-  have hlt := σ.window_lt_foldSD h₁ h₂
+theorem arg_mem_one {c : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ 7 / 50) : c / σ.foldSinhDistance ∈ Set.Icc (-1) 1 := by
+  have hD := σ.foldSinhDistance_pos h₁ h₂
+  have hlt := σ.windowEnd_lt_foldSinhDistance h₁ h₂
   constructor
-  · have : 0 ≤ c / σ.foldSD := div_nonneg hc0 hD.le
+  · have : 0 ≤ c / σ.foldSinhDistance := div_nonneg hc0 hD.le
     linarith
   · rw [div_le_one hD]
     linarith
 
 include h₁ h₂ in
-theorem sin_sub_foldPhiB : Real.sin (σ.θ₁ - σ.foldPhiB) = 1 / 10 / σ.foldSD := by
+theorem sin_sub_foldPhiB : Real.sin (σ.θ₁ - σ.foldPhiB) = 1 / 10 / σ.foldSinhDistance := by
   have hm := σ.arg_mem_one h₁ h₂ (c := 1 / 10) (by norm_num) (by norm_num)
   rw [foldPhiB, sub_sub_cancel, Real.sin_arcsin hm.1 hm.2]
 
 include h₁ h₂ in
-theorem sin_sub_foldPhiA : Real.sin (σ.θ₁ - σ.foldPhiA) = 7 / 50 / σ.foldSD := by
+theorem sin_sub_foldPhiA : Real.sin (σ.θ₁ - σ.foldPhiA) = 7 / 50 / σ.foldSinhDistance := by
   have hm := σ.arg_mem_one h₁ h₂ (c := 7 / 50) (by norm_num) (by norm_num)
   rw [foldPhiA, sub_sub_cancel, Real.sin_arcsin hm.1 hm.2]
 
 include h₁ h₂ in
 theorem foldPhiB_lt : σ.foldPhiB < σ.θ₁ := by
-  have hD := σ.foldSD_pos h₁ h₂
-  have : 0 < Real.arcsin (1 / 10 / σ.foldSD) := Real.arcsin_pos.2 (by positivity)
+  have hD := σ.foldSinhDistance_pos h₁ h₂
+  have : 0 < Real.arcsin (1 / 10 / σ.foldSinhDistance) := Real.arcsin_pos.2 (by positivity)
   unfold foldPhiB
   linarith
 
 include h₁ h₂ in
 theorem foldPhiA_lt_foldPhiB : σ.foldPhiA < σ.foldPhiB := by
-  have hD := σ.foldSD_pos h₁ h₂
+  have hD := σ.foldSinhDistance_pos h₁ h₂
   have hm := σ.arg_mem_one h₁ h₂ (c := 7 / 50) (by norm_num) (by norm_num)
-  have : Real.arcsin (1 / 10 / σ.foldSD) < Real.arcsin (7 / 50 / σ.foldSD) :=
-    Real.arcsin_lt_arcsin (by have : 0 ≤ 1 / 10 / σ.foldSD := by positivity
+  have : Real.arcsin (1 / 10 / σ.foldSinhDistance) < Real.arcsin (7 / 50 / σ.foldSinhDistance) :=
+    Real.arcsin_lt_arcsin (by have : 0 ≤ 1 / 10 / σ.foldSinhDistance := by positivity
                               linarith)
       (div_lt_div_of_pos_right (by norm_num) hD) hm.2
   unfold foldPhiA foldPhiB
@@ -219,12 +219,12 @@ theorem foldPhiA_lt_foldPhiB : σ.foldPhiA < σ.foldPhiB := by
 
 include h₁ h₂ in
 theorem foldPhiA_pos : 0 < σ.foldPhiA := by
-  have hD := σ.foldSD_pos h₁ h₂
+  have hD := σ.foldSinhDistance_pos h₁ h₂
   have hm := σ.arg_mem_one h₁ h₂ (c := 7 / 50) (by norm_num) (by norm_num)
-  have hw := σ.window_lt_foldSD_mul h₁ h₂
+  have hw := σ.windowEnd_lt_foldSinhDistance_mul_sin_thetaOne h₁ h₂
   have hθ := σ.θ₁_pos
   have hθ' := σ.θ₁_le
-  have : Real.arcsin (7 / 50 / σ.foldSD) < σ.θ₁ := by
+  have : Real.arcsin (7 / 50 / σ.foldSinhDistance) < σ.θ₁ := by
     rw [Real.arcsin_lt_iff_lt_sin hm ⟨by linarith [Real.pi_pos], hθ'⟩, div_lt_iff₀ hD]
     linarith
   unfold foldPhiA
@@ -253,11 +253,11 @@ theorem foldB₁_lt_foldH : σ.foldB₁ < σ.foldH := by
   linarith
 
 include h₁ h₂ in
-theorem foldSD_lt_eight_sinhRad : σ.foldSD < 8 * σ.sinhRad σ.foldA₁ := by
+theorem foldSinhDistance_lt_eight_mul_sinhRad_foldA₁ : σ.foldSinhDistance < 8 * σ.sinhRad σ.foldA₁ := by
   have hv := σ.vertexOne_im_pos
   have hvH := σ.vertexOne_im_lt_foldH h₁ h₂
   have hH := σ.foldH_pos
-  unfold foldSD sinhRad foldA₁
+  unfold foldSinhDistance sinhRad foldA₁
   set u := σ.foldH
   set v := σ.vertexOne.im
   rw [div_lt_iff₀ (by positivity)]
@@ -576,11 +576,11 @@ theorem foldH_lt_cuspZeroHeight_of_etaOne_le (hθ : σ.θ₂ = 0) {z : ℂ} (hz 
 include h₁ h₂ in
 theorem sin_lt_of_window {z : ℂ} (hz : z ∈ σ.domOne) (he : σ.etaOne z = σ.foldH) {c : ℝ}
     (hc : σ.sinhN z < c) :
-    Real.sin (σ.θ₁ - discAngle (σ.discOne z)) < c / σ.foldSD := by
-  have hD := σ.foldSD_pos h₁ h₂
-  rw [σ.sinhN_eq_sinhRad hz, he, ← foldSD] at hc
+    Real.sin (σ.θ₁ - discAngle (σ.discOne z)) < c / σ.foldSinhDistance := by
+  have hD := σ.foldSinhDistance_pos h₁ h₂
+  rw [σ.sinhN_eq_sinhRad hz, he, ← foldSinhDistance] at hc
   rw [lt_div_iff₀ hD]
-  linarith [mul_comm σ.foldSD (Real.sin (σ.θ₁ - discAngle (σ.discOne z)))]
+  linarith [mul_comm σ.foldSinhDistance (Real.sin (σ.θ₁ - discAngle (σ.discOne z)))]
 
 include h₁ h₂ in
 theorem foldPhiB_lt_of_sinhN_lt {z : ℂ} (hz : z ∈ σ.domOne) (he : σ.etaOne z = σ.foldH)
@@ -601,11 +601,11 @@ include h₁ h₂ in
 theorem lt_foldPhiA_of_sinhN_gt {z : ℂ} (hz : z ∈ σ.domOne) (he : σ.etaOne z = σ.foldH)
     (hφ : 0 ≤ discAngle (σ.discOne z) ∧ discAngle (σ.discOne z) ≤ σ.θ₁)
     (hs : 7 / 50 < σ.sinhN z) : discAngle (σ.discOne z) < σ.foldPhiA := by
-  have hD := σ.foldSD_pos h₁ h₂
-  rw [σ.sinhN_eq_sinhRad hz, he, ← foldSD] at hs
-  have h : 7 / 50 / σ.foldSD < Real.sin (σ.θ₁ - discAngle (σ.discOne z)) := by
+  have hD := σ.foldSinhDistance_pos h₁ h₂
+  rw [σ.sinhN_eq_sinhRad hz, he, ← foldSinhDistance] at hs
+  have h : 7 / 50 / σ.foldSinhDistance < Real.sin (σ.θ₁ - discAngle (σ.discOne z)) := by
     rw [div_lt_iff₀ hD]
-    linarith [mul_comm σ.foldSD (Real.sin (σ.θ₁ - discAngle (σ.discOne z)))]
+    linarith [mul_comm σ.foldSinhDistance (Real.sin (σ.θ₁ - discAngle (σ.discOne z)))]
   rw [← σ.sin_sub_foldPhiA h₁ h₂] at h
   have hθ := σ.θ₁_le
   have ha := σ.foldPhiA_pos h₁ h₂
@@ -637,8 +637,8 @@ theorem foldPhiB_lt_of_band {z : ℂ} (hz : z ∈ σ.domOne) (ha : σ.foldA₁ �
     (hc : 0 < (exp (-(σ.θ₁ * I)) * σ.discOne z).re) (hs : |σ.sinhN z| < 1 / 80) :
     σ.foldPhiB < discAngle (σ.discOne z) ∧
       σ.foldPhiB < 2 * σ.θ₁ - discAngle (σ.discOne z) := by
-  have hD := σ.foldSD_pos h₁ h₂
-  have h8 := σ.foldSD_lt_eight_sinhRad h₁ h₂
+  have hD := σ.foldSinhDistance_pos h₁ h₂
+  have h8 := σ.foldSinhDistance_lt_eight_mul_sinhRad_foldA₁ h₁ h₂
   have hvA := σ.vertexOne_im_lt_foldA₁ h₁ h₂
   have hA : 0 < σ.foldA₁ := lt_trans σ.vertexOne_im_pos hvA
   have hmono := σ.sinhRad_le_sinhRad hA ha

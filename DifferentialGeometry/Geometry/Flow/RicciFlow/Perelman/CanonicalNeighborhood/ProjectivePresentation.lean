@@ -57,21 +57,21 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-  [IsManifold I3 ∞ Z]
+  [IsManifold ThreeSpaceModel ∞ Z]
 
 private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 theorem ProjectivePresentation.isLocalDiffeomorph (pr : ProjectivePresentation Z) :
-    IsLocalDiffeomorph (𝓡 3) I3 ∞ pr.quotient := by
+    IsLocalDiffeomorph (𝓡 3) ThreeSpaceModel ∞ pr.quotient := by
   intro x
   apply DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
     isOpen_univ (mem_univ x) pr.smooth.contMDiffOn
-  exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 3) I3 pr.quotient x).toLinearMap
+  exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 3) ThreeSpaceModel pr.quotient x).toLinearMap
     (pr.local_diffeo x)).toContinuousLinearEquiv, rfl⟩
 
 theorem ProjectivePresentation.exists_realProjectiveThree_diffeomorph
     (pr : ProjectivePresentation Z) :
-    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮I3, I3⟯ Z,
+    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ Z,
       ∀ a : Sphere 3, e (realProjectiveSpaceQuotientMap a) = pr.quotient a := by
   let f : C(Sphere 3, Z) := ⟨pr.quotient, pr.smooth.continuous⟩
   let q : C(Sphere 3, RealProjectiveThreeSpace) :=

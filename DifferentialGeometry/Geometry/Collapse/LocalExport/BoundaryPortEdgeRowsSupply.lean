@@ -24,7 +24,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem BoundarySupplyCore.edgeEta_BIF_eq_coord {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+theorem BoundarySupplyCore.edgeEta_eq_coord_of_mem {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
     {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
     {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
@@ -39,7 +39,7 @@ theorem BoundarySupplyCore.edgeEta_BIF_eq_coord {K : ℕ} {A : ℝ → ℝ} {β 
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   unfold Collapse.BoundarySupplyCore.edgeEta
-  rw [dite_eq_left hi, EdgeFamilyOn.coord_BAUGA_of_mem _ hi]
+  rw [dite_eq_left hi, EdgeFamilyOn.coord_eq_coordOfMem_of_mem _ hi]
 
 theorem edge_supply {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
@@ -57,7 +57,7 @@ theorem edge_supply {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
         letI := inducedMetricSpace S.completion.metric
         letI := S.completion.complete
         ∀ i ∈ S.family.edgeB.centres,
-          ∀ j ∈ edgeComparisonList S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB i,
+          ∀ j ∈ edgeComparisonList S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn i,
           ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * S.rho i),
             |S.rho j / S.rho i * S.edgeEta j x -
               (a * S.edgeEta i x + S.rho j / S.rho i * edgeGraphCoordinate S.family.edgeB j i)| < θ := by
@@ -71,10 +71,10 @@ theorem edge_supply {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
   have h := hrow (W.pieceInterior ⊤) S.completion.metric
     (inducedMetricSpace_hmetric S.completion.metric) (fun x => S.rho x) (fun x => S.rho_pos x) Λ
     β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs _ _ _ _
-    S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB hb hs hβ1 hLmax hΛ hLΛ hμ hτ
+    S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn hb hs hβ1 hLmax hΛ hLΛ hμ hτ
     hσc hμΔ i hi j hj
   refine h.elim fun a ha => ⟨a, ha.1, fun x hx => ?_⟩
-  rw [S.edgeEta_BIF_eq_coord hi, S.edgeEta_BIF_eq_coord hj.1]
+  rw [S.edgeEta_eq_coord_of_mem hi, S.edgeEta_eq_coord_of_mem hj.1]
   exact (ha.2 x hx).1
 
 end DifferentialGeometry.Geometry.Collapse

@@ -66,7 +66,7 @@ private theorem lSegmentValue_eq_lCost_of_minimizer
   let : TopologicalSpace P.M := topM
   have hMet : MetricFamilySmoothOn (I := I) (M := P.M) X.D P.S.family.metric :=
     P.isSolution.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := P.M) P.S := ⟨P.isSolution.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := P.M) P.S := ⟨P.isSolution.scalarCont⟩
   have hEq := lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
     P.S hMet hSc T K0 0 (Real.sqrt tau) (le_refl 0) (Real.sqrt_nonneg tau)
     (fun r hr z ↦ hScalar (T - r)

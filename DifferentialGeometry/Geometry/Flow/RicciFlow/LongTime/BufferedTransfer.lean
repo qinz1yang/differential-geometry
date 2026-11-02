@@ -21,7 +21,7 @@ universe u
 section Margins
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
   {eps eps' C1 C2 m : ℝ} {x : M}
 
 theorem hasMargins_monoEps {W : SpatialCanonicalWitness g eps C1 C2 x} (h : W.HasMargins m)
@@ -67,7 +67,7 @@ structure BufferedFootprintData (E : MetricCutCapEvent P Q a s) (p : P.Carrier)
   m_pos : 0 < m
   m_le : m ≤ 1 / 2
   order_le : max 2 ⌈ηout⁻¹⌉₊ ≤ k
-  J : PartialDiffeomorph I3 I3 P.Carrier Q.Carrier ∞
+  J : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P.Carrier Q.Carrier ∞
   J_apply : J p = q
   U : Opens P.Carrier
   U_sub : (U : Set P.Carrier) ⊆ J.source
@@ -78,16 +78,16 @@ structure BufferedFootprintData (E : MetricCutCapEvent P Q a s) (p : P.Carrier)
   scalar_tendsto : Tendsto (fun n => metricScalarAt (E.incoming.flow.base.metric (v n)) p) atTop
     (𝓝 (metricScalarAt E.outputMetric q))
   footprint : ∀ᶠ n in atTop,
-    riemannianClosedBallOf (I := I3) (E.incoming.flow.base.metric (v n)) p
+    riemannianClosedBallOf (I := ThreeSpaceModel) (E.incoming.flow.base.metric (v n)) p
       ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
         Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (v n)) p)) ⊆ U
   comparison : ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop,
     Nonempty (MetricComparisonOn (fun _ => E.incoming.flow.base.metric (v n))
       (fun _ => E.outputMetric) J U {0} k δ)
-  gradient_tendsto : ∀ w : TangentSpace I3 q, ∃ u : TangentSpace I3 p,
-    Tendsto (fun n => (show ℝ from mfderiv I3 𝓘(ℝ, ℝ)
+  gradient_tendsto : ∀ w : TangentSpace ThreeSpaceModel q, ∃ u : TangentSpace ThreeSpaceModel p,
+    Tendsto (fun n => (show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ)
         (metricScalarAt (E.incoming.flow.base.metric (v n))) p u)) atTop
-      (𝓝 (show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)) ∧
+      (𝓝 (show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)) ∧
     Tendsto (fun n => (E.incoming.flow.base.metric (v n)).inner p u u) atTop
       (𝓝 (E.outputMetric.inner q w w))
 
@@ -126,13 +126,13 @@ theorem BufferedTransferData.ηfine_lt_ηout
 
 theorem BufferedTransferData.gradient_bound
     (D : E.BufferedTransferData p q ηfine ηout C1 C2 m k) {C2' : ℝ} (hC : C2 ≤ C2')
-    (w : TangentSpace I3 q) :
-    |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
+    (w : TangentSpace ThreeSpaceModel q) :
+    |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)| ≤
       C2' * metricScalarAt E.outputMetric q * Real.sqrt (metricScalarAt E.outputMetric q) *
         Real.sqrt (E.outputMetric.inner q w w) := by
   obtain ⟨u, hu1, hu2⟩ := D.gradient_tendsto w
   have hev : ∀ᶠ n in atTop,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ)
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ)
           (metricScalarAt (E.incoming.flow.base.metric (D.v n))) p u)| ≤
         C2 * metricScalarAt (E.incoming.flow.base.metric (D.v n)) p *
           Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (D.v n)) p) *
@@ -178,8 +178,8 @@ theorem spatialWitness_of_bufferedTransfer
     ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
       Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (D.v n)) p))).isCompact
   have hC2 : C2 ≤ C2out := by linarith [D.one_le_C2]
-  have hgrad : ∀ w : TangentSpace I3 (D.J p),
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (D.J p) w)| ≤
+  have hgrad : ∀ w : TangentSpace ThreeSpaceModel (D.J p),
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (D.J p) w)| ≤
         C2out * metricScalarAt E.outputMetric (D.J p) *
           Real.sqrt (metricScalarAt E.outputMetric (D.J p)) *
           Real.sqrt (E.outputMetric.inner (D.J p) w w) := by

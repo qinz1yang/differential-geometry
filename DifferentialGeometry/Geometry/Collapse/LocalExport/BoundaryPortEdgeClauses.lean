@@ -29,8 +29,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem LocalPacketsOnBF.edgeB_section_phys
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.edgeB_section_phys
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ P.edgeB.centres) (u : ℝ) (hu : |u| < 17 / 2 * Δ) :
     ∃ q : X, P.edgeB.coord j q = u ∧ P.edgeB.smoothing q / ρ q < Δ / 100 ∧
       dist q j < 10 * Δ * ρ j := by
@@ -39,7 +39,7 @@ theorem LocalPacketsOnBF.edgeB_section_phys
   have hrj := hρ j
   have hrs := hρ (sec ⟨u, abs_lt.mp hu⟩)
   refine ⟨sec ⟨u, abs_lt.mp hu⟩, ?_, ?_, ?_⟩
-  · rw [P.edgeB.coord_BAUGA_of_mem hj]
+  · rw [P.edgeB.coord_eq_coordOfMem_of_mem hj]
     exact h1
   · have hq : P.edgeB.smoothing (sec ⟨u, abs_lt.mp hu⟩) / ρ j /
         (ρ (sec ⟨u, abs_lt.mp hu⟩) / ρ j) =
@@ -197,7 +197,7 @@ theorem edge_coverage (hΔ1 : 1 ≤ Δ) (j : S.EdgeIdx) {p : W.pieceInterior ⊤
     have := abs_sub_abs_le_abs_sub u (S.edgeEta j.1 p)
     linarith only [this, hη, hu, hΔ1]
   obtain ⟨q, hqu, hqt, hqd⟩ :=
-    S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.edgeB_section_phys hj u
+    S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.edgeB_section_phys hj u
       (by linarith only [hu8, hΔ])
   have hqη : S.edgeEta j.1 q = u := by rw [S.edgeEta_eq_coord]; exact hqu
   have hqt' : S.edgeHeightRaw q ≤ 8 * Δ := by

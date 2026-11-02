@@ -52,7 +52,7 @@ theorem finalSlabDerivT_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine (hTD.2 n hK y t ⟨ht.1, ht2.1⟩ ((hQ t h0 ht2.2).trans_lt hR)).trans ?_
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hC) (sq_nonneg _)
 
-theorem hslabKT_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem incoming_slab_derivative_bound_of_time_derivative_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
     (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) (ind : ℕ → ℕ) (Qs tKo : ℕ → ℝ)

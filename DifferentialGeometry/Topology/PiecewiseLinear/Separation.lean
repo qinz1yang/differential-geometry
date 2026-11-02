@@ -13,7 +13,7 @@ namespace PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem moise303 : Moise303 := by
+theorem moise303 : SeparationPreservingAnnularSplit := by
   intro M H K C Δ D₁ D₂ Ω r r₁ r₂ hM _ _ _ _ _ _ hCM hC hsep
     hr hΔC hr₁ hr₂ hmeet hDC hnear hΔ₁ hΔ₂ hΩ hΔΩ hΩM hΩHK
   let _ : LocallyPathConnectedSpace M := hM.locallyPathConnectedSpace

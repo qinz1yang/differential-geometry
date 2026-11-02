@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleQ1
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleCurvatureRadiusLowerBound
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -26,7 +26,7 @@ theorem thick_seed : ∃ c : ℝ, 0 < c ∧
   exact hseed Q.Carrier ĝ p w r a hw ha har
     (sec_lower_on_ball_of_curvatureRadius Q ĝ p hr hcr) hvol
 
-theorem hQ1_of_scale {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hasNormalizedSeed_of_uniformScaleLowerBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (hscale : ∀ w : ℝ, 0 < w → ∃ a : ℝ, 0 < a ∧ ∃ T : ℝ,
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -80,6 +80,6 @@ theorem thickSequenceHasHyperbolicSubsequence_of_curvatureBounds {P : OrientedTh
     (w : ℝ) :
     ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w :=
   thickSequenceHasHyperbolicSubsequence_of_tracedRegionSupply_and_seedSupply Hp hdec hneg hLTF03 hW2 w
-    (hQ1_of_scale (thick_scale_lower_bound Hp K hW1))
+    (hasNormalizedSeed_of_uniformScaleLowerBound (thick_scale_lower_bound Hp K hW1))
 
 end DifferentialGeometry.RicciFlow.LongTime

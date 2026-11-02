@@ -125,7 +125,7 @@ theorem dIncl_mlieBracket
 
 omit [FiniteDimensional ℝ E] in
 theorem projConn_torsion :
-    (projConnCD (E := E) (n := n)).torsion = 0 := by
+    (projectedCovariantDerivative (E := E) (n := n)).torsion = 0 := by
   have : IsManifold (𝓡 n) ∞ (sphere (0 : E) 1) :=
     EuclideanSpace.instIsManifoldSphere.of_le le_top
   funext x
@@ -143,7 +143,7 @@ theorem projConn_torsion :
       (fun y => (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) y (Y y))) x :=
     Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   simp only [Pi.zero_apply, zero_apply]
-  rw [← hX, ← hY, (projConnCD (E := E) (n := n)).torsion_apply hXd hYd, sub_eq_zero]
+  rw [← hX, ← hY, (projectedCovariantDerivative (E := E) (n := n)).torsion_apply hXd hYd, sub_eq_zero]
   refine injective_mvfderiv_subtypeVal_sphere x ?_
   change dIncl (n := n) x (projConn (n := n) (⇑Y) x (X x) - projConn (n := n) (⇑X) x (Y x))
     = dIncl (n := n) x (mlieBracket (𝓡 n) (⇑X) (⇑Y) x)
@@ -155,7 +155,7 @@ theorem projConn_torsion :
 
 omit [FiniteDimensional ℝ E] in
 theorem projConn_metricCompat :
-    DifferentialGeometry.Geometry.Connection.IsMetricCompatible (projConnCD (E := E) (n := n))
+    DifferentialGeometry.Geometry.Connection.IsMetricCompatible (projectedCovariantDerivative (E := E) (n := n))
       (roundMetric (E := E) (n := n)) := by
   intro Y Z x hY hZ _ v
   have hYd := dInclField_mdifferentiableAt (n := n) hY
@@ -213,7 +213,7 @@ theorem projConn_eq_metricCov
     DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
       (roundMetric (E := E) (n := n))
   exact DifferentialGeometry.Geometry.Connection.koszul_levi_civita_unique_of_torsionFree_metricCompatible
-    (projConnCD (E := E) (n := n)) (DifferentialGeometry.Geometry.Curvature.metricCov
+    (projectedCovariantDerivative (E := E) (n := n)) (DifferentialGeometry.Geometry.Curvature.metricCov
       (roundMetric (E := E) (n := n)))
     projConn_torsion htor₂ projConn_metricCompat hMC₂ hY v
 

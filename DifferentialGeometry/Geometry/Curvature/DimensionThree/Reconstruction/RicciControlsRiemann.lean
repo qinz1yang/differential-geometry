@@ -548,7 +548,7 @@ theorem secAbsLe3
   · apply abs_le.mpr
     constructor <;> unfold sec23Ric3 ricciEigenScalar3 <;> nlinarith
 
-theorem rmSqLe100ScalSq3
+theorem riemannNormSq_le_hundred_sq_scalar_sq
     (l1 l2 l3 : Real) (h1 : 0 <= l1) (h2 : 0 <= l2) (h3 : 0 <= l3) :
     rmSecNormSq3 (sec12Ric3 l1 l2 l3) (sec13Ric3 l1 l2 l3)
         (sec23Ric3 l1 l2 l3) <=
@@ -714,7 +714,7 @@ theorem normSqLeOfFirstTrace
   rw [normSq0S_four_eq_standardRmNormSq3 (I := I) htrace_basis.orthonormal]
   have hnorm := standardRmNormSq3_at (I := I) htrace_basis hnegdiag
   rw [hnorm, rmSecNormSq3_neg, hscalar]
-  exact rmSqLe100ScalSq3 l1 l2 l3 h1 h2 h3
+  exact riemannNormSq_le_hundred_sq_scalar_sq l1 l2 l3 h1 h2 h3
 
 theorem normSq_le_of_first_trace_realizations
     {g : SmoothRiemannianMetric I M}

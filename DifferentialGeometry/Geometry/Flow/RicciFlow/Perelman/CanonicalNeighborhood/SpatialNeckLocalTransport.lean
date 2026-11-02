@@ -36,14 +36,14 @@ private theorem backgroundJetConstant_eq (E : Type*) [NormedAddCommGroup E] [Nor
   simp only [DifferentialGeometry.Geometry.Metric.backgroundJetConstant,
     backgroundJetConstant]
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 def StrongNeck.toSpatialNeck
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) :
     SpatialNeck (S.base.metric t) eps x := by
   let C := nk.comparison.singleton (show (0 : ℝ) ∈ Set.Icc (-1) 0 by norm_num)
@@ -84,15 +84,15 @@ def StrongNeck.toSpatialNeck
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.toSpatialNeck_map
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) :
     nk.toSpatialNeck.map = nk.map := rfl
 
 private def SpatialNeck.ofComparison
-    {gm : SmoothRiemannianMetric I3 P} {p : P}
-    {g : SmoothRiemannianMetric I3 M} {x : M} {alpha beta : ℝ} {V : Set P}
+    {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {alpha beta : ℝ} {V : Set P}
     (nk : SpatialNeck gm beta p) (hQ : 0 < metricScalarAt g x)
-    (Fmap : PartialDiffeomorph I3 I3 P M ∞)
+    (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
     (comp : MetricComparisonOn (fun _ => nk.cylinder.metric 0)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) hQ g)
       (fun y => Fmap (nk.map y))
@@ -120,12 +120,12 @@ private def SpatialNeck.ofComparison
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem SpatialNeck.exists_transport_of_local_comparisons
-    {gm : SmoothRiemannianMetric I3 P} {p : P}
-    {g : SmoothRiemannianMetric I3 M} {x : M} {alpha eps : ℝ}
+    {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {alpha eps : ℝ}
     {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm (neckModelTolerance alpha) p)
     (hQ : 0 < metricScalarAt g x)
-    (Fmap : PartialDiffeomorph I3 I3 P M ∞)
+    (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
     (cmp : MetricComparisonOn (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt gm p) nk.Q_pos gm)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) hQ g) Fmap V {0} order' eps)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
@@ -183,12 +183,12 @@ theorem SpatialNeck.exists_transport_of_local_comparisons
     rw [backgroundJetSmallness_eq]
     exact neckModelTolerance_le_smallness alpha
   have hC : ∀ b s, s ∈ ({0} : Set ℝ) → UniqueDiffWithinAt ℝ ({0} : Set ℝ) s →
-      ∀ y ∈ (W : Set Cylinder), ∀ v : Fin 2 → TangentSpace IC y,
+      ∀ y ∈ (W : Set Cylinder), ∀ v : Fin 2 → TangentSpace CylinderModel y,
         DifferentiableWithinAt ℝ (fun a => C.jet b a y v) ({0} : Set ℝ) s := by
     intro b s hs hu y hy v
     exact DifferentiableWithinAt.singleton
   have hC' : ∀ b s, s ∈ ({0} : Set ℝ) →
-      ∀ z ∈ nk.map '' (U : Set Cylinder), ∀ v : Fin 2 → TangentSpace I3 z,
+      ∀ z ∈ nk.map '' (U : Set Cylinder), ∀ v : Fin 2 → TangentSpace ThreeSpaceModel z,
         DifferentiableWithinAt ℝ (fun a => cmp.jet b a z v) ({0} : Set ℝ) s := by
     intro b s hs z hz v
     have hs0 : s = 0 := hs
@@ -234,8 +234,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} I3}
-  {L : PointedRiemannianManifold.{u, 0, 0} I3} {subseq : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
 private theorem eventually_scalar_normalized_forward_comparison

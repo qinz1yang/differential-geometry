@@ -19,35 +19,35 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-abbrev SmoothStageBases74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+abbrev SmoothStageBases {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainEZRowsSource K R M δ εr Λz) : Type :=
-  SmoothStageBasesOn74 S.chain.toChain
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) : Type :=
+  SmoothStageBasis S.chain.toChain
 
-namespace ClosedChainEZRowsSource
-
-variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
-  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-
-def smoothBases74 (S : ClosedChainEZRowsSource K R M δ εr Λz) : SmoothStageBases74 S :=
-  S.bases74.toSmoothStageBases74
-
-end ClosedChainEZRowsSource
-
-namespace SmoothStageBasesOn74
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-  {S : ClosedChainEZRowsSource K R M δ εr Λz}
 
-theorem stageMap_ident (A : SmoothStageBases74 S) (j : Fin 3) (p : M.X) :
+def smoothBases (S : ClosedChainOrientedRowsSource K R M δ εr Λz) : SmoothStageBases S :=
+  S.bases74.toSmoothStageBasis
+
+end ClosedChainOrientedRowsSource
+
+namespace SmoothStageBasis
+
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+  {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
+
+theorem stageMap_ident (A : SmoothStageBases S) (j : Fin 3) (p : M.X) :
     S.toE.toRowsSource.stageMap j p =
       S.chain.toChain.laterTransport j (S.chain.toChain.stageMap j p) :=
   A.later.projection_eq_laterTransport_stageMap j p
 
-end SmoothStageBasesOn74
+end SmoothStageBasis
 
 end DifferentialGeometry.Geometry.Collapse

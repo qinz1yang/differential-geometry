@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoice
 
 set_option autoImplicit false
 

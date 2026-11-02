@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSegmentExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKernelContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalSlabKernelContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
@@ -990,7 +990,7 @@ theorem exists_canonical_cutoff_data_of_no_spatial_canonical_time_control :
     (hlocH_of_transfers.{u} (P := P) (g := g) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
       (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) F hε hsmall
       (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-      (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hL1 hL2)
+      (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))

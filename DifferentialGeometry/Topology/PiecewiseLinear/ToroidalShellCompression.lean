@@ -11,7 +11,7 @@ open Set
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem IsToroidalShell.exists_connected_separating_surface_fundamentalGroup_map_injective
-    (h252 : Moise252) {Y T₀ T₁ : Set (EuclideanSpace ℝ (Fin 3))}
+    (h252 : OrientableLoopTheorem) {Y T₀ T₁ : Set (EuclideanSpace ℝ (Fin 3))}
     (hY : IsToroidalShell Y T₀ T₁) :
     ∃ (S : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) (hSfin : S.faces.Finite),
       letI := hSfin.to_subtype
@@ -33,7 +33,7 @@ theorem IsToroidalShell.exists_connected_separating_surface_fundamentalGroup_map
 
 theorem
     IsToroidalShell.exists_non_simply_connected_separating_surface_fundamentalGroup_map_injective
-    (h252 : Moise252) {Y T₀ T₁ : Set (EuclideanSpace ℝ (Fin 3))}
+    (h252 : OrientableLoopTheorem) {Y T₀ T₁ : Set (EuclideanSpace ℝ (Fin 3))}
     (hY : IsToroidalShell Y T₀ T₁) :
     ∃ (S : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) (hSfin : S.faces.Finite),
       letI := hSfin.to_subtype

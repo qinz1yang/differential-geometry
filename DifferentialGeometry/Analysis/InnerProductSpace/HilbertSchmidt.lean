@@ -240,19 +240,19 @@ theorem hilbertSchmidtInner_self_le_finrank_mul_norm_sq (A : U →L[ℝ] V) :
         A.le_opNorm ((stdOrthonormalBasis ℝ U) i)
     _ = _ := by simp only [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
 
-def hilbertSchmidtInnerSL : (U →L[ℝ] V) →L[ℝ] (U →L[ℝ] V) →L[ℝ] ℝ :=
+def hilbertSchmidtInnerBilinear : (U →L[ℝ] V) →L[ℝ] (U →L[ℝ] V) →L[ℝ] ℝ :=
   ∑ i, (innerSL ℝ (E := V)).bilinearComp
     (apply ℝ V (stdOrthonormalBasis ℝ U i))
     (apply ℝ V (stdOrthonormalBasis ℝ U i))
 
-@[simp] theorem hilbertSchmidtInnerSL_apply (A C : U →L[ℝ] V) :
-    hilbertSchmidtInnerSL A C = hilbertSchmidtInner A C := by
-  simp [hilbertSchmidtInnerSL, hilbertSchmidtInner]
+@[simp] theorem hilbertSchmidtInnerBilinear_apply (A C : U →L[ℝ] V) :
+    hilbertSchmidtInnerBilinear A C = hilbertSchmidtInner A C := by
+  simp [hilbertSchmidtInnerBilinear, hilbertSchmidtInner]
 
 theorem continuous_hilbertSchmidtInner :
     Continuous (fun p : (U →L[ℝ] V) × (U →L[ℝ] V) => hilbertSchmidtInner p.1 p.2) := by
-  exact (hilbertSchmidtInnerSL (U := U) (V := V)).continuous₂.congr
-    (fun p => hilbertSchmidtInnerSL_apply p.1 p.2)
+  exact (hilbertSchmidtInnerBilinear (U := U) (V := V)).continuous₂.congr
+    (fun p => hilbertSchmidtInnerBilinear_apply p.1 p.2)
 
 variable {U' V' : Type*} [NormedAddCommGroup U'] [InnerProductSpace ℝ U']
   [FiniteDimensional ℝ U'] [NormedAddCommGroup V'] [InnerProductSpace ℝ V']
@@ -305,7 +305,7 @@ theorem hilbertSchmidtInner_comp_add_eq_zero (A C : U →L[ℝ] V) (K : U →L[�
     (hK : K.adjoint = -K) :
     hilbertSchmidtInner (A.comp K) C + hilbertSchmidtInner A (C.comp K) = 0 := by
   rw [hilbertSchmidtInner_comp_right, hK, comp_neg]
-  rw [← hilbertSchmidtInnerSL_apply, ← hilbertSchmidtInnerSL_apply, map_neg]
+  rw [← hilbertSchmidtInnerBilinear_apply, ← hilbertSchmidtInnerBilinear_apply, map_neg]
   exact neg_add_cancel _
 
 end ContinuousLinearMap

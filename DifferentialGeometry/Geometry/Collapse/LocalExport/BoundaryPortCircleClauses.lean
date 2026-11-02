@@ -77,7 +77,7 @@ theorem augIntProj_sub_stageZero (p q : W.pieceInterior ⊤) :
   rw [map_sub, S.augIntProj_stageZero q, S.augIntProj_stageZero p]
 
 theorem exists_core_of_mem_stageCloud_zero {x : BoundaryAmbient S.IntTag
-    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlots S).stageCloud 0) :
+    (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ (actualSlots S).stageCloud 0) :
     ∃ (j : S.CircleIdx) (p : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist p j.1 < 200 * S.rho j.1) ∧
       ‖S.circleEta j.1 p‖ ≤ 7 ∧
@@ -91,7 +91,7 @@ theorem exists_core_of_mem_stageCloud_zero {x : BoundaryAmbient S.IntTag
   · exact absurd hm (by simp [BoundarySupplyCore.markerStage])
 
 theorem exists_core_of_mem_stageCloudEnlarged_zero {x : BoundaryAmbient S.IntTag
-    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlots S).stageCloudEnlarged 0) :
+    (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ (actualSlots S).stageCloudEnlarged 0) :
     ∃ (j : S.CircleIdx) (p : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist p j.1 < 200 * S.rho j.1) ∧
       ‖S.circleEta j.1 p‖ ≤ 8 ∧
@@ -145,10 +145,10 @@ theorem circle_preimage_core (j : S.CircleIdx) {p q : W.pieceInterior ⊤}
   have hF := S.interiorMapOn_eq_of_stageProj_zero hpq
   rw [S.interiorMapOn_eq_cgpGlobalMap] at hF
   have hc := S.circleEta_eq_cgpCircleCoord j
-  have hη' : ‖circleCoord S.family.toLocalPacketsOnB j.1 hj p‖ ≤ 8 := by
+  have hη' : ‖circleCoord S.family.toLocalChartFamilyWithEdgeFamilyOn j.1 hj p‖ ≤ 8 := by
     rw [← hc]
     exact hη
-  obtain ⟨hqd, hqη⟩ := eq_coord_of_globalBlockMap_eq S.family.toLocalPacketsOnB hj j rfl hd hη' hF
+  obtain ⟨hqd, hqη⟩ := eq_coord_of_globalBlockMap_eq S.family.toLocalChartFamilyWithEdgeFamilyOn hj j rfl hd hη' hF
   have hqe : S.circleEta j.1 q = S.circleEta j.1 p := by
     rw [hc]
     exact hqη
@@ -173,11 +173,11 @@ theorem circle_localization (j : S.CircleIdx) {p q : W.pieceInterior ⊤}
   have hj : j.1 ∈ S.family.circle.centres := (Set.Finite.mem_toFinset _).mp j.2
   rw [S.augIntProj_sub_stageZero, S.interiorMapOn_eq_cgpGlobalMap, ← dist_eq_norm] at hpq
   have hc := S.circleEta_eq_cgpCircleCoord j
-  have hη' : ‖circleCoord S.family.toLocalPacketsOnB j.1 hj p‖ ≤ 7 := by
+  have hη' : ‖circleCoord S.family.toLocalChartFamilyWithEdgeFamilyOn j.1 hj p‖ ≤ 7 := by
     rw [← hc]
     exact hη
   obtain ⟨hqd, -, -, hqη⟩ :=
-    localizes_of_dist_globalBlockMap_le S.family.toLocalPacketsOnB hj j rfl hd hη' hR0 hR hpq
+    localizes_of_dist_globalBlockMap_le S.family.toLocalChartFamilyWithEdgeFamilyOn hj j rfl hd hη' hR0 hR hpq
   have hq8 : ‖S.circleEta j.1 q‖ ≤ 8 := by
     rw [hc]
     exact hqη.le
@@ -200,7 +200,7 @@ theorem circle_coverage (j : S.CircleIdx) {p : W.pieceInterior ⊤}
     have := norm_le_norm_add_norm_sub' u (S.circleEta j.1 p)
     linarith
   obtain ⟨q, hqd, hqu⟩ :=
-    circleCoord_exists_eq_of_norm_lt S.family.toLocalPacketsOnB hj (lt_of_le_of_lt hu8 (by norm_num))
+    circleCoord_exists_eq_of_norm_lt S.family.toLocalChartFamilyWithEdgeFamilyOn hj (lt_of_le_of_lt hu8 (by norm_num))
   have hc := S.circleEta_eq_cgpCircleCoord j
   have hqe : S.circleEta j.1 q = u := by
     rw [hc]

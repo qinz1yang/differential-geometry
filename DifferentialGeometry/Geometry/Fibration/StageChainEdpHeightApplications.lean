@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
 import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
@@ -32,24 +32,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 local instance instMetricN_EDPEb
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_EDPEb
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_EDPEb
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem trace_compact
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
-    (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
+    (C : StageChain L.toLocalChartAtlas Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
@@ -115,9 +115,9 @@ theorem trace_compact
       hq.2.2.1, hq.2.2.2⟩
 
 theorem edge_vertical_rank {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-    {L : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {L : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
+    (C : StageChain L.toLocalChartAtlas Kj Ξ Γ S eg c cw) (hcw : 0 ≤ cw 0)
     (hSΞ : S 0 ≤ Ξ 0 / 10000) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
@@ -133,7 +133,7 @@ theorem edge_vertical_rank {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
           ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (C.E z)) / ρ j,
         fun z => EuclideanSpace.proj (0 : Fin 2)
           (gafHeightVector L.toLocalChartFamily L.zero (C.E z)) / C.scale z]) p) :=
-  (Gaf02Chain.edge_vertical_rank (L := L.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) C
+  (StageChain.edge_vertical_rank (L := L.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) C
     hcw hSΞ hc hϑ hε0 hε hγc hγc1 hβc1 hj p hp hη ht hg hT4).2.2.2.1
 
 end Family
@@ -156,7 +156,7 @@ theorem eventually_rim_points_mem_stratum_and_near_circle {Λ₀ : ℝ} (hΛ₀ 
         ∀ L : LocalChartFamilyWithZeroCurvatureAndEdgeSections (Y i) (gY i) (hmY i) ρY hρY Λ βY Δ σs K σc μ b s b' s' ε γc
           βc Lmax τ γ δ εr e T V vs ζ Λz,
         ∀ (Kj : ℕ) (Ξ Γ S eg cA cw : Fin 3 → ℝ)
-          (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg cA cw),
+          (C : StageChain L.toLocalChartAtlas Kj Ξ Γ S eg cA cw),
         0 ≤ cw 0 → S 0 ≤ Ξ 0 / 10000 → cA 2 < 1 / 100000 →
         100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
           1 / 1000000 → 0 ≤ ε → ε < 1 →

@@ -13,15 +13,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
   {U : TopologicalSpace.Opens M}
 
 def SpatialNeck.ofRestrictOpen {z : U} (nk : SpatialNeck (g.restrictOpen U) eps z) :
     SpatialNeck g eps z.val :=
-  nk.pushforward (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I3 U ⟨z⟩)
+  nk.pushforward (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel U ⟨z⟩)
     (fun y _ v w => by
-      change g.inner y.val (mfderiv I3 I3 (Subtype.val : U → M) y v)
-        (mfderiv I3 I3 (Subtype.val : U → M) y w) = g.inner y.val v w
+      change g.inner y.val (mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : U → M) y v)
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : U → M) y w) = g.inner y.val v w
       rw [DifferentialGeometry.mfderiv_subtype_val_apply,
         DifferentialGeometry.mfderiv_subtype_val_apply])
     (fun _ _ => mem_univ _)

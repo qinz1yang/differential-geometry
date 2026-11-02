@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace RetainedCoreHistory
 
-theorem hHI_of_eq {H : RetainedCoreHistory.{u}} {a₀ : ℝ} {m : Fin (H.eventCount + 1)}
+theorem hamilton_ivey_initial_of_eq_zero {H : RetainedCoreHistory.{u}} {a₀ : ℝ} {m : Fin (H.eventCount + 1)}
     (hm : m = 0)
     (h : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) :
@@ -31,12 +31,12 @@ theorem hHI_of_eq {H : RetainedCoreHistory.{u}} {a₀ : ℝ} {m : Fin (H.eventCo
   subst hm
   exact h
 
-theorem hHI_prefixAt (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1)) {a₀ : ℝ}
+theorem hamilton_ivey_initial_prefix_at (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1)) {a₀ : ℝ}
     (h : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) :
     ∀ x, InFixedHamiltonIveyRegion ((H.prefixAt k).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((H.prefixAt k).initialMetric 0) x :=
-  hHI_of_eq (H := H) (m := Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) 0)
+  hamilton_ivey_initial_of_eq_zero (H := H) (m := Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) 0)
     (Fin.ext (by simp)) h
 
 end RetainedCoreHistory
@@ -84,7 +84,7 @@ theorem false_of_selection_eventSlab_late :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) →
       (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) →
       (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
@@ -212,7 +212,7 @@ theorem false_of_selection_eventSlab_late :
       (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) :=
     fun n => (K n).eventSlabsDerivative_prefixAt _
       (fun i _ => hslab' n i (Fin.castSucc_lt_last i))
-  have hHI' := fun n => (K n).hHI_prefixAt (j n).castSucc (hHI n)
+  have hHI' := fun n => (K n).hamilton_ivey_initial_prefix_at (j n).castSucc (hHI n)
   have hcan := fun n => (K n).prefixLateRecords_hcan (j n).castSucc (recordsK n) (hcanK n)
   have hδF' : ∀ n (i : Fin ((K n).prefixAt (j n).castSucc).eventCount),
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
@@ -220,7 +220,7 @@ theorem false_of_selection_eventSlab_late :
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi
   have hk := exists_tracedKappa_of_kseq d.volume_ge
   obtain ⟨ρnc, hradii, hkappa⟩ := hk
-  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841 d
+  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_noncollapsedCanonicalHypotheses d
   subst hKh
   have hC20 : 0 ≤ C2' := (zero_le_one.trans hC).trans hC2
   have hnc := hnc_window_of_tracedKappa hjt htj σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc
@@ -260,7 +260,7 @@ theorem false_of_selection_eventSlab_late :
     (records := fun n => (K n).prefixLateRecords (j n).castSucc (recordsK n))
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) ha₀ hHI' hcan hδF' hqcan hpar
     hscale hθcap hpinch hslab hderG hqR' hnot' hT₀' hRt hanchor0 (fun n => (K n).toHistory) rfl σ
-    y R hσ hyG hRn hr₀ d.kappa_pos (hseed_of_pre841 d hr₀ hctrl') d.kappa_pos ρnc hradii
+    y R hσ hyG hRn hr₀ d.kappa_pos (eventually_riemannianBall_volume_ge_of_parabolic_rm_control d hr₀ hctrl') d.kappa_pos ρnc hradii
     hkappa hPhi hpinchK (Cs := 4) (Cq := 4) (qs := fun n => 4 * R n) (qd := fun n => 4 * R n)
     (fun _ => le_rfl) (fun _ => le_rfl) hwit hderivK hbcad hsel
 

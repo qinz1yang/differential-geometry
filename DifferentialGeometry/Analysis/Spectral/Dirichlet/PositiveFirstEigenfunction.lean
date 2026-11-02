@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighAbs
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEL
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEulerLagrange
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighStab
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition

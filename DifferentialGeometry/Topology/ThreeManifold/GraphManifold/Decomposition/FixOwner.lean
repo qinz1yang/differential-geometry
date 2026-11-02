@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrantProducer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixSeamRemoval
 
@@ -97,7 +97,7 @@ theorem LabelledCornerCompatibility.handleEnd_index_eq {Pr : Prepared W E} {H : 
   exact hmem
 
 theorem AdaptedEdgeRimData.handleEnd_index_eq {Pr : Prepared W E}
-    {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
+    {safe : SafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
     {V : VertexLayer W} (vlink : VertexModelLink Pr.rows V) {circ' : CircleRegion W}
     {S : SeamLayer W V circ'} {O : PortLayer W E V} {F : FaceLayer W E V S O}
     (HE : HandleEndLayer W V A.edges F) (h : Fin A.edges.handleCount) (b : Bool) :

@@ -122,30 +122,30 @@ theorem metricDistance_slice_transfer {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
           (L.maps.partialDiffeomorph (B.subseq i) y) ≤
         Real.sqrt (1 + eps₀) * rho := by
   have hR : 0 < 12 * (rho + 1) := by linarith only [hrho]
-  have hrs : RiemannianMetricComplete (I := I3) (B.solution.base.metric s) :=
+  have hrs : RiemannianMetricComplete (I := ThreeSpaceModel) (B.solution.base.metric s) :=
     ⟨MetricComplete.complete { L.space with metric := B.solution.base.metric s }
       (B.complete s hs)⟩
   have hK : IsCompact
-      (riemannianClosedBallOf (I := I3) (B.solution.base.metric s) z (12 * (rho + 1))) :=
+      (riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z (12 * (rho + 1))) :=
     RiemannianMetricComplete.closedEBall_isCompact hrs z (12 * (rho + 1))
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp
-    (B.convergence (riemannianClosedBallOf (I := I3) (B.solution.base.metric s) z
+    (B.convergence (riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z
         (12 * (rho + 1))) hK s s le_rfl
       (by simpa only [Set.Icc_self, Set.singleton_subset_iff] using hs) 4 eps₀ he₀)
   filter_upwards [Filter.eventually_ge_atTop N] with i hi
   obtain ⟨-, hsrc, hne⟩ := hN i hi
   obtain ⟨C⟩ := hne
-  have hequiv : ∀ y' ∈ riemannianClosedBallOf (I := I3) (B.solution.base.metric s) z
-      (12 * (rho + 1)), ∀ v : TangentSpace I3 y',
+  have hequiv : ∀ y' ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z
+      (12 * (rho + 1)), ∀ v : TangentSpace ThreeSpaceModel y',
       (1 - eps₀) * (B.solution.base.metric s).inner y' v v ≤
           ((X.term (L.subseq (B.subseq i))).S.base.metric s).inner
             (L.maps.partialDiffeomorph (B.subseq i) y')
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq i)) y' v)
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq i)) y' v) ∧
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v) ∧
         ((X.term (L.subseq (B.subseq i))).S.base.metric s).inner
             (L.maps.partialDiffeomorph (B.subseq i) y')
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq i)) y' v)
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq i)) y' v) ≤
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v)
+            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v) ≤
           (1 + eps₀) * (B.solution.base.metric s).inner y' v v := by
     intro y' hy' v
     have heq := C.pullback_eq s y' hy' (fun _ => v)
@@ -170,12 +170,12 @@ theorem metricDistance_slice_transfer {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
       mul_le_mul_of_nonneg_right h2 hR.le
     linarith only [hL, hRu, hrho]
   have : PreconnectedSpace L.space.M := L.connected.toPreconnectedSpace
-  have hfin : riemannianEDistOf (I := I3) (B.solution.base.metric s) z y ≠ ⊤ :=
-    riemannianEDistOf_ne_top (I := I3) (B.solution.base.metric s) z y
-  have hymem : y ∈ riemannianClosedBallOf (I := I3) (B.solution.base.metric s) z rho :=
+  have hfin : riemannianEDistOf (I := ThreeSpaceModel) (B.solution.base.metric s) z y ≠ ⊤ :=
+    riemannianEDistOf_ne_top (I := ThreeSpaceModel) (B.solution.base.metric s) z y
+  have hymem : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z rho :=
     (ENNReal.le_ofReal_iff_toReal_le hfin hrho).mpr hd
-  have hzmem : z ∈ riemannianClosedBallOf (I := I3) (B.solution.base.metric s) z rho :=
-    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := I3)
+  have hzmem : z ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z rho :=
+    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := ThreeSpaceModel)
       (B.solution.base.metric s) z z) hrho).mpr (by rw [riemannianEDistOf_self]; simpa using hrho)
   have hmain := (crossModel_toReal_transfer (h := B.solution.base.metric s)
     (g := (X.term (L.subseq (B.subseq i))).S.base.metric s)

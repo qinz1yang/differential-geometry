@@ -33,13 +33,13 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem edge_loc (j : S.EdgeIdx) {p : W.Carrier}
@@ -78,7 +78,7 @@ theorem edge_loc (j : S.EdgeIdx) {p : W.Carrier}
       S.rho j.1 * S.edgeCutoffW j q.val :=
     (S.edgeBlock_boundaryOriginalMap j q.val).2
   have hv1 : ‖(S.edgeMarker j :
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   obtain ⟨hζ97, ha⟩ := loc_of_piece hR hΔ1 (S.norm_edgeKappa_le j) hv1 herr hzv hzk hy
   have hη8 : |S.edgeEta j.1 q| < 8 * Δ :=
@@ -114,7 +114,7 @@ theorem edge_orig_piece (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
   have hzv : S.edgeMarker j (S.boundaryOriginalMap q.val) = S.rho j.1 * 1 := by
     rw [(S.edgeBlock_boundaryOriginalMap j q.val).2, hone]
   have hv1 : ‖(S.edgeMarker j :
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   have hy := piece_of_orig hR hΔ1 (S.norm_edgeKappa_le j) hv1 herr hzv hzk hη
   obtain ⟨h1, h2⟩ := hy
@@ -166,6 +166,6 @@ theorem edge_orig_height {q : W.pieceInterior ⊤}
   change C.toChain.height q.val / C.toChain.scale q.val < 4 * Δ
   rwa [div_lt_iff₀ hspos]
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

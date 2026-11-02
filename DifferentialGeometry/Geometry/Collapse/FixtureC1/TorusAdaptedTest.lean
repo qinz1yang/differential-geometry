@@ -21,7 +21,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
@@ -31,7 +31,7 @@ variable (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R)
 
 include hR in
 theorem torWrap_lift {x j : Tor Λ}
-    (h : @dist _ ((torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200) :
+    (h : @dist _ ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < 200) :
     ∃ xt : E3, torPi Λ xt = x ∧ ‖xt - torLift Λ j‖ < 200 * R := by
   have h1 := torRescaledBall Λ hR h
   obtain ⟨xt, hxt, hxt'⟩ := exists_lift_of_dist_lt Λ (torLift Λ j) x (r := 200 * R)
@@ -44,15 +44,15 @@ variable {β : ℕ → ℝ} (hβ2 : 0 < β 2) (hβ2s : β 2 ≤ 1 / 10 ^ 7)
 include hR hβ2 hβ2s hLp in
 theorem torTest (j : Tor Λ) {γ : ℝ} (hγ : 0 < γ) :
     let hMc : CompleteSpace (Tor Λ) := complete_of_compact
-    letI := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    letI := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
       radialScaledContinuous (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
-      radialScaledManifold (m := torMS Λ) (torMetric Λ) (torMS_hmetric Λ) R⁻¹
+      radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹
         (inv_pos.mpr hR)
     letI : CompleteSpace (Tor Λ) :=
-      ((torMS Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+      ((torusMetricSpace Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor Λ) :=
       scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (torMetric Λ)
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := Tor Λ) gR :=
@@ -63,15 +63,15 @@ theorem torTest (j : Tor Λ) {γ : ℝ} (hγ : 0 < γ) :
       ‖mvfderiv (I := 𝓘(ℝ, E3)) (torEta Λ R j) x w -
         (dist x z)⁻¹ • (torEta Λ R j z - torEta Λ R j x)‖ < γ := by
   intro hMc gR hnR x hx z hz hxz w hw hgeo
-  let _ := (torMS Λ).rescale R⁻¹ (inv_pos.mpr hR)
+  let _ := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
   let _ := radialScaledBundle (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
   let _ : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
     radialScaledContinuous (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
-    radialScaledManifold (m := torMS Λ) (torMetric Λ) (torMS_hmetric Λ) R⁻¹
+    radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹
       (inv_pos.mpr hR)
   let _ : CompleteSpace (Tor Λ) :=
-    ((torMS Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+    ((torusMetricSpace Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
   obtain ⟨xt, rfl, hxt⟩ := torWrap_lift Λ hR (mem_ball.mp hx)
   have hloc := torPi_isLocalDiffeomorph Λ
   let hD := hloc.mfderivToContinuousLinearEquiv (n := ∞) (by decide : (∞ : WithTop ℕ∞) ≠ 0) xt

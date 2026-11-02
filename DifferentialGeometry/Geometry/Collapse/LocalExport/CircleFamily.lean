@@ -84,7 +84,7 @@ theorem eventually_nonempty_circleFamily (hdim : Module.finrank ℝ E = 3) :
           ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
         Nonempty (CircleFamily I (X i) ρ hρpos β) := by
   classical
-  obtain ⟨a₂, ha₂, h⟩ := eventually_circle_packets_two_stratum.{uE, uH, u} (E := E) (H := H)
+  obtain ⟨a₂, ha₂, h⟩ := eventually_circleFiberBundle_twoStratum.{uE, uH, u} (E := E) (H := H)
     (I := I) hdim
   refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγone

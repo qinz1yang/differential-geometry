@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRow
-import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFaceBIF
+import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
 
 set_option autoImplicit false
 

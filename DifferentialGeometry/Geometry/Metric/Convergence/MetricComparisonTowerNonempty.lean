@@ -23,23 +23,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {J : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance partialErrorSourceC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance partialErrorTargetC1 : IsManifold I3 1 P :=
+private local instance partialErrorTargetC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem MetricTransportedErrorTower.nonempty_of_partial_pullback
-    {k : ℝ → SmoothRiemannianMetric I3 P} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : P → M} {V : Set P} {times : Set ℝ} {order' : ℕ} {eps : ℝ}
     (c : MetricComparisonOn k g F V times order' eps)
-    (h : ℝ → SmoothRiemannianMetric J N) (Phi : PartialDiffeomorph J I3 N P ∞)
+    (h : ℝ → SmoothRiemannianMetric J N) (Phi : PartialDiffeomorph J ThreeSpaceModel N P ∞)
     (U W : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ Phi.source)
     (hWU : (W : Set N) ⊆ U) (hUV : MapsTo Phi U V)
     (chi : N → ℝ) (hchi : ContMDiff J 𝓘(ℝ) ∞ chi)
@@ -48,7 +48,7 @@ theorem MetricTransportedErrorTower.nonempty_of_partial_pullback
     (horder : order ≤ order') (heps : 0 ≤ eps)
     (halpha : 0 < alpha) (hsmall : alpha ≤ backgroundJetSmallness E order)
     (hdiff : ∀ b s, s ∈ times → ∀ z ∈ Phi '' (U : Set N),
-      ∀ v : Fin 2 → TangentSpace I3 z,
+      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel z,
         DifferentiableWithinAt ℝ (fun a => c.jet b a z v) times s) :
     Nonempty (MetricTransportedErrorTower c h Phi W times order
       (backgroundJetConstant E order * ((order : ℝ) + 1))) := by
@@ -64,7 +64,7 @@ theorem MetricTransportedErrorTower.nonempty_of_partial_pullback
       chi hchi hsupp times hjet
   have hvalueCore (b : ℕ) (s : ℝ) (y : N) (hy : y ∈ W)
       (v : Fin 2 → TangentSpace J y) :
-      B b s y v = c.jet b s (Phi y) (fun q => mfderiv J I3 Phi y (v q)) := by
+      B b s y v = c.jet b s (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)) := by
     rw [hvalue b s y (hWU hy) v, hone hy, one_mul]
   refine ⟨{
     tower := B

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimBundleEFE
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces74
+import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
 
 set_option autoImplicit false
 
@@ -25,11 +25,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

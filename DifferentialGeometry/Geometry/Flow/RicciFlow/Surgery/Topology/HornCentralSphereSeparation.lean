@@ -22,11 +22,11 @@ open DifferentialGeometry.Geometry.Riemannian
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-private theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric I3 M) (x : M)
+private theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M)
     (r : ℝ) : IsClosed (riemannianClosedBallOf g x r) := by
   have hdist : Continuous (fun z => riemannianEDistOf g x z) := continuous_riemannianEDist g x
   exact isClosed_le hdist continuous_const
@@ -36,7 +36,7 @@ private theorem ofReal_le_of_le_add {a b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c)
   rw [← ENNReal.ofReal_add hb hc] at h
   exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg hb hc)).mp h
 
-private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemannianMetric I3 M)
+private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemannianMetric ThreeSpaceModel M)
     {x y : M} {ell r : ℝ} (hell : 0 < ell) (hy : ENNReal.ofReal ell ≤ riemannianEDistOf g x y)
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) :
@@ -63,7 +63,7 @@ private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemanni
   rw [h0, zero_sub, abs_neg, abs_of_nonneg hs.1] at h
   exact h
 
-private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
+private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {D r : ℝ} (hD : 7 < D)
     (hK : IsCompact (riemannianClosedBallOf g x r)) {W W' : Set M} (hW : IsOpen W)
     (hW' : IsOpen W') (hWW' : Disjoint W W')
@@ -105,7 +105,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric I3 M} {eps
   · exact absurd (hT hyT) (disjoint_left.mp hWW' hyW)
 
 theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D r : ℝ} (hD : 28 ≤ D) (hr : 3 * (D / Real.sqrt (metricScalarAt g x)) < r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) {U V : Set M} (hU : IsOpen U)
     (hV : IsOpen V) (hUV : Disjoint U V)

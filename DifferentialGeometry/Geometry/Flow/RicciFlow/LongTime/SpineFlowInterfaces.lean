@@ -28,8 +28,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem secLower_zero_of_nonnegCone {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric I3 M)
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (h : ∀ z : M, metricAlgebraicCurvatureTensorAt g z ∈
       algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) :
     SecLower g 0 univ := by
@@ -42,8 +42,8 @@ theorem secLower_zero_of_nonnegCone {M : Type*} [TopologicalSpace M]
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using hz
 
 theorem secLower_zero_of_nonnegCone_flow {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M]
-    {tau : ℝ} (g : ℝ → SmoothRiemannianMetric I3 M)
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    {tau : ℝ} (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
     (h : ∀ t ∈ Icc (-tau) 0, ∀ y : M, metricAlgebraicCurvatureTensorAt (g t) y ∈
       algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) :
     ∀ t ∈ Icc (-tau) 0, SecLower (g t) 0 univ :=

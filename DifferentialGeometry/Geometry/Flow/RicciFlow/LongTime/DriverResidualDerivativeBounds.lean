@@ -392,7 +392,7 @@ theorem exists_cutoffRecords_and_forall_subseq_depthExtendable {P : OrientedThre
     exact (ObservedHistory.freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
-  have hHIK := fun n => (F.tower.history (ind n)).hHI_rescale (hc n) (hHI0 (ind n))
+  have hHIK := fun n => (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (hHI0 (ind n))
   have hrecF := fun n i => (records (ind n) i).rescale (c n) (hc n)
   have hP1 := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
     (fun n => by have := hT₁a n; have := (ha₀K n).le; linarith) hHIK

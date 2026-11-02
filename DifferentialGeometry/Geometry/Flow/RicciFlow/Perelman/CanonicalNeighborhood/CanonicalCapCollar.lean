@@ -12,8 +12,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps C1 C2 alpha : ℝ} {x : M} {t : ℝ}
 
 def CanonicalWitness.capTubeHasNeckChart

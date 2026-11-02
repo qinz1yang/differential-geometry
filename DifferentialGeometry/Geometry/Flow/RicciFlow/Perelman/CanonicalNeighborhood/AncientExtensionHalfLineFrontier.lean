@@ -23,8 +23,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private theorem subsequenceMaps_strictMono_congr {X : PointedRiemannianSeq.{u, 0, 0} I3}
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
+private theorem subsequenceMaps_strictMono_congr {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X P f) {k : ℕ → ℕ}
     (hk₁ hk₂ : StrictMono k) :
     subsequenceMaps F k hk₁ = subsequenceMaps F k hk₂ := by
@@ -32,10 +32,10 @@ private theorem subsequenceMaps_strictMono_congr {X : PointedRiemannianSeq.{u, 0
   rfl
 
 private theorem convergesOn_subsequenceMaps_of_eq {X : FlowSequence.{u}}
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f) {k₁ k₂ : ℕ → ℕ}
     (hk₁ : StrictMono k₁) (hk₂ : StrictMono k₂) (h : k₁ = k₂)
-    {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := P.M) D} :
+    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D} :
     ConvergesOn (subsequenceMaps F k₁ hk₁) S →
       ConvergesOn (subsequenceMaps F k₂ hk₂) S := by
   cases h

@@ -12,7 +12,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section FiberPreserving
 
-variable {Ψ Φ : PartialDiffeomorph IC IC Cylinder Cylinder ∞}
+variable {Ψ Φ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
 
 theorem CylinderFiberPreserving.eq_fst_of_fst_eq (h : CylinderFiberPreserving Ψ) {z z' : Cylinder}
     (hz : z.1 = z'.1) : (Ψ z).1 = (Ψ z').1 := by
@@ -66,20 +66,20 @@ end Composition
 
 section AxialNonvanishing
 
-theorem CylinderFiberPreserving.axial_fderiv_ne_zero {Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞}
+theorem CylinderFiberPreserving.axial_fderiv_ne_zero {Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
     (h : CylinderFiberPreserving Ψ) {y : Cylinder} (hy : y ∈ Ψ.source) :
     fderiv ℝ (fun a : ℝ => (Ψ (y.1, a)).2) y.2 1 ≠ 0 := by
   have hmem : Ψ y ∈ Ψ.target := Ψ.map_source' hy
-  have hψ : ContMDiffAt IC IC ∞ (Ψ : Cylinder → Cylinder) y :=
+  have hψ : ContMDiffAt CylinderModel CylinderModel ∞ (Ψ : Cylinder → Cylinder) y :=
     Ψ.contMDiffOn_toFun.contMDiffAt (Ψ.open_source.mem_nhds hy)
-  have hψs : ContMDiffAt IC IC ∞ (Ψ.symm : Cylinder → Cylinder) (Ψ y) :=
+  have hψs : ContMDiffAt CylinderModel CylinderModel ∞ (Ψ.symm : Cylinder → Cylinder) (Ψ y) :=
     Ψ.symm.contMDiffOn_toFun.contMDiffAt (Ψ.open_target.mem_nhds hmem)
   have hv : DifferentiableAt ℝ (fun a : ℝ => (Ψ (y.1, a)).2) y.2 := by
-    have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) IC ∞ (fun a : ℝ => (y.1, a)) y.2 :=
+    have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) CylinderModel ∞ (fun a : ℝ => (y.1, a)) y.2 :=
       (contMDiffAt_const (c := y.1)).prodMk contMDiffAt_id
     exact (((hψ.comp y.2 hcurve).snd).mdifferentiableAt (by simp)).differentiableAt
   have hβ : DifferentiableAt ℝ (fun t : ℝ => (Ψ.symm ((Ψ y).1, t)).2) (Ψ y).2 := by
-    have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) IC ∞ (fun t : ℝ => ((Ψ y).1, t)) (Ψ y).2 :=
+    have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) CylinderModel ∞ (fun t : ℝ => ((Ψ y).1, t)) (Ψ y).2 :=
       (contMDiffAt_const (c := (Ψ y).1)).prodMk contMDiffAt_id
     exact (((hψs.comp (Ψ y).2 hcurve).snd).mdifferentiableAt (by simp)).differentiableAt
   have hcomp : ((fun t : ℝ => (Ψ.symm ((Ψ y).1, t)).2) ∘
@@ -105,7 +105,7 @@ end AxialNonvanishing
 section ReflectionObstruction
 
 theorem not_cylinderCoOriented_of_eventuallyEq_axialReflection
-    {Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞} {y : Cylinder} (hy : y ∈ Ψ.source)
+    {Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞} {y : Cylinder} (hy : y ∈ Ψ.source)
     (h : ∀ᶠ a in 𝓝 y.2, Ψ (y.1, a) = cylinderAxialReflection (y.1, a)) :
     ¬ CylinderCoOriented Ψ := by
   intro hco
@@ -123,7 +123,7 @@ end ReflectionObstruction
 
 section CoOrientedClosure
 
-variable {Φ Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞}
+variable {Φ Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
 
 protected theorem CylinderCoOriented.symm (h : CylinderCoOriented Ψ) : CylinderCoOriented Ψ.symm := by
   refine ⟨h.2.1, ?_, ?_⟩
@@ -157,15 +157,15 @@ protected theorem CylinderCoOriented.trans (hΦ : CylinderCoOriented Φ) (hΨ : 
     rw [PartialDiffeomorph.trans_source] at hy
     obtain ⟨hyΦ, hyΨ⟩ := hy
     have hβ : DifferentiableAt ℝ (fun a : ℝ => (Φ (y.1, a)).2) y.2 := by
-      have hΦdiff : ContMDiffAt IC IC ∞ (Φ : Cylinder → Cylinder) y :=
+      have hΦdiff : ContMDiffAt CylinderModel CylinderModel ∞ (Φ : Cylinder → Cylinder) y :=
         Φ.contMDiffOn_toFun.contMDiffAt (Φ.open_source.mem_nhds hyΦ)
-      have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) IC ∞ (fun a : ℝ => (y.1, a)) y.2 :=
+      have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) CylinderModel ∞ (fun a : ℝ => (y.1, a)) y.2 :=
         (contMDiffAt_const (c := y.1)).prodMk contMDiffAt_id
       exact (((hΦdiff.comp y.2 hcurve).snd).mdifferentiableAt (by simp)).differentiableAt
     have hγ : DifferentiableAt ℝ (fun t : ℝ => (Ψ ((Φ y).1, t)).2) ((Φ y).2) := by
-      have hΨdiff : ContMDiffAt IC IC ∞ (Ψ : Cylinder → Cylinder) (Φ y) :=
+      have hΨdiff : ContMDiffAt CylinderModel CylinderModel ∞ (Ψ : Cylinder → Cylinder) (Φ y) :=
         Ψ.contMDiffOn_toFun.contMDiffAt (Ψ.open_source.mem_nhds hyΨ)
-      have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) IC ∞ (fun t : ℝ => ((Φ y).1, t)) ((Φ y).2) :=
+      have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) CylinderModel ∞ (fun t : ℝ => ((Φ y).1, t)) ((Φ y).2) :=
         (contMDiffAt_const (c := (Φ y).1)).prodMk contMDiffAt_id
       exact (((hΨdiff.comp (Φ y).2 hcurve).snd).mdifferentiableAt (by simp)).differentiableAt
     have hcomp : (fun a : ℝ => (Ψ (Φ (y.1, a))).2) =ᶠ[𝓝 y.2]
@@ -206,7 +206,7 @@ theorem cylinderAxialShift_ne_cylinderAxialShift {c d : ℝ} (hcd : c ≠ d) :
   intro h
   have hfun : (cylinderAxialShift c : Cylinder → Cylinder) =
       (cylinderAxialShift d : Cylinder → Cylinder) :=
-    congrArg (fun Φ : PartialDiffeomorph IC IC Cylinder Cylinder ∞ => (Φ : Cylinder → Cylinder)) h
+    congrArg (fun Φ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ => (Φ : Cylinder → Cylinder)) h
   obtain ⟨y⟩ : Nonempty Cylinder :=
     ⟨(⟨EuclideanSpace.single 0 1, by simp [Sphere]⟩, 0)⟩
   have hy := congrFun hfun y
@@ -216,11 +216,11 @@ theorem cylinderAxialShift_ne_cylinderAxialShift {c d : ℝ} (hcd : c ≠ d) :
   exact hcd (by linarith)
 
 theorem cylinderIdentity_ne_cylinderAxialShift {c : ℝ} (hc : c ≠ 0) :
-    (cylinderIdentity : PartialDiffeomorph IC IC Cylinder Cylinder ∞) ≠ cylinderAxialShift c := by
+    (cylinderIdentity : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞) ≠ cylinderAxialShift c := by
   intro h
   have hfun : (cylinderIdentity : Cylinder → Cylinder) =
       (cylinderAxialShift c : Cylinder → Cylinder) :=
-    congrArg (fun Φ : PartialDiffeomorph IC IC Cylinder Cylinder ∞ => (Φ : Cylinder → Cylinder)) h
+    congrArg (fun Φ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ => (Φ : Cylinder → Cylinder)) h
   obtain ⟨y⟩ : Nonempty Cylinder :=
     ⟨(⟨EuclideanSpace.single 0 1, by simp [Sphere]⟩, 0)⟩
   have hy := congrFun hfun y

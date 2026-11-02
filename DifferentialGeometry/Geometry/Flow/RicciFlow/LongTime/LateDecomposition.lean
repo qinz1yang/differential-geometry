@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.GraphThresholdDisjUL
+import DifferentialGeometry.Geometry.Collapse.GraphThresholdDisjunctionUniverseLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Incompressibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry

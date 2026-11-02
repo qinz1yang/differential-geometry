@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Exponential.Cartan.NormGeneralHGI
+import DifferentialGeometry.Geometry.Exponential.Cartan.NormComparison
 
 open DifferentialGeometry.Geometry.Curvature
 

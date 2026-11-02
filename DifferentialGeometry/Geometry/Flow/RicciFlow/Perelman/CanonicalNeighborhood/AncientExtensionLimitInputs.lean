@@ -25,17 +25,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem secLower_of_pointedFlowNonnegativeCurvatureOperator {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} I3 D) (t : ℝ)
-    (h : PointedFlowNonnegativeCurvatureOperator (I := I3) F t) :
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel D) (t : ℝ)
+    (h : PointedFlowNonnegativeCurvatureOperator (I := ThreeSpaceModel) F t) :
     SecLower (F.S.base.metric t) 0 Set.univ := by
   intro x _ V W
   have hquad := h x 1 (fun _ => (1 : ℝ)) (fun _ => V) (fun _ => W)
-  have hvec : (fun i : Fin 4 => ![V, W, W, V] i) = vec4 (I := I3) V W W V := by
+  have hvec : (fun i : Fin 4 => ![V, W, W, V] i) = vec4 (I := ThreeSpaceModel) V W W V := by
     funext i
     fin_cases i <;> rfl
-  have hgoal : metricRm04At (I := I3) (F.S.base.metric t) x
+  have hgoal : metricRm04At (I := ThreeSpaceModel) (F.S.base.metric t) x
         (fun i : Fin 4 => ![V, W, W, V] i) =
-      metricRm04At (I := I3) (F.S.base.metric t) x (vec4 (I := I3) V W W V) := by
+      metricRm04At (I := ThreeSpaceModel) (F.S.base.metric t) x (vec4 (I := ThreeSpaceModel) V W W V) := by
     rw [hvec]
   rw [hgoal]
   simpa only [Fin.sum_univ_one, SolutionFamily.rm04, metricRm04_apply, one_mul,
@@ -43,26 +43,26 @@ theorem secLower_of_pointedFlowNonnegativeCurvatureOperator {D : RealTimeInterva
 
 theorem metricComplete_slice_of_ancientKappaSolution {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hsol : IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval))
-    (hanc : IsAncientKappaSolution (I := I3) kappa
+      SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval))
+    (hanc : IsAncientKappaSolution (I := ThreeSpaceModel) kappa
       (flowOfMetric ancientTimeInterval L.space g hsol)) :
     ∀ t ∈ ancientTimeInterval.carrier,
       MetricComplete ({ L.space with metric := g t } :
-        PointedRiemannianManifold.{u, 0, 0} I3) := by
+        PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) := by
   intro t ht
   have hc := hanc.complete t ht
   rwa [show (flowOfMetric ancientTimeInterval L.space g hsol).atTime t =
-      ({ L.space with metric := g t } : PointedRiemannianManifold.{u, 0, 0} I3)
+      ({ L.space with metric := g t } : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
       from rfl] at hc
 
 theorem secLower_slice_of_ancientKappaSolution {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hsol : IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval))
-    (hanc : IsAncientKappaSolution (I := I3) kappa
+      SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval))
+    (hanc : IsAncientKappaSolution (I := ThreeSpaceModel) kappa
       (flowOfMetric ancientTimeInterval L.space g hsol)) :
     ∀ t ∈ ancientTimeInterval.carrier, SecLower (g t) 0 Set.univ :=
   fun t ht => secLower_of_pointedFlowNonnegativeCurvatureOperator _ t
@@ -70,23 +70,23 @@ theorem secLower_slice_of_ancientKappaSolution {eps kappa sigma : ℝ} {Phi : �
 
 theorem rmNormSq_le_of_ancientKappaSolution {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hsol : IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval))
-    (hanc : IsAncientKappaSolution (I := I3) kappa
+      SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval))
+    (hanc : IsAncientKappaSolution (I := ThreeSpaceModel) kappa
       (flowOfMetric ancientTimeInterval L.space g hsol)) :
     ∃ C : ℝ, ∀ t ∈ ancientTimeInterval.carrier, ∀ x : L.space.M,
       FlowMetricBall.rmNormSq ({ base := { metric := g } } :
-        SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval) t x ≤ C := by
+        SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval) t x ≤ C := by
   obtain ⟨C, _hscalar, hrm⟩ :=
     DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_rmNormSqBounded
-      (I := I3) (flowOfMetric ancientTimeInterval L.space g hsol) (by simp [ThreeSpace]) hanc
+      (I := ThreeSpaceModel) (flowOfMetric ancientTimeInterval L.space g hsol) (by simp [ThreeSpace]) hanc
   exact ⟨(Real.sqrt 3 * C) ^ 2, fun t ht x => hrm t ht x⟩
 
 theorem eventually_metricComparisonOn_of_halfLineExtension {eps kappa sigma : ℝ}
     {Phi : ℝ → ℝ} {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} {B : BackwardExtension L J}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M} (hg : IsHalfLineExtension B g) :
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M} (hg : IsHalfLineExtension B g) :
     ∃ diagonal : ℕ → ℕ, StrictMono diagonal ∧
       ∀ K : Set L.space.M, IsCompact K → ∀ a b : ℝ, a ≤ b →
         Set.Icc a b ⊆ ancientTimeInterval.carrier → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps →
@@ -103,10 +103,10 @@ theorem eventually_metricComparisonOn_of_halfLineExtension {eps kappa sigma : �
 def HalfLineAncientLimitFrontier {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
-  ∃ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsHalfLineExtension B g ∧
+  ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, IsHalfLineExtension B g ∧
     ∃ hsol : IsSolutionOn ({ base := { metric := g } } :
-        SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval),
-      IsAncientKappaSolution (I := I3) kappa (flowOfMetric ancientTimeInterval L.space g hsol)
+        SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval),
+      IsAncientKappaSolution (I := ThreeSpaceModel) kappa (flowOfMetric ancientTimeInterval L.space g hsol)
 
 theorem halfLineExtensionExists_of_halfLineAncientLimitFrontier {eps kappa sigma : ℝ}
     {Phi : ℝ → ℝ} {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
@@ -138,7 +138,7 @@ theorem ancientExtension_nonempty_of_halfLineAncientLimitFrontier {eps kappa sig
   obtain ⟨C, hC⟩ := rmNormSq_le_of_ancientKappaSolution hsol hanc
   refine ⟨{ extension :=
               { solution := ({ base := { metric := g } } :
-                  SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval)
+                  SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)
                 isSolution := hsol
                 terminal := hg0
                 subseq := B.subseq ∘ diagonal

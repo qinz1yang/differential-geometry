@@ -62,7 +62,7 @@ def ClosedStaticThresholds.withChainCaps {D : ClosedEarlyData} (U : ClosedStatic
     (σf η₂f γ₀f ηcf θf : ClosedStage D → ℝ → ℝ)
     (η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f : ClosedStage D → ℝ → ℝ → ℝ) : ClosedStaticThresholds D :=
   { U with
-    lc18 := min U.lc18 1
+    threeSplittingExclusionBound := min U.threeSplittingExclusionBound 1
     threeSplittingExclusionBound_pos := lt_min U.threeSplittingExclusionBound_pos one_pos
     circleUp := fun st β₃ θs θe θ₂ => min (U.circleUp st β₃ θs θe θ₂)
       (min (posOr (γ₀f st (β₃ / 3))) (min (posOr (ηcf st (β₃ / 3))) 1))
@@ -103,7 +103,7 @@ theorem ClosedStaticThresholds.withChainCaps_refines {D : ClosedEarlyData}
   ΔLow_ge := fun _ _ _ _ => le_rfl
   errorsUp_le := fun _ _ _ => min_le_left _ _
   sectionUp_le := fun _ _ _ _ => min_le_left _ _
-  lfr29W_le := fun _ _ _ _ _ => le_rfl
+  coarseBorderBound_le := fun _ _ _ _ _ => le_rfl
   σcolUp_le := fun _ _ _ _ _ _ _ => le_rfl
   scaleUp_le := fun _ _ _ _ => le_rfl
   wUp_le := fun _ _ _ _ _ => le_rfl
@@ -126,7 +126,7 @@ protected theorem ClosedStaticStrategyRefines.trans {D : ClosedEarlyData} {T U W
   ΔLow_ge := fun _ _ _ _ => (h₂.ΔLow_ge _ _ _ _).trans (h₁.ΔLow_ge _ _ _ _)
   errorsUp_le := fun _ _ _ => (h₁.errorsUp_le _ _ _).trans (h₂.errorsUp_le _ _ _)
   sectionUp_le := fun _ _ _ _ => (h₁.sectionUp_le _ _ _ _).trans (h₂.sectionUp_le _ _ _ _)
-  lfr29W_le := fun _ _ _ _ _ => (h₁.lfr29W_le _ _ _ _ _).trans (h₂.lfr29W_le _ _ _ _ _)
+  coarseBorderBound_le := fun _ _ _ _ _ => (h₁.coarseBorderBound_le _ _ _ _ _).trans (h₂.coarseBorderBound_le _ _ _ _ _)
   σcolUp_le := fun _ _ _ _ _ _ _ =>
     (h₁.σcolUp_le _ _ _ _ _ _ _).trans (h₂.σcolUp_le _ _ _ _ _ _ _)
   scaleUp_le := fun _ _ _ _ => (h₁.scaleUp_le _ _ _ _).trans (h₂.scaleUp_le _ _ _ _)

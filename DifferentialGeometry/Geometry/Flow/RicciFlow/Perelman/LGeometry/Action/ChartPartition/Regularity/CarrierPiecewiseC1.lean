@@ -54,7 +54,7 @@ theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_one_of_spatial_deriv
     ∀ i, ContDiffOn Real 1 (u i).toFun
       (Icc (0 : Real) (partitionIntervalLength t i)) := by
   classical
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   intro i
   have hpos : t i.castSucc < t i.succ :=
     ht Fin.castSucc_lt_succ

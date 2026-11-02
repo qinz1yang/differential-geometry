@@ -144,7 +144,7 @@ theorem hamiltonScalarHessianAt_eq_hessianSec
       (trace02_smooth g (metricRicci g)) x (fun i => basis (v i))
   rw [hv]
   rw [hamiltonScalarHessianAt_apply g basis gInv hinv]
-  exact (nabla2Trace02 (metricCov g) (metricCov_smooth g) g
+  exact (hessian_metricTrace_eq_sum_secondCovariantDerivative (metricCov g) (metricCov_smooth g) g
     (leviCivitaConnectionOfMetric_isMetricCompatible g) (metricRicci g)
     basis gInv hinv (basis (v 0)) (basis (v 1))).symm
 

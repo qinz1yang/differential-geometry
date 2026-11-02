@@ -22,7 +22,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem RealizedFiniteHorn.exists_original_source_local_metric_limit
-    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, ∃ hc : 0 < c, 0 < epsStar ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
@@ -35,7 +35,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_metric_limit
                     ∃ psi : ℕ → ℕ, StrictMono psi ∧ StrictMono (H.subseq ∘ j ∘ psi) ∧
                     let hq := fun n => zero_lt_one.trans_le (hQ n)
                     let Y := H.rescaledSourceSeq ray d N (j ∘ psi) hq
-                    ∃ S : ∀ n, SolutionOn (I := I3) (M := (Y.obj n).M)
+                    ∃ S : ∀ n, SolutionOn (I := ThreeSpaceModel) (M := (Y.obj n).M)
                       (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
                     (∀ n, IsSolutionOn (S n)) ∧
                     (∀ n t, (S n).base.metric t =
@@ -54,28 +54,28 @@ theorem RealizedFiniteHorn.exists_original_source_local_metric_limit
                     (∀ n m, ∀ t ∈ Icc (-(c / 24)) 0,
                       ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := I3) m ((S n).base.metric t) y ≤ B m) ∧
+                      curvDerivNorm (I := ThreeSpaceModel) m ((S n).base.metric t) y ≤ B m) ∧
                     (∀ n, ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                       (c / (2 * Real.sqrt 3)), HasInjRadiusAt (Y.obj n) y eta) ∧
                     ∃ phi : ℕ → ℕ, StrictMono phi ∧
                       StrictMono (H.subseq ∘ j ∘ psi ∘ phi) ∧
                       ∃ Q : Type, ∃ top : TopologicalSpace Q, letI := top
                       ∃ charts : ChartedSpace ThreeSpace Q, letI := charts
-                      ∃ hman : IsManifold I3 ∞ Q, letI := hman
+                      ∃ hman : IsManifold ThreeSpaceModel ∞ Q, letI := hman
                       ∃ hT2 : T2Space Q, letI := hT2
                       ∃ hsecond : SecondCountableTopology Q, letI := hsecond
-                      ∃ (gQ : SmoothRiemannianMetric I3 Q)
+                      ∃ (gQ : SmoothRiemannianMetric ThreeSpaceModel Q)
                         (V U : TopologicalSpace.Opens Q) (q : Q)
                         (F : ∀ k, Q → (Y.obj (phi k)).M)
-                        (G : ℕ → SmoothRiemannianMetric I3 U),
+                        (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel U),
                         IsCompact (closure (V : Set Q)) ∧ closure (V : Set Q) ⊆ U ∧ q ∈ V ∧
-                        (∀ᶠ k in atTop, ∀ (z : U) (v w : TangentSpace I3 z),
+                        (∀ᶠ k in atTop, ∀ (z : U) (v w : TangentSpace ThreeSpaceModel z),
                           (G k).inner z v w = (Y.obj (phi k)).metric.inner (F k z)
-                            (mfderiv I3 I3 (F k) (z : Q) v)
-                            (mfderiv I3 I3 (F k) (z : Q) w)) ∧
+                            (mfderiv ThreeSpaceModel ThreeSpaceModel (F k) (z : Q) v)
+                            (mfderiv ThreeSpaceModel ThreeSpaceModel (F k) (z : Q) w)) ∧
                         MetricCInfConvergenceOnCompacts G (gQ.restrictOpen U) (gQ.restrictOpen U) ∧
                         ∀ᶠ k in atTop,
-                          ∃ f : PartialDiffeomorph I3 I3 Q (Y.obj (phi k)).M ∞,
+                          ∃ f : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (Y.obj (phi k)).M ∞,
                             closure (U : Set Q) ⊆ f.source ∧ EqOn f (F k) f.source ∧
                             f q = (Y.obj (phi k)).basepoint ∧
                             (∀ y : (Y.obj (phi k)).M,
@@ -122,7 +122,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_metric_limit
   have hderiv' : ∀ n m, ∀ t ∈ Icc (-(c / 24)) 0,
       ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
         (c / (2 * Real.sqrt 3)),
-      curvDerivNorm (I := I3) m ((S n).base.metric t) y ≤ B m := by
+      curvDerivNorm (I := ThreeSpaceModel) m ((S n).base.metric t) y ≤ B m := by
     intro n m t ht y hy
     exact hderiv n m t ht y ((hmetric0 n).symm ▸ hy)
   have hinj : ∀ n, ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint

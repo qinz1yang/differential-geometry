@@ -29,9 +29,9 @@ theorem canonicalWindowsSupply_of_linked {P : OrientedThreeStage.{u}} {g : P.Met
   fun n i b => linkedCanonicalWindow_hasCanonicalWindow _ (h n i b)
 
 theorem epsilonSmall_of_cone {ε : ℝ} (h : ConeEpsilonSupply ε) : ε < 1 / 100 :=
-  lt_of_le_of_lt h εKL70_lt
+  lt_of_le_of_lt h profile_cone_tolerance_lt_one_hundredth
 
-theorem εKL70_eq_coneAccuracy : εKL70 = coneAccuracy :=
+theorem profile_cone_tolerance_eq_cone_accuracy : profileConeTolerance = coneAccuracy :=
   rfl
 
 theorem coneEpsilonSupply_of_le_coneAccuracy {ε : ℝ} (h : ε ≤ coneAccuracy) :
@@ -79,7 +79,7 @@ def EnhancedSurgerySupplies (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :
 
 theorem exists_surgery_with_decaying_accuracy_enhanced_of_supplies
     (P : OrientedThreeStage.{u}) (g : P.Metric) (h : EnhancedSurgerySupplies P g) :
-    A12EnhancedConclusion P g := by
+    enhancedSurgeryExistence P g := by
   obtain ⟨F, q, records, eps, C1, C2, κ, α, Ctime,
     ⟨hδ, hrad, hconst, hcan, hnc, hacc, hLB, hrcs⟩, hE⟩ := h
   exact ⟨q.delta, F, hδ.1, hδ.2, ⟨enhancedProfileOfSupplies F q records eps C1 C2 κ α Ctime
@@ -93,7 +93,7 @@ theorem surgerySupplies_of_enhanced {P : OrientedThreeStage.{u}} {g : P.Metric}
     hconst, hcan, hnc, hacc, hLB, hrcs⟩
 
 theorem enhancedSurgerySupplies_of_conclusion {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (h : A12EnhancedConclusion P g) : EnhancedSurgerySupplies P g := by
+    (h : enhancedSurgeryExistence P g) : EnhancedSurgerySupplies P g := by
   obtain ⟨δ, F, hanti, hdec, ⟨E⟩⟩ := h
   obtain ⟨Hp, Ctime, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ := E
   rcases Hp with ⟨q, rfl, records, _, hrad, eps, heps, hsmall, C1, C2, hC1, hC2, hcan, κ, hκ,
@@ -104,7 +104,7 @@ theorem enhancedSurgerySupplies_of_conclusion {P : OrientedThreeStage.{u}} {g : 
     h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
 
 theorem enhancedSurgerySupplies_iff {P : OrientedThreeStage.{u}} {g : P.Metric} :
-    EnhancedSurgerySupplies P g ↔ A12EnhancedConclusion P g :=
+    EnhancedSurgerySupplies P g ↔ enhancedSurgeryExistence P g :=
   ⟨exists_surgery_with_decaying_accuracy_enhanced_of_supplies P g,
     enhancedSurgerySupplies_of_conclusion⟩
 
@@ -136,11 +136,11 @@ theorem sampleEnhancedParameters_supplies :
       RadiusAntitoneSupply sampleEnhancedParameters.{u} ∧
       CollarWindowSupply.{u} sampleEnhancedParameters.{u} ∧
       ModelConstraintsSupply sampleEnhancedParameters.{u} εProf.{u} ∧
-      CanonicalConstantsSupply εKL70 1 1 ∧ ConeEpsilonSupply εKL70 := by
+      CanonicalConstantsSupply profileConeTolerance 1 1 ∧ ConeEpsilonSupply profileConeTolerance := by
   have hT := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
   refine ⟨sampleParameters_accuracyDecay, sampleParameters_radiusAntitone,
     ⟨(exists_collarLength.{u}).choose_spec.choose_spec.2, le_rfl⟩,
-    ⟨le_rfl, le_rfl, ?_⟩, ⟨εKL70_pos, εKL70_lt, le_rfl, le_rfl⟩, le_rfl⟩
+    ⟨le_rfl, le_rfl, ?_⟩, ⟨profile_cone_tolerance_pos, profile_cone_tolerance_lt_one_hundredth, le_rfl, le_rfl⟩, le_rfl⟩
   change DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1 ≤
     capWindowRadius + 1
   unfold capWindowRadius

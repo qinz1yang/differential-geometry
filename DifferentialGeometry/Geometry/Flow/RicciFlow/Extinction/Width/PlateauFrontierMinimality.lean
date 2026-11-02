@@ -145,7 +145,7 @@ theorem hasConformalMinimizingInteriorDisk_iff_minimizingConformalInteriorDisk
   ⟨hasMinimizingConformalInteriorDisk_of_hasConformalMinimizingInteriorDisk g γ,
     hasConformalMinimizingInteriorDisk_of_minimizingConformalInteriorDisk g γ⟩
 
-theorem conformal_disk_producer_of_minimizingConformalInteriorDisk
+theorem exists_conformal_harmonic_minimizing_disk_of_minimizingConformalInteriorDisk
     (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3) (γ : RegularLoop I Q)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))
     (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → Q))
@@ -156,10 +156,10 @@ theorem conformal_disk_producer_of_minimizingConformalInteriorDisk
       ∀ v : SmoothDisk (I := I) (Q := Q),
         (∀ θ, v.map (diskBoundary θ) = γ θ) →
           diskArea g u.map ≤ diskArea g v.map :=
-  conformal_disk_producer_of_hasConformalMinimizingInteriorDisk g hdim γ hγ hemb himm
+  exists_conformal_harmonic_minimizing_disk_of_hasConformalMinimizingInteriorDisk g hdim γ hγ hemb himm
     (hasConformalMinimizingInteriorDisk_of_minimizingConformalInteriorDisk g γ h)
 
-theorem conformal_disk_producer_of_smoothInteriorDisk_and_density
+theorem exists_conformal_harmonic_minimizing_disk_of_smoothInteriorDisk_and_density
     (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3) (γ : RegularLoop I Q)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))
     (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → Q))
@@ -171,7 +171,7 @@ theorem conformal_disk_producer_of_smoothInteriorDisk_and_density
       ∀ v : SmoothDisk (I := I) (Q := Q),
         (∀ θ, v.map (diskBoundary θ) = γ θ) →
           diskArea g u.map ≤ diskArea g v.map :=
-  conformal_disk_producer_of_minimizingConformalInteriorDisk g hdim γ hγ hemb himm
+  exists_conformal_harmonic_minimizing_disk_of_minimizingConformalInteriorDisk g hdim γ hγ hemb himm
     (minimizingConformalInteriorDisk_of_hasConformalMinimizingSmoothInteriorDisk
       g γ hdensity h)
 

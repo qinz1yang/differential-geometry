@@ -741,7 +741,7 @@ theorem nablaCurvSec_diag_frame_trace_eq_nablaRicci_sub
     intro i
     have hsk1 : g.inner x (nablaCurvSec cov (B i) (B i) Y W x) (U x) =
         - g.inner x (nablaCurvSec cov (B i) (B i) Y U x) (W x) := by
-      have h := nablaCurvSec_metric_skew45 (I := I) g (X := B i) (Y := B i) (Z := Y) (W := W)
+      have h := nablaCurvSec_metric_antisymm45 (I := I) g (X := B i) (Y := B i) (Z := Y) (W := W)
         (U := U) (x := x) (hBsm i) (hBsm i) hY hW hU
       linarith [h]
     have hps : g.inner x (nablaCurvSec cov (B i) (B i) Y U x) (W x) =
@@ -750,7 +750,7 @@ theorem nablaCurvSec_diag_frame_trace_eq_nablaRicci_sub
         (U := W) (hBsm i) (hBsm i) hY hU hW
     have hsk2 : g.inner x (nablaCurvSec cov (B i) U W (B i) x) (Y x) =
         - g.inner x (nablaCurvSec cov (B i) U W Y x) (B i x) := by
-      have h := nablaCurvSec_metric_skew45 (I := I) g (X := B i) (Y := U) (Z := W) (W := B i)
+      have h := nablaCurvSec_metric_antisymm45 (I := I) g (X := B i) (Y := U) (Z := W) (W := B i)
         (U := Y) (x := x) (hBsm i) hU hW (hBsm i) hY
       linarith [h]
     rw [hsk1, hps, hsk2]; ring
@@ -784,7 +784,7 @@ theorem nablaCurvSec_diag_frame_trace_eq_nablaRicci_sub
           g.inner x (nablaCurvSec cov U Y (B i) W x) (B i x) :=
         nablaCurvSec_inner_pair_symm (I := I) g (X := U) (Y := W) (Z := B i) (W := Y)
           (U := B i) hU hW (hBsm i) hY (hBsm i)
-      rw [hps, nablaCurvSec_swap23 (I := I) g (X := U) (Y := Y) (Z := B i) (W := W) (x := x)
+      rw [hps, nablaCurvSec_antisymm23 (I := I) g (X := U) (Y := Y) (Z := B i) (W := W) (x := x)
         hY (hBsm i) hW, map_neg, neg_apply]
     rw [Finset.sum_congr rfl (fun i _ => hconv i), Finset.sum_neg_distrib,
       nablaRicci_eq_frame_trace_nablaCurvSec (I := I) g hU hY hW]

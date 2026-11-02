@@ -23,24 +23,24 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 def TerminalParabolicRmBallBoundAtSameTime {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start ρ : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-    riemannianEDistOf (I := I3) ((X.term i).S.base.metric t) (X.term i).basepoint y ≤
+    riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric t) (X.term i).basepoint y ≤
       ENNReal.ofReal ρ →
-    curvDerivNormSq (I := I3) 0 ((X.term i).S.base.metric t) y ≤ C
+    curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ C
 
 theorem terminalParabolicRmBallBound_of_rmBallBoundAtSameTime
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (start ρ K : ℝ) (hρ : 0 ≤ ρ) (hK : 0 ≤ K)
     (hcarrier : ∀ i, Set.Icc start 0 ⊆ (X.interval i).carrier)
     (hregular : ∀ i, Set.Ioo start 0 ⊆ (X.interval i).regular)
-    (hric : ∀ i, ∀ s ∈ Set.Icc start 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I3 x,
+    (hric : ∀ i, ∀ s ∈ Set.Icc start 0, ∀ x : (X.term i).M, ∀ v : TangentSpace ThreeSpaceModel x,
       0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
         (X.term i).S.ricciAt s x (vec2 v v) ≤
           ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -58,19 +58,19 @@ theorem terminalParabolicRmBallBound_of_rmBallBoundAtSameTime
   have hregular' : Set.Ioo start t ⊆ (X.interval i).regular :=
     fun s hs => hregular i ⟨hs.1, lt_of_lt_of_le hs.2 ht.2⟩
   have hcomp : ∀ s ∈ Set.Icc start t,
-      RiemannianMetricComplete (I := I3) ((X.term i).S.base.metric s) :=
+      RiemannianMetricComplete (I := ThreeSpaceModel) ((X.term i).S.base.metric s) :=
     fun s hs => ⟨X.complete i s (hcarrier' hs)⟩
-  have hadd := KappaSolutions.ricciFlow_additive_distance_bound_of_ricci_upper (I := I3)
+  have hadd := KappaSolutions.ricciFlow_additive_distance_bound_of_ricci_upper (I := ThreeSpaceModel)
     (S := (X.term i).S) (X.term i).isSolution hdim (X.connected i) ht.1 hK hcarrier' hregular'
     hcomp (fun s hs => hric i s ⟨hs.1, hs.2.trans ht.2⟩) (X.term i).basepoint y
-  have hstart_le : (riemannianEDistOf (I := I3) ((X.term i).S.base.metric start)
+  have hstart_le : (riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric start)
       (X.term i).basepoint y).toReal ≤ ρ :=
-    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := I3)
+    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := ThreeSpaceModel)
       ((X.term i).S.base.metric start) (X.term i).basepoint y) hρ).mp hy
-  have ht_le : (riemannianEDistOf (I := I3) ((X.term i).S.base.metric t)
+  have ht_le : (riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric t)
       (X.term i).basepoint y).toReal ≤ ρ := by
     linarith [hadd.1]
-  exact hb i t ht y ((ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := I3)
+  exact hb i t ht y ((ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := ThreeSpaceModel)
     ((X.term i).S.base.metric t) (X.term i).basepoint y) hρ).mpr ht_le)
 
 theorem bounded_curvature_at_distance_of_rmBallBoundAtSameTime_and_ricciTensorBound
@@ -80,7 +80,7 @@ theorem bounded_curvature_at_distance_of_rmBallBoundAtSameTime_and_ricciTensorBo
         TerminalParabolicRmBallBoundAtSameTime X (-(modelDepth eps)) ρ)
     (hric : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
-        ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I3 x,
+        ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace ThreeSpaceModel x,
           0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
             (X.term i).S.ricciAt s x (vec2 v v) ≤
               ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -105,20 +105,20 @@ theorem bounded_curvature_at_distance_of_rmBallBoundAtSameTime_and_ricciTensorBo
     (hrm₁ eps hp (hle.trans (min_le_left e₁ e₂)) X ρ hρ)
 
 theorem exists_eventually_terminalParabolicRmBallBoundAtSameTime_of_ricciTensorBound
-    {kappa K : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) (hK : 0 ≤ K) :
+    {kappa K : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) (hK : 0 ≤ K) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
-            (∀ i, ∀ s ∈ Set.Icc (-(c / 2)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I3 x,
+            (∀ i, ∀ s ∈ Set.Icc (-(c / 2)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace ThreeSpaceModel x,
               0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
                 (X.term i).S.ricciAt s x (vec2 v v) ≤
                   ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
                     ((X.term i).S.base.metric s).inner x v v) →
               ∀ᶠ i in Filter.atTop, ∀ t ∈ Set.Icc (-(c / 2)) 0, ∀ y : (X.term i).M,
-                riemannianEDistOf (I := I3) ((X.term i).S.base.metric t)
+                riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric t)
                   (X.term i).basepoint y ≤ ENNReal.ofReal (c / Real.sqrt 2) →
-                curvDerivNormSq (I := I3) 0 ((X.term i).S.base.metric t) y ≤ C := by
+                curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ C := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     exists_eventually_curvDerivNormSq_le_at_boundedDistance hmod
   refine ⟨epsStar, c, C, hepsStar, hc, hC, ?_⟩
@@ -137,18 +137,18 @@ theorem exists_eventually_terminalParabolicRmBallBoundAtSameTime_of_ricciTensorB
     exact fun s hs => ⟨by linarith [hs.1, hdeep], hs.2⟩
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
   have hcomp : ∀ s ∈ Set.Icc t 0,
-      RiemannianMetricComplete (I := I3) ((X.term i).S.base.metric s) :=
+      RiemannianMetricComplete (I := ThreeSpaceModel) ((X.term i).S.base.metric s) :=
     fun s hs => ⟨X.complete i s (hcarrier ⟨by linarith [hs.1, ht.1], hs.2⟩)⟩
-  have hadd := KappaSolutions.ricciFlow_additive_distance_bound_of_ricci_upper (I := I3)
+  have hadd := KappaSolutions.ricciFlow_additive_distance_bound_of_ricci_upper (I := ThreeSpaceModel)
     (S := (X.term i).S) (X.term i).isSolution hdim (X.connected i) ht.2 hK
     (fun s hs => hcarrier ⟨by linarith [hs.1, ht.1], hs.2⟩)
     (fun s hs => hregular ⟨by linarith [hs.1, ht.1], hs.2⟩) hcomp
     (fun s hs => hric i s ⟨le_trans ht.1 hs.1, hs.2⟩) (X.term i).basepoint y
-  have ht_le : (riemannianEDistOf (I := I3) ((X.term i).S.base.metric t)
+  have ht_le : (riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric t)
       (X.term i).basepoint y).toReal ≤ c / Real.sqrt 2 :=
-    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := I3)
+    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := ThreeSpaceModel)
       ((X.term i).S.base.metric t) (X.term i).basepoint y) (by positivity)).mp hy
-  have hzero_le : (riemannianEDistOf (I := I3) ((X.term i).S.base.metric 0)
+  have hzero_le : (riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
       (X.term i).basepoint y).toReal ≤ c / Real.sqrt 2 := by
     linarith [hadd.1]
   exact hi t ht y (by simpa only [metricDistance] using hzero_le)

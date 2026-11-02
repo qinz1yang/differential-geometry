@@ -25,7 +25,7 @@ def Tensor02RealizesRawAt
     (T : Tensor02At (I := I) (M := M) x) : Prop :=
   ∀ v w : TangentSpace I x, T (vec2 (I := I) v w) = A x v w
 
-def rawRightLM
+def rawRightLinearMap
     (A : RawTwoTensorField (I := I) (M := M)) {x : M}
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x)
     (v : TangentSpace I x) :
@@ -43,7 +43,7 @@ def rawRightCLM
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x)
     (v : TangentSpace I x) :
     TangentSpace I x →L[Real] Real :=
-  ⟨rawRightLM (I := I) (M := M) A hA v,
+  ⟨rawRightLinearMap (I := I) (M := M) A hA v,
     LinearMap.continuous_of_finiteDimensional _⟩
 
 def rawRightTensor1
@@ -61,10 +61,10 @@ theorem rawRightTensor1_apply
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x)
     (v : TangentSpace I x) (m : Fin 1 -> TangentSpace I x) :
     rawRightTensor1 (I := I) (M := M) A hA v m = A x v (m 0) := by
-  simp [rawRightTensor1, rawRightCLM, rawRightLM,
+  simp [rawRightTensor1, rawRightCLM, rawRightLinearMap,
     continuousMultilinearCurryFin1_symm_apply]
 
-def rawCurriedLM
+def rawCurriedLinearMap
     (A : RawTwoTensorField (I := I) (M := M)) {x : M}
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x) :
     TangentSpace I x →ₗ[Real]
@@ -86,7 +86,7 @@ def rawCurriedCLM
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x) :
     TangentSpace I x →L[Real]
       ContinuousMultilinearMap Real (fun _ : Fin 1 => TangentSpace I x) Real :=
-  ⟨rawCurriedLM (I := I) (M := M) A hA,
+  ⟨rawCurriedLinearMap (I := I) (M := M) A hA,
     LinearMap.continuous_of_finiteDimensional _⟩
 
 def tensor02OfRawAt

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SScalarLiftCovariantDerivativeAgreement
 import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
 

@@ -38,7 +38,7 @@ theorem SlimCentreOn.Icc_subset_image_coord {β₁ Δ σs : ℝ} {K : ℕ} {j : 
     rw [mem_ball]
     linarith
   intro t ht
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

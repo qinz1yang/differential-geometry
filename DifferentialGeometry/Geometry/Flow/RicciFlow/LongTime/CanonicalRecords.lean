@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hCE_of_radial {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem window_ne_of_regularCrossing_of_radial_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (params : CutoffParameters)
     (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
@@ -55,7 +55,7 @@ theorem exists_records_with_core_exclusion
           ‖z.val‖ ≤ StandardCap.transitionEnd → ((records n e).static b).window z ≠ pp := by
   obtain ⟨params, records, -, -, -, -, hcan, hlink, hrad, -, -, -⟩ :=
     exists_records_of_prepared_chain_with_radialCoordinates S F hTower q hdiag
-  exact ⟨params, records, hcan, hlink, hrad, hCE_of_radial F params records hrad⟩
+  exact ⟨params, records, hcan, hlink, hrad, window_ne_of_regularCrossing_of_radial_records F params records hrad⟩
 
 end DifferentialGeometry.RicciFlow.LongTime
 

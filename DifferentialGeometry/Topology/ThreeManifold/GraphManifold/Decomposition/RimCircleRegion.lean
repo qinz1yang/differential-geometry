@@ -79,8 +79,8 @@ end OpenBase
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem ProducerSafeNeighbourhoods.cornerBase_disjoint {Rw : Rows W E}
-    (safe : ProducerSafeNeighbourhoods Rw) {e e' : Rw.edge.EdgeEnd} (h : e ≠ e') :
+theorem SafeNeighbourhoods.cornerBase_disjoint {Rw : Rows W E}
+    (safe : SafeNeighbourhoods Rw) {e e' : Rw.edge.EdgeEnd} (h : e ≠ e') :
     Disjoint (safe.cornerBase e : Set Rw.circle.Base) (safe.cornerBase e') := by
   refine Set.disjoint_left.2 fun c hc hc' => ?_
   obtain ⟨x, rfl⟩ := Rw.circle.proj_surjective c
@@ -88,7 +88,7 @@ theorem ProducerSafeNeighbourhoods.cornerBase_disjoint {Rw : Rows W E}
     (subset_closure ⟨x, hc', rfl⟩)
 
 theorem PreparedGraphManifoldRows.exists_circleRegion_of_cornerCharts (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (lam : Pr.rows.edge.EdgeEnd → ℝ)
+    (safe : SafeNeighbourhoods Pr.rows) (lam : Pr.rows.edge.EdgeEnd → ℝ)
     (κ : Pr.rows.edge.EdgeEnd → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.rows.circle.Base ∞)
     (hlam : ∀ e, 0 < lam e) (hsrc : ∀ e, (κ e).source = rimBox 3)
     (hcenter : ∀ e, κ e (0, 0) = Pr.rows.junctions.rimBase e.1)

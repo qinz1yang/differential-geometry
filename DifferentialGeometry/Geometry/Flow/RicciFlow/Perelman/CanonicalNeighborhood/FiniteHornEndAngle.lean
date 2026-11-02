@@ -54,8 +54,8 @@ theorem radialComparisonAngle_eq_zero_of_dist_eq_abs {E : UniformSpace.Completio
 def endRayAngle (E : UniformSpace.Completion W) (d : ℝ) (a b : EndRay E) : ℝ :=
   limitingRadialAngle (endRayLength E d) (endRayFamily E) a b
 
-variable [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
-variable {g : SmoothRiemannianMetric I3 W}
+variable [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+variable {g : SmoothRiemannianMetric ThreeSpaceModel W}
 
 theorem endRayAngle_mem_Icc (H : FiniteHorn g) {d : ℝ} (hd : 0 < d)
     (a b : EndRay H.endpoint) : endRayAngle H.endpoint d a b ∈ Icc 0 Real.pi :=

@@ -1332,14 +1332,14 @@ private lemma qCommContractionWeights_unitModel_eq_kernel (P : SmoothCcTensor g�
     (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sigmaQ2 P) x]
   rw [sub_apply]
   rw [hM1, hM2]
-  rw [connectionDifferenceAACommKernelBilin_apply (I := I) g₀ g₁ x p q v0 v1]
+  rw [connectionDifferenceIteratedCommutatorKernel_apply (I := I) g₀ g₁ x p q v0 v1]
   rw [hT1, hT2]
 
 omit [SigmaCompactSpace M] in
 private lemma ricciOrderZeroAACommCoeffField_eq_decomposition (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w) :
-    ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁ =
+    ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁ =
       ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
         (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
@@ -1360,9 +1360,9 @@ private lemma ricciOrderZeroAACommCoeffField_eq_decomposition (P : SmoothCcTenso
     (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sigmaQ1 P -
       koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sigmaQ2 P) x D v]
   rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁).toSection x) D) =
-      connectionDifferenceAACommBiContrFib (I := I) g₀ g₁ x D from rfl]
-  rw [connectionDifferenceAACommBiContrFib_toModel (I := I) g₀ g₁ x D v]
+      (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁).toSection x) D) =
+      connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ g₁ x D from rfl]
+  rw [connectionDifferenceIteratedCommutatorBicontraction_toModel (I := I) g₀ g₁ x D v]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun b _ => ?_
   refine Finset.sum_congr rfl fun a _ => ?_
@@ -1376,7 +1376,7 @@ private lemma ricciOrderZeroAACommCoeffField_eq_decomposition (P : SmoothCcTenso
   with_unfolding_all
     exact hmul.symm
 
-lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffField_window
+lemma exists_ricciOrderZeroCommutatorCoefficientField_fiberNormSq_jet_le_gridWindow
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1388,7 +1388,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffFiel
         (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
             ((iteratedCovGrad (I := I) g₀ 2 2 i
-              (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)).toSection x) ≤
+              (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)).toSection x) ≤
           C i * Combinatorics.boundedFactorGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3) := by
@@ -1600,7 +1600,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
+theorem ricciOrderZeroCommutatorCoefficientField_inputSlotSymm_fiberNormSq_jet_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1613,13 +1613,13 @@ theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
             ((iteratedCovGrad (I := I) g₀ 2 2 i
               (ccInputSlotSymm (I := I) (M := M) g₀
-                (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁))).toSection x) ≤
+                (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁))).toSection x) ≤
           C i * Combinatorics.boundedFactorGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3) := by
   classical
   obtain ⟨Cq, hCq_nn, hCq⟩ :=
-    exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffField_window (I := I)
+    exists_ricciOrderZeroCommutatorCoefficientField_fiberNormSq_jet_le_gridWindow (I := I)
       (M := M) g₀ hδ₀
   have hSW_ex : ∀ q : ℕ, ∃ c : ℝ, 0 ≤ c ∧ ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + q) x
@@ -1647,7 +1647,7 @@ theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
     have hQ : ∀ n : ℕ, n ≤ i →
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + n) x
           ((iteratedCovGrad (I := I) g₀ 2 2 n
-            (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)).toSection x) ≤
+            (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)).toSection x) ≤
         Cq n * W := by
       intro n hn
       refine le_trans (hCq g₁ P htie hδ_le hδ0 hbound n x) ?_
@@ -1655,21 +1655,21 @@ theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
       rw [hW_def]
       exact Combinatorics.boundedFactorGridWindow_mono b hb_nn (by omega) (by omega)
     have hsubject : ccInputSlotSymm (I := I) (M := M) g₀
-        (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁) =
-        (1 / 2 : ℝ) • (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁
+        (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁) =
+        (1 / 2 : ℝ) • (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁
           + ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-            (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+            (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
             (ccInputSlotSwapField (I := I) (M := M) g₀)) := rfl
     rw [hsubject]
     have hsm : (iteratedCovGrad (I := I) g₀ 2 2 i
-        ((1 / 2 : ℝ) • (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁
+        ((1 / 2 : ℝ) • (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁
           + ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-            (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+            (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
             (ccInputSlotSwapField (I := I) (M := M) g₀)))).toSection x =
         (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 2 2 i
-          (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁
+          (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁
             + ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-              (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+              (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
               (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x) := by
       rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 i (1 / 2 : ℝ) _,
         SmoothCcTensor.toSection_smul]
@@ -1677,15 +1677,15 @@ theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
     rw [hsm, riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
       show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
     have hsplit : (iteratedCovGrad (I := I) g₀ 2 2 i
-        (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁
+        (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁
           + ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-            (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+            (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
             (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x =
         (iteratedCovGrad (I := I) g₀ 2 2 i
-          (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)).toSection x
+          (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)).toSection x
         + (iteratedCovGrad (I := I) g₀ 2 2 i
             (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-              (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+              (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
               (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x := by
       rw [iteratedCovGrad_add (I := I) g₀ 2 2 i _ _, SmoothCcTensor.toSection_add]
       rfl
@@ -1695,20 +1695,20 @@ theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
       (by norm_num : (0 : ℝ) ≤ 1 / 4)) ?_
     have hQi : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
         ((iteratedCovGrad (I := I) g₀ 2 2 i
-          (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)).toSection x) ≤
+          (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)).toSection x) ≤
         Cq i * W :=
       hQ i (le_refl i)
     have hApp : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
         ((iteratedCovGrad (I := I) g₀ 2 2 i
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-            (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+            (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
             (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x) ≤
         diagonalGridGrowthFactor (E := E) i * ((∑ i' ∈ Finset.range (i + 1), Cq i') *
           ((∑ l ∈ Finset.range (i + 1), SW l) * W)) := by
       refine le_trans
         (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ i 2 2 2
-        (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+        (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
         (ccInputSlotSwapField (I := I) (M := M) g₀) x) ?_
       refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) i)
       rw [Finset.sum_mul]
@@ -1732,7 +1732,7 @@ theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
           riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (2 + l) x _
       calc riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i') x
               ((iteratedCovGrad (I := I) g₀ 2 2 i'
-                (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)).toSection x) *
+                (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)).toSection x) *
             ∑ l ∈ Finset.range (i + 1 - i'),
               riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + l) x
                 ((iteratedCovGrad (I := I) g₀ 2 2 l
@@ -1742,11 +1742,11 @@ theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
         _ = Cq i' * ((∑ l ∈ Finset.range (i + 1), SW l) * W) := by ring
     calc (1 / 4 : ℝ) * (2 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
             ((iteratedCovGrad (I := I) g₀ 2 2 i
-              (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)).toSection x)
+              (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)).toSection x)
           + 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
             ((iteratedCovGrad (I := I) g₀ 2 2 i
               (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-                (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+                (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
                 (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x))
         ≤ (1 / 4 : ℝ) * (2 * (Cq i * W)
             + 2 * (diagonalGridGrowthFactor (E := E) i * ((∑ i' ∈ Finset.range (i + 1), Cq i') *

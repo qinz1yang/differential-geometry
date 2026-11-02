@@ -83,17 +83,17 @@ theorem augIntProj_stageOne (x : W.pieceInterior ⊤) :
   · rfl
 
 theorem edgeMarker_stageProj_one (j : S.EdgeIdx)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.edgeMarker j ((actualSlots S).stageProj 1 y) = S.edgeMarker j y := by
-  have hmem : (Sum.inl (.inr (.inr (.inl j))) : S.IntTag ⊕ Fin S.packet.cusp.count) ∈
+  have hmem : (Sum.inl (.inr (.inr (.inl j))) : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∈
       (actualSlots S).stageTagsAug 1 :=
     Finset.inl_mem_disjSum.mpr (S.edgeTag_mem_stageTags_one j)
   exact blockMarkerCLM_blockRestrict _ hmem y
 
 theorem edgeVector_stageProj_one (j : S.EdgeIdx)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.edgeVector j ((actualSlots S).stageProj 1 y) = S.edgeVector j y := by
-  have hmem : (Sum.inl (.inr (.inr (.inl j))) : S.IntTag ⊕ Fin S.packet.cusp.count) ∈
+  have hmem : (Sum.inl (.inr (.inr (.inl j))) : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∈
       (actualSlots S).stageTagsAug 1 :=
     Finset.inl_mem_disjSum.mpr (S.edgeTag_mem_stageTags_one j)
   simp only [BoundarySupplyCore.edgeVector, blockVectorCLM_apply,
@@ -162,8 +162,8 @@ theorem edge_dist_le_of_cutoff_ne_zero (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj := (Set.Finite.mem_toFinset _).mp j.2
-  have h := (LocalPacketsOnB.tsupport_edgeB_cutoff_subset
-    S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB hΛ hΔ hμ hτ hΔΛ hj).1
+  have h := (LocalChartFamilyWithEdgeFamilyOn.tsupport_edgeB_cutoff_subset
+    S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn hΛ hΔ hμ hτ hΔΛ hj).1
     (subset_tsupport _ hq)
   exact mem_closedBall.mp h
 
@@ -181,7 +181,7 @@ theorem edge_dist_lt_of_cutoff_ne_zero (hΔ : 0 < Δ) (j : S.EdgeIdx)
   linarith
 
 theorem exists_core_of_mem_stageCloud_one {x : BoundaryAmbient S.IntTag
-    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlots S).stageCloud 1) :
+    (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ (actualSlots S).stageCloud 1) :
     ∃ (j : S.EdgeIdx) (p : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist p j.1 < 100 * Δ * S.rho j.1) ∧
       |S.edgeEta j.1 p| ≤ 7 * Δ ∧ S.edgeHeightRaw p ≤ 7 * Δ ∧
@@ -195,7 +195,7 @@ theorem exists_core_of_mem_stageCloud_one {x : BoundaryAmbient S.IntTag
   · exact ⟨j, p, hpm.1, hpm.2.1, hpm.2.2, rfl⟩
 
 theorem exists_core_of_mem_stageCloudEnlarged_one {x : BoundaryAmbient S.IntTag
-    (Fin S.packet.cusp.count)} (hx : x ∈ (actualSlots S).stageCloudEnlarged 1) :
+    (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ (actualSlots S).stageCloudEnlarged 1) :
     ∃ (j : S.EdgeIdx) (p : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist p j.1 < 100 * Δ * S.rho j.1) ∧
       |S.edgeEta j.1 p| ≤ 8 * Δ ∧ S.edgeHeightRaw p ≤ 8 * Δ ∧
@@ -223,7 +223,7 @@ theorem stageProj_mem_stageCloud_one (j : S.EdgeIdx) {p : W.pieceInterior ⊤}
   ⟨p, mem_iUnion₂.mpr ⟨.inr (.inr j), rfl, hd, hη, ht⟩, rfl⟩
 
 theorem edge_full_marker (hΔ : 0 < Δ)
-    {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hx : x ∈ (actualSlots S).stageCloudEnlarged 1) :
     ∃ j : S.EdgeIdx, S.edgeMarker j x = S.rho j.1 := by
   obtain ⟨j, p, hd, hη, ht, rfl⟩ := S.exists_core_of_mem_stageCloudEnlarged_one hx

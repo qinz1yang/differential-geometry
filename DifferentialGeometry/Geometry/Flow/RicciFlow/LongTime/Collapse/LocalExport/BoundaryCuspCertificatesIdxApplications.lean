@@ -28,7 +28,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem exists_boundary_export_packet_of_no_threshold_successor
+theorem exists_cusp_adapted_boundary_collar_of_no_uniform_threshold_successor
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -163,7 +163,7 @@ theorem exists_boundary_export_packet_of_no_threshold_successor
               (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
             letI := inducedMetricSpace ĝ
             ∃ _ : CompleteSpace ((W n).pieceInterior ⊤),
-            ∃ F : LocalPacketsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+            ∃ F : LocalChartFamilyWithZeroModelsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
@@ -197,7 +197,7 @@ theorem exists_boundary_export_packet_of_no_threshold_successor
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollar.block i))))) := by
   refine Exists.imp (fun δS => And.imp_right (fun hR => ?_))
-    (boundary_collapse_packet_cusp hσs hσs1 K hK A hA)
+    (eventually_exists_cusp_adapted_boundary_collar hσs hσs1 K hK A hA)
   refine Exists.imp (fun a₂ => And.imp_right (fun hR γ hγ hγ1 => ?_)) hR
   refine Exists.imp (fun β₀ => And.imp_right (And.imp_right
     (fun hR βc γc hβc hβγ hγc hγc1 => ?_))) (hR γ hγ hγ1)

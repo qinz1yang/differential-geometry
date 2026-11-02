@@ -1280,7 +1280,7 @@ theorem deTurckLieFirstOrder_h2_tame_bound
           (traceHessianCoeff (I := I) (M := M) g₀ g₁) := by
         apply Finset.sum_congr rfl
         intro i hi
-        exact lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq
+        exact lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq
           (I := I) (M := M) g₀ g₁ σ i
       _ ≤ (Bt R) ^ 2 := hTraceH
   let Qc : ℝ := Bc0 R + Bc1 R * A
@@ -1599,7 +1599,7 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
           (traceHessianCoeff (I := I) (M := M) g₀ g₁) := by
         apply Finset.sum_congr rfl
         intro i hi
-        exact lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq
+        exact lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq
           (I := I) (M := M) g₀ g₁ σ i
       _ ≤ (Bt R) ^ 2 := hTraceH
   let Qc : ℝ := Bc0 R + Bc1 R * A

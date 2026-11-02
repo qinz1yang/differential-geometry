@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 private theorem zspRatio_value_ZSP35 (A B C D : ℝ) (hC : C ≠ 0) (hD : D ≠ 0) :
     A + 1 * (C⁻¹ * (B - 2 / 5 * D) + 2 / 5 - A) - 2 / 5 = C⁻¹ * D * (B / D - 2 / 5) := by
@@ -41,16 +41,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def zspDefiner (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) : X → ℝ :=
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : X → ℝ :=
   fun z => zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
     zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-      (zspQCLM L Z k (f z) + 2 / 5 -
+      (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
 
 theorem zspDefiner_sub_eq
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {z : X}
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {z : X}
     (h1 : 39 / 100 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
     (h2 : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 41 / 100)
     (hv : (f z (.inr (.inr (.inr (.inl k))))).snd ≠ 0) :
@@ -61,7 +61,7 @@ theorem zspDefiner_sub_eq
           (f z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   rw [zspDefiner, zspPsi_eq_self (by linarith only [h1]) (by linarith only [h2]),
-    zspChi_eq_one (by linarith only [h1]) (by linarith only [h2]), zspQCLM_apply]
+    zspChi_eq_one (by linarith only [h1]) (by linarith only [h2]), zeroBlockRadialFunctional_apply]
   exact zspRatio_value_ZSP35 _ _ _ _ (ne_of_gt hR) hv
 
 end Kernel
@@ -143,9 +143,9 @@ private theorem zspRatio_of_definer_ZSP35 (H η v r : X → ℝ) (R : ℝ) (D B 
     ext z
     exact hGeq z
 
-theorem Gaf02ChainE.global_ratio
+theorem StageChainWithPlanes.global_ratio
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
+      V vs ζ Λz} (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (k : P.zero.finite_centres.toFinset) :
     ∃ (F : X → ℝ) (N : Set X), IsOpen N ∧
       zspFace P.toLocalChartFamily P.zero k Ĉ.E ⊆ N ∧
@@ -168,7 +168,7 @@ theorem Gaf02ChainE.global_ratio
   let w := fun y => Ĉ.E y (.inr (.inr (.inr (.inl k))))
   let v : X → ℝ := fun y => (w y).snd
   have hv : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ v :=
-    (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inr (.inl k))))).contDiff.comp_contMDiff hf
   refine zspRatio_of_definer_ZSP35
     (zspDefiner P.toLocalChartFamily P.zero k Ĉ.E)
@@ -191,9 +191,9 @@ section Final
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
 theorem global_ratio
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
+    (Ĉ : StageChainWithPlanes P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) :
     ∃ (F : X → ℝ) (N : Set X), IsOpen N ∧
       frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) ⊆ N ∧

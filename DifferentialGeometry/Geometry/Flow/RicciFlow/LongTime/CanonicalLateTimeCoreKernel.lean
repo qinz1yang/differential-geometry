@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledNeckRadiusBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescalingTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BodyProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyExclusion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreNormalizedPrefix
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
@@ -532,9 +532,9 @@ theorem canonical_late_time_core_of_kernel :
       (fun n => (Ho n).toHistory.hpin_rescale (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
     have hcTn : ∀ n, c n * ((Tn n : Icc (0 : ℝ) (Kh n).horizon) : ℝ) = (Tno n : ℝ) :=
       fun n => (Ho n).mul_rescaleTime (hc n) (Tno n)
-    have hRQ := hRQ_of_hQsrho q c hc (fun n => (Tn n : ℝ)) (fun n => (Tno n : ℝ)) R Qs
+    have hRQ := le_mul_of_rescaled_neckRadius_bounds q c hc (fun n => (Tn n : ℝ)) (fun n => (Tno n : ℝ)) R Qs
       hcTn hQρ hQsρ
-    refine notKBodyT_producer_noJ10_exp.{u} epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB0
+    refine false_of_noSpatialCanonicalTimeControl_at_eventInterior.{u} epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB0
       hC1 hC2 hCt hPhi (K := K) (Q := fun n => c n * Qs n)
       (tK := fun n => (Tno n : ℝ) / c n)
       (T₀ := fun n => max 1 (T₀g n / c n)) (p := fun n => (p n).rescale (c n) (hc n))

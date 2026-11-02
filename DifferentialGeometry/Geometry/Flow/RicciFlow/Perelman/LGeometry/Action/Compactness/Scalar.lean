@@ -27,7 +27,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_cont
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (hS : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) (alpha : Real → M)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier)
     (halpha : ContinuousOn alpha (Set.uIcc a b)) :
@@ -52,7 +52,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_int
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (hS : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) (alpha : Real → M)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier)
     (halpha : ContinuousOn alpha (Set.uIcc a b)) :
@@ -65,7 +65,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_lower_compact
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (hS : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier)
     (K : Set M) (hK : IsCompact K) :
@@ -98,7 +98,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_tendsto_compact
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (hS : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.carrier)
     (K : Set M) (hK : IsCompact K)
@@ -177,7 +177,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in
 theorem lScalar_tendsto
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (hS : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : Real) (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.carrier)
     (alpha : Nat → Real → M) (alphaLim : Real → M)

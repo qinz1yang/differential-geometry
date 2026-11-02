@@ -60,7 +60,7 @@ theorem fHLeibnizResidualCLM_smoothToH1Compl
   rw [H1ComplToLp_smoothToH1Compl]
   rw [gradInnerCLM_smoothToH1Compl]
 
-noncomputable def phiMulUH
+noncomputable def chartAtlasPOUMulH1Compl
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
     H1Compl (I := I) (M := M) g :=
@@ -84,9 +84,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma phiMulUH_eq_smoothMulH1Compl
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
-    phiMulUH (I := I) (M := M) g α hu_h =
+    chartAtlasPOUMulH1Compl (I := I) (M := M) g α hu_h =
       smoothMulH1Compl (I := I) (M := M) g (chartAtlasPOU I M α) u_h := by
-  unfold phiMulUH
+  unfold chartAtlasPOUMulH1Compl
   rw [leibnizCompensatedSource_eq_smoothFactor (I := I) (M := M) g α hu_h]
   exact (smoothMulH1Compl_eq_resolvent_leibnizCompensatedSourceOfSmoothFactor
     (I := I) (M := M) g (chartAtlasPOU I M α) hu_h).symm
@@ -95,7 +95,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem phiMulU_h_mem_laplacianDomain
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
-    phiMulUH (I := I) (M := M) g α hu_h ∈
+    chartAtlasPOUMulH1Compl (I := I) (M := M) g α hu_h ∈
       laplacianDomain (I := I) (M := M) g := by
   rw [phiMulUH_eq_smoothMulH1Compl (I := I) (M := M) g α hu_h]
   exact smoothMulH1Compl_mem_laplacianDomain
@@ -106,10 +106,10 @@ theorem laplacianDomain_preimage_phiMulU_h
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
     laplacianDomain.preimage (I := I) (M := M) g
-        ⟨phiMulUH (I := I) (M := M) g α hu_h,
+        ⟨chartAtlasPOUMulH1Compl (I := I) (M := M) g α hu_h,
           phiMulU_h_mem_laplacianDomain (I := I) (M := M) g α hu_h⟩ =
       leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h := by
-  have h_sub : (⟨phiMulUH (I := I) (M := M) g α hu_h,
+  have h_sub : (⟨chartAtlasPOUMulH1Compl (I := I) (M := M) g α hu_h,
         phiMulU_h_mem_laplacianDomain (I := I) (M := M) g α hu_h⟩ :
       laplacianDomain (I := I) (M := M) g) =
       ⟨smoothMulH1Compl (I := I) (M := M) g (chartAtlasPOU I M α) u_h,
@@ -125,11 +125,11 @@ theorem laplacianDomain_preimage_phiMulU_h
 omit [NeZero (Module.finrank ℝ E)] in
 theorem phiMulU_h_smoothToH1Compl
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
-    phiMulUH (I := I) (M := M) g α
+    chartAtlasPOUMulH1Compl (I := I) (M := M) g α
         (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
       smoothToH1Compl (I := I) (M := M) g
         (pouScalar (I := I) (M := M) α v) := by
-  unfold phiMulUH
+  unfold chartAtlasPOUMulH1Compl
   have h_lp_eq :
       leibnizCompensatedSource (I := I) (M := M) g α
           (smoothToH1Compl (I := I) (M := M) g v)

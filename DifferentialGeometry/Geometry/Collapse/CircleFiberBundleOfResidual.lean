@@ -41,7 +41,7 @@ universe uE uH u w
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem exists_circle_packet_of_residual {γ : ℝ} (hγ : 0 < γ) (hγone : γ < 1 / 10) :
+theorem exists_circleFiberBundle_of_residual {γ : ℝ} (hγ : 0 < γ) (hγone : γ < 1 / 10) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ 1 / 1000 ∧
       ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]
         [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -100,7 +100,7 @@ theorem exists_circle_packet_of_residual {γ : ℝ} (hγ : 0 < γ) (hγone : γ 
   have hclose' : ∀ x ∈ ball q 200, ‖η x - (F.toFun x).fst‖ < 1 / 10 :=
     fun x hx => (hclose x hx).trans hγone
   obtain ⟨h102, h2, hbundle, hcutoff⟩ :=
-    circle_packet_of_rank_two_coordinates g hEnorm F hβsmall hres hη hrank hlip hq hclose'
+    fiberBundle_of_rank_two_coordinates g hEnorm F hβsmall hres hη hrank hlip hq hclose'
   exact ⟨η, hη, hrank, hq, hlip, hclose, h102, h2, hbundle,
     fun hdim3 z =>
       circleFiber_local_model_circle g hEnorm hdim3 hη hrank hlip hq h102 h2 z,

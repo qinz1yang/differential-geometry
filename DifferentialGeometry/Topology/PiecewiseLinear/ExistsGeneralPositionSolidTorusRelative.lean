@@ -336,7 +336,7 @@ end Torus
 theorem exists_generalPosition_solidTorus_relative {A U S₀ : Set (EuclideanSpace ℝ (Fin 3))}
     {m : ℕ} (hA : IsCompact A) (hU : IsOpen U) (h₀ : Fits A U S₀)
     (F : Fin m → Set (EuclideanSpace ℝ (Fin 3))) (hF : ∀ i, IsCombinatorialSolidTorus (F i)) :
-    ∃ S, Fits A U S ∧ ∀ i, PairGP S (F i) := by
+    ∃ S, Fits A U S ∧ ∀ i, FrontiersInPLGeneralPosition S (F i) := by
   obtain ⟨hS₀, hAS₀, hS₀U⟩ := h₀
   obtain ⟨K, hKfin, hKspace⟩ := hS₀.isPLTorus_frontier.1.exists_simplicialComplex
   let _ : Finite K.faces := hKfin.to_subtype

@@ -325,7 +325,7 @@ private theorem lieCorrectionZeroVBFib_apply_jointContMDiffOn
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun pp : M × ℝ => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) pp.1
-        (lieCorrectionZeroVBFib (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) pp.1 (Y pp.1)))
+        (lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) pp.1 (Y pp.1)))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   classical
   have hY : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
@@ -373,7 +373,7 @@ private theorem lieCorrectionZeroVBFib_apply_jointContMDiffOn
   refine hs.congr (fun pp _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
     (E := fun z : M => Tensor0SSpace 2 I z) pp.1 t) ?_
-  rw [lieCorrectionZeroVBFib]
+  rw [lieCorrectionZeroVectorBundleTraceFib]
   rfl
 
 omit [SigmaCompactSpace M] in

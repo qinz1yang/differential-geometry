@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Analysis.Calculus.Variation.ParametrizedFTC
+import DifferentialGeometry.Analysis.Calculus.Variation.ParametrizedFundamentalTheoremOfCalculus
 
 set_option autoImplicit false
 

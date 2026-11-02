@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.GluingHNN
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoComponentVanKampen
 
 set_option autoImplicit false
 

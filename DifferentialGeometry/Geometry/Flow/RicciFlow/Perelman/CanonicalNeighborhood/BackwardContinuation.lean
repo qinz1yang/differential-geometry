@@ -15,12 +15,12 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 private theorem comparison_jets_eq_on_overlap
-    {h₁ h₂ : ℝ → SmoothRiemannianMetric I3 N}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : N → M} {K : Set N}
+    {h₁ h₂ : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {K : Set N}
     {l a s b : ℝ} (hla : l ≤ a) (hsb : s ≤ b)
     {order : ℕ} {eps : ℝ}
     (C₁ : MetricComparisonOn h₁ g F K (Icc l s) order eps)
@@ -32,8 +32,8 @@ private theorem comparison_jets_eq_on_overlap
     hla hsb C₁ C₂ heq
 
 private theorem nonempty_metricComparisonOn_glue
-    {h₁ h₂ : ℝ → SmoothRiemannianMetric I3 N}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : N → M} {K : Set N}
+    {h₁ h₂ : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {K : Set N}
     {l a c s b : ℝ} (hla : l ≤ a) (hac : a < c) (hcs : c < s) (hsb : s ≤ b)
     {order : ℕ} {eps : ℝ}
     (C₁ : MetricComparisonOn h₁ g F K (Icc l s) order eps)
@@ -45,8 +45,8 @@ private theorem nonempty_metricComparisonOn_glue
     hla hac hcs hsb C₁ C₂ heq
 
 private theorem nonempty_metricComparisonOn_congr_reference
-    {h h' : ℝ → SmoothRiemannianMetric I3 N}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : N → M}
+    {h h' : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M}
     {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps)
     (heq : Set.EqOn h' h times) :
@@ -68,7 +68,7 @@ private theorem backwardExtension_of_overlapping_flow
     {l a s : ℝ} (hla : l < a) (has : a < s) (hs : s < 0)
     (B : BackwardExtension L (RealTimeInterval.closed a 0 (has.trans hs).le))
     (rho : ℕ → ℕ) (hrho : StrictMono rho)
-    (T : SolutionOn (I := I3) (M := L.space.M)
+    (T : SolutionOn (I := ThreeSpaceModel) (M := L.space.M)
       (RealTimeInterval.closed l s (hla.trans has).le))
     (hT : IsSolutionOn T)
     (hTnonneg : ∀ t ∈ Icc l s, SecLower (T.base.metric t) 0 univ)
@@ -86,7 +86,7 @@ private theorem backwardExtension_of_overlapping_flow
   let c := (a + s) / 2
   have hac : a < c := by dsimp [c]; linarith
   have hcs : c < s := by dsimp [c]; linarith
-  let g : ℝ → SmoothRiemannianMetric I3 L.space.M :=
+  let g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M :=
     fun t => if t ≤ c then T.base.metric t else B.solution.base.metric t
   have hgT : EqOn g T.base.metric (Icc l s) := by
     intro t ht
@@ -101,7 +101,7 @@ private theorem backwardExtension_of_overlapping_flow
     · exact heq ⟨ht.1, htc.trans hcs.le⟩
     · rfl
   let D := RealTimeInterval.closed l 0 (hla.trans (has.trans hs)).le
-  let V : SolutionOn (I := I3) (M := L.space.M) D := { base.metric := g }
+  let V : SolutionOn (I := ThreeSpaceModel) (M := L.space.M) D := { base.metric := g }
   have hVT : IsSolutionOn (V.timeRestrict
       (RealTimeInterval.closed l s (hla.trans has).le)) := by
     exact hT.congr_metric (fun t ht => (hgT ht).symm)
@@ -210,7 +210,7 @@ private theorem backwardExtension_of_overlapping_flow
 
 theorem exists_backwardExtension_before_left_endpoint_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
@@ -252,7 +252,7 @@ theorem exists_backwardExtension_before_left_endpoint_of_model_curvature_bound
 
 theorem exists_backwardExtension_before_limit_of_scalar_le
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A : ℝ, ∃ width : ℝ, 0 < width ∧
@@ -294,7 +294,7 @@ theorem exists_backwardExtension_before_limit_of_scalar_le
 
 theorem exists_backwardExtension_before_left_endpoint_of_uniform_scalar_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -343,7 +343,7 @@ theorem exists_backwardExtension_before_left_endpoint_of_uniform_scalar_bound
 
 theorem exists_backwardExtension_before_time_of_uniform_scalar_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -434,7 +434,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem exists_cofinal_backwardExtensions_of_scalar_bounds
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

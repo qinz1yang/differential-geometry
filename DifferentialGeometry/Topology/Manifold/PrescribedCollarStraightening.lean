@@ -6,7 +6,7 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Topology.Diffeomorph.Flow
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.CollarStraighteningProducer
+import DifferentialGeometry.Topology.Manifold.PrescribedSupportCollarStraightening
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
 set_option autoImplicit false

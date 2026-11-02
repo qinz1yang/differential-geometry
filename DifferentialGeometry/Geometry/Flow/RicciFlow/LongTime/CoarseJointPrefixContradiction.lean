@@ -24,7 +24,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_CXOU2_pos p6CoarseC p6CoarseC_eq)
+open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos p6CoarseC p6CoarseC_eq)
 
 namespace ObservedHistory
 
@@ -356,14 +356,14 @@ theorem false_of_jointPrefix_cond_coarse :
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  refine ⟨epsW_CXOU2_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
+  refine ⟨LongTime.epsW_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨hC, hdec⟩ := Classical.choose_spec
     ((Classical.choose_spec ancientWitness_decoupled.{u}).2 ε hε hsmall)
   rw [LongTime.p6CoarseC_eq.{u} ⟨hε, hsmall⟩]
   exact ⟨hC, false_of_jointPrefix_cond_exp.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX hεN
     hεcone _ hC
     (hcloseF_plus_kappaOnly_cond_exp.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX hεN hεcone _ hC
-      (false_of_selection_finalSlab_lateHI_prefix_cond_exp.{u} LongTime.epsW.{u} ε hε hsmall
+      (false_of_finalSlab_lateHamiltonIvey_prefix_selection.{u} LongTime.epsW.{u} ε hε hsmall
         hεW hεX hεN _ hC (hdec ε hε hεW)))⟩
 
 theorem false_of_jointPrefix_condW_coarse :
@@ -680,14 +680,14 @@ theorem false_of_jointPrefix_condW_coarse :
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  refine ⟨epsW_CXOU2_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
+  refine ⟨LongTime.epsW_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨hC, hdec⟩ := Classical.choose_spec
     ((Classical.choose_spec ancientWitness_decoupled.{u}).2 ε hε hsmall)
   rw [LongTime.p6CoarseC_eq.{u} ⟨hε, hsmall⟩]
   exact ⟨hC, false_of_jointPrefix_condW_exp.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX hεN
     hεcone _ hC
     (hcloseF_plus_kappaOnly_cond_exp.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX hεN hεcone _ hC
-      (false_of_selection_finalSlab_lateHI_prefix_cond_exp.{u} LongTime.epsW.{u} ε hε hsmall
+      (false_of_finalSlab_lateHamiltonIvey_prefix_selection.{u} LongTime.epsW.{u} ε hε hsmall
         hεW hεX hεN _ hC (hdec ε hε hεW)))⟩
 
 end ObservedHistory

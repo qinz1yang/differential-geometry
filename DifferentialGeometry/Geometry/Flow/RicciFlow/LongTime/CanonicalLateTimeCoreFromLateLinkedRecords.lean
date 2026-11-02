@@ -22,13 +22,13 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1HN p6X2HN p6CtimeHN p6Bad htransMBadHN)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling retainedFirstParameter retainedSecondParameter retainedTimeCeiling p6Bad retainedTransitionMargin)
 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
+theorem canonicalLateTimeCore_of_late_linked_records
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (hεP6 : ∀ Γ Γf, 0 < εP6 Γ Γf)
@@ -80,9 +80,9 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
       2 ≤ pB.modelOrder →
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
-      C1 = C1P6.{u} p6X1HN.{u} Γ →
-      C2 = C2P6.{u} p6X2HN.{u} Γ →
-      Ctime = p6CtimeHN.{u} Γ →
+      C1 = firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ →
+      C2 = secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ →
+      Ctime = retainedTimeCeiling.{u} Γ →
       ∀ Aseed : ℝ, 1 < Aseed →
         ∀ (T r : ℝ), 0 < T → 0 < r →
         ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -162,8 +162,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
         (T.lookahead j).rNext) →
     pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
     2 ≤ pB.modelOrder → collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
-    CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} p6X1HN.{u} Γ)
-      (C2P6.{u} p6X2HN.{u} Γ) (p6CtimeHN.{u} Γ) := by
+    CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ)
+      (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ) (retainedTimeCeiling.{u} Γ) := by
   have hmargin := @regularCrossing_seed_trace_edist_le_add_with_witness_ceiling P g εP6
   have hrecords := @eventually_exists_cutoff_records_with_capWindowAvoidance_nearCrossing P g εP6
   have hderivL := @scalar_derivative_le_of_sameConstructionRetentionSupply P g εP6 Cgsel hCg4
@@ -190,7 +190,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
   subst F₀
   have hLate := hP5L₀
   have hOS := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
-    (le_refl (DifferentialGeometry.RicciFlow.Surgery.C1ceil.{u} Γ)) (le_refl (DifferentialGeometry.RicciFlow.Surgery.C2ceil.{u} Γ))
+    (le_refl (DifferentialGeometry.RicciFlow.Surgery.surgeryFirstCeiling.{u} Γ)) (le_refl (DifferentialGeometry.RicciFlow.Surgery.surgerySecondCeiling.{u} Γ))
     (le_refl Γ.Ctime)
   have hcan₁ := DifferentialGeometry.RicciFlow.LongTime.historyCanonicalSupply_mono_all
     (DifferentialGeometry.RicciFlow.LongTime.hcan1_of_scrsPlus_fine hS hfine F q hF hq) le_rfl
@@ -198,25 +198,25 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
     (DifferentialGeometry.RicciFlow.LongTime.p6BadC_le_p6Bad.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.p6BadC_le_p6Bad.{u} Γ)
   obtain ⟨hcb, hL1, hL2, -⟩ := hrestP_bad_numerics.{u} Γ
-    (C1 := C1P6.{u} p6X1HN.{u} Γ) (C2 := C2P6.{u} p6X2HN.{u} Γ)
-    (Ctime := p6CtimeHN.{u} Γ) le_rfl le_rfl le_rfl
-  have hdom := DifferentialGeometry.RicciFlow.LongTime.hdomL_badHN.{u} Γ
+    (C1 := firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ) (C2 := secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ)
+    (Ctime := retainedTimeCeiling.{u} Γ) le_rfl le_rfl le_rfl
+  have hdom := DifferentialGeometry.RicciFlow.LongTime.badConstant_bounds_first_and_secondCeilings.{u} Γ
   have hc1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6Bad.{u} Γ
   have hC1f : 1 ≤ max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ) :=
     le_add_of_le_of_nonneg (le_trans (by norm_num) (le_max_right _ _)) (Real.sqrt_nonneg _)
   have hC2f : 1 ≤ 1200 * p6Bad.{u} Γ := by linarith only [hc1]
-  have hm1 : htransMBadHN.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
+  have hm1 : retainedTransitionMargin.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
   have hE := transverse_estimate_of_late_linked_records (F := F) (qc := q) (ε := Γ.epsilon)
-    (C1 := C1P6.{u} p6X1HN.{u} Γ) (C2 := C2P6.{u} p6X2HN.{u} Γ)
-    (Ctime := p6CtimeHN.{u} Γ)
+    (C1 := firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ) (C2 := secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ)
+    (Ctime := retainedTimeCeiling.{u} Γ)
     (C1f := max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ))
-    (C2f := 1200 * p6Bad.{u} Γ) (m := htransMBadHN.{u} Γ)
+    (C2f := 1200 * p6Bad.{u} Γ) (m := retainedTransitionMargin.{u} Γ)
     (η₁ := p6FineEta Γ.epsilon) (C1₁ := p6Bad.{u} Γ) (C2₁ := p6Bad.{u} Γ)
     (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos Γ.epsilon_pos)
     (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le Γ.epsilon)
-    (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS Γ.epsilon)
+    (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness Γ.epsilon)
     hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith only [hdom.2])
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   have hP3 : CollarWindowSupply.{u} pB := ⟨hcol, hrad⟩
   have hprof : ModelConstraintsSupply pB εProf.{u} := by
     refine ⟨hacc'.trans ((min_le_right _ _).trans (min_le_left _ _)), hord, ?_⟩
@@ -237,14 +237,14 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
       nlinarith only [h0,
         mul_pos (mul_pos hcp hr) (pow_pos (show (0 : ℝ) < 3 by norm_num) j)])
   have hanti := hOS.1
-  have hCtt : Γf.Ctime ≤ p6CtimeHN.{u} Γ :=
+  have hCtt : Γf.Ctime ≤ retainedTimeCeiling.{u} Γ :=
     (DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime hfine).trans
-      (DifferentialGeometry.RicciFlow.LongTime.p6Ctime_le_p6CtimeHN.{u} Γ)
-  have hC2pos : (0 : ℝ) ≤ C2P6.{u} p6X2HN.{u} Γ := by
+      (DifferentialGeometry.RicciFlow.LongTime.standardTimeCeiling_le_retainedTimeCeiling.{u} Γ)
+  have hC2pos : (0 : ℝ) ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ := by
     have h1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6Bad.{u} Γ
-    have h2 : 1200000 * p6Bad.{u} Γ ≤ p6X2HN.{u} Γ :=
+    have h2 : 1200000 * p6Bad.{u} Γ ≤ retainedSecondParameter.{u} Γ :=
       (le_max_left _ _).trans (le_max_right _ _)
-    have h3 := DifferentialGeometry.RicciFlow.LongTime.additional_term_le_second_closed_term_ceiling.{u} p6X2HN.{u} Γ
+    have h3 := DifferentialGeometry.RicciFlow.LongTime.additional_term_le_second_closed_term_ceiling.{u} retainedSecondParameter.{u} Γ
     linarith only [h1, h2, h3]
   have hfineR :
       ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
@@ -267,27 +267,27 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
   have hηpos : 0 < p6FineEta Γ.epsilon := p6FineEta_pos Γ.epsilon_pos
   have hη11 : p6FineEta Γ.epsilon < 1 / 11 := DifferentialGeometry.RicciFlow.LongTime.p6FineEta_lt_eleventh Γ
   let ΘJ : ℕ → ℝ := thetaJ.{u} records hrcs hanti hδ₀ hfineR ha₀ hHI Γ.epsilon_pos hε11'
-    (p6CtimeHN.{u} Γ)
+    (retainedTimeCeiling.{u} Γ)
   let ΘJ8 : ℕ → ℝ := thetaJ.{u} records hrcs hanti hδ₀ hfineR ha₀ hHI hηpos hη11
-    (p6CtimeHN.{u} Γ)
+    (retainedTimeCeiling.{u} Γ)
   let ΘFF : ℕ → ℝ := thetaF.{u} records hrcs hanti hδ₀ hfineR ha₀ hHI Γ.epsilon_pos hε11'
-    (p6CtimeHN.{u} Γ)
+    (retainedTimeCeiling.{u} Γ)
   let ΘFF8 : ℕ → ℝ := thetaF.{u} records hrcs hanti hδ₀ hfineR ha₀ hHI hηpos hη11
-    (p6CtimeHN.{u} Γ)
-  have hspecF := hnotPackF_spec.{u} Γ.epsilon_pos hε11' (p6CtimeHN.{u} Γ)
-  have hspecF8 := hnotPackF_spec.{u} hηpos hη11 (p6CtimeHN.{u} Γ)
-  let NfF : ℕ → ℝ := hnotNfF.{u} Γ.epsilon_pos hε11' (p6CtimeHN.{u} Γ)
-  let NfF8 : ℕ → ℝ := hnotNfF.{u} hηpos hη11 (p6CtimeHN.{u} Γ)
-  let ThF : ℕ → ℝ := lateThrJF records hnom hδ₀ hanti ha₀
-    (hnotRnF.{u} Γ.epsilon_pos hε11' (p6CtimeHN.{u} Γ))
-    (hnotζF.{u} Γ.epsilon_pos hε11' (p6CtimeHN.{u} Γ))
-    (hnotδF.{u} Γ.epsilon_pos hε11' (p6CtimeHN.{u} Γ))
-    (hnotmF.{u} Γ.epsilon_pos hε11' (p6CtimeHN.{u} Γ)) hspecF.2.1 hspecF.2.2.2.2.2.1
-  let ThF8 : ℕ → ℝ := lateThrJF records hnom hδ₀ hanti ha₀
-    (hnotRnF.{u} hηpos hη11 (p6CtimeHN.{u} Γ))
-    (hnotζF.{u} hηpos hη11 (p6CtimeHN.{u} Γ))
-    (hnotδF.{u} hηpos hη11 (p6CtimeHN.{u} Γ))
-    (hnotmF.{u} hηpos hη11 (p6CtimeHN.{u} Γ)) hspecF8.2.1 hspecF8.2.2.2.2.2.1
+    (retainedTimeCeiling.{u} Γ)
+  have hspecF := hnotPackF_spec.{u} Γ.epsilon_pos hε11' (retainedTimeCeiling.{u} Γ)
+  have hspecF8 := hnotPackF_spec.{u} hηpos hη11 (retainedTimeCeiling.{u} Γ)
+  let NfF : ℕ → ℝ := hnotNfF.{u} Γ.epsilon_pos hε11' (retainedTimeCeiling.{u} Γ)
+  let NfF8 : ℕ → ℝ := hnotNfF.{u} hηpos hη11 (retainedTimeCeiling.{u} Γ)
+  let ThF : ℕ → ℝ := lateCanonicalCutoffThresholdWithConstants records hnom hδ₀ hanti ha₀
+    (hnotRnF.{u} Γ.epsilon_pos hε11' (retainedTimeCeiling.{u} Γ))
+    (hnotζF.{u} Γ.epsilon_pos hε11' (retainedTimeCeiling.{u} Γ))
+    (hnotδF.{u} Γ.epsilon_pos hε11' (retainedTimeCeiling.{u} Γ))
+    (hnotmF.{u} Γ.epsilon_pos hε11' (retainedTimeCeiling.{u} Γ)) hspecF.2.1 hspecF.2.2.2.2.2.1
+  let ThF8 : ℕ → ℝ := lateCanonicalCutoffThresholdWithConstants records hnom hδ₀ hanti ha₀
+    (hnotRnF.{u} hηpos hη11 (retainedTimeCeiling.{u} Γ))
+    (hnotζF.{u} hηpos hη11 (retainedTimeCeiling.{u} Γ))
+    (hnotδF.{u} hηpos hη11 (retainedTimeCeiling.{u} Γ))
+    (hnotmF.{u} hηpos hη11 (retainedTimeCeiling.{u} Γ)) hspecF8.2.1 hspecF8.2.2.2.2.2.1
   obtain ⟨Tδ, hTδ⟩ : ∃ Tδ : ℕ → ℝ, ∀ (n : ℕ) (s : ℝ), Tδ n ≤ s →
       q.delta s ≤ 1 / ((n : ℝ) + 1) := by
     have h : ∀ n : ℕ, ∃ T : ℝ, ∀ s, T ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1) := fun n =>
@@ -295,11 +295,11 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
     choose Tδ h using h
     exact ⟨Tδ, h⟩
   obtain ⟨T₀, hT₀m, hbw, hbr, hbF, hbF8, hbδ⟩ : ∃ T₀ : ℕ → ℝ, Monotone T₀ ∧
-      (∀ n, max (lateThrJ8 (fun n => Cbw Γf.Ctime n)
+      (∀ n, max (fineLateThreshold (fun n => Cbw Γf.Ctime n)
         (fun n => Rnw Γf.Ctime n) (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n)
         (fun n => m₀w Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
         (max (lateLambdaThr q hδ₀) (recentThr hrcs n)) ≤ T₀ n) ∧
-      (∀ n, max (lateThrJ8 (fun n => Cbr Γf.Ctime n)
+      (∀ n, max (fineLateThreshold (fun n => Cbr Γf.Ctime n)
         (fun n => Rnr Γf.Ctime n) (fun n => ζr Γf.Ctime n) (fun n => δ₀r' Γf.Ctime n)
         (fun n => m₀r Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
         (max (lateLambdaThr q hδ₀) (recentThr hrcs n)) ≤ T₀ n) ∧
@@ -310,11 +310,11 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
       ∀ n, max (Tδ n) (max (ΘJ n) (max (ΘJ8 n)
         (recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n))) ≤ T₀ n := by
     have key := common_T₀
-      (fun n => max (lateThrJ8 (fun n => Cbw Γf.Ctime n)
+      (fun n => max (fineLateThreshold (fun n => Cbw Γf.Ctime n)
         (fun n => Rnw Γf.Ctime n) (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n)
         (fun n => m₀w Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
         (max (lateLambdaThr q hδ₀) (recentThr hrcs n)))
-      (fun n => max (lateThrJ8 (fun n => Cbr Γf.Ctime n)
+      (fun n => max (fineLateThreshold (fun n => Cbr Γf.Ctime n)
         (fun n => Rnr Γf.Ctime n) (fun n => ζr Γf.Ctime n) (fun n => δ₀r' Γf.Ctime n)
         (fun n => m₀r Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
         (max (lateLambdaThr q hδ₀) (recentThr hrcs n)))
@@ -346,7 +346,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
     (le_max_left _ _).trans ((le_max_right _ _).trans (hbF8 n))
   have hbNfF8 : ∀ n, recentThrN hrcs NfF8 n ≤ T₀ n := fun n =>
     (le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbF8 n)))
-  have hbwThr : ∀ n, lateThrJ8 (fun n => Cbw Γf.Ctime n) (fun n => Rnw Γf.Ctime n)
+  have hbwThr : ∀ n, fineLateThreshold (fun n => Cbw Γf.Ctime n) (fun n => Rnw Γf.Ctime n)
       (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n) (fun n => m₀w Γf.Ctime n) a₀ records
       hnom hδ₀ hanti n ≤ T₀ n :=
     fun n => (le_max_left _ _).trans (hbw n)
@@ -354,27 +354,27 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
     fun n => (le_max_left _ _).trans ((le_max_right _ _).trans (hbw n))
   have hbwRec : ∀ n, recentThr hrcs n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans (hbw n))
-  let X : A12 P g := A12.ofEngine Γ F q records T₀
-  have hE4w : HgwResE4 F q Γ.epsilon (C1P6.{u} p6X1HN.{u} Γ)
-      (C2P6.{u} p6X2HN.{u} Γ) (p6CtimeHN.{u} Γ) Γf.Ctime T₀ (fun _ => (0 : ℝ))
+  let X : CanonicalCutoffConfiguration P g := CanonicalCutoffConfiguration.ofEngine Γ F q records T₀
+  have hE4w : HgwResE4 F q Γ.epsilon (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ)
+      (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ) (retainedTimeCeiling.{u} Γ) Γf.Ctime T₀ (fun _ => (0 : ℝ))
       Cbw Rnw ζw δ₀w' m₀w a₀ :=
     hgwResE4_of_engine Γ.epsilon_pos hε11' hεX hεN hεc
       (csSeq_le_C1_ceiling.{u} Γ le_rfl) (csSeq_le_C2_ceiling.{u} Γ le_rfl)
       (ctSeq_le_Ctime_ceiling.{u} Γ le_rfl) hC2pos hanti hderC hfresh records hrcs hδ₀ hfineR
       ha₀ hHI hT₀δ hbwJ hpc hbRN hbwLam
-  have hE4r : localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling F q Γ.epsilon (C1P6.{u} p6X1HN.{u} Γ)
-      (C2P6.{u} p6X2HN.{u} Γ) (p6CtimeHN.{u} Γ) Γf.Ctime T₀ (fun _ => (0 : ℝ))
+  have hE4r : localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling F q Γ.epsilon (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ)
+      (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ) (retainedTimeCeiling.{u} Γ) Γf.Ctime T₀ (fun _ => (0 : ℝ))
       Cbr Rnr ζr δ₀r' m₀r a₀ :=
-    hgwResJ8H_of_engine Γ.epsilon_pos hεX hεN hεc hηpos hη11
+    localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling_of_recentCutoffSupply Γ.epsilon_pos hεX hεN hεc hηpos hη11
       (csSeq_le_fine_ceiling.{u} Γ) (ctSeq_le_fine_ceiling.{u} Γ) hC2pos hanti hderC
       hfresh records hrcs hδ₀ hfineR ha₀ hHI hT₀δ hbrJ hpc hbRN hbwLam
-  have sJ := hgapJ_loc_of_producers_q0kTD_fresh_Q Cbw Rnw ζw δ₀w' m₀w hCbw
+  have sJ := local_gap_cutoff_of_fresh_cutoff_records Cbw Rnw ζw δ₀w' m₀w hCbw
     (fun C n => (hζw C n).1) (fun C n => (hδ₀w' C n).1) hanti hδ₀ records hnom hrcs hTD ha₀ hHI
     hbwThr
     hE4w.1
     hδCw
     hbwLam
-    (hJ11_loc_of_drv (T₀ := X.T₀) (Qt := X.Qt) (a₀ := a₀) Cbw Rnw ζw δ₀w' m₀w hanti
+    (kappa_noncollapsing_at_four_radius_of_driver (T₀ := X.T₀) (Qt := X.Qt) (a₀ := a₀) Cbw Rnw ζw δ₀w' m₀w hanti
       hfresh hC2pos records hE4w.2.1) hfresh
     (by
       intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 hT0k
@@ -401,7 +401,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
           rw [div_eq_mul_inv] at this
           exact this)
         recordsK hwit n i hi b)
-  have hbrThr : ∀ n, lateThrJ8 (fun n => Cbr Γf.Ctime n) (fun n => Rnr Γf.Ctime n)
+  have hbrThr : ∀ n, fineLateThreshold (fun n => Cbr Γf.Ctime n) (fun n => Rnr Γf.Ctime n)
       (fun n => ζr Γf.Ctime n) (fun n => δ₀r' Γf.Ctime n) (fun n => m₀r Γf.Ctime n) a₀ records
       hnom hδ₀ hanti n ≤ T₀ n :=
     fun n => (le_max_left _ _).trans (hbr n)
@@ -443,34 +443,34 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
           rw [div_eq_mul_inv] at this
           exact this)
         recordsK hwit n i hi b)
-  have sF := hgapJF_locCR_of_producers hanti hδ₀ records hnom hTD hCtt ha₀ hHI NfF
-    (hnotζF.{u} Γ.epsilon_pos hε11' (p6CtimeHN.{u} Γ))
-    (hnotRnF.{u} Γ.epsilon_pos hε11' (p6CtimeHN.{u} Γ))
-    (hnotδF.{u} Γ.epsilon_pos hε11' (p6CtimeHN.{u} Γ))
-    (hnotmF.{u} Γ.epsilon_pos hε11' (p6CtimeHN.{u} Γ)) hspecF.2.1 hspecF.2.2.1
+  have sF := local_curvature_radius_gap_of_canonical_depth_crossing_residual hanti hδ₀ records hnom hTD hCtt ha₀ hHI NfF
+    (hnotζF.{u} Γ.epsilon_pos hε11' (retainedTimeCeiling.{u} Γ))
+    (hnotRnF.{u} Γ.epsilon_pos hε11' (retainedTimeCeiling.{u} Γ))
+    (hnotδF.{u} Γ.epsilon_pos hε11' (retainedTimeCeiling.{u} Γ))
+    (hnotmF.{u} Γ.epsilon_pos hε11' (retainedTimeCeiling.{u} Γ)) hspecF.2.1 hspecF.2.2.1
     hspecF.2.2.2.1 hspecF.2.2.2.2.2.1 hspecF.2.2.2.2.2.2.1 hspecF.2.2.2.2.2.2.2 hbThF
     hrcs hbNfF hbwLam
     (terminal_kappa_lower_bound_of_restricted_records (T₀ := X.T₀) (Qt := X.Qt) (a₀ := a₀) hanti hfresh hC2pos
-      records (hDextJF_of_engine (Qt := fun _ => (0 : ℝ)) Γ.epsilon_pos hε11' hεX hεN hεc
+      records (forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlab (Qt := fun _ => (0 : ℝ)) Γ.epsilon_pos hε11' hεX hεN hεc
         (DifferentialGeometry.RicciFlow.LongTime.hn_dominated.{u} Γ).1 (DifferentialGeometry.RicciFlow.LongTime.hn_dominated.{u} Γ).2.1
         (DifferentialGeometry.RicciFlow.LongTime.hn_dominated.{u} Γ).2.2 hC2pos hanti hderC hfresh hrcs hδ₀ hfineR
         ha₀ hHI hT₀δ hbFF hbRN hbwLam))
     (event_slab_kappa_lower_bound_of_restricted_records hanti hfresh records)
-    (hOpenFJ_of_engine (Qt := fun _ => (0 : ℝ)) Γ.epsilon_pos hε11' hεX hεN hεc
+    (residual_conditions_of_estimates (Qt := fun _ => (0 : ℝ)) Γ.epsilon_pos hε11' hεX hεN hεc
       (DifferentialGeometry.RicciFlow.LongTime.hn_dominated.{u} Γ).1 (DifferentialGeometry.RicciFlow.LongTime.hn_dominated.{u} Γ).2.1
       (DifferentialGeometry.RicciFlow.LongTime.hn_dominated.{u} Γ).2.2 hC2pos hanti hderC hfresh hrcs hδ₀ hfineR
       ha₀ hHI hT₀δ hbFF hbRN hbwLam)
-  have sF8 := hgapJF8_locCR_of_producers hanti hδ₀ records hnom hTD hCtt ha₀ hHI NfF8
-    (hnotζF.{u} hηpos hη11 (p6CtimeHN.{u} Γ))
-    (hnotRnF.{u} hηpos hη11 (p6CtimeHN.{u} Γ))
-    (hnotδF.{u} hηpos hη11 (p6CtimeHN.{u} Γ))
-    (hnotmF.{u} hηpos hη11 (p6CtimeHN.{u} Γ)) hspecF8.2.1 hspecF8.2.2.1
+  have sF8 := local_curvature_radius_gap_with_spatial_ceilings_of_canonical_depth_crossing_residual_with_spatial_ceilings hanti hδ₀ records hnom hTD hCtt ha₀ hHI NfF8
+    (hnotζF.{u} hηpos hη11 (retainedTimeCeiling.{u} Γ))
+    (hnotRnF.{u} hηpos hη11 (retainedTimeCeiling.{u} Γ))
+    (hnotδF.{u} hηpos hη11 (retainedTimeCeiling.{u} Γ))
+    (hnotmF.{u} hηpos hη11 (retainedTimeCeiling.{u} Γ)) hspecF8.2.1 hspecF8.2.2.1
     hspecF8.2.2.2.1 hspecF8.2.2.2.2.2.1 hspecF8.2.2.2.2.2.2.1 hspecF8.2.2.2.2.2.2.2 hbThF8
     hrcs hbNfF8 hbwLam
     (terminal_kappa_lower_bound_of_restricted_records_of_scalar_curvature_ge_eight_mul (T₀ := X.T₀) (Qt := X.Qt) (a₀ := a₀) hanti hfresh
       hC2pos records
-      (hDextJF8_of_engine (Cg := 8) (by norm_num) (Qt := fun _ => (0 : ℝ))
-        (C1 := C1P6.{u} p6X1HN.{u} Γ) (C2 := C2P6.{u} p6X2HN.{u} Γ)
+      (forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlabWithCurvatureLowerBound (Cg := 8) (by norm_num) (Qt := fun _ => (0 : ℝ))
+        (C1 := firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ) (C2 := secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ)
         (εb := p6FineEta Γ.epsilon)
         (C1b := p6Coarse.{u} (p6FineEta Γ.epsilon))
         (C2b := p6Coarse.{u} (p6FineEta Γ.epsilon))
@@ -481,7 +481,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
         (DifferentialGeometry.RicciFlow.LongTime.hn_dominated_fine.{u} Γ).2.1 hC2pos hanti hderC hfresh hrcs hδ₀
         hfineR ha₀ hHI hT₀δ hbFF8 hbRN hbwLam))
     (event_slab_kappa_lower_bound_of_restricted_records_of_scalar_curvature_ge_eight_mul hanti hfresh records)
-    (hOpenF8J_of_engine (Qt := fun _ => (0 : ℝ)) Γ.epsilon_pos hεX hεN hεc hηpos hη11
+    (fine_residual_conditions_of_estimates (Qt := fun _ => (0 : ℝ)) Γ.epsilon_pos hεX hεN hεc hηpos hη11
       (DifferentialGeometry.RicciFlow.LongTime.hn_dominated_fine.{u} Γ).1
       (DifferentialGeometry.RicciFlow.LongTime.hn_dominated_fine.{u} Γ).2.1 hC2pos hanti hderC hfresh hrcs hδ₀
       hfineR ha₀ hHI hT₀δ hbFF8 hbRN hbwLam)
@@ -489,13 +489,13 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
       rfl rfl rfl rfl
   obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
       rfl rfl rfl rfl rfl
-  have hfoot := hfootE_of_fresh_hP6bEnv_HIProp_guarded (P := P) (g := g) (F := F)
+  have hfoot := eventually_nonempty_bufferedFootprintData_of_freshHamiltonIveyCanonicalCore (P := P) (g := g) (F := F)
     (ε := Γ.epsilon)
-    (C1 := C1P6.{u} p6X1HN.{u} Γ) (C2 := C2P6.{u} p6X2HN.{u} Γ)
-    (Ctime := p6CtimeHN.{u} Γ) (q := q)
+    (C1 := firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ) (C2 := secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ)
+    (Ctime := retainedTimeCeiling.{u} Γ) (q := q)
     (C1f := max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ))
-    (C2f := 1200 * p6Bad.{u} Γ) (m := htransMBadHN.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
-    (Cg := Cgsel Γ Γf) (Cder := p6CtimeHN.{u} Γ) (Cgrad := Cgrad) hεc
+    (C2f := 1200 * p6Bad.{u} Γ) (m := retainedTransitionMargin.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
+    (Cg := Cgsel Γ Γf) (Cder := retainedTimeCeiling.{u} Γ) (Cgrad := Cgrad) hεc
     (hinit hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
     (hrecT hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
     (hmargin hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
@@ -504,19 +504,19 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
     T hcert hF hq hacc' hrad hord
     (hdistLA hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol rfl rfl rfl rfl)
     (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hLate hacc hrad hord rfl rfl rfl rfl)
-    Γ.epsilon_pos hε11 hC1f hC2f (DifferentialGeometry.RicciFlow.LongTime.htransMBadHN_pos.{u} Γ) hm1 le_rfl
+    Γ.epsilon_pos hε11 hC1f hC2f (DifferentialGeometry.RicciFlow.LongTime.retainedTransitionMargin_pos.{u} Γ) hm1 le_rfl
   have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
     (C1 := X.C1) (C2 := X.C2)
     (Ctime := X.Ctime)
     (DifferentialGeometry.RicciFlow.LongTime.coarse_le.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarse_le_retainedSecondCeiling.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.coarseTime_le_p6CtimeHN.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarseConstant_toNNReal_le_retainedTimeCeiling.{u} Γ)
     (P := P) (g := g) (F := X.F) (q := X.q)
     (C1f := max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ))
-    (C2f := 1200 * p6Bad.{u} Γ) (m := htransMBadHN.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
+    (C2f := 1200 * p6Bad.{u} Γ) (m := retainedTransitionMargin.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
     Γf.Ctime X.T₀ X.Qt (cb := p6Bad.{u} Γ) hcb hL1 hL2
     hOS.1 hT₀m monotone_const hCtt
-    (hgapJ8Q_loc_mono_V11_CH2 hler sJ8)
+    (local_gap_estimate_at_eight_radius_with_refined_ceiling_mono_delta hler sJ8)
     sF
     sF8
     (capWindow_witness_of_late_linked_records Γ hP5L₀)
@@ -527,10 +527,10 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
     hfoot hE hcan₁ (DifferentialGeometry.RicciFlow.LongTime.retainedTwoLevelDomination.{u} Γ).2.2
   exact hWr X.ε T hS hfine rfl hs hW (F := X.F) (q := X.q) hF hq
     (Ctime := X.Ctime) rfl rfl
-    (DifferentialGeometry.RicciFlow.LongTime.p6CtimeHN_bounds.{u} Γ).1
-    (DifferentialGeometry.RicciFlow.LongTime.p6CtimeHN_bounds.{u} Γ).2
+    (DifferentialGeometry.RicciFlow.LongTime.birthTime_and_coarseConstant_le_retainedTimeCeiling.{u} Γ).1
+    (DifferentialGeometry.RicciFlow.LongTime.birthTime_and_coarseConstant_le_retainedTimeCeiling.{u} Γ).2
     Γf.Ctime X.T₀ X.Qt hT₀m monotone_const hCtt
-    (hgapJQ_loc_mono hlew sJ)
+    (local_gap_estimate_at_four_radius_mono_delta hlew sJ)
     hrest
 
 end ObservedHistory

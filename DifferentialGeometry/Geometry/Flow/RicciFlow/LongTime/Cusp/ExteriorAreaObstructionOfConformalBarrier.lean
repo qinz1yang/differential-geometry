@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfBarrierAndLeftEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyBarrierHbConfDV
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierConfined
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

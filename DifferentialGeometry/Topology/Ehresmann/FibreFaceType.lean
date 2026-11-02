@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportProducer
+import DifferentialGeometry.Topology.Ehresmann.FaceTransportFoundations
 import DifferentialGeometry.Topology.Handle.Manifold
 
 set_option autoImplicit false

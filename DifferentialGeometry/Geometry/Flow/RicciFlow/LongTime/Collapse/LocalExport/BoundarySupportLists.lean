@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseFourFamilyCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalPacketsProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamily
 
 set_option autoImplicit false
 
@@ -83,7 +83,7 @@ theorem boundary_support_lists
               (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
             letI := inducedMetricSpace ĝ
             ∃ _ : CompleteSpace ((W n).pieceInterior ⊤),
-            ∃ F : LocalPacketsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+            ∃ F : LocalChartFamilyWithZeroModelsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
@@ -154,7 +154,7 @@ theorem boundary_support_lists
                   Disjoint (riemannianBallOf (g n) p (C * ρ p))
                     (riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)))) := by
   obtain ⟨δ2, hδ2, a₂, ha₂, hT2⟩ :=
-    eventually_nonempty_boundaryLocalPackets hσs hσs1 K hK A hA
+    eventually_nonempty_boundaryLocalChartFamily hσs hσs1 K hK A hA
   obtain ⟨δP, hδP, hpair⟩ := volume_and_curvature_data_at_scale.{0}
   obtain ⟨δC, hδC, hcurv⟩ := standing_inequality_and_derivative_bounds.{0}
   refine ⟨min δ2 (min δP δC), lt_min hδ2 (lt_min hδP hδC), a₂, ha₂, fun γ hγ hγ1 => ?_⟩

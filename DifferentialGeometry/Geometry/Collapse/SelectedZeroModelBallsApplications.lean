@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleModel
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroPacketsOriginalBuffer
+import DifferentialGeometry.Geometry.Collapse.SelectedZeroStratumCover
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBalls
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
@@ -31,7 +31,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem exists_selected_zero_packets_with_model_balls (hE : Module.finrank ℝ E = 3)
+theorem exists_selected_zero_stratum_cover_with_model_balls (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1)
     {M : ℕ → Type} [∀ α, TopologicalSpace (M α)] [∀ α, ChartedSpace H (M α)]
     [∀ α, IsManifold I ∞ (M α)] [∀ α, T3Space (M α)] [∀ α, SigmaCompactSpace (M α)]
@@ -168,7 +168,7 @@ theorem exists_selected_zero_packets_with_model_balls (hE : Module.finrank ℝ E
             ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I I (M α) (N (b i)) ∞,
               Ψ.source = Metric.ball i (ρ' * r i) ∧ Ψ.target = univ := by
   obtain ⟨ε, δ', Λ', hε, hεq, hδ', hΛ', hLCP⟩ :=
-    exists_selected_zero_packets_of_original_buffer (E := E) (H := H) (I := I) hE hβ hβone hβζ
+    exists_selected_zero_stratum_cover (E := E) (H := H) (I := I) hE hβ hβone hβζ
       hζone
   have hmdim : Module.finrank ℝ E = 2 + 1 := by rw [hE]
   obtain ⟨V, hTV, δ, hδ0, hδδ', α₀, hdata⟩ := exists_uniform_scale_zero_model_data hmdim

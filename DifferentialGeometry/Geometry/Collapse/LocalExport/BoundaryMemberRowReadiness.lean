@@ -1,0 +1,141 @@
+import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterSmallParameterBounds
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowBoundsApplications
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowThresholds
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryComponentCount
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainExistence
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimFibreImage
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiecesFromProduct
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSplitting
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTaylor
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimPiece
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarCoordinateBound
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainFibreExistence
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationProductApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorLocalModel
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageMarker
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
+import DifferentialGeometry.Geometry.Collapse.BoundaryWeakEdgeEligibility
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyEdgeApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphSupply
+import DifferentialGeometry.Geometry.Collapse.BoundaryProductLabelsApplications
+import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementStrictEdgeComparisonApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesWithGeometricExports
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLabelledGraph
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfChain
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfDecompositionExits
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseDomainFrontier
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCompactChoiceFromIntervals
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueOscillation
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueEstimates
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturationOnSources
+import DifferentialGeometry.Geometry.Collapse.EdgeDensityTailRefinement
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardTypeApplications
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
+import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
+import DifferentialGeometry.Geometry.Curvature.LocalPullback
+import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherenceApplications
+import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparisonApplications
+import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparisonApplications
+import DifferentialGeometry.Geometry.Fibration.EdgeDiskCoverageApplications
+import DifferentialGeometry.Geometry.Fibration.StageChainBasesRow
+import DifferentialGeometry.Geometry.Fibration.StageChainChartCircleApplications
+import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundleTrivialization
+import DifferentialGeometry.Geometry.Fibration.StageChainInterfaces
+import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
+import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
+import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInteriorApplications
+import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimCircle
+import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
+import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopyApplications
+import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
+import DifferentialGeometry.Geometry.Fibration.StageCloudBudget
+import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
+import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+import DifferentialGeometry.Geometry.Fibration.StageMean
+import DifferentialGeometry.Geometry.Fibration.StageMeanInterior
+import DifferentialGeometry.Geometry.Metric.LocalPullDistance
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularity
+import DifferentialGeometry.Topology.Ehresmann.FaceTransportFoundations
+import DifferentialGeometry.Topology.Handle.BallIsotopy
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionGraph
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleUnionCycle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleUnionSet
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleVertical
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksMaster
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionToriApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlaceApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellChartApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPortsApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CanonicalRestoredPlugPunctures
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.WholeProductApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationConnectedSum
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreExcision
+import DifferentialGeometry.Topology.VectorBundle.FrameTrivializationApplications
+import DifferentialGeometry.Topology.VectorBundle.LineOrientedSurfaceRows
+import DifferentialGeometry.Topology.VectorBundle.SphereBundleEndsApplications
+import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycleCover
+import DifferentialGeometry.Geometry.Collapse.BindingThresholdsApplications
+import DifferentialGeometry.Geometry.Boundary.BoundaryInteriorAnalytic
+import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusZeroModelApplications
+import DifferentialGeometry.Geometry.Fibration.FirstCloudPlaneField
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CycleUnionSetApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleVerticalApplications
+import DifferentialGeometry.Topology.ThreeManifold.L1NecksMasterApplications
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] nezero_finrank_euclideanThree_LC87
+
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
+
+theorem memberRowReady_of_tailIndex {Θ : BoundaryParameterThresholds}
+    (E : BoundaryEarlyOver Θ) {n₀ m : ℕ} (hn₀ : 32 * (1000000 * E.Δ) ≤ (n₀ : ℝ))
+    (hm : n₀ ≤ m) : MemberRowReady E m := by
+  refine ⟨hn₀.trans ?_⟩
+  have h1 : (n₀ : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
+  have h2 : (m : ℝ) ≤ ((m + 1 : ℕ) : ℝ) := by
+    push_cast
+    linarith
+  exact h1.trans h2
+
+theorem exists_member_orientation (W : CompactCarrier.{0}) :
+    Nonempty (ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3) :=
+  nonempty_interiorOrientation W
+
+attribute [local instance] BoundaryStandingSequence.conn
+
+end DifferentialGeometry.Geometry.Collapse

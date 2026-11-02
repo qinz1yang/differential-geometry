@@ -288,15 +288,15 @@ theorem configurationPieceIndex (b : Bool)
       rcases hne with ⟨x, hx⟩
       exact hx.elim
 
-theorem zeroRegionM1 : regionM1 zeroDomains zeroCusps = ∅ := by
+theorem zeroRegionM1 : zeroCuspComplement zeroDomains zeroCusps = ∅ := by
   have hz : (⋃ i, range (zeroDomains.piece i).map) = univ := by
     refine eq_univ_of_univ_subset fun x hx => mem_iUnion.2 ⟨(0 : Fin 1), ?_⟩
     exact zeroClosedPiece_cover.symm ▸ mem_univ x
-  unfold regionM1
+  unfold zeroCuspComplement
   rw [hz, univ_union, interior_univ, compl_univ]
 
-theorem slimRegionM1 : regionM1 slimZero slimCusps = univ := by
-  unfold regionM1 slimZero slimCusps emptyCusps
+theorem slimRegionM1 : zeroCuspComplement slimZero slimCusps = univ := by
+  unfold zeroCuspComplement slimZero slimCusps emptyCusps
   simp only [iUnion_of_empty, empty_union, interior_empty, compl_empty]
 
 theorem slimPieces_union : slimPieces.union = univ := by
@@ -310,18 +310,18 @@ theorem relativeInteriorUniv (X : Type*) [TopologicalSpace X] :
   refine eq_univ_of_univ_subset fun x hx => ?_
   exact ⟨⟨x, mem_univ x⟩, mem_univ _, rfl⟩
 
-theorem configurationRegionM2 (b : Bool) : regionM2 (configurationSlim b) = ∅ := by
+theorem configurationRegionM2 (b : Bool) : slimExcisedRegion (configurationSlim b) = ∅ := by
   cases b
-  · change regionM2 zeroSlim = ∅
-    unfold regionM2
+  · change slimExcisedRegion zeroSlim = ∅
+    unfold slimExcisedRegion
     rw [zeroRegionM1, empty_sdiff]
-  · change regionM2 slimPieces = ∅
-    unfold regionM2
+  · change slimExcisedRegion slimPieces = ∅
+    unfold slimExcisedRegion
     rw [slimRegionM1, slimPieces_union, relativeInteriorUniv, sdiff_self]
 
 theorem configurationRegionM3 (b : Bool) :
-    regionM3 (configurationSlim b) (configurationEdgeBundle b) = ∅ := by
-  unfold regionM3
+    edgeExcisedRegion (configurationSlim b) (configurationEdgeBundle b) = ∅ := by
+  unfold edgeExcisedRegion
   rw [configurationRegionM2, empty_sdiff]
 
 instance configurationEndsEmpty (b : Bool) : IsEmpty (configurationSlim b).End := by
@@ -349,8 +349,8 @@ instance configurationResidualEmpty (b : Bool) :
     · exact F.1.elim0
   · exact isEmptyElim e
 
-theorem configurationBoundaryM2 (b : Bool) : (configurationSlim b).boundaryM2 = ∅ := by
-  unfold SlimPieces.boundaryM2
+theorem configurationBoundaryM2 (b : Bool) : (configurationSlim b).residualBoundary = ∅ := by
+  unfold SlimPieces.residualBoundary
   exact iUnion_of_empty _
 
 def configurationJunctions (b : Bool) : Junctions (configurationW b)
@@ -385,11 +385,11 @@ def configurationJunctions (b : Bool) : Junctions (configurationW b)
   region_eq := by
     rw [configurationRegionM3]
     exact (emptyCircleRegion (configurationQ b)).symm
-  frontier_M2 := by
+  frontier_slimExcisedRegion_eq_residualBoundary := by
     rw [configurationRegionM2, configurationBoundaryM2, frontier_empty]
   region_boundary := by
     rw [configurationBoundaryM2, inter_empty, empty_sdiff]
-  slim_M2 := by
+  slim_union_inter_slimExcisedRegion_eq_iUnion_endSet := by
     rw [configurationRegionM2, inter_empty]
     exact (iUnion_of_empty _).symm
   shared_removed σ := ((configurationSharedEmpty b).false σ).elim

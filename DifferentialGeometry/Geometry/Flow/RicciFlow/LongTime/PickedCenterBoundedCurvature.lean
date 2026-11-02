@@ -91,7 +91,7 @@ theorem ObservedHistory.bounded_curvature_at_distance_of_hasPickedCenterNeighbor
       PickedCenterNeighborhood Dw (Dd + Rad) (-σ₁) θ₀ (R n) (Cg * R n) (ρV n) κ ε C1 C2
         Cgrad (K n) (σ n) (y n)) :
     Topology.ObservedHistory.ShallowBcadC (fun n => (K n).toHistory) σ y R := by
-  obtain ⟨η₃, _, Lc, hη₃, _, hLc, hT0⟩ := Topology.ObservedHistory.shallowBcadC_of_sliceRC.{u}
+  obtain ⟨η₃, _, Lc, hη₃, _, hLc, hT0⟩ := Topology.ObservedHistory.boundedCurvatureAtDistance_of_shallowSliceCurvatureDichotomy.{u}
   refine hT0 (fun n => (K n).toHistory) σ y R hRpos ?_ ?_ ?_
   · refine Eventually.of_forall fun n => ?_
     have h1 : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
@@ -100,7 +100,7 @@ theorem ObservedHistory.bounded_curvature_at_distance_of_hasPickedCenterNeighbor
     change (σ n : ℝ) < (K n).time (Fin.last (K n).eventCount)
     rw [hσ n]
     exact (htj n).trans_le ((K n).time_strictMono.monotone (Fin.le_last _))
-  · exact Topology.ObservedHistory.shallowSliceRC_of_pickedCenter (C1 := C1) (C2 := C2)
+  · exact Topology.ObservedHistory.shallowSliceCurvatureBound_of_pickedCenter (C1 := C1) (C2 := C2)
       (Cgrad := Cgrad) hθ₀ hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord
       hscaleK hbirthA hpinchK0 hslabK σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L
       hL hwin ρV hρV hdistQC hPC

@@ -279,7 +279,7 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-theorem hsurvive_noJ10_firstExit
+theorem exists_isTracedRegion_of_firstExit_ceiling
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball r : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}

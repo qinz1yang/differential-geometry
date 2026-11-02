@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFirstExit
 import DifferentialGeometry.Geometry.Metric.SolutionBasic

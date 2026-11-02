@@ -232,7 +232,7 @@ omit [IsManifold I ∞ M] [IsManifold I 2 M] in
 theorem sec_eq
     (S : TwoTensorSecFamily (I := I) (M := M))
     (t : Real) (x : M) (v w : TangentSpace I x) :
-    eval02 (I := I) (M := M) (S t x) v w =
+    tensorBilinearEval (I := I) (M := M) (S t x) v w =
       twoTensorSecToFamily (I := I) (M := M) S t x v w := by
   rfl
 
@@ -241,11 +241,11 @@ omit [IsManifold I ∞ M] [IsManifold I 2 M] in
 theorem quadraticForm_eq_twoTensorSecToFamily
     (S : TwoTensorSecFamily (I := I) (M := M))
     (t : Real) (x : M) (v : TangentSpace I x) :
-    quad02 (I := I) (M := M) (S t x) v =
+    tensorQuadraticForm (I := I) (M := M) (S t x) v =
       twoTensorSecToFamily (I := I) (M := M) S t x v v := by
   calc
-    quad02 (I := I) (M := M) (S t x) v =
-        eval02 (I := I) (M := M) (S t x) v v := by
+    tensorQuadraticForm (I := I) (M := M) (S t x) v =
+        tensorBilinearEval (I := I) (M := M) (S t x) v v := by
           rw [self]
     _ = twoTensorSecToFamily (I := I) (M := M) S t x v v :=
           sec_eq (I := I) (M := M) S t x v v
@@ -314,7 +314,7 @@ theorem barrierSec_smul2
   have hscale := tensor02_smul2 (I := I) (M := M)
     ((tensorBarrierSecFamily (I := I) (M := M) G S epsilon delta t0) t x)
     a v
-  simpa [quad02, twoTensorSecToFamily, vec2_self_eq_const] using hscale
+  simpa [tensorQuadraticForm, twoTensorSecToFamily, vec2_self_eq_const] using hscale
 
 omit [IsManifold I 2 M] in
 theorem barrierFamily_smul2

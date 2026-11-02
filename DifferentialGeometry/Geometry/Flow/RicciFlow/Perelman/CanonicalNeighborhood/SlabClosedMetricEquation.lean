@@ -26,29 +26,29 @@ variable {X : FlowSequence.{u}} {depthBound : ℝ}
 private theorem slabClosed_ricciCoeff_continuousOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
-    (x : L.space.M) (v w : TangentSpace I3 x) :
-    ContinuousOn (fun t => ricciTensor (I := I3) (g t) x v w) (Set.Icc a b) := by
+    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) :
+    ContinuousOn (fun t => ricciTensor (I := ThreeSpaceModel) (g t) x v w) (Set.Icc a b) := by
   rw [continuousOn_iff_continuous_domRestrict]
   have hev := (slabComparison_ricciTensor_cont L hle hk hcomp hab hsub).eval_continuous
     (P := ↥(Set.Icc a b)) (τ := fun q => (q : ℝ)) (b := fun _ => x)
     continuous_subtype_val (fun q => q.2) continuous_const
     (v := fun j _ => vec2 v w j) (fun _ => continuous_const)
   refine hev.congr (fun q => ?_)
-  exact metricRicciAt_apply_eq_ricciTensor (I := I3) (g (q : ℝ)) x v w
+  exact metricRicciAt_apply_eq_ricciTensor (I := ThreeSpaceModel) (g (q : ℝ)) x v w
 
 theorem slabComparison_metric_hasDerivWithinAt
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a < b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
     {t : ℝ} (ht : t ∈ Set.Icc a b)
-    (x : L.space.M) (v w : TangentSpace I3 x) :
+    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) :
     HasDerivWithinAt (fun s => (g s).inner x v w)
-      (-2 * ricciTensor (I := I3) (g t) x v w) (Set.Icc a b) t := by
+      (-2 * ricciTensor (I := ThreeSpaceModel) (g t) x v w) (Set.Icc a b) t := by
   have hf := slabComparison_metricCoeff_continuousOn L hle hcomp hab.le hsub x v w
   have hRic := slabClosed_ricciCoeff_continuousOn L hle hk hcomp hab.le hsub x v w
   apply Analysis.hasDerivIcc_of_int hab hf (continuousOn_const.mul hRic) _ ht
@@ -60,12 +60,12 @@ theorem slabComparison_metric_hasDerivWithinAt
 
 theorem IsSlabLimit.metric_hasDerivWithinAt
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
-    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hlim : IsSlabLimit L delta hd g)
     {t : ℝ} (ht : t ∈ Set.Icc (-delta) 0)
-    (x : L.space.M) (v w : TangentSpace I3 x) :
+    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) :
     HasDerivWithinAt (fun s => (g s).inner x v w)
-      (-2 * ricciTensor (I := I3) (g t) x v w) (Set.Icc (-delta) 0) t := by
+      (-2 * ricciTensor (I := ThreeSpaceModel) (g t) x v w) (Set.Icc (-delta) 0) t := by
   obtain ⟨_, k, hk, hconv⟩ := hlim
   have hcomp : SlabComparison L delta k g := by
     intro K hK a b hab hsub order eps heps

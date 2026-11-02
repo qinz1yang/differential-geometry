@@ -23,7 +23,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_Cg
+theorem exists_subseq_forall_depthExtendable_of_guardedWindowWithCurvatureLowerBound
     {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}}
     {g : P.Metric}
@@ -278,7 +278,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_Cg
     filter_upwards [hT₀ (max B 1) (lt_of_lt_of_le one_pos (le_max_right B 1))] with n hn
     have hBR : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left B 1) (hR n).le
     linarith
-  obtain ⟨ε₁, hε₁, hQC⟩ := hdistQC_anyPos_eventually.{u}
+  obtain ⟨ε₁, hε₁, hQC⟩ := distance_control_eventually_any_position.{u}
   have hdistQC := hQC (fun n => (F.tower.history (ind n)).rescale (c n) (hc n)) ts ys R r
     (fun n => L n / 4) Tn aSeed haT hsT has p seedTrace hhalf htime
     (Filter.Eventually.of_forall hR) (Filter.Tendsto.atTop_div_const (by norm_num) hL) hsmall
@@ -292,7 +292,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_Cg
     hsT has p seedTrace L hL hwin ρV hρV hdistQC hC2 r hgood hroom hdistσ hκR hκRF
     hrX hsmallX hclockX (fun _ => 0) (fun _ => le_rfl)
     (fun n => hpin_rescaled_of_records F records ind c hc n) hRa T₀X hT₀X hOldX hdfin
-  obtain ⟨ε₀, hε₀, hmain⟩ := exists_subseq_forall_depthExtendable_of_hPN_anyPos_Cg _ _ ts ys R hR
+  obtain ⟨ε₀, hε₀, hmain⟩ := exists_subseq_forall_depthExtendable_of_anyTimeWithCurvatureLowerBound _ _ ts ys R hR
     hRlim hsurvive hanchor0 hextend hr₀ hw hseed hκ ρnc hradii hkappaC hPhi hpinch hε hεX hεN hb
     Tn aSeed haT hsT has p seedTrace L hL hgood hwin rfl r hhalf htime hsmall hclock hRr le_rfl
     (Filter.Eventually.of_forall fun n => hpin_rescaled_of_records F records ind c hc n) q T₀
@@ -535,7 +535,7 @@ theorem forall_subseq_depthExtendable_of_guarded2_Cg
   subst hKh
   have hφn : ∀ n, n ≤ φ n := hφ.id_le
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  obtain ⟨ψ, hψ, hD⟩ := exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_Cg hCg
+  obtain ⟨ψ, hψ, hD⟩ := exists_subseq_forall_depthExtendable_of_guardedWindowWithCurvatureLowerBound hCg
     (Q := fun n => Q (φ n)) (G := fun n => G (φ n)) (a₀ := fun n => a₀ (φ n))
     F (fun n => ind (φ n)) (fun n => c (φ n)) (fun n => hc (φ n)) _ rfl _
     (fun n => ts (φ n)) (fun n => ys (φ n)) (fun n => R (φ n))

@@ -217,7 +217,7 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
     obtain ⟨_, _, _, _, hpointGrad⟩ := W.own_threshold_native_certificates τ htop
     obtain ⟨s, G, _, _, _, hG, _, _, _, _⟩ :=
       W.oldNative_estimates.exists_outgoingSlab_of_lt_horizon τ htop
-    have hgradNow : ∀ z, M < G.flow.scalar τ z → ∀ v : TangentSpace I3 z,
+    have hgradNow : ∀ z, M < G.flow.scalar τ z → ∀ v : TangentSpace ThreeSpaceModel z,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow τ z v| ≤
           C.Cgrad * G.flow.scalar τ z * Real.sqrt (G.flow.scalar τ z) *
             Real.sqrt ((G.flow.base.metric τ).inner z v v) := by
@@ -225,8 +225,8 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
       have hz' : M < metricScalarAt gN z := by
         change M < metricScalarAt (G.flow.base.metric τ) z at hz
         rwa [hG τ] at hz
-      change ∀ v : TangentSpace I3 z,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.base.metric τ)) z v)| ≤
+      change ∀ v : TangentSpace ThreeSpaceModel z,
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.base.metric τ)) z v)| ≤
           C.Cgrad * metricScalarAt (G.flow.base.metric τ) z *
             Real.sqrt (metricScalarAt (G.flow.base.metric τ) z) *
             Real.sqrt ((G.flow.base.metric τ).inner z v v)

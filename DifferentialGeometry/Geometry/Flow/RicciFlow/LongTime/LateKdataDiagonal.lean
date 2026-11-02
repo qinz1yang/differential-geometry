@@ -261,7 +261,7 @@ theorem exists_uniform_capWindow_trace_exclusion_for_diagonal :
   obtain ⟨c, hc, hall⟩ := hnotK_of_diagonal_cws.{u}
   refine ⟨c, hc, fun C {P g F q} hanti hδq records hP5L ind Q hslab => ?_⟩
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRn, hm₀, hdiag⟩ := hall C
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   obtain ⟨Tmin, hT⟩ := diagonalPack_nom (H := F.tower.history) (q := q) records Cb Rn ζ δ₀
     m₀ hCb (fun n => (hζ n).1) (fun n => (hδ n).1) ha₀ Q hP5L hδq hanti
   refine ⟨Tmin, fun T₀ hT₀ => ?_⟩

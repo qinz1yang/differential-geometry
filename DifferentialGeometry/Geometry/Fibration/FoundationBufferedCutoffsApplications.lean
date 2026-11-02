@@ -19,8 +19,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -46,12 +46,12 @@ theorem norm_sub_le_of_segment_fderiv_le {F : Type*} [NormedAddCommGroup F]
     exact hb t ht
 
 theorem stage_shift
-    (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
-    (f₁ f₂ : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (f₁ f₂ : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hpert₁ : ∀ p, ‖f₁ p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ 4 * gafKappa / 5 * ρ p)
     (hZM₁ : ∀ (j : P.edge.finite_centres.toFinset) p, P.edge.cutoff j.1 p = 0 →
       |gafEdgeMarker P.toLocalChartFamily P.zero j (f₁ p)| ≤ ρ j.1 / 32)
@@ -69,8 +69,8 @@ theorem stage_shift
   obtain ⟨l1, -, -, -, l5⟩ := h3 f₂ hpert₂ hZM₂
   have hC : 0 ≤ gafCutoffConstant := by unfold gafCutoffConstant; positivity
   have hρp := hρ p
-  have key : ∀ (ψ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ)
-      (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+  have key : ∀ (ψ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ)
+      (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
       (∀ t ∈ Icc (0 : ℝ) 1, DifferentiableAt ℝ ψ
         ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • z)) →
       (∀ t ∈ Icc (0 : ℝ) 1, ‖fderiv ℝ ψ

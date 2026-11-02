@@ -240,7 +240,7 @@ theorem hdistC_rescaled {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
     Tn aSeed haT hsT has pT seedTrace (fun _ => 1) L hL hroom htime hsmall hclock hR1
     (fun n => (Ho n).recordsKRescale (hc n) (recordsK n))
     (fun n => (Ho n).hcanK_rescale (hc n) (recordsK n) (hcanK n)) hacc hrad hord hT₀
-    (sepWK_of_smallAtTn (fun n => (Ho n).recordsKRescale (hc n) (recordsK n))
+    (neck_scale_separation_of_small_at_terminal_time (fun n => (Ho n).recordsKRescale (hc n) (recordsK n))
       (s := fun n => (σ n : ℝ)) (t := fun n => (σ n : ℝ)) (Tn := fun n => (Tn n : ℝ))
       (ρn := fun n => (q.rescale (c n) (hc n)).neckRadius (Tn n))
       hjt (fun n => hsT n) hhalf htime hRpos hR1 hQρ hδ' hsm')

@@ -70,7 +70,7 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
               ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
   classical
   obtain ⟨ΛΦ, KΦ, hΛΦ, hKΦ_nn, hΦfeed⟩ :=
-    ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
+    ricciCometricFourTraceCoefficient_fiberNormSq_sup_and_jetL2_bound_of_uniform_jet_bound
       (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨ΛW, KW, hΛW, hKW_nn, hWfeed⟩ :=
     linearizedRicciConnectionDifferenceOrder1KernelField_order0sup_perOrder_l2_tameEnvelope
@@ -92,20 +92,20 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
   obtain ⟨hgrid_int, hgrid_bound⟩ :=
     (exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
       (I := I) (M := M) g₀ 4 3 2 4 i).choose_spec.2
-      (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
+      (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)
       (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁)
       ΛΦ ΛW hΛΦ hΛW hΦsup hWsup
   rw [linearizedRicciConnectionDifferenceOrder1CoeffField_eq_ccOperatorFieldComp (I := I) (M := M) g₀ g₁]
   have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ 3 (2 + i)
     (iteratedCovGrad (I := I) g₀ 3 2 i
       (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2
-        (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
+        (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)
         (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁)))
     (fun x => diagonalGridGrowthFactor (E := E) i *
       ∑ n ∈ Finset.range (i + 1),
         riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + n) x
             ((iteratedCovGrad (I := I) g₀ 4 2 n
-              (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)).toSection x)
+              (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)).toSection x)
           * ∑ l ∈ Finset.range (i + 1 - n),
               riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + l) x
                 ((iteratedCovGrad (I := I) g₀ 3 4 l
@@ -114,7 +114,7 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
     (fun x =>
       riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀
-      i 3 4 2 (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
+      i 3 4 2 (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)
       (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁) x)
   refine le_trans key ?_
   rw [MeasureTheory.integral_const_mul]
@@ -128,7 +128,7 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
     Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hSa : ∑ n ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ 4 2 n
-          (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ^ 2 ≤
+          (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)‖ ^ 2 ≤
       (∑ n ∈ Finset.range (i + 1), KΦ n) *
         (1 + ∑ j ∈ Finset.range (i + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
@@ -168,7 +168,7 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
           (∑ n ∈ Finset.range (i + 1),
             riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + n) x
                 ((iteratedCovGrad (I := I) g₀ 4 2 n
-                  (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)).toSection x)
+                  (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)).toSection x)
               * ∑ l ∈ Finset.range (i + 1 - n),
                   riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + l) x
                     ((iteratedCovGrad (I := I) g₀ 3 4 l
@@ -179,7 +179,7 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
             (I := I) (M := M) g₀ 4 3 2 4 i).choose *
             (ΛW ^ 2 * ∑ n ∈ Finset.range (i + 1),
                 ‖iteratedCovGrad (I := I) g₀ 4 2 n
-                  (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ^ 2
+                  (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)‖ ^ 2
               + ΛΦ ^ 2 * ∑ l ∈ Finset.range (i + 1),
                 ‖iteratedCovGrad (I := I) g₀ 3 4 l
                   (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁)‖ ^ 2)) :=
@@ -453,7 +453,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenc
                     ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := by
   classical
   obtain ⟨CF, hCF_nn, hCF⟩ :=
-    riemannianFiberNormSq_iteratedCovGrad_ricciCometricFourTraceCastG0_diagonalProductGrid_le
+    ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGridSum
       (I := I) (M := M) g₀ hδ₀
   obtain ⟨CK, hCK_nn, hCK⟩ :=
     linearizedRicciConnectionDifferenceOrder0KernelField_jet_norm_sq_le_antidiagonalTupleGrid
@@ -474,7 +474,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenc
     fun w => Combinatorics.antidiagonalTupleGridWindow_nonneg b hb w
   have hF : ∀ n : ℕ, riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + n) x
       ((iteratedCovGrad (I := I) g₀ 4 2 n
-        (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤
+        (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)).toSection x) ≤
       CF n * Combinatorics.antidiagonalTupleGridWindow b (n + 1) :=
     fun n => hCF g₁ P htie hδ_le hδ0 hbound n x
   have hK : ∀ l : ℕ, riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + l) x
@@ -486,12 +486,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenc
     (M := M) g₀ g₁]
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
-    (I := I) (M := M) g₀ i 2 4 2 (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
+    (I := I) (M := M) g₀ i 2 4 2 (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)
     (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁) x) ?_
   have hterm : ∀ n ∈ Finset.range (i + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + n) x
           ((iteratedCovGrad (I := I) g₀ 4 2 n
-            (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)).toSection x) *
+            (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)).toSection x) *
         ∑ l ∈ Finset.range (i + 1 - n),
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + l) x
             ((iteratedCovGrad (I := I) g₀ 2 4 l
@@ -510,7 +510,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenc
       Finset.sum_le_sum (fun l _ => hK l)
     have hprod : riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + n) x
           ((iteratedCovGrad (I := I) g₀ 4 2 n
-            (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)).toSection x) *
+            (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)).toSection x) *
         (∑ l ∈ Finset.range (i + 1 - n),
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + l) x
             ((iteratedCovGrad (I := I) g₀ 2 4 l
@@ -779,7 +779,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfBackgroun
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 2) (i + 3) := by
   classical
   obtain ⟨CQ, hCQ_nn, hCQ⟩ :=
-    ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
+    ricciOrderZeroCommutatorCoefficientField_inputSlotSymm_fiberNormSq_jet_le_gridWindow
       (I := I) (M := M) g₀ hδ₀
   obtain ⟨CB, hCB_nn, hCB⟩ :=
     backgroundRicciCommutatorDiffDecompositionRemainderField_input_symm_jet_norm_sq_le_gridWindow
@@ -834,7 +834,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfBackgroun
   let Q : TensorRSSpace 2 (2 + i) I x :=
     (iteratedCovGrad (I := I) g₀ 2 2 i
       (ccInputSlotSymm (I := I) (M := M) g₀
-        (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁))).toSection x
+        (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁))).toSection x
   let B : TensorRSSpace 2 (2 + i) I x :=
     (iteratedCovGrad (I := I) g₀ 2 2 i
       (ccInputSlotSymm (I := I) (M := M) g₀
@@ -852,7 +852,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfBackgroun
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1))).toSection x
   have hsec : (iteratedCovGrad (I := I) g₀ 2 2 i
       (ccInputSlotSymm (I := I) (M := M) g₀
-          (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
+          (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁)
         + ccInputSlotSymm (I := I) (M := M) g₀
             (backgroundRicciCommutatorDiffDecompositionRemainderField (I := I) (M := M) g₀ g₁)
         + ccInputSlotSymm (I := I) (M := M) g₀
@@ -864,7 +864,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfBackgroun
               (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1))).toSection x =
       (((iteratedCovGrad (I := I) g₀ 2 2 i
           (ccInputSlotSymm (I := I) (M := M) g₀
-            (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁))).toSection x
+            (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁))).toSection x
         + (iteratedCovGrad (I := I) g₀ 2 2 i
             (ccInputSlotSymm (I := I) (M := M) g₀
               (backgroundRicciCommutatorDiffDecompositionRemainderField (I := I) (M := M) g₀

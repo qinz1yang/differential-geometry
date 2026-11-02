@@ -127,12 +127,12 @@ private theorem spatial_cap_frontier_parameters
     (hr : transitionEnd + eps⁻¹ + 1 < r) (hfit : r + eps⁻¹ + 1 ≤ D) :
     ∃ η C : ℝ, 0 < η ∧ 1 ≤ C ∧
       ∀ {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M],
-      ∀ (g : SmoothRiemannianMetric I3 (standardCapWindow D))
-        (h : SmoothRiemannianMetric I3 M) (Φ : standardCapWindow D → M),
-        IsLocalDiffeomorph I3 I3 ∞ Φ → Injective Φ →
-        (∀ (x : standardCapWindow D) (v w : TangentSpace I3 x),
-          g.inner x v w = h.inner (Φ x) (mfderiv I3 I3 Φ x v) (mfderiv I3 I3 Φ x w)) →
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M],
+      ∀ (g : SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D))
+        (h : SmoothRiemannianMetric ThreeSpaceModel M) (Φ : standardCapWindow D → M),
+        IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ Φ → Injective Φ →
+        (∀ (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+          g.inner x v w = h.inner (Φ x) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x w)) →
         metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹}
           ⌈eps⁻¹⌉₊ g (metric.restrictOpen (standardCapWindow D))
           (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η →
@@ -151,7 +151,7 @@ private theorem spatial_cap_frontier_parameters
                     x.val = (r+v.val.2) • (v.val.1 : ThreeSpace) ∧
                     nk.map v.val = Φ x) ∧
                   frontier K.carrier = range (fun q : Sphere 2 => nk.map (q,s)) ∧
-                  IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
+                  IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
                   (∀ q : Sphere 2, ∀ a : ℝ, s+a ∈ Ioo (-eps⁻¹) eps⁻¹ →
                     (nk.map (q,s+a) ∈ K.carrier ↔ a ≤ 0)) ∧
                   |metricScalarAt h (Φ p) - 1| < 1/8 ∧
@@ -211,12 +211,12 @@ theorem exists_uniform_spatial_cap_frontier_of_local_curvature
           nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →
         ∀ t ∈ Icc 0 (min η θ),
           ∀ {M' : Type*} [TopologicalSpace M'] [ChartedSpace ThreeSpace M']
-            [IsManifold I3 ∞ M'] [T2Space M'] (h : SmoothRiemannianMetric I3 M')
+            [IsManifold ThreeSpaceModel ∞ M'] [T2Space M'] (h : SmoothRiemannianMetric ThreeSpaceModel M')
             (Φ : standardCapWindow D → M'),
-            IsLocalDiffeomorph I3 I3 ∞ Φ → Injective Φ →
-            (∀ (x : standardCapWindow D) (v z : TangentSpace I3 x),
+            IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ Φ → Injective Φ →
+            (∀ (x : standardCapWindow D) (v z : TangentSpace ThreeSpaceModel x),
               (L.base.metric t).inner x v z =
-                h.inner (Φ x) (mfderiv I3 I3 Φ x v) (mfderiv I3 I3 Φ x z)) →
+                h.inner (Φ x) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x z)) →
             (∀ x : standardCapWindow D, ‖x.val‖ ≤ r+eps⁻¹ →
               1/2 < metricScalarAt h (Φ x) ∧
               metricScalarAt h (Φ x) < C) ∧
@@ -232,7 +232,7 @@ theorem exists_uniform_spatial_cap_frontier_of_local_curvature
                     x.val = (r+v.val.2) • (v.val.1 : ThreeSpace) ∧
                     nk.map v.val = Φ x) ∧
                   frontier K.carrier = range (fun q : Sphere 2 => nk.map (q,s)) ∧
-                  IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
+                  IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
                   (∀ q : Sphere 2, ∀ a : ℝ, s+a ∈ Ioo (-eps⁻¹) eps⁻¹ →
                     (nk.map (q,s+a) ∈ K.carrier ↔ a ≤ 0)) ∧
                   |metricScalarAt h (Φ p) - 1| < 1/8 ∧

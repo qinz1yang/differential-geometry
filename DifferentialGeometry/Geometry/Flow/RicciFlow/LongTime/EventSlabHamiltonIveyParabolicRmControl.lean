@@ -39,7 +39,7 @@ private theorem scalar_eq_of_eventPrefix_P6LTH (K : RetainedCoreHistory.{u}) (j 
   rw [hττ]
   exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
-theorem exists_hctrl_lateHI
+theorem exists_parabolic_curvature_control_late_hamilton_ivey
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -132,7 +132,7 @@ theorem exists_hctrl_lateHI
   have hstep : 4 * (Ctime : ℝ) * Q * (1 / (4 * (Ctime : ℝ) * Q + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one (by linarith)]
     linarith
-  obtain ⟨K₀, hK₀, hev⟩ := hsurvive_of_extendAt_lateHI
+  obtain ⟨K₀, hK₀, hev⟩ := isTracedRegion_of_extendAt_lateHamiltonIvey
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI
@@ -156,7 +156,7 @@ theorem exists_hctrl_lateHI
   exact (K n).isParabolicallyRmControlledBall_of_eventPrefix (j n) (hjt n) (htj n) (ts n)
     (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
-theorem false_of_selection_eventSlab_lateHI_prefix :
+theorem false_of_event_slab_selection_late_hamilton_ivey_prefix_parabolic_curvature_control :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -331,7 +331,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix :
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨ψ, hψ, hall⟩ := exists_subseq_htraced_extendAt_lateHI
+  obtain ⟨ψ, hψ, hall⟩ := exists_subsequence_depthExtendable_of_extendAt_lateHamiltonIvey
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI

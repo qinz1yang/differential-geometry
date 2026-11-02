@@ -106,7 +106,7 @@ theorem moise252_of_lemmaTwo
           frontier T.sourceComplex.space →
         T.basepoint = T.boundaryLoop 0 →
         Nonempty (NormalSystem.EmbeddedDisk T) → Nonempty (NormalSystem.EmbeddedDisk S)) :
-    Moise252 :=
+    OrientableLoopTheorem :=
   moise252_of_normalSystemDiskOfProper fun S hproper =>
     exists_embeddedDisk_of_stallings_induction_general lemmaTwo S hproper
 

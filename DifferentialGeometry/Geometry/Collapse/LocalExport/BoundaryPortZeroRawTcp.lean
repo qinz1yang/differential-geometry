@@ -29,7 +29,7 @@ local instance instMetricNZ''_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ} {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
@@ -39,7 +39,7 @@ local instance instChartedNZ''_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpa
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ} {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
@@ -49,7 +49,7 @@ local instance instMetricCZ''_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ} {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -60,7 +60,7 @@ theorem zero_raw_supplier {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 :
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ} {vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-      (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+      (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
           vs ζ Λz U₁ U₂ Ue₁ Ue₂),
       0 ≤ Λ → 1 ≤ Δ → 1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 1 ≤ η₁ → σ⁻¹ ≤ Lmax →
@@ -70,7 +70,7 @@ theorem zero_raw_supplier {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 :
         ∃ A₀ : ℝ² →L[ℝ] E1, A₀.comp (ContinuousLinearMap.adjoint A₀) = ContinuousLinearMap.id ℝ _ ∧
           ∀ x, dist x i < 1000 * ρ i →
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
-              A₀ (circleRawCoord P.toLocalPacketsOnB i
+              A₀ (circleRawCoord P.toLocalChartFamilyWithEdgeFamilyOn i
                 x)‖ < E₀ := by
   obtain ⟨σ, hσ, hσ1, h1⟩ := pair_complete hE hν hν1 (j := 1) le_rfl one_le_two
   obtain ⟨η, hη, hk1⟩ := h1 0 le_rfl
@@ -79,7 +79,7 @@ theorem zero_raw_supplier {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 :
       U₁ U₂ Ue₁ Ue₂ P
     hΛ hΔ hLΛ he hT hν3 hβ3 hβ2σ hβ1 hσL i hi k hk hmeet
   have hri := hρ i
-  let P' := P.toLocalPacketsOnB
+  let P' := P.toLocalChartFamilyWithEdgeFamilyOn
   have hsec := sectionalBoundedBelowAt_of_buffer P' hσ (by linarith only [hσ1]) hσL i
     (P'.circle.centres_subset hi).1
   have hno := CircleFamilyOn.no_three P.circle hi hν3 hβ3

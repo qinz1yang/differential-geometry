@@ -66,22 +66,22 @@ abbrev GridCell {n : ℕ} (i j : Fin n) := ↥(gridCellSet i j)
 theorem convex_gridCellSet {n : ℕ} (i j : Fin n) : Convex ℝ (gridCellSet i j) :=
   (convex_Icc _ _).prod (convex_Icc _ _)
 
-noncomputable def gridCell00 {n : ℕ} (hn : 0 < n) (i j : Fin n) : GridCell i j :=
+noncomputable def gridCellLowerLeft {n : ℕ} (hn : 0 < n) (i j : Fin n) : GridCell i j :=
   ⟨((standardTime n i.castSucc : ℝ), (standardTime n j.castSucc : ℝ)),
     ⟨⟨le_rfl, by exact_mod_cast standardTime_castSucc_le_succ hn i⟩,
       ⟨le_rfl, by exact_mod_cast standardTime_castSucc_le_succ hn j⟩⟩⟩
 
-noncomputable def gridCell10 {n : ℕ} (hn : 0 < n) (i j : Fin n) : GridCell i j :=
+noncomputable def gridCellLowerRight {n : ℕ} (hn : 0 < n) (i j : Fin n) : GridCell i j :=
   ⟨((standardTime n i.succ : ℝ), (standardTime n j.castSucc : ℝ)),
     ⟨⟨by exact_mod_cast standardTime_castSucc_le_succ hn i, le_rfl⟩,
       ⟨le_rfl, by exact_mod_cast standardTime_castSucc_le_succ hn j⟩⟩⟩
 
-noncomputable def gridCell01 {n : ℕ} (hn : 0 < n) (i j : Fin n) : GridCell i j :=
+noncomputable def gridCellUpperLeft {n : ℕ} (hn : 0 < n) (i j : Fin n) : GridCell i j :=
   ⟨((standardTime n i.castSucc : ℝ), (standardTime n j.succ : ℝ)),
     ⟨⟨le_rfl, by exact_mod_cast standardTime_castSucc_le_succ hn i⟩,
       ⟨by exact_mod_cast standardTime_castSucc_le_succ hn j, le_rfl⟩⟩⟩
 
-noncomputable def gridCell11 {n : ℕ} (hn : 0 < n) (i j : Fin n) : GridCell i j :=
+noncomputable def gridCellUpperRight {n : ℕ} (hn : 0 < n) (i j : Fin n) : GridCell i j :=
   ⟨((standardTime n i.succ : ℝ), (standardTime n j.succ : ℝ)),
     ⟨⟨by exact_mod_cast standardTime_castSucc_le_succ hn i, le_rfl⟩,
       ⟨by exact_mod_cast standardTime_castSucc_le_succ hn j, le_rfl⟩⟩⟩
@@ -99,19 +99,19 @@ def gridCellMap {X : Type u} [TopologicalSpace X] (H : C(I × I, X))
   H.comp (gridCellInclusion i j)
 
 noncomputable def cellBottom {n : ℕ} (hn : 0 < n) (i j : Fin n) :
-    _root_.Path (gridCell00 hn i j) (gridCell10 hn i j) :=
+    _root_.Path (gridCellLowerLeft hn i j) (gridCellLowerRight hn i j) :=
   convexSubtypeSegment (convex_gridCellSet i j) _ _
 
 noncomputable def cellRight {n : ℕ} (hn : 0 < n) (i j : Fin n) :
-    _root_.Path (gridCell10 hn i j) (gridCell11 hn i j) :=
+    _root_.Path (gridCellLowerRight hn i j) (gridCellUpperRight hn i j) :=
   convexSubtypeSegment (convex_gridCellSet i j) _ _
 
 noncomputable def cellLeft {n : ℕ} (hn : 0 < n) (i j : Fin n) :
-    _root_.Path (gridCell00 hn i j) (gridCell01 hn i j) :=
+    _root_.Path (gridCellLowerLeft hn i j) (gridCellUpperLeft hn i j) :=
   convexSubtypeSegment (convex_gridCellSet i j) _ _
 
 noncomputable def cellTop {n : ℕ} (hn : 0 < n) (i j : Fin n) :
-    _root_.Path (gridCell01 hn i j) (gridCell11 hn i j) :=
+    _root_.Path (gridCellUpperLeft hn i j) (gridCellUpperRight hn i j) :=
   convexSubtypeSegment (convex_gridCellSet i j) _ _
 
 noncomputable def gridBottom {X : Type u} [TopologicalSpace X] (H : C(I × I, X))

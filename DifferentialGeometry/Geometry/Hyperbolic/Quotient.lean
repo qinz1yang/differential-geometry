@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
 import DifferentialGeometry.Geometry.Exponential.Cartan.Norm
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Hyperbolic.DeckRepresentationPortHGI
+import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverDeckRepresentation
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import DifferentialGeometry.Geometry.Metric.Isometry.Topology
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds

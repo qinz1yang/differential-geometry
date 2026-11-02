@@ -19,23 +19,23 @@ open DifferentialGeometry.Toponogov
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W]
+  [IsManifold ThreeSpaceModel ∞ W]
 
-variable {g : SmoothRiemannianMetric I3 W}
+variable {g : SmoothRiemannianMetric ThreeSpaceModel W}
 
 attribute [local instance] EndAngles.metric
 
-structure ScaleDirectionNet (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) : Prop where
+structure ScaleDirectionNet (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) : Prop where
   net : ∀ eta > 0, ∃ A : Finset (EndRay H.endpoint), ∃ d > 0, ∀ b : EndRay H.endpoint,
     ∃ a ∈ A, ∀ s ∈ Ioc (0 : ℝ) (min d (min b.length a.length)),
       dist (a.point s) (b.point s) < eta * s
 
-structure ScaleSeparatedEndRays (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) : Prop where
+structure ScaleSeparatedEndRays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) : Prop where
   separated : ∃ a b : EndRay H.endpoint, ∃ c > 0, ∃ d > 0,
     ∀ s ∈ Ioc (0 : ℝ) (min d (min a.length b.length)),
       c * s ≤ dist (a.point s) (b.point s)
 
-structure SeparatedEndRays (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+structure SeparatedEndRays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (angles : EndAngles H) : Prop where
   separated : ∃ a b : EndRay H.endpoint, ∃ beta > 0, ∃ d > 0,
     ∀ s ∈ Ioc (0 : ℝ) (min d (min a.length b.length)), beta ≤ endComparisonAngle a b s s
@@ -215,11 +215,11 @@ theorem separatedEndRays_of_exists_pos_angle (H : FiniteHorn g) (angles : EndAng
   exact hlow.le.trans hmono'
 
 theorem finite_horn_direction_compactness_of_inputs
-    (hnet : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    (hnet : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ScaleDirectionNet g H)
-    (hsep : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    (hsep : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ angles : EndAngles H, SeparatedEndRays g H angles) :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ angles : EndAngles H, letI := angles.metric;
         TotallyBounded (Set.univ : Set angles.quotient) ∧
           CompactSpace (UniformSpace.Completion angles.quotient) ∧
@@ -239,11 +239,11 @@ theorem separatedEndRays_iff_exists_pos_angle (H : FiniteHorn g) (angles : EndAn
   ⟨exists_pos_angle_of_separatedEndRays H angles, separatedEndRays_of_exists_pos_angle H angles⟩
 
 theorem finite_horn_direction_compactness_of_geometric_inputs
-    (hnet : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    (hnet : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ScaleDirectionNet g H)
-    (hsep : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    (hsep : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ScaleSeparatedEndRays g H) :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ angles : EndAngles H, letI := angles.metric;
         TotallyBounded (Set.univ : Set angles.quotient) ∧
           CompactSpace (UniformSpace.Completion angles.quotient) ∧

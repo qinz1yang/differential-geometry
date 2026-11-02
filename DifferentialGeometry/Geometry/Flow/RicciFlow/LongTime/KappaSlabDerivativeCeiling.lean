@@ -56,7 +56,7 @@ theorem ceil_of_ratio {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
     (fun t hσt htτ => hratio σ t hσ hσt htτ) t ht0 (htT.trans hT)
   exact hbound.trans hQ
 
-theorem ceiling_of_C127prime_minInd_gen {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
+theorem inv_mul_sq_le_of_antitoneOn_of_ratio_window {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hΛ : 1 ≤ Λ)
     (hratio : ∀ t' t : ℝ, 0 ≤ t' → t' ≤ t → t ≤ t' + τ₀ → ρ t' ≤ Λ * ρ t)
     {H Tno σo r Q : ℝ} (hσo : 0 ≤ σo) (hH0 : 0 ≤ H) (hind : H ≤ Tno + 1)
@@ -65,17 +65,17 @@ theorem ceiling_of_C127prime_minInd_gen {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ 
   have hT : H ≤ σo + τ₀ := by linarith
   exact ceil_of_ratio hρ hpos hΛ hratio hσo hT hQ H hH0 le_rfl
 
-theorem ceiling_of_C127prime_minInd {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
+theorem inv_mul_sq_le_of_antitoneOn_of_ratio_unit_window {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hτ₀ : 2 ≤ τ₀) (hΛ : 1 ≤ Λ)
     (hratio : ∀ t' t : ℝ, 0 ≤ t' → t' ≤ t → t ≤ t' + τ₀ → ρ t' ≤ Λ * ρ t)
     {H Tno σo r Q : ℝ} (hσo : 0 ≤ σo) (hH0 : 0 ≤ H) (hind : H ≤ Tno + 1)
     (hsel : Tno - σo ≤ r ^ 2 / 2) (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (hQ : Λ ^ 2 * (ρ σo ^ 2)⁻¹ ≤ Q) : (ρ H ^ 2)⁻¹ ≤ Q := by
   have hr2 : r ^ 2 ≤ 1 := pow_le_one₀ hr0 hr1
-  exact ceiling_of_C127prime_minInd_gen hρ hpos hΛ hratio hσo hH0 hind hsel
+  exact inv_mul_sq_le_of_antitoneOn_of_ratio_window hρ hpos hΛ hratio hσo hH0 hind hsel
     (by linarith) hQ
 
-theorem hslabK_of_C127prime_minInd {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem event_slabs_derivative_last_of_time_derivative_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
     (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hτ₀ : 2 ≤ τ₀)
@@ -86,11 +86,11 @@ theorem hslabK_of_C127prime_minInd {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ n, (F.tower.history (ind n)).EventSlabsDerivative Ctime₀ (Qs n)
       (Fin.last (F.tower.history (ind n)).eventCount) :=
   hslabK_of_supply hTD hC hρ hpos ind Qs fun n =>
-    ceiling_of_C127prime_minInd hρ hpos hτ₀ hΛ hratio (hσo n)
+    inv_mul_sq_le_of_antitoneOn_of_ratio_unit_window hρ hpos hτ₀ hΛ hratio (hσo n)
       ((F.tower.horizon_eq (ind n)).symm ▸ Nat.cast_nonneg (ind n))
       ((F.tower.horizon_eq (ind n)).le.trans (hind n)) (hsel n) (hr0 n) (hr1 n) (hQs n)
 
-theorem hfinalDt_of_C127prime_minInd {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem event_slabs_and_last_slab_derivative_of_time_derivative_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
     (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hτ₀ : 2 ≤ τ₀)
@@ -106,7 +106,7 @@ theorem hfinalDt_of_C127prime_minInd {P : OrientedThreeStage.{u}} {g : P.Metric}
         (((K n).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).DerivativeBoundBefore
           Ctime₀ (c n * Qo n) (K n).horizon) :=
   hfinalDt_of_supply hTD hC hρ hpos ind c hc Qo fun n =>
-    ceiling_of_C127prime_minInd hρ hpos hτ₀ hΛ hratio (hσo n)
+    inv_mul_sq_le_of_antitoneOn_of_ratio_unit_window hρ hpos hτ₀ hΛ hratio (hσo n)
       ((F.tower.horizon_eq (ind n)).symm ▸ Nat.cast_nonneg (ind n))
       ((F.tower.horizon_eq (ind n)).le.trans (hind n)) (hsel n) (hr0 n) (hr1 n) (hQo n)
 

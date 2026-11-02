@@ -118,7 +118,7 @@ theorem constant_radius_tag_budget
     (hσs : σs ∈ Icc (0 : ℝ) 1) (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1)
     (hεr : εr ∈ Icc (0 : ℝ) 1) (he : e ≤ 1 / 20)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j))
-    (i : CGPTag L.toLocalChartFamily Z) (hiρ : i ≠ cgpScaleTag L.toLocalChartFamily Z)
+    (i : GlobalBlockIndex L.toLocalChartFamily Z) (hiρ : i ≠ cgpScaleTag L.toLocalChartFamily Z)
     (hiE : i ≠ cgpEdgeTag L.toLocalChartFamily Z) {x : X}
     (hx : x ∈ tsupport (cgpCutoff L.toLocalChartFamily Z i)) (v : TangentSpace 𝓘(ℝ, E3) x) :
     ‖mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap L.toLocalChartFamily Z y i) x v‖ ≤

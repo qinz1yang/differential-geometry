@@ -276,8 +276,8 @@ private theorem exists_local_gradientLike [SigmaCompactSpace M] {f₁ : M → �
     hUdisj.mono (fun x hx => (hcqimg hx).1.2) (fun x hx => (hcrimg hx).1.2)
   set Bq : Set M := cq.χ '' {y | morseNorm n y < cq.r₀} with hBqdef
   set Br : Set M := cr.χ '' {y | morseNorm n y < cr.r₀} with hBrdef
-  have hBqo : IsOpen Bq := cq.isOpen_image_of_lt (by linarith [cq.hr₀R, cq.hRR', cq.hr₀])
-  have hBro : IsOpen Br := cr.isOpen_image_of_lt (by linarith [cr.hr₀R, cr.hRR', cr.hr₀])
+  have hBqo : IsOpen Bq := cq.isOpen_image_of_lt (by linarith [cq.hr₀R, cq.normalFormRadius_lt_chartBallRadius, cq.hr₀])
+  have hBro : IsOpen Br := cr.isOpen_image_of_lt (by linarith [cr.hr₀R, cr.normalFormRadius_lt_chartBallRadius, cr.hr₀])
   set Kreg : Set M := Kc \ (Bq ∪ Br) with hKregdef
   have hKregc : IsCompact Kreg := hKc.diff (hBqo.union hBro)
   have hKreg : ∀ x ∈ Kreg, ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f₁ x := by
@@ -733,8 +733,8 @@ theorem exists_gradientLike_add_two_critical_points [SigmaCompactSpace M] [Decid
     exists_local_gradientLike hf₁ hKcc hOo hKcO hqr (hψKint hqK) (hψKint hrK) hqab hrab hcritO hε
   set Sq : Set M := dq.χ '' {y | morseNorm n y ≤ dq.R} with hSqdef
   set Sr : Set M := dr.χ '' {y | morseNorm n y ≤ dr.R} with hSrdef
-  have hSqc : IsCompact Sq := dq.isCompact_image_le dq.hRR'
-  have hSrc : IsCompact Sr := dr.isCompact_image_le dr.hRR'
+  have hSqc : IsCompact Sq := dq.isCompact_image_le dq.normalFormRadius_lt_chartBallRadius
+  have hSrc : IsCompact Sr := dr.isCompact_image_le dr.normalFormRadius_lt_chartBallRadius
   have hSqb : Sq ⊆ dq.χ '' Metric.ball 0 dq.R' := image_mono fun y hy => dq.mem_ball_of_le hy
   have hSrb : Sr ⊆ dr.χ '' Metric.ball 0 dr.R' := image_mono fun y hy => dr.mem_ball_of_le hy
   have hSint : B.ψ '' K ∪ Sq ∪ Sr ⊆ interior Kc :=
@@ -804,7 +804,7 @@ theorem exists_gradientLike_add_two_critical_points [SigmaCompactSpace M] [Decid
         r₀ := (D.chart p hp).r₀
         hr₀ := (D.chart p hp).hr₀
         hr₀R := (D.chart p hp).hr₀R
-        hRR' := (D.chart p hp).hRR'
+        normalFormRadius_lt_chartBallRadius := (D.chart p hp).normalFormRadius_lt_chartBallRadius
         hχ0 := (D.chart p hp).hχ0
         hball := (D.chart p hp).hball
         hsrc := (D.chart p hp).hsrc

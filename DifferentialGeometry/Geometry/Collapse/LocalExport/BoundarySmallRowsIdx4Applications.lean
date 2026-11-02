@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducerApplicationsIdx
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroRankScaleAtSuccessor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportApplicationsIdx
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsApplicationsIdx
 
@@ -20,7 +20,7 @@ open DifferentialGeometry.MetricGeometry
 
 universe u
 
-theorem standing_eventually_bbr03 :
+theorem standing_eventually_of_no_threshold :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
           NearlyCuspidalBoundary W g K w → Prop),
@@ -46,7 +46,7 @@ theorem standing_eventually_bbr03 :
   exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1, fun n => (hseq n).2.2,
     hP hδ₀ hδ₀S K hK A W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-theorem scaled_ball_interior_eventually_bbr03 :
+theorem scaled_ball_interior_eventually_of_no_threshold :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
@@ -85,7 +85,7 @@ attribute [local instance] interiorCharted interiorManifold
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem eventually_zero_shell_rank_scale_boundary_bbr03 :
+theorem eventually_zero_shell_rank_scale_boundary_of_no_threshold :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {β : ℕ → ℝ}, 0 < β 1 → β 1 < 1 → ∀ {ζ cap : ℝ}, β 1 < ζ → ζ < 1 → 0 < cap →
@@ -141,7 +141,7 @@ theorem eventually_zero_shell_rank_scale_boundary_bbr03 :
   exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1, fun n => (hseq n).2.2,
     hP hT hTΛ he he1 hΛ hw hwc hδ₀ hδ₀S W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-theorem eventually_zero_shell_coordinate_original_bbr03 :
+theorem eventually_zero_shell_coordinate_original_of_no_threshold :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {β : ℕ → ℝ}, 0 < β 1 → β 1 < 1 → ∀ {ζ cap : ℝ}, β 1 < ζ → ζ < 1 → 0 < cap →

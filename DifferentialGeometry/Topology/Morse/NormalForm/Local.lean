@@ -181,7 +181,7 @@ def morseHead (x : MorseModel (n + 1)) : ℝ :=
 def morseCons (h : ℝ) (t : MorseModel n) : MorseModel (n + 1) :=
   Fin.cons h t
 
-def morseE0 : MorseModel (n + 1) :=
+def morseFirstBasisVector : MorseModel (n + 1) :=
   Fin.cons (1 : ℝ) 0
 
 def morseZeroTail : MorseModel (n + 1) :=
@@ -204,11 +204,11 @@ theorem morse_cons_decompose (x : MorseModel (n + 1)) :
   | succ j => simp [morseTail, morseCons]
 
 theorem morseCons_eq_smul_add (h : ℝ) (t : MorseModel n) :
-    morseCons h t = h • morseE0 + morseCons (0 : ℝ) t := by
+    morseCons h t = h • morseFirstBasisVector + morseCons (0 : ℝ) t := by
   funext i
   cases i using Fin.cases with
-  | zero => simp [morseE0, morseCons]
-  | succ j => simp [morseE0, morseCons]
+  | zero => simp [morseFirstBasisVector, morseCons]
+  | succ j => simp [morseFirstBasisVector, morseCons]
 
 theorem morseCons_add (h₁ h₂ : ℝ) (t₁ t₂ : MorseModel n) :
     morseCons (h₁ + h₂) (t₁ + t₂) = morseCons h₁ t₁ + morseCons h₂ t₂ := by
@@ -249,19 +249,19 @@ noncomputable def morseConsLinear : (ℝ × MorseModel n) →ₗ[ℝ] MorseModel
 
 noncomputable def morsePivot (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (x : MorseModel (n + 1)) : ℝ :=
-  a x morseE0 morseE0
+  a x morseFirstBasisVector morseFirstBasisVector
 
 noncomputable def morseComplete (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (x : MorseModel (n + 1)) : ℝ :=
-  morseHead x + a x morseE0 (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x
+  morseHead x + a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x
 
 theorem morse_bilinear_expand
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (x : MorseModel (n + 1)) (h : ℝ) (t : MorseModel n) :
-    a x (h • morseE0 + morseCons (0 : ℝ) t) (h • morseE0 + morseCons (0 : ℝ) t) =
-      h ^ 2 * a x morseE0 morseE0 +
-        h * a x morseE0 (morseCons (0 : ℝ) t) +
-        h * a x (morseCons (0 : ℝ) t) morseE0 +
+    a x (h • morseFirstBasisVector + morseCons (0 : ℝ) t) (h • morseFirstBasisVector + morseCons (0 : ℝ) t) =
+      h ^ 2 * a x morseFirstBasisVector morseFirstBasisVector +
+        h * a x morseFirstBasisVector (morseCons (0 : ℝ) t) +
+        h * a x (morseCons (0 : ℝ) t) morseFirstBasisVector +
         a x (morseCons (0 : ℝ) t) (morseCons (0 : ℝ) t) := by
   simp [map_add, map_smul]
   ring
@@ -273,12 +273,12 @@ theorem morse_complete_square
     a x x x =
       morsePivot a x * (morseComplete a x) ^ 2 +
         a x (morseCons (0 : ℝ) (morseTail x)) (morseCons (0 : ℝ) (morseTail x)) -
-          a x (morseCons (0 : ℝ) (morseTail x)) morseE0 *
-            a x morseE0 (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x := by
+          a x (morseCons (0 : ℝ) (morseTail x)) morseFirstBasisVector *
+            a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x := by
   let B : LinearMap.BilinForm ℝ (ℝ × MorseModel n) :=
     (a x).compl₁₂ morseConsLinear morseConsLinear
   have hBpiv : B (1, 0) (1, 0) ≠ 0 := by
-    simpa [B, morseConsLinear, morsePivot, morseE0, morseCons] using hpiv
+    simpa [B, morseConsLinear, morsePivot, morseFirstBasisVector, morseCons] using hpiv
   have hBsym : B.IsSymm := by
     refine ⟨fun p q => ?_⟩
     simp only [B, LinearMap.compl₁₂_apply]
@@ -289,7 +289,7 @@ theorem morse_complete_square
     dsimp [B, LinearMap.compl₁₂_apply, morseConsLinear]
     rw [← morse_cons_decompose x]
   rw [hleft] at hmain
-  simpa [B, morseConsLinear, morseComplete, morsePivot, morseE0, morseCons] using hmain
+  simpa [B, morseConsLinear, morseComplete, morsePivot, morseFirstBasisVector, morseCons] using hmain
 
 noncomputable def morseCompletionMap
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
@@ -326,8 +326,8 @@ theorem morse_complete_square_sqrt
     a x x x =
       SignType.sign (morsePivot a x) * (morseHead (morseCompletionMap a x)) ^ 2 +
         a x (morseCons (0 : ℝ) (morseTail x)) (morseCons (0 : ℝ) (morseTail x)) -
-          a x (morseCons (0 : ℝ) (morseTail x)) morseE0 *
-            a x morseE0 (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x := by
+          a x (morseCons (0 : ℝ) (morseTail x)) morseFirstBasisVector *
+            a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x := by
   rw [morse_complete_square a hsym x hpiv]
   rw [morseHead_completionMap]
   rw [morse_sign_sqrt_square]
@@ -337,8 +337,8 @@ noncomputable def morseReducedInner
     (x : MorseModel (n + 1)) (v : MorseModel n) : MorseModel n →ₗ[ℝ] ℝ :=
   { toFun := fun w =>
       a x (morseCons (0 : ℝ) v) (morseCons (0 : ℝ) w) -
-        a x (morseCons (0 : ℝ) v) morseE0 *
-          a x morseE0 (morseCons (0 : ℝ) w) / morsePivot a x
+        a x (morseCons (0 : ℝ) v) morseFirstBasisVector *
+          a x morseFirstBasisVector (morseCons (0 : ℝ) w) / morsePivot a x
     map_add' := by
       intro w₁ w₂
       simp [map_add]
@@ -371,8 +371,8 @@ theorem morseReducedFamily_apply
     (x : MorseModel (n + 1)) (v w : MorseModel n) :
     morseReducedFamily a x v w =
       a x (morseCons (0 : ℝ) v) (morseCons (0 : ℝ) w) -
-        a x (morseCons (0 : ℝ) v) morseE0 *
-          a x morseE0 (morseCons (0 : ℝ) w) / morsePivot a x := by
+        a x (morseCons (0 : ℝ) v) morseFirstBasisVector *
+          a x morseFirstBasisVector (morseCons (0 : ℝ) w) / morsePivot a x := by
   rfl
 
 theorem morseReducedFamily_sym (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
@@ -380,8 +380,8 @@ theorem morseReducedFamily_sym (a : MorseModel (n + 1) → LinearMap.BilinForm �
     morseReducedFamily a x v w = morseReducedFamily a x w v := by
   rw [morseReducedFamily_apply, morseReducedFamily_apply]
   rw [hsym x (morseCons (0 : ℝ) v) (morseCons (0 : ℝ) w)]
-  rw [hsym x (morseCons (0 : ℝ) v) morseE0]
-  rw [hsym x morseE0 (morseCons (0 : ℝ) w)]
+  rw [hsym x (morseCons (0 : ℝ) v) morseFirstBasisVector]
+  rw [hsym x morseFirstBasisVector (morseCons (0 : ℝ) w)]
   ring
 
 theorem morseHead_add (v w : MorseModel (n + 1)) :
@@ -450,7 +450,7 @@ theorem morseTail_completionDeriv (a : MorseModel (n + 1) → LinearMap.BilinFor
   funext i
   simp [morseCompletionDeriv, morseCompletionDerivMap, morseTail, morseCons]
 
-theorem apply_eq_apply_morseCons_tail_of_apply_morseE0_eq_zero (d' : MorseModel (n + 1) →L[ℝ] ℝ) (hd₀ : d' morseE0 = 0)
+theorem apply_eq_apply_morseCons_zero_tail_of_apply_morseFirstBasisVector_eq_zero (d' : MorseModel (n + 1) →L[ℝ] ℝ) (hd₀ : d' morseFirstBasisVector = 0)
     (v : MorseModel (n + 1)) :
     d' v = d' (morseCons (0 : ℝ) (morseTail v)) := by
   conv_lhs =>
@@ -458,7 +458,7 @@ theorem apply_eq_apply_morseCons_tail_of_apply_morseE0_eq_zero (d' : MorseModel 
   rw [map_add, map_smul, hd₀, smul_eq_mul, mul_zero, zero_add]
 
 theorem morseCompletionDeriv_injective (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
-    (d' : MorseModel (n + 1) →L[ℝ] ℝ) (hpiv : morsePivot a 0 ≠ 0) (hd₀ : d' morseE0 = 0) :
+    (d' : MorseModel (n + 1) →L[ℝ] ℝ) (hpiv : morsePivot a 0 ≠ 0) (hd₀ : d' morseFirstBasisVector = 0) :
     Function.Injective (morseCompletionDeriv a d') := by
   intro v w h
   have hhead : Real.sqrt |morsePivot a 0| * (morseHead v + d' v / morsePivot a 0) =
@@ -474,8 +474,8 @@ theorem morseCompletionDeriv_injective (a : MorseModel (n + 1) → LinearMap.Bil
     exact (Real.sqrt_pos.2 (abs_pos.mpr hpiv)).ne'
   have hmain : morseHead v + d' v / morsePivot a 0 = morseHead w + d' w / morsePivot a 0 := by
     exact (mul_left_cancel₀ hsq hhead)
-  have hdv : d' v = d' (morseCons (0 : ℝ) (morseTail v)) := apply_eq_apply_morseCons_tail_of_apply_morseE0_eq_zero d' hd₀ v
-  have hdw : d' w = d' (morseCons (0 : ℝ) (morseTail w)) := apply_eq_apply_morseCons_tail_of_apply_morseE0_eq_zero d' hd₀ w
+  have hdv : d' v = d' (morseCons (0 : ℝ) (morseTail v)) := apply_eq_apply_morseCons_zero_tail_of_apply_morseFirstBasisVector_eq_zero d' hd₀ v
+  have hdw : d' w = d' (morseCons (0 : ℝ) (morseTail w)) := apply_eq_apply_morseCons_zero_tail_of_apply_morseFirstBasisVector_eq_zero d' hd₀ w
   have hd'eq : d' v = d' w := by
     rw [hdv, hdw, htail]
   have hh : morseHead v = morseHead w := by
@@ -485,7 +485,7 @@ theorem morseCompletionDeriv_injective (a : MorseModel (n + 1) → LinearMap.Bil
   rw [hh, htail]
 
 theorem morseCompletionDeriv_surjective (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
-    (d' : MorseModel (n + 1) →L[ℝ] ℝ) (hpiv : morsePivot a 0 ≠ 0) (hd₀ : d' morseE0 = 0) :
+    (d' : MorseModel (n + 1) →L[ℝ] ℝ) (hpiv : morsePivot a 0 ≠ 0) (hd₀ : d' morseFirstBasisVector = 0) :
     Function.Surjective (morseCompletionDeriv a d') := by
   intro y
   let s : ℝ := Real.sqrt |morsePivot a 0|
@@ -496,7 +496,7 @@ theorem morseCompletionDeriv_surjective (a : MorseModel (n + 1) → LinearMap.Bi
   refine ⟨v, ?_⟩
   have hd' : d' v = d' (morseCons (0 : ℝ) (morseTail y)) := by
     have hsplit : v =
-        (morseHead y / s - d' (morseCons (0 : ℝ) (morseTail y)) / morsePivot a 0) • morseE0 +
+        (morseHead y / s - d' (morseCons (0 : ℝ) (morseTail y)) / morsePivot a 0) • morseFirstBasisVector +
           morseCons (0 : ℝ) (morseTail y) := by
       rw [← morseCons_eq_smul_add (morseHead y / s - d' (morseCons (0 : ℝ) (morseTail y)) / morsePivot a 0)
         (morseTail y)]
@@ -518,12 +518,12 @@ theorem morseCompletionDeriv_surjective (a : MorseModel (n + 1) → LinearMap.Bi
 
 theorem morseComplete_zero (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1))) :
     morseComplete a 0 = 0 := by
-  have hz : a 0 morseE0 (morseCons (0 : ℝ) (morseTail (0 : MorseModel (n + 1)))) = 0 := by
+  have hz : a 0 morseFirstBasisVector (morseCons (0 : ℝ) (morseTail (0 : MorseModel (n + 1)))) = 0 := by
     have hz' : morseCons (0 : ℝ) (morseTail (0 : MorseModel (n + 1))) = 0 := by
       funext i
       cases i using Fin.cases <;> simp [morseCons, morseTail]
     rw [hz']
-    exact map_zero (a 0 morseE0)
+    exact map_zero (a 0 morseFirstBasisVector)
   simp [morseComplete, morseHead, hz]
 
 noncomputable def morseHeadProj : MorseModel (n + 1) →L[ℝ] ℝ :=
@@ -568,7 +568,7 @@ theorem hasFDerivAt_morseComplete
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (p' d' : MorseModel (n + 1) →L[ℝ] ℝ)
     (hs : HasFDerivAt (fun x => morsePivot a x) p' 0)
-    (hd : HasFDerivAt (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x))) d' 0)
+    (hd : HasFDerivAt (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x))) d' 0)
     (hpiv : morsePivot a 0 ≠ 0) :
     HasFDerivAt (morseComplete a) (morseCompleteDeriv a d') 0 := by
   have hinvDeriv : HasFDerivAt (fun x => (morsePivot a x)⁻¹)
@@ -577,41 +577,41 @@ theorem hasFDerivAt_morseComplete
         ((1 : ℝ →L[ℝ] ℝ).smulRight (-(morsePivot a 0 ^ 2)⁻¹)) (morsePivot a 0) := by
       exact hasDerivAt_iff_hasFDerivAt.mpr (hasDerivAt_inv hpiv)
     exact HasFDerivAt.comp 0 (hg := hinvAt) (hf := hs)
-  have hnum0 : a 0 morseE0 (morseCons (0 : ℝ) (morseTail (0 : MorseModel (n + 1)))) = 0 := by
+  have hnum0 : a 0 morseFirstBasisVector (morseCons (0 : ℝ) (morseTail (0 : MorseModel (n + 1)))) = 0 := by
     have hz : morseCons (0 : ℝ) (morseTail (0 : MorseModel (n + 1))) = 0 := by
       funext i
       cases i using Fin.cases <;> simp [morseCons, morseTail]
     rw [hz]
-    exact map_zero (a 0 morseE0)
+    exact map_zero (a 0 morseFirstBasisVector)
   have hmul : HasFDerivAt
-      (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x)) * (morsePivot a x)⁻¹)
+      (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) * (morsePivot a x)⁻¹)
       ((morsePivot a 0)⁻¹ • d') 0 := by
     have hmul' : HasFDerivAt
-        (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x)) * (morsePivot a x)⁻¹)
-        ((a 0 morseE0 (morseCons (0 : ℝ) (morseTail (0 : MorseModel (n + 1))))) •
+        (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) * (morsePivot a x)⁻¹)
+        ((a 0 morseFirstBasisVector (morseCons (0 : ℝ) (morseTail (0 : MorseModel (n + 1))))) •
             (((1 : ℝ →L[ℝ] ℝ).smulRight (-(morsePivot a 0 ^ 2)⁻¹)).comp p') +
           (morsePivot a 0)⁻¹ • d') 0 :=
       HasFDerivAt.mul hd hinvDeriv
-    have hdeq : ((a 0 morseE0 (morseCons (0 : ℝ) (morseTail (0 : MorseModel (n + 1))))) •
+    have hdeq : ((a 0 morseFirstBasisVector (morseCons (0 : ℝ) (morseTail (0 : MorseModel (n + 1))))) •
             (((1 : ℝ →L[ℝ] ℝ).smulRight (-(morsePivot a 0 ^ 2)⁻¹)).comp p') +
           (morsePivot a 0)⁻¹ • d') = ((morsePivot a 0)⁻¹ • d') := by
       ext v
       simp [hnum0]
     simpa [hdeq] using hmul'
   have hsum : HasFDerivAt
-      (fun x => morseHead x + a x morseE0 (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x)
+      (fun x => morseHead x + a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x)
       (morseCompleteDeriv a d') 0 := by
     have hdiv : HasFDerivAt
-        (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x)
+        (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x)
         ((morsePivot a 0)⁻¹ • d') 0 := by
       simpa [div_eq_mul_inv] using hmul
     have hadd : HasFDerivAt
-        (fun x => morseHead x + a x morseE0 (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x)
+        (fun x => morseHead x + a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x)
         (morseHeadProj + (morsePivot a 0)⁻¹ • d') 0 :=
       HasFDerivAt.add hasFDerivAt_morseHead hdiv
     simpa [morseCompleteDeriv] using hadd
   change HasFDerivAt
-    (fun x => morseHead x + a x morseE0 (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x)
+    (fun x => morseHead x + a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) / morsePivot a x)
     (morseCompleteDeriv a d') 0
   exact hsum
 
@@ -632,7 +632,7 @@ theorem hasFDerivAt_morseCompletionMap
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (p' d' : MorseModel (n + 1) →L[ℝ] ℝ)
     (hs : HasFDerivAt (fun x => morsePivot a x) p' 0)
-    (hd : HasFDerivAt (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x))) d' 0)
+    (hd : HasFDerivAt (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x))) d' 0)
     (hpiv : morsePivot a 0 ≠ 0) :
     HasFDerivAt (morseCompletionMap a) (morseCompletionDeriv a d').toContinuousLinearMap 0 := by
   have hsqrt := hasFDerivAt_sqrt_abs_morsePivot a p' hs hpiv
@@ -698,7 +698,7 @@ theorem hasFDerivAt_morseCompletionMap
 
 noncomputable def morseCompletionDerivCLE
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
-    (d' : MorseModel (n + 1) →L[ℝ] ℝ) (hpiv : morsePivot a 0 ≠ 0) (hd₀ : d' morseE0 = 0) :
+    (d' : MorseModel (n + 1) →L[ℝ] ℝ) (hpiv : morsePivot a 0 ≠ 0) (hd₀ : d' morseFirstBasisVector = 0) :
     MorseModel (n + 1) ≃L[ℝ] MorseModel (n + 1) :=
   (LinearEquiv.ofBijective (morseCompletionDeriv a d')
     ⟨morseCompletionDeriv_injective a d' hpiv hd₀,
@@ -708,8 +708,8 @@ theorem hasFDerivAt_morseCompletionMap_continuousLinearEquiv
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (p' d' : MorseModel (n + 1) →L[ℝ] ℝ)
     (hs : HasFDerivAt (fun x => morsePivot a x) p' 0)
-    (hd : HasFDerivAt (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x))) d' 0)
-    (hpiv : morsePivot a 0 ≠ 0) (hd₀ : d' morseE0 = 0) :
+    (hd : HasFDerivAt (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x))) d' 0)
+    (hpiv : morsePivot a 0 ≠ 0) (hd₀ : d' morseFirstBasisVector = 0) :
     HasFDerivAt (morseCompletionMap a)
       (morseCompletionDerivCLE a d' hpiv hd₀ : MorseModel (n + 1) →L[ℝ] MorseModel (n + 1)) 0 := by
   have heq :
@@ -733,7 +733,7 @@ theorem contDiffAt_morsePivotSqrt
 theorem contDiffAt_morseComplete
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (hcontp : ContDiffAt ℝ 1 (fun x => morsePivot a x) 0)
-    (hcontd : ContDiffAt ℝ 1 (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x))) 0)
+    (hcontd : ContDiffAt ℝ 1 (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x))) 0)
     (hpiv : morsePivot a 0 ≠ 0) :
     ContDiffAt ℝ 1 (morseComplete a) 0 := by
   have hhead : ContDiffAt ℝ 1 (fun x : MorseModel (n + 1) => morseHead x) 0 := by
@@ -742,20 +742,20 @@ theorem contDiffAt_morseComplete
         (by decide : (1 : WithTop ℕ∞) ≤ ⊤))
   have hinv : ContDiffAt ℝ 1 (fun x => (morsePivot a x)⁻¹) 0 := hcontp.inv hpiv
   have hquot : ContDiffAt ℝ 1
-      (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x)) * (morsePivot a x)⁻¹) 0 :=
+      (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) * (morsePivot a x)⁻¹) 0 :=
     ContDiffAt.mul hcontd hinv
   have hadd : ContDiffAt ℝ 1
-      (fun x => morseHead x + a x morseE0 (morseCons (0 : ℝ) (morseTail x)) * (morsePivot a x)⁻¹) 0 :=
+      (fun x => morseHead x + a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) * (morsePivot a x)⁻¹) 0 :=
     ContDiffAt.add hhead hquot
   change ContDiffAt ℝ 1
     (fun x => morseHead x +
-      a x morseE0 (morseCons (0 : ℝ) (morseTail x)) * (morsePivot a x)⁻¹) 0
+      a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x)) * (morsePivot a x)⁻¹) 0
   exact hadd
 
 theorem contDiffAt_morseCompletionMap
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (hcontp : ContDiffAt ℝ 1 (fun x => morsePivot a x) 0)
-    (hcontd : ContDiffAt ℝ 1 (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x))) 0)
+    (hcontd : ContDiffAt ℝ 1 (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x))) 0)
     (hpiv : morsePivot a 0 ≠ 0) :
     ContDiffAt ℝ 1 (morseCompletionMap a) 0 := by
   have hsqrt := contDiffAt_morsePivotSqrt a hcontp hpiv
@@ -791,10 +791,10 @@ theorem isLocalHomeomorphAt_morseCompletionMap
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (p' d' : MorseModel (n + 1) →L[ℝ] ℝ)
     (hs : HasFDerivAt (fun x => morsePivot a x) p' 0)
-    (hd : HasFDerivAt (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x))) d' 0)
-    (hpiv : morsePivot a 0 ≠ 0) (hd₀ : d' morseE0 = 0)
+    (hd : HasFDerivAt (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x))) d' 0)
+    (hpiv : morsePivot a 0 ≠ 0) (hd₀ : d' morseFirstBasisVector = 0)
     (hcontp : ContDiffAt ℝ 1 (fun x => morsePivot a x) 0)
-    (hcontd : ContDiffAt ℝ 1 (fun x => a x morseE0 (morseCons (0 : ℝ) (morseTail x))) 0) :
+    (hcontd : ContDiffAt ℝ 1 (fun x => a x morseFirstBasisVector (morseCons (0 : ℝ) (morseTail x))) 0) :
     ∃ φ : OpenPartialHomeomorph (MorseModel (n + 1)) (MorseModel (n + 1)),
       (φ : MorseModel (n + 1) → MorseModel (n + 1)) = morseCompletionMap a ∧ 0 ∈ φ.source := by
   let φ : OpenPartialHomeomorph (MorseModel (n + 1)) (MorseModel (n + 1)) :=
@@ -808,7 +808,7 @@ theorem isLocalHomeomorphAt_morseCompletionMap
   · exact ContDiffAt.mem_toOpenPartialHomeomorph_source _ _ _
 
 noncomputable def morsePartial (f : MorseModel (n + 1) → ℝ) : MorseModel (n + 1) → ℝ :=
-  fun x => fderiv ℝ f x morseE0
+  fun x => fderiv ℝ f x morseFirstBasisVector
 
 noncomputable def morsePartialMap (f : MorseModel (n + 1) → ℝ) : MorseModel (n + 1) → MorseModel (n + 1) :=
   fun x => morseCons (morsePartial f x) (morseTail x)
@@ -826,7 +826,7 @@ noncomputable def morsePartialDeriv (p' : MorseModel (n + 1) →L[ℝ] ℝ) :
       rfl }
 
 theorem morsePartialDeriv_injective (p' : MorseModel (n + 1) →L[ℝ] ℝ)
-    (h₀ : p' morseE0 ≠ 0) : Function.Injective (morsePartialDeriv p') := by
+    (h₀ : p' morseFirstBasisVector ≠ 0) : Function.Injective (morsePartialDeriv p') := by
   intro v w h
   have hhead : p' v = p' w := by
     have := congrArg morseHead h
@@ -838,12 +838,12 @@ theorem morsePartialDeriv_injective (p' : MorseModel (n + 1) →L[ℝ] ℝ)
     rw [morseCons_tail, morseCons_tail] at this
     exact this
   have hlin : ∀ u : MorseModel (n + 1),
-      p' u = morseHead u * p' morseE0 + p' (morseCons (0 : ℝ) (morseTail u)) := by
+      p' u = morseHead u * p' morseFirstBasisVector + p' (morseCons (0 : ℝ) (morseTail u)) := by
     intro u
     conv_lhs =>
       rw [morse_cons_decompose u, morseCons_eq_smul_add (morseHead u) (morseTail u)]
     simp [map_add, map_smul, smul_eq_mul]
-  have hmul : morseHead v * p' morseE0 = morseHead w * p' morseE0 := by
+  have hmul : morseHead v * p' morseFirstBasisVector = morseHead w * p' morseFirstBasisVector := by
     rw [hlin v, hlin w] at hhead
     rw [htail] at hhead
     linarith
@@ -852,16 +852,16 @@ theorem morsePartialDeriv_injective (p' : MorseModel (n + 1) →L[ℝ] ℝ)
   rw [this, htail]
 
 theorem morsePartialDeriv_surjective (p' : MorseModel (n + 1) →L[ℝ] ℝ)
-    (h₀ : p' morseE0 ≠ 0) : Function.Surjective (morsePartialDeriv p') := by
+    (h₀ : p' morseFirstBasisVector ≠ 0) : Function.Surjective (morsePartialDeriv p') := by
   intro y
   let v : MorseModel (n + 1) :=
-    morseCons ((morseHead y - p' (morseCons (0 : ℝ) (morseTail y))) / p' morseE0) (morseTail y)
+    morseCons ((morseHead y - p' (morseCons (0 : ℝ) (morseTail y))) / p' morseFirstBasisVector) (morseTail y)
   refine ⟨v, ?_⟩
-  have hlin : p' v = morseHead v * p' morseE0 + p' (morseCons (0 : ℝ) (morseTail v)) := by
+  have hlin : p' v = morseHead v * p' morseFirstBasisVector + p' (morseCons (0 : ℝ) (morseTail v)) := by
     conv_lhs =>
       rw [morse_cons_decompose v, morseCons_eq_smul_add (morseHead v) (morseTail v)]
     simp [map_add, map_smul, smul_eq_mul]
-  have hmv : morseHead v = (morseHead y - p' (morseCons (0 : ℝ) (morseTail y))) / p' morseE0 := by
+  have hmv : morseHead v = (morseHead y - p' (morseCons (0 : ℝ) (morseTail y))) / p' morseFirstBasisVector := by
     simp [v, morseHead, morseCons]
   ext i
   cases i using Fin.cases with
@@ -881,14 +881,14 @@ theorem morsePartialDeriv_surjective (p' : MorseModel (n + 1) →L[ℝ] ℝ)
       simp [v, morseCons, morseTail, morsePartialDeriv, Fin.cons_succ]
 
 noncomputable def morsePartialDerivCLE (p' : MorseModel (n + 1) →L[ℝ] ℝ)
-    (h₀ : p' morseE0 ≠ 0) : MorseModel (n + 1) ≃L[ℝ] MorseModel (n + 1) :=
+    (h₀ : p' morseFirstBasisVector ≠ 0) : MorseModel (n + 1) ≃L[ℝ] MorseModel (n + 1) :=
   (LinearEquiv.ofBijective (morsePartialDeriv p')
     (show Function.Bijective (morsePartialDeriv p') from
       ⟨morsePartialDeriv_injective p' h₀, morsePartialDeriv_surjective p' h₀⟩)).toContinuousLinearEquiv
 
 theorem hasFDerivAt_morsePartialMap (f : MorseModel (n + 1) → ℝ)
     (hdf : DifferentiableAt ℝ (morsePartial f) 0)
-    (h₀ : fderiv ℝ (morsePartial f) 0 morseE0 ≠ 0) :
+    (h₀ : fderiv ℝ (morsePartial f) 0 morseFirstBasisVector ≠ 0) :
     HasFDerivAt (morsePartialMap f)
       (morsePartialDerivCLE (fderiv ℝ (morsePartial f) 0) h₀ :
         MorseModel (n + 1) →L[ℝ] MorseModel (n + 1)) 0 := by
@@ -922,7 +922,7 @@ theorem hasFDerivAt_morsePartialMap (f : MorseModel (n + 1) → ℝ)
 theorem isLocalHomeomorphAt_morsePartialMap (f : MorseModel (n + 1) → ℝ)
     (hdf : DifferentiableAt ℝ (morsePartial f) 0)
     (hcont : ContDiffAt ℝ 1 (morsePartial f) 0)
-    (h₀ : fderiv ℝ (morsePartial f) 0 morseE0 ≠ 0) :
+    (h₀ : fderiv ℝ (morsePartial f) 0 morseFirstBasisVector ≠ 0) :
     ∃ φ : OpenPartialHomeomorph (MorseModel (n + 1)) (MorseModel (n + 1)),
       (φ : MorseModel (n + 1) → MorseModel (n + 1)) = morsePartialMap f ∧ 0 ∈ φ.source := by
   have hcont : ContDiffAt ℝ 1 (morsePartialMap f) 0 := by

@@ -44,7 +44,7 @@ theorem image_frontier_subset_frontier_image (j : PartialDiffeomorph I I N M ∞
   obtain ⟨z, hz, hzy⟩ := interior_subset hyT
   rwa [← j.injOn (hDs hz) hys hzy]
 
-theorem exists_packet_of_time_one_core (j : PartialDiffeomorph I I N M ∞) (n : N)
+theorem exists_partial_diffeomorph_image_eq_sublevel_of_diffeomorph_comp (j : PartialDiffeomorph I I N M ∞) (n : N)
     (H₁ : Diffeomorph I I M M ∞) {η : M → ℝ} {S : Set M} (hS : S ⊆ η ⁻¹' Ioo (1 / 8) 3)
     (hfix : ∀ x, x ∉ S → H₁ x = x) (hn : η (j n) < 1 / 8) {D : Set N}
     (himg : H₁ '' ((j : N → M) '' D) = {x | η x ≤ 1}) :
@@ -121,7 +121,7 @@ theorem radial_sublevel_clauses (g : SmoothRiemannianMetric I M)
     rw [mvfderiv_fun_sub hηd mdifferentiableAt_const, mvfderiv_const, sub_zero, map_smul,
       ← inner_gradientFun (I := I) g η q, smul_eq_mul, inv_mul_cancel₀ hpos.ne']
 
-theorem exists_core_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+theorem exists_core_sublevel_isotopy_with_regular_boundary {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
@@ -175,7 +175,7 @@ theorem exists_core_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpace
               ((g.inner q (gradientFun (I := I) g η q) (gradientFun (I := I) g η q))⁻¹ •
                 gradientFun (I := I) g η q) = 1 := by
   obtain ⟨Hs, hHs⟩ :=
-    exists_model_core_packet_repair gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1 he
+    exists_model_core_sublevel_isotopy gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1 he
       hclose hlip hW hCW hηW hgrad hDNc hin hout hU hfrU hnU V hV hdef hZB hdir hmargin
   obtain ⟨j₁, hj₁⟩ := hHs.2.2.2.2
   have hcl := radial_sublevel_clauses g hε1 he hclose hlip hW hCW hηW hgrad
@@ -184,7 +184,7 @@ theorem exists_core_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpace
   exact ⟨Hs, hHs.1, hHs.2.1, hHs.2.2.1, hHs.2.2.2.1, j₁, hj₁.1, hj₁.2.1, hj₁.2.2.1,
     hj₁.2.2.2, hcl⟩
 
-theorem source_collar_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+theorem exists_core_sublevel_isotopy_of_source_collar {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
@@ -253,7 +253,7 @@ theorem source_collar_packet_repair {N : Type*} [TopologicalSpace N] [ChartedSpa
   have hUW : ∀ x ∈ (j : N → M) '' (U ∩ j.source), x ∈ Wc := by
     rintro _ ⟨y, ⟨hyU, -⟩, rfl⟩
     exact hyU.2.2
-  exact exists_core_packet_repair gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1
+  exact exists_core_sublevel_isotopy_with_regular_boundary gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1
     he hclose hlip hW hCW hηW hgrad hDNc hin hout hU hfrU hnU V
     (hV.mono inter_subset_left) hdef (fun x hx => hZB x (hUW x hx))
     (fun x hx => hdir x (hUW x hx)) hmargin
@@ -274,7 +274,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsRiemannianManifold I (M i)] [∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-theorem eventually_core_packets
+theorem eventually_exists_core_sublevel_representation
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)
     (hbuffer : Metric.closedBall (n : N) 10 ⊆ U)
@@ -350,7 +350,7 @@ theorem eventually_core_packets
     have h := (abs_lt.mp (hclose (j i n))).2
     rw [dist_self, sub_zero] at h
     linarith only [h, he]
-  obtain ⟨j₁, hjrest⟩ := exists_packet_of_time_one_core (j i) n (Hs 1)
+  obtain ⟨j₁, hjrest⟩ := exists_partial_diffeomorph_image_eq_sublevel_of_diffeomorph_comp (j i) n (Hs 1)
     hSrest.2.1 (fun x hx => (hSrest.2.2 1 x hx).1) hn hHsrest.2.2.2.2
   exact ⟨j₁, hjrest.1.trans (hj i), hjrest.2.2.1, ⟨Hs 1, hjrest.2.1⟩, hjrest.2.2.2,
     radial_sublevel_clauses (gSeq i) hε1 he hclose hlip hWi hCWi hηWi hgrad

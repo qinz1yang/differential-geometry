@@ -57,7 +57,7 @@ theorem edgeKappa_boundaryOriginalMap (j : S.EdgeIdx) (q : W.pieceInterior ⊤) 
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 private theorem edge_height_loc_small_BBP {t d : ℝ} (hd : 0 < d)
     (ht : t ≤ 7 / 20 * d) : t < 401 / 100 * d := by
@@ -88,7 +88,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem edge_height_loc (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
@@ -143,7 +143,7 @@ theorem edge_height_loc (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     have hζ' : S.edgeCutoffW j q.val = S.family.edgeB.cutoff j.1 q :=
       S.edgeCutoffW_val j q
     have hsum : S.family.edgeB.cutoff j.1 q ≤ S.family.edgeBSum q := by
-      unfold LocalPacketsOnB.edgeBSum
+      unfold LocalChartFamilyWithEdgeFamilyOn.edgeBSum
       exact Finset.single_le_sum
         (f := fun i : S.family.edgeB.finite_centres.toFinset => S.family.edgeB.cutoff i.1 q)
         (fun i _ => (S.family.edgeB.cutoff_mem_Icc hΔ i.1 q).1) (Finset.mem_univ j)
@@ -151,9 +151,9 @@ theorem edge_height_loc (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
       ((show (3 / 4 : ℝ) ≤ 897 / 1000 by norm_num).trans
         ((hζ.le.trans_eq hζ').trans hsum))
     have hz6 : 6 / 10 ≤ S.family.edgeBMarker q := by
-      unfold LocalPacketsOnB.edgeBMarker
+      unfold LocalChartFamilyWithEdgeFamilyOn.edgeBMarker
       rw [hH]
-      have hH' : 897 / 1000 ≤ 1 - cfsRamp lc87EdgeTransition 8 9
+      have hH' : 897 / 1000 ≤ 1 - cfsRamp edgeTransition 8 9
           (S.family.edgeBHeight q / Δ) := by
         have hheight : S.edgeHeightRaw q / Δ = S.family.edgeBHeight q / Δ := rfl
         rw [hheight] at hid
@@ -165,6 +165,6 @@ theorem edge_height_loc (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     exact height_high_numbers_weak (F := S.family.edgeB.smoothing q) hΔ1 hρq hc0 hc2
       hz6 hP8 (edge_height_loc_error_BBP hA) hAs hsρ
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

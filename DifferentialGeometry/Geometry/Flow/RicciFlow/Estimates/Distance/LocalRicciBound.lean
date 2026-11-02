@@ -34,9 +34,9 @@ theorem exists_ricci_bound_on_distance_ball_on_compact
     hcomplete O R
   refine ⟨K, hK, ?_⟩
   intro t ht y hy v
-  have hquad : quad02 (I := I) (M := M) (S.ricci t y) v =
+  have hquad : tensorQuadraticForm (I := I) (M := M) (S.ricci t y) v =
       ricciTensor (I := I) (S.base.metric t) y v v := by
-    simp only [quad02, SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    simp only [tensorQuadraticForm, SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
     convert metricRicciAt_apply_eq_ricciTensor (I := I) (S.base.metric t) y v v using 2
     funext i
     fin_cases i <;> rfl

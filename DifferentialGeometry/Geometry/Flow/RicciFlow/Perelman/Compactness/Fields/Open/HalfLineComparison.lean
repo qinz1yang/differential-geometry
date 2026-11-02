@@ -28,9 +28,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem HalfLineMetricConvergenceData.eventually_metric_comparison
-    {X : PointedFlowSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
+    {X : PointedFlowSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {phi : ℕ → ℕ} (Phi : PointedCGHMaps X P phi)
-    {R : SmoothRiemannianMetric I3 P.M} {bf : BumpFamily Phi}
+    {R : SmoothRiemannianMetric ThreeSpaceModel P.M} {bf : BumpFamily Phi}
     {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
     (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
@@ -41,7 +41,7 @@ theorem HalfLineMetricConvergenceData.eventually_metric_comparison
       (Phi.map (co.φ i)) K (Icc a b) order eps) := by
   let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
     ⟨by simp [Surgery.Topology.ThreeSpace]⟩
-  let L : SolutionOn (I := I3) (M := P.M) X.D := { base := { metric := co.gInf } }
+  let L : SolutionOn (I := ThreeSpaceModel) (M := P.M) X.D := { base := { metric := co.gInf } }
   have hL : IsSolutionOn L := co.isSolutionOn Phi hcarrier hregular
   obtain ⟨n, hn⟩ := exists_nat_ge (1 - a)
   have hnb : -(n : ℝ) < 0 := by linarith
@@ -113,9 +113,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_comparison
-    {X : PointedFlowSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
+    {X : PointedFlowSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {phi : ℕ → ℕ} (Phi : PointedCGHMaps X P phi)
-    {R : SmoothRiemannianMetric I3 P.M} {bf : BumpFamily Phi}
+    {R : SmoothRiemannianMetric ThreeSpaceModel P.M} {bf : BumpFamily Phi}
     {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
     (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
     (hcarrier : X.D.carrier = Iic 0) (hregular : X.D.regular = Iio 0)
@@ -129,7 +129,7 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
   let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
     ⟨by simp [Surgery.Topology.ThreeSpace]⟩
   have hzero : (0 : ℝ) ∈ X.D.carrier := by rw [hcarrier]; exact (le_rfl : (0 : ℝ) ≤ 0)
-  let Y : PointedFlowSeq.{u, 0, 0} I3 := {
+  let Y : PointedFlowSeq.{u, 0, 0} ThreeSpaceModel := {
     D := ancientTimeInterval
     term i := curvatureNormalizedFlow (X.term (phi (co.φ i))) hcarrier hregular
       0 (c i) (hc i) hzero (X.term (phi (co.φ i))).basepoint }
@@ -141,7 +141,7 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
   have hsrc' : SourceIsSigmaCompact Psi := fun i => hsrc (co.φ i)
   have htgt' : TargetIsSigmaCompact Psi := fun i => htgt (co.φ i)
   obtain ⟨bf'⟩ := nonempty_bumpFamily Psi
-  let L : SolutionOn (I := I3) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
+  let L : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
   have hL : IsSolutionOn L := by
     have hsol := co.isSolutionOn Phi hcarrier hregular.symm.subset
     apply isSolutionOn_timeRestrict hsol
@@ -167,7 +167,7 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
     apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall Q r _ _ R
       (eta / 2) (by positivity) ?_) (by linarith)
     intro a ha x hx
-    have hlocal : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I3 y,
+    have hlocal : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace ThreeSpaceModel y,
         (gSeqExt Psi R bf' hsrc' htgt' i s).inner y v w =
           (scaleMetric (c i) (hc i)
             (gSeqExt Phi R bf hsrc htgt (co.φ i) (s / c i))).inner y v w := by
@@ -175,8 +175,8 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
       intro v w
       rw [hVeq s y hy.2 v w, hsourceMetric]
       change (c i) * ((X.term (phi (co.φ i))).S.base.metric (s / c i)).inner
-        (Phi.map (co.φ i) y) (mfderiv I3 I3 (Phi.map (co.φ i)) y v)
-        (mfderiv I3 I3 (Phi.map (co.φ i)) y w) =
+        (Phi.map (co.φ i) y) (mfderiv ThreeSpaceModel ThreeSpaceModel (Phi.map (co.φ i)) y v)
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (Phi.map (co.φ i)) y w) =
           (c i) * (gSeqExt Phi R bf hsrc htgt (co.φ i) (s / c i)).inner y v w
       rw [hUeq (s / c i) y hy.1 v w]
     rw [metricDerivNorm_eq_of_metric_eventuallyEq a _ _ _ R x hlocal]

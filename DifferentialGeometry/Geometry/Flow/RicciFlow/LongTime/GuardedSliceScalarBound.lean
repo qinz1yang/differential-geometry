@@ -50,7 +50,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded
         ∀ v' ∈ Ioo (K.time i.castSucc) (K.time i.succ),
           v - 1 / 2 / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
           q < (K.toHistory.event i).incoming.flow.scalar v' (B.point i.castSucc hf hij.le) →
-          GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' z →
+          ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' z →
           |derivWithin (fun w' => (K.toHistory.event i).incoming.flow.scalar w'
               (B.point i.castSucc hf hij.le)) (Iic v') v'| ≤
             Ctime * (K.toHistory.event i).incoming.flow.scalar v'
@@ -58,13 +58,13 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded
       (∀ x ∈ U, ∀ v' ∈ Ioo (K.time j.castSucc) v,
         v - 1 / 2 / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
         q < (K.toHistory.event j).incoming.flow.scalar v' x →
-        GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
+        ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
         |derivWithin (fun w' => (K.toHistory.event j).incoming.flow.scalar w' x) (Iic v') v'| ≤
           Ctime * (K.toHistory.event j).incoming.flow.scalar v' x ^ 2) →
       (∀ x ∈ U, ∀ v' ∈ Ioo (K.time j.castSucc) v,
         v - 1 / 2 / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
         q < (K.toHistory.event j).incoming.flow.scalar v' x →
-        GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
+        ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
         ∀ ξ : TangentSpace ThreeModel x,
           |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
             Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *

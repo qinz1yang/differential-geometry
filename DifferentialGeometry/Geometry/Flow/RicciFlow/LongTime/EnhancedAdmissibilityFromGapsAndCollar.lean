@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.A12StrongCoarsenC11G7B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSupplyCoarsening
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelBaseParameters
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
@@ -54,8 +54,8 @@ theorem a12EnhancedFull_of_gaps_v8Collar (P : OrientedThreeStage.{u}) (g : P.Met
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} X1 Γ)
-          (C2P6.{u} X2 Γ) (Ct Γ) →
+        CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+          (secondClosedTermCeiling.{u} X2 Γ) (Ct Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hP6b : ∃ εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εP6 Γ Γf) ∧
@@ -72,11 +72,11 @@ theorem a12EnhancedFull_of_gaps_v8Collar (P : OrientedThreeStage.{u}) (g : P.Met
       pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
       2 ≤ pB.modelOrder →
       collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos →
-      CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} X1 Γ)
-        (C2P6.{u} X2 Γ) (Ct Γ)) :
-    A12EnhancedFullConclusion P g := by
+      CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+        (secondClosedTermCeiling.{u} X2 Γ) (Ct Γ)) :
+    enhancedSurgeryFullExistence P g := by
   obtain ⟨Cdist, Γ, Γf, hfine, hΓs, hΓW, -, -, hmake⟩ := exists_twoLevelBaseParameters.{u} P g
-  obtain ⟨εκ, hεκ, hKp⟩ := hKseed_of_producers P g
+  obtain ⟨εκ, hεκ, hKp⟩ := exists_localKappaWideScaledSupply P g
   obtain ⟨εsp, hεsp, hspinep⟩ := hspine
   obtain ⟨εP6, hεP6, hP6p⟩ := hP6b
   obtain ⟨εfull, hεfull, hfullp⟩ := hfull_ceiling P g
@@ -170,19 +170,19 @@ theorem a12EnhancedFull_of_gaps_v8Collar (P : OrientedThreeStage.{u}) (g : P.Met
       hwide, ⟨hδanti, hρanti, hδlim⟩, ⟨hwin, hrecent, hlinkS, hlate⟩, hcan, hTD, hwideF,
       fun n => eventSlabsDerivative_qcanSup T.toChain _ _ _ W hshift hoffset F hTower n,
       hnom⟩
-  have hP6T : CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} X1 Γ)
-      (C2P6.{u} X2 Γ) (Ct Γ) :=
+  have hP6T : CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+      (secondClosedTermCeiling.{u} X2 Γ) (Ct Γ) :=
     hP6p hfine hΓs hΓW Cdist _ T (fun j => (hQ j).1) hSCRS F q hTower hdiag hlate haccP6 hradB hordB
       hcollar
-  have hP6 : LargerBallCanonicalLateSupply F Γ.epsilon (C1P6.{u} X1 Γ)
-      (C2P6.{u} X2 Γ) :=
+  have hP6 : LargerBallCanonicalLateSupply F Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
+      (secondClosedTermCeiling.{u} X2 Γ) :=
     largerBallCanonicalLateSupply_of_core (canonicalLateCore_of_timeCore hP6T)
   have hΓ11 : Γ.epsilon < 1 / 11 := by
     have := Γ.epsilon_small
     linarith
-  have hC1 : C1ceil.{u} Γf ≤ C1P6.{u} X1 Γ :=
+  have hC1 : surgeryFirstCeiling.{u} Γf ≤ firstClosedTermCeiling.{u} X1 Γ :=
     hfine.2.1.trans (first_ceiling_le_first_closed_term_ceiling.{u} X1 Γ)
-  have hC2 : C2ceil.{u} Γf ≤ C2P6.{u} X2 Γ :=
+  have hC2 : surgerySecondCeiling.{u} Γf ≤ secondClosedTermCeiling.{u} X2 Γ :=
     hfine.2.2.1.trans (second_ceiling_le_second_closed_term_ceiling.{u} X2 Γ)
   have hcanP6 := historyCanonicalSupply_mono_all hcan hfine.epsilon_le hΓ11
     ((Surgery.oldC1_le.{u} Γf).trans hC1) ((Surgery.oldC2_le.{u} Γf).trans hC2)
@@ -201,7 +201,7 @@ theorem a12EnhancedFull_of_gaps_v8Collar (P : OrientedThreeStage.{u}) (g : P.Met
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
   exact a12EnhancedFull_of_chain_cone hP3 hprof ⟨T.toChain, F, q,
     fun t => κ t * (Γf.epsilon / Γ.epsilon) ^ 3, records, Γ.epsilon,
-    C1P6.{u} X1 Γ, C2P6.{u} X2 Γ, hTower, Γ.epsilon_cone,
+    firstClosedTermCeiling.{u} X1 Γ, secondClosedTermCeiling.{u} X2 Γ, hTower, Γ.epsilon_cone,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ', hκ'anti, hδanti, hρanti, hcanP6, hnc', hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull F q⟩
 
@@ -237,8 +237,8 @@ theorem a12EnhancedFull_of_collar (P : OrientedThreeStage.{u})
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
-          (C2P6.{u} p6X2std.{u} Γ) (p6Ctime.{u} Γ) →
+        CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+          (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) (p6Ctime.{u} Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hp :
       ∃ εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ,
@@ -256,10 +256,10 @@ theorem a12EnhancedFull_of_collar (P : OrientedThreeStage.{u})
         pB.modelAccuracy ≤ εP6 Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
         2 ≤ pB.modelOrder → collarAdmitsAllOrders.{u} pB.fixed.collarLength
           pB.fixed.collar_pos →
-        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
-          (C2P6.{u} p6X2std.{u} Γ) (p6Ctime.{u} Γ)) :
-    A12EnhancedFullConclusion P g :=
-  a12EnhancedFull_of_gaps_v8Collar P g p6X1std.{u} p6X2std.{u}
+        CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+          (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) (p6Ctime.{u} Γ)) :
+    enhancedSurgeryFullExistence P g :=
+  a12EnhancedFull_of_gaps_v8Collar P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
     p6Ctime.{u} Rn mn hspine hp
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.CloudPackets
+import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 import DifferentialGeometry.Geometry.Fibration.SlimSlabs
 
 set_option autoImplicit false
@@ -51,7 +51,7 @@ theorem slim_slabs_compact_and_subset
       {p | p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
         |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
           35 / 10 * 10 ^ 5 * Δ})
-      ⊆ fc27SlimSet P.toLocalChartFamily 7 := by
+      ⊆ slimCloudSet P.toLocalChartFamily 7 := by
   refine ⟨isCompact_iUnion_slimSlab P.toLocalChartFamily hΔ (by nlinarith), ?_⟩
   intro p hp
   obtain ⟨i, hi⟩ := mem_iUnion.mp hp

@@ -40,11 +40,11 @@ theorem cylinder_metric_zero_eq_round (C : CylinderReference) :
 theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
           (nk : SpatialNeck g eps p) (z : Cylinder),
           |z.2| + ρ < eps⁻¹ →
-          ENNReal.ofReal v ≤ riemannianVolumeMeasure I3 M
+          ENNReal.ofReal v ≤ riemannianVolumeMeasure ThreeSpaceModel M
             (scaleMetric (metricScalarAt g p) nk.Q_pos g)
             (riemannianBallOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) (nk.map z) ρ) := by
   obtain ⟨v, hv, hvol⟩ := Geometry.Measure.exists_pos_le_riemannianVolumeMeasure_roundCylinder_ball
@@ -68,7 +68,7 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
     (isOpen_univ.prod isOpen_Ioo) Subset.rfl nk.domain hK hKsub
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
   rw [hdim] at hge
-  have hreference : ENNReal.ofReal v ≤ riemannianVolumeMeasure IC Cylinder h K := by
+  have hreference : ENNReal.ofReal v ≤ riemannianVolumeMeasure CylinderModel Cylinder h K := by
     have hh := hvol z
     rw [← cylinder_metric_zero_eq_round nk.cylinder] at hh
     exact hh.trans (measure_mono (show riemannianBallOf (nk.cylinder.metric 0) z (ρ / 4) ⊆ K from
@@ -84,8 +84,8 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
     nlinarith [Real.sqrt_nonneg ((1-eps)^3)]
   have himage : nk.map '' K ⊆ riemannianBallOf gn (nk.map z) ρ := by
     rintro _ ⟨y, hy, rfl⟩
-    have hupper : ∀ q ∈ riemannianClosedBallOf h z ρ, ∀ v : TangentSpace IC q,
-        gn.inner (nk.map q) (mfderiv IC I3 nk.map q v) (mfderiv IC I3 nk.map q v) ≤
+    have hupper : ∀ q ∈ riemannianClosedBallOf h z ρ, ∀ v : TangentSpace CylinderModel q,
+        gn.inner (nk.map q) (mfderiv CylinderModel ThreeSpaceModel nk.map q v) (mfderiv CylinderModel ThreeSpaceModel nk.map q v) ≤
           (2 : ℝ)^2 * h.inner q v v := by
       intro q hq v
       have hh := (nk.comparison.equivalence 0 (by simp) q (hsub hq) v).2
@@ -111,20 +111,20 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
         rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1/4)]
         congr 1
         ring
-    _ ≤ ENNReal.ofReal (Real.sqrt ((1-eps)^3)) * riemannianVolumeMeasure IC Cylinder h K :=
+    _ ≤ ENNReal.ofReal (Real.sqrt ((1-eps)^3)) * riemannianVolumeMeasure CylinderModel Cylinder h K :=
       mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor) hreference
-    _ ≤ riemannianVolumeMeasure I3 M gn (nk.map '' K) := hge
-    _ ≤ riemannianVolumeMeasure I3 M gn (riemannianBallOf gn (nk.map z) ρ) :=
+    _ ≤ riemannianVolumeMeasure ThreeSpaceModel M gn (nk.map '' K) := hge
+    _ ≤ riemannianVolumeMeasure ThreeSpaceModel M gn (riemannianBallOf gn (nk.map z) ρ) :=
       measure_mono himage
 
 theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
           (nk : SpatialNeck g eps p) (z : Cylinder) (r : ℝ),
           0 < r → r ≤ 1 → |z.2| + r < eps⁻¹ →
-          ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure I3 M
+          ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure ThreeSpaceModel M
             (scaleMetric (metricScalarAt g p) nk.Q_pos g)
             (riemannianBallOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) (nk.map z) r) := by
   obtain ⟨ν, hν, hvol⟩ :=
@@ -149,7 +149,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
     (isOpen_univ.prod isOpen_Ioo) Subset.rfl nk.domain hK hKsub
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
   rw [hdim] at hge
-  have hreference : ENNReal.ofReal (ν * (r / 4) ^ 3) ≤ riemannianVolumeMeasure IC Cylinder h K := by
+  have hreference : ENNReal.ofReal (ν * (r / 4) ^ 3) ≤ riemannianVolumeMeasure CylinderModel Cylinder h K := by
     have hh := hvol z (r / 4) (by positivity) (by linarith only [hrone])
     rw [← cylinder_metric_zero_eq_round nk.cylinder] at hh
     exact hh.trans (measure_mono (show riemannianBallOf (nk.cylinder.metric 0) z (r / 4) ⊆ K from
@@ -165,8 +165,8 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
     nlinarith only [hs, hcube, Real.sqrt_nonneg ((1-eps)^3)]
   have himage : nk.map '' K ⊆ riemannianBallOf gn (nk.map z) r := by
     rintro _ ⟨y, hy, rfl⟩
-    have hupper : ∀ q ∈ riemannianClosedBallOf h z r, ∀ v : TangentSpace IC q,
-        gn.inner (nk.map q) (mfderiv IC I3 nk.map q v) (mfderiv IC I3 nk.map q v) ≤
+    have hupper : ∀ q ∈ riemannianClosedBallOf h z r, ∀ v : TangentSpace CylinderModel q,
+        gn.inner (nk.map q) (mfderiv CylinderModel ThreeSpaceModel nk.map q v) (mfderiv CylinderModel ThreeSpaceModel nk.map q v) ≤
           (2 : ℝ)^2 * h.inner q v v := by
       intro q hq v
       have hh := (nk.comparison.equivalence 0 (by simp) q (hsub hq) v).2
@@ -192,10 +192,10 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
         rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1/4)]
         congr 1
         ring
-    _ ≤ ENNReal.ofReal (Real.sqrt ((1-eps)^3)) * riemannianVolumeMeasure IC Cylinder h K :=
+    _ ≤ ENNReal.ofReal (Real.sqrt ((1-eps)^3)) * riemannianVolumeMeasure CylinderModel Cylinder h K :=
       mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor) hreference
-    _ ≤ riemannianVolumeMeasure I3 M gn (nk.map '' K) := hge
-    _ ≤ riemannianVolumeMeasure I3 M gn (riemannianBallOf gn (nk.map z) r) :=
+    _ ≤ riemannianVolumeMeasure ThreeSpaceModel M gn (nk.map '' K) := hge
+    _ ≤ riemannianVolumeMeasure ThreeSpaceModel M gn (riemannianBallOf gn (nk.map z) r) :=
       measure_mono himage
 
 open DifferentialGeometry.Tensor0SBundle

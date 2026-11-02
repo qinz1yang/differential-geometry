@@ -398,7 +398,7 @@ theorem derivative_bound_at_traced_event_point {eps C1' C2' : ℝ} {Ctime' : ℝ
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R) :=
     (le_of_eq e.symm).trans (hstop.trans hbud)
-  exact K.toHistory.deriv_of_hgood_slab_Cg_P6SD haT hsT has seedTrace y R L hgood i v' hv'.1 hv'.2
+  exact K.toHistory.scalar_deriv_le_of_good_slab haT hsT has seedTrace y R L hgood i v' hv'.1 hv'.2
     hav' (hv'v.le.trans hvσ) hLτ _ _ _ hstay hRx.le
 
 end RetainedCoreHistory

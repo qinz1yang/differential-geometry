@@ -50,7 +50,7 @@ theorem blockData_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthCon
     (hcert : ∀ j, BudgetCertificate pB.recenterConstant Γ.Ctime j (T.block j)
       (T.lookahead j) (T.request j)) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (_ : F.tower = T.toChain.tower)
-      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+      (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
       (∀ t : ℝ, 0 ≤ t → N.params.delta t = (chainDiagonal T.toChain).delta t ∧
         N.params.neckRadius t = (chainDiagonal T.toChain).neckRadius t) ∧
@@ -190,7 +190,7 @@ theorem blockData_of_certifiedTower {pB : CutoffParameters} {Γ : ClosedBirthCon
 
 theorem localKappaWide_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -260,9 +260,9 @@ theorem localKappaWide_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
   · exact hnodeSc A hA n t p r hr hacc hsmall hvol hsc x hx ϱ₀ hϱ₀ hball hevt
   · exact hnodeSmall A hA n t p r hr hacc hsmall hvol (not_le.1 hsc) x hx ϱ₀ hϱ₀ hball hevt
 
-theorem hK_of_producers (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_localKappaWideSupply (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hsmallNode : ∀ {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ), (∀ m, 0 < rad m) →
     (∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1) →
     (∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,

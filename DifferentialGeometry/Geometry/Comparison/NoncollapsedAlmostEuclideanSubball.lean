@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.UnitVolumeNoncollapsing
-import DifferentialGeometry.Geometry.Comparison.SeedsKL83Reduce
+import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubballReduction
 
 set_option autoImplicit false
 

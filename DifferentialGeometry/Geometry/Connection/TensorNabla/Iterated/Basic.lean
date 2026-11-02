@@ -485,7 +485,7 @@ theorem TotalNablaRSRealizes.apply {r s : ℕ}
         r s cov X T x β slots :=
   h X x β slots
 
-noncomputable def totalNabla20S (s : ℕ)
+noncomputable def totalNabla2 (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
@@ -503,7 +503,7 @@ noncomputable def totalNabla20S (s : ℕ)
       s cov α hreg1)
     hreg2
 
-noncomputable def totalNabla20SSuccSucc (s : ℕ)
+noncomputable def totalNabla2AddTwo (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
@@ -515,7 +515,7 @@ noncomputable def totalNabla20SSuccSucc (s : ℕ)
         s cov α hreg1)) :
     Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2) :=
-  totalNabla20S (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+  totalNabla2 (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     s cov α hreg1 hreg2
 
 inductive HigherCovDeriv0SRealizes

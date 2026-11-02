@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 import DifferentialGeometry.Topology.Connected.Components
 
@@ -71,7 +71,7 @@ theorem connectedComponentIn_piece74 {i : Fin D.m ⊕ Fin D.l} {x : H} (hx : x �
   · exact D.isPreconnected_piece74
   · exact hx
 
-def componentEquiv74 : (Fin D.m ⊕ Fin D.l) ≃ Component D.carrier :=
+def componentEquiv : (Fin D.m ⊕ Fin D.l) ≃ Component D.carrier :=
   Equiv.ofBijective
     (fun i => ⟨D.piece74 i, (D.nonempty_piece74 i).some,
       by
@@ -92,7 +92,7 @@ def componentEquiv74 : (Fin D.m ⊕ Fin D.l) ≃ Component D.carrier :=
       obtain ⟨i, hi⟩ := mem_iUnion.mp hx'
       exact ⟨i, Subtype.ext (D.connectedComponentIn_piece74 hi).symm⟩⟩
 
-theorem componentEquiv74_val (i : Fin D.m ⊕ Fin D.l) : (D.componentEquiv74 i).1 = D.piece74 i :=
+theorem componentEquiv_val (i : Fin D.m ⊕ Fin D.l) : (D.componentEquiv i).1 = D.piece74 i :=
   rfl
 
 end DifferentialGeometry.Topology.SmoothCompactOneDomain

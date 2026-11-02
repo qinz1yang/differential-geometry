@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexTriangleFIX
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexTriangle
 
 set_option autoImplicit false
 noncomputable section

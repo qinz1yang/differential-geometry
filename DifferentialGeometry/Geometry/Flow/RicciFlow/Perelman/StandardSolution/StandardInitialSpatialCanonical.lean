@@ -48,12 +48,12 @@ universe u
 theorem exists_pos_le_spatialNeck_unit_slab_volume :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
         {B K : ℝ}, 1 ≤ B → metricScalarAt g p ≤ B →
           Real.sqrt (normSq0S g p 4 (metricRm04 g p)) ≤ K →
           ENNReal.ofReal (κ * (2 * (K + B + 1))⁻¹ ^ 3) ≤
-            riemannianVolumeMeasure I3 M g (nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
+            riemannianVolumeMeasure ThreeSpaceModel M g (nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
   obtain ⟨κ, hκ, hvol⟩ := exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound.{u}
   refine ⟨κ, hκ, ?_⟩
   intro M _ _ _ _ _ g eps p nk B K hB hQB hRm
@@ -105,8 +105,8 @@ theorem exists_pos_le_spatialNeck_unit_slab_volume :
     ((riemannianBallOf_mono g p hrad).trans (by simpa only [neg_one_mul] using hsub)))
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
 
 theorem SpatialNeck.exists_compactDomain_region (nk : SpatialNeck g eps x) :
     ∃ K : CompactDomain M, K.carrier = nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10) ∧
@@ -117,12 +117,12 @@ theorem SpatialNeck.exists_compactDomain_region (nk : SpatialNeck g eps x) :
 theorem exists_uniform_spatialNeck_canonicalWitness (B K G : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}, SpatialNeck g eps x →
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}, SpatialNeck g eps x →
         (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
         (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
-        (∀ v : TangentSpace I3 x,
-          |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
+        (∀ v : TangentSpace ThreeSpaceModel x,
+          |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
             G * Real.sqrt (g.inner x v v)) →
         ∃ W : SpatialCanonicalWitness g eps 9 C x, W.capTubeHasNeckChart eps := by
   obtain ⟨κ, hκ, hvol⟩ := exists_pos_le_spatialNeck_unit_slab_volume.{u}
@@ -238,25 +238,25 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem metric_pullback_linearIsometryEquiv_eq (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-    (he : IsLocalDiffeomorph I3 I3 ∞ (e : ThreeSpace → ThreeSpace)) :
+    (he : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (e : ThreeSpace → ThreeSpace)) :
     pullbackMetricOfInjectiveLocalDiffeomorph metric e he e.injective = metric := by
   apply SmoothRiemannianMetric.ext_inner
   intro y v w
   rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner]
-  have hd (u : TangentSpace I3 y) : mfderiv I3 I3 (e : ThreeSpace → ThreeSpace) y u =
-      (show TangentSpace I3 (e y) from e u) := by
+  have hd (u : TangentSpace ThreeSpaceModel y) : mfderiv ThreeSpaceModel ThreeSpaceModel (e : ThreeSpace → ThreeSpace) y u =
+      (show TangentSpace ThreeSpaceModel (e y) from e u) := by
     rw [mfderiv_eq_fderiv]
     exact congrArg (fun D : ThreeSpace →L[ℝ] ThreeSpace => D u)
       e.toContinuousLinearEquiv.hasFDerivAt.fderiv
   rw [hd, hd]
   exact metric_inner_linearIsometry e.toLinearIsometry y v w
 
-private theorem edist_comparison_of_metric_close (g : SmoothRiemannianMetric I3 ThreeSpace)
+private theorem edist_comparison_of_metric_close (g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace)
     (h0 : ∀ y, metricDerivNorm 0 g metric metric y ≤ 1 / 10) (a b : ThreeSpace) :
     riemannianEDistOf g a b ≠ ⊤ ∧
       (riemannianEDistOf g a b).toReal ≤ 11 / 10 * (riemannianEDistOf metric a b).toReal ∧
       (riemannianEDistOf metric a b).toReal ≤ 11 / 10 * (riemannianEDistOf g a b).toReal := by
-  have hb (y : ThreeSpace) (v : TangentSpace I3 y) :=
+  have hb (y : ThreeSpace) (v : TangentSpace ThreeSpaceModel y) :=
     inner_bounds_of_metricDerivNorm_le metric g y (h0 y) v
   have hup := DifferentialGeometry.edistOf_le_of_quad metric g (c := 11 / 10) (by norm_num)
     (fun y v => by linarith [(hb y v).2]) a b
@@ -320,14 +320,14 @@ private theorem radial_image_eq {eps r : ℝ} (hr : 1 < r) (F : Cylinder → Thr
 theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G : ℝ) :
     ∃ r C1 C2 : ℝ, transitionEnd + eps⁻¹ + 2 ≤ (r + 1) / 10 ∧ 1 ≤ C2 ∧
-      ∀ g : SmoothRiemannianMetric I3 ThreeSpace,
+      ∀ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
         (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
         (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
         (∀ j ≤ ⌈eps⁻¹⌉₊, ∀ y, metricDerivNorm j g metric metric y ≤
           min (1 / 40000) (eps / 20000) / 2) →
         ∀ x : ThreeSpace, ‖x‖ ≤ (r + 1) / 10 →
-        (∀ v : TangentSpace I3 x,
-          |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
+        (∀ v : TangentSpace ThreeSpaceModel x,
+          |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
             G * Real.sqrt (g.inner x v v)) →
         ∃ W : SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps := by
   obtain ⟨κ, hκ, hvol⟩ := exists_pos_le_spatialNeck_unit_slab_volume.{0}

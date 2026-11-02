@@ -59,7 +59,7 @@ theorem exists_circleFiberBundle_threshold (g : SmoothRiemannianMetric I M) (hEn
     hres M q C c hlen hdim hcomp Y a σ β (hσ.trans (min_le_left _ _))
       (hβ.trans (min_le_left _ _)) f F x ((mem_ball.mp hx).le.trans (by norm_num))
   obtain ⟨h102, h2, ⟨-, -, hprop, hsurj, hfib, -⟩, ζ, hζ, hζc, -, hζ1, -⟩ :=
-    circle_packet_of_rank_two_coordinates g hEnorm F (hβ.trans (min_le_right _ _)) hres' hη hrank
+    fiberBundle_of_rank_two_coordinates g hEnorm F (hβ.trans (min_le_right _ _)) hres' hη hrank
       hlip hq hclose
   exact ⟨h102, h2, hprop, hsurj, fun z => (hfib z).2, ζ, hζ, hζc, hζ1⟩
 

@@ -25,8 +25,8 @@ theorem exists_reservedCanonical_of_roundWindow
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11) :
     ∃ C δ₀ : ℝ, 1 ≤ C ∧ 0 < δ₀ ∧ δ₀ < 1 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
         {δ κ : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness δ κ S x t),
         δ ≤ δ₀ → IsSolutionOn S →
         Ioo (t - (δ * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -59,7 +59,7 @@ theorem exists_roundWindow_ball_bound {ε κ : ℝ}
     (hε : 0 < ε) (hsmall : ε < 1 / 11) (hκ : 0 < κ) :
     ∃ δ₀ k : ℝ, 0 < δ₀ ∧ 0 < k ∧
       ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-        {S : SolutionOn (I := I3) (M := P.Carrier) D}
+        {S : SolutionOn (I := ThreeSpaceModel) (M := P.Carrier) D}
         {δ : ℝ} {x : P.Carrier} {t : ℝ} (W : WindowedModelWitness δ κ S x t),
         δ ≤ δ₀ → IsSolutionOn S →
         Ioo (t - (δ * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -67,9 +67,9 @@ theorem exists_roundWindow_ball_bound {ε κ : ℝ}
         ∀ r : ℝ, 0 < r → r^4 * DifferentialGeometry.Tensor0SBundle.normSq0S
           (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x) ≤ 1 →
         ENNReal.ofReal (k*r^3) ≤ DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
-          I3 P.Carrier (S.base.metric t) (riemannianBallOf (S.base.metric t) x r) := by
+          ThreeSpaceModel P.Carrier (S.base.metric t) (riemannianBallOf (S.base.metric t) x r) := by
   obtain ⟨C,d,_,hd,_,hprod⟩ := exists_reservedCanonical_of_roundWindow.{u} hε hsmall
-  obtain ⟨k,hk,hball⟩ := reservedCanonicalBallConsumer.{u} ε C C (κ/32) (by positivity)
+  obtain ⟨k,hk,hball⟩ := exists_ball_volume_of_reservedCanonicalWitness.{u} ε C C (κ/32) (by positivity)
   refine ⟨d,k,hd,hk,?_⟩
   intro P D S δ x t W hδ hS hreg hround r hr hcurv
   obtain ⟨V⟩ := hprod W hδ hS hreg hround

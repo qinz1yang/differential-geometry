@@ -23,7 +23,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
-theorem hfootE_of_fresh_hP6bEnv_late {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_bufferedFootprintData_of_fresh_environment_late {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
     {C1f C2f m : ℝ} {kk : ℕ}
     (hεle : ε ≤ coneAccuracy) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
@@ -450,10 +450,10 @@ theorem hfootE_of_fresh_hP6bEnv_late {P : OrientedThreeStage.{u}} {g : P.Metric}
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk) :=
   hfootE_of_fresh_late hεle hphi hmargin hrecords hpinch hderivL hgradL
-    (DifferentialGeometry.RicciFlow.LongTime.hsupA_of_hP6bEnv hεP6 hcollar Tw hcert F q hF hq hacc hrad hord)
+    (DifferentialGeometry.RicciFlow.LongTime.exists_kappaSeedWindowFwd_rescaled_of_certifiedTower hεP6 hcollar Tw hcert F q hF hq hacc hrad hord)
     hdistLA hscaleSep hε0 hε hC1f hC2f hm0 hm1 hkk
 
-theorem hfootE_of_fresh_hP6bEnv_HIProp {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_bufferedFootprintData_of_fresh_environment_hamiltonIvey {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
     {C1f C2f m : ℝ} {kk : ℕ}
     (hεle : ε ≤ coneAccuracy) {Cg : ℝ} {Cder Cgrad : ℝ≥0}
@@ -845,9 +845,9 @@ theorem hfootE_of_fresh_hP6bEnv_HIProp {P : OrientedThreeStage.{u}} {g : P.Metri
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk) := by
-  obtain ⟨phi, hphi, hpinch, -⟩ := hpinch_slot_of_HIProp (ε := ε) (C1 := C1) (C2 := C2)
+  obtain ⟨phi, hphi, hpinch, -⟩ := exists_admissiblePinchingFunction_with_eventual_slab_control_of_hamiltonIvey (ε := ε) (C1 := C1) (C2 := C2)
     (Ctime := Ctime) F hinit hrecT
-  exact hfootE_of_fresh_hP6bEnv_late hεle hphi hmargin hrecords hpinch hderivL hgradL hεP6
+  exact nonempty_bufferedFootprintData_of_fresh_environment_late hεle hphi hmargin hrecords hpinch hderivL hgradL hεP6
     hcollar Tw hcert hF hq hacc hrad hord hdistLA hscaleSep hε0 hε hC1f hC2f hm0 hm1 hkk
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageSmooth
 import DifferentialGeometry.Geometry.Fibration.StageStepApplications
-import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
+import DifferentialGeometry.Geometry.Metric.CloudManifold
 import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPerturbation
 
 set_option autoImplicit false
@@ -19,21 +19,21 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDim
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {G : Type*} [TopologicalSpace G]
   {I : ModelWithCorners ℝ E' G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
 
-theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.range_fderiv_ambient {k K : ℕ} {ε cw : ℝ} {S T : Set H}
-    {r : H → ℝ} {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P) {y : H}
-    (hy : y ∈ cfs15Omega S r) :
+theorem _root_.DifferentialGeometry.MetricGeometry.CloudManifold.range_fderiv_ambient {k K : ℕ} {ε cw : ℝ} {S T : Set H}
+    {r : H → ℝ} {P : H → Submodule ℝ H} (O : CloudManifold k K ε cw S T r P) {y : H}
+    (hy : y ∈ cloudDomain S r) :
     let _ := O.cs
     LinearMap.range (fderiv ℝ O.ambient y).toLinearMap =
-        actualZeroSetTangentSpace k O.Z (O.p ⟨y, hy⟩) ∧
-      Module.finrank ℝ (actualZeroSetTangentSpace k O.Z (O.p ⟨y, hy⟩)) = k := by
+        actualZeroSetTangentSpace k O.zeroSet (O.p ⟨y, hy⟩) ∧
+      Module.finrank ℝ (actualZeroSetTangentSpace k O.zeroSet (O.p ⟨y, hy⟩)) = k := by
   let _ := O.cs
   have := O.isManifold
   let A : (Fin k → ℝ) →L[ℝ] H :=
-    mfderiv 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) (Subtype.val : O.Z → H) (O.p ⟨y, hy⟩)
+    mfderiv 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) (Subtype.val : O.zeroSet → H) (O.p ⟨y, hy⟩)
   let B : H →L[ℝ] (Fin k → ℝ) := mfderiv 𝓘(ℝ, H) 𝓘(ℝ, Fin k → ℝ) O.p ⟨y, hy⟩
-  have hchain : mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun z : cfs15Omega S r => (O.p z : H)) ⟨y, hy⟩ =
+  have hchain : mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun z : cloudDomain S r => (O.p z : H)) ⟨y, hy⟩ =
       A.comp B := by
-    exact mfderiv_comp (⟨y, hy⟩ : cfs15Omega S r)
+    exact mfderiv_comp (⟨y, hy⟩ : cloudDomain S r)
       (O.embedding.contMDiff.mdifferentiableAt (by simp))
       (O.p.contMDiff.mdifferentiableAt (by simp))
   have hBsurj : Function.Surjective B :=
@@ -51,7 +51,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.Cfs15StageOutput.range_fderiv
 
 theorem range_eq_tangent_space_of_bounded_below (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K : ℕ} {ε cw : ℝ}
     {S T : Set H} (sel : H → M) (ρ : M → ℝ) {sg : ℝ} {plane : H → Submodule ℝ H}
-    (O : Cfs15StageOutput k K ε cw S T (fun x => sg * ρ (sel x)) plane)
+    (O : CloudManifold k K ε cw S T (fun x => sg * ρ (sel x)) plane)
     (F f : M → H) {p : M} {E L₀ H₀ μ : ℝ} (hsg : 0 < sg) (hE : E ≤ 3 * sg / 10) (hρp : 0 < ρ p)
     (hxS : Q.starProjection (F p) ∈ S)
     (hratio : ∀ x ∈ S, ∀ q, Q.starProjection (F q) = x →
@@ -65,13 +65,13 @@ theorem range_eq_tangent_space_of_bounded_below (Q : Submodule ℝ H) [Q.HasOrth
     (hVlow : ∀ v ∈ V, μ * Nw v ≤
       ‖(plane (Q.starProjection (F p))).starProjection (Q.starProjection (mvfderiv I F p v))‖)
     (hgap : ε * (L₀ + H₀) + H₀ < μ) :
-    ∃ hy : Q.starProjection (f p) ∈ cfs15Omega S (fun x => sg * ρ (sel x)),
+    ∃ hy : Q.starProjection (f p) ∈ cloudDomain S (fun x => sg * ρ (sel x)),
       let _ := O.cs
       LinearMap.range (mvfderiv I (fun q => O.ambient (Q.starProjection (f q))) p).toLinearMap =
-          actualZeroSetTangentSpace k O.Z (O.p ⟨Q.starProjection (f p), hy⟩) ∧
-        Module.finrank ℝ (actualZeroSetTangentSpace k O.Z (O.p ⟨Q.starProjection (f p), hy⟩)) = k := by
+          actualZeroSetTangentSpace k O.zeroSet (O.p ⟨Q.starProjection (f p), hy⟩) ∧
+        Module.finrank ℝ (actualZeroSetTangentSpace k O.zeroSet (O.p ⟨Q.starProjection (f p), hy⟩)) = k := by
   have hyball := stage_step_mem_ball Q S sel ρ hsg hE F f hρp hxS hratio hprior
-  have hyΩ := mem_cfs15Omega_of_mem (r := fun x => sg * ρ (sel x)) hxS hyball
+  have hyΩ := mem_cloudDomain_of_mem (r := fun x => sg * ρ (sel x)) hxS hyball
   refine ⟨hyΩ, ?_⟩
   let _ := O.cs
   obtain ⟨hTS, hfin⟩ := O.range_fderiv_ambient hyΩ
@@ -166,26 +166,26 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 theorem perturbed_projection_estimate (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (st : Fin 3) (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
+    (st : Fin 3) (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
     {Kj : ℕ} {εa cw sg : ℝ} (hsg : 0 < sg)
-    (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)))
-    (O : Cfs15StageOutput (gafStageDim st) Kj εa cw (gafCloud L Z st) (gafCloudEnlarged L Z st)
+    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)))
+    (O : CloudManifold (gafStageDim st) Kj εa cw (gafCloud L Z st) (gafCloudEnlarged L Z st)
       (fun x => sg * ρ (sel x)) plane)
-    (ψ : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ) (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {E bc L₀ H₀ ν : ℝ}
+    (ψ : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → ℝ) (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1)
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {E bc L₀ H₀ ν : ℝ}
     (hE0 : 0 ≤ E) (hE : E ≤ 3 * sg / 10) (hbc : 0 ≤ bc) (hL₀ : 0 ≤ L₀) (hH₀ : 0 ≤ H₀)
     (hν : 0 ≤ ν) (p : X)
     (hloc : f p ∈ tsupport ψ →
       (gafStageQ L Z st).starProjection (cgpGlobalMap L Z p) ∈ gafCloud L Z st)
     (hprior : ‖f p - cgpGlobalMap L Z p‖ ≤ E * ρ p)
-    (hf : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) f p)
+    (hf : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) f p)
     (hψd : f p ∈ tsupport ψ → DifferentiableAt ℝ ψ (f p) ∧ ‖fderiv ℝ ψ (f p)‖ ≤ bc / ρ p)
     (Nw : TangentSpace 𝓘(ℝ, E3) p → ℝ) (hN : ∀ w, 0 ≤ Nw w)
     (hfirst : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p w‖ ≤ L₀ * Nw w)
     (hnormal : (gafStageQ L Z st).starProjection (cgpGlobalMap L Z p) ∈ gafCloud L Z st → ∀ w,
-      ‖(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)) -
+      ‖(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) -
           (plane ((gafStageQ L Z st).starProjection (cgpGlobalMap L Z p))).starProjection)
         ((gafStageQ L Z st).starProjection (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p w))‖ ≤
         ν * Nw w)
@@ -204,13 +204,13 @@ theorem perturbed_projection_estimate (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall 
             ((gafStageQ L Z st).starProjection (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p v))‖) →
         εa * (L₀ + H₀) + H₀ < μ →
         ∃ hy : (gafStageQ L Z st).starProjection (f p) ∈
-            cfs15Omega (gafCloud L Z st) (fun x => sg * ρ (sel x)),
+            cloudDomain (gafCloud L Z st) (fun x => sg * ρ (sel x)),
           let _ := O.cs
           LinearMap.range (mvfderiv 𝓘(ℝ, E3)
               (fun q => O.ambient ((gafStageQ L Z st).starProjection (f q))) p).toLinearMap =
-            actualZeroSetTangentSpace (gafStageDim st) O.Z
+            actualZeroSetTangentSpace (gafStageDim st) O.zeroSet
               (O.p ⟨(gafStageQ L Z st).starProjection (f p), hy⟩) ∧
-          Module.finrank ℝ (actualZeroSetTangentSpace (gafStageDim st) O.Z
+          Module.finrank ℝ (actualZeroSetTangentSpace (gafStageDim st) O.zeroSet
             (O.p ⟨(gafStageQ L Z st).starProjection (f p), hy⟩)) = gafStageDim st) := by
   have hεa := O.eps_pos
   have hpst : ∀ x ∈ gafCloud L Z st, ∀ z ∈ ball x (sg * ρ (sel x)),
@@ -232,14 +232,14 @@ theorem perturbed_projection_estimate (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall 
 
 theorem unperturbed_value (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
-    (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x)
     {Kj : ℕ} {εa cw sg : ℝ} (hsg : 0 < sg)
-    (plane : BlockSpace (fun _ : CGPTag L Z => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)))
-    (O : Cfs15StageOutput (gafStageDim st) Kj εa cw (gafCloud L Z st) (gafCloudEnlarged L Z st)
+    (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)))
+    (O : CloudManifold (gafStageDim st) Kj εa cw (gafCloud L Z st) (gafCloudEnlarged L Z st)
       (fun x => sg * ρ (sel x)) plane)
-    (ψ : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ) (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1) (p : X)
+    (ψ : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → ℝ) (hψI : ∀ y, ψ y ∈ Icc (0 : ℝ) 1) (p : X)
     (hloc : cgpGlobalMap L Z p ∈ tsupport ψ →
       (gafStageQ L Z st).starProjection (cgpGlobalMap L Z p) ∈ gafCloud L Z st) :
     ‖adjustmentMap (gafStageQ L Z st) O.ambient ψ (cgpGlobalMap L Z p) - cgpGlobalMap L Z p‖ ≤

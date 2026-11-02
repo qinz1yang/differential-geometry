@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
 import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-import DifferentialGeometry.Topology.Manifold.AddCircle.CircleSimpHGI
+import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 
 set_option autoImplicit false
 noncomputable section

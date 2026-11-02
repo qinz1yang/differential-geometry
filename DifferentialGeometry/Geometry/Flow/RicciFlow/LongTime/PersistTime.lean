@@ -16,7 +16,7 @@ universe u
 def normFamily (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (t : ℝ) : Q.Metric :=
   if h : 0 < t then scaleMetric t⁻¹ (inv_pos.mpr h) (G t) else G t
 
-theorem normFamily_S50_of_pos (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) {t : ℝ}
+theorem normFamily_of_pos (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) {t : ℝ}
     (ht : 0 < t) : normFamily Q G t = scaleMetric t⁻¹ (inv_pos.mpr ht) (G t) := by
   simp [normFamily, ht]
 
@@ -41,7 +41,7 @@ theorem metricSmoothUpTo_normFamily (Q : OrientedThreeStage.{u}) (G : ℝ → Q.
   · intro s hs x hx i j
     have hspos : 0 < s := hs.1.2
     change s⁻¹ * A (s, x) i j = _
-    rw [hEq s ⟨hs.1.1, hs.2⟩ x hx i j, normFamily_S50_of_pos Q G hspos, scaleMetric_inner]
+    rw [hEq s ⟨hs.1.1, hs.2⟩ x hx i j, normFamily_of_pos Q G hspos, scaleMetric_inner]
 
 theorem exists_metricDerivNorm_le_of_metricSmoothUpTo (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) {a ε0 : ℝ}
     (ha : 0 < a) (hε0 : 0 < ε0) (hG : Q.MetricSmoothUpTo G (Icc a (a + ε0))) {ε : ℝ} (hε : 0 < ε) :

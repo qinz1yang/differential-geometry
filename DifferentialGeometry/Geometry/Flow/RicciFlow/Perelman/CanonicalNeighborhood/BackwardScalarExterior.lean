@@ -39,7 +39,7 @@ theorem TerminalLimit.exists_uniform_pathConnected_ball_complement
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
         L.space.metric x (by simp [ThreeSpace])).mpr
       intro v w
-      have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+      have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
         funext i
         fin_cases i <;> simp [vec4]
       simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using

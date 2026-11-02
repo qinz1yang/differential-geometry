@@ -12,10 +12,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem exists_finiteHorn_common_arms_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ target middle : ℕ,
         closure (H.subend target) ⊆ H.subend middle ∧
         closure (H.subend middle) ⊆ H.subend outer ∧
@@ -24,7 +24,7 @@ theorem exists_finiteHorn_common_arms_depth :
           Tendsto (fun n => (base n : UniformSpace.Completion W)) atTop (𝓝 H.endpoint) ∧
           (∀ n, base n ∈ H.subend target) ∧
           (∀ k n, 0 < length k n) ∧
-          (∀ k n, ContMDiff 𝓘(ℝ, ℝ) I3 ∞ (arm k n)) ∧
+          (∀ k n, ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k n)) ∧
           (∀ k n, arm k n 0 = base n) ∧ (∀ k n, arm k n (length k n) = p k) ∧
           (∀ k n s, s ∈ Icc 0 (length k n) → arm k n s ∈ H.subend middle) ∧
           (∀ k n s, s ∈ Icc 0 (length k n) → ∀ t ∈ Icc 0 (length k n),
@@ -33,7 +33,7 @@ theorem exists_finiteHorn_common_arms_depth :
             (𝓝 (dist (p k : UniformSpace.Completion W) H.endpoint))) ∧
           ∀ n s, s ∈ Icc 0 (length 0 n) → ∀ t ∈ Icc 0 (length 1 n),
             ∃ c : ℝ → W, c 0 = arm 0 n s ∧ c 1 = arm 1 n t ∧
-              ContMDiff 𝓘(ℝ, ℝ) I3 ∞ c ∧
+              ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ c ∧
               (∀ u ∈ Icc (0 : ℝ) 1, c u ∈ H.subend outer) ∧
               ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1,
                 dist (c u) (c v) = |u - v| * dist (arm 0 n s) (arm 1 n t) := by
@@ -101,7 +101,7 @@ theorem exists_finiteHorn_common_arms_depth :
     ⟨div_nonneg hs.1 (hlength k n).le, (div_le_one (hlength k n)).mpr hs.2⟩
   have harmMem (k : Fin 2) (n : ℕ) (s : ℝ) (hs : s ∈ Icc 0 (length k n)) :
       arm k n s ∈ H.subend middle := hgMem k n _ (hparam k n hs)
-  have harmSmooth (k : Fin 2) (n : ℕ) : ContMDiff 𝓘(ℝ, ℝ) I3 ∞ (arm k n) :=
+  have harmSmooth (k : Fin 2) (n : ℕ) : ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k n) :=
     (hgSmooth k n).comp (contMDiff_id.div_const (length k n))
   have harm0 (k : Fin 2) (n : ℕ) : arm k n 0 = base n := by
     simpa only [arm, zero_div] using hg0 k n
@@ -124,7 +124,7 @@ theorem exists_finiteHorn_common_arms_depth :
 
 omit [SigmaCompactSpace W] in
 theorem finiteHorn_common_arms_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (hsave : ∀ a b : EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ outer : ℕ, ∃ target middle : ℕ,
@@ -135,7 +135,7 @@ theorem finiteHorn_common_arms_of_endRay_dist_lt_sum
           Tendsto (fun n => (base n : UniformSpace.Completion W)) atTop (𝓝 H.endpoint) ∧
           (∀ n, base n ∈ H.subend target) ∧
           (∀ k n, 0 < length k n) ∧
-          (∀ k n, ContMDiff 𝓘(ℝ, ℝ) I3 ∞ (arm k n)) ∧
+          (∀ k n, ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k n)) ∧
           (∀ k n, arm k n 0 = base n) ∧ (∀ k n, arm k n (length k n) = p k) ∧
           (∀ k n s, s ∈ Icc 0 (length k n) → arm k n s ∈ H.subend middle) ∧
           (∀ k n s, s ∈ Icc 0 (length k n) → ∀ t ∈ Icc 0 (length k n),
@@ -144,7 +144,7 @@ theorem finiteHorn_common_arms_of_endRay_dist_lt_sum
             (𝓝 (dist (p k : UniformSpace.Completion W) H.endpoint))) ∧
           ∀ n s, s ∈ Icc 0 (length 0 n) → ∀ t ∈ Icc 0 (length 1 n),
             ∃ c : ℝ → W, c 0 = arm 0 n s ∧ c 1 = arm 1 n t ∧
-              ContMDiff 𝓘(ℝ, ℝ) I3 ∞ c ∧
+              ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ c ∧
               (∀ u ∈ Icc (0 : ℝ) 1, c u ∈ H.subend outer) ∧
               ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1,
                 dist (c u) (c v) = |u - v| * dist (arm 0 n s) (arm 1 n t) := by
@@ -210,7 +210,7 @@ theorem finiteHorn_common_arms_of_endRay_dist_lt_sum
     ⟨div_nonneg hs.1 (hlength k n).le, (div_le_one (hlength k n)).mpr hs.2⟩
   have harmMem (k : Fin 2) (n : ℕ) (s : ℝ) (hs : s ∈ Icc 0 (length k n)) :
       arm k n s ∈ H.subend middle := hgMem k n _ (hparam k n hs)
-  have harmSmooth (k : Fin 2) (n : ℕ) : ContMDiff 𝓘(ℝ, ℝ) I3 ∞ (arm k n) :=
+  have harmSmooth (k : Fin 2) (n : ℕ) : ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k n) :=
     (hgSmooth k n).comp (contMDiff_id.div_const (length k n))
   have harm0 (k : Fin 2) (n : ℕ) : arm k n 0 = base n := by
     simpa only [arm, zero_div] using hg0 k n

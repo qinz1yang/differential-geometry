@@ -46,9 +46,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
-theorem MinimizingArm.edistOf_start {g : SmoothRiemannianMetric I3 M} {x : M}
+theorem MinimizingArm.edistOf_start {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
     (a : MinimizingArm g x) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) a.length) :
     riemannianEDistOf g x (a.point s) = ENNReal.ofReal s := by
   have hd : (riemannianEDistOf g x (a.point s)).toReal = s := by

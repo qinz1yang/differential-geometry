@@ -162,7 +162,7 @@ theorem slim_section
   have hscale := fun x (hx : dist x j < 10 ^ 6 * Δ * ρ j) =>
     scale_mem_of_dist_lt L.lipschitz_scale hΛ hrj hx hbud
   let S := L.slim.centre j hj
-  let P := S.packet
+  let P := S.zeroLevelChart
   let iZ := S.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

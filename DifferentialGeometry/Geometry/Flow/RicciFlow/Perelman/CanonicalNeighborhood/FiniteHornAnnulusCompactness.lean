@@ -13,9 +13,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W]
+  [IsManifold ThreeSpaceModel ∞ W]
 
-theorem finiteHorn_mem_range_of_mem_closure_subend (g : SmoothRiemannianMetric I3 W)
+theorem finiteHorn_mem_range_of_mem_closure_subend (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) (i : ℕ) {z : UniformSpace.Completion W}
     (hz : z ∈ closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i))
     (hne : z ≠ H.endpoint) : z ∈ range (fun x : W => (x : UniformSpace.Completion W)) := by
@@ -51,7 +51,7 @@ theorem finiteHorn_mem_range_of_mem_closure_subend (g : SmoothRiemannianMetric I
   · change dist z H.endpoint ≤ dist z H.endpoint / 2 at hzball
     linarith
 
-theorem finiteHorn_isCompact_radial_annulus (g : SmoothRiemannianMetric I3 W)
+theorem finiteHorn_isCompact_radial_annulus (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) (i : ℕ) {a : ℝ} (ha : 0 < a) :
     IsCompact {x : W |
       (x : UniformSpace.Completion W) ∈
@@ -74,7 +74,7 @@ theorem finiteHorn_isCompact_radial_annulus (g : SmoothRiemannianMetric I3 W)
   exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
     hArange).mpr hA
 
-theorem finiteHorn_exists_isCompact_closedBall_endpoint (g : SmoothRiemannianMetric I3 W)
+theorem finiteHorn_exists_isCompact_closedBall_endpoint (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) :
     ∃ r : ℝ, 0 < r ∧ IsCompact (Metric.closedBall H.endpoint r) := by
   obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H 0

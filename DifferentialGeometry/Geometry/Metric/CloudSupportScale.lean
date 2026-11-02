@@ -30,7 +30,7 @@ theorem actualCloud_support_scale_all_preimages
         dist y x ≤ L * max (σ * ρ (select y)) (σ * ρ (select x)) →
         σ * ρ (select x) / (5 / 3) ≤ σ * ρ (select y) ∧
           σ * ρ (select y) ≤ (5 / 3) * (σ * ρ (select x)) := by
-  obtain ⟨hs, hf, -⟩ := original_packet_marker_scale_binding f ρ hρ center D Δ hΔ hD hsmall hpos ζ
+  obtain ⟨hs, hf, -⟩ := retained_marker_scale_binding f ρ hρ center D Δ hΔ hD hsmall hpos ζ
     marker hmarker core hcore hplateau cloud hcover
   have hpair : ∀ p ∈ cloud, ∀ q ∈ cloud, dist (f p) (f q) ≤ L * max (σ * ρ p) (σ * ρ q) →
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p := by

@@ -54,7 +54,7 @@ theorem confined_of_neck_bands (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
     (hsep : ∀ x, (∀ b, ¬ (x ∈ N b ∧ Z b x = 0)) → x ∈ Us ∪ V) (hUK : Us ⊆ K₀)
     (hγ : ∀ θ, γ θ ∈ Us) :
     range ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) ⊆ K₀ :=
-  confined_of_ims05 g G hMor hloc hlam N Z
+  disk_range_subset_of_neck_exclusion g G hMor hloc hlam N Z
     (fun b h => not_mem_middle_sphere_of_stability_bound g
       (diskSmoothInterior_comp_val hMor.smoothInterior) (hN b) (hZ b) (hcl b) (hdz b) (hR b)
       (diskTrace_not_mem_of_weakTrace htr (hγband b)) h)

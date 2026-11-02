@@ -25,7 +25,7 @@ theorem deltaRho_le_window_two {p : CutoffParameters} (hpc : SurgeryParamCompat 
   exact DifferentialGeometry.Analysis.delta_mul_le_of_antitone_of_window
     hpc.1 p.neckRadius_pos p.delta_lt_one hpc.2 hτ0 hT0 hw
 
-theorem hJ7_loc_of_qRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem capBirthScaleBound_of_late_delta_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (hδq : Tendsto q.delta atTop (𝓝 0))
     {Cb : ℕ → ℝ} (hCbpos : ∀ n, 0 < Cb n) (hpc : SurgeryParamCompat q 2) (ind : ℕ → ℕ)

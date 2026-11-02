@@ -15,8 +15,8 @@ noncomputable section
 variable {m : ℕ}
 
 open DifferentialGeometry.LiouvilleRigidity in
-theorem differentiableOn_recipPartial (hm : 3 ≤ m) (F : ES m → ES m)
-    (hF : ContDiff ℝ 3 F) {U : Set (ES m)}
+theorem differentiableOn_recipPartial (hm : 3 ≤ m) (F : EuclideanModelSpace m → EuclideanModelSpace m)
+    (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)}
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) (k : Fin m) :
     DifferentiableOn ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (stdBasis m k)) U := by
   have hE : DifferentiableOn ℝ
@@ -33,12 +33,12 @@ theorem differentiableOn_recipPartial (hm : 3 ≤ m) (F : ES m → ES m)
   exact hE.congr (fun y hy => dRecip_eq hm F hF hconf hy k)
 
 open DifferentialGeometry.LiouvilleRigidity in
-theorem recipPartial_factors (hm : 3 ≤ m) (F : ES m → ES m)
-    (hF : ContDiff ℝ 3 F) {U : Set (ES m)}
+theorem recipPartial_factors (hm : 3 ≤ m) (F : EuclideanModelSpace m → EuclideanModelSpace m)
+    (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)}
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) (hU : IsOpen U)
-    {c : ES m} (hc : c ∈ U) (k : Fin m) :
+    {c : EuclideanModelSpace m} (hc : c ∈ U) (k : Fin m) :
     ∃ r : ℝ, 0 < r ∧ Metric.ball c r ⊆ U ∧
-      ∀ x y : ES m, x ∈ Metric.ball c r → y ∈ Metric.ball c r → x k = y k →
+      ∀ x y : EuclideanModelSpace m, x ∈ Metric.ball c r → y ∈ Metric.ball c r → x k = y k →
         fderiv ℝ (recipConfFactor hm F) x (stdBasis m k)
           = fderiv ℝ (recipConfFactor hm F) y (stdBasis m k) := by
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hU c hc

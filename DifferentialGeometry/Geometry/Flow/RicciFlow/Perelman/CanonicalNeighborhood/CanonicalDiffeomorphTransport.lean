@@ -17,17 +17,17 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
 theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
-    {S : SolutionOn (I := I3) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
     {eps alpha : ℝ} {x : M} (nk : StrongNeck S eps x 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < neckModelTolerance alpha)
-    (Y : P → M ≃ₘ⟮I3, I3⟯ M)
-    (hY : ContMDiff (𝓘(ℝ, P).prod I3) I3 ∞ (fun p : P × M => Y p.1 p.2))
-    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl I3 M ∞)
+    (Y : P → M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M)
+    (hY : ContMDiff (𝓘(ℝ, P).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
+    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl ThreeSpaceModel M ∞)
     (τ : ℕ → P) (hτ : Tendsto τ atTop (𝓝 p₀)) :
     ∀ᶠ n in atTop, ∃ nk' : StrongNeck S (2 * alpha) (Y (τ n) x) 0,
       nk'.map = partialDiffeomorphTransMixed nk.map (Y (τ n)).toPartialDiffeomorph := by
@@ -71,13 +71,13 @@ theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
     exact ⟨C.mono subset_closure le_rfl le_rfl⟩
 
 theorem LocalCap.eventually_transport_of_diffeomorph_tendsto
-    {S : SolutionOn (I := I3) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
     {eps alpha : ℝ} {x : M} {U : Set M} (cap : LocalCap S eps x 0 U)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < neckModelTolerance alpha)
-    (Y : P → M ≃ₘ⟮I3, I3⟯ M)
-    (hY : ContMDiff (𝓘(ℝ, P).prod I3) I3 ∞ (fun p : P × M => Y p.1 p.2))
-    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl I3 M ∞)
+    (Y : P → M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M)
+    (hY : ContMDiff (𝓘(ℝ, P).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
+    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl ThreeSpaceModel M ∞)
     (τ : ℕ → P) (hτ : Tendsto τ atTop (𝓝 p₀)) :
     ∀ᶠ n in atTop, ∃ cap' : LocalCap S (2 * alpha) (Y (τ n) x) 0 (Y (τ n) '' U),
       cap'.tube = Y (τ n) '' cap.tube ∧

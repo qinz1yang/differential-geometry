@@ -28,10 +28,10 @@ private theorem timeJets_restrict (J : ℕ → ℝ → ℝ) {a b c : ℝ}
   exact DifferentialGeometry.Analysis.timeJets_restrict J hab hbc hzero hstep
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) D} (hS : IsSolutionOn S)
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS : IsSolutionOn S)
     {delta eps kappa : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (hde : delta ≤ eps) (he : eps < 1)
@@ -42,9 +42,9 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
   have hdepth := modelDepth_anti W.eps_pos hde
   have htimes : Set.Icc (-modelDepth eps) 0 ⊆ Set.Icc (-modelDepth delta) 0 :=
     Set.Icc_subset_Icc (by linarith) le_rfl
-  have hball : riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
+  have hball : riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
       W.model.basepoint (modelRadius eps) ⊆
-        riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
+        riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
           W.model.basepoint (modelRadius delta) :=
     riemannianClosedBallOf_mono _ _ (modelRadius_anti W.eps_pos hde)
   refine
@@ -90,12 +90,12 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
     have htime : ContDiff ℝ ∞ (parabolicTime t (S.scalar t x)) :=
       contDiff_const.add (contDiff_id.div_const _)
     have hsource := (hS.smoothMetric.coeff (W.embedding y)
-      (mfderiv I3 I3 W.embedding y (v 0))
-      (mfderiv I3 I3 W.embedding y (v 1))).comp htime.contDiffOn hreg
+      (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 0))
+      (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 1))).comp htime.contDiffOn hreg
     have hscaled : ContDiffOn ℝ ∞
         (fun a => (rescaledMetric S t (S.scalar t x) W.scalar_pos a).inner
-          (W.embedding y) (mfderiv I3 I3 W.embedding y (v 0))
-          (mfderiv I3 I3 W.embedding y (v 1))) (Set.Ioo (-modelDepth delta) 0) := by
+          (W.embedding y) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 0))
+          (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 1))) (Set.Ioo (-modelDepth delta) 0) := by
       simpa only [rescaledMetric, scaleMetric_inner, SolutionOn.family,
         Function.comp_def, smul_eq_mul] using
         hsource.const_smul (S.scalar t x)
@@ -109,7 +109,7 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
     exact (hpull.sub hmodel).congr (fun a _ => W.comparison.jet_zero a y v)
   · intro s hs y hy v
     obtain ⟨hl, hu⟩ := W.comparison.equivalence s (htimes hs) y (hball hy) v
-    have hn := HasCurvDerivBound.inner_self_nonneg (I := I3) (W.model.S.base.metric s) y v
+    have hn := HasCurvDerivBound.inner_self_nonneg (I := ThreeSpaceModel) (W.model.S.base.metric s) y v
     constructor <;> nlinarith
   · intro a b hab s hs y hy
     exact (W.comparison.close a b (hab.trans (modelOrder_anti W.eps_pos hde))
@@ -118,7 +118,7 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
       (sub_le_sub_right (modelRadius_anti W.eps_pos hde) 1)).trans W.source_capture
 
 theorem orientedWitness_mono_closed {T : ℝ} {hT : 0 ≤ T}
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closed 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closed 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1)
     {x : M} {t : ℝ} (hw : OrientedWitness S o delta kappa x t) :

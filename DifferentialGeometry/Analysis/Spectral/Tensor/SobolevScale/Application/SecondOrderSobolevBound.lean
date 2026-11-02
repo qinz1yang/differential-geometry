@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.H2H4
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 
 noncomputable section

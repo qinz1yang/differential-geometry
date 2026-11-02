@@ -1,0 +1,70 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeStrip
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+universe u
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] nezero_finrank_euclideanThree_LC87
+
+section Out
+
+variable {X : Type} [mX : MetricSpace X] {Y : Type} [MetricSpace Y]
+
+end Out
+
+theorem exists_closed_realization_with_edge_splittings (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+    (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
+    (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
+    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
+    {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
+    ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T U.withEdgeStripBounds ∧
+      ClosedStrategyBelow T U ∧ closedFamilyAtDensity K Wseq gseq T ∧
+      ∀ R : ClosedStaticRegister D T,
+        edgeStripNumericBounds R.later.excl.Δ R.later.err.bd.τ R.later.err.wk.b' R.later.err.wk.s'
+          R.later.err.s R.later.scale.Λ R.later.split.b ∧
+        ∃ εr δ' Λz : ℝ, ∃ δ : ℝ, δ < δ' ∧ ∀ m, R.later.tail ≤ m →
+          ∃ M : ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δ εr Λz,
+            ∀ j ∈ F.family.edge.centres,
+              ∃ (Y : Type) (mY : MetricSpace Y) (q : Y) (C : ℝ) (hC : 0 ≤ C),
+                200 * R.later.excl.Δ < C ∧
+                ∃ (Fj : @KleinerLottApprox M.X (WithLp 2 (ℝ × Y))
+                    (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) _ j
+                    (WithLp.toLp 2 ((0 : ℝ), q)) R.later.split.b)
+                  (Gj : @KleinerLottApprox Y (Icc (0 : ℝ) C) mY _ q ⟨0, le_rfl, hC⟩
+                    R.later.err.s),
+                  edgeStripModel hC F.ρ F.ρ_pos Fj Gj R.later.excl.Δ R.later.err.bd.τ
+                    R.later.err.wk.b' R.later.err.wk.s' := by
+  obtain ⟨T, hTU, -, -, hfam⟩ :=
+    exists_closed_realization_density K hK A hA Wseq gseq hf hg U.withEdgeStripBounds
+  have hb : ClosedStrategyBelow T U.withEdgeStripBounds := hTU.below
+  refine ⟨T, hTU, hb.transitive U.with_edge_strip_bounds_below, hfam,
+    fun R => ⟨R.numeric_of_below hb, ?_⟩⟩
+  obtain ⟨εrF, δ'F, ΛzF, hF⟩ := hfam
+  obtain ⟨-, -, -, -, -, -, δc, -, hδc, ht⟩ := hF R
+  refine ⟨εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
+    R.later.split.β₁, δ'F R.stage R.later.circle R.later.excl R.later.err R.later.scale
+    R.later.split.b R.later.split.β₁, ΛzF R.stage R.later.circle R.later.excl R.later.err
+    R.later.scale R.later.split.b R.later.split.β₁, δc, hδc, fun m hm => ?_⟩
+  obtain ⟨M, ⟨F⟩, -, -⟩ := ht m hm
+  refine ⟨M, F, fun j hj => ?_⟩
+  obtain ⟨Y, mY, q, C, hC, hCl, ⟨Fj⟩, ⟨Gj⟩, hout⟩ := F.edge_strip_model hb j hj
+  exact ⟨Y, mY, q, C, hC, hCl, Fj, Gj, hout Fj Gj⟩
+
+end DifferentialGeometry.Geometry.Collapse

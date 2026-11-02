@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.F5aApplications
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialSublevelIsotopy
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
 
 set_option autoImplicit false

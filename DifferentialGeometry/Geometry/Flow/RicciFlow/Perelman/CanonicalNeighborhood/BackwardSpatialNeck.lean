@@ -29,11 +29,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem sectional_nonnegative_of_secLower_zero
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] (g : SmoothRiemannianMetric I3 M)
+    [IsManifold ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (h : SecLower g 0 univ) : HasNonnegativeSectionalCurvature g := by
   apply (hasNonnegativeSectionalCurvature_iff g).mpr
   intro x v w
-  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
     funext i
     fin_cases i <;> simp [vec4]
   simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using h x (mem_univ x) v w
@@ -65,7 +65,7 @@ theorem exists_spatialNeck_of_backwardExtension_comparisonAngle
   intro eps sigma pinching heps X L J B s hs y p z hq hlongp hlongz hang
   let _ : ConnectedSpace L.space.M := L.connected
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let P : PointedRiemannianManifold.{u, 0, 0} I3 :=
+  let P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel :=
     { L.space with metric := B.solution.base.metric s }
   let f := L.subseq ∘ B.subseq
   let F := X.toFlowSequence.sliceMaps (subsequenceMaps L.maps B.subseq B.strictMono)

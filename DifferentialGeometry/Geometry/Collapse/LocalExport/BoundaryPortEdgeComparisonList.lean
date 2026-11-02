@@ -65,18 +65,18 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def edgeComparisonList (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def edgeComparisonList (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (i : X) : Set X :=
   {j | j ∈ L.edgeB.centres ∧ (tsupport (L.edgeB.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
 
-def slimComparisonList (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def slimComparisonList (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (i : X) : Set X :=
   {j | j ∈ L.slim.centres ∧ (tsupport (L.slim.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty}
 
 theorem edge_and_slim_list_count
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) (hΛ : 0 ≤ Λ)
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) (hΛ : 0 ≤ Λ)
     (hΔ : 0 < Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) :
-    ((edgeComparisonList L i).ncard : ℝ) + (slimComparisonList L i).ncard ≤ egp02ListBound := by
+    ((edgeComparisonList L i).ncard : ℝ) + (slimComparisonList L i).ncard ≤ edgeSlimListCountBound := by
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ.le hΛ
@@ -113,11 +113,11 @@ theorem edge_and_slim_list_count
     rwa [show 91 / 100 * (10 ^ 6 * Δ) * ρ j = 910000 * Δ * ρ j by ring] at h91
   have hE := Set.ncard_le_ncard hsubE (L.edgeB.finite_centres.inter_of_left _)
   have hS := Set.ncard_le_ncard hsubS (L.slim.finite_centres.inter_of_left _)
-  have hE' : ((edgeComparisonList L i).ncard : ℝ) ≤ egp02EdgeCount :=
+  have hE' : ((edgeComparisonList L i).ncard : ℝ) ≤ edgeChartCountBound :=
     (Nat.cast_le.mpr hE).trans (L.edgeB.multiplicity i)
-  have hS' : ((slimComparisonList L i).ncard : ℝ) ≤ egp02SlimCount :=
+  have hS' : ((slimComparisonList L i).ncard : ℝ) ≤ slimChartCountBound :=
     (Nat.cast_le.mpr hS).trans (L.slim.multiplicity i)
-  unfold egp02ListBound
+  unfold edgeSlimListCountBound
   linarith
 
 end Lists
@@ -210,12 +210,12 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
 theorem edge_comparison_list_row
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) {i : X} (hi : i ∈ L.edgeB.centres) :
     ((edgeComparisonList L i).ncard : ℝ) +
-        (slimComparisonList L i).ncard ≤ egp02ListBound ∧
+        (slimComparisonList L i).ncard ≤ edgeSlimListCountBound ∧
       i ∈ edgeComparisonList L i ∧
       (∀ j ∈ edgeComparisonList L i,
         99 / 100 < ρ j / ρ i ∧ ρ j / ρ i < 101 / 100 ∧ dist i j < 36 * Δ * ρ i ∧
@@ -309,7 +309,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 theorem edge_cutoff_eq_zero_of_not_mem_comparisonList
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {i j x : X}
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {i j x : X}
     (hj : j ∈ L.edgeB.centres) (hjl : j ∉ edgeComparisonList L i) (hx : x ∈ ball i (20 * Δ * ρ i)) :
     L.edgeB.cutoff j x = 0 := by
   by_contra hne

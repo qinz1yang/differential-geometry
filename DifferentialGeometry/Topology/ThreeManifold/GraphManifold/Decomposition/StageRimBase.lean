@@ -14,17 +14,17 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-  {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A)
+  {A : SmoothDecompositionGeometry W E} (D : CutChoice A)
   {X Bs : Type*} (ψ : X ≃ W.Carrier) (q1 q0 : X → Bs) (ιe : A.edge.Base → Bs)
   (ιc : A.circle.Base → Bs) (H : X → ℝ)
 
-theorem edgeBundle74_rim_eq (F : EdgeCutFacts74 A D)
+theorem edgeBundle_rim_eq (F : EdgeCutFacts A D)
     (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinj : Function.Injective ιe)
     (hpar : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
       (ψ y) ∈ A.edge.parent)
     (hH : ∀ x : A.edge.parent, A.edge.height x = H (ψ.symm x)) (c : D.edgeBaseOpen) :
-    (edgeBundle74 A D F).rim c = ψ '' {y | q1 y = ιe c.1 ∧ H y = A.edge.level} := by
+    (edgeBundleOfCut A D F).rim c = ψ '' {y | q1 y = ιe c.1 ∧ H y = A.edge.level} := by
   ext z
   constructor
   · rintro ⟨x, ⟨hp, hh⟩, rfl⟩
@@ -48,11 +48,11 @@ theorem edgeBundle74_rim_eq (F : EdgeCutFacts74 A D)
     rw [hH ⟨ψ y, hpy⟩, ψ.symm_apply_apply]
     exact h2
 
-theorem circleBundle74_fibre_eq (G : CircleCutFacts74 A D)
+theorem circleBundle_fibre_eq (G : CircleCutFacts A D)
     (hproj : ∀ x : A.circle.parent, ιc (A.circle.proj x) = q0 (ψ.symm x))
     (hinj : Function.Injective ιc)
     (hpar : ∀ y, q0 y ∈ range ιc → ψ y ∈ A.circle.parent) (b : D.circleBaseOpen) :
-    (circleBundle74 A D G).fibre b = ψ '' (q0 ⁻¹' {ιc b.1}) := by
+    (circleBundleOfCut A D G).fibre b = ψ '' (q0 ⁻¹' {ιc b.1}) := by
   ext z
   constructor
   · rintro ⟨x, hx, rfl⟩
@@ -70,7 +70,7 @@ theorem circleBundle74_fibre_eq (G : CircleCutFacts74 A D)
       A.circle.mem_restrictParent_of hpy (by rw [hproj']; exact b.2)
     exact ⟨⟨ψ y, hsrc⟩, Subtype.ext hproj', rfl⟩
 
-theorem exists_rimBase (F : EdgeCutFacts74 A D) (G : CircleCutFacts74 A D)
+theorem exists_rimBase (F : EdgeCutFacts A D) (G : CircleCutFacts A D)
     (hprojE : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinjE : Function.Injective ιe)
     (hparE : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
@@ -81,9 +81,9 @@ theorem exists_rimBase (F : EdgeCutFacts74 A D) (G : CircleCutFacts74 A D)
     (hparC : ∀ y, q0 y ∈ range ιc → ψ y ∈ A.circle.parent)
     (hrim : ∀ c : D.edgeBaseOpen, c.1 ∈ D.C₂ → ∃ b : D.circleBaseOpen,
       {y | q1 y = ιe c.1 ∧ H y = A.edge.level} = q0 ⁻¹' {ιc b.1}) :
-    ∃ rimBase : (edgeBundle74 A D F).Base → (circleBundle74 A D G).Base,
-      ∀ c ∈ (edgeBundle74 A D F).cbase,
-        (edgeBundle74 A D F).rim c = (circleBundle74 A D G).fibre (rimBase c) := by
+    ∃ rimBase : (edgeBundleOfCut A D F).Base → (circleBundleOfCut A D G).Base,
+      ∀ c ∈ (edgeBundleOfCut A D F).cbase,
+        (edgeBundleOfCut A D F).rim c = (circleBundleOfCut A D G).fibre (rimBase c) := by
   classical
   by_cases hC : D.C₂ = ∅
   · have hbot := D.edgeBaseOpen_empty hC
@@ -92,7 +92,7 @@ theorem exists_rimBase (F : EdgeCutFacts74 A D) (G : CircleCutFacts74 A D)
       obtain ⟨z, hz⟩ := c
       rw [hbot] at hz
       exact hz
-    have : IsEmpty (edgeBundle74 A D F).Base := hE
+    have : IsEmpty (edgeBundleOfCut A D F).Base := hE
     exact ⟨fun c => isEmptyElim c, fun c => isEmptyElim c⟩
   · obtain ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.2 hC
     obtain ⟨b₀, -⟩ := hrim ⟨w, D.C₂_sub hw⟩ hw
@@ -101,14 +101,14 @@ theorem exists_rimBase (F : EdgeCutFacts74 A D) (G : CircleCutFacts74 A D)
     have hdef : (if h : c.1 ∈ D.C₂ then Classical.choose (hrim c h) else b₀) =
         Classical.choose (hrim c hc') := by
       simp only [hc', ↓reduceDIte]
-    have h1 := edgeBundle74_rim_eq D ψ q1 ιe H F hprojE hinjE hparE hH c
-    have h2 := circleBundle74_fibre_eq D ψ q0 ιc G hprojC hinjC hparC
+    have h1 := edgeBundle_rim_eq D ψ q1 ιe H F hprojE hinjE hparE hH c
+    have h2 := circleBundle_fibre_eq D ψ q0 ιc G hprojC hinjC hparC
       (Classical.choose (hrim c hc'))
     have h3 : {y | q1 y = ιe c.1 ∧ H y = A.edge.level} =
         q0 ⁻¹' {ιc (Classical.choose (hrim c hc')).1} := Classical.choose_spec (hrim c hc')
     refine h1.trans ?_
     rw [h3]
     refine h2.symm.trans ?_
-    exact congrArg (circleBundle74 A D G).fibre hdef.symm
+    exact congrArg (circleBundleOfCut A D G).fibre hdef.symm
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

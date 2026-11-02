@@ -64,16 +64,16 @@ theorem FirstStagePlanes.model_graph_properties
     (∀ u, (A.prune a ∘ A.model a) u (.inl a) = WithLp.toLp 2 (u, 1)) ∧
     (∀ u, ‖fderiv ℝ (A.prune a ∘ A.model a) u‖ ≤ tcpGraphConst ∧
       ‖fderiv ℝ (fderiv ℝ (A.prune a ∘ A.model a)) u‖ ≤ tcpGraphConst) ∧
-    tcpTG P eg (A.prune a ∘ A.model a) (A.coord a) a.1 ∧
+    tangentGraphApproximation P eg (A.prune a ∘ A.model a) (A.coord a) a.1 ∧
     (∀ u v, blockMarkerCLM (cgpScaleTag P.toLocalChartFamily P.zero)
       (fderiv ℝ (A.prune a ∘ A.model a) u v) = 0) ∧
-    ∀ c : CGPMarkerIndex P.toLocalChartFamily,
+    ∀ c : RetainedMarkerIndex P.toLocalChartFamily,
       ρ (cgpMarkerCentre P.toLocalChartFamily c) ≤ ρ a.1 / 2 → ∀ u v,
       blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero c)
         (fderiv ℝ (A.prune a ∘ A.model a) u v) = 0 := by
   have hsm := contDiff_tcpModelGraph P.toLocalChartFamily P.zero a.1
     (tcpListedTags P.toLocalChartFamily P.zero a.1) (tcpListedEdges P.toLocalChartFamily a.1)
-    (A.Ac a) (A.cc a) (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a)
+    (A.Ac a) (A.cc a) (A.scalarLinearCoefficient a) (A.c1 a) (A.Bτ a) (A.cτ a)
   have hd := hsm.differentiable (by simp)
   have hD : ∀ u, fderiv ℝ (A.prune a ∘ A.model a) u = (A.prune a).comp (fderiv ℝ (A.model a) u) :=
     fun u => by
@@ -104,13 +104,13 @@ theorem FirstStagePlanes.stage_plane_inputs
       A.plane x ≤ gafStageQ P.toLocalChartFamily P.zero 0) ∧
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) q = x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         A.plane x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
   ⟨A.toStagePlaneData.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 
@@ -124,13 +124,13 @@ theorem EdgeStagePlanes.stage_plane_inputs
       A.plane x ≤ gafStageQ P.toLocalChartFamily P.zero 1) ∧
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) q = x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         A.plane x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
   ⟨A.toStagePlaneData.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 
@@ -144,13 +144,13 @@ theorem SlimStagePlanes.stage_plane_inputs
       A.plane x ≤ gafStageQ P.toLocalChartFamily P.zero 2) ∧
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) q = x →
-      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
         A.plane x ≤ LinearMap.ker ((blockMarkerCLM
-          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
   ⟨A.toStagePlaneData.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 

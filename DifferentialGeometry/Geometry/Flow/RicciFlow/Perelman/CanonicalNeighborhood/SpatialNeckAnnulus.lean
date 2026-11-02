@@ -12,10 +12,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
 theorem SpatialNeck.image_graphBand_subset_closedBalls
-    {g : SmoothRiemannianMetric I3 M} {eps₀ eps₁ r : ℝ} {x y : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps₀ eps₁ r : ℝ} {x y : M}
     (nk₀ : SpatialNeck g eps₀ x) (nk₁ : SpatialNeck g eps₁ y)
     (eta : Sphere 2 → Sphere 2) (height : Sphere 2 → ℝ)
     (hfit : r < eps₀⁻¹) (hheight : ∀ p, |height p| ≤ r)
@@ -55,7 +55,7 @@ theorem SpatialNeck.image_graphBand_subset_closedBalls
   change riemannianEDistOf g y (nk₀.map (p, u)) ≤ _
   simpa only [mul_comm, add_comm] using hh
 
-variable [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x y : M}
+variable [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x y : M}
 
 theorem SpatialNeck.exists_annulus_in_nearby_neck
     (nk₀ : SpatialNeck g eps x) (nk₁ : SpatialNeck g eps y)
@@ -63,8 +63,8 @@ theorem SpatialNeck.exists_annulus_in_nearby_neck
     (hy : y ∈ nk₀.map '' (univ ×ˢ Icc (-(eps⁻¹ / 10)) (eps⁻¹ / 10)))
     (hdisjoint : Disjoint (nk₀.map '' (univ ×ˢ ({0} : Set ℝ)))
       (nk₁.map '' (univ ×ˢ ({0} : Set ℝ)))) :
-    ∃ eta : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
-      ∃ Ψ : PartialDiffeomorph IC I3 Cylinder M ∞,
+    ∃ eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
+      ∃ Ψ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
         (univ ×ˢ Icc (0 : ℝ) 1 ⊆ Ψ.source) ∧
         (∀ p, Ψ (p, 0) = nk₀.map (p, 0)) ∧
         (∀ p, Ψ (p, 1) = nk₁.map (eta p, 0)) ∧
@@ -74,7 +74,7 @@ theorem SpatialNeck.exists_annulus_in_nearby_neck
             nk₁.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
         Ψ '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆
           nk₀.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
-        ∃ height : Sphere 2 → ℝ, ContMDiff I2 𝓘(ℝ, ℝ) ∞ height ∧
+        ∃ height : Sphere 2 → ℝ, ContMDiff SphereModel 𝓘(ℝ, ℝ) ∞ height ∧
           (∀ p, height p ∈ Ioo (-eps⁻¹) eps⁻¹) ∧
           ∀ z, Ψ z = nk₀.map (z.1, height z.1 * z.2) := by
   have hi : 0 < eps⁻¹ := inv_pos.mpr nk₀.eps_pos
@@ -129,15 +129,15 @@ theorem SpatialNeck.exists_annulus_in_nearby_neck
     simpa only [zero_add, sub_zero] using hval z
 
 theorem SpatialNeck.exists_annulus_in_intersection_closedBalls
-    {g : SmoothRiemannianMetric I3 M} {eps r : ℝ} {x y : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps r : ℝ} {x y : M}
     (nk₀ : SpatialNeck g eps x) (nk₁ : SpatialNeck g eps y)
     (hsmall : eps < 1 / 1000000) (hfit : r ≤ eps⁻¹ / 10)
     (hnear : riemannianEDistOf g x y + ENNReal.ofReal (7 / Real.sqrt (metricScalarAt g y)) <
       ENNReal.ofReal (r * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g x)))
     (hdisjoint : Disjoint (nk₀.map '' (univ ×ˢ ({0} : Set ℝ)))
       (nk₁.map '' (univ ×ˢ ({0} : Set ℝ)))) :
-    ∃ eta : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
-      ∃ Ψ : PartialDiffeomorph IC I3 Cylinder M ∞,
+    ∃ eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
+      ∃ Ψ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
         (univ ×ˢ Icc (0 : ℝ) 1 ⊆ Ψ.source) ∧
         (∀ p, Ψ (p, 0) = nk₀.map (p, 0)) ∧
         (∀ p, Ψ (p, 1) = nk₁.map (eta p, 0)) ∧

@@ -904,7 +904,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE :
   have hE := transverse_estimate_of_late_linked_records (F := F) (qc := q) (ε := ε) (C1 := C1) (C2 := C2)
     (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb)
     (kk := kk) hP5L hδq hε (LongTime.p6FineEta_pos hε)
-    (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε) (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε)
+    (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε) (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε)
     hcb1 hcb1 hC1f hC2f hm hm' hC1d hC2d
   exact hB₁.2 hC1 hC2 hCt (P := P) (g := g) (F := F) (q := q) (C1f := C1f) (C2f := C2f) (m := m)
     (kk := kk) Ctime₀ T₀ Qt (cb := cb) hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL
@@ -916,8 +916,8 @@ theorem htrans_bad_noHtube (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBi
     (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0)) :
     let ε : ℝ := Γ.epsilon
-    let C1 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ
-    let C2 : ℝ := DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ
+    let C1 : ℝ := DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ
+    let C2 : ℝ := DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ
     let cb : ℝ := DifferentialGeometry.RicciFlow.LongTime.p6BadC.{u} Γ
     let ηf : ℝ := LongTime.p6FineEta ε
     let C1f : ℝ := max cb 9 + Real.sqrt cb
@@ -971,7 +971,7 @@ theorem htrans_bad_noHtube (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBi
   exact transverse_estimate_of_late_linked_records (F := F) (qc := q) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (C1f := C1f) (C2f := C2f) (m := m) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (kk := kk) hP5L hδq
     Γ.epsilon_pos (LongTime.p6FineEta_pos Γ.epsilon_pos)
-    (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε) (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε)
+    (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε) (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε)
     (DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadC.{u} Γ) (DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadC.{u} Γ)
     le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith [hdom.2])
 

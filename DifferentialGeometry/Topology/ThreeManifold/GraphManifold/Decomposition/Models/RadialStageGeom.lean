@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageJunctions74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLocalFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialStageRows
 
@@ -22,51 +22,51 @@ local instance radialStageGeometry_carrier_isManifold : IsManifold (𝓡∂ 3) �
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-theorem radialEdgeEnd_isEmpty74 : IsEmpty radialRows74.edge.EdgeEnd :=
+theorem radialCut_edgeEnd_isEmpty : IsEmpty radialCutRows.edge.EdgeEnd :=
   ⟨fun e => by
     have h : e.1 ∈ frontier (Subtype.val ⁻¹' (univ : Set Circle) :
         Set (⊤ : TopologicalSpace.Opens Circle)) := e.2
     rw [preimage_univ, frontier_univ] at h
     exact h⟩
 
-theorem radialCover74 : CutCoverFacts74 radialStage74 radialCut74 where
+theorem radialCut_coverFacts : CutCoverFacts radialStage radialCut where
   cover := by
     refine eq_univ_of_forall fun x => ?_
     by_cases hx : x ∈ interior ((⋃ i, range (radialZeros.piece i).map) ∪
         ⋃ b, range (radialCuspCores.piece b).map)
     · exact Or.inl (Or.inl (interior_subset hx))
-    · by_cases h2 : x ∈ relInt (regionM1 radialZeros radialCuspCores) radialCut74.slimSet
+    · by_cases h2 : x ∈ relInt (zeroCuspComplement radialZeros radialCuspCores) radialCut.slimSet
       · exact Or.inl (Or.inr (relInt_subset_right h2))
       · exact Or.inr ⟨hx, h2⟩
   slimSet_subset_M₁ := by
     intro x hx
-    rw [radialCut74_slimSet, radial_slim_union, slimToCarrier_range] at hx
-    change x ∈ regionM1 radialZeros radialCuspCores
+    rw [radialCut_slimSet, radial_slim_union, slimToCarrier_range] at hx
+    change x ∈ zeroCuspComplement radialZeros radialCuspCores
     rw [radial_first_remainder]
     exact hx.2
   edgeSet_subset_M₂ := by
     intro x hx
-    rw [radialCut74_edgeSet, radial_edge_height] at hx
-    rw [radialCut74_M₂, radial_M2_height]
+    rw [radialCut_edgeSet, radial_edge_height] at hx
+    rw [radialCut_slimRegion_eq, radialSlimRegion_eq_height_le]
     change height x ≤ -(1 / 2 : ℝ)
     have h : height x ≤ -(3 / 4 : ℝ) := hx
     linarith
   zero_cusp_disjoint i _ := Fin.elim0 i
 
-local instance radialStage_edgeEnd_isEmpty : IsEmpty radialRows74.edge.EdgeEnd :=
-  radialEdgeEnd_isEmpty74
+local instance radialStage_edgeEnd_isEmpty : IsEmpty radialCutRows.edge.EdgeEnd :=
+  radialCut_edgeEnd_isEmpty
 
-theorem radialHorizontalDisks74 : radialRows74.edge.horizontalDisks = ∅ :=
+theorem radialCut_horizontalDisks : radialCutRows.edge.horizontalDisks = ∅ :=
   eq_empty_of_forall_notMem fun x hx => by
     obtain ⟨e, -⟩ := mem_iUnion.1 hx
     exact isEmptyElim e
 
-def radialFaces74 : JunctionFaceFacts74 radialStage74 radialCut74 radialRows74 where
+def radialCutFaces : JunctionFaceFacts radialStage radialCut radialCutRows where
   horizontal e := isEmptyElim e
   horizontal_disk e := isEmptyElim e
   edge_faces F := by
-    have h1 : radialCut74.edgeSet ∩ radialRows74.slimPieces.residualSet F = ∅ := by
-      rw [radialCut74_edgeSet]
+    have h1 : radialCut.edgeSet ∩ radialCutRows.slimPieces.residualSet F = ∅ := by
+      rw [radialCut_edgeSet]
       exact radial_edge_residual_disjoint F
     rw [h1]
     symm
@@ -74,21 +74,21 @@ def radialFaces74 : JunctionFaceFacts74 radialStage74 radialCut74 radialRows74 w
       obtain ⟨e, -⟩ := mem_iUnion.1 hx
       exact isEmptyElim e
   frontier_M2 := by
-    rw [radialCut74_M₂]
+    rw [radialCut_slimRegion_eq]
     exact radial_frontier_boundary
   region_boundary := by
-    rw [radialHorizontalDisks74, radialCut74_M₃]
+    rw [radialCut_horizontalDisks, radialCut_thirdRegion_eq_circleRegion]
     have h := radial_region_boundary
     rw [radial_horizontal_empty] at h
     exact h
   slim_M2 := by
-    rw [radialCut74_slimSet, radialCut74_M₂]
+    rw [radialCut_slimSet, radialCut_slimRegion_eq]
     exact radial_slim
   shared_removed σ := by
-    rw [radialCut74_slimSet]
+    rw [radialCut_slimSet]
     exact radial_shared_removed σ
 
-def circleLabelEquiv74 {Hor V V' : Type*} (e : V ≃ V') : CircleFaceLabel Hor V ≃
+def circleLabelEquiv {Hor V V' : Type*} (e : V ≃ V') : CircleFaceLabel Hor V ≃
     CircleFaceLabel Hor V' where
   toFun f := match f with
     | .horizontal F => .horizontal F
@@ -99,58 +99,58 @@ def circleLabelEquiv74 {Hor V V' : Type*} (e : V ≃ V') : CircleFaceLabel Hor V
   left_inv f := by cases f <;> simp
   right_inv f := by cases f <;> simp
 
-def radialFaceEquiv74 : Fin 2 ≃ CircleFaceLabel radialSlims.ResidualFace
-    radialRows74.edge.EdgeBaseComponent :=
-  radialFaceEquiv.trans (circleLabelEquiv74 (baseComponentEquiv74 radialEdgeBundle.cbase))
+def radialCutFaceEquiv : Fin 2 ≃ CircleFaceLabel radialSlims.ResidualFace
+    radialCutRows.edge.EdgeBaseComponent :=
+  radialFaceEquiv.trans (circleLabelEquiv (baseComponentEquiv radialEdgeBundle.cbase))
 
-theorem radialRim74 (c : radialRows74.edge.Base) :
-    radialRows74.edge.rim c = radialEdgeBundle.rim c.1 :=
-  rim_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
-    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _) c
+theorem radialCut_rim (c : radialCutRows.edge.Base) :
+    radialCutRows.edge.rim c = radialEdgeBundle.rim c.1 :=
+  rim_ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
+    radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _) c
 
-theorem radialFibre74 (c : radialRows74.circle.Base) :
-    radialRows74.circle.fibre c = radialCircleBundle.fibre c.1 :=
-  fibre_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
-    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
-    (radialCut74_M₃.trans radialCut74_circleRegion.symm) c
+theorem radialCut_circleFibre (c : radialCutRows.circle.Base) :
+    radialCutRows.circle.fibre c = radialCircleBundle.fibre c.1 :=
+  fibre_ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
+    radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
+    (radialCut_thirdRegion_eq_circleRegion.trans radialCut_circleRegion.symm) c
 
-theorem radialVertical74 :
-    radialRows74.edge.vertical = radialEdgeBundle.vertical :=
-  vertical_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
-    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
+theorem radialCut_vertical :
+    radialCutRows.edge.vertical = radialEdgeBundle.vertical :=
+  vertical_ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
+    radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
 
-theorem radialWholeVertical74 (C' : Component radialEdgeBundle.cbase) :
-    radialRows74.edge.wholeVertical (baseComponentEquiv74 radialEdgeBundle.cbase C') =
+theorem radialCut_wholeVertical (C' : Component radialEdgeBundle.cbase) :
+    radialCutRows.edge.wholeVertical (baseComponentEquiv radialEdgeBundle.cbase C') =
       radialEdgeBundle.wholeVertical C' :=
-  wholeVertical_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
-    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _) C'
+  wholeVertical_ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+    radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
+    radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _) C'
 
-theorem radialFaceSet74 (l : Fin 2) :
-    circleFaceSet radialRows74.slimPieces radialRows74.edge (radialFaceEquiv74 l) =
+theorem radialCut_faceSet (l : Fin 2) :
+    circleFaceSet radialCutRows.slimPieces radialCutRows.edge (radialCutFaceEquiv l) =
       circleFaceSet radialSlims radialEdgeBundle (radialFaceEquiv l) := by
   fin_cases l
   · rfl
-  · exact radialWholeVertical74 radialBaseComponent
+  · exact radialCut_wholeVertical radialBaseComponent
 
-theorem radialLocalFaces74 : ∀ c ∈ frontier radialRows74.circle.cbase,
-    ∃ U : TopologicalSpace.Opens radialRows74.circle.Base, c ∈ U ∧
-      ∃ (L : Finset (CircleFaceLabel radialRows74.slimPieces.ResidualFace
-          radialRows74.edge.EdgeBaseComponent))
-        (φ : CircleFaceLabel radialRows74.slimPieces.ResidualFace
-          radialRows74.edge.EdgeBaseComponent → radialRows74.circle.Base → ℝ),
+theorem radialCut_localFaces : ∀ c ∈ frontier radialCutRows.circle.cbase,
+    ∃ U : TopologicalSpace.Opens radialCutRows.circle.Base, c ∈ U ∧
+      ∃ (L : Finset (CircleFaceLabel radialCutRows.slimPieces.ResidualFace
+          radialCutRows.edge.EdgeBaseComponent))
+        (φ : CircleFaceLabel radialCutRows.slimPieces.ResidualFace
+          radialCutRows.edge.EdgeBaseComponent → radialCutRows.circle.Base → ℝ),
         1 ≤ L.card ∧ L.card ≤ 2 ∧
         (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f c = 0 ∧
-          {c' | c' ∈ U ∧ c' ∈ radialRows74.circle.cbase ∧ φ f c' = 0} =
-            {c' | c' ∈ U ∧ c' ∈ radialRows74.circle.cbase ∧
-              radialRows74.circle.fibre c' ⊆
-                circleFaceSet radialRows74.slimPieces radialRows74.edge f}) ∧
+          {c' | c' ∈ U ∧ c' ∈ radialCutRows.circle.cbase ∧ φ f c' = 0} =
+            {c' | c' ∈ U ∧ c' ∈ radialCutRows.circle.cbase ∧
+              radialCutRows.circle.fibre c' ⊆
+                circleFaceSet radialCutRows.slimPieces radialCutRows.edge f}) ∧
         (Surjective fun w : TangentSpace (𝓡 2) c =>
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
-        radialRows74.circle.cbase ∩ (U : Set radialRows74.circle.Base) =
+        radialCutRows.circle.cbase ∩ (U : Set radialCutRows.circle.Base) =
           {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0} := by
   classical
   intro c hc
@@ -164,20 +164,20 @@ theorem radialLocalFaces74 : ∀ c ∈ frontier radialRows74.circle.cbase,
   obtain ⟨l, hl⟩ := radial_frontier_active c.1 hfr
   have hm : c.1 ∈ radialCircleBundle.cbase :=
     radialCircleCornerBase_compact.isClosed.frontier_subset hfr
-  let φ : CircleFaceLabel radialRows74.slimPieces.ResidualFace
-      radialRows74.edge.EdgeBaseComponent → radialRows74.circle.Base → ℝ :=
-    fun f b => radialCircleDefining (radialFaceEquiv74.symm f) b.1
-  have hφ : φ (radialFaceEquiv74 l) = fun b => radialCircleDefining l b.1 := by
+  let φ : CircleFaceLabel radialCutRows.slimPieces.ResidualFace
+      radialCutRows.edge.EdgeBaseComponent → radialCutRows.circle.Base → ℝ :=
+    fun f b => radialCircleDefining (radialCutFaceEquiv.symm f) b.1
+  have hφ : φ (radialCutFaceEquiv l) = fun b => radialCircleDefining l b.1 := by
     funext b
-    change radialCircleDefining (radialFaceEquiv74.symm (radialFaceEquiv74 l)) b.1 = _
-    rw [radialFaceEquiv74.symm_apply_apply]
+    change radialCircleDefining (radialCutFaceEquiv.symm (radialCutFaceEquiv l)) b.1 = _
+    rw [radialCutFaceEquiv.symm_apply_apply]
   refine ⟨⟨Subtype.val ⁻¹' (radialFaceNeighbourhood l : Set radialCircleBase),
     (radialFaceNeighbourhood l).isOpen.preimage continuous_subtype_val⟩,
-    radial_active_neighbourhood c.1 l hm hl, {radialFaceEquiv74 l}, φ, ?_, ?_, ?_, ?_, ?_⟩
+    radial_active_neighbourhood c.1 l hm hl, {radialCutFaceEquiv l}, φ, ?_, ?_, ?_, ?_, ?_⟩
   · exact le_of_eq (Finset.card_singleton _).symm
   · exact (Finset.card_singleton _).le.trans (by norm_num)
   · intro f hf
-    have he : f = radialFaceEquiv74 l := Finset.mem_singleton.mp hf
+    have he : f = radialCutFaceEquiv l := Finset.mem_singleton.mp hf
     subst f
     rw [hφ]
     refine ⟨((radialCircleDefining_smooth l).comp contMDiff_subtype_val).contMDiffOn, hl, ?_⟩
@@ -186,21 +186,21 @@ theorem radialLocalFaces74 : ∀ c ∈ frontier radialRows74.circle.cbase,
     constructor
     · rintro ⟨hU, hcb, hz⟩
       refine ⟨hU, hcb, ?_⟩
-      rw [radialFibre74, radialFaceSet74]
+      rw [radialCut_circleFibre, radialCut_faceSet]
       exact radial_fibre_face_iff.mpr hz
     · rintro ⟨hU, hcb, hsub⟩
       refine ⟨hU, hcb, ?_⟩
-      rw [radialFibre74, radialFaceSet74] at hsub
+      rw [radialCut_circleFibre, radialCut_faceSet] at hsub
       exact radial_fibre_face_iff.mp hsub
   · intro g
-    let k : ({radialFaceEquiv74 l} : Finset (CircleFaceLabel radialRows74.slimPieces.ResidualFace
-        radialRows74.edge.EdgeBaseComponent)) := ⟨radialFaceEquiv74 l, Finset.mem_singleton_self _⟩
+    let k : ({radialCutFaceEquiv l} : Finset (CircleFaceLabel radialCutRows.slimPieces.ResidualFace
+        radialCutRows.edge.EdgeBaseComponent)) := ⟨radialCutFaceEquiv l, Finset.mem_singleton_self _⟩
     obtain ⟨w, hw⟩ := radial_defining_onto l c.1 (g k)
     refine ⟨w, ?_⟩
     funext f
     have he : f = k := Subtype.ext (Finset.mem_singleton.mp f.property)
     rw [he]
-    change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ (radialFaceEquiv74 l)) c w = g k
+    change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ (radialCutFaceEquiv l)) c w = g k
     have h := DifferentialGeometry.mfderiv_restrict_open (I := 𝓡 2) (J := 𝓘(ℝ, ℝ))
       (radialCircleDefining l) (⊤ : TopologicalSpace.Opens radialCircleBase) c
     rw [hφ]
@@ -211,41 +211,41 @@ theorem radialLocalFaces74 : ∀ c ∈ frontier radialRows74.circle.cbase,
     constructor
     · rintro ⟨hb, hn⟩
       refine ⟨hn, fun f hf => ?_⟩
-      have he : f = radialFaceEquiv74 l := Finset.mem_singleton.mp hf
+      have he : f = radialCutFaceEquiv l := Finset.mem_singleton.mp hf
       rw [he]
       have hle := (h.1 ⟨hb, hn⟩).2
-      change radialCircleDefining (radialFaceEquiv74.symm (radialFaceEquiv74 l)) b.1 ≤ 0
-      rw [radialFaceEquiv74.symm_apply_apply]
+      change radialCircleDefining (radialCutFaceEquiv.symm (radialCutFaceEquiv l)) b.1 ≤ 0
+      rw [radialCutFaceEquiv.symm_apply_apply]
       exact hle
     · rintro ⟨hn, hle⟩
-      have hle' := hle (radialFaceEquiv74 l) (Finset.mem_singleton_self _)
-      change radialCircleDefining (radialFaceEquiv74.symm (radialFaceEquiv74 l)) b.1 ≤ 0 at hle'
-      rw [radialFaceEquiv74.symm_apply_apply] at hle'
+      have hle' := hle (radialCutFaceEquiv l) (Finset.mem_singleton_self _)
+      change radialCircleDefining (radialCutFaceEquiv.symm (radialCutFaceEquiv l)) b.1 ≤ 0 at hle'
+      rw [radialCutFaceEquiv.symm_apply_apply] at hle'
       exact ⟨(h.2 ⟨hn, hle'⟩).1, hn⟩
 
-def radialRims74 : JunctionRimFacts74 radialStage74 radialCut74 radialRows74 where
+def radialCutRims : JunctionRimFacts radialStage radialCut radialCutRows where
   rimBase c := ⟨radialRimBase c.1, TopologicalSpace.Opens.mem_top _⟩
   rimBase_smooth :=
     ((DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
       (⊤ : TopologicalSpace.Opens radialCircleBase) _).mp
         (radialRimBase_smooth.comp contMDiff_subtype_val)).contMDiffOn
-  rim_fibre c _ := (radialRim74 c).trans ((radial_rim_fibre c.1).trans
-    (radialFibre74 ⟨radialRimBase c.1, TopologicalSpace.Opens.mem_top _⟩).symm)
+  rim_fibre c _ := (radialCut_rim c).trans ((radial_rim_fibre c.1).trans
+    (radialCut_circleFibre ⟨radialRimBase c.1, TopologicalSpace.Opens.mem_top _⟩).symm)
   edge_region := by
-    rw [radialCut74_edgeSet, radialCut74_M₃, radialVertical74]
+    rw [radialCut_edgeSet, radialCut_thirdRegion_eq_circleRegion, radialCut_vertical]
     exact radial_edge_region
-  local_faces := radialLocalFaces74
+  local_faces := radialCut_localFaces
 
-def radialCorners74 : CornerCutFacts74 radialFaces74 radialRims74 where
+def radialCutCorners : CornerCutFacts radialCutFaces radialCutRims where
   descent e := isEmptyElim e
   rank e := isEmptyElim e
   descended e := isEmptyElim e
 
-def radialGeometry74 : StageCutGeometry74 radialStage74 radialCut74 where
-  rows := radialRows74
-  cover := radialCover74
-  faces := radialFaces74
-  rims := radialRims74
-  corners := radialCorners74
+def radialCutGeometry : CutGeometry radialStage radialCut where
+  rows := radialCutRows
+  cover := radialCut_coverFacts
+  faces := radialCutFaces
+  rims := radialCutRims
+  corners := radialCutCorners
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

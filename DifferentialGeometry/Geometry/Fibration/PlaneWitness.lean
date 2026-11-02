@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.StageFirstTestPP
+import DifferentialGeometry.Geometry.Fibration.FirstCloudPlaneField
 import DifferentialGeometry.Geometry.Fibration.StageNearMarkers
 import DifferentialGeometry.Geometry.Fibration.StageNearestApplications
 
@@ -69,14 +69,14 @@ theorem exists_approximate_plane_field_projection (Kj : ℕ) {ν : ℝ} (hν : 0
           βc ≤ ηc → b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θt ^ 2 / 1000 → vs ≤ θt / 100 → 0 < ζ →
           ζ ≤ θt ^ 2 / 1000 → εr ≤ θt / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
           1000 * tcpGraphConst * Δ * Λ < eg →
-          ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+          ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
           (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
             cgpProjMap P.toLocalChartFamily P.zero
               (gafStageTags P.toLocalChartFamily P.zero 0) (sel x) = x) →
-          ∃ (plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-              Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-            (Pst : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+          ∃ (plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+              Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+            (Pst : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
             (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
               Module.finrank ℝ (plane x) = gafStageDim 0 ∧
                 plane x ≤ gafStageQ P.toLocalChartFamily P.zero 0) ∧
@@ -87,8 +87,8 @@ theorem exists_approximate_plane_field_projection (Kj : ℕ) {ν : ℝ} (hν : 0
               ‖Pst z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ 0 Γ * (sg * ρ (sel x)) ∧
               DifferentiableAt ℝ Pst z ∧
               ‖fderiv ℝ Pst z - (plane x).starProjection‖ ≤ Ξ 0 Γ ∧
-              ∀ (ψ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ)
-                (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+              ∀ (ψ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ)
+                (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
                 ψ y ∈ Icc (0 : ℝ) 1 →
                 (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = z →
                 ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) Pst ψ y - y‖ ≤
@@ -96,7 +96,7 @@ theorem exists_approximate_plane_field_projection (Kj : ℕ) {ν : ℝ} (hν : 0
             ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg * ρ (sel x)), ∀ q,
               (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
                   (cgpGlobalMap P.toLocalChartFamily P.zero q) = x →
-              ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+              ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
                 ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
                 blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) (Pst z) = 0 := by
   have hmods := row_nearest Kj
@@ -159,8 +159,8 @@ theorem exists_approximate_plane_field_projection (Kj : ℕ) {ν : ℝ} (hν : 0
   have ha₁ := Classical.choose_spec ha
   have hsm := ha₁.1
   have hpt := ha₁.2
-  let Pst : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+  let Pst : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
     fun z => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a z)
   have hproj :
       (∀ z, Pst z ∈ gafStageQ P.toLocalChartFamily P.zero 0) ∧
@@ -170,8 +170,8 @@ theorem exists_approximate_plane_field_projection (Kj : ℕ) {ν : ℝ} (hν : 0
         ‖Pst z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ 0 Γ * (sg * ρ (sel x)) ∧
         DifferentiableAt ℝ Pst z ∧
         ‖fderiv ℝ Pst z - (plane x).starProjection‖ ≤ Ξ 0 Γ ∧
-        ∀ (ψ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ)
-          (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+        ∀ (ψ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ)
+          (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           ψ y ∈ Icc (0 : ℝ) 1 →
           (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = z →
           ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) Pst ψ y - y‖ ≤
@@ -191,10 +191,10 @@ theorem exists_approximate_plane_field_projection (Kj : ℕ) {ν : ℝ} (hν : 0
       ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg * ρ (sel x)), ∀ q,
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
             (cgpGlobalMap P.toLocalChartFamily P.zero q) = x →
-        ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+        ∀ a : RetainedMarkerIndex P.toLocalChartFamily,
           ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
           blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) (Pst z) = 0 := by
-    apply gafStage_hnear (P := P.toLocalChartPackets) (hΔ := hΔ1) (hΛ := h1)
+    apply gafStage_hnear (P := P.toLocalChartAtlas) (hΔ := hΔ1) (hΛ := h1)
       (hLΛ := h4) (st := 0) (sel := sel) (hsel := hsel) (sg := sg) (Ξ := Ξ 0 Γ)
       (hsg := hsg) (hΞ := hΞ) (hmo := hmo) (plane := plane) (hpp := hpp) (pn := a)
     intro x hx z hz

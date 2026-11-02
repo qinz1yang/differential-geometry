@@ -43,7 +43,7 @@ private lemma nablaBaseSlotCurv_swap23
       (T% (fun b => smoothExtensionTangent (I := I) x u b)) :=
     smoothExtensionTangent_contMDiff (I := I) x u
   rw [nablaBaseSlotCurv_eq_nablaCurvSec, nablaBaseSlotCurv_eq_nablaCurvSec]
-  exact nablaCurvSec_swap23 (g := g) Y.contMDiff Z.contMDiff hext
+  exact nablaCurvSec_antisymm23 (g := g) Y.contMDiff Z.contMDiff hext
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

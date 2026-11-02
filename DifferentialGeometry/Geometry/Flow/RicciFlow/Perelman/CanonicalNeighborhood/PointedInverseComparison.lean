@@ -23,8 +23,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} I3}
-  {L : PointedRiemannianManifold.{u, 0, 0} I3} {subseq : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
 theorem eventually_scalar_normalized_inverse_comparison
@@ -103,21 +103,21 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} I3}
-  {L : PointedRiemannianManifold.{u, 0, 0} I3} {subseq : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
 private local instance inverseComparisonLimitTopology : TopologicalSpace L.M := L.topology
 private local instance inverseComparisonLimitCharted : ChartedSpace ThreeSpace L.M := L.charted
-private local instance inverseComparisonLimitSmooth : IsManifold I3 ∞ L.M := L.smooth
+private local instance inverseComparisonLimitSmooth : IsManifold ThreeSpaceModel ∞ L.M := L.smooth
 private local instance inverseComparisonLimitT2 : T2Space L.M := L.t2
 private local instance inverseComparisonLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
 private local instance inverseComparisonOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P] : IsManifold I3 1 P :=
+    [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P] : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance inverseComparisonTwo {P : Type*} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P] : IsManifold I3 2 P :=
+    [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P] : IsManifold ThreeSpaceModel 2 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem eventually_inverse_metricComparisonOn_on_compact
@@ -128,7 +128,7 @@ theorem eventually_inverse_metricComparisonOn_on_compact
     ∀ᶠ k in atTop, K ⊆ Phi.source k ∧
       (let _ : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
        let _ : ChartedSpace ThreeSpace (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-       let _ : IsManifold I3 ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
+       let _ : IsManifold ThreeSpaceModel ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
        let _ : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
        let _ : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
        Nonempty (MetricComparisonOn (fun _ => (X.obj (subseq k)).metric)
@@ -140,7 +140,7 @@ theorem eventually_inverse_metricComparisonOn_on_compact
   refine ⟨hsource, ?_⟩
   let _ : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
   let _ : ChartedSpace ThreeSpace (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-  let _ : IsManifold I3 ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
+  let _ : IsManifold ThreeSpaceModel ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
   let _ : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
   let _ : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
   let U := metricTargetOpenSubset Phi k
@@ -148,12 +148,12 @@ theorem eventually_inverse_metricComparisonOn_on_compact
   let D := CanonicalMetricCompactness.canonicalSourceData Phi k
   let _ : TopologicalSpace (MetricSourceDomain Phi k) := D.topology
   let _ : ChartedSpace ThreeSpace (MetricSourceDomain Phi k) := D.charted
-  let _ : IsManifold I3 ∞ (MetricSourceDomain Phi k) := D.smooth
+  let _ : IsManifold ThreeSpaceModel ∞ (MetricSourceDomain Phi k) := D.smooth
   let _ : T2Space (MetricSourceDomain Phi k) := D.t2
   let _ : SigmaCompactSpace (MetricSourceDomain Phi k) := D.sigmaCompact
   let _ : TopologicalSpace (MetricTargetDomain Phi k) := metricTargetDomainTopology Phi k
   let _ : ChartedSpace ThreeSpace (MetricTargetDomain Phi k) := metricTargetDomainChartedSpace Phi k
-  let _ : IsManifold I3 ∞ (MetricTargetDomain Phi k) := metric_target_domain_smooth Phi k
+  let _ : IsManifold ThreeSpaceModel ∞ (MetricTargetDomain Phi k) := metric_target_domain_smooth Phi k
   let _ : T2Space (MetricTargetDomain Phi k) := metric_target_domain_t2 Phi k
   let _ : SigmaCompactSpace (MetricTargetDomain Phi k) :=
     metric_target_domain_sigma_compact Phi k (Phi.isSigmaCompact_target k)
@@ -161,10 +161,10 @@ theorem eventually_inverse_metricComparisonOn_on_compact
   let e := Phi.partialDiffeomorph k
   let G := Diffeomorph.pullbackMetricCross D.limitMetric F.symm
   let h := (X.obj (subseq k)).metric
-  have hG (y : U) (v w : TangentSpace I3 y) :
+  have hG (y : U) (v w : TangentSpace ThreeSpaceModel y) :
       G.inner y v w = L.metric.inner (e.symm (y : (X.obj (subseq k)).M))
-        (mfderiv I3 I3 e.symm (y : (X.obj (subseq k)).M) v)
-        (mfderiv I3 I3 e.symm (y : (X.obj (subseq k)).M) w) := by
+        (mfderiv ThreeSpaceModel ThreeSpaceModel e.symm (y : (X.obj (subseq k)).M) v)
+        (mfderiv ThreeSpaceModel ThreeSpaceModel e.symm (y : (X.obj (subseq k)).M) w) := by
     have hUV : e.symm '' (U : Set (X.obj (subseq k)).M) ⊆ (V : Set L.M) := by
       rintro z ⟨y, hy, rfl⟩
       exact e.symm.map_source hy
@@ -174,7 +174,7 @@ theorem eventually_inverse_metricComparisonOn_on_compact
     have hw := DifferentialGeometry.PartialDiffeomorph.opensMap_mfderiv e.symm
       (show (U : Set (X.obj (subseq k)).M) ⊆ e.symm.source from subset_rfl) hUV y w
     change L.metric.inner (F.symm y : L.M)
-      (mfderiv I3 I3 F.symm y v) (mfderiv I3 I3 F.symm y w) = _
+      (mfderiv ThreeSpaceModel ThreeSpaceModel F.symm y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F.symm y w) = _
     rw [hF]
     exact congrArg₂ (fun v' w' => L.metric.inner (e.symm (y : (X.obj (subseq k)).M)) v' w') hv hw
   have hpull : Diffeomorph.pullbackMetricCross (h.restrictOpen U) F = D.pullbackMetric := rfl
@@ -206,7 +206,7 @@ theorem eventually_rescaled_inverse_metricComparisonOn_on_compact
     ∀ᶠ k in atTop, K ⊆ Phi.source k ∧ ∃ hc' : 0 < c k, ∃ hd' : 0 < d k,
       (let _ : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
        let _ : ChartedSpace ThreeSpace (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-       let _ : IsManifold I3 ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
+       let _ : IsManifold ThreeSpaceModel ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
        let _ : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
        let _ : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
        Nonempty (MetricComparisonOn (fun _ => scaleMetric (c k) hc' (X.obj (subseq k)).metric)
@@ -235,7 +235,7 @@ theorem eventually_rescaled_inverse_metricComparisonOn_on_compact
   refine ⟨hk.1, hck, hdk, ?_⟩
   let _ : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
   let _ : ChartedSpace ThreeSpace (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-  let _ : IsManifold I3 ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
+  let _ : IsManifold ThreeSpaceModel ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
   let _ : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
   let _ : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
   obtain ⟨Ck⟩ := hk.2

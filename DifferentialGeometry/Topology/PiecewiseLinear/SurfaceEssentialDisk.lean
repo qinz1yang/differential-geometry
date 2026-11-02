@@ -16,7 +16,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 open Classical in
 theorem IsCombinatorialManifoldWithBoundary.exists_essential_disk_of_loop_theorem
-    (h252 : Moise252) {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces]
+    (h252 : OrientableLoopTheorem) {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces]
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hL : IsCombinatorialManifold 2 L)
     (hdim : Module.finrank ℝ E = 3)
     (hLint : L.space ⊆ K.space \ (boundaryComplex 3 K).space)
@@ -64,7 +64,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_essential_disk_of_loop_theore
 
 open Classical in
 theorem IsCombinatorialManifold.exists_essential_disk_in_neighborhood_of_fundamentalGroup_map_eq_one
-    (h252 : Moise252) (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces]
+    (h252 : OrientableLoopTheorem) (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces]
     (hL : IsCombinatorialManifold 2 L) (hdim : Module.finrank ℝ E = 3)
     (hLc : IsConnected L.space) {U : Set E} (hU : IsOpen U) (hLU : L.space ⊆ U)
     (x : L.space) (g : FundamentalGroup L.space x) (hg : g ≠ 1)
@@ -91,7 +91,7 @@ theorem IsCombinatorialManifold.exists_essential_disk_in_neighborhood_of_fundame
 
 open Classical in
 theorem IsCombinatorialManifold.exists_essential_disk_in_neighborhood_of_loop_theorem
-    (h252 : Moise252) (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces]
+    (h252 : OrientableLoopTheorem) (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces]
     (hL : IsCombinatorialManifold 2 L) (hdim : Module.finrank ℝ E = 3)
     (hLc : IsConnected L.space) (hnot : ¬ IsPLSphere 2 L.space)
     {U : Set E} (hU : IsOpen U) (hLU : L.space ⊆ U) [SimplyConnectedSpace U] :
@@ -116,7 +116,7 @@ theorem IsCombinatorialManifold.exists_essential_disk_in_neighborhood_of_loop_th
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 open Classical in
 theorem IsSphericalShell.exists_essential_disk_annulus_of_loop_theorem
-    (h252 : Moise252) {X B₀ B₁ : Set (EuclideanSpace ℝ (Fin 3))}
+    (h252 : OrientableLoopTheorem) {X B₀ B₁ : Set (EuclideanSpace ℝ (Fin 3))}
     (hX : IsSphericalShell X B₀ B₁)
     (S : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite S.faces]
     (hS : IsCombinatorialManifold 2 S) (hconn : IsConnected S.space)

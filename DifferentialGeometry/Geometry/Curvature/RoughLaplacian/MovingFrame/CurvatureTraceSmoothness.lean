@@ -343,7 +343,7 @@ private lemma tensor0S_curry_genuineCurvPureRFib_unit
     (genuineCurvatureOnlyDirectionalCLM (I := I) (M := M) g s S x) v]
   rw [genuinePureRDirCLM_apply_extend (I := I) (M := M) g s S x v]
 
-def pureRDirLMSummandFixedFrame
+def curvatureOnlyDirectionSummandFixedFrame
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M)
     (i : Fin (Module.finrank ℝ E)) :
@@ -364,7 +364,7 @@ noncomputable def pureRDirCLMSummandFixedFrame
     TangentSpace I x →L[ℝ] TensorRSSpace 0 s I x :=
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap (pureRDirLMSummandFixedFrame (I := I) (M := M) g s S B x i)
+  LinearMap.toContinuousLinearMap (curvatureOnlyDirectionSummandFixedFrame (I := I) (M := M) g s S B x i)
 
 noncomputable def pureRDirCLMFixedFrame
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
@@ -386,7 +386,7 @@ lemma pureRDirCLMFixedFrame_apply_smooth
   rw [pureRDirCLMFixedFrame, sum_apply, genuineCurvTraceFixedFrameCurvatureOnly]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [pureRDirCLMSummandFixedFrame, LinearMap.coe_toContinuousLinearMap',
-    pureRDirLMSummandFixedFrame, LinearMap.coe_mk, AddHom.coe_mk]
+    curvatureOnlyDirectionSummandFixedFrame, LinearMap.coe_mk, AddHom.coe_mk]
   have hS_total : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel 0 s ℝ E)
         (E := fun z : M => TensorRSSpace 0 s I z) y (S.toSection y)) :=

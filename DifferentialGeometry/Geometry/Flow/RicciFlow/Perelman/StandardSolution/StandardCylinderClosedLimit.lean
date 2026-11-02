@@ -117,7 +117,7 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
   · intro a b ha hab hbτ
     exact interior_solution_of_closed_gram τ co.gInf hgram hpde a b ha hab hbτ
   · intro K hK p ε hε
-    obtain ⟨kc, hkc⟩ := ofRP_supOn_convergence Φ cylinderReferenceMetric bf hsrc htgt
+    obtain ⟨kc, hkc⟩ := restrictPullback_derivNormSupOn_tendsto_zero Φ cylinderReferenceMetric bf hsrc htgt
       0 τ co co.gInf (fun _ _ => rfl) K hK p ε hε
     obtain ⟨kg, hkg⟩ := bf.grow_cover K hK
     refine ⟨max kc kg, ?_⟩

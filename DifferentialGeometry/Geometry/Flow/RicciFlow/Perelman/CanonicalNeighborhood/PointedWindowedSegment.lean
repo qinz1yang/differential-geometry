@@ -23,7 +23,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
     {alpha : ℝ} (halpha : 0 < alpha) (halphaSmall : alpha < 1 / 11) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ X : FlowSequence.{u},
-      ∀ (f : ℕ → ℕ) (L : PointedRiemannianManifold.{u, 0, 0} I3)
+      ∀ (f : ℕ → ℕ) (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
         (F : PointedRiemannianConvergenceMaps (X.atTime 0) L f)
         (C : MetricConvergenceData F),
       (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) →

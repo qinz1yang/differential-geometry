@@ -58,15 +58,15 @@ def inner02
     (A B : Tensor02At (I := I) x) : Real :=
   Tensor0SBundle.inner0S (I := I) (M := M) g x 2 A B
 
-def normSq02
+def tensorNormSqAt
     (g : SmoothRiemannianMetric I M) (x : M)
     (A : Tensor02At (I := I) x) : Real :=
   inner02 (I := I) g x A A
 
-@[simp] theorem normSq02_eq_inner02
+@[simp] theorem tensorNormSqAt_eq_inner
     (g : SmoothRiemannianMetric I M) (x : M)
     (A : Tensor02At (I := I) x) :
-    normSq02 (I := I) g x A = inner02 (I := I) g x A A := by
+    tensorNormSqAt (I := I) g x A = inner02 (I := I) g x A A := by
   rfl
 
 private theorem norm02_event
@@ -74,7 +74,7 @@ private theorem norm02_event
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x₀ : M) :
-    (fun y : M => normSq02 (I := I) g y (A y)) =ᶠ[nhds x₀]
+    (fun y : M => tensorNormSqAt (I := I) g y (A y)) =ᶠ[nhds x₀]
       fun y : M =>
         ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
           ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
@@ -107,7 +107,7 @@ private theorem norm02_event
     Tensor0SBundle.normSq0S_two_eq_coord (I := I) (M := M) g y
       basis gInv (DifferentialGeometry.Tensor.Coordinates.gInvBasisAt (I := I) g x₀ hy) (A y)
   calc
-    normSq02 (I := I) g y (A y) =
+    tensorNormSqAt (I := I) g y (A y) =
         Tensor0SBundle.normSq0S (I := I) g y 2 (A y) := by
           rfl
     _ =
@@ -152,7 +152,7 @@ theorem smooth
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) :
     ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-      (fun y : M => normSq02 (I := I) g y (A y)) := by
+      (fun y : M => tensorNormSqAt (I := I) g y (A y)) := by
   classical
   intro x₀
   have hRhs :
@@ -191,11 +191,11 @@ theorem smooth
           (fun q : Fin 2 => if q = 0 then k else l))
   exact hRhs.congr_of_eventuallyEq (norm02_event (I := I) g A x₀)
 
-def tensorNormSq02
+def tensorNormSq
     (G : MetricConnectionFamily (I := I) (M := M) Time)
     (A : Tensor02Field (I := I) (M := M) Time) :
     Time -> M -> Real :=
-  fun t x => normSq02 (I := I) (G.metric t) x (A t x)
+  fun t x => tensorNormSqAt (I := I) (G.metric t) x (A t x)
 
 def tensor02Comp
     {Idx : Type*}
@@ -271,7 +271,7 @@ theorem inner02_eq_coord
           (B t x) (vec2 (frame k x) (frame l x)) at h
   exact h
 
-theorem normSq02_eq_coord
+theorem tensorNormSqAt_eq_coord
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
     (G : MetricConnectionFamily (I := I) (M := M) Time)
@@ -281,7 +281,7 @@ theorem normSq02_eq_coord
     (hframe : IsLocalFrameOn I E ∞ frame u)
     (hinv : InverseMetricComponentsInFrameTime (I := I) G gInv frame)
     (t : Time) {x : M} (hx : x ∈ u) :
-    tensorNormSq02 (I := I) G A t x =
+    tensorNormSq (I := I) G A t x =
       ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         gInv t x i k * gInv t x j l *
           tensor02Comp (I := I) A frame t x i j *
@@ -290,7 +290,7 @@ theorem normSq02_eq_coord
       Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
         (hframe.toBasisAt hx) (fun i j : Idx => gInv t x i j) :=
     metricInverseInBasis_of_frame (I := I) G gInv frame hframe hinv t hx
-  simpa [tensorNormSq02, normSq02, inner02, tensor02Comp,
+  simpa [tensorNormSq, tensorNormSqAt, inner02, tensor02Comp,
     IsLocalFrameOn.toBasisAt_coe] using
     Tensor0SBundle.normSq0S_two_eq_coord (I := I) (M := M) (G.metric t) x
       (hframe.toBasisAt hx) (fun i j : Idx => gInv t x i j) hinvAt
@@ -838,7 +838,7 @@ private theorem eval_pt0S
     (I := I) hA Wsec V x
   simpa [hWsec] using h0
 
-theorem du_norm02
+theorem du_tensorNormSqAt
     [T2Space M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
@@ -853,7 +853,7 @@ theorem du_norm02
     (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1)
     (hdu : DuFieldRealizes (I := I)
-      (fun y : M => normSq02 (I := I) g y (A y)) du)
+      (fun y : M => tensorNormSqAt (I := I) g y (A y)) du)
     {x : M} (W : TangentSpace I x) :
     du x (fun _ : Fin 1 => W) =
       2 * inner02 (I := I) g x
@@ -867,17 +867,17 @@ theorem du_norm02
   calc
     du x (fun _ : Fin 1 => W)
         = differential1FormFun (I := I)
-            (fun y : M => normSq02 (I := I) g y (A y)) x
+            (fun y : M => tensorNormSqAt (I := I) g y (A y)) x
             (fun _ : Fin 1 => W) := by
               rw [hdu x]
               rfl
     _ = mvfderiv (I := I)
-          (fun y : M => normSq02 (I := I) g y (A y)) x W := by
+          (fun y : M => tensorNormSqAt (I := I) g y (A y)) x W := by
           exact differential1FormFun_apply_eq_mvfderiv
-            (I := I) (fun y : M => normSq02 (I := I) g y (A y)) x W
+            (I := I) (fun y : M => tensorNormSqAt (I := I) g y (A y)) x W
     _ = mvfderiv (I := I)
           (fun y : M => inner02 (I := I) g y (A y) (A y)) x (Wsec x) := by
-          simp [normSq02, hWsec]
+          simp [tensorNormSqAt, hWsec]
     _ =
       inner02 (I := I) g x
         (tensor02FreezeNabla (I := I) (nablaA x) (Wsec x)) (A x) +
@@ -1200,7 +1200,7 @@ def Tensor02NormHessianProductInBasis
             (tensor02FreezeNabla (I := I) nablaA (basis j))
             (tensor02FreezeNabla (I := I) nablaA (basis i)))
 
-theorem hess_norm02
+theorem hess_tensorNormSqAt
     [T2Space M]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -1229,7 +1229,7 @@ theorem hess_norm02
     (normSecond : (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
     (hdu : DuFieldRealizes (I := I)
-      (fun y : M => normSq02 (I := I) g y (A y)) du)
+      (fun y : M => tensorNormSqAt (I := I) g y (A y)) du)
     (hHess : HessianRealizesNablaDuAt (I := I) cov du normSecond x) :
     Tensor02NormHessianProductInBasis (I := I) basis gInv (A x) (nablaA x)
       (nabla2A x) (normSecond x) := by
@@ -1437,7 +1437,7 @@ theorem tensor02NormSecondProductInBasis_of_metricCompatible
     (normSecond : (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
     (hdu : DuFieldRealizes (I := I)
-      (fun y : M => normSq02 (I := I) g y (A y)) du)
+      (fun y : M => tensorNormSqAt (I := I) g y (A y)) du)
     (hHess : HessianRealizesNablaDuAt (I := I) cov du normSecond x)
     (hrough : RoughLap0SRealizesMetricTraceInBasis (I := I) basis gInv
       (s := 2) roughA (nabla2A x)) :
@@ -1446,7 +1446,7 @@ theorem tensor02NormSecondProductInBasis_of_metricCompatible
   exact
     Tensor02NormSecondProductInBasis.of_hessian_product (I := I) basis gInv
       (A x) roughA (nablaA x) (nabla2A x) (normSecond x)
-      (hess_norm02 (I := I) cov g hmc basis gInv hinv X hfields A
+      (hess_tensorNormSqAt (I := I) cov g hmc basis gInv hinv X hfields A
         nablaA nabla2A hA h2 du normSecond hdu hHess)
       hrough
 
@@ -1612,7 +1612,7 @@ theorem ricci_lap_mc
         (M := M) 3 (G.connection t) (nablaA t) (nabla2A t))
     (hdu : forall t,
       DuFieldRealizes (I := I)
-        (fun y : M => normSq02 (I := I) (G.metric t) y (A t y)) (du t))
+        (fun y : M => tensorNormSqAt (I := I) (G.metric t) y (A t y)) (du t))
     (hHess : forall t x,
       HessianRealizesNablaDuAt (I := I) (G.connection t) (du t)
         (normSecond t) x)

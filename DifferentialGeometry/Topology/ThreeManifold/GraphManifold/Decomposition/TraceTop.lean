@@ -310,19 +310,19 @@ theorem baseTrace_vertical_disjoint {C C' : Rw.edge.EdgeBaseComponent} (h : C �
   exact Component.eq_of_mem hyC hyC'
 
 theorem notMem_interior_cbase {c : Rw.circle.Base} {x : W.Carrier}
-    (hx : x ∈ Rw.circle.fibre c) (hxb : x ∈ Rw.slim.boundaryM2) :
+    (hx : x ∈ Rw.circle.fibre c) (hxb : x ∈ Rw.slim.residualBoundary) :
     c ∉ interior Rw.circle.cbase := by
   intro hint
-  have hsub : Rw.circle.tube (interior Rw.circle.cbase) ⊆ regionM2 Rw.slim :=
+  have hsub : Rw.circle.tube (interior Rw.circle.cbase) ⊆ slimExcisedRegion Rw.slim :=
     (Rw.circle.tube_mono_GSAFE interior_subset).trans Rw.region_subset_regionM2
-  have hxi : x ∈ interior (regionM2 Rw.slim) :=
+  have hxi : x ∈ interior (slimExcisedRegion Rw.slim) :=
     interior_maximal hsub (Rw.circle.isOpen_tube_GTR isOpen_interior)
       (Rw.circle.fibre_subset_tube hint hx)
-  rw [← Rw.junctions.frontier_M2] at hxb
+  rw [← Rw.junctions.frontier_slimExcisedRegion_eq_residualBoundary] at hxb
   exact hxb.2 hxi
 
 theorem mem_frontier_cbase_of_fibre {c : Rw.circle.Base} (hc : c ∈ Rw.circle.cbase)
-    {x : W.Carrier} (hx : x ∈ Rw.circle.fibre c) (hxb : x ∈ Rw.slim.boundaryM2) :
+    {x : W.Carrier} (hx : x ∈ Rw.circle.fibre c) (hxb : x ∈ Rw.slim.residualBoundary) :
     c ∈ frontier Rw.circle.cbase :=
   ⟨subset_closure hc, Rw.notMem_interior_cbase hx hxb⟩
 

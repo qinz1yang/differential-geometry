@@ -246,7 +246,7 @@ theorem exists_deTurckVectorFieldCovector_markWindow (g₀ : SmoothRiemannianMet
           (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀) 1 K := by
   classical
   obtain ⟨Kwx, hKwx_nn, hwx⟩ := exists_metricLoweredConnectionDifference_markWindow (I := I) (M := M) g₀ hδ₀
-  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
+  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   refine ⟨operatorFieldCompositionGridConstant (E := E) 0 0 Kcg Kwx,
     fun i => operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hKcg_nn hKwx_nn i, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ
@@ -305,7 +305,7 @@ theorem exists_lieCorrectionZeroVectorBundle_markWindow (g₀ : SmoothRiemannian
   obtain ⟨Kmcd, hKmcd_nn, hmcd⟩ := mcdMark (I := I) (M := M) g₀ hδ₀
   obtain ⟨KΩ, hKΩ_nn, hΩ⟩ := exists_deTurckVectorFieldCovector_markWindow (I := I) (M := M) g₀ hδ₀
   obtain ⟨cip, hcip_nn, hip⟩ := ipLowMark (I := I) (M := M) g₀
-  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
+  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
   set KA : ℕ → ℝ := fun m => fr * Kmcd m with hKA_def
@@ -802,7 +802,7 @@ theorem lieCorrectionZeroRiemMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : �
         (_hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ),
         HasMarkedGridWindow (I := I) (M := M) g₀ P (lieCorrectionZeroRiemann (I := I) (M := M) g₀ g₁) 0 K := by
   classical
-  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
+  obtain ⟨Kcg, hKcg_nn, hcg⟩ := riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   choose SPass hSPass_nn hSPass using
     (fun l : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor
       (I := I) (M := M) g₀ 2 (4 + l)

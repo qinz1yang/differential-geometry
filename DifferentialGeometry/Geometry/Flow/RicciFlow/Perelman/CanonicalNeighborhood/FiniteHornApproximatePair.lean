@@ -13,10 +13,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem exists_finiteHorn_approximate_pair_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ (target middle : ℕ) (D : ℝ),
         0 < D ∧ closure (H.subend target) ⊆ H.subend middle ∧
         closure (H.subend middle) ⊆ H.subend outer ∧
@@ -25,7 +25,7 @@ theorem exists_finiteHorn_approximate_pair_depth :
           (∀ k, 0 < r k) → (∀ k, r k < min (a k).length D) → ∀ eps : ℝ, 0 < eps →
           ∃ (p : W) (arm : Fin 2 → ℝ → W) (length : Fin 2 → ℝ),
             dist (p : UniformSpace.Completion W) H.endpoint < eps ∧ p ∈ H.subend target ∧
-            (∀ k, 0 < length k) ∧ (∀ k, ContMDiff 𝓘(ℝ, ℝ) I3 ∞ (arm k)) ∧
+            (∀ k, 0 < length k) ∧ (∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k)) ∧
             (∀ k, arm k 0 = p) ∧ (∀ k, arm k (length k) = (a k).point (r k)) ∧
             (∀ k s, s ∈ Icc 0 (length k) → arm k s ∈ H.subend middle) ∧
             (∀ k s, s ∈ Icc 0 (length k) → ∀ t ∈ Icc 0 (length k),
@@ -34,7 +34,7 @@ theorem exists_finiteHorn_approximate_pair_depth :
             (∀ k s, s ∈ Ioc 0 (r k) → dist (arm k (length k * (s / r k))) ((a k).point s) < eps) ∧
             ∀ s ∈ Icc 0 (length 0), ∀ t ∈ Icc 0 (length 1),
               ∃ c : ℝ → W, c 0 = arm 0 s ∧ c 1 = arm 1 t ∧
-                ContMDiff 𝓘(ℝ, ℝ) I3 ∞ c ∧
+                ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ c ∧
                 (∀ u ∈ Icc (0 : ℝ) 1, c u ∈ H.subend outer) ∧
                 ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1,
                   dist (c u) (c v) = |u - v| * dist (arm 0 s) (arm 1 t) := by
@@ -112,7 +112,7 @@ theorem exists_finiteHorn_approximate_pair_depth :
 
 omit [SigmaCompactSpace W] in
 theorem finiteHorn_approximate_pair_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (hsave : ∀ a b : EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ outer : ℕ, ∃ (target middle : ℕ) (D : ℝ),
@@ -123,7 +123,7 @@ theorem finiteHorn_approximate_pair_of_endRay_dist_lt_sum
           (∀ k, 0 < r k) → (∀ k, r k < min (a k).length D) → ∀ eps : ℝ, 0 < eps →
           ∃ (p : W) (arm : Fin 2 → ℝ → W) (length : Fin 2 → ℝ),
             dist (p : UniformSpace.Completion W) H.endpoint < eps ∧ p ∈ H.subend target ∧
-            (∀ k, 0 < length k) ∧ (∀ k, ContMDiff 𝓘(ℝ, ℝ) I3 ∞ (arm k)) ∧
+            (∀ k, 0 < length k) ∧ (∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k)) ∧
             (∀ k, arm k 0 = p) ∧ (∀ k, arm k (length k) = (a k).point (r k)) ∧
             (∀ k s, s ∈ Icc 0 (length k) → arm k s ∈ H.subend middle) ∧
             (∀ k s, s ∈ Icc 0 (length k) → ∀ t ∈ Icc 0 (length k),
@@ -132,7 +132,7 @@ theorem finiteHorn_approximate_pair_of_endRay_dist_lt_sum
             (∀ k s, s ∈ Ioc 0 (r k) → dist (arm k (length k * (s / r k))) ((a k).point s) < eps) ∧
             ∀ s ∈ Icc 0 (length 0), ∀ t ∈ Icc 0 (length 1),
               ∃ c : ℝ → W, c 0 = arm 0 s ∧ c 1 = arm 1 t ∧
-                ContMDiff 𝓘(ℝ, ℝ) I3 ∞ c ∧
+                ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ c ∧
                 (∀ u ∈ Icc (0 : ℝ) 1, c u ∈ H.subend outer) ∧
                 ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1,
                   dist (c u) (c v) = |u - v| * dist (arm 0 s) (arm 1 t) := by

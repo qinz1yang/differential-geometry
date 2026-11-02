@@ -38,7 +38,7 @@ theorem step_error_raw (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg
     (σ : BoundaryStageSlot DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 ≤ Ξs) (hsg : 0 < Sg st)
     (hψ : ∀ z, (actualSlots S).cutoff st z ∈ Icc (0 : ℝ) 1)
-    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hloc : ∀ p : W.Carrier, y p ∈ tsupport ((actualSlots S).cutoff st) →
       ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore st)
     {e : ℝ} (he0 : 0 ≤ e) (he : e ≤ 3 * Sg st / 10)
@@ -110,7 +110,7 @@ theorem exists_chain_of_slots (DP : BoundaryAugmentedPlaneModel S (actualSlots S
       ((5 / 3 * Ξ 2 * Sg 2 + (1 + Ξ 2) * c 1) * bcut * (bder + c 1) +
           Ξ 2 * (bder + c 1) + eg 2 + 2 * c 1) < c 2)
     (σ : ∀ st, BoundaryStageSlot DP.toBoundaryAugmentedData st Kj (Ξ st) (Sg st) (cw st)) :
-    ∃ C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder
+    ∃ C : BoundaryStageChain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder
         cutoffKappa, C.slot = σ := by
   have hρ := S.rho_pos
   have hv0 : 5 / 3 * Ξ 0 * Sg 0 < c 0 := hN.2.1

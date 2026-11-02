@@ -52,10 +52,10 @@ end SlimPieces
 
 section Descent
 
-variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} {R : StageCutRows74 A D}
+variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} {R : CutRows A D}
 
 open Classical in
-def cornerDescent_ofFibreConst (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
+def cornerDescent_ofFibreConst (F : JunctionFaceFacts A D R) (G : JunctionRimFacts A D R)
     (e : R.edge.EdgeEnd) (N : TopologicalSpace.Opens R.circle.Base) (hN : G.rimBase e.1 ∈ N)
     (hsrc : ∀ x : R.circle.domain, R.circle.proj x ∈ N → (x : W.Carrier) ∈ R.edge.source ∧
       (x : W.Carrier) ∈ R.slimPieces.residualNear (F.horizontal e))
@@ -65,7 +65,7 @@ def cornerDescent_ofFibreConst (F : JunctionFaceFacts74 A D R) (G : JunctionRimF
       R.circle.proj y = R.circle.proj x →
       R.slimPieces.residualFn (F.horizontal e) x.1 = R.slimPieces.residualFn (F.horizontal e) y.1)
     (hfib : ∃ p : R.circle.domain, R.circle.proj p = G.rimBase e.1) :
-    CornerDescent74 F G e :=
+    CornerDescent F G e :=
   let hT := cornerT_descends R N (fun x hx => (hsrc x hx).1) hconstT
   let hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (R.slimPieces.residualFn (F.horizontal e))
       (R.circle.tube (N : Set R.circle.Base)) :=
@@ -96,7 +96,7 @@ def cornerDescent_ofFibreConst (F : JunctionFaceFacts74 A D R) (G : JunctionRimF
         rw [hp] at h1
         rw [← h1]
         have hx' : x = ⟨p, hxs⟩ := Subtype.ext hxp
-        simp only [StageCutRows74.cornerT, hxs, ↓reduceDIte]
+        simp only [CutRows.cornerT, hxs, ↓reduceDIte]
         rw [← hx']
         exact sub_eq_zero.2 hxh
       · have h1 := (Classical.choose_spec hH).2 p hpN

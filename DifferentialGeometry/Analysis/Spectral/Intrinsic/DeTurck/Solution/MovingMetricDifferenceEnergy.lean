@@ -66,10 +66,10 @@ omit [FiniteDimensional ℝ E]
 @[simp] theorem tensor02Bilin_apply {x : M} (A : Tensor0SSpace 2 I x)
     (v w : TangentSpace I x) :
     tensor02Bilin (I := I) (M := M) A v w =
-      eval02 (I := I) (M := M) A v w := by
+      tensorBilinearEval (I := I) (M := M) A v w := by
   rw [tensor02Bilin, DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_symm_apply]
   rw [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
-  unfold eval02
+  unfold tensorBilinearEval
   congr 1
   funext i
   fin_cases i <;> simp
@@ -500,7 +500,7 @@ theorem movingMetricReaction_bound
     (Q W : Tensor0SSpace 2 I x)
     (hB : 0 ≤ B)
     (hQ : ∀ v w : TangentSpace I x,
-      |eval02 (I := I) (M := M) Q v w| ≤
+      |tensorBilinearEval (I := I) (M := M) Q v w| ≤
         B * Real.sqrt ((g t).inner x v v) *
           Real.sqrt ((g t).inner x w w))
     (hg : ∀ X Y : TangentSpace I x,
@@ -532,7 +532,7 @@ theorem movingMetricReaction_bound
       simpa using horth' i i
     have hunit_j : (g t).inner x (basis j) (basis j) = 1 := by
       simpa using horth' j j
-    simpa [q, eval02, hunit_i, hunit_j] using hQ (basis i) (basis j)
+    simpa [q, tensorBilinearEval, hunit_i, hunit_j] using hQ (basis i) (basis j)
   have harray := ricciReactionCoordinateArray_bound q Wc hB hq
   have harray' :
       |2 * ∑ I₀ : Fin 2 → Fin (Module.finrank Real E),
@@ -566,7 +566,7 @@ theorem metricTrace_operator_norm_bound
     {x : M} (g : SmoothRiemannianMetric I M)
     (Q : Tensor0SSpace 2 I x) {B : Real}
     (hQ : ∀ v w : TangentSpace I x,
-      |eval02 (I := I) (M := M) Q v w| ≤
+      |tensorBilinearEval (I := I) (M := M) Q v w| ≤
         B * Real.sqrt (g.inner x v v) *
           Real.sqrt (g.inner x w w)) :
     |metricTracePair0SAt (I := I) g Q| ≤
@@ -613,7 +613,7 @@ theorem metricTrace_operator_norm_bound
         funext a
         simp [vec2]
       rw [hvec]
-      simpa [eval02, hunit] using hQ (basis i) (basis i)
+      simpa [tensorBilinearEval, hunit] using hQ (basis i) (basis i)
     _ = (Module.finrank Real E : Real) * B := by
       rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
 
@@ -717,7 +717,7 @@ theorem moving_metric_reaction_and_volume_bound
     (Q W : Tensor0SSpace 2 I x)
     (hB : 0 ≤ B)
     (hQ : ∀ v w : TangentSpace I x,
-      |eval02 (I := I) (M := M) Q v w| ≤
+      |tensorBilinearEval (I := I) (M := M) Q v w| ≤
         B * Real.sqrt ((g t).inner x v v) *
           Real.sqrt ((g t).inner x w w))
     (hg : ∀ X Y : TangentSpace I x,

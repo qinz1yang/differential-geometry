@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyProducer
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyThresholdEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyWithZero
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyExistence
 
 set_option autoImplicit false
 
@@ -94,7 +94,7 @@ theorem eventually_nonempty_localChartFamilyWithZero
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   obtain ⟨_εz, _δz, Λz, -, -, -, h⟩ := h β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
   obtain ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5, h5⟩ :=
-    selected_zero_packets_with_witnesses hβ1 hβone hβζ hζone
+    exists_uniform_zeroModelFamily_with_radialCutoffs hβ1 hβone hβζ hζone
   refine ⟨εr, δ', max Λz Λ5, hεr, hεr4, hδ', lt_max_of_lt_right hΛ5,
     fun T hT hTΛ e he he1 X _ _ _ _ g hmetric α hα hstand hder hor => ?_⟩
   obtain ⟨V, hTV, δ, hδ0, hδδ', h5⟩ := h5 T hT

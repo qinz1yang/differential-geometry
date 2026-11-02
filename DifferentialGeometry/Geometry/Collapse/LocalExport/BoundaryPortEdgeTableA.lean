@@ -311,7 +311,7 @@ theorem edgeStage_preimage_bounds_and_eta_eq (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (h
 
 theorem edgeStage_scale_ratio_bounds {sg : ℝ} (hsg : 0 ≤ sg) (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
-    ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+    ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
       (∀ x ∈ (actualSlots S).stageCloudEnlarged 1,
         (actualSlots S).stageProj 1 (S.boundaryOriginalMap (sel x).val) = x) →
       ∀ L' : ℝ, 0 ≤ L' → L' * sg ≤ 1 / 5 →

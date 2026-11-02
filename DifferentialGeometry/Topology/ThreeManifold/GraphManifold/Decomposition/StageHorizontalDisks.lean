@@ -14,17 +14,17 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-  {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A)
+  {A : SmoothDecompositionGeometry W E} (D : CutChoice A)
   {X Bs : Type*} (ψ : X ≃ W.Carrier) (q1 q0 : X → Bs) (ιe : A.edge.Base → Bs)
   (ιc : A.circle.Base → Bs) (H : X → ℝ)
 
-theorem edgeBundle74_disk_eq (F : EdgeCutFacts74 A D)
+theorem edgeBundle_disk_eq (F : EdgeCutFacts A D)
     (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinj : Function.Injective ιe)
     (hpar : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
       (ψ y) ∈ A.edge.parent)
     (hH : ∀ x : A.edge.parent, A.edge.height x = H (ψ.symm x)) (c : D.edgeBaseOpen) :
-    (edgeBundle74 A D F).disk c = ψ '' {y | q1 y = ιe c.1 ∧ H y ≤ A.edge.level} := by
+    (edgeBundleOfCut A D F).disk c = ψ '' {y | q1 y = ιe c.1 ∧ H y ≤ A.edge.level} := by
   ext z
   constructor
   · rintro ⟨x, ⟨hp, hh⟩, rfl⟩
@@ -44,23 +44,23 @@ theorem edgeBundle74_disk_eq (F : EdgeCutFacts74 A D)
     exact Eq.mp (congrArg (fun t : ℝ => t ≤ A.edge.level)
       ((hH ⟨ψ y, hpy⟩).trans (congrArg H (ψ.symm_apply_apply y))).symm) h2
 
-theorem edgeBundle74_horizontalDisks_eq (F : EdgeCutFacts74 A D)
+theorem edgeBundle_horizontalDisks_eq (F : EdgeCutFacts A D)
     (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
     (hinj : Function.Injective ιe)
     (hpar : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
       (ψ y) ∈ A.edge.parent)
     (hH : ∀ x : A.edge.parent, A.edge.height x = H (ψ.symm x)) :
-    (edgeBundle74 A D F).horizontalDisks = ψ '' {y | (∃ c : D.edgeBaseOpen,
-      c ∈ frontier (edgeBundle74 A D F).cbase ∧ q1 y = ιe c.1) ∧ H y ≤ A.edge.level} := by
+    (edgeBundleOfCut A D F).horizontalDisks = ψ '' {y | (∃ c : D.edgeBaseOpen,
+      c ∈ frontier (edgeBundleOfCut A D F).cbase ∧ q1 y = ιe c.1) ∧ H y ≤ A.edge.level} := by
   ext z
   constructor
   · rintro ⟨_, ⟨e, rfl⟩, hz⟩
     obtain ⟨y, ⟨h1, h2⟩, rfl⟩ := (Set.ext_iff.1
-      (edgeBundle74_disk_eq D ψ q1 ιe H F hproj hinj hpar hH e.1) z).1 hz
+      (edgeBundle_disk_eq D ψ q1 ιe H F hproj hinj hpar hH e.1) z).1 hz
     exact ⟨y, ⟨⟨e.1, e.2, h1⟩, h2⟩, rfl⟩
   · rintro ⟨y, ⟨⟨c, hc, h1⟩, h2⟩, rfl⟩
     exact mem_iUnion.mpr ⟨⟨c, hc⟩, (Set.ext_iff.1
-      (edgeBundle74_disk_eq D ψ q1 ιe H F hproj hinj hpar hH c) _).2
+      (edgeBundle_disk_eq D ψ q1 ιe H F hproj hinj hpar hH c) _).2
         ⟨y, ⟨h1, h2⟩, rfl⟩⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

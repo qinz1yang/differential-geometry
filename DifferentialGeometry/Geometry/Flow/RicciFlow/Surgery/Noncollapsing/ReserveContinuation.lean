@@ -113,7 +113,7 @@ theorem canonicalBefore_end_of_continuation_reserved {ε C1 C2 C1s C2s qcan qs �
     (Set.forall_mem_Icc_of_local_forward_propagation hQa hleft hstep s
       ⟨G.lt.le, le_rfl⟩)
 
-theorem reservedContinuation_ballConsumer {ε C1 C2 C1s C2s qcan qs τmin : ℝ}
+theorem reservedContinuation_ball_volume_lower_bound {ε C1 C2 C1s C2s qcan qs τmin : ℝ}
     {ν : ℝ} {Ctime Cgrad : ℝ≥0} (hν : 0 < ν) (N : ℝ → Prop)
     (hN : ∀ t₀ ∈ Ioo a s, G.CanonicalBefore ε C1 C2 qcan τmin t₀ →
       G.DerivativeBoundBefore Ctime qcan t₀ → G.GradientBoundBefore Cgrad qcan t₀ →
@@ -128,10 +128,10 @@ theorem reservedContinuation_ballConsumer {ε C1 C2 C1s C2s qcan qs τmin : ℝ}
       qs < G.flow.scalar t y → ∀ r : ℝ, 0 < r →
       r^4 * normSq0S (G.flow.base.metric t) y 4
         (metricRm04At (G.flow.base.metric t) y) ≤ 1 →
-      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure I3 P.Carrier
+      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure ThreeSpaceModel P.Carrier
         (G.flow.base.metric t) (riemannianBallOf (G.flow.base.metric t) y r) := by
   have hend := canonicalBefore_end_of_continuation_reserved G N hN hNa hcont
-  obtain ⟨k,hk,hball⟩ := reservedCanonicalBallConsumer.{u} ε C1s C2s ν hν
+  obtain ⟨k,hk,hball⟩ := exists_ball_volume_of_reservedCanonicalWitness.{u} ε C1s C2s ν hν
   refine ⟨k,hk,?_⟩
   intro y t ht hq r hr hcurv
   obtain ⟨V⟩ := hend.2.2.2 y t ht hq

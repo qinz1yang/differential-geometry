@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84EventSeed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTracedRegionConstruction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallPath
 
 set_option autoImplicit false

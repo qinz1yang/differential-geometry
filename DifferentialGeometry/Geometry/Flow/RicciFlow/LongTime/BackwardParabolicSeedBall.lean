@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdP6Seed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodNormalizedSeed
 import DifferentialGeometry.Geometry.Comparison.NoncollapsedAlmostEuclideanSubball
 import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84GlueTrace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSectionalBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -25,7 +25,7 @@ theorem le_inv_of_mul_le_one {x y : ℝ} (hy : 0 < y) (h : x * y ≤ 1) : x ≤ 
     _ ≤ 1 * y⁻¹ := mul_le_mul_of_nonneg_right h (inv_nonneg.2 hy.le)
     _ = y⁻¹ := one_mul _
 
-theorem hG2_of_kl82 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_backwardParabolicSeedBall_of_canonicalCurvatureBall {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ 0 < K₀ ∧

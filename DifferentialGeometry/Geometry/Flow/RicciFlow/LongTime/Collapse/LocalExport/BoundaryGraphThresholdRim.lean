@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainEReadyRNUM
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryH2InstanceHB
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainRows
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberRowReadiness
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateEdge
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SequenceBindings
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdCertificate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterChainEReadyRNUM
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterChainPrerequisites
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.MemberLabelledCertificate
 
 set_option autoImplicit false
@@ -39,9 +39,9 @@ theorem exists_boundary_graph_threshold_of_rim_hint (K : ℕ) (hK : 10 ≤ K) (A
     (hrimint : ∀ (Ξ Γ Sg eg c cw : Fin 3 → ℝ)
       (EW : BoundaryEarlyWithChoice K hK A hA (fun e : Fin 3 → ℝ => fun j => e j / 2))
       (Sq : BoundaryStandingSequence K A
-        (bdryThresholdsBA K hK A hA EW.θ EW.νBA).δStar)
-      (V : ℝ) (R : BoundaryRegisterOverXBA EW.early V) (m : ℕ),
-      BoundaryMemberOutputXBA Sq m R →
+        (bdryThresholdsAugmented K hK A hA EW.θ EW.splittingMargin).δStar)
+      (V : ℝ) (R : BoundaryRegisterOverChainScale EW.early V) (m : ℕ),
+      BoundaryMemberOutputWithChainScale Sq m R →
       ∀ (oM : ManifoldOrientation 𝓘(ℝ, E3) ((Sq.W m).pieceInterior ⊤) 3)
       (Sup : BoundarySupply K A EW.early.β R.βd R.εN EW.early.Λ EW.early.w EW.early.Δ
         EW.early.σs EW.early.σc EW.early.μ EW.early.b EW.early.s EW.early.b' EW.early.s'
@@ -54,17 +54,17 @@ theorem exists_boundary_graph_threshold_of_rim_hint (K : ℕ) (hK : 10 ≤ K) (A
       MemberRowReady EW.early.toBoundaryEarlyOver m →
       RegisterRowReady R.toBoundaryRegisterOver (c 2) →
       ∀ (DP : BoundaryAugmentedPlaneModel Sup (actualSlots Sup) Γ Sg eg)
-      (C : BoundaryGaf02ChainE DP 0 Ξ c cw boundaryChainCutoffConst boundaryDerivBound
+      (C : BoundaryStageChainWithBounds DP 0 Ξ c cw boundaryChainCutoffConst boundaryDerivBound
         cutoffKappa 1),
-      (∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
+      (∀ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs →
         BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
         Kc.verticalFace ⊆ Kc.remainder ∧
           Kc.remainder ∩ frontier Kc.M₂ ⊆
             frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
           Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ⊆
             Kc.remainder) ∧
-      (∀ dec : BoundaryDecompositionV2b C.toChain,
-        BoundaryGeometricExports74V32 C.toChain dec →
+      (∀ dec : BoundaryDecompositionSourceBufferedFive C.toChain,
+        BoundaryGeometricExportsWithCircleCorners C.toChain dec →
           dec.bases.edgeParent ⊆ ((Sq.W m).interior : Set (Sq.W m).Carrier))) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -74,13 +74,13 @@ theorem exists_boundary_graph_threshold_of_rim_hint (K : ℕ) (hK : 10 ≤ K) (A
           ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
   obtain ⟨Ξ, Γ, Sg, eg, c, cw, -, EW, -, hea, hmain⟩ :=
     exists_boundaryChainE_register_stored_ready K hK A hA 0 (cadj := 1) one_pos
-  have hδ := (bdryThresholdsBA K hK A hA EW.θ EW.νBA).δStar_pos
+  have hδ := (bdryThresholdsAugmented K hK A hA EW.θ EW.splittingMargin).δStar_pos
   refine boundary_graph_threshold_of_sequence_binding_rimProduct.{0} K A hδ ?_
     fun W _ _ _ D hp =>
       exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct W D hp
   intro W hW g B hcoll
   let Sq : BoundaryStandingSequence K A
-      (bdryThresholdsBA K hK A hA EW.θ EW.νBA).δStar :=
+      (bdryThresholdsAugmented K hK A hA EW.θ EW.splittingMargin).δStar :=
     ⟨_, hδ, le_rfl, W, hW, g, B, fun n => (hcoll n).1, fun n => (hcoll n).2⟩
   obtain ⟨V, R, rr, n₀, hR⟩ := hmain Sq
   refine ⟨n₀, fun n hn => ?_⟩
@@ -88,7 +88,7 @@ theorem exists_boundary_graph_threshold_of_rim_hint (K : ℕ) (hK : 10 ≤ K) (A
   obtain ⟨oM⟩ := exists_member_orientation (Sq.W n)
   let Sup := (hm.supply oM).some
   have hpair := fun (DP : BoundaryAugmentedPlaneModel Sup (actualSlots Sup) Γ Sg eg)
-      (C : BoundaryGaf02ChainE DP 0 Ξ c cw boundaryChainCutoffConst boundaryDerivBound
+      (C : BoundaryStageChainWithBounds DP 0 Ξ c cw boundaryChainCutoffConst boundaryDerivBound
         cutoffKappa 1) =>
     hrimint Ξ Γ Sg eg c cw EW Sq V R n hm oM Sup hea mr rr DP C
   obtain ⟨Et, ⟨Dc, hDc⟩, hEt⟩ := member_output_to_labelled_certificate_of_separated_collar EW Sq R hm

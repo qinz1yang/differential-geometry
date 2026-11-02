@@ -17,8 +17,8 @@ universe u
 theorem exists_cap_or_positive_or_round_canonicalWitness_tolerance_of_simply_connected :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]
-        {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D) (C1 C2 t : ℝ)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]
+        {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (C1 C2 t : ℝ)
         (W : ∀ x : M, CanonicalWitness S eps C1 C2 x t),
         ∃ x : M,
           (∃ cap : LocalCap S eps x t (W x).domain.carrier,
@@ -41,7 +41,7 @@ theorem exists_cap_or_positive_or_round_canonicalWitness_tolerance_of_simply_con
       DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_of_simply_connected
       (E := ThreeSpace) (M := M) (n := 3) (by simp [ThreeSpace])
     let orientation := DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation
-      I3 (by simpa using o)
+      ThreeSpaceModel (by simpa using o)
     obtain ⟨F⟩ := hall eps heps M (S.base.metric t) orientation hnecks
     exact DifferentialGeometry.Topology.not_simplyConnectedSpace_sphereTwoTimesCircle
       (F.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mp inferInstance)

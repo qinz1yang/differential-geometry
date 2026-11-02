@@ -22,20 +22,20 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem early_N_dominates_tcp01 {N : ℕ} (hN : gafMultiplicity ≤ N) :
-    tcp01SupportBound + 1 ≤ N := by
-  rw [tcp01SupportBound_add_one]
+theorem support_bound_add_one_le_of_multiplicity_le {N : ℕ} (hN : gafMultiplicity ≤ N) :
+    supportCountBound + 1 ≤ N := by
+  rw [supportCountBound_add_one]
   exact hN
 
 theorem PartialClosedStaticThresholdValidity.supportBound_add_one_le_N {K : ℕ} {A : ℝ → ℝ}
     {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T) :
-    tcp01SupportBound + 1 ≤ D.N :=
-  early_N_dominates_tcp01 hv.N_ge
+    supportCountBound + 1 ≤ D.N :=
+  support_bound_add_one_le_of_multiplicity_le hv.N_ge
 
-theorem earlyDataShared_N_eq (K : ℕ) : (earlyDataShared K).N = tcp01SupportBound + 1 :=
-  tcp01SupportBound_add_one.symm
+theorem earlyDataShared_N_eq (K : ℕ) : (earlyDataShared K).N = supportCountBound + 1 :=
+  supportCountBound_add_one.symm
 
 theorem lmax_of_below {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) (R : ClosedStaticRegister D T) :
@@ -82,22 +82,22 @@ theorem wholeSupportCounts_of_below {D : ClosedEarlyData} (hN : gafMultiplicity 
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
       R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
-    tcp01SupportBound + 1 ≤ D.N ∧
+    supportCountBound + 1 ≤ D.N ∧
     (∀ i : X,
-      (tcp01CircleList P.toLocalChartFamily i).ncard +
-          (tcp01EdgeList P.toLocalChartFamily i).ncard +
-          (tcp01SlimList P.toLocalChartFamily i).ncard ≤ tcp01SupportBound ∧
+      (circleSupportCentres P.toLocalChartFamily i).ncard +
+          (edgeSupportCentres P.toLocalChartFamily i).ncard +
+          (slimSupportCentres P.toLocalChartFamily i).ncard ≤ supportCountBound ∧
         (zeroMeetingList P.zero i 10).ncard ≤ 1 ∧
-        (tcp01CircleList P.toLocalChartFamily i).ncard +
-            (tcp01EdgeList P.toLocalChartFamily i).ncard +
-            (tcp01SlimList P.toLocalChartFamily i).ncard +
+        (circleSupportCentres P.toLocalChartFamily i).ncard +
+            (edgeSupportCentres P.toLocalChartFamily i).ncard +
+            (slimSupportCentres P.toLocalChartFamily i).ncard +
             (zeroMeetingList P.zero i 10).ncard ≤ D.N) ∧
     (∀ i : X, (egpEdgeList P.toLocalChartFamily i).ncard +
-        (egpSlimList P.toLocalChartFamily i).ncard ≤ tcp01SupportBound) ∧
-    (∀ i : X, (sgpSlimList P.slim i).ncard ≤ tcp01SupportBound) ∧
+        (egpSlimList P.toLocalChartFamily i).ncard ≤ supportCountBound) ∧
+    (∀ i : X, (sgpSlimList P.slim i).ncard ≤ supportCountBound) ∧
     (∀ x : X, (P.circle.centres ∩ {j | x ∈ tsupport (P.circle.cutoff j)}).ncard +
         (P.slim.centres ∩ {j | x ∈ tsupport (P.slim.cutoff j)}).ncard +
-        (P.edge.centres ∩ {j | x ∈ tsupport (P.edge.cutoff j)}).ncard ≤ tcp01SupportBound) := by
+        (P.edge.centres ∩ {j | x ∈ tsupport (P.edge.cutoff j)}).ncard ≤ supportCountBound) := by
   have hΔ1 : 1 ≤ R.later.excl.Δ :=
     ((by norm_num : (1 : ℝ) < 100).trans R.later.hundred_lt_Δ).le
   have hΛ0 : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
@@ -111,7 +111,7 @@ theorem wholeSupportCounts_of_below {D : ClosedEarlyData} (hN : gafMultiplicity 
     linarith
   have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_fortieth
   have hL := (lmax_of_below hTU R).le
-  have hNT := early_N_dominates_tcp01 hN
+  have hNT := support_bound_add_one_le_of_multiplicity_le hN
   refine ⟨hNT, fun i => ?_, fun i => ?_, fun i => ?_, fun x => ?_⟩
   · obtain ⟨h3, hz⟩ := support_count_family P hΛ0 hΔ1 hLΛ hL he40 hT1600 i
     exact ⟨h3, hz, by omega⟩

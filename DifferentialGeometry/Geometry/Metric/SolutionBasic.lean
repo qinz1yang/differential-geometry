@@ -117,9 +117,9 @@ namespace SolutionOn
 
 end SolutionOn
 
-namespace ScalarSTContOn
+namespace ScalarContinuousOn
 
-end ScalarSTContOn
+end ScalarContinuousOn
 
 namespace CanonicalScalarRegularOn
 

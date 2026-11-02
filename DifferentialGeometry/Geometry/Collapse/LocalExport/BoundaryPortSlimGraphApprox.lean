@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimQ3
+import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
@@ -36,7 +36,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
 def stageCutoff : BlockTag L Z → X → ℝ
@@ -156,7 +156,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-variable (Q : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+variable (Q : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
 theorem slim_graph_approx_tag_eq_zero (t : BlockTag Q Z) {x : X}
@@ -278,7 +278,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
 open Classical in
-def tagWeight (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def tagWeight (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (i : L.slim.finite_centres.toFinset) : BlockTag L Z → ℝ
   | .inr (.inl j) => if j = i ∨ j.1 ∈ slimList L.slim i.1 then 1 else 0
@@ -288,13 +288,13 @@ def tagWeight (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s 
   | _ => 0
 
 theorem tag_weight_nonneg
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (i : L.slim.finite_centres.toFinset) (t : BlockTag L Z) : 0 ≤ tagWeight L Z i t := by
   rcases t with j | j | j | k | bb <;> simp only [tagWeight] <;> (try split_ifs) <;> norm_num
 
 theorem norm_le_of_active_block_weight
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (i : L.slim.finite_centres.toFinset) (A : BlockSpace (fun _ : BlockTag L Z => ℝ²)) {κ Nc : ℝ}
     (hA : ∀ t, ‖A t‖ ≤ κ * tagWeight L Z i t)
@@ -396,7 +396,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-variable (Q : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+variable (Q : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
 theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
@@ -672,7 +672,7 @@ local instance instMetricNRVZ_SGP4_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNRVZ_SGP4_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -680,7 +680,7 @@ local instance instChartedNRVZ_SGP4_BAUGP {X : Type} [MetricSpace X] [ChartedSpa
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCRVZ_SGP4_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -688,7 +688,7 @@ local instance instMetricCRVZ_SGP4_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem exists_slim_chart_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (heg : 0 < eg)
@@ -700,25 +700,25 @@ theorem exists_slim_chart_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ �
         (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
         (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
         (U₁ U₂ Ue₁ Ue₂ : Set X)
-        (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
+        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂),
         β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
         e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
-        ∀ i : P.toLocalPacketsOnB.slim.finite_centres.toFinset, ∃ sgn c zsgn zc : X → ℝ,
+        ∀ i : P.toLocalChartFamilyWithEdgeFamilyOn.slim.finite_centres.toFinset, ∃ sgn c zsgn zc : X → ℝ,
           (∀ j, |sgn j| ≤ 1) ∧ (∀ k, |zsgn k| ≤ 1) ∧
           ∀ x ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
             |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤
               8 * 10 ^ 5 * Δ →
-            ‖(ρ i.1)⁻¹ • blockProjection P.toLocalPacketsOnB P.zero
-                (slimOrZeroTags P.toLocalPacketsOnB P.zero) x -
-              fullGraph P.toLocalPacketsOnB P.zero i sgn c zsgn zc
+            ‖(ρ i.1)⁻¹ • blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+                (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x -
+              fullGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c zsgn zc
                 ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-              ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (blockProjection P.toLocalPacketsOnB P.zero
-                  (slimOrZeroTags P.toLocalPacketsOnB P.zero)) x w -
-                fderiv ℝ (fullGraph P.toLocalPacketsOnB P.zero i sgn c zsgn zc)
+              ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+                  (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)) x w -
+                fderiv ℝ (fullGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c zsgn zc)
                   ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
                   (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1
                     ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)‖ ≤
@@ -862,13 +862,13 @@ theorem exists_slim_chart_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ �
     exact ⟨hT20.trans hs0, hdiff, (hV x hxD).le, hD x hxD w⟩
   have hN0 : (0 : ℝ) ≤ ((slimList P.slim i.1).ncard : ℝ) := Nat.cast_nonneg _
   refine ⟨?_, fun w => ?_⟩
-  · obtain ⟨hv, -⟩ := graph_approximation P.toLocalPacketsOnB P.zero hΔ hΛ hLΛ he8 i
+  · obtain ⟨hv, -⟩ := graph_approximation P.toLocalChartFamilyWithEdgeFamilyOn P.zero hΔ hΛ hLΛ he8 i
       sgn (fun j => ρ j / ρ i.1 * slimRaw P.slim j i.1) zsgn zc hsgn1 hzsgn1 hxD hxL hη hθ.le
       hθ1.le 0 (Real.sqrt_nonneg _) (hdη 0) (hslim 0) hsupp (hzero 0) huniq
     have hb := sqrt_block_budget_le hN0 hN heg zero_le_one
     rw [mul_one, mul_one, ← hθdef] at hb
     exact lt_of_le_of_lt (hv.trans hb) heg25
-  · obtain ⟨-, hd⟩ := graph_approximation P.toLocalPacketsOnB P.zero hΔ hΛ hLΛ he8 i
+  · obtain ⟨-, hd⟩ := graph_approximation P.toLocalChartFamilyWithEdgeFamilyOn P.zero hΔ hΛ hLΛ he8 i
       sgn (fun j => ρ j / ρ i.1 * slimRaw P.slim j i.1) zsgn zc hsgn1 hzsgn1 hxD hxL hη hθ.le
       hθ1.le w (Real.sqrt_nonneg _) (hdη w) (hslim w) hsupp (hzero w) huniq
     have hb := sqrt_block_budget_le hN0 hN heg (Real.sqrt_nonneg ((ρ i.1)⁻¹ ^ 2 * g.inner x w w))

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistPropsNK
+import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistanceProperties
 
 set_option autoImplicit false
 noncomputable section

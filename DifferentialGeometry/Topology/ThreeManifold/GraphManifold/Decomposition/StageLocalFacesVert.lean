@@ -15,17 +15,17 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
-  {D : StageCutChoice74 A}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+  {D : CutChoice A}
 
-namespace StageCutRows74
+namespace CutRows
 
-variable (R : StageCutRows74 A D)
+variable (R : CutRows A D)
 
-theorem rim_subset_interior_M₂ (F : JunctionFaceFacts74 A D R)
+theorem rim_subset_interior_M₂ (F : JunctionFaceFacts A D R)
     (hsub : D.edgeSet ⊆ D.M₂) {c' : R.edge.Base} (hc' : c' ∈ R.edge.cbase)
     (hnf : c' ∉ frontier R.edge.cbase) : ∀ x ∈ R.edge.rim c', x ∈ interior D.M₂ := by
-  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundle74 R.edgeFacts
+  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundleOfCut R.edgeFacts
   intro x hx
   have hxE : x ∈ D.edgeSet := by
     rw [← hedge]
@@ -45,7 +45,7 @@ theorem rim_subset_interior_M₂ (F : JunctionFaceFacts74 A D R)
   subst hzz
   exact hnf (hz1.symm.trans hz1' ▸ e.2)
 
-theorem localFaces_vertical (F : JunctionFaceFacts74 A D R)
+theorem localFaces_vertical (F : JunctionFaceFacts A D R)
     (rimBase : R.edge.Base → R.circle.Base)
     (hrim : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c))
     (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical) (hsub : D.edgeSet ⊆ D.M₂)
@@ -66,9 +66,9 @@ theorem localFaces_vertical (F : JunctionFaceFacts74 A D R)
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) (rimBase c') w) ∧
         R.circle.cbase ∩ U = {c'' | c'' ∈ U ∧ ∀ f ∈ L, φ f c'' ≤ 0} := by
   classical
-  have hcl : IsClosedMap R.circle.proj := isClosedMap_circleBundle74 R.circleFacts
+  have hcl : IsClosedMap R.circle.proj := isClosedMap_circleBundle_proj R.circleFacts
   have hrelint := R.relInt_edgeSet_eq hreg hsub
-  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundle74 R.edgeFacts
+  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundleOfCut R.edgeFacts
   have hint : c' ∈ interior R.edge.cbase := by
     by_contra h
     exact hnf ⟨subset_closure hc', h⟩
@@ -121,7 +121,7 @@ theorem localFaces_vertical (F : JunctionFaceFacts74 A D R)
     intro x hx
     obtain ⟨hM, hxS, hxU⟩ := hO x hx
     have hT : R.cornerT x = R.edge.height ⟨x, hxS⟩ - R.edge.level := by
-      simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte]
+      simp only [CutRows.cornerT, hxS, ↓reduceDIte]
     have hπ : R.edge.proj ⟨x, hxS⟩ ∈ R.edge.cbase := hUcC hxU
     have hE : (x : W.Carrier) ∈ D.edgeSet ↔ R.edge.height ⟨x, hxS⟩ ≤ R.edge.level := by
       rw [← hedge]
@@ -153,7 +153,7 @@ theorem localFaces_vertical (F : JunctionFaceFacts74 A D R)
       exact ⟨hM2, fun hle => le_antisymm hle h⟩
   have hcb : ∀ b : R.circle.Base, b ∈ V → (b ∈ R.circle.cbase ↔ 0 ≤ Tb b) := by
     intro b hb
-    rw [StageCutRows74.mem_cbase_iff_fibre_subset (R := R)]
+    rw [CutRows.mem_cbase_iff_fibre_subset (R := R)]
     constructor
     · intro hsubM
       obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty b
@@ -181,7 +181,7 @@ theorem localFaces_vertical (F : JunctionFaceFacts74 A D R)
       rw [← hz]
       exact hz2
     have hT : R.cornerT x = 0 := by
-      simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte, hh, sub_self]
+      simp only [CutRows.cornerT, hxS, ↓reduceDIte, hh, sub_self]
     rw [← hxb, ← hTbdesc x hxV, hT]
   have key : ∀ p : R.circle.domain, R.circle.proj p ∈ V → ∀ hpS : (p : W.Carrier) ∈ R.edge.source,
       R.edge.height ⟨p, hpS⟩ = R.edge.level →
@@ -226,7 +226,7 @@ theorem localFaces_vertical (F : JunctionFaceFacts74 A D R)
       have hxV : R.circle.proj x ∈ V := by rw [hxb]; exact hbV
       obtain ⟨-, hxS, hxU⟩ := hO x hxV
       have hT : R.cornerT x = R.edge.height ⟨x, hxS⟩ - R.edge.level := by
-        simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte]
+        simp only [CutRows.cornerT, hxS, ↓reduceDIte]
       have h0 : R.cornerT x = 0 := by rw [hTbdesc x hxV, hxb]; exact hT0
       have hh : R.edge.height ⟨x, hxS⟩ = R.edge.level := by
         rw [hT] at h0
@@ -243,7 +243,7 @@ theorem localFaces_vertical (F : JunctionFaceFacts74 A D R)
         rw [← hz]
         exact hz2
       have hT : R.cornerT x = 0 := by
-        simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte, hh, sub_self]
+        simp only [CutRows.cornerT, hxS, ↓reduceDIte, hh, sub_self]
       rw [← hxb, ← hTbdesc x hxV, hT]
   have hsign' : R.circle.cbase ∩ Vo = {c'' | c'' ∈ Vo ∧ (fun b => -Tb b) c'' ≤ 0} := by
     ext b
@@ -259,6 +259,6 @@ theorem localFaces_vertical (F : JunctionFaceFacts74 A D R)
   rw [mfderiv_neg]
   exact neg_ne_zero.2 hdTb
 
-end StageCutRows74
+end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

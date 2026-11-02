@@ -356,15 +356,15 @@ end ReadBack
 
 section Assembly
 
-def Moise251PL : Prop :=
+def NormalSystemHasEmbeddedDiskInEuclideanSpace : Prop :=
   ∀ {N : ℕ} (S : NormalSystem (EuclideanSpace ℝ (Fin N))),
     Nonempty (NormalSystem.EmbeddedDisk S)
 
-def Moise251PLGeneral : Prop :=
+def NormalSystemHasEmbeddedDisk : Prop :=
   ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (S : NormalSystem E), Nonempty (NormalSystem.EmbeddedDisk S)
 
-theorem Moise251PLGeneral.toMoise251PL (h : Moise251PLGeneral) : Moise251PL :=
+theorem NormalSystemHasEmbeddedDisk.toEuclideanSpace (h : NormalSystemHasEmbeddedDisk) : NormalSystemHasEmbeddedDiskInEuclideanSpace :=
   fun S => h S
 
 open Classical in
@@ -430,22 +430,22 @@ theorem moise252_of_normalSystemDiskOfProper
       (S : NormalSystem E),
       S.sourceComplex.space ∩ S.singularMap ⁻¹' S.boundaryComplex.space =
         frontier S.sourceComplex.space → Nonempty (NormalSystem.EmbeddedDisk S)) :
-    Moise252 := by
+    OrientableLoopTheorem := by
   intro E _ _ _ K hKfin hK _ c hsub γ hnull hess
   exact exists_polyhedralDisk_of_normalSystemDisk (fun S hp => hdisk S hp) K hKfin hK c hsub γ
     hnull hess
 
-theorem moise252_of_moise251PLGeneral (h251 : Moise251PLGeneral) : Moise252 := by
+theorem moise252_of_moise251PLGeneral (h251 : NormalSystemHasEmbeddedDisk) : OrientableLoopTheorem := by
   intro E _ _ _ K hKfin hK _ c hsub γ hnull hess
   exact exists_polyhedralDisk_of_normalSystemDisk (fun S _ => h251 S) K hKfin hK c hsub γ hnull
     hess
 
-theorem normalSystemDisk_of_moise251PL (h251 : Moise251PL) (N : ℕ) :
+theorem normalSystemDisk_of_moise251PL (h251 : NormalSystemHasEmbeddedDiskInEuclideanSpace) (N : ℕ) :
     ∀ S : NormalSystem (EuclideanSpace ℝ (Fin N)), Nonempty (NormalSystem.EmbeddedDisk S) :=
   fun S => h251 S
 
-theorem moise252_of_moise251PL (h251 : Moise251PL)
-    (htransport : Moise251PL → Moise251PLGeneral) : Moise252 :=
+theorem moise252_of_moise251PL (h251 : NormalSystemHasEmbeddedDiskInEuclideanSpace)
+    (htransport : NormalSystemHasEmbeddedDiskInEuclideanSpace → NormalSystemHasEmbeddedDisk) : OrientableLoopTheorem :=
   moise252_of_moise251PLGeneral (htransport h251)
 
 end Assembly

@@ -66,7 +66,7 @@ theorem lAction_chart_lsc
         liminf (fun n ↦ lRegularizedAction S T (alpha (chi n)) a b) atTop := by
   have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S :=
+  have hSc : ScalarContinuousOn (I := I) (M := M) S :=
     ⟨hS.scalarCont⟩
   obtain ⟨phi0, g, hphi0, hconv0, hga, hgb⟩ :=
     lAction_subseq_fix (I := I) S hS T t0 t1 gRef a b A hab htime hback
@@ -222,7 +222,7 @@ theorem lAction_liminf
       alpha halpha hE hLag hact x y hfixa hfixb hreg
   have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S :=
+  have hSc : ScalarContinuousOn (I := I) (M := M) S :=
     ⟨hS.scalarCont⟩
   refine ⟨chi, gamma, hchi, hgamma, hga, hgb, hconv, ?_⟩
   rw [lRegularizedAction_chart S hMet hSc T a b t htmono ht0 htlast p gamma uLim

@@ -237,11 +237,11 @@ theorem deTurckSmoothRemainder_h1_tame_bound
   simp only [smoothHs_eq_ccHs]
   have harm :
       deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T hδ₀_lt hδ =
-        deTurckRHSTermG0 (I := I) g₀ g_bg T hδ₀_lt hδ := by
+        deTurckRHSTerm (I := I) g₀ g_bg T hδ₀_lt hδ := by
     rfl
   have harm' :
       deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T' hδ₀_lt hδ' =
-        deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ₀_lt hδ' := by
+        deTurckRHSTerm (I := I) g₀ g_bg T' hδ₀_lt hδ' := by
     rfl
   rw [← harm, ← harm']
   exact hraw

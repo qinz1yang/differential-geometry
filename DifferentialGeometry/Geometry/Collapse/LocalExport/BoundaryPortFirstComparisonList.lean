@@ -29,25 +29,25 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricNT_C14KA2_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNT_C14KA2_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCT_C14KA2_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 def splitFst
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (j : X) (hj : j ∈ P.circle.centres) : X → ℝ² :=
   let A := P.circleAdapted j hj
@@ -57,7 +57,7 @@ def splitFst
   fun x => (sp.toFun x).fst
 
 theorem coord_sub_split_lt_and_lipschitz
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hγ : 0 ≤ γ) {j : X} (hj : j ∈ P.circle.centres) :
     (∀ x ∈ ball j (200 * ρ j), ‖circleCoord P j hj x -
@@ -86,7 +86,7 @@ theorem coord_sub_split_lt_and_lipschitz
   linarith [he y z]
 
 theorem mem_ball_of_coord_lt
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) {q : X} (hq : q ∈ ball j (200 * ρ j))
     (hη : ‖circleCoord L j hj q‖ < 100) : q ∈ ball j (102 * ρ j) := by
@@ -111,7 +111,7 @@ theorem mem_ball_of_coord_lt
   exact h
 
 theorem active_support_comparison_row
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -123,7 +123,7 @@ theorem active_support_comparison_row
           (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         {j | j ∈ P.edgeB.centres ∧
           (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
-        (zeroMeetingList_BAUGP P.zero i 10).ncard ≤ fc07ActiveBound) ∧
+        (zeroMeetingList_BAUGP P.zero i 10).ncard ≤ activeSupportBound) ∧
     (∀ j (hj : j ∈ P.circle.centres), (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (circleCoord P j hj)
@@ -149,7 +149,7 @@ theorem active_support_comparison_row
         (1 + γ) / ρ i * dist y z) ∧
     (∀ q ∈ ball i (200 * ρ i), ‖circleCoord P i hi q‖ ≤ 8 →
       q ∈ ball i (102 * ρ i)) := by
-  obtain ⟨hcount, hC, hS, hE, hZ1, hZ2⟩ := active_support_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  obtain ⟨hcount, hC, hS, hE, hZ1, hZ2⟩ := active_support_ncard_sum_le_and_local_geometry P hΛ hΔ hμ hτ hLΛ hLmax he hT i
   have hri := hρ i
   have hΛ1 : Λ < 1 / 100000000000 := by nlinarith
   have hΔΛ : Δ * Λ < 1 / 100000000000 := by nlinarith
@@ -168,19 +168,19 @@ theorem active_support_comparison_row
       (P.edgeB.contMDiffOn_coord hj).mono (hsub.trans hsub')⟩
 
 local instance instMetricNR_C14KA2_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNR_C14KA2_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCR_C14KA2_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a

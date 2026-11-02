@@ -31,7 +31,7 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-theorem exists_interior_chartFamilyEA
+theorem exists_interior_chartFamily_withCircleAdaptedCentres
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
@@ -90,7 +90,7 @@ theorem exists_interior_chartFamilyEA
             (fun x => ρ x) (fun x => hρ x) β γ
             {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
             {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x} L.circle j hj) := by
-  obtain ⟨a₂, ha₂, hRegional⟩ := exists_regional_chartFamilyEA hσs hσs1 K hK
+  obtain ⟨a₂, ha₂, hRegional⟩ := exists_regional_chartFamily_withCircleAdaptedCentres hσs hσs1 K hK
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hGamma⟩ := hRegional γ hγ hγ1
   clear hRegional

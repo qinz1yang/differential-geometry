@@ -881,7 +881,7 @@ theorem hamiltonPerturbedBlock_heat_product_eq_j_add_sigma_square
             (fun a b => ∑ e, nablaP e e a b))
           (Lphi - phi / clock.elapsed))
         (fun e a b c d => nablaR e a b d c) nablaP nablaM
-        (hamiltonTestJetDU clock Ric
+        (hamiltonTestJetDerivU clock Ric
           (fun a b => if a = b then 1 else 0) W)
         (fun _ => 0) (fun _ _ => 0)
         (fun a => (1 / clock.elapsed) * W a) U W =
@@ -898,7 +898,7 @@ theorem hamiltonPerturbedBlock_heat_product_eq_j_add_sigma_square
         psi' * (∑ a, ∑ b, (U a b) ^ 2) -
         2 * psi *
           (∑ e, ∑ a, ∑ b,
-            (hamiltonTestJetDU clock Ric
+            (hamiltonTestJetDerivU clock Ric
               (fun i j => if i = j then 1 else 0) W e a b) ^ 2) := by
   rw [hamiltonPerturbedBlock_heat_product_eq_exact clock
     (fun a b c d => R a b d c)
@@ -910,10 +910,10 @@ theorem hamiltonPerturbedBlock_heat_product_eq_j_add_sigma_square
     (hamiltonMEvolutionReactionComponent clock R Ric nablaRic nablaP
       (fun a b => ∑ e, nablaP e e a b))
     (fun e a b c d => nablaR e a b d c) nablaP nablaM
-    (hamiltonTestJetDU clock Ric
+    (hamiltonTestJetDerivU clock Ric
       (fun a b => if a = b then 1 else 0) W)
     phi Lphi psi psi' U W hU
-    (hamiltonTestJetDU_skew clock Ric
+    (hamiltonTestJetDerivU_skew clock Ric
       (fun a b => if a = b then 1 else 0) W)]
   rw [hamiltonBlock_heat_product_eq_j_add_sigma_square clock
     R Ric nablaR nablaRic nablaP nablaM U W hRm hNablaRm hRic
@@ -1013,7 +1013,7 @@ theorem hamiltonPerturbedBlock_heat_product_ge
             (fun a b => ∑ e, nablaP e e a b))
           (Lphi - phi / clock.elapsed))
         (fun e a b c d => nablaR e a b d c) nablaP nablaM
-        (hamiltonTestJetDU clock Ric
+        (hamiltonTestJetDerivU clock Ric
           (fun a b => if a = b then 1 else 0) W)
         (fun _ => 0) (fun _ _ => 0)
         (fun a => (1 / clock.elapsed) * W a) U W >=
@@ -1043,7 +1043,7 @@ theorem hamiltonPerturbedBlock_heat_product_ge
   let W2 := ∑ a, (W a) ^ 2
   let U2 := ∑ a, ∑ b, (U a b) ^ 2
   let D2 := ∑ e, ∑ a, ∑ b,
-    (hamiltonTestJetDU clock Ric
+    (hamiltonTestJetDerivU clock Ric
       (fun i j => if i = j then 1 else 0) W e a b) ^ 2
   let J0 := hamiltonBlockJ K P M U W
   let Jh := hamiltonBlockJ
@@ -1191,7 +1191,7 @@ theorem hamiltonPerturbedBlock_heat_product_ge
       D2 <=
         (2 * B ^ 2 + 1 / (2 * clock.elapsed ^ 2)) * N ^ 2 * W2 := by
     simpa only [D2, N, W2] using
-      hamiltonTestJetDU_sq_sum_le clock Ric W B hB hRicBound
+      hamiltonTestJetDerivU_sq_sum_le clock Ric W B hB hRicBound
   have hJetCoefficient := perturbation_jet_coefficient_le
     clock.elapsed S B N psi clock.elapsed_pos helapsed hpsi
   have hDerr :

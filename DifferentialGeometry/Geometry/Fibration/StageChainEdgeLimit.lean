@@ -22,19 +22,19 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
-theorem lc87EdgeTransition_half : lc87EdgeTransition (1 / 2) = 3 / 4 := by
-  rw [lc87EdgeTransition, CutoffProfile.value, CutoffProfile.stem,
+theorem edgeTransition_half_eq_three_quarters : edgeTransition (1 / 2) = 3 / 4 := by
+  rw [edgeTransition, CutoffProfile.value, CutoffProfile.stem,
     show (1 : ℝ) + 1 / 2 - 1 = 1 / 2 by norm_num,
     DifferentialGeometry.Topology.smoothTransition_half]
   norm_num
 
 theorem edgeSumRamp_ge {x : ℝ} (hx : 3 / 4 ≤ x) :
-    3 / 4 ≤ cfsRamp lc87EdgeTransition (1 / 2) 1 x := by
-  rw [cfsRamp, ← lc87EdgeTransition_half]
-  apply lc87EdgeTransition_monotone
+    3 / 4 ≤ cfsRamp edgeTransition (1 / 2) 1 x := by
+  rw [cfsRamp, ← edgeTransition_half_eq_three_quarters]
+  apply edgeTransition_monotone
   rw [le_div_iff₀ (by norm_num)]
   linarith
 
@@ -77,13 +77,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-namespace Gaf02Chain
+namespace StageChain
 
-variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem isClosed_vertical (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem isClosed_vertical (C : StageChain P Kj Ξ Γ S eg c cw) :
     IsClosed ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ}) := by
@@ -100,11 +100,11 @@ theorem isClosed_vertical (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   rw [heq]
   exact isClosed_le hT continuous_const
 
-theorem exact_marker_original (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem exact_marker_original (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X}
-    (hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (hv : blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q) = ρ j.1)
-    (hu : ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (hu : ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q)‖ ≤ 4 * Δ * ρ j.1) :
     q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ 1 - 10001 / 5120000 < P.edge.cutoff j.1 q ∧
       P.edge.cutoff j.1 q * |P.edge.coord j.1 q| < 4 * Δ + 10001 / 5120000 := by
@@ -119,7 +119,7 @@ theorem exact_marker_original (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hζ0 : P.edge.cutoff j.1 q ≠ 0 := by
     intro h0
     have h := C.prefix_am0.2.2 (.inr (.inr j)) q h0
-    change |blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    change |blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q)| ≤ ρ j.1 / 32 at h
     rw [hv, abs_of_pos hrj] at h
     linarith
@@ -139,12 +139,12 @@ theorem exact_marker_original (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have herr' : ‖C.E q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ <
       10001 / 5120000 * ρ j.1 := lt_of_lt_of_le herr hk
   have hblk := cgpGlobalMap_edgeBlock P.toLocalChartFamily P.zero j q
-  have hm0 : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+  have hm0 : blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (cgpGlobalMap P.toLocalChartFamily P.zero q) =
         ρ j.1 * P.edge.cutoff j.1 q := by
     rw [blockMarkerCLM_apply]
     exact hblk.2
-  have hv0 : ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+  have hv0 : ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (cgpGlobalMap P.toLocalChartFamily P.zero q)‖ =
         ρ j.1 * (P.edge.cutoff j.1 q * |P.edge.coord j.1 q|) := by
     rw [blockVectorCLM_apply]
@@ -152,15 +152,15 @@ theorem exact_marker_original (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       (cgpEdgeBlockTag P.toLocalChartFamily P.zero j)).fst‖ = _
     rw [hblk.1, norm_smul, norm_planeAxis, Real.norm_eq_abs,
       abs_of_nonneg (mul_nonneg hrj.le hζI.1), mul_assoc]
-  have hmd : |blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inr (.inl j))) (C.E q) - blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily
+  have hmd : |blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+      (.inr (.inr (.inl j))) (C.E q) - blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
         P.zero => ℝ²) (.inr (.inr (.inl j))) (cgpGlobalMap P.toLocalChartFamily P.zero q)| ≤
       ‖C.E q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ := by
     rw [← map_sub, ← Real.norm_eq_abs]
     exact (ContinuousLinearMap.le_opNorm _ _).trans
       (by simpa using mul_le_mul_of_nonneg_right (norm_blockMarkerCLM_le _) (norm_nonneg _))
-  have hvd : ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inr (.inl j))) (C.E q) - blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily
+  have hvd : ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+      (.inr (.inr (.inl j))) (C.E q) - blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
         P.zero => ℝ²) (.inr (.inr (.inl j))) (cgpGlobalMap P.toLocalChartFamily P.zero q)‖ ≤
       ‖C.E q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ := by
     rw [← map_sub]
@@ -171,16 +171,16 @@ theorem exact_marker_original (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     have h1 := (abs_lt.mp (lt_of_le_of_lt hmd herr')).2
     have h2 : ρ j.1 * (1 - 10001 / 5120000) < ρ j.1 * P.edge.cutoff j.1 q := by linarith
     exact lt_of_mul_lt_mul_left h2 hrj.le
-  · have htri := norm_le_insert' (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero =>
+  · have htri := norm_le_insert' (blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
       ℝ²) (.inr (.inr (.inl j))) (cgpGlobalMap P.toLocalChartFamily P.zero q))
-      (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) (C.E q))
     rw [hv0, norm_sub_rev] at htri
     have h2 : ρ j.1 * (P.edge.cutoff j.1 q * |P.edge.coord j.1 q|) <
         ρ j.1 * (4 * Δ + 10001 / 5120000) := by linarith
     exact lt_of_mul_lt_mul_left h2 hrj.le
 
-theorem vertical_height (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem vertical_height (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X} (hball : q ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη8 : |P.edge.coord j.1 q| < 8 * Δ) (hζk : 1 - 10001 / 5120000 < P.edge.cutoff j.1 q)
     (hV : q ∈ {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
@@ -221,7 +221,7 @@ theorem vertical_height (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       have h := le_cgpEdgeSum P.toLocalChartFamily hΔ0 j q
       linarith
     have hz : cgpEdgeMarker P.toLocalChartFamily q = P.edge.cutoff j.1 q *
-        cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily q) := by
+        cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily q) := by
       rw [cgpEdgeMarker, cgpEdgeH_eq_of_le hu3, hid]
     have hzlo : (1 - 10001 / 5120000) * (3 / 4) ≤ cgpEdgeMarker P.toLocalChartFamily q := by
       rw [hz]
@@ -230,11 +230,11 @@ theorem vertical_height (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       rwa [lt_div_iff₀ hrq] at ht8
     exact height_high_numbers hΔ hrq hc0 hc2 hzlo hP8 (by linarith) hAs hsρ
 
-theorem limit_point (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem limit_point (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {q : X}
-    (hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (hv : blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q) = ρ j.1)
-    (hu : ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (hu : ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q)‖ ≤ 4 * Δ * ρ j.1)
     (hV : q ∈ {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
@@ -250,41 +250,41 @@ theorem limit_point (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have ht := C.vertical_height j hball hη8 hζk hV
   exact ⟨hball, hη, ht, edge_cutoff_eq_one P hΔ0 hj hball hη8 (by linarith)⟩
 
-theorem continuous_edgeMarker (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem continuous_edgeMarker (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
-    Continuous fun p => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    Continuous fun p => blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E p) :=
-  (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+  (blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
     (.inr (.inr (.inl j)))).continuous.comp C.stage_smooth.2.2.continuous
 
-theorem continuous_edgeVector (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem continuous_edgeVector (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
-    Continuous fun p => ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    Continuous fun p => ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E p)‖ :=
-  ((blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+  ((blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
     (.inr (.inr (.inl j)))).continuous.comp C.stage_smooth.2.2.continuous).norm
 
-theorem tendsto_marker_eq_radius (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem tendsto_marker_eq_radius (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {qs : ℕ → X} {q : X} (hq : Tendsto qs atTop (𝓝 q))
-    (hv : ∀ n, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (hv : ∀ n, blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E (qs n)) = ρ j.1)
-    (hu : ∀ n, ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (hu : ∀ n, ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E (qs n))‖ < 4 * Δ * ρ j.1)
     (hV : ∀ n, qs n ∈ {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ}) :
-    blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) (C.E q) = ρ j.1 ∧
-      ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) (C.E q)‖ ≤ 4 * Δ * ρ j.1 ∧
       q ∈ {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
           C.scale p ≤ 4 * Δ} ∧
       q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 q| < 401 / 100 * Δ ∧
       P.edge.smoothing q / ρ q < 401 / 100 * Δ ∧ P.edge.cutoff j.1 q = 1 := by
-  have hcl : IsClosed ({p | blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+  have hcl : IsClosed ({p | blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) (C.E p) = ρ j.1} ∩
-      {p | ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      {p | ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) (C.E p)‖ ≤ 4 * Δ * ρ j.1} ∩
       ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
@@ -296,19 +296,19 @@ theorem tendsto_marker_eq_radius (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (Eventually.of_forall fun n => ⟨⟨hv n, (hu n).le⟩, hV n⟩)
   exact ⟨h1, h2, h3, C.limit_point j h1 h2 h3⟩
 
-theorem limit_witness (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {qs : ℕ → X} {q : X}
+theorem limit_witness (C : StageChain P Kj Ξ Γ S eg c cw) {qs : ℕ → X} {q : X}
     (hq : Tendsto qs atTop (𝓝 q)) (w : ℕ → P.edge.finite_centres.toFinset)
-    (hv : ∀ n, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (hv : ∀ n, blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl (w n)))) (C.E (qs n)) = ρ (w n).1)
-    (hu : ∀ n, ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (hu : ∀ n, ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl (w n)))) (C.E (qs n))‖ < 4 * Δ * ρ (w n).1)
     (hV : ∀ n, qs n ∈ {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ}) :
     ∃ j : P.edge.finite_centres.toFinset,
-      blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) (C.E q) = ρ j.1 ∧
-      ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) (C.E q)‖ ≤ 4 * Δ * ρ j.1 ∧
       q ∈ {p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
@@ -326,15 +326,15 @@ theorem limit_witness (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {qs : ℕ → X} {q 
     rw [hφj n] at h
     exact h
 
-theorem isCompact (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {M₂ Sx : Set X}
+theorem isCompact (C : StageChain P Kj Ξ Γ S eg c cw) {M₂ Sx : Set X}
     (hM₂ : IsClosed M₂)
     (hSK : Sx ⊆ M₂ ∩ ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ}))
     (hwit : ∀ x ∈ Sx, ∃ j : P.edge.finite_centres.toFinset,
-      blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) (C.E x) = ρ j.1 ∧
-      ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j))) (C.E x)‖ < 4 * Δ * ρ j.1)
     (hrepl : ∀ x ∈ M₂ ∩ ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
@@ -343,9 +343,9 @@ theorem isCompact (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {M₂ Sx : Set X}
     IsCompact Sx := by
   refine EdgeDisk.isCompact_of_weak_limit_replacement (ι := P.edge.finite_centres.toFinset)
     (hM₂.inter C.isClosed_vertical) hSK
-    (fun j x => blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (fun j x => blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E x))
-    (fun j x => ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (fun j x => ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E x)‖)
     C.continuous_edgeMarker C.continuous_edgeVector (fun j => ρ j.1)
     (fun j => 4 * Δ * ρ j.1) (fun x hx => ?_) (fun x hx j h1 h2 => ?_)
@@ -355,6 +355,6 @@ theorem isCompact (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {M₂ Sx : Set X}
     obtain ⟨hb, hη, ht, -⟩ := C.limit_point j h1 h2 hx.2
     exact hrepl x hx j.1 ((Set.Finite.mem_toFinset _).mp j.2) hb hη.le ht.le
 
-end Gaf02Chain
+end StageChain
 
 end DifferentialGeometry.Geometry.Collapse

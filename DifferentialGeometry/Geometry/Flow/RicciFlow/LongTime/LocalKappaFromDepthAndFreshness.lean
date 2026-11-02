@@ -25,7 +25,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
 namespace ObservedHistory
 
-theorem hJ11F_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem kappa_noncollapsing_at_four_radius_of_depth_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {a₀ : ℝ} {T₀ Qt : ℕ → ℝ}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -191,7 +191,7 @@ theorem hJ11F_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Cg := 4) (ε' := ε) (C1' := C1) (C2' := C2) (Ctime' := Ctime)
     hanti hfresh hC2 records hDextJF
 
-theorem hJ11F8_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem kappa_noncollapsing_at_eight_radius_of_depth_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {a₀ : ℝ} {T₀ Qt : ℕ → ℝ}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -366,7 +366,7 @@ theorem hJ11F8_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Ctime' := (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal)
     hanti hfresh hC2 records hDextJF
 
-theorem hJ15F_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem kappa_noncollapsing_at_horizon_of_fresh_kappa_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {a₀ : ℝ}
     {T₀ Qt : ℕ → ℝ}
@@ -500,7 +500,7 @@ theorem hJ15F_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_volume_lower_bound_on_slabs_of_fresh
     hanti hfresh A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm seedTrace R hRr hRρ
 
-theorem hJ15F8_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem kappa_noncollapsing_at_eight_radius_at_horizon_of_fresh_kappa_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {a₀ : ℝ}
     {T₀ Qt : ℕ → ℝ}

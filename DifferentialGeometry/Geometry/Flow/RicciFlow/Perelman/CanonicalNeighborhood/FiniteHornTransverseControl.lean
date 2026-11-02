@@ -14,10 +14,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W]
+  [IsManifold ThreeSpaceModel ∞ W]
 
 theorem exists_finiteHorn_transverse_axis_bound :
-    ∃ D : ℝ, 0 < D ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ D : ℝ, 0 < D ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       ∃ i, ∀ x ∈ H.subend i, 0 < metricScalarAt g x ∧
         ∃ s ∈ Ioc (0 : ℝ) H.axial.length,
           dist x (H.axial.point s) ≤ D / Real.sqrt (metricScalarAt g x) := by
@@ -51,7 +51,7 @@ theorem exists_finiteHorn_transverse_axis_bound :
   apply (le_div_iff₀ (Real.sqrt_pos.mpr hQ)).mpr
   nlinarith
 
-theorem finiteHorn_subend_near_axis (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+theorem finiteHorn_subend_near_axis (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     {eta : ℝ} (heta : 0 < eta) :
     ∃ i, ∀ x ∈ H.subend i, ∃ s ∈ Ioc (0 : ℝ) H.axial.length,
       dist x (H.axial.point s) < eta := by

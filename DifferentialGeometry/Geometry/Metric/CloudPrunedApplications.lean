@@ -17,7 +17,7 @@ theorem actualCloud_clipped_marker_lipschitz :
     exact abs_abs_sub_abs_le_abs_sub x y
   exact (h.const_min 1).const_max 0
 
-theorem actualCloud_support_scale_consumer :
+theorem support_scale_bounds_on_ball :
     (∀ p ∈ ball (0 : ℝ) 199, ∀ q ∈ ball (0 : ℝ) 199,
       dist p q ≤ 128 * max ((1 / 640 : ℝ) * 1) ((1 / 640 : ℝ) * 1) →
       (3 / 5 : ℝ) * 1 ≤ 1 ∧ (1 : ℝ) ≤ (5 / 3 : ℝ) * 1) ∧
@@ -69,7 +69,7 @@ theorem actualCloud_support_scale_consumer :
     (by norm_num)
   exact ⟨hres.1, fun select hsel => hres.2 select hsel⟩
 
-theorem actualCloud_pruned_plane_consumer :
+theorem prunedProjection_coordinatePlane_retains_axis :
     let e : Fin 2 → EuclideanSpace ℝ (Fin 2) := fun j => EuclideanSpace.single j 1
     let V : Fin 2 → Submodule ℝ (EuclideanSpace ℝ (Fin 2)) := fun j => ℝ ∙ e j
     let R : Fin 2 → ℝ := ![1, 1 / 4]

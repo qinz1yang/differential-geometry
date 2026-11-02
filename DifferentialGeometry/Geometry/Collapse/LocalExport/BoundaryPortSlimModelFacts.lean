@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimQ3
+import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
 import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
 
 set_option autoImplicit false
@@ -56,7 +56,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
@@ -186,7 +186,7 @@ theorem own_coordinate (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X �
     have hi := (Set.Finite.mem_toFinset _).mp i.2
     have h1 : blockProjection L Z (slimOrZeroTags L Z) q (.inr (.inl i)) =
         globalBlockMap L Z q (.inr (.inl i)) :=
-      blockProjection_apply_of_mem L Z (cgpQ3Tags_slim_mem L Z i) q
+      blockProjection_apply_of_mem L Z (slimTag_mem_slimOrZeroTags L Z i) q
     change (((ρ i.1)⁻¹ • blockProjection L Z (slimOrZeroTags L Z) q) (.inr (.inl i))).fst 0 = _
     rw [PiLp.smul_apply, h1, cgpGlobalMap_slim_block, hq, mul_one]
     have hc : (ρ i.1)⁻¹ * (ρ i.1 * (L.slim.centre i.1 hi).coord q) =
@@ -245,22 +245,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricNBF_BPSm
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNBF_BPSm
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCBF_BPSm
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem rho_le_zero_radius_ratio_of_cutoff_tsupport
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (hT : 0 < T) (he : e < 1 / 40) {c : X} (hc : c ∈ P.zero.centres) {p : X}
     (hp : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
       ((P.zero.zero c hc).radial y))) :
@@ -275,10 +275,10 @@ theorem rho_le_zero_radius_ratio_of_cutoff_tsupport
   linarith
 
 theorem zero_block_eq_zero_of_twenty_radius_lt
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (hT : 0 < T) (he : e < 1 / 40) (i : P.zero.finite_centres.toFinset)
     {p : X} (hρp : 20 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) :
-    globalBlockMap P.toLocalPacketsOnB P.zero p (.inr (.inr (.inr (.inl i)))) = 0 := by
+    globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero p (.inr (.inr (.inr (.inl i)))) = 0 := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hcut :
       Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p) = 0 := by
@@ -287,10 +287,10 @@ theorem zero_block_eq_zero_of_twenty_radius_lt
         ((P.zero.zero i.1 hi).radial y)) := subset_tsupport _ h
     have := rho_le_zero_radius_ratio_of_cutoff_tsupport P hT he hi hmem
     linarith
-  change WithLp.toLp 2 ((blockRadius P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p *
+  change WithLp.toLp 2 ((blockRadius P.toLocalChartFamilyWithEdgeFamilyOn P.zero (.inr (.inr (.inr (.inl i)))) p *
       Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p)) •
-      blockCoord P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p,
-    blockRadius P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p *
+      blockCoord P.toLocalChartFamilyWithEdgeFamilyOn P.zero (.inr (.inr (.inr (.inl i)))) p,
+    blockRadius P.toLocalChartFamilyWithEdgeFamilyOn P.zero (.inr (.inr (.inr (.inl i)))) p *
       Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p)) = 0
   rw [hcut, mul_zero, zero_smul]
   rfl

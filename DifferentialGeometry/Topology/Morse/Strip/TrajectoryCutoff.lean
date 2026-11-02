@@ -175,19 +175,19 @@ theorem leftTube_subset_le {ε r : ℝ} (hε : 0 < ε) (hr : r ^ 2 ≤ 2 * ε) (
 
 theorem isCompact_image_rightTube {ε r : ℝ} (hε : 0 < ε) (hr : r ^ 2 ≤ 2 * ε)
     (hR : 3 * ε ≤ d.R ^ 2) : IsCompact (d.χ '' d.rightTube ε r) :=
-  d.isCompact_image_of_subset (d.isCompact_rightTube hε r) d.hRR' (d.rightTube_subset_le hε hr hR)
+  d.isCompact_image_of_subset (d.isCompact_rightTube hε r) d.normalFormRadius_lt_chartBallRadius (d.rightTube_subset_le hε hr hR)
 
 theorem isCompact_image_leftTube {ε r : ℝ} (hε : 0 < ε) (hr : r ^ 2 ≤ 2 * ε)
     (hR : 3 * ε ≤ d.R ^ 2) : IsCompact (d.χ '' d.leftTube ε r) :=
-  d.isCompact_image_of_subset (d.isCompact_leftTube hε r) d.hRR' (d.leftTube_subset_le hε hr hR)
+  d.isCompact_image_of_subset (d.isCompact_leftTube hε r) d.normalFormRadius_lt_chartBallRadius (d.leftTube_subset_le hε hr hR)
 
 theorem image_rightTube_subset_image_ball {ε r : ℝ} (hε : 0 < ε) (hr : r ^ 2 ≤ 2 * ε)
     (hR : 3 * ε ≤ d.R ^ 2) : d.χ '' d.rightTube ε r ⊆ d.χ '' Metric.ball 0 d.R' :=
-  image_mono ((d.rightTube_subset_le hε hr hR).trans (d.le_subset_ball d.hRR'))
+  image_mono ((d.rightTube_subset_le hε hr hR).trans (d.le_subset_ball d.normalFormRadius_lt_chartBallRadius))
 
 theorem image_leftTube_subset_image_ball {ε r : ℝ} (hε : 0 < ε) (hr : r ^ 2 ≤ 2 * ε)
     (hR : 3 * ε ≤ d.R ^ 2) : d.χ '' d.leftTube ε r ⊆ d.χ '' Metric.ball 0 d.R' :=
-  image_mono ((d.leftTube_subset_le hε hr hR).trans (d.le_subset_ball d.hRR'))
+  image_mono ((d.leftTube_subset_le hε hr hR).trans (d.le_subset_ball d.normalFormRadius_lt_chartBallRadius))
 
 end MorseNormalChart
 
@@ -285,7 +285,7 @@ theorem exists_rightThick_subset (p : M) (hp : p ∈ crit) {ε r₀ r₁ : ℝ} 
     intro r
     have := hx r
     rw [mem_rightThick_iff] at this
-    exact d.symm_mem ((d.rightTube_subset_le hε (hbound r) hR).trans (d.le_subset_ball d.hRR'))
+    exact d.symm_mem ((d.rightTube_subset_le hε (hbound r) hR).trans (d.le_subset_ball d.normalFormRadius_lt_chartBallRadius))
       this
   obtain ⟨r, hr⟩ := exists_subset_nhds_of_isCompact' hdir hcpt (fun r => (hcpt r).isClosed)
     (hU.mem_nhdsSet.2 (hinter.trans hsub))
@@ -319,7 +319,7 @@ theorem exists_leftThick_subset (p : M) (hp : p ∈ crit) {ε r₀ r₁ : ℝ} (
     intro r
     have := hx r
     rw [mem_leftThick_iff] at this
-    exact d.symm_mem ((d.leftTube_subset_le hε (hbound r) hR).trans (d.le_subset_ball d.hRR'))
+    exact d.symm_mem ((d.leftTube_subset_le hε (hbound r) hR).trans (d.le_subset_ball d.normalFormRadius_lt_chartBallRadius))
       this
   obtain ⟨r, hr⟩ := exists_subset_nhds_of_isCompact' hdir hcpt (fun r => (hcpt r).isClosed)
     (hU.mem_nhdsSet.2 (hinter.trans hsub))

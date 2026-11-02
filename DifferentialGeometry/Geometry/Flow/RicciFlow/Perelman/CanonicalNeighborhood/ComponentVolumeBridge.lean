@@ -18,10 +18,10 @@ theorem exists_ball_volume_of_normalizedComponentVolume (C1 C2 ν : ℝ) (hν : 
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier} {eps : ℝ}
       (W : SpatialCanonicalWitness g eps C1 C2 x), W.domain.carrier = connectedComponent x →
       ENNReal.ofReal (ν / (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-        riemannianVolumeMeasure I3 P.Carrier g W.domain.carrier → ∀ r : ℝ, 0 < r →
+        riemannianVolumeMeasure ThreeSpaceModel P.Carrier g W.domain.carrier → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r) := by
+        riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
   set A := max C1 1 with hAdef
   set B := max C2 1 with hBdef
   have hA : 1 ≤ A := le_max_right _ _
@@ -42,7 +42,7 @@ theorem exists_ball_volume_of_normalizedComponentVolume (C1 C2 ν : ℝ) (hν : 
   have hball : riemannianBallOf g x L ⊆ W.domain.carrier := by
     rw [whole]
     exact DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen
-      (I := I3) g x L
+      (I := ThreeSpaceModel) g x L
   have hdomain : W.domain.carrier ⊆ riemannianBallOf g x L := by
     refine W.inside_ball.trans (DifferentialGeometry.riemannianBallOf_mono g x ?_)
     have hrad : W.radius ≤ A / Real.sqrt Q :=
@@ -52,14 +52,14 @@ theorem exists_ball_volume_of_normalizedComponentVolume (C1 C2 ν : ℝ) (hν : 
     linarith
   set q := 3 * Real.sqrt (B * Q) with hqdef
   have hq : 0 ≤ q := by positivity
-  have hRic : ∀ y ∈ riemannianBallOf g x L, ∀ v : TangentSpace I3 y,
+  have hRic : ∀ y ∈ riemannianBallOf g x L, ∀ v : TangentSpace ThreeSpaceModel y,
       -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) * q ^ 2) * g.inner y v v ≤
-        ricciTensor (I := I3) g y v v := by
+        ricciTensor (I := ThreeSpaceModel) g y v v := by
     intro y hy v
     have hrm : Real.sqrt (normSq0S g y 4 (metricRm04At g y)) ≤ B * Q :=
       (W.rm_bound y (hball hy)).trans
         (mul_le_mul_of_nonneg_right (le_max_left _ _) hQ.le)
-    have hlow := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := I3) g hrm v
+    have hlow := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := ThreeSpaceModel) g hrm v
     have hinner : 0 ≤ g.inner y v v := by
       rcases eq_or_ne v 0 with hv | hv
       · subst v
@@ -81,7 +81,7 @@ theorem exists_ball_volume_of_normalizedComponentVolume (C1 C2 ν : ℝ) (hν : 
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
   rw [hdim] at hmain
   have hU : ENNReal.ofReal (ν / (Q * Real.sqrt Q)) ≤
-      riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x L) := by
+      riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x L) := by
     exact hvolume.trans (measure_mono hdomain)
   have hexp : q * ((3 - 1 : ℕ) : ℝ) * L = 18 * A * Real.sqrt B := by
     rw [hqdef, hLdef, Real.sqrt_mul (by positivity)]
@@ -100,17 +100,17 @@ theorem exists_ball_volume_of_normalizedComponentVolume (C1 C2 ν : ℝ) (hν : 
   rw [hcoef, ENNReal.ofReal_mul (by positivity)]
   exact (mul_le_mul' le_rfl hU).trans hmain
 
-theorem canonicalConsumer (ε C1 C2 ν : ℝ) (hν : 0 < ν) :
+theorem exists_ball_volume_of_spatialCanonicalWitness_and_component_volume (ε C1 C2 ν : ℝ) (hν : 0 < ν) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
       {x : P.Carrier} (W : SpatialCanonicalWitness g ε C1 C2 x),
       W.capTubeHasNeckChart ε →
       (∀ (_whole : W.domain.carrier = connectedComponent x),
         SpatialRoundComponent g ε x W.domain.carrier →
         ENNReal.ofReal (ν / (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-          riemannianVolumeMeasure I3 P.Carrier g W.domain.carrier) →
+          riemannianVolumeMeasure ThreeSpaceModel P.Carrier g W.domain.carrier) →
       ∀ r : ℝ, 0 < r → r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
         ENNReal.ofReal (κ * r ^ 3) ≤
-          riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r) := by
+          riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
   obtain ⟨κ₀, hκ₀, h₀⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u} ε C1 C2
   obtain ⟨κr, hκr, hrnd⟩ := exists_ball_volume_of_normalizedComponentVolume.{u} C1 C2 ν hν
   refine ⟨min κ₀ κr, lt_min hκ₀ hκr, ?_⟩

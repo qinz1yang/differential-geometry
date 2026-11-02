@@ -43,7 +43,7 @@ theorem exists_closed_realization_gram (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
       ClosedStrategyBelow T U ∧ closedFamilyAtDensity K Wseq gseq T ∧
       ∀ R : ClosedStaticRegister D T, ∃ εr δ' Λz : ℝ, ∃ δ : ℝ, δ < δ' ∧ ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δ εr Λz,
-          Tcp01GramQuadOutC F.family.toLocalChartPackets (3 * R.later.circle.γ) := by
+          circleCoordGramQuadBound F.family.toLocalChartAtlas (3 * R.later.circle.γ) := by
   obtain ⟨T, hTU, -, -, hfam⟩ :=
     exists_closed_realization_density K hK A hA Wseq gseq hf hg U.withGram
   have hb : ClosedStrategyBelow T U.withGram := hTU.below

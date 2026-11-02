@@ -6544,13 +6544,13 @@ private theorem connIns_pair_h1
             (slotExtend (I := I) (M := M) g 1 2
               (connectionDifferenceSection (I := I) gT g -
                 connectionDifferenceSection (I := I) gU g)))
-          coreInPerm201 := by
+          connectionDifferenceContractionInputCycleZeroTwoOne := by
     rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
         (I := I) (M := M) g gT,
       connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
         (I := I) (M := M) g gU,
       slotExtend_sub, slotExtend_sub, reindexCoefficientInputSlots_sub]
-    rw [show connectionDifferenceContrInsertionReindexPerm = coreInPerm201 from rfl]
+    rw [show connectionDifferenceContrInsertionReindexPerm = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
   rw [hsub, covariantJetNormSq_reindexCoefficientInputSlots]
   calc
     covariantJetNormSq (I := I) (M := M) g 1
@@ -6663,7 +6663,7 @@ private theorem connInn_pair_h1
           (slotExtend (I := I) (M := M) g 1 2
             (connectionDifferenceSection (I := I) gT g -
               connectionDifferenceSection (I := I) gU g))
-          innerCoreInPerm10 := by
+          innerContractionInputSwap := by
     rw [connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend
         (I := I) (M := M) g gT,
       connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend
@@ -6682,7 +6682,7 @@ theorem fourtrace_jet_le
               + reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321
               - F
               - reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F
-                  fourTraceArgPerm2301)) ≤
+                  fourTraceArgumentDoubleTransposition)) ≤
       22 * covariantJetNormSq (I := I) (M := M) g 2 F := by
   have hJ0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 F :=
     covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g F
@@ -6695,9 +6695,9 @@ theorem fourtrace_jet_le
       covariantJetNormSq (I := I) (M := M) g 2 F :=
     covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g F fourTraceArgPerm0321
   have hr3 : covariantJetNormSq (I := I) (M := M) g 2
-      (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm2301) =
+      (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgumentDoubleTransposition) =
       covariantJetNormSq (I := I) (M := M) g 2 F :=
-    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g F fourTraceArgPerm2301
+    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g F fourTraceArgumentDoubleTransposition
   have e1 := covariantJetNormSq_add_le (I := I) (M := M) g 2
     (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231)
     (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321)
@@ -6707,7 +6707,7 @@ theorem fourtrace_jet_le
   have e3 := covariantJetNormSq_sub_le (I := I) (M := M) g 2
     (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231 +
         reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321 - F)
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm2301)
+    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgumentDoubleTransposition)
   rw [covariantJetNormSq_smul]
   rw [hr1, hr2] at e1
   rw [hr3] at e3
@@ -6724,7 +6724,7 @@ private theorem fourtrace_bdd_h2
             g.inner y v w + ccTensorBilinSymm (I := I) g T y v w) →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
         covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCastG0 (I := I) g gT) ≤ 22 * B ^ 2 := by
+            (ricciCometricFourTraceCoefficient (I := I) g gT) ≤ 22 * B ^ 2 := by
   obtain ⟨ρ, B, hρ, hB, hbdd⟩ :=
     RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
   refine ⟨ρ, B, hρ, hB, ?_⟩
@@ -6733,7 +6733,7 @@ private theorem fourtrace_bdd_h2
       (cometricDoubleTraceCoefficient (I := I) (M := M) g gT) ≤ B ^ 2 := by
     rw [pure_eq]
     exact hbdd T gT htie hTn
-  rw [ricciCometricFourTraceCastG0_eq_reindex_combination (I := I) (M := M) g gT]
+  rw [ricciCometricFourTraceCoefficient_eq_reindex_combination (I := I) (M := M) g gT]
   refine (fourtrace_jet_le (I := I) (M := M) g _).trans ?_
   linarith [hF]
 
@@ -6752,8 +6752,8 @@ private theorem fourtrace_pair_h2
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCastG0 (I := I) g gT -
-              ricciCometricFourTraceCastG0 (I := I) g gU) ≤
+            (ricciCometricFourTraceCoefficient (I := I) g gT -
+              ricciCometricFourTraceCoefficient (I := I) g gU) ≤
           22 * (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
             (T - U)‖) ^ 2 := by
   obtain ⟨ρ, C, hρ, hC, hlip⟩ :=
@@ -6767,8 +6767,8 @@ private theorem fourtrace_pair_h2
     rw [pure_eq, pure_eq]
     exact hlip T U gT gU hTtie hUtie hTn hUn
   have hsub :
-      ricciCometricFourTraceCastG0 (I := I) g gT -
-          ricciCometricFourTraceCastG0 (I := I) g gU =
+      ricciCometricFourTraceCoefficient (I := I) g gT -
+          ricciCometricFourTraceCoefficient (I := I) g gU =
         ((1 : ℝ) / 2) •
           (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
                 (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
@@ -6783,10 +6783,10 @@ private theorem fourtrace_pair_h2
               - reindexCoefficientInputSlots (I := I) (M := M) g 4 2
                   (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
                     cometricDoubleTraceCoefficient (I := I) (M := M) g gU)
-                  fourTraceArgPerm2301) := by
-    rw [ricciCometricFourTraceCastG0_eq_reindex_combination
+                  fourTraceArgumentDoubleTransposition) := by
+    rw [ricciCometricFourTraceCoefficient_eq_reindex_combination
         (I := I) (M := M) g gT,
-      ricciCometricFourTraceCastG0_eq_reindex_combination
+      ricciCometricFourTraceCoefficient_eq_reindex_combination
         (I := I) (M := M) g gU,
       reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub]
     module
@@ -7035,18 +7035,18 @@ private noncomputable def aaKerBlockSum
           (aaInn (I := I) (M := M) g gm aaP102) +
         reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (aaBlk (I := I) (M := M) g gm aaP2301
-            (aaInn (I := I) (M := M) g gm aaP102)) innerCoreInPerm10 +
+            (aaInn (I := I) (M := M) g gm aaP102)) innerContractionInputSwap +
         aaBlk (I := I) (M := M) g gm aaP3102
           (aaInn (I := I) (M := M) g gm aaP120) +
         reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (aaBlk (I := I) (M := M) g gm aaP1302
             (connectionDifferenceContrInsertionInnerField (I := I) g gm))
-          innerCoreInPerm10 +
+          innerContractionInputSwap +
         aaBlk (I := I) (M := M) g gm aaP1203
           (connectionDifferenceContrInsertionInnerField (I := I) g gm) +
         reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (aaBlk (I := I) (M := M) g gm aaP2103
-            (aaInn (I := I) (M := M) g gm aaP120)) innerCoreInPerm10
+            (aaInn (I := I) (M := M) g gm aaP120)) innerContractionInputSwap
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem aaKer_eq_lip (g gm : SmoothRiemannianMetric I M) :
@@ -7484,7 +7484,7 @@ private theorem aaKer_bdd_h2
     (hZinn aaP120 (Or.inr rfl))
   have hrx : ∀ X : SmoothCcTensor g 2 4,
       covariantJetNormSq (I := I) (M := M) g 2
-          (reindexCoefficientInputSlots (I := I) (M := M) g 2 4 X innerCoreInPerm10) =
+          (reindexCoefficientInputSlots (I := I) (M := M) g 2 4 X innerContractionInputSwap) =
         covariantJetNormSq (I := I) (M := M) g 2 X := by
     intro X
     rw [covariantJetNormSq_reindexCoefficientInputSlots]
@@ -7494,18 +7494,18 @@ private theorem aaKer_bdd_h2
     (aaInn (I := I) (M := M) g gT aaP102) with hy0
   set y1 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (aaBlk (I := I) (M := M) g gT aaP2301
-      (aaInn (I := I) (M := M) g gT aaP102)) innerCoreInPerm10 with hy1
+      (aaInn (I := I) (M := M) g gT aaP102)) innerContractionInputSwap with hy1
   set y2 := aaBlk (I := I) (M := M) g gT aaP3102
     (aaInn (I := I) (M := M) g gT aaP120) with hy2
   set y3 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (aaBlk (I := I) (M := M) g gT aaP1302
-      (connectionDifferenceContrInsertionInnerField (I := I) g gT)) innerCoreInPerm10
+      (connectionDifferenceContrInsertionInnerField (I := I) g gT)) innerContractionInputSwap
     with hy3
   set y4 := aaBlk (I := I) (M := M) g gT aaP1203
     (connectionDifferenceContrInsertionInnerField (I := I) g gT) with hy4
   set y5 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (aaBlk (I := I) (M := M) g gT aaP2103
-      (aaInn (I := I) (M := M) g gT aaP120)) innerCoreInPerm10 with hy5
+      (aaInn (I := I) (M := M) g gT aaP120)) innerContractionInputSwap with hy5
   have hb1 : covariantJetNormSq (I := I) (M := M) g 2 y1 ≤ Q := by
     rw [hy1, hrx]; exact hx1
   have hb3 : covariantJetNormSq (I := I) (M := M) g 2 y3 ≤ Q := by
@@ -7826,8 +7826,8 @@ private theorem aaKer_pair_h1
     (hZinnB aaP120 (Or.inr rfl)) (hZinnD aaP120 (Or.inr rfl))
   have hrx : ∀ X Y : SmoothCcTensor g 2 4,
       covariantJetNormSq (I := I) (M := M) g 1
-          (reindexCoefficientInputSlots (I := I) (M := M) g 2 4 X innerCoreInPerm10 -
-            reindexCoefficientInputSlots (I := I) (M := M) g 2 4 Y innerCoreInPerm10) =
+          (reindexCoefficientInputSlots (I := I) (M := M) g 2 4 X innerContractionInputSwap -
+            reindexCoefficientInputSlots (I := I) (M := M) g 2 4 Y innerContractionInputSwap) =
         covariantJetNormSq (I := I) (M := M) g 1 (X - Y) := by
     intro X Y
     rw [← reindexCoefficientInputSlots_sub, covariantJetNormSq_reindexCoefficientInputSlots]
@@ -7838,34 +7838,34 @@ private theorem aaKer_pair_h1
     (aaInn (I := I) (M := M) g gT aaP102) with hy0
   set y1 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (aaBlk (I := I) (M := M) g gT aaP2301
-      (aaInn (I := I) (M := M) g gT aaP102)) innerCoreInPerm10 with hy1
+      (aaInn (I := I) (M := M) g gT aaP102)) innerContractionInputSwap with hy1
   set y2 := aaBlk (I := I) (M := M) g gT aaP3102
     (aaInn (I := I) (M := M) g gT aaP120) with hy2
   set y3 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (aaBlk (I := I) (M := M) g gT aaP1302
-      (connectionDifferenceContrInsertionInnerField (I := I) g gT)) innerCoreInPerm10
+      (connectionDifferenceContrInsertionInnerField (I := I) g gT)) innerContractionInputSwap
     with hy3
   set y4 := aaBlk (I := I) (M := M) g gT aaP1203
     (connectionDifferenceContrInsertionInnerField (I := I) g gT) with hy4
   set y5 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (aaBlk (I := I) (M := M) g gT aaP2103
-      (aaInn (I := I) (M := M) g gT aaP120)) innerCoreInPerm10 with hy5
+      (aaInn (I := I) (M := M) g gT aaP120)) innerContractionInputSwap with hy5
   set z0 := aaBlk (I := I) (M := M) g gU aaP3201
     (aaInn (I := I) (M := M) g gU aaP102) with hz0
   set z1 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (aaBlk (I := I) (M := M) g gU aaP2301
-      (aaInn (I := I) (M := M) g gU aaP102)) innerCoreInPerm10 with hz1
+      (aaInn (I := I) (M := M) g gU aaP102)) innerContractionInputSwap with hz1
   set z2 := aaBlk (I := I) (M := M) g gU aaP3102
     (aaInn (I := I) (M := M) g gU aaP120) with hz2
   set z3 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (aaBlk (I := I) (M := M) g gU aaP1302
-      (connectionDifferenceContrInsertionInnerField (I := I) g gU)) innerCoreInPerm10
+      (connectionDifferenceContrInsertionInnerField (I := I) g gU)) innerContractionInputSwap
     with hz3
   set z4 := aaBlk (I := I) (M := M) g gU aaP1203
     (connectionDifferenceContrInsertionInnerField (I := I) g gU) with hz4
   set z5 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (aaBlk (I := I) (M := M) g gU aaP2103
-      (aaInn (I := I) (M := M) g gU aaP120)) innerCoreInPerm10 with hz5
+      (aaInn (I := I) (M := M) g gU aaP120)) innerContractionInputSwap with hz5
   have hb1 : covariantJetNormSq (I := I) (M := M) g 1 (y1 - z1) ≤ Q := by
     rw [hy1, hz1, hrx]; exact hx1
   have hb3 : covariantJetNormSq (I := I) (M := M) g 1 (y3 - z3) ≤ Q := by
@@ -7990,8 +7990,8 @@ private theorem ricciConnectionDifferenceQuadratic_pairing_firstOrder_bound
   have hNu : N ^ 2 ≤ u := by rw [hu]; nlinarith only [sq_nonneg D2]
   have hDu : D2 ^ 2 ≤ u := by rw [hu]; nlinarith only [sq_nonneg N]
   have hftd : covariantJetNormSq (I := I) (M := M) g 2
-      (ricciCometricFourTraceCastG0 (I := I) g gT -
-        ricciCometricFourTraceCastG0 (I := I) g gU) ≤
+      (ricciCometricFourTraceCoefficient (I := I) g gT -
+        ricciCometricFourTraceCoefficient (I := I) g gU) ≤
       22 * Cft ^ 2 * u := by
     refine (hftp T U gT gU hTtie hUtie (hTn.trans hρp')
       (hUn.trans hρp')).trans ?_
@@ -8005,7 +8005,7 @@ private theorem ricciConnectionDifferenceQuadratic_pairing_firstOrder_bound
       mul_le_mul_of_nonneg_left hNu (sq_nonneg Cft)
     linarith
   have hftbU : covariantJetNormSq (I := I) (M := M) g 2
-      (ricciCometricFourTraceCastG0 (I := I) g gU) ≤ 22 * Bft ^ 2 :=
+      (ricciCometricFourTraceCoefficient (I := I) g gU) ≤ 22 * Bft ^ 2 :=
     hftb U gU hUtie (hUn.trans hρb')
   have hkT2 : covariantJetNormSq (I := I) (M := M) g 2
       (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT) ≤ Bk R * W := by
@@ -8027,20 +8027,20 @@ private theorem ricciConnectionDifferenceQuadratic_pairing_firstOrder_bound
     exact mul_le_mul_of_nonneg_left hstep hBdR
   have hformT : ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gT =
       ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-        (ricciCometricFourTraceCastG0 (I := I) g gT)
+        (ricciCometricFourTraceCoefficient (I := I) g gT)
         (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT) := rfl
   have hformU : ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gU =
       ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-        (ricciCometricFourTraceCastG0 (I := I) g gU)
+        (ricciCometricFourTraceCoefficient (I := I) g gU)
         (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gU) := rfl
   have hdel : ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gT -
         ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gU =
       ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-          (ricciCometricFourTraceCastG0 (I := I) g gT -
-            ricciCometricFourTraceCastG0 (I := I) g gU)
+          (ricciCometricFourTraceCoefficient (I := I) g gT -
+            ricciCometricFourTraceCoefficient (I := I) g gU)
           (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT) +
         ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-          (ricciCometricFourTraceCastG0 (I := I) g gU)
+          (ricciCometricFourTraceCoefficient (I := I) g gU)
           (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT -
             ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gU) := by
     rw [hformT, hformU, operatorFieldComposition_sub_left, ccOperatorFieldComp_sub_right]
@@ -8048,14 +8048,14 @@ private theorem ricciConnectionDifferenceQuadratic_pairing_firstOrder_bound
   rw [hdel]
   have h1 : covariantJetNormSq (I := I) (M := M) g 1
       (ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-        (ricciCometricFourTraceCastG0 (I := I) g gT -
-          ricciCometricFourTraceCastG0 (I := I) g gU)
+        (ricciCometricFourTraceCoefficient (I := I) g gT -
+          ricciCometricFourTraceCoefficient (I := I) g gU)
         (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT)) ≤ K1 R * (W * u) := by
     refine (happ _ _).trans ?_
     calc
       Ca * covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCastG0 (I := I) g gT -
-              ricciCometricFourTraceCastG0 (I := I) g gU) *
+            (ricciCometricFourTraceCoefficient (I := I) g gT -
+              ricciCometricFourTraceCoefficient (I := I) g gU) *
           covariantJetNormSq (I := I) (M := M) g 1
             (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT) ≤
           Ca * (22 * Cft ^ 2 * u) * (Bk R * W) :=
@@ -8065,13 +8065,13 @@ private theorem ricciConnectionDifferenceQuadratic_pairing_firstOrder_bound
       _ = K1 R * (W * u) := by simp only [K1]; ring
   have h2 : covariantJetNormSq (I := I) (M := M) g 1
       (ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-        (ricciCometricFourTraceCastG0 (I := I) g gU)
+        (ricciCometricFourTraceCoefficient (I := I) g gU)
         (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT -
           ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gU)) ≤ K2 R * (W * u) := by
     refine (happ _ _).trans ?_
     calc
       Ca * covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCastG0 (I := I) g gU) *
+            (ricciCometricFourTraceCoefficient (I := I) g gU) *
           covariantJetNormSq (I := I) (M := M) g 1
             (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT -
               ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gU) ≤
@@ -8088,12 +8088,12 @@ private theorem ricciConnectionDifferenceQuadratic_pairing_firstOrder_bound
   calc
     2 * (covariantJetNormSq (I := I) (M := M) g 1
           (ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-            (ricciCometricFourTraceCastG0 (I := I) g gT -
-              ricciCometricFourTraceCastG0 (I := I) g gU)
+            (ricciCometricFourTraceCoefficient (I := I) g gT -
+              ricciCometricFourTraceCoefficient (I := I) g gU)
             (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT)) +
         covariantJetNormSq (I := I) (M := M) g 1
           (ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-            (ricciCometricFourTraceCastG0 (I := I) g gU)
+            (ricciCometricFourTraceCoefficient (I := I) g gU)
             (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT -
               ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gU))) ≤
         2 * (K1 R * (W * u) + K2 R * (W * u)) := by linarith [h1, h2]

@@ -19,7 +19,7 @@ private local instance sigmaCompactTRO_UC {Q : OrientedThreeStage.{u}} {a s : �
 theorem normalizedVolumeBounded {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
     NormalizedVolumeBounded Hp :=
-  normalizedVolumeBounded_S13_of_eventBound Hp
+  normalizedVolumeBounded_of_eventBound Hp
     (fun n i => event_volume_le_compact (Hp.records n i))
 
 end DifferentialGeometry.RicciFlow.LongTime

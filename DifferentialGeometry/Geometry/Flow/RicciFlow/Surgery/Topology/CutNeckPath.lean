@@ -13,9 +13,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] (T : TubeSystem M)
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] (T : TubeSystem M)
 
-omit [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] in
+omit [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] in
 private theorem boundarySphere_subset_closedBands
     (b : T.Boundary) : range (T.boundarySphere b) ⊆
       ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} := by
@@ -27,14 +27,14 @@ omit [CompactSpace M] in
 theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M]
-        (T : TubeSystem M) (g : SmoothRiemannianMetric I3 M) (point : T.Index → M)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+        (T : TubeSystem M) (g : SmoothRiemannianMetric ThreeSpaceModel M) (point : T.Index → M)
         (neck : ∀ i, SpatialNeck g eps (point i)),
         (∀ i (q : TubeDomain), T.tube i q = (neck i).map (q.1,q.2.val)) →
         ∀ b : T.Boundary,
           let W := ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
-          (∃ (R : PartialDiffeomorph IC I3 Cylinder M ∞) (p : M)
-            (nk : SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮I2,I2⟯ Sphere 2),
+          (∃ (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) (p : M)
+            (nk : SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a| ≤ 4 ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
             (∀ q : Sphere 2, R (q,1) = nk.map (κ q,a)) ∧
@@ -46,8 +46,8 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
               range (fun q : Sphere 2 => nk.map (q,a)) ∪
                 ⋃ c : {c : T.Boundary // c ≠ b}, range (T.boundarySphere c.val) ∧
             ¬ Nonempty (SpatialNeck g eps (nk.map (nk.center,a)))) ∨
-          (∃ (c : T.Boundary), c ≠ b ∧ ∃ (ρ : Sphere 2 ≃ₘ⟮I2,I2⟯ Sphere 2)
-            (R : PartialDiffeomorph IC I3 Cylinder M ∞),
+          (∃ (c : T.Boundary), c ≠ b ∧ ∃ (ρ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2)
+            (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
             (∀ q : Sphere 2, R (q,1) = T.boundarySphere c (ρ q)) ∧
@@ -100,7 +100,7 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
     simpa only [hA0] using hinter
   rcases hmain eps heps M g I savedPoint savedNeck savedLevel W (isClosed_closure.isCompact)
       hlevels hsave hpairs A hA hlower (point b.1) (neck b.1)
-      (if b.2 then 3/2 else -(3/2)) (Diffeomorph.refl I2 (Sphere 2) ∞) ha hA1 hi' hout hreg hfront' with hstop | hreturn
+      (if b.2 then 3/2 else -(3/2)) (Diffeomorph.refl SphereModel (Sphere 2) ∞) ha hA1 hi' hout hreg hfront' with hstop | hreturn
   · obtain ⟨R,p,nk,a,κ,hR,ha,hR0,hR1,_,hRW,hRo,hRreg,hRf,hstop⟩ := hstop
     exact Or.inl ⟨R,p,nk,a,κ,hR,ha,fun q => (hR0 q).trans (hA0 q),hR1,
       by simpa only [hA0] using hRW,hRo,hRreg,by simpa only [hsrange] using hRf,hstop⟩
@@ -133,15 +133,15 @@ universe u
 theorem exists_cut_neck_standard_or_stopped_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M N : ClosedOrientedManifold.{u} 3) (T : SphericalTubeSystem M)
-        (C : SphericalCapping M N T) (g : SmoothRiemannianMetric I3 M.Carrier)
+        (C : SphericalCapping M N T) (g : SmoothRiemannianMetric ThreeSpaceModel M.Carrier)
         (point : T.Index → M.Carrier) (neck : ∀ i, SpatialNeck g eps (point i)),
         (∀ i (q : TubeDomain), T.tube i q = (neck i).map (q.1,q.2.val)) →
         ∀ b : T.Boundary,
           let W := ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
           (∀ q : Sphere 2, isPoincareStandard
             (N.component (ConnectedComponents.mk (C.coreInclusion (T.coreBoundarySphere b q)))).Carrier) ∨
-          (∃ (R : PartialDiffeomorph IC I3 Cylinder M.Carrier ∞) (p : M.Carrier)
-            (nk : SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮I2,I2⟯ Sphere 2),
+          (∃ (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M.Carrier ∞) (p : M.Carrier)
+            (nk : SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a| ≤ 4 ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
             (∀ q : Sphere 2, R (q,1) = nk.map (κ q,a)) ∧

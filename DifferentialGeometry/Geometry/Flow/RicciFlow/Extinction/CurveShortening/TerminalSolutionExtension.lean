@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SpeedBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SpeedContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TerminalLimit
-import DifferentialGeometry.Topology.Manifold.EndpointRegularity
+import DifferentialGeometry.Topology.Manifold.ContMDiffOnProductIcc
 import DifferentialGeometry.Topology.Manifold.LeftInverse
 import DifferentialGeometry.Topology.Manifold.SpatialJets
 

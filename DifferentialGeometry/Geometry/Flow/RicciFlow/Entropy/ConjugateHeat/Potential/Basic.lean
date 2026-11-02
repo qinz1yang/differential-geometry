@@ -95,7 +95,7 @@ theorem conjCoeff_rev
   exact (conjCoeff_joint (I := I) S hS).comp hmove
     (fun p hp => ⟨hp.2, Set.mem_univ p.1⟩)
 
-noncomputable def conjA1
+noncomputable def conjugateHeatPotentialOperator
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) (s : Real) :
     TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 1 →L[Real]
@@ -104,11 +104,11 @@ noncomputable def conjA1
     (conjCoeff (I := I) (M := M) S ((T : Real) - s))
 
 omit [BoundarylessManifold I M] in
-theorem conjA1_cont
+theorem continuousOn_conjugateHeatPotentialOperator
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) {A : Set Real}
     (hreg : ∀ s ∈ A, (T : Real) - s ∈ D.regular) :
-    ContinuousOn (fun s : Real => conjA1 (I := I) (M := M) S T s) A := by
+    ContinuousOn (fun s : Real => conjugateHeatPotentialOperator (I := I) (M := M) S T s) A := by
   let : SeminormedAddCommGroup
       (TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 1 →L[Real]
         TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0) :=
@@ -123,8 +123,8 @@ theorem conjA1_cont
       (tendsto_const_nhds.sub
         (tendsto_id : Tendsto (fun s : Real => s) (𝓝 s0) (𝓝 s0)))
   change Tendsto
-    (fun s : Real => conjA1 (I := I) (M := M) S T s)
-    (𝓝[A] s0) (𝓝 (conjA1 (I := I) (M := M) S T s0))
+    (fun s : Real => conjugateHeatPotentialOperator (I := I) (M := M) S T s)
+    (𝓝[A] s0) (𝓝 (conjugateHeatPotentialOperator (I := I) (M := M) S T s0))
   rw [Metric.tendsto_nhds]
   intro eta heta
   have heta2 : 0 < eta / 2 := half_pos heta
@@ -149,26 +149,26 @@ theorem conjA1_cont
       rw [neg_sub_neg, abs_sub_comm]
       exact (hs x).le)
   have hop :
-      ‖conjA1 (I := I) (M := M) S T s -
-          conjA1 (I := I) (M := M) S T s0‖ ≤ eta / 2 := by
-    simpa only [conjA1] using hpair
+      ‖conjugateHeatPotentialOperator (I := I) (M := M) S T s -
+          conjugateHeatPotentialOperator (I := I) (M := M) S T s0‖ ≤ eta / 2 := by
+    simpa only [conjugateHeatPotentialOperator] using hpair
   exact hop.trans_lt (half_lt_self heta)
 
 omit [BoundarylessManifold I M] in
-theorem conjA1_short
+theorem exists_conjugateHeatPotentialOperator_bound_on_small_interval
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) :
     ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧
       ∃ C1 : NNReal,
-        ContinuousOn (fun s : Real => conjA1 (I := I) (M := M) S T s)
+        ContinuousOn (fun s : Real => conjugateHeatPotentialOperator (I := I) (M := M) S T s)
           (Set.Icc 0 tau) ∧
         AEStronglyMeasurable
-          (fun s : Real => conjA1 (I := I) (M := M) S T s)
+          (fun s : Real => conjugateHeatPotentialOperator (I := I) (M := M) S T s)
           (timeMeasure tau) ∧
         (∀ s ∈ Set.Icc 0 tau,
-          ‖conjA1 (I := I) (M := M) S T s‖ ≤ (C1 : Real)) ∧
+          ‖conjugateHeatPotentialOperator (I := I) (M := M) S T s‖ ≤ (C1 : Real)) ∧
         ∀ᵐ s ∂timeMeasure tau,
-          ‖conjA1 (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
+          ‖conjugateHeatPotentialOperator (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
   let : SeminormedAddCommGroup
       (TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 1 →L[Real]
         TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0) :=
@@ -246,28 +246,28 @@ theorem conjA1_short
       _ ≤ max 0 C0 + 1 := add_le_add (le_max_right 0 C0) le_rfl
       _ = B := rfl
   have hcont :
-      ContinuousOn (fun s : Real => conjA1 (I := I) (M := M) S T s)
+      ContinuousOn (fun s : Real => conjugateHeatPotentialOperator (I := I) (M := M) S T s)
         (Set.Icc 0 tau) :=
-    conjA1_cont (I := I) (M := M) S hS T
+    continuousOn_conjugateHeatPotentialOperator (I := I) (M := M) S hS T
       (fun s hs => (hgood s hs).1)
   have hmeas :
       AEStronglyMeasurable
-        (fun s : Real => conjA1 (I := I) (M := M) S T s)
+        (fun s : Real => conjugateHeatPotentialOperator (I := I) (M := M) S T s)
         (timeMeasure tau) := by
     unfold timeMeasure
     exact hcont.aestronglyMeasurable measurableSet_Icc
   have hboundOn :
       ∀ s ∈ Set.Icc (0 : Real) tau,
-        ‖conjA1 (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
+        ‖conjugateHeatPotentialOperator (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
     intro s hs
-    rw [conjA1, scalarPotH0_norm]
+    rw [conjugateHeatPotentialOperator, scalarPotH0_norm]
     exact scalarPotOp_norm (I := I) (M := M)
       (S.family.metric (T : Real))
       (conjCoeff (I := I) (M := M) S ((T : Real) - s)) hB0
       (hcoefBound s hs)
   have hboundAE :
       ∀ᵐ s ∂timeMeasure tau,
-        ‖conjA1 (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
+        ‖conjugateHeatPotentialOperator (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
     unfold timeMeasure
     exact (ae_restrict_iff' measurableSet_Icc).2
       (Eventually.of_forall hboundOn)

@@ -90,11 +90,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem scalarLowerBarrier_strict_of_maximalPointSlabLimitSelection
     {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) {kappa : Real}
     (h : MaximalPointSlabLimitSelection.{u} hT S hS o kappa)
     {theta : Real} (htheta : 0 < theta)
@@ -106,9 +106,9 @@ theorem scalarLowerBarrier_strict_of_maximalPointSlabLimitSelection
     (hmax : ∀ i s, s ∈ Set.Icc 0 (t i) → ∀ y : M,
       S.scalar s y ≤ S.scalar (t i) (x i))
     {c : Real} (hc : 0 < c) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) (phi : Nat → Nat),
-      StrictMono phi ∧ IsAncientKappaSolution (I := I3) kappa L ∧
-      PointedFlowScalarAtBase (I := I3) L 1 ∧
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) (phi : Nat → Nat),
+      StrictMono phi ∧ IsAncientKappaSolution (I := ThreeSpaceModel) kappa L ∧
+      PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
       (∀ t' : Real, t' ∈ ancientTimeInterval.carrier → ∀ y : L.M,
         0 < L.S.scalar t' y) ∧
       (∀ t' : Real, t' ∈ ancientTimeInterval.carrier → -c ≤ t' → ∀ y : L.M,
@@ -117,7 +117,7 @@ theorem scalarLowerBarrier_strict_of_maximalPointSlabLimitSelection
   obtain ⟨L, phi, _, hphi, hanc, hconvT, _, _, _⟩ :=
     h theta htheta x t htpos htmem0 hpos htlower hscalar hmax
   obtain ⟨F0, hF0⟩ := hconvT 0 le_rfl
-  have hbase : PointedFlowScalarAtBase (I := I3) L 1 :=
+  have hbase : PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 :=
     pointedFlowScalarAtBase_of_metricConvergence_at_zero hT S hS x t htmem0 htpos hpos L phi F0 hF0
   refine ⟨L, phi, hphi, hanc, hbase, ?_, ?_, ?_⟩
   · intro t' ht' y

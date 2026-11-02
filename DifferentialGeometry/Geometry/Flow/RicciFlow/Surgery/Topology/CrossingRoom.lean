@@ -341,7 +341,7 @@ theorem scalar_le_four_mul_max_on_ball_of_gradient_bound (t : Icc (0 : ℝ) H.to
     (i : Fin H.eventCount) (hi : H.toHistory.activeStage t = i.castSucc)
     {Cgrad : ℝ≥0} {qcan r : ℝ}
     (hgrad : ∀ w, qcan < (H.toHistory.event i).incoming.flow.scalar t w →
-      ∀ v : TangentSpace I3 w,
+      ∀ v : TangentSpace ThreeSpaceModel w,
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.toHistory.event i).incoming.flow
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
@@ -381,7 +381,7 @@ theorem isParabolicallyRmControlledBall_of_forall_nonempty_backwardPointTrace_of
     (hslabs : H.EventSlabsDerivative Ctime qcan (H.toHistory.activeStage t))
     (hcurrent : (H.toHistory.event i).incoming.DerivativeBoundBefore Ctime qcan t)
     (hgrad : ∀ w, qcan < (H.toHistory.event i).incoming.flow.scalar t w →
-      ∀ v : TangentSpace I3 w,
+      ∀ v : TangentSpace ThreeSpaceModel w,
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.toHistory.event i).incoming.flow
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *

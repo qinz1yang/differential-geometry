@@ -1007,7 +1007,7 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
     rcases c' with q | c'
     · exact ⟨shrinkBicollar (bc q.1.1 q.1.2) lam (hbcs _ _) hlam0 hlam1, rfl,
         fun t s h1 h2 => hcutval q t s h1 h2⟩
-    · refine ⟨coreToBPD D ((pk c'.1).cc c'.2) (fun y hy => ?_) ((pk c'.1).cc c'.2 (1, 0)),
+    · refine ⟨coreToSurfacePartialDiffeomorph D ((pk c'.1).cc c'.2) (fun y hy => ?_) ((pk c'.1).cc c'.2 (1, 0)),
         (pk c'.1).cc_source c'.2, fun t s _ _ => rfl⟩
       have h := (pk c'.1).cc_f c'.2 y hy
       have h0 : D.level 0 ≤ D.level c'.1.1.castSucc :=

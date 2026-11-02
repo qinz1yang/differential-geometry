@@ -28,7 +28,7 @@ omit [CompactSpace M] in
 theorem lChartAction_initial_pair_le_of_lRegularizedAction_minimizer
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b c d : Real) (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d)
     (p q : M) (gamma : Real → M)
     (u0 : timeH1 E (b - a)) (u1 : timeH1 E (c - b))

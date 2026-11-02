@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalPackets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalChartFamily
 
 set_option autoImplicit false
 
@@ -40,7 +40,7 @@ end Carrier
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem boundary_collapse_packet_req
+theorem eventually_exists_boundaryCollar_with_cuspTolerance
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -101,7 +101,7 @@ theorem boundary_collapse_packet_req
               (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
             letI := inducedMetricSpace ĝ
             ∃ _ : CompleteSpace ((W n).pieceInterior ⊤),
-            ∃ F : LocalPacketsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+            ∃ F : LocalChartFamilyWithZeroModelsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
@@ -134,7 +134,7 @@ theorem boundary_collapse_packet_req
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollar.block i))))) := by
-  obtain ⟨δS, hδS, a₂, ha₂, hT3⟩ := boundary_collapse_packet hσs hσs1 K hK A hA
+  obtain ⟨δS, hδS, a₂, ha₂, hT3⟩ := eventually_exists_boundaryCollar_with_localChartFamily_of_volumeCollapsed hσs hσs1 K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hT3⟩ := hT3 γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
@@ -233,7 +233,7 @@ theorem cusp_adapted_req
                   ρ ((P.cusp.collar i).toFun q₀)| < 1 + γd) ∧
         ∀ L : ℝ, 0 ≤ L → ∀ᶠ n in atTop, 1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
           w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (βd ^ 3 / (2000 * (1 + L)) / 4) ^ 2 := by
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := boundary_collapse_packet_req hσs hσs1 K hK A hA
+  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := eventually_exists_boundaryCollar_with_cuspTolerance hσs hσs1 K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩

@@ -43,7 +43,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_fiberNormSq_ballUniform
+theorem exists_ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_metricPerturbationPath_fiberNormSq_uniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -56,13 +56,13 @@ theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_fiberNormSq
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         ∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-              ((ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
+              ((ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) ≤ Λ := by
   classical
   set δ₁ : ℝ := max δ₀ 0 with hδ₁_def
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
   obtain ⟨C, hC_nn, hpt⟩ :=
-    exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffField_window (I := I)
+    exists_ricciOrderZeroCommutatorCoefficientField_fiberNormSq_jet_le_gridWindow (I := I)
       (M := M) g₀ hδ₁_lt
   obtain ⟨Csob, hCsob_nn, hcap1⟩ :=
     exists_sobolev_pointwise_bound_first_order (I := I) (M := M) g₀ a ha_super
@@ -119,7 +119,7 @@ theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_fiberNormSq
     hb1
   exact le_trans h0 (mul_le_mul_of_nonneg_left hwin (hC_nn 0))
 
-theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_l2JetWindow
+theorem exists_ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_metricPerturbationPath_l2JetWindow
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -132,7 +132,7 @@ theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_l2JetWindow
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         ∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
           ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
+            (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))‖ ^ 2 ≤
             K i * (1 + ∑ j ∈ Finset.range (i + 2),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) := by
@@ -140,7 +140,7 @@ theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_l2JetWindow
   set δ₁ : ℝ := max δ₀ 0 with hδ₁_def
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
   obtain ⟨C, hC_nn, hpt⟩ :=
-    exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffField_window (I := I)
+    exists_ricciOrderZeroCommutatorCoefficientField_fiberNormSq_jet_le_gridWindow (I := I)
       (M := M) g₀ hδ₁_lt
   obtain ⟨Kflat, hKflat_nn, hKflat⟩ :=
     boundedFactorGridWindow_integral_ballUniform_flat_allOrders (I := I) (M := M) g₀ a
@@ -177,7 +177,7 @@ theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_l2JetWindow
     have hptx : ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
             ((iteratedCovGrad (I := I) g₀ 2 2 i
-              (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
+              (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))).toSection x) ≤
           C i * Combinatorics.boundedFactorGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
@@ -206,7 +206,7 @@ theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_l2JetWindow
     have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀
       2 (2 + i)
       (iteratedCovGrad (I := I) g₀ 2 2 i
-        (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
+        (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)))
       (fun x => C i * Combinatorics.boundedFactorGridWindow
         (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
@@ -218,7 +218,7 @@ theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_l2JetWindow
     ring
   · have hM' : IsEmpty M := not_nonempty_iff.mp hM
     have hz : ‖iteratedCovGrad (I := I) g₀ 2 2 i
-        (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
+        (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))‖ = 0 :=
       smoothCcTensor_norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
     rw [hz]
@@ -520,7 +520,7 @@ private lemma sharpGradKoszulMvWeight_gridWindow (g₀ : SmoothRiemannianMetric 
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x)) K (l + 3) := by
   classical
-  obtain ⟨C4, hC4_nn, hC4⟩ := palatiniPureDT_tgrid (I := I) (M := M) g₀ 4 hδ₀
+  obtain ⟨C4, hC4_nn, hC4⟩ := cometricDoubleTrace_iteratedCovGrad_gridWindow (I := I) (M := M) g₀ 4 hδ₀
   obtain ⟨CZ, hCZ_nn, hCZ⟩ := sharpGradKoszulRaw_gridWindow (I := I) (M := M) g₀
   refine ⟨fun l => diagonalGridGrowthFactor (E := E) l *
       ∑ u ∈ Finset.range (l + 1), C4 u *

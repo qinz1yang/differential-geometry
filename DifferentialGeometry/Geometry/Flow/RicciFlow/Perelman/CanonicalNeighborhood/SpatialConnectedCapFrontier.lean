@@ -13,12 +13,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps epsc t : ℝ} {y : M} {U : Set M}
 
 theorem exists_connected_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset
-    {g : SmoothRiemannianMetric I3 M} {ι : Type*} (alive : Finset ι) (point : ι → M)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hdisjoint : (alive : Set ι).Pairwise (fun i j =>

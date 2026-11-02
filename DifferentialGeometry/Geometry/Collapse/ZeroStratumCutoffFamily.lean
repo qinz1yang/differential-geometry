@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroPacketsOriginalBuffer
+import DifferentialGeometry.Geometry.Collapse.SelectedZeroStratumCover
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import Mathlib.Order.CompletePartialOrder
 import Mathlib.Topology.Separation.CompletelyRegular
@@ -121,7 +121,7 @@ theorem selected_zero_cutoffs {M : Type u} [MetricSpace M] [ChartedSpace H M]
   refine ⟨L, hL0, key, ?_⟩
   exact hdisj.mono_on fun i hi => (key i hi).2.2.2.2.1
 
-theorem exists_selected_zero_packets_of_aligned_metric (hE : Module.finrank ℝ E = 3)
+theorem exists_zero_splitting_cover_of_aligned_metric (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
@@ -180,7 +180,7 @@ theorem exists_selected_zero_packets_of_aligned_metric (hE : Module.finrank ℝ 
             ¬ Bornology.IsBounded (connectedComponentIn Kᶜ b) →
             connectedComponentIn Kᶜ a = connectedComponentIn Kᶜ b) := by
   obtain ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', h⟩ :=
-    exists_selected_zero_packets_of_original_buffer.{u, v} (E := E) (H := H) (I := I) hE hβ hβone
+    exists_selected_zero_stratum_cover.{u, v} (E := E) (H := H) (I := I) hE hβ hβone
       hβζ hζone
   refine ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', ?_⟩
   intro M _ _ _ _ _ _ _ g m hm
@@ -201,7 +201,7 @@ theorem exists_selected_zero_packets_of_aligned_metric (hE : Module.finrank ℝ 
     rw [inducedMetricSpace_ball g]; exact hy), (hdata i hi).2⟩
   exact ⟨h1, h2, h3, h5⟩
 
-theorem exists_selected_zero_packets_with_cutoffs (hE : Module.finrank ℝ E = 3)
+theorem exists_zero_splitting_cover_with_cutoffs (hE : Module.finrank ℝ E = 3)
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ (M : Type u) [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -282,7 +282,7 @@ theorem exists_selected_zero_packets_with_cutoffs (hE : Module.finrank ℝ E = 3
               ball i (r i / 10) ⊆ {x | η i x < 1 / 5}) ∧
             J.PairwiseDisjoint fun i => tsupport fun x => annularCutoff cutoffProfile (η i x)) := by
   obtain ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', h⟩ :=
-    exists_selected_zero_packets_of_aligned_metric.{u, v} (E := E) (H := H) (I := I) hE hβ hβone
+    exists_zero_splitting_cover_of_aligned_metric.{u, v} (E := E) (H := H) (I := I) hE hβ hβone
       hβζ hζone
   refine ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', ?_⟩
   intro M m _ _ _ _ g hmetric r ρ hρ hρpos T U hT hTΛ hTU hlower hupper hsec N C mN _ mC _ n₀ o

@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hsub86N {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_backwardPointTrace_isTracedRegion_of_lower_sectional_bound_and_noncollapsed_ball {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
@@ -70,7 +70,7 @@ theorem hsub86N {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hA0 : 0 < A := by linarith
   obtain ⟨A', Cb, Q, κ₀, K, Λs, τs, τ₁, τ₂, C₁, T, hA'def, hAA', hA'1, hCbdef, hCb, hCbC, hQdef, hQ,
     hκdef, hκ, hKdef, hK, hΛs1, hΛsK, hτs, hexp, hτ₁def, hτ₁, hτ₂def, hτ₂, hτ₂le, hC₁1, hC₁A, hC₁Λ,
-    hTT₀, hTB, hTL, hT⟩ := hsub86N_consts (B := B) hA1 hrbar hCpos Hp.C2_ge_one Ctime.coe_nonneg hT₀
+    hTT₀, hTB, hTL, hT⟩ := exists_tracedRegion_constants (B := B) hA1 hrbar hCpos Hp.C2_ge_one Ctime.coe_nonneg hT₀
   refine ⟨1 / 2, C₁, C * Q, τ₁, τ₂, τ₁ + τ₂, T, κ₀, by norm_num, le_rfl, hC₁1, mul_pos hCpos hQ, hτ₁, hτ₂,
     le_rfl, hT, hκ, ?_⟩
   intro s hsT u hTu hus ⟨hu0, hunev⟩ x0 r0 hr0 hrad hnom hsec hvol
@@ -89,7 +89,7 @@ theorem hsub86N {P : OrientedThreeStage.{u}} {g : P.Metric}
         ≤ Hp.parameters.recenterConstant * (1 / (2 * Hp.parameters.recenterConstant)) :=
           mul_le_mul_of_nonneg_left (hB t hBt).le hκrc.le
       _ = 1 / 2 := by field_simp
-  exact hsub86N_window Hp hP2 hscale hCrm hA0 hAA' hA'1 hCb hCbC hτ₁def hQdef hQ hκdef hκ hKdef hK
+  exact exists_backwardPointTrace_isTracedRegion_of_scalarBound Hp hP2 hscale hCrm hA0 hAA' hA'1 hCb hCbC hτ₁def hQdef hQ hκdef hκ hKdef hK
     hΛs1 hΛsK hτs hexp hτ₂def hτ₂ hτ₂le hC₁A hC₁Λ s u hu0 hus
     ((regular_iff_slice hu0 hus).mpr hunev) x0 hr0 hrad hr0A hLu hrcI
     (hAtop s u hus x0 hr0 hrad (ε := 1 / 2) (by norm_num) hvol) (hδT u (hTT₀.trans hTu)) hnom

@@ -45,7 +45,7 @@ variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T'' S'' : ℤ → Se
 theorem IsCanonicalSurface.seam_generators_of_nullTraceCount_eq_zero
     (h : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ)
     (hzero : nullTraceCount ((X (i - 1)).space ∪ (X i).space) (T'' (2 * i)) = 0) :
     ∀ G ∈ traceCircles ((X (i - 1)).space ∪ (X i).space) (T'' (2 * i)),
       ∀ hsub : G ⊆ S'' (2 * i), ∀ x : G,
@@ -57,7 +57,7 @@ theorem IsCanonicalSurface.seam_generators_of_nullTraceCount_eq_zero
 theorem IsCanonicalSurface.lower_seam_not_boundsDiskIn
     (h : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ)
     (hzero : nullTraceCount ((X (i - 1)).space ∪ (X i).space) (T'' (2 * i)) = 0)
     {G : Set E3} (hG : G ∈ traceCircles (X i).space (T'' (2 * i))) :
     ¬ boundsDiskIn G (T'' (2 * i + 1)) := by
@@ -71,7 +71,7 @@ theorem IsCanonicalSurface.lower_seam_not_boundsDiskIn
 theorem IsCanonicalSurface.upper_seam_not_boundsDiskIn
     (h : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ)
     (hzero : nullTraceCount ((X i).space ∪ (X (i + 1)).space) (T'' (2 * (i + 1))) = 0)
     {G : Set E3} (hG : G ∈ traceCircles (X i).space (T'' (2 * (i + 1)))) :
     ¬ boundsDiskIn G (T'' (2 * i + 1)) := by

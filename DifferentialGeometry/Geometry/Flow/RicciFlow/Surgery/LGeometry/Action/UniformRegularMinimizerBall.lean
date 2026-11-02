@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalPolicy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedTimeACSplice
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalStageActionSplice
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
@@ -66,7 +66,7 @@ open scoped Manifold ContDiff ENNReal Topology BigOperators NNReal
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner)
 open private exists_closed_stage_action_splice_preserving_prefix from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedTimeACSplice
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalStageActionSplice
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 

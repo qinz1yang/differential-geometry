@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Hyperbolic.DeckRepresentationPortHGI
+import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverDeckRepresentation
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.FixedPoint
 import DifferentialGeometry.Geometry.Metric.Isometry.Covering
 import DifferentialGeometry.Geometry.Metric.Covering.DeckGroup

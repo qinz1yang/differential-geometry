@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusPackets
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusChartFamily
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
 
 set_option autoImplicit false
@@ -16,14 +16,14 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 def ClosedStaticThresholds.withTorusCap {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
     ClosedStaticThresholds D :=
   { U with
-    lc18 := min U.lc18 threeSplittingExclusionThreshold.{0, 0}
+    threeSplittingExclusionBound := min U.threeSplittingExclusionBound threeSplittingExclusionThreshold.{0, 0}
     threeSplittingExclusionBound_pos := lt_min U.threeSplittingExclusionBound_pos threeSplittingExclusionThreshold_pos }
 
 theorem ClosedStaticThresholds.withTorusCap_below {D : ClosedEarlyData}
@@ -34,7 +34,7 @@ theorem ClosedStaticThresholds.withTorusCap_below {D : ClosedEarlyData}
   ΔLow_ge := fun _ _ _ _ => le_rfl
   errorsUp_le := fun _ _ _ => le_rfl
   sectionUp_le := fun _ _ _ _ => le_rfl
-  lfr29W_le := fun _ _ _ _ _ => le_rfl
+  coarseBorderScale_le := fun _ _ _ _ _ => le_rfl
   endpointUp_le := fun _ _ _ _ _ _ => le_rfl
   σcolUp_le := fun _ _ _ _ _ _ _ => le_rfl
   scaleUp_le := fun _ _ _ _ => le_rfl
@@ -45,14 +45,14 @@ theorem ClosedStaticThresholds.withTorusCap_below {D : ClosedEarlyData}
   LmaxLow_ge := fun _ _ _ _ _ _ => le_rfl
   tailLow_ge := fun _ _ _ _ _ _ _ => le_rfl
 
-theorem ClosedStaticThresholds.withTorusCap_lc18 {D : ClosedEarlyData}
+theorem ClosedStaticThresholds.withTorusCap_threeSplittingExclusionBound_le {D : ClosedEarlyData}
     (U : ClosedStaticThresholds D) :
-    U.withTorusCap.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} :=
+    U.withTorusCap.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0} :=
   min_le_right _ _
 
 theorem ClosedStaticRegister.torus_numbers {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (R : ClosedStaticRegister D T) (hT : ClosedStrategyBelow T (closedStrategyCompleteC D))
-    (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}) :
+    (hlc : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0}) :
     0 < R.β 2 ∧ R.β 2 ≤ 1 / 10 ^ 7 ∧ R.β 3 ≤ 3 / 20 ∧ 0 < R.later.circle.γ ∧
       R.later.split.b ≤ 1 / 6 ∧ R.later.err.s ≤ 1 / 7 ∧
       R.later.split.b + R.later.err.s ≤ 1 / 100 := by
@@ -108,14 +108,14 @@ section Packet
 
 variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticRegister D T)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC D))
-  (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0})
+  (hlc : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0})
 
 abbrev torRegTorus : Type := Tor (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)
 
-def torRegPackets (Kf : ℕ) (δ εr Λz : ℝ) :
+def torusRegularChartFamily (Kf : ℕ) (δ εr Λz : ℝ) :
     LocalChartFamilyWithZeroCurvatureAndEdgeSections (torRegTorus R)
       (torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
-      (torMS_hmetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
+      (torusMetricSpace_riemannianEDist_eq_dist (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
       (fun _ => (1 : ℝ)) (fun _ => one_pos) R.later.scale.Λ R.β R.later.excl.Δ
       R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
@@ -131,18 +131,18 @@ def torRegPackets (Kf : ℕ) (δ εr Λz : ℝ) :
     (R.torus_numbers hT hlc).2.2.2.1 (R.torus_numbers hT hlc).2.2.2.2.1
     (R.torus_numbers hT hlc).2.2.2.2.2.1 (R.torus_numbers hT hlc).2.2.2.2.2.2
 
-def torRegPacketsZ (Kf : ℕ) (δ εr Λz : ℝ)
+def torusRegularChartFamilyWithZeroSublevelTypes (Kf : ℕ) (δ εr Λz : ℝ)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorus R) 3) :
-    ChartPacketsWithZeroSublevelTypes (torRegTorus R)
+    LocalChartFamilyWithZeroSublevelTypes (torRegTorus R)
       (torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
-      (torMS_hmetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
+      (torusMetricSpace_riemannianEDist_eq_dist (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
       (fun _ => (1 : ℝ)) (fun _ => one_pos) R.later.scale.Λ R.β R.later.excl.Δ
       R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
       R.later.circle.βc R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr
       R.later.err.co.e₀ R.later.split.T₀ R.later.split.V R.later.err.co.ve R.later.err.co.ζ
       Λz oM where
-  toLocalChartFamilyWithZeroCurvatureAndEdgeSections := torRegPackets R hT hlc Kf δ εr Λz
+  toLocalChartFamilyWithZeroCurvatureAndEdgeSections := torusRegularChartFamily R hT hlc Kf δ εr Λz
   weak_edge_density := fun p hp => absurd hp
     (torNotMemStratum (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos) one_pos
       (R.torus_numbers hT hlc).1 (R.torus_numbers hT hlc).2.1
@@ -153,8 +153,8 @@ def torRegPacketsZ (Kf : ℕ) (δ εr Λz : ℝ)
 
 theorem torusRegularChartFamilyWithZeroSublevelTypes_to_local_chart_family {Kf : ℕ} {δ εr Λz : ℝ}
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorus R) 3) :
-    (torRegPacketsZ R hT hlc Kf δ εr Λz oM).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections =
-      torRegPackets R hT hlc Kf δ εr Λz :=
+    (torusRegularChartFamilyWithZeroSublevelTypes R hT hlc Kf δ εr Λz oM).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections =
+      torusRegularChartFamily R hT hlc Kf δ εr Λz :=
   rfl
 
 def torRegOrigin : torRegTorus R :=
@@ -162,15 +162,15 @@ def torRegOrigin : torRegTorus R :=
 
 variable {Kf : ℕ} {δ εr Λz : ℝ}
 
-theorem torRegPackets_origin_mem :
-    torRegOrigin R ∈ (torRegPackets R hT hlc Kf δ εr Λz).circle.centres := by
+theorem torusRegularChartFamily_origin_mem_circle :
+    torRegOrigin R ∈ (torusRegularChartFamily R hT hlc Kf δ εr Λz).circle.centres := by
   have hN : (0 : ℤ) < (torRegSide R.later.excl.β₂ : ℤ) :=
     Int.natCast_pos.mpr (torRegSide_pos R.later.β₂_pos)
   exact ⟨(0, 0), ⟨⟨le_rfl, hN⟩, ⟨le_rfl, hN⟩⟩, by simp [torRegOrigin]⟩
 
-theorem torRegPackets_origin_coord :
-    cgpCircleCoord (torRegPackets R hT hlc Kf δ εr Λz).toLocalChartFamily
-      (torRegOrigin R) (torRegPackets_origin_mem R hT hlc) (torRegOrigin R) = 0 := by
+theorem torusRegularChartFamily_origin_coord :
+    cgpCircleCoord (torusRegularChartFamily R hT hlc Kf δ εr Λz).toLocalChartFamily
+      (torRegOrigin R) (torusRegularChartFamily_origin_mem_circle R hT hlc) (torRegOrigin R) = 0 := by
   change torEta _ 1 _ _ = 0
   exact torEta_center _ _ _
 

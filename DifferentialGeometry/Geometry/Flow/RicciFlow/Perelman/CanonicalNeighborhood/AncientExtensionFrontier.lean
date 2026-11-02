@@ -37,7 +37,7 @@ theorem iUnion_windowInterval_carrier_eq_ancientTimeInterval :
 def HalfLineExtensionEstimate {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J)
-    (g : ℝ → SmoothRiemannianMetric I3 L.space.M) : Prop :=
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M) : Prop :=
   g 0 = L.space.metric ∧
     (∀ s ∈ J.carrier, g s = B.solution.base.metric s) ∧
     ∃ diagonal : ℕ → ℕ, ∃ _ : StrictMono diagonal,
@@ -51,7 +51,7 @@ def HalfLineExtensionEstimate {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 theorem isHalfLineExtension_of_estimate {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} {B : BackwardExtension L J}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (h : HalfLineExtensionEstimate B g) : IsHalfLineExtension B g := by
   obtain ⟨hg0, hagree, diagonal, hdiag, hcomp⟩ := h
   exact isHalfLineExtension_of_eventually_metricComparisonOn B hdiag hg0 hagree hcomp
@@ -59,7 +59,7 @@ theorem isHalfLineExtension_of_estimate {eps kappa sigma : ℝ} {Phi : ℝ → �
 theorem estimate_of_isHalfLineExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} {B : BackwardExtension L J}
-    {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (h : IsHalfLineExtension B g) : HalfLineExtensionEstimate B g := by
   obtain ⟨hg0, hagree, diagonal, hdiag, hconv⟩ := h
   refine ⟨hg0, hagree, diagonal, hdiag, fun K hK a b hab hb order eps' heps' => ?_⟩
@@ -71,10 +71,10 @@ theorem estimate_of_isHalfLineExtension {eps kappa sigma : ℝ} {Phi : ℝ → �
 def HalfLineAncientLimitFrontierEstimate {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
-  ∃ g : ℝ → SmoothRiemannianMetric I3 L.space.M, HalfLineExtensionEstimate B g ∧
+  ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M, HalfLineExtensionEstimate B g ∧
     ∃ hsol : IsSolutionOn ({ base := { metric := g } } :
-        SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval),
-      IsAncientKappaSolution (I := I3) kappa (flowOfMetric ancientTimeInterval L.space g hsol)
+        SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval),
+      IsAncientKappaSolution (I := ThreeSpaceModel) kappa (flowOfMetric ancientTimeInterval L.space g hsol)
 
 theorem halfLineAncientLimitFrontier_iff_estimate {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
@@ -141,16 +141,16 @@ def TerminalLimitSourceData (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       BoundedAtDistance X → TerminalDerivativeBounds X →
-        SeqMetricComplete (I := I3) (X.toFlowSequence.atTime 0) ∧
-          Nonempty (BaseInjBound (I := I3) (X.toFlowSequence.atTime 0))
+        SeqMetricComplete (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0) ∧
+          Nonempty (BaseInjBound (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0))
 
 def TerminalLimitSourceCompactness (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       BoundedAtDistance X → TerminalDerivativeBounds X →
-        SeqMetricComplete (I := I3) (X.toFlowSequence.atTime 0) →
-          Nonempty (BaseInjBound (I := I3) (X.toFlowSequence.atTime 0)) →
-            ∃ P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0),
+        SeqMetricComplete (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0) →
+          Nonempty (BaseInjBound (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0)) →
+            ∃ P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0),
               (∀ k, P.convergence.metrics.domain k =
                 CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
               ConnectedSpace P.limit.M ∧ MetricSourceCapture P.maps ∧
@@ -160,7 +160,7 @@ def TerminalLimitSourceCompactness (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Pro
                 (P.maps.partialDiffeomorph (i + 1)).source) ∧
               (∃ o : TangentOrientationSection P.limit.M,
                 ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-                  ∃ hf : Function.Bijective (mfderiv I3 I3 (P.maps.partialDiffeomorph i) y),
+                  ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
                     PreservesTangentOrientationAt o (X.orientation (P.subseq i))
                       (P.maps.partialDiffeomorph i) y hf) ∧
               (∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed P.limit kappa' (Set.Ioc 0 1))
@@ -192,8 +192,8 @@ def GoodPointBufferedCanonicalFrontier (kappa alpha theta : ℝ) : Prop :=
     GoodPointNeckArmFrontier.{u} kappa alpha theta (max C C + 1) epsStar Lmin Lmax ∧
     ∀ H : ℝ, 0 < H →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (o : TangentOrientationSection M) (x : M) (t : ℝ),
         OrientedWitness S o epsStar kappa x t →
           ∃ W : CanonicalWitness S epsStar C C x t,
@@ -217,8 +217,8 @@ theorem good_point_buffered_canonical_of_frontier {kappa alpha theta : ℝ}
     ∃ Lmin Lmax : ℝ, 0 < Lmin ∧ Lmin < Lmax ∧ ∀ H : ℝ, 0 < H →
       ∃ epsStar C : ℝ, 0 < epsStar ∧ 1 ≤ C ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
           (o : TangentOrientationSection M) (x : M) (t : ℝ),
           OrientedWitness S o epsStar kappa x t →
           Nonempty (BufferedCanonical S alpha C H x t) ∧

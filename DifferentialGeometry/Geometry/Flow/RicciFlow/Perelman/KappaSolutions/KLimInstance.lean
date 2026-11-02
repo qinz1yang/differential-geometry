@@ -25,7 +25,7 @@ universe u uE uH
 private local instance flatThreeSpaceMeasurable : MeasurableSpace ThreeSpace := borel ThreeSpace
 private local instance flatThreeSpaceBorel : BorelSpace ThreeSpace := ⟨rfl⟩
 
-abbrev euclideanFlatFlow : PointedFlowData.{0, 0, 0} (I := I3) ancientTimeInterval where
+abbrev euclideanFlatFlow : PointedFlowData.{0, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval where
   M := ThreeSpace
   basepoint := 0
   S := SolutionOn.const (euclideanMetric (E := ThreeSpace)) ancientTimeInterval
@@ -35,7 +35,7 @@ abbrev euclideanFlatFlow : PointedFlowData.{0, 0, 0} (I := I3) ancientTimeInterv
 
 theorem euclideanFlatFlow_rm04 (t : ℝ) (x : ThreeSpace) :
     euclideanFlatFlow.S.base.rm04 t x =
-      metricRm04At (I := I3) (euclideanMetric (E := ThreeSpace)) x := by
+      metricRm04At (I := ThreeSpaceModel) (euclideanMetric (E := ThreeSpace)) x := by
   simp only [SolutionFamily.rm04, SolutionOn.const_metric, metricRm04_apply]
 
 theorem euclideanFlatFlow_metric (t : ℝ) :
@@ -43,38 +43,38 @@ theorem euclideanFlatFlow_metric (t : ℝ) :
   SolutionOn.const_metric (euclideanMetric (E := ThreeSpace)) ancientTimeInterval t
 
 theorem euclideanFlatFlow_rmNormSq (t : ℝ) (x : ThreeSpace) :
-    euclideanFlatFlow.rmNormSq (I := I3) t x = 0 := by
-  have h : euclideanFlatFlow.rmNormSq (I := I3) t x =
-      Tensor0SBundle.normSq0S (I := I3) (euclideanMetric (E := ThreeSpace)) x 4
-        (0 : Tensor0SSpace 4 I3 x) := by
+    euclideanFlatFlow.rmNormSq (I := ThreeSpaceModel) t x = 0 := by
+  have h : euclideanFlatFlow.rmNormSq (I := ThreeSpaceModel) t x =
+      Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (euclideanMetric (E := ThreeSpace)) x 4
+        (0 : Tensor0SSpace 4 ThreeSpaceModel x) := by
     rw [PointedFlowData.rmNormSq, SolutionOn.family_metric, euclideanFlatFlow_metric,
       euclideanFlatFlow_rm04,
       DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero]
   rw [h]
   simp only [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S]
-  exact (MetricFiberData.inner_self_eq_zero_iff _ (0 : Tensor0SSpace 4 I3 x)).2 rfl
+  exact (MetricFiberData.inner_self_eq_zero_iff _ (0 : Tensor0SSpace 4 ThreeSpaceModel x)).2 rfl
 
 theorem euclideanFlatFlow_not_notFlat :
-    ¬ PointedFlowNotFlat (I := I3) euclideanFlatFlow := by
+    ¬ PointedFlowNotFlat (I := ThreeSpaceModel) euclideanFlatFlow := by
   rintro ⟨t, _ht, x, hx⟩
   exact hx (euclideanFlatFlow_rmNormSq t x)
 
 theorem euclideanFlatFlow_nonnegativeCurvatureOperator (t : ℝ) :
-    PointedFlowNonnegativeCurvatureOperator (I := I3) euclideanFlatFlow t := by
+    PointedFlowNonnegativeCurvatureOperator (I := ThreeSpaceModel) euclideanFlatFlow t := by
   intro x n c v w
   rw [euclideanFlatFlow_rm04,
     DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero]
   simp only [Tensor0SSpace.zero_apply, mul_zero, Finset.sum_const_zero, le_refl]
 
 theorem riemannianEDistOf_euclideanMetric (x y : ThreeSpace) :
-    riemannianEDistOf (I := I3) (euclideanMetric (E := ThreeSpace)) x y = edist x y := by
+    riemannianEDistOf (I := ThreeSpaceModel) (euclideanMetric (E := ThreeSpace)) x y = edist x y := by
   have hmetric : euclideanMetric (E := ThreeSpace) =
       DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace := rfl
   rw [hmetric]
   exact DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric x y
 
 theorem riemannianBallOf_euclideanMetric (c : ThreeSpace) {r : ℝ} (hr : 0 < r) :
-    riemannianBallOf (I := I3) (euclideanMetric (E := ThreeSpace)) c r = Metric.ball c r := by
+    riemannianBallOf (I := ThreeSpaceModel) (euclideanMetric (E := ThreeSpace)) c r = Metric.ball c r := by
   ext x
   simp only [riemannianBallOf, Set.mem_ofPred_eq, Metric.mem_ball]
   rw [riemannianEDistOf_euclideanMetric, edist_dist]
@@ -101,8 +101,8 @@ theorem flatUnitBallVolume_three :
   ring_nf
 
 theorem euclideanMetric_ball_volume (c : ThreeSpace) {r : ℝ} (hr : 0 < r) :
-    riemannianVolumeMeasure (I := I3) (M := ThreeSpace) (euclideanMetric (E := ThreeSpace))
-        (riemannianBallOf (I := I3) (euclideanMetric (E := ThreeSpace)) c r)
+    riemannianVolumeMeasure (I := ThreeSpaceModel) (M := ThreeSpace) (euclideanMetric (E := ThreeSpace))
+        (riemannianBallOf (I := ThreeSpaceModel) (euclideanMetric (E := ThreeSpace)) c r)
       = euclideanUnitBallVolume 3 * ENNReal.ofReal (r ^ 3) := by
   rw [riemannianBallOf_euclideanMetric c hr, riemannianVolumeMeasure_euclideanMetric]
   have hball := MeasureTheory.Measure.addHaar_ball_of_pos (E := ThreeSpace)
@@ -113,7 +113,7 @@ theorem euclideanMetric_ball_volume (c : ThreeSpace) {r : ℝ} (hr : 0 < r) :
 
 theorem euclideanFlatFlow_noncollapsed {kappa : ℝ} (hkappa : 0 < kappa)
     (hvol : ENNReal.ofReal kappa ≤ euclideanUnitBallVolume 3) :
-    PointedFlowNoncollapsedAllScales (I := I3) euclideanFlatFlow kappa := by
+    PointedFlowNoncollapsedAllScales (I := ThreeSpaceModel) euclideanFlatFlow kappa := by
   intro time B _hcontrolled
   refine ⟨hkappa, ?_⟩
   have hvolume : B.volume = euclideanUnitBallVolume 3 *
@@ -127,31 +127,31 @@ theorem euclideanFlatFlow_noncollapsed {kappa : ℝ} (hkappa : 0 < kappa)
   exact mul_le_mul' hvol le_rfl
 
 theorem euclideanFlatFlow_traceHarnack (t : ℝ) (ht : t ∈ ancientTimeInterval.carrier)
-    (x : ThreeSpace) (V : TangentSpace I3 x) :
+    (x : ThreeSpace) (V : TangentSpace ThreeSpaceModel x) :
     0 ≤ derivWithin (fun s : ℝ => euclideanFlatFlow.S.scalar s x)
           ancientTimeInterval.carrier t +
       2 * (euclideanFlatFlow.S.base.metric t).inner x
-        (gradientAt (I := I3) (flowG (I := I3) euclideanFlatFlow.S) t
+        (gradientAt (I := ThreeSpaceModel) (flowG (I := ThreeSpaceModel) euclideanFlatFlow.S) t
           (euclideanFlatFlow.S.scalar t) x) V +
-      2 * metricRicci (I := I3) (M := ThreeSpace)
+      2 * metricRicci (I := ThreeSpaceModel) (M := ThreeSpace)
         (euclideanFlatFlow.S.base.metric t) x (vec2 V V) := by
   have hcomplete : ∀ s ∈ ancientTimeInterval.carrier,
-      RiemannianMetricComplete (I := I3) (euclideanFlatFlow.S.base.metric s) :=
+      RiemannianMetricComplete (I := ThreeSpaceModel) (euclideanFlatFlow.S.base.metric s) :=
     fun _ _ => euclideanMetric_complete (E := ThreeSpace)
   have hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ ancientTimeInterval.carrier →
       ∃ C : ℝ, ∀ s ∈ Set.Icc a b, ∀ y : ThreeSpace,
-        Tensor0SBundle.normSq0S (I := I3) (euclideanFlatFlow.S.base.metric s) y 4
+        Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (euclideanFlatFlow.S.base.metric s) y 4
           (euclideanFlatFlow.S.base.rm04 s y) ≤ C :=
     fun _ _ _ => ⟨0, fun s _ y => by
       rw [euclideanFlatFlow_rm04,
         DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero]
       simp only [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S]
       exact le_of_eq ((MetricFiberData.inner_self_eq_zero_iff _
-        (0 : Tensor0SSpace 4 I3 y)).2 rfl)⟩
+        (0 : Tensor0SSpace 4 ThreeSpaceModel y)).2 rfl)⟩
   have hR : ∀ s ∈ ancientTimeInterval.carrier, ∀ y : ThreeSpace,
-      metricAlgebraicCurvatureTensorAt (I := I3) (M := ThreeSpace)
+      metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := ThreeSpace)
         (euclideanFlatFlow.S.base.metric s) y ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := I3) (M := ThreeSpace) := by
+        algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) (M := ThreeSpace) := by
     intro s _ y
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
@@ -176,13 +176,13 @@ theorem euclideanFlatFlow_traceHarnack (t : ℝ) (ht : t ∈ ancientTimeInterval
     simpa only [ancientTimeInterval_regular, Set.mem_Iio] using hs.trans_lt htneg
 
 theorem not_kLim_euclideanFlatFlow (kappa : ℝ) :
-    ¬ KLim (I := I3) kappa euclideanFlatFlow :=
+    ¬ KLim (I := ThreeSpaceModel) kappa euclideanFlatFlow :=
   fun hK => euclideanFlatFlow_not_notFlat hK.notFlat
 
 theorem euclideanFlatFlow_kLim_iff_notFlat {kappa : ℝ} (hkappa : 0 < kappa)
     (hvol : ENNReal.ofReal kappa ≤ euclideanUnitBallVolume 3) :
-    KLim (I := I3) kappa euclideanFlatFlow ↔
-      PointedFlowNotFlat (I := I3) euclideanFlatFlow := by
+    KLim (I := ThreeSpaceModel) kappa euclideanFlatFlow ↔
+      PointedFlowNotFlat (I := ThreeSpaceModel) euclideanFlatFlow := by
   refine ⟨fun hK => hK.notFlat, fun hflat => ?_⟩
   exact
     { dimension_ge_two := by norm_num [finrank_euclideanSpace, Fintype.card_fin]

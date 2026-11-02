@@ -61,7 +61,7 @@ theorem CircleRestrictionLink.target_full_of_tube {R : CircleBundle W}
     exact (htarget _).1 hz
 
 theorem PreparedGraphManifoldRows.exists_circleRegion_safe (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (lam : Pr.rows.edge.EdgeEnd → ℝ)
+    (safe : SafeNeighbourhoods Pr.rows) (lam : Pr.rows.edge.EdgeEnd → ℝ)
     (κ : Pr.rows.edge.EdgeEnd → PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.rows.circle.Base ∞)
     (hlam : ∀ e, 0 < lam e) (hsrc : ∀ e, (κ e).source = rimBox 3)
     (hcenter : ∀ e, κ e (0, 0) = Pr.rows.junctions.rimBase e.1)

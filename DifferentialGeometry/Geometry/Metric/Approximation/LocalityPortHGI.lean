@@ -15,7 +15,7 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.GeneralHGI
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Invariance
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.PartialDiffeomorph
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
@@ -60,7 +60,7 @@ private theorem metricDerivNorm_pullbackMetricOn_restrict
     intro y v w
     rfl
   simpa only [hpull, hg] using
-    CheegerGromovCompactness.HGI.metricDerivNorm_flat hVU
+    CheegerGromovCompactness.MetricDerivativeNorm.metricDerivNorm_flat hVU
       (pullbackMetricOn Φ U hU h) (g.restrictOpen U) (g.restrictOpen U) a x
 
 theorem metricCkErrorOn_congr_of_eqOn_open

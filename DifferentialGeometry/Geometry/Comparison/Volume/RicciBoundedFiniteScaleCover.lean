@@ -26,7 +26,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 open _root_.Metric DifferentialGeometry.Integral.Measure
 
-theorem exists_fin_packet_family_of_ricci_bound
+theorem exists_fin_bounded_multiplicity_cover_of_ricci_bound
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (S : Set M) {ρ : M → ℝ} {Λ : NNReal} {a C q : ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
@@ -64,7 +64,7 @@ theorem exists_fin_packet_family_of_ricci_bound
   obtain ⟨hJfin, hcover, hmult⟩ := hall J hJ
   have hJS : J ⊆ S := hJ.1.1
   obtain ⟨n, F, hFJ, hinj, hdisj, hcov, hm⟩ :=
-    DifferentialGeometry.MetricGeometry.exists_fin_packet_family_of_selection center plateau domain pk hJfin
+    DifferentialGeometry.MetricGeometry.exists_fin_disjoint_plateau_cover center plateau domain pk hJfin
       (fun i hi => (hpk i (hJS hi)).1) hJ.1.2 hcover
       (fun i hi => (hpk i (hJS hi)).2.1) (fun i hi => (hpk i (hJS hi)).2.2) hmult
   exact ⟨n, F, fun k => hJS (hFJ k), hinj, hdisj, hcov, hm⟩

@@ -45,7 +45,7 @@ variable {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσs : 0 < σs) (hσs1 : 
 
 include hR1 hD00 hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hN hΔR hβ0 hσs hσs1 hvs hK in
 def loopSlim :
-    SlimFamily (LoopC ℓ) (loopMetric3 ℓ) (loopMS3_hmetric ℓ) (fun _ => R)
+    SlimFamily (LoopC ℓ) (loopMetric3 ℓ) (loopMetric3_riemannianEDist_eq_dist ℓ) (fun _ => R)
       (fun _ => hR) β Δ σs K where
   centres := loopCentres ℓ z₀ (Δ * R) N
   finite_centres := loopCentres_finite ℓ z₀ (Δ * R) N

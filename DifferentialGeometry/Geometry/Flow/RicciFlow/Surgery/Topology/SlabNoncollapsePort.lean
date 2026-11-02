@@ -16,12 +16,12 @@ theorem RetainedCoreHistory.terminalNoncollapsedBefore_finalSlab (K : RetainedCo
     {κ ρ : ℝ} (hnc : K.NoncollapsedBefore κ ρ K.horizon) :
     let J := K.prefixAt (Fin.last K.eventCount)
     let G := (K.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl
-    J.TerminalNoncollapsedBefore rfl G (K.final_initial hfinal) κ ρ K.horizon := by
+    J.TerminalNoncollapsedBefore rfl G (K.horizon_slab_initial_metric hfinal) κ ρ K.horizon := by
   let J := K.prefixAt (Fin.last K.eventCount)
   let G := (K.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl
-  change J.TerminalNoncollapsedBefore rfl G (K.final_initial hfinal) κ ρ K.horizon
+  change J.TerminalNoncollapsedBefore rfl G (K.horizon_slab_initial_metric hfinal) κ ρ K.horizon
   intro T hT hTK _
-  let L := J.extendHorizon T hT.le (G.closedPrefix T hT hTK) (K.final_initial hfinal)
+  let L := J.extendHorizon T hT.le (G.closedPrefix T hT hTK) (K.horizon_slab_initial_metric hfinal)
   change L.NoncollapsedBefore κ ρ T
   have hmetric (j : Fin (K.eventCount + 1)) (v : ℝ) :
       L.toHistory.stageMetric j v = K.toHistory.stageMetric j v := by

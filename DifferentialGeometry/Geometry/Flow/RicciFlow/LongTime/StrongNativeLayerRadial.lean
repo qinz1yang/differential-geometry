@@ -38,7 +38,7 @@ theorem native_strongFull_uniform_of_classFull_radial {θ : ℝ} (hθ : 1 < θ) 
             ((K.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl) ε ε (max C1 (max Ccore Cu))
           (max C2 (max (max Ccore Cu) (Cgrad : ℝ))) qh
             K.horizon := by
-  have hε11 : ε < 1 / 11 := (hεs.trans_lt εStrong_C12X_lt).trans (by norm_num)
+  have hε11 : ε < 1 / 11 := (hεs.trans_lt fullNeckAccuracy_lt_one_hundredth).trans (by norm_num)
   obtain ⟨D₀, θ₀, Cu, hD₀, -, hθ₀, hCu, hwin⟩ :=
     exists_hwinYoungDeep_theta_of_far_radial.{u} hε hε11 hθ
   obtain ⟨Ccore, hCcore, hU⟩ :=

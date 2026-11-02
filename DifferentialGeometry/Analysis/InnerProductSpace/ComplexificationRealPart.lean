@@ -10,13 +10,13 @@ namespace TensorProduct
 
 variable (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-noncomputable def ofRealLI : H →ₗᵢ[ℝ] ℂ ⊗[ℝ] H where
+noncomputable def ofRealLinearIsometry : H →ₗᵢ[ℝ] ℂ ⊗[ℝ] H where
   toLinearMap := (mkL ℝ ℂ H 1).toLinearMap
   norm_map' x := by
     change ‖(1 : ℂ) ⊗ₜ[ℝ] x‖ = ‖x‖
     simp only [norm_tmul, norm_one, one_mul]
 
-@[simp] theorem ofRealLI_apply (x : H) : ofRealLI H x = 1 ⊗ₜ[ℝ] x := rfl
+@[simp] theorem ofRealLinearIsometry_apply (x : H) : ofRealLinearIsometry H x = 1 ⊗ₜ[ℝ] x := rfl
 
 noncomputable def realPartL : (ℂ ⊗[ℝ] H) →L[ℝ] H :=
   (lidIsometry ℝ H).toLinearIsometry.toContinuousLinearMap ∘L
@@ -44,8 +44,8 @@ theorem norm_realPartL_le : ‖realPartL H‖ ≤ (1 : ℝ) := by
   intro u
   simpa only [one_mul] using norm_realPartL_apply_le H u
 
-theorem realPartL_ofRealLI (x : H) : realPartL H (ofRealLI H x) = x := by
-  rw [ofRealLI_apply, realPartL_tmul, Complex.one_re, one_smul]
+theorem realPartL_ofRealLinearIsometry (x : H) : realPartL H (ofRealLinearIsometry H x) = x := by
+  rw [ofRealLinearIsometry_apply, realPartL_tmul, Complex.one_re, one_smul]
 
 end TensorProduct
 
@@ -58,7 +58,7 @@ noncomputable def realPartOperator :
     ((ℂ ⊗[ℝ] H) →L[ℂ] (ℂ ⊗[ℝ] K)) →L[ℝ] (H →L[ℝ] K) :=
   (compL ℝ H (ℂ ⊗[ℝ] K) K (TensorProduct.realPartL K)).comp
     (((compL ℝ H (ℂ ⊗[ℝ] H) (ℂ ⊗[ℝ] K)).flip
-      (TensorProduct.ofRealLI H).toContinuousLinearMap).comp
+      (TensorProduct.ofRealLinearIsometry H).toContinuousLinearMap).comp
       (restrictScalarsL ℂ (ℂ ⊗[ℝ] H) (ℂ ⊗[ℝ] K) ℝ ℝ))
 
 @[simp] theorem realPartOperator_apply

@@ -60,7 +60,7 @@ lemma chartFrameBasisModel_apply (α b : M) (r : ℕ)
           (chartTrivializationLinearMap (I := I) (M := M) α b
             (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k))) := by
     rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
-      dualCovariantCMM_apply]
+      dualCoordinateProductMultilinearMap_apply]
   exact h
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]

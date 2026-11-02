@@ -261,7 +261,7 @@ end G1
 
 section G2
 
-theorem hκPB_of_fresh {θ₀ : ℝ} (hθ₀ : 0 < θ₀) {κ : ℝ} (hκ : 0 ≤ κ) {nr : ℝ → ℝ}
+theorem pickedBallKappa_of_twoPointRicciLowerBound {θ₀ : ℝ} (hθ₀ : 0 < θ₀) {κ : ℝ} (hκ : 0 ≤ κ) {nr : ℝ → ℝ}
     {A Tκ ℓ₀ : ℝ} (hℓ₀ : 0 < ℓ₀) {K : ℕ → RetainedCoreHistory.{u}}
     (hWK : ∀ n, KappaSeedWindowFwd nr A κ Tκ (K n).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -363,7 +363,7 @@ end G2
 
 section G2consumer
 
-theorem ObservedHistory.shallowSliceRC_of_pickedBall_fresh
+theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
@@ -507,11 +507,11 @@ theorem ObservedHistory.shallowSliceRC_of_pickedBall_fresh
           PickedBallTwoPointRicciLowerBound
             (ℓ₀ / Real.sqrt (((K n).toHistory.event j').incoming.flow.scalar v w)) θ₀ Rad (K n)
             j' v w ((seedTrace n).point j'.castSucc h1 h2)) :
-    Topology.ObservedHistory.ShallowSliceRC η₃ Lc (fun n => (K n).toHistory) σ y R :=
-  Topology.ObservedHistory.shallowSliceRC_of_pickedBall_seed hθ₀ hθ₀2 hεle hκ hphi hCg hη₃ hLc htj
+    Topology.ObservedHistory.shallowSliceCurvatureDichotomy η₃ Lc (fun n => (K n).toHistory) σ y R :=
+  Topology.ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_seed hθ₀ hθ₀2 hεle hκ hphi hCg hη₃ hLc htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK σ y R hσ hRpos hqR hT₀
     Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hgood hC2 hseedPB
-    (hκPB_of_fresh hθ₀ hκ.le hℓ₀ hWK σ y R hRpos Tn aSeed haT hsT has pT seedTrace L hL ρV
+    (pickedBallKappa_of_twoPointRicciLowerBound hθ₀ hκ.le hℓ₀ hWK σ y R hRpos Tn aSeed haT hsT has pT seedTrace L hL ρV
       r hTκ htimeS hsmallS hvolS hnrS hclock hwinF hρr hdσ hRicPB)
 
 end G2consumer
@@ -531,7 +531,7 @@ universe u
 
 theorem kappaSeedWindowFwd_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -584,7 +584,7 @@ theorem kappaSeedWindowFwd_of_retention {P : OrientedThreeStage.{u}} {g : P.Metr
     seedReducedVolumeFwd_of_retention N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
   have hloc : LocalKappaSupply F N.params.delta (diagonalAccuracy N.params.delta)
       N.params.neckRadius :=
-    localKappaP6B_of_reducedVolumeScaled (seedReducedVolumeScaled_of_fwd hK5)
+    localKappaSupply_of_reduced_volume_scaled (seedReducedVolumeScaled_of_fwd hK5)
   obtain ⟨κ', hκ', hsmallSeed⟩ :=
     (hsmallSeedFwd_of_wideFwdSupply.{u} N.epsilon N.C1 N.C2 P).choose_spec.2 hA hP3 hprof
       hacc₀ N.records N.canonical_windows N.delta_antitone N.radius_antitone N.canonical

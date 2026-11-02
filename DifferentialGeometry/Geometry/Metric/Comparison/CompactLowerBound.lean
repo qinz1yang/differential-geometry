@@ -30,11 +30,11 @@ theorem metric_lower_on
     tensor02_lower_on_of_positive_definite (I := I) (M := M) hK gRef
       (Tensor0SBundle.metricTensorField (I := I) h)
       (fun x _ v hv => by
-        simpa only [quad02, Tensor0SBundle.metricTensorField_apply] using
+        simpa only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply] using
           h.pos x v hv)
   refine ⟨c, hc, ?_⟩
   intro x hx v
-  simpa only [quad02, Tensor0SBundle.metricTensorField_apply] using hbound x hx v
+  simpa only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply] using hbound x hx v
 
 omit [SigmaCompactSpace M] in
 theorem metric_lower_bound_of_compact [CompactSpace M]

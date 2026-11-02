@@ -26,7 +26,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
     {kappa K : ℝ} (hkappa : 0 < kappa) (hK : 0 ≤ K)
-    (P : PointedRiemannianManifold.{u, 0, 0} I3)
+    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
     (hcomplete : MetricComplete P) (hconnected : ConnectedSpace P.M)
     (hnc : MetricNoncollapsed P kappa (Ioc 0 1))
     (hcurv : ∀ x : P.M, Tensor0SBundle.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤ K) :
@@ -34,14 +34,14 @@ theorem exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
       IsPathConnected (riemannianBallOf P.metric p r)ᶜ := by
   let _ : ConnectedSpace P.M := hconnected
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let _ : IsManifold I3 1 P.M := IsManifold.of_le (n := ∞) (by decide)
-  let _ : RiemannianBundle (fun x : P.M => TangentSpace I3 x) := P.riemBundle
-  let _ : (x : P.M) → InnerProductSpace ℝ (TangentSpace I3 x) := P.riemInner
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun x : P.M => TangentSpace I3 x) :=
+  let _ : IsManifold ThreeSpaceModel 1 P.M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : RiemannianBundle (fun x : P.M => TangentSpace ThreeSpaceModel x) := P.riemBundle
+  let _ : (x : P.M) → InnerProductSpace ℝ (TangentSpace ThreeSpaceModel x) := P.riemInner
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun x : P.M => TangentSpace ThreeSpaceModel x) :=
     P.riemBundle_cont
   let _ : EMetricSpace P.M := P.emetricSpace
   let _ : CompleteSpace P.M := hcomplete.complete
-  let _ : IsRiemannianManifold I3 P.M := ⟨fun _ _ => rfl⟩
+  let _ : IsRiemannianManifold ThreeSpaceModel P.M := ⟨fun _ _ => rfl⟩
   let _ : LocallyPathConnectedSpace P.M := ChartedSpace.locallyPathConnectedSpace ThreeSpace P.M
   let hEnorm : IsMetricNorm P.metric := fun x v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm P.metric x v
@@ -55,7 +55,7 @@ theorem exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
   have hReta : R < eta := by dsimp [R]; linarith [min_le_right rc eta]
   refine ⟨R / 2, half_pos hR, ?_⟩
   intro p
-  have hlocal : IsLocalDiffeomorphOn (𝓘(ℝ, ThreeSpace)) I3 ∞
+  have hlocal : IsLocalDiffeomorphOn (𝓘(ℝ, ThreeSpace)) ThreeSpaceModel ∞
       (intrinsicFramedExp P.metric hEnorm p) (Metric.ball (0 : ThreeSpace) R) :=
     Geometry.Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall P.metric hEnorm p (Real.sqrt_nonneg _)
       (hRrc.trans hrc1) (fun y _ => Real.sqrt_le_sqrt (hcurv y))
@@ -76,7 +76,7 @@ theorem exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
   have hballEq : Metric.eball p (ENNReal.ofReal (R / 2)) =
       riemannianBallOf P.metric p (R / 2) := by
     ext x
-    rw [Metric.mem_eball', IsRiemannianManifold.out (I := I3)]
+    rw [Metric.mem_eball', IsRiemannianManifold.out (I := ThreeSpaceModel)]
     rw [← riemannianEDistOf_eq_riemannianEDist P.metric hEnorm]
     rfl
   rw [hballEq] at hcomp

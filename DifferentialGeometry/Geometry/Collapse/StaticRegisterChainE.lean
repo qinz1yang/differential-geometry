@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainJA
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
 import DifferentialGeometry.Geometry.Fibration.StageChainERow
 
@@ -38,7 +38,7 @@ theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSh
         20 * Λz ≤ T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
           R.later.split.b R.later.split.β₁ →
         ∀ x₀ : X,
-        ∃ C : Gaf02ChainEJA P K (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ
+        ∃ C : StageChainWithAdjustmentBound P K (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ
             R.stage.Sig R.stage.e R.stage.c (stageCwAt R.stage) (registerCadj K),
           C.x₀ = x₀ := by
   classical
@@ -260,7 +260,7 @@ theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSh
     R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
-    R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz P.toLocalChartPacketsRVZ
+    R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz P.toLocalChartAtlasWithSlimValueAndZeroShell
     (hb₀.trans_le (min_le_right _ _)).le hs6 (hq₀₁.trans_le (min_le_right _ _)).le
     ((le_max_right _ _).trans hLE) hΛ h4 hμ hτ hqeE.le hμE R.later.qs_pos hqsE.le hveE he₀
     hT₀ hΛzT R.later.ζ_pos hζE.le hζΔ.le hεrE
@@ -279,7 +279,7 @@ theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSh
     R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
-    R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz P.toLocalChartPacketsRVZ
+    R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz P.toLocalChartAtlasWithSlimValueAndZeroShell
     hβ2 (hq₀₂.trans_le (min_le_right _ _)).le ((le_max_right _ _).trans hLS) hΛ h4 he₀ hT₀ hΛzT
     R.later.qs_pos (hqsS.trans_le (div_mono hθR2 (by norm_num))) (hveS.trans_le (div_mono hθR' (by norm_num)))
     R.later.ζ_pos (hζS.trans_le (div_mono hθR2 (by norm_num))) hζΔ'
@@ -302,6 +302,6 @@ theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSh
     ⟨hΛ, hΔ1, hμ, hτ, h4, h5, he₀, hT₀, R.later.qs_pos.le, R.later.qs_le_hundredth,
       ⟨R.later.qe_pos.le, R.later.qe_lt_one.le⟩, ⟨R.later.γc_pos.le, hγc1⟩, ⟨hεr0, hεr1⟩⟩
     R.stage.chain_numbers x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04 hos hone hrank hsig hcw
-  exact ⟨C.withRegisterJA R.stage, hC⟩
+  exact ⟨C.withRegisterBound R.stage, hC⟩
 
 end DifferentialGeometry.Geometry.Collapse

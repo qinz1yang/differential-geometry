@@ -110,7 +110,7 @@ theorem antitoneOn_rescale {q : CutoffParameters} (hanti : AntitoneOn q.neckRadi
     (hanti (mem_Ici.mpr ha') (mem_Ici.mpr hb') (mul_le_mul_of_nonneg_left hab hc.le))
     (Real.sqrt_nonneg _)
 
-theorem hK_R4center_of_env {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_anchored_scalar_bound_of_cutoff_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters}
     (records : ∀ n (e : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory e pF)
@@ -448,7 +448,7 @@ theorem hK_R4center_of_env {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [inv_sq_div_sqrt_two]
     have : 0 ≤ ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := by positivity
     exact max_le_max le_rfl (by linarith only [this])
-  exact ObservedHistory.sliceBCBD_kernel_R4center_fine_seq (K := K) (j := i)
+  exact ObservedHistory.incomingSlab_scalar_ball_bound_of_fine_cutoff_sequence (K := K) (j := i)
       (t := fun n => (t n : ℝ)) (T₀ := fun n => (Tn n : ℝ) - 1 / 2)
       (p0 := fun n => q.rescale (c n) (hc n))
       (recordsK0 := fun n i' _ => (recQ (ind n) i').rescale (c n) (hc n)) (yG := pm)
@@ -476,7 +476,7 @@ theorem hK_R4center_of_env {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hpre1 := fun n e he => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hqle n) (hp1 n e he))
       (hpre2 := fun n => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hqle n) (hp2 n))
 
-theorem hTR_of_driver_gate :
+theorem isTracedRegion_of_driver_gate :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF : CutoffParameters}
@@ -1042,8 +1042,8 @@ theorem hTR_of_driver_gate :
               ∀ (tt : Icc (0 : ℝ) (Kh k).horizon), (tt : ℝ) = t →
               ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
                 (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
-  obtain ⟨ε₁, hε₁, hG1⟩ := exists_R4_center_family_of_notTR_gate.{u}
-  obtain ⟨ε₂, hε₂, hW⟩ := hwitC_hderivC_of_hPN_anyPos_le.{u}
+  obtain ⟨ε₁, hε₁, hG1⟩ := false_of_no_center_family_of_not_traced_region.{u}
+  obtain ⟨ε₂, hε₂, hW⟩ := exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of_dist_le_atHalfDepth.{u}
   refine ⟨min ε₁ ε₂, lt_min hε₁ hε₂, ?_⟩
   intro P g F ε C1 C2 Ctime pF records hcanF hacc hord hrad hε hεX hεN hεcone hC20 q hanti hδq
     recQ hrecent hfine hTD hsupA hsepWK Cst r₀ w κ Phi hr₀ hw hκ hPhi hsurvive hextend hseed
@@ -1051,9 +1051,9 @@ theorem hTR_of_driver_gate :
   choose Trec hTrec0 hTrec using fun k : ℕ =>
     hrecent (1 / (2 * ((k : ℝ) + 1))) (by positivity)
   obtain ⟨Tδ, hTδ0, hTδ⟩ := exists_late_recenter hδq
-  obtain ⟨phi, hphi, hpinK, -⟩ := hpinch_core_of_HIProp F
+  obtain ⟨phi, hphi, hpinK, -⟩ := exists_admissiblePinchingFunction_of_hamiltonIvey F
     (fun n => by
-      obtain ⟨a, ha, h⟩ := exists_initialHI F
+      obtain ⟨a, ha, h⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
       exact ⟨a, ha, fun x => h n x⟩)
     (fun n => ⟨pF, ⟨records n⟩⟩)
   obtain ⟨κA, hκA, Tf, hsupK⟩ := hsupA Aseed hA
@@ -1095,7 +1095,7 @@ theorem hTR_of_driver_gate :
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
     exact (div_pos (hRpos n) two_pos).trans (hcmpL n)
-  have hhK := hK_R4center_of_env F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
+  have hhK := exists_anchored_scalar_bound_of_cutoff_records F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
     hphi hA hκA hsupK ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat
     hts hy' hcross hslab hclose hcompR hcmp hcmpL hgood' hΘ h2R

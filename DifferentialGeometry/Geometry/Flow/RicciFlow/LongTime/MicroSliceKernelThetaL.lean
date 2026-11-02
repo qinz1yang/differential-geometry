@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLateRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
 import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroP5Linked
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventuallyLinkedCanonicalWindows
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

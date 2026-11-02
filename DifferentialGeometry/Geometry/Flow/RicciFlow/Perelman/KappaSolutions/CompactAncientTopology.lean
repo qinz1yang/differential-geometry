@@ -51,7 +51,7 @@ private theorem nonempty_antipodal_projectivePlane_diffeomorph :
   exact ⟨e⟩
 
 theorem nonempty_positiveComponent_of_compact_nonround_ancientKappa
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
     (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow F)
     (orient : TangentOrientationSection F.M) :
@@ -79,7 +79,7 @@ theorem nonempty_positiveComponent_of_compact_nonround_ancientKappa
     obtain ⟨-, _cap', -, -, -, -, -, -,
       _Ks, -, -, -, -, -, -, -, -,
       _G, -, -, -, -, e, -, -, pr, -, _D, -, -⟩ := hi
-    exact ⟨positiveComponentOfDiffeomorphProjective F.M pr (Diffeomorph.refl I3 F.M ∞)⟩
+    exact ⟨positiveComponentOfDiffeomorphProjective F.M pr (Diffeomorph.refl ThreeSpaceModel F.M ∞)⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

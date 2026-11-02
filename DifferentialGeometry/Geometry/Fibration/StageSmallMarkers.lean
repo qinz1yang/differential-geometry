@@ -111,7 +111,7 @@ theorem egpSlimList_ratio (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ *
 
 theorem sgpFullGraph_smallMarker (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset)
-    (sgn c zsgn zc : X → ℝ) (a : CGPMarkerIndex L) (ha : ρ (cgpMarkerCentre L a) ≤ 99 / 100 * ρ i.1)
+    (sgn c zsgn zc : X → ℝ) (a : RetainedMarkerIndex L) (ha : ρ (cgpMarkerCentre L a) ≤ 99 / 100 * ρ i.1)
     (u h : ℝ) :
     blockMarkerCLM (cgpMarkerTag L Z a) (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) u h) = 0 := by
   classical
@@ -136,7 +136,7 @@ theorem sgpFullGraph_smallMarker (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
   · exact blockMarkerCLM_fderiv_eq_zero_of_const _ _ 0 (fun _ => rfl) u h
 
 theorem egpModelGraph_smallMarker (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
-    (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) (sgn c : CGPTag L Z → ℝ) (a : CGPMarkerIndex L)
+    (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : X) (sgn c : GlobalBlockIndex L Z → ℝ) (a : RetainedMarkerIndex L)
     (ha : ρ (cgpMarkerCentre L a) ≤ 99 / 100 * ρ i) (u h : ℝ) :
     blockMarkerCLM (cgpMarkerTag L Z a) (fderiv ℝ (egpModelGraph L Z i sgn c) u h) = 0 := by
   classical
@@ -168,7 +168,7 @@ theorem egpModelGraph_smallMarker (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
     rfl
 
 theorem cgpMarkerCutoff_scale_lip (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
-    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : CGPMarkerIndex L) (p : X)
+    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : RetainedMarkerIndex L) (p : X)
     (hp : cgpMarkerCutoff L a p ≠ 0) :
     3 * ρ (cgpMarkerCentre L a) / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ (cgpMarkerCentre L a) / 4 := by
   have hΔ0 : 0 < Δ := by linarith
@@ -195,7 +195,7 @@ theorem cgpMarkerCutoff_scale_lip (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   constructor <;> linarith [habs.1, habs.2]
 
 theorem gafStage_support (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    (st : Fin 3) (a : CGPMarkerIndex L) (q : X)
+    (st : Fin 3) (a : RetainedMarkerIndex L) (q : X)
     (hq : 0 < blockMarkerCLM (cgpMarkerTag L Z a)
       ((gafStageQ L Z st).starProjection (cgpGlobalMap L Z q))) :
     3 * ρ (cgpMarkerCentre L a) / 4 ≤ ρ q ∧ ρ q ≤ 5 * ρ (cgpMarkerCentre L a) / 4 := by
@@ -209,7 +209,7 @@ theorem gafStage_support (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (10000
 
 theorem gafCloud_preimage_ratio (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
-    (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x) :
     ∀ x ∈ gafCloud L Z st, ∀ q, (gafStageQ L Z st).starProjection (cgpGlobalMap L Z q) = x →
       3 / 5 * ρ q ≤ ρ (sel x) := by
@@ -235,22 +235,22 @@ theorem gafCloud_preimage_ratio (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     have := hρ q
     rw [← heq]
     linarith
-  · have hx8 : x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8 := hxe
+  · have hx8 : x ∈ cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 8 := hxe
     have hmc := (edge_cloud_scale L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
-      q (sel x) (by rw [show cgpProjMap L Z (cgpQ2Tags L Z) q = x from hq]; exact hx8)
-      (by rw [show cgpProjMap L Z (cgpQ2Tags L Z) (sel x) = x from hsx]; exact hx8)
+      q (sel x) (by rw [show cgpProjMap L Z (cgpEdgeProjectionTags L Z) q = x from hq]; exact hx8)
+      (by rw [show cgpProjMap L Z (cgpEdgeProjectionTags L Z) (sel x) = x from hsx]; exact hx8)
       (by
-        rw [show cgpProjMap L Z (cgpQ2Tags L Z) q = x from hq,
-          show cgpProjMap L Z (cgpQ2Tags L Z) (sel x) = x from hsx, dist_self]
+        rw [show cgpProjMap L Z (cgpEdgeProjectionTags L Z) q = x from hq,
+          show cgpProjMap L Z (cgpEdgeProjectionTags L Z) (sel x) = x from hsx, dist_self]
         simp)
     exact hmc.1
-  · have hx8 : x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8 := hxe
+  · have hx8 : x ∈ cgpProjMap L Z (cgpSlimProjectionTags L Z) '' slimCloudSet L 8 := hxe
     have hmc := (slim_cloud_scale L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
-      q (sel x) (by rw [show cgpProjMap L Z (cgpQ3Tags L Z) q = x from hq]; exact hx8)
-      (by rw [show cgpProjMap L Z (cgpQ3Tags L Z) (sel x) = x from hsx]; exact hx8)
+      q (sel x) (by rw [show cgpProjMap L Z (cgpSlimProjectionTags L Z) q = x from hq]; exact hx8)
+      (by rw [show cgpProjMap L Z (cgpSlimProjectionTags L Z) (sel x) = x from hsx]; exact hx8)
       (by
-        rw [show cgpProjMap L Z (cgpQ3Tags L Z) q = x from hq,
-          show cgpProjMap L Z (cgpQ3Tags L Z) (sel x) = x from hsx, dist_self]
+        rw [show cgpProjMap L Z (cgpSlimProjectionTags L Z) q = x from hq,
+          show cgpProjMap L Z (cgpSlimProjectionTags L Z) (sel x) = x from hsx, dist_self]
         simp)
     exact hmc.1
 

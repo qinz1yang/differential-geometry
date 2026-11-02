@@ -34,8 +34,8 @@ theorem torusMap_mem_interior_zeroCusp (Z : ZeroDomains W) (C : CuspCores W E) (
       subset_union_right)
   exact interior_maximal hsub (E.collar b).open_target ((E.collar b).map_source hsrc)
 
-theorem regionM1_subset_interior (Z : ZeroDomains W) (C : CuspCores W E) :
-    regionM1 Z C ⊆ (W.interior : Set W.Carrier) := by
+theorem zeroCuspComplement_subset_interior (Z : ZeroDomains W) (C : CuspCores W E) :
+    zeroCuspComplement Z C ⊆ (W.interior : Set W.Carrier) := by
   intro x hx
   by_contra hxi
   have hb : x ∈ W.model.boundary W.Carrier := by
@@ -45,38 +45,38 @@ theorem regionM1_subset_interior (Z : ZeroDomains W) (C : CuspCores W E) :
   obtain ⟨b, t, rfl⟩ := mem_iUnion.1 hb
   exact hx (torusMap_mem_interior_zeroCusp Z C b t)
 
-theorem regionM2_subset_regionM1 {Z : ZeroDomains W} {C : CuspCores W E}
-    (S : SlimPieces W Z C) : regionM2 S ⊆ regionM1 Z C :=
+theorem slimExcisedRegion_subset_zeroCuspComplement {Z : ZeroDomains W} {C : CuspCores W E}
+    (S : SlimPieces W Z C) : slimExcisedRegion S ⊆ zeroCuspComplement Z C :=
   sdiff_subset
 
-theorem regionM3_subset_regionM2 {Z : ZeroDomains W} {C : CuspCores W E}
-    (S : SlimPieces W Z C) (P : EdgeBundle W) : regionM3 S P ⊆ regionM2 S :=
+theorem edgeExcisedRegion_subset_slimExcisedRegion {Z : ZeroDomains W} {C : CuspCores W E}
+    (S : SlimPieces W Z C) (P : EdgeBundle W) : edgeExcisedRegion S P ⊆ slimExcisedRegion S :=
   sdiff_subset
 
-theorem regionM2_subset_interior {Z : ZeroDomains W} {C : CuspCores W E}
-    (S : SlimPieces W Z C) : regionM2 S ⊆ (W.interior : Set W.Carrier) :=
-  (regionM2_subset_regionM1 S).trans (regionM1_subset_interior Z C)
+theorem slimExcisedRegion_subset_interior {Z : ZeroDomains W} {C : CuspCores W E}
+    (S : SlimPieces W Z C) : slimExcisedRegion S ⊆ (W.interior : Set W.Carrier) :=
+  (slimExcisedRegion_subset_zeroCuspComplement S).trans (zeroCuspComplement_subset_interior Z C)
 
-theorem regionM3_subset_interior {Z : ZeroDomains W} {C : CuspCores W E}
-    (S : SlimPieces W Z C) (P : EdgeBundle W) : regionM3 S P ⊆ (W.interior : Set W.Carrier) :=
-  (regionM3_subset_regionM2 S P).trans (regionM2_subset_interior S)
+theorem edgeExcisedRegion_subset_interior {Z : ZeroDomains W} {C : CuspCores W E}
+    (S : SlimPieces W Z C) (P : EdgeBundle W) : edgeExcisedRegion S P ⊆ (W.interior : Set W.Carrier) :=
+  (edgeExcisedRegion_subset_slimExcisedRegion S P).trans (slimExcisedRegion_subset_interior S)
 
-theorem isClosed_regionM1 (Z : ZeroDomains W) (C : CuspCores W E) : IsClosed (regionM1 Z C) :=
+theorem isClosed_zeroCuspComplement (Z : ZeroDomains W) (C : CuspCores W E) : IsClosed (zeroCuspComplement Z C) :=
   isOpen_interior.isClosed_compl
 
-theorem isClosed_regionM2 {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C) :
-    IsClosed (regionM2 S) := by
-  have h : regionM2 S = (Subtype.val : regionM1 Z C → W.Carrier) ''
-      (interior ((Subtype.val : regionM1 Z C → W.Carrier) ⁻¹' S.union))ᶜ := by
+theorem isClosed_slimExcisedRegion {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C) :
+    IsClosed (slimExcisedRegion S) := by
+  have h : slimExcisedRegion S = (Subtype.val : zeroCuspComplement Z C → W.Carrier) ''
+      (interior ((Subtype.val : zeroCuspComplement Z C → W.Carrier) ⁻¹' S.union))ᶜ := by
     rw [image_compl_eq_range_sdiff_image Subtype.val_injective, Subtype.range_coe]
     rfl
   rw [h]
-  exact (isClosed_regionM1 Z C).isClosedMap_subtype_val _ isOpen_interior.isClosed_compl
+  exact (isClosed_zeroCuspComplement Z C).isClosedMap_subtype_val _ isOpen_interior.isClosed_compl
 
-theorem Junctions.boundaryM2_subset_interior {Z : ZeroDomains W} {C : CuspCores W E}
+theorem Junctions.residualBoundary_subset_interior {Z : ZeroDomains W} {C : CuspCores W E}
     {S : SlimPieces W Z C} {P : EdgeBundle W} {R : CircleBundle W}
-    (J : Junctions W E Z C S P R) : S.boundaryM2 ⊆ (W.interior : Set W.Carrier) := by
-  rw [← J.frontier_M2]
-  exact (isClosed_regionM2 S).frontier_subset.trans (regionM2_subset_interior S)
+    (J : Junctions W E Z C S P R) : S.residualBoundary ⊆ (W.interior : Set W.Carrier) := by
+  rw [← J.frontier_slimExcisedRegion_eq_residualBoundary]
+  exact (isClosed_slimExcisedRegion S).frontier_subset.trans (slimExcisedRegion_subset_interior S)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

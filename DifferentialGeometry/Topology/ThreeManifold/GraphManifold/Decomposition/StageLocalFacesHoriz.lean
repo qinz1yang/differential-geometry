@@ -33,9 +33,9 @@ theorem isClosed_residualSet (Fl : S.ResidualFace) : IsClosed (S.residualSet Fl)
 
 end SlimPieces
 
-namespace StageCutRows74
+namespace CutRows
 
-variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (R : StageCutRows74 A D)
+variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} (R : CutRows A D)
 
 theorem fibre_subset_residualSet (Fl : R.slimPieces.ResidualFace) {c : R.circle.Base}
     (hconstH : ∀ x y : R.circle.domain, (x : W.Carrier) ∈ R.slimPieces.residualNear Fl →
@@ -72,9 +72,9 @@ theorem fibre_subset_residualSet (Fl : R.slimPieces.ResidualFace) {c : R.circle.
   obtain ⟨x, hx, rfl⟩ := hy
   exact hsub hx
 
-theorem localFaces_horizontal [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
+theorem localFaces_horizontal [IsEmpty (Fin n)] (F : JunctionFaceFacts A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet)
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (Fl : R.slimPieces.ResidualFace)
     (hconstH : ∀ x y : R.circle.domain, (x : W.Carrier) ∈ R.slimPieces.residualNear Fl →
       (y : W.Carrier) ∈ R.slimPieces.residualNear Fl → R.circle.proj y = R.circle.proj x →
@@ -94,7 +94,7 @@ theorem localFaces_horizontal [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
         R.circle.cbase ∩ U = {c'' | c'' ∈ U ∧ ∀ f ∈ L, φ f c'' ≤ 0} := by
   classical
-  have hcl : IsClosedMap R.circle.proj := isClosedMap_circleBundle74 R.circleFacts
+  have hcl : IsClosedMap R.circle.proj := isClosedMap_circleBundle_proj R.circleFacts
   have hmodel : ∀ x ∈ R.slimPieces.residualSet Fl, ∃ O : Set W.Carrier, IsOpen O ∧ x ∈ O ∧
       O ⊆ (R.slimPieces.residualNear Fl : Set W.Carrier) ∧
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn Fl y) ∧
@@ -149,7 +149,7 @@ theorem localFaces_horizontal [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     exact ⟨fun h => h.1, fun h => ⟨h, hrel⟩⟩
   have hcb : ∀ b : R.circle.Base, b ∈ V → (b ∈ R.circle.cbase ↔ 0 ≤ hb b) := by
     intro b hbV
-    rw [StageCutRows74.mem_cbase_iff_fibre_subset (R := R)]
+    rw [CutRows.mem_cbase_iff_fibre_subset (R := R)]
     constructor
     · intro hsubM
       obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty b
@@ -227,6 +227,6 @@ theorem localFaces_horizontal [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
   rw [mfderiv_neg]
   exact neg_ne_zero.2 hdhb
 
-end StageCutRows74
+end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

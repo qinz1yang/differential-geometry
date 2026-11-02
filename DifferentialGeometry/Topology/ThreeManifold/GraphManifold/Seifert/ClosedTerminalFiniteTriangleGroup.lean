@@ -42,7 +42,7 @@ theorem sphericalTriangleY_pow (p q r : ℕ) : sphericalTriangleY p q r ^ q = 1 
   simpa only [map_pow, sphericalTriangleX, sphericalTriangleY,
     sphericalTriangleGenerator, PresentedGroup.of] using h
 
-theorem sphericalTriangleYX_pow (p q r : ℕ) :
+theorem sphericalTriangleY_mul_sphericalTriangleX_pow (p q r : ℕ) :
     (sphericalTriangleY p q r * sphericalTriangleX p q r) ^ r = 1 := by
   have h := PresentedGroup.one_of_mem (rels := sphericalTriangleRelators p q r)
     (x := (FreeGroup.of 1 * FreeGroup.of 0) ^ r) (by simp [sphericalTriangleRelators])
@@ -103,7 +103,7 @@ private theorem triangleRule3_1 : TW3 [1, 1, 1] = TW3 [] := by
   simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleY_pow 2 3 3
 
 private theorem triangleRule3_2 : TW3 [1, 0, 1, 0, 1, 0] = TW3 [] := by
-  simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleYX_pow 2 3 3
+  simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleY_mul_sphericalTriangleX_pow 2 3 3
 
 private theorem triangleRule3_3 : TW3 [0, 1, 0, 1, 0] = TW3 [1, 1] := by
   calc
@@ -345,7 +345,7 @@ private theorem triangleRule4_1 : TW4 [1, 1, 1] = TW4 [] := by
   simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleY_pow 2 3 4
 
 private theorem triangleRule4_2 : TW4 [1, 0, 1, 0, 1, 0, 1, 0] = TW4 [] := by
-  simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleYX_pow 2 3 4
+  simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleY_mul_sphericalTriangleX_pow 2 3 4
 
 private theorem triangleRule4_3 : TW4 [0, 1, 0, 1, 0, 1, 0] = TW4 [1, 1] := by
   calc
@@ -782,7 +782,7 @@ private theorem triangleRule5_1 : TW5 [1, 1, 1] = TW5 [] := by
   simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleY_pow 2 3 5
 
 private theorem triangleRule5_2 : TW5 [1, 0, 1, 0, 1, 0, 1, 0, 1, 0] = TW5 [] := by
-  simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleYX_pow 2 3 5
+  simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleY_mul_sphericalTriangleX_pow 2 3 5
 
 private theorem triangleRule5_3 : TW5 [0, 1, 0, 1, 0, 1, 0, 1, 0] = TW5 [1, 1] := by
   calc
@@ -1771,7 +1771,7 @@ private def triangleSwapFirst (p q r : ℕ) :
   sphericalTriangleHom p q r (sphericalTriangleY q p r)⁻¹ (sphericalTriangleX q p r)⁻¹
     (by rw [inv_pow, sphericalTriangleY_pow, inv_one])
     (by rw [inv_pow, sphericalTriangleX_pow, inv_one])
-    (by rw [← mul_inv_rev, inv_pow, sphericalTriangleYX_pow, inv_one])
+    (by rw [← mul_inv_rev, inv_pow, sphericalTriangleY_mul_sphericalTriangleX_pow, inv_one])
 
 private theorem triangleSwapFirst_left (p q r : ℕ) :
     (triangleSwapFirst q p r).comp (triangleSwapFirst p q r) = MonoidHom.id _ := by
@@ -1784,7 +1784,7 @@ private def triangleSwapLast (p q r : ℕ) :
   sphericalTriangleHom p q r (sphericalTriangleX p r q)⁻¹
     (sphericalTriangleY p r q * sphericalTriangleX p r q)
     (by rw [inv_pow, sphericalTriangleX_pow, inv_one])
-    (sphericalTriangleYX_pow p r q)
+    (sphericalTriangleY_mul_sphericalTriangleX_pow p r q)
     (by simpa only [mul_assoc, mul_inv_cancel, mul_one] using sphericalTriangleY_pow p r q)
 
 private theorem triangleSwapLast_left (p q r : ℕ) :
@@ -1833,7 +1833,7 @@ theorem finite_sphericalTriangleGroup_2_2 (n : ℕ) (hn : 0 < n) :
   let z := y * x
   have hx : x ^ 2 = 1 := sphericalTriangleX_pow 2 2 n
   have hy : y ^ 2 = 1 := sphericalTriangleY_pow 2 2 n
-  have hz : z ^ n = 1 := sphericalTriangleYX_pow 2 2 n
+  have hz : z ^ n = 1 := sphericalTriangleY_mul_sphericalTriangleX_pow 2 2 n
   have hfinite : IsOfFinOrder z := isOfFinOrder_iff_pow_eq_one.mpr ⟨n, hn, hz⟩
   have hnormal : ∀ g : SphericalTriangleGroup 2 2 n,
       ∃ k : ℤ, ∃ b : Bool, g = z ^ k * (if b then x else 1) := by

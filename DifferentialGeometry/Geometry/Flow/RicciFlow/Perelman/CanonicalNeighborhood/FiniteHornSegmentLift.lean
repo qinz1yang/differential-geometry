@@ -14,7 +14,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W]
+  [IsManifold ThreeSpaceModel ∞ W]
 
 private def endRayOfGeneral {E : UniformSpace.Completion W}
     (a : DifferentialGeometry.Geometry.EndRay E) : EndRay E where
@@ -25,7 +25,7 @@ private def endRayOfGeneral {E : UniformSpace.Completion W}
   minimizing := a.minimizing
 
 theorem finiteHorn_lift_completion_segment
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (i : ℕ)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (i : ℕ)
     {r : ℝ} (hr : 0 < r) (x : W)
     (f : Icc (0 : ℝ) 1 → UniformSpace.Completion W)
     (hf0 : f ⟨0, by norm_num⟩ = H.endpoint) (hf1 : f ⟨1, by norm_num⟩ = x)
@@ -49,7 +49,7 @@ theorem finiteHorn_lift_completion_segment
 variable [SigmaCompactSpace W]
 
 theorem finiteHorn_completion_segment_eq_endRay
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ a : EndRay H.endpoint, ∀ r : ℝ,
       0 < r → r < min a.length d → ∀ i : ℕ,
       ∀ f : Icc (0 : ℝ) 1 → UniformSpace.Completion W,

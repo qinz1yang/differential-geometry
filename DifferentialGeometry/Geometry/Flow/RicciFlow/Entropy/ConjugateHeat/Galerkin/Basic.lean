@@ -260,7 +260,7 @@ noncomputable def scalarGalerkinPert
     TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 2 →L[Real]
       TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0 :=
   lapDiff (I := I) (M := M) S.family.metric T t +
-    (conjA1 (I := I) (M := M) S T t).comp
+    (conjugateHeatPotentialOperator (I := I) (M := M) S T t).comp
       (tensorHsInclusion (I := I) (M := M)
         (g := S.family.metric (T : Real)) (r := 0) (s := 0)
         (show (1 : Real) ≤ 2 by norm_num))
@@ -327,7 +327,7 @@ theorem galerkinPert_fin_of
     exact scalarGalerkinVec_inc (I := I) (M := M) q F c
       (show (1 : Real) ≤ 2 by norm_num)
   have hA1 :
-      ((conjA1 (I := I) (M := M) S T s).comp
+      ((conjugateHeatPotentialOperator (I := I) (M := M) S T s).comp
           (tensorHsInclusion (I := I) (M := M)
             (g := q) (r := 0) (s := 0)
             (show (1 : Real) ≤ 2 by norm_num)) v2).coeff i =
@@ -336,7 +336,7 @@ theorem galerkinPert_fin_of
             (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul
               (I := I) (M := M) q 0 0
               (conjCoeff (I := I) (M := M) S ((T : Real) - s)) U)) i := by
-    rw [ContinuousLinearMap.comp_apply, hinc, conjA1, scalarPotH0_apply]
+    rw [ContinuousLinearMap.comp_apply, hinc, conjugateHeatPotentialOperator, scalarPotH0_apply]
     rw [tensorHsZeroEquivL2_symm_coeff]
     rw [scalarPotOp_apply_scalarH1Core (I := I) (M := M) q
       (conjCoeff (I := I) (M := M) S ((T : Real) - s)) ⟨v1, hv1⟩]
@@ -344,7 +344,7 @@ theorem galerkinPert_fin_of
     rw [scalarGalerkinRepr_eq (I := I) (M := M) q F c 1 0]
   change
     (lapDiff (I := I) (M := M) S.family.metric T s v2).coeff i +
-      ((conjA1 (I := I) (M := M) S T s).comp
+      ((conjugateHeatPotentialOperator (I := I) (M := M) S T s).comp
         (tensorHsInclusion (I := I) (M := M)
           (g := q) (r := 0) (s := 0)
           (show (1 : Real) ≤ 2 by norm_num)) v2).coeff i = _
@@ -375,7 +375,7 @@ theorem scalarGalerkinPert_fin
                   (I := I) (M := M) q 0 0
                   (conjCoeff (I := I) (M := M) S
                     ((T : Real) - s)) U)) i := by
-  filter_upwards [eventually_lapDiffA20_apply_scalarH2Core (I := I) (M := M)
+  filter_upwards [eventually_lapDiff_apply_scalarH2Core (I := I) (M := M)
     S.family.metric hS.smoothMetric T] with s hs
   exact galerkinPert_fin_of (I := I) (M := M) S T s hs
 
@@ -506,7 +506,7 @@ theorem scalarGalerkinField_norm_le
     (F : Finset (TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0)) (t : Real) (C : NNReal)
     (hLap : ‖lapDiff (I := I) (M := M) S.family.metric T t‖ ≤ 1)
-    (hPot : ‖conjA1 (I := I) (M := M) S T t‖ ≤ (C : Real))
+    (hPot : ‖conjugateHeatPotentialOperator (I := I) (M := M) S T t‖ ≤ (C : Real))
     (w : EuclideanSpace Real {i // i ∈ F}) :
     ‖scalarGalerkinField (I := I) (M := M) S T F t w‖ ≤
       scalarGalerkinFieldBound (I := I) (M := M) S T F C * ‖w‖ := by
@@ -536,7 +536,7 @@ theorem scalarGalerkinField_norm_le
   let Pot :
       TensorHs (I := I) (M := M) q 0 0 1 →L[Real]
         TensorHs (I := I) (M := M) q 0 0 0 :=
-    conjA1 (I := I) (M := M) S T t
+    conjugateHeatPotentialOperator (I := I) (M := M) S T t
   let Pert :
       TensorHs (I := I) (M := M) q 0 0 2 →L[Real]
         TensorHs (I := I) (M := M) q 0 0 0 :=
@@ -836,11 +836,11 @@ theorem exists_scalar_galerkin_solution
     ∃ G : ConjGalerkinTime, IsConjGalerkinTime (I := I) (M := M) S T G := by
   classical
   obtain ⟨tau2, htau2, htau2one, hcont2, _hmeas2, _hbound2, _hboundAE2⟩ :=
-    lapDiffA20_short (I := I) (M := M) S.family.metric hS.smoothMetric T
+    lapDiff_short_time_continuous_bound (I := I) (M := M) S.family.metric hS.smoothMetric T
       (epsilon := (1 : Real)) zero_lt_one
   obtain ⟨tau1, htau1, _htau1one, _C1, hcont1, _hmeas1, _hbound1,
       _hboundAE1⟩ :=
-    conjA1_short (I := I) (M := M) S hS T
+    exists_conjugateHeatPotentialOperator_bound_on_small_interval (I := I) (M := M) S hS T
   let tau : Real := min tau2 tau1
   have htau : 0 < tau := lt_min htau2 htau1
   have htau_one : tau ≤ 1 := (min_le_left tau2 tau1).trans htau2one
@@ -860,7 +860,7 @@ theorem exists_scalar_galerkin_solution
       (Set.Icc (0 : Real) tau) := by
     change ContinuousOn
       ((fun t : Real => lapDiff (I := I) (M := M) S.family.metric T t) +
-        fun t => conjA1 (I := I) (M := M) S T t |>.comp Inc)
+        fun t => conjugateHeatPotentialOperator (I := I) (M := M) S T t |>.comp Inc)
       (Set.Icc (0 : Real) tau)
     exact (hcont2.mono hIcc2).add hPot
   exact ⟨⟨tau⟩, exists_galerkin_solution_on (I := I) (M := M) S T htau htau_one hpert⟩

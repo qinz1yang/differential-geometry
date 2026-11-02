@@ -72,121 +72,121 @@ def p6FineC (η : ℝ) : ℝ :=
     (max (p6CapCs.{u} (p6FineEta η)) (capCollarCs.{u} η))
 
 def p6BadC (Γ : ClosedBirthConstants) : ℝ :=
-  max (p6FineC.{u} Γ.epsilon) (max (C1ceil.{u} Γ) (C2ceil.{u} Γ))
+  max (p6FineC.{u} Γ.epsilon) (max (surgeryFirstCeiling.{u} Γ) (surgerySecondCeiling.{u} Γ))
 
-def C1P6 (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) : ℝ :=
-  max (C1ceil.{u} Γ) (X Γ)
+def firstClosedTermCeiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) : ℝ :=
+  max (surgeryFirstCeiling.{u} Γ) (X Γ)
 
-def C2P6 (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) : ℝ :=
-  max (C2ceil.{u} Γ) (X Γ)
+def secondClosedTermCeiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) : ℝ :=
+  max (surgerySecondCeiling.{u} Γ) (X Γ)
 
-def p6X1std (Γ : ClosedBirthConstants) : ℝ :=
+def firstStandardAdditionalCeiling (Γ : ClosedBirthConstants) : ℝ :=
   max (p6CoarseC.{u} Γ.epsilon)
     (max (2 * (max (p6BadC.{u} Γ) 9 +
         Real.sqrt (p6BadC.{u} Γ)))
       (p6CapCs.{u} Γ.epsilon))
 
-def p6X2std (Γ : ClosedBirthConstants) : ℝ :=
+def secondStandardAdditionalCeiling (Γ : ClosedBirthConstants) : ℝ :=
   max (p6CoarseC.{u} Γ.epsilon)
     (max (1200000 * p6BadC.{u} Γ)
       (p6CapCs.{u} Γ.epsilon))
 
-theorem two_mul_bad_le_p6X1std (Γ : ClosedBirthConstants) :
-    2 * (max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ)) ≤ p6X1std.{u} Γ :=
+theorem two_mul_max_jointCeiling_add_sqrt_le_firstStandardAdditionalCeiling (Γ : ClosedBirthConstants) :
+    2 * (max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ)) ≤ firstStandardAdditionalCeiling.{u} Γ :=
   (le_max_left _ _).trans (le_max_right _ _)
 
-theorem mul1200k_bad_le_p6X2std (Γ : ClosedBirthConstants) :
-    1200000 * p6BadC.{u} Γ ≤ p6X2std.{u} Γ :=
+theorem jointCeiling_mul_le_secondStandardAdditionalCeiling (Γ : ClosedBirthConstants) :
+    1200000 * p6BadC.{u} Γ ≤ secondStandardAdditionalCeiling.{u} Γ :=
   (le_max_left _ _).trans (le_max_right _ _)
 
-theorem two_mul_fine_le_p6X1std (Γ : ClosedBirthConstants) :
+theorem two_mul_max_smallEtaCeiling_add_sqrt_le_firstStandardAdditionalCeiling (Γ : ClosedBirthConstants) :
     2 * (max (p6FineC.{u} Γ.epsilon) 9 + Real.sqrt (p6FineC.{u} Γ.epsilon)) ≤
-      p6X1std.{u} Γ := by
+      firstStandardAdditionalCeiling.{u} Γ := by
   have hc : p6FineC.{u} Γ.epsilon ≤ p6BadC.{u} Γ := le_max_left _ _
   have hm : max (p6FineC.{u} Γ.epsilon) 9 ≤ max (p6BadC.{u} Γ) 9 :=
     max_le_max hc le_rfl
   have hs : Real.sqrt (p6FineC.{u} Γ.epsilon) ≤ Real.sqrt (p6BadC.{u} Γ) :=
     Real.sqrt_le_sqrt hc
-  have hX := two_mul_bad_le_p6X1std.{u} Γ
+  have hX := two_mul_max_jointCeiling_add_sqrt_le_firstStandardAdditionalCeiling.{u} Γ
   linarith
 
-theorem mul1200k_fine_le_p6X2std (Γ : ClosedBirthConstants) :
-    1200000 * p6FineC.{u} Γ.epsilon ≤ p6X2std.{u} Γ := by
+theorem smallEtaCeiling_mul_le_secondStandardAdditionalCeiling (Γ : ClosedBirthConstants) :
+    1200000 * p6FineC.{u} Γ.epsilon ≤ secondStandardAdditionalCeiling.{u} Γ := by
   have hc : p6FineC.{u} Γ.epsilon ≤ p6BadC.{u} Γ := le_max_left _ _
-  have hX := mul1200k_bad_le_p6X2std.{u} Γ
+  have hX := jointCeiling_mul_le_secondStandardAdditionalCeiling.{u} Γ
   linarith
 
 theorem first_ceiling_le_first_closed_term_ceiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
-    C1ceil.{u} Γ ≤ C1P6.{u} X Γ :=
+    surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} X Γ :=
   le_max_left _ _
 
 theorem second_ceiling_le_second_closed_term_ceiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
-    C2ceil.{u} Γ ≤ C2P6.{u} X Γ :=
+    surgerySecondCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} X Γ :=
   le_max_left _ _
 
 theorem X_le (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
-    X Γ ≤ C1P6.{u} X Γ :=
+    X Γ ≤ firstClosedTermCeiling.{u} X Γ :=
   le_max_right _ _
 
 theorem additional_term_le_second_closed_term_ceiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
-    X Γ ≤ C2P6.{u} X Γ :=
+    X Γ ≤ secondClosedTermCeiling.{u} X Γ :=
   le_max_right _ _
 
 theorem oldC1_le (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
-    max Γ.C1s Γ.Cbirth ≤ C1P6.{u} X Γ :=
+    max Γ.C1s Γ.Cbirth ≤ firstClosedTermCeiling.{u} X Γ :=
   (Surgery.oldC1_le.{u} Γ).trans (first_ceiling_le_first_closed_term_ceiling X Γ)
 
 theorem oldC2_le (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
-    max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ)) ≤ C2P6.{u} X Γ :=
+    max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ)) ≤ secondClosedTermCeiling.{u} X Γ :=
   (Surgery.oldC2_le.{u} Γ).trans (second_ceiling_le_second_closed_term_ceiling X Γ)
 
 theorem one_le_firstClosedTermCeiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
-    1 ≤ C1P6.{u} X Γ :=
+    1 ≤ firstClosedTermCeiling.{u} X Γ :=
   (one_le_first_ceiling.{u} Γ).trans (first_ceiling_le_first_closed_term_ceiling X Γ)
 
 theorem one_le_secondClosedTermCeiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
-    1 ≤ C2P6.{u} X Γ :=
+    1 ≤ secondClosedTermCeiling.{u} X Γ :=
   (one_le_second_ceiling.{u} Γ).trans (second_ceiling_le_second_closed_term_ceiling X Γ)
 
 theorem coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard (Γ : ClosedBirthConstants) :
-    p6CoarseC.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ :=
-  le_trans (le_max_left _ _ : _ ≤ p6X1std.{u} Γ) (X_le p6X1std.{u} Γ)
+    p6CoarseC.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ :=
+  le_trans (le_max_left _ _ : _ ≤ firstStandardAdditionalCeiling.{u} Γ) (X_le firstStandardAdditionalCeiling.{u} Γ)
 
 theorem coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard (Γ : ClosedBirthConstants) :
-    p6CoarseC.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ :=
-  le_trans (le_max_left _ _ : _ ≤ p6X2std.{u} Γ) (additional_term_le_second_closed_term_ceiling p6X2std.{u} Γ)
+    p6CoarseC.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
+  le_trans (le_max_left _ _ : _ ≤ secondStandardAdditionalCeiling.{u} Γ) (additional_term_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ)
 
 theorem two_mul_fine_le (Γ : ClosedBirthConstants) :
     2 * max (p6CoarseC.{u} (p6FineEta Γ.epsilon)) 9 ≤
-      C1P6.{u} p6X1std.{u} Γ := by
+      firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ := by
   have hc : p6CoarseC.{u} (p6FineEta Γ.epsilon) ≤
       p6FineC.{u} Γ.epsilon := le_max_left _ _
   have hm : max (p6CoarseC.{u} (p6FineEta Γ.epsilon)) 9 ≤
       max (p6FineC.{u} Γ.epsilon) 9 := max_le_max hc le_rfl
   have hs := Real.sqrt_nonneg (p6FineC.{u} Γ.epsilon)
-  have hX := two_mul_fine_le_p6X1std.{u} Γ
-  have hC := X_le p6X1std.{u} Γ
+  have hX := two_mul_max_smallEtaCeiling_add_sqrt_le_firstStandardAdditionalCeiling.{u} Γ
+  have hC := X_le firstStandardAdditionalCeiling.{u} Γ
   linarith
 
 theorem thousand_mul_fine_le (Γ : ClosedBirthConstants) :
     1000 * p6CoarseC.{u} (p6FineEta Γ.epsilon) ≤
-      C2P6.{u} p6X2std.{u} Γ := by
+      secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
   have h1 := one_le_p6CoarseC.{u} (p6FineEta Γ.epsilon)
   have hc : p6CoarseC.{u} (p6FineEta Γ.epsilon) ≤
       p6FineC.{u} Γ.epsilon := le_max_left _ _
-  have hX := mul1200k_fine_le_p6X2std.{u} Γ
-  have hC := additional_term_le_second_closed_term_ceiling p6X2std.{u} Γ
+  have hX := smallEtaCeiling_mul_le_secondStandardAdditionalCeiling.{u} Γ
+  have hC := additional_term_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ
   linarith
 
 theorem capWitnessConstant_le_firstClosedTermCeiling_at_standard (Γ : ClosedBirthConstants) :
-    p6CapCs.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ :=
-  le_trans (((le_max_right _ _).trans (le_max_right _ _)) : _ ≤ p6X1std.{u} Γ)
-    (X_le p6X1std.{u} Γ)
+    p6CapCs.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ :=
+  le_trans (((le_max_right _ _).trans (le_max_right _ _)) : _ ≤ firstStandardAdditionalCeiling.{u} Γ)
+    (X_le firstStandardAdditionalCeiling.{u} Γ)
 
 theorem capWitnessConstant_le_secondClosedTermCeiling_at_standard (Γ : ClosedBirthConstants) :
-    p6CapCs.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ :=
-  le_trans (((le_max_right _ _).trans (le_max_right _ _)) : _ ≤ p6X2std.{u} Γ)
-    (additional_term_le_second_closed_term_ceiling p6X2std.{u} Γ)
+    p6CapCs.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
+  le_trans (((le_max_right _ _).trans (le_max_right _ _)) : _ ≤ secondStandardAdditionalCeiling.{u} Γ)
+    (additional_term_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ)
 
 theorem epsilon_mem (Γ : ClosedBirthConstants) : 0 < Γ.epsilon ∧ Γ.epsilon < 1 / 11 :=
   ⟨Γ.epsilon_pos, Γ.epsilon_small.trans (by norm_num)⟩
@@ -198,7 +198,7 @@ theorem exists_cap_witness_at_canonical_ceiling (Γ : ClosedBirthConstants) :
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m → ∀ x : ThreeBall,
       ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
-          (C1P6.{u} p6X1std.{u} Γ) (C2P6.{u} p6X2std.{u} Γ)
+          (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)
           (S.inclusion (S.witness.cap x)),
         W.capTubeHasNeckChart Γ.epsilon := by
   obtain ⟨Rcap, mcap, εcap, -, hεcap, hW⟩ :=

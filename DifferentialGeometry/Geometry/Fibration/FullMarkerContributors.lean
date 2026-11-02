@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.CloudPackets
+import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
 
 set_option autoImplicit false
@@ -58,7 +58,7 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 theorem fd_projected (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    {I : Type*} (ι : I → CGPMarkerIndex L) (t : Finset (CGPTag L Z))
+    {I : Type*} (ι : I → RetainedMarkerIndex L) (t : Finset (GlobalBlockIndex L Z))
     (ht : ∀ i, cgpMarkerTag L Z (ι i) ∈ t) (core : I → Set X)
     (hcore : ∀ i, core i ⊆ ball (cgpMarkerCentre L (ι i))
       (cgpMarkerDomain L (ι i) * ρ (cgpMarkerCentre L (ι i))))
@@ -82,7 +82,7 @@ theorem cgpProjMap_univ : cgpProjMap L Z Finset.univ = cgpGlobalMap L Z := by
   refine PiLp.ext fun a => ?_
   simp only [cgpProjMap, blockRestrict_apply, Finset.mem_univ, ite_true]
 
-theorem dist_block_le_projMap {t : Finset (CGPTag L Z)} {a : CGPTag L Z} (ha : a ∈ t)
+theorem dist_block_le_projMap {t : Finset (GlobalBlockIndex L Z)} {a : GlobalBlockIndex L Z} (ha : a ∈ t)
     (p q : X) :
     dist (cgpGlobalMap L Z p a) (cgpGlobalMap L Z q a) ≤
       dist (cgpProjMap L Z t p) (cgpProjMap L Z t q) := by
@@ -98,34 +98,34 @@ theorem fullMarker_edge (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K 
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (i : L.edge.finite_centres.toFinset) {px pu : X}
     (hpxi : px ∈ ball i.1 (100 * Δ * ρ i.1)) (hηx : |L.edge.coord i.1 px| ≤ 7 * Δ)
-    (htx : cgpHeight L px ≤ 7 * Δ) (hpu : pu ∈ fc27EdgeSet L 8)
-    (hmeet : (closedBall (cgpProjMap L Z (cgpQ2Tags L Z) pu) (80 * εc⁻¹ * (σ * ρ pu)) ∩
-      ball (cgpProjMap L Z (cgpQ2Tags L Z) px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty) :
-    dist (cgpProjMap L Z (cgpQ2Tags L Z) pu) (cgpProjMap L Z (cgpQ2Tags L Z) px) < ρ i.1 / 50 ∧
+    (htx : cgpHeight L px ≤ 7 * Δ) (hpu : pu ∈ edgeCloudSet L 8)
+    (hmeet : (closedBall (cgpProjMap L Z (cgpEdgeProjectionTags L Z) pu) (80 * εc⁻¹ * (σ * ρ pu)) ∩
+      ball (cgpProjMap L Z (cgpEdgeProjectionTags L Z) px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty) :
+    dist (cgpProjMap L Z (cgpEdgeProjectionTags L Z) pu) (cgpProjMap L Z (cgpEdgeProjectionTags L Z) px) < ρ i.1 / 50 ∧
       |L.edge.coord i.1 pu| < 351 / 49 * Δ ∧
-      cgpMarker L Z (.inr (.inr i)) (cgpProjMap L Z (cgpQ2Tags L Z) pu) = ρ i.1 := by
+      cgpMarker L Z (.inr (.inr i)) (cgpProjMap L Z (cgpEdgeProjectionTags L Z) pu) = ρ i.1 := by
   have hΔ0 : 0 < Δ := by linarith
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
   have hcutx : L.edge.cutoff i.1 px = 1 :=
     L.edge.cutoff_eq_one_of_le hΔ0 hi hpxi (by linarith) (by unfold cgpHeight at htx; linarith)
-  have hpx : px ∈ fc27EdgeSet L 8 := ⟨i, hpxi, by linarith, by linarith⟩
-  have hfullx : cgpMarker L Z (.inr (.inr i)) (cgpProjMap L Z (cgpQ2Tags L Z) px) = ρ i.1 := by
-    rw [cgpMarker_projMap L Z (edge_mem_cgpQ2Tags L Z i)]
+  have hpx : px ∈ edgeCloudSet L 8 := ⟨i, hpxi, by linarith, by linarith⟩
+  have hfullx : cgpMarker L Z (.inr (.inr i)) (cgpProjMap L Z (cgpEdgeProjectionTags L Z) px) = ρ i.1 := by
+    rw [cgpMarker_projMap L Z (edge_marker_mem_cgpEdgeProjectionTags L Z i)]
     change ρ i.1 * L.edge.cutoff i.1 px = ρ i.1
     rw [hcutx, mul_one]
-  have hFD : dist (cgpProjMap L Z (cgpQ2Tags L Z) pu) (cgpProjMap L Z (cgpQ2Tags L Z) px) <
+  have hFD : dist (cgpProjMap L Z (cgpEdgeProjectionTags L Z) pu) (cgpProjMap L Z (cgpEdgeProjectionTags L Z) px) <
       ρ i.1 / 50 :=
     fd_projected L Z hΔ hΛ hsmall
-      (fun j : L.edge.finite_centres.toFinset => (.inr (.inr j) : CGPMarkerIndex L))
-      (cgpQ2Tags L Z) (fun j => edge_mem_cgpQ2Tags L Z j)
+      (fun j : L.edge.finite_centres.toFinset => (.inr (.inr j) : RetainedMarkerIndex L))
+      (cgpEdgeProjectionTags L Z) (fun j => edge_marker_mem_cgpEdgeProjectionTags L Z j)
       (fun j => {p | p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |L.edge.coord j.1 p| ≤ 8 * Δ ∧
         cgpHeight L p ≤ 8 * Δ})
       (fun j p hp => hp.1)
       (fun j p hp => L.edge.cutoff_eq_one_of_le hΔ0 ((Set.Finite.mem_toFinset _).mp j.2) hp.1
         hp.2.1 hp.2.2)
-      (fc27EdgeSet L 8) (fun p hp => hp) hε hσ hσε hpx hpu i hfullx hmeet
-  have hblk := dist_block_le_projMap L Z (edge_mem_cgpQ2Tags L Z i) pu px
+      (edgeCloudSet L 8) (fun p hp => hp) hε hσ hσε hpx hpu i hfullx hmeet
+  have hblk := dist_block_le_projMap L Z (edge_marker_mem_cgpEdgeProjectionTags L Z i) pu px
   have hblk' : dist (WithLp.toLp 2 ((ρ i.1 * L.edge.cutoff i.1 pu) •
       planeAxis (L.edge.coord i.1 pu), ρ i.1 * L.edge.cutoff i.1 pu))
       (WithLp.toLp 2 ((ρ i.1 * 1) • planeAxis (L.edge.coord i.1 px), ρ i.1 * 1)) < ρ i.1 / 50 := by
@@ -143,7 +143,7 @@ theorem fullMarker_edge (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K 
     L.edge.cutoff_eq_one_of_le hΔ0 hi (by simpa [cgpMarkerCentre, cgpMarkerDomain] using hdom)
       (by nlinarith [abs_nonneg (L.edge.coord i.1 pu)]) (by unfold cgpHeight at htu; exact htu)
   refine ⟨hFD, hv, ?_⟩
-  rw [cgpMarker_projMap L Z (edge_mem_cgpQ2Tags L Z i)]
+  rw [cgpMarker_projMap L Z (edge_marker_mem_cgpEdgeProjectionTags L Z i)]
   change ρ i.1 * L.edge.cutoff i.1 pu = ρ i.1
   rw [hcutu, mul_one]
 
@@ -167,7 +167,7 @@ theorem fullMarker_circle
     (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (i : L.circle.finite_centres.toFinset) {px pu : X}
     (hpxi : px ∈ ball i.1 (200 * ρ i.1))
     (hηx : ‖cgpCoord L.toLocalChartFamily Z (.inl i) px‖ ≤ 7)
-    (hpu : pu ∈ fc04Set L.toLocalChartFamily Z 8)
+    (hpu : pu ∈ circleCloudSet L.toLocalChartFamily Z 8)
     (hmeet : (closedBall (cgpGlobalMap L.toLocalChartFamily Z pu) (80 * εc⁻¹ * (σ * ρ pu)) ∩
       ball (cgpGlobalMap L.toLocalChartFamily Z px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty) :
     dist (cgpGlobalMap L.toLocalChartFamily Z pu) (cgpGlobalMap L.toLocalChartFamily Z px) <
@@ -180,7 +180,7 @@ theorem fullMarker_circle
   have hF := cgpProjMap_univ L.toLocalChartFamily Z
   have hcutx : L.circle.cutoff i.1 px = 1 :=
     circle_cutoff_eq_one_of_coord_le L Z i hpxi (by linarith)
-  have hpx : px ∈ fc04Set L.toLocalChartFamily Z 8 := ⟨i, hpxi, by linarith⟩
+  have hpx : px ∈ circleCloudSet L.toLocalChartFamily Z 8 := ⟨i, hpxi, by linarith⟩
   have hfullx : cgpMarker L.toLocalChartFamily Z (.inl i)
       (cgpGlobalMap L.toLocalChartFamily Z px) = ρ i.1 := by
     change ρ i.1 * L.circle.cutoff i.1 px = ρ i.1
@@ -188,13 +188,13 @@ theorem fullMarker_circle
   have hFD : dist (cgpGlobalMap L.toLocalChartFamily Z pu)
       (cgpGlobalMap L.toLocalChartFamily Z px) < ρ i.1 / 50 := by
     have h := fd_projected L.toLocalChartFamily Z hΔ hΛ hsmall
-      (fun j : L.circle.finite_centres.toFinset => (.inl j : CGPMarkerIndex L.toLocalChartFamily))
+      (fun j : L.circle.finite_centres.toFinset => (.inl j : RetainedMarkerIndex L.toLocalChartFamily))
       Finset.univ (fun _ => Finset.mem_univ _)
       (fun j => {p | p ∈ ball j.1 (200 * ρ j.1) ∧
         ‖cgpCoord L.toLocalChartFamily Z (.inl j) p‖ ≤ 8})
       (fun j p hp => hp.1)
       (fun j p hp => circle_cutoff_eq_one_of_coord_le L Z j hp.1 hp.2)
-      (fc04Set L.toLocalChartFamily Z 8) (fun p hp => hp) hε hσ hσε hpx hpu i
+      (circleCloudSet L.toLocalChartFamily Z 8) (fun p hp => hp) hε hσ hσε hpx hpu i
       (by rw [hF]; exact hfullx) (by rw [hF]; exact hmeet)
     rwa [hF] at h
   have hblk : dist (cgpGlobalMap L.toLocalChartFamily Z pu (.inl i))
@@ -225,13 +225,13 @@ theorem fullMarker_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K 
     (hpxi : px ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hηx : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord px| ≤
       7 * 10 ^ 5 * Δ)
-    (hpu : pu ∈ fc27SlimSet L 8)
-    (hmeet : (closedBall (cgpProjMap L Z (cgpQ3Tags L Z) pu) (80 * εc⁻¹ * (σ * ρ pu)) ∩
-      ball (cgpProjMap L Z (cgpQ3Tags L Z) px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty) :
-    dist (cgpProjMap L Z (cgpQ3Tags L Z) pu) (cgpProjMap L Z (cgpQ3Tags L Z) px) < ρ i.1 / 50 ∧
+    (hpu : pu ∈ slimCloudSet L 8)
+    (hmeet : (closedBall (cgpProjMap L Z (cgpSlimProjectionTags L Z) pu) (80 * εc⁻¹ * (σ * ρ pu)) ∩
+      ball (cgpProjMap L Z (cgpSlimProjectionTags L Z) px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty) :
+    dist (cgpProjMap L Z (cgpSlimProjectionTags L Z) pu) (cgpProjMap L Z (cgpSlimProjectionTags L Z) px) < ρ i.1 / 50 ∧
       |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord pu| <
         351 / 49 * (10 ^ 5 * Δ) ∧
-      cgpMarker L Z (.inr (.inl i)) (cgpProjMap L Z (cgpQ3Tags L Z) pu) = ρ i.1 := by
+      cgpMarker L Z (.inr (.inl i)) (cgpProjMap L Z (cgpSlimProjectionTags L Z) pu) = ρ i.1 := by
   have hΔ0 : 0 < Δ := by linarith
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
@@ -239,16 +239,16 @@ theorem fullMarker_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K 
   have hcutx : L.slim.cutoff i.1 px = 1 := by
     rw [hcut]
     exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hpxi (by linarith)
-  have hpx : px ∈ fc27SlimSet L 8 := ⟨i, hpxi, by linarith⟩
-  have hfullx : cgpMarker L Z (.inr (.inl i)) (cgpProjMap L Z (cgpQ3Tags L Z) px) = ρ i.1 := by
-    rw [cgpMarker_projMap L Z (slim_mem_cgpQ3Tags L Z i)]
+  have hpx : px ∈ slimCloudSet L 8 := ⟨i, hpxi, by linarith⟩
+  have hfullx : cgpMarker L Z (.inr (.inl i)) (cgpProjMap L Z (cgpSlimProjectionTags L Z) px) = ρ i.1 := by
+    rw [cgpMarker_projMap L Z (slim_marker_mem_cgpSlimProjectionTags L Z i)]
     change ρ i.1 * L.slim.cutoff i.1 px = ρ i.1
     rw [hcutx, mul_one]
-  have hFD : dist (cgpProjMap L Z (cgpQ3Tags L Z) pu) (cgpProjMap L Z (cgpQ3Tags L Z) px) <
+  have hFD : dist (cgpProjMap L Z (cgpSlimProjectionTags L Z) pu) (cgpProjMap L Z (cgpSlimProjectionTags L Z) px) <
       ρ i.1 / 50 :=
     fd_projected L Z hΔ hΛ hsmall
-      (fun j : L.slim.finite_centres.toFinset => (.inr (.inl j) : CGPMarkerIndex L))
-      (cgpQ3Tags L Z) (fun j => slim_mem_cgpQ3Tags L Z j)
+      (fun j : L.slim.finite_centres.toFinset => (.inr (.inl j) : RetainedMarkerIndex L))
+      (cgpSlimProjectionTags L Z) (fun j => slim_marker_mem_cgpSlimProjectionTags L Z j)
       (fun j => {p | p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
         |(L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| ≤ 8 * 10 ^ 5 * Δ})
       (fun j p hp => by
@@ -261,8 +261,8 @@ theorem fullMarker_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K 
         change L.slim.cutoff j.1 p = 1
         rw [slimFamily_cutoff_eq L ((Set.Finite.mem_toFinset _).mp j.2)]
         exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp.1 hp.2)
-      (fc27SlimSet L 8) (fun p hp => hp) hε hσ hσε hpx hpu i hfullx hmeet
-  have hblk := dist_block_le_projMap L Z (slim_mem_cgpQ3Tags L Z i) pu px
+      (slimCloudSet L 8) (fun p hp => hp) hε hσ hσε hpx hpu i hfullx hmeet
+  have hblk := dist_block_le_projMap L Z (slim_marker_mem_cgpSlimProjectionTags L Z i) pu px
   have hblk' : dist (WithLp.toLp 2 ((ρ i.1 * L.slim.cutoff i.1 pu) •
       planeAxis ((L.slim.centre i.1 hi).coord pu), ρ i.1 * L.slim.cutoff i.1 pu))
       (WithLp.toLp 2 ((ρ i.1 * 1) • planeAxis ((L.slim.centre i.1 hi).coord px), ρ i.1 * 1)) <
@@ -286,7 +286,7 @@ theorem fullMarker_slim (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K 
     rw [hcut]
     exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hdom' (by nlinarith)
   refine ⟨hFD, hv, ?_⟩
-  rw [cgpMarker_projMap L Z (slim_mem_cgpQ3Tags L Z i)]
+  rw [cgpMarker_projMap L Z (slim_marker_mem_cgpSlimProjectionTags L Z i)]
   change ρ i.1 * L.slim.cutoff i.1 pu = ρ i.1
   rw [hcutu, mul_one]
 

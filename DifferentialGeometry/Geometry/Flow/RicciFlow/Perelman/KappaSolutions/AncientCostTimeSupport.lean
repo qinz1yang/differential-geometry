@@ -141,7 +141,7 @@ private theorem continuous_lRegularizedLagrangian_real_parameter
       (F.S.base.metric (0 - z.2 ^ 2)).inner (alpha z)
         (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)
         (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)) := hkin0
-  let hSc : ScalarSTContOn (I := I) (M := F.M) F.S := ⟨F.isSolution.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := F.M) F.S := ⟨F.isSolution.scalarCont⟩
   have hscalarBase : Continuous
       (fun z : {t : ℝ // t ∈ ancientTimeInterval.carrier} × F.M =>
         F.S.scalar z.1.1 z.2) := hSc.continuous_subtype

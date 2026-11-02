@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockDataBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNrDoubling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Pre841E2ESeedScale
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingTowerSeedScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -31,10 +31,10 @@ theorem nrDoubling_of_lookahead {pBase : CutoffParameters} {C : ClosedBirthConst
     ∃ C' T₀ : ℝ, ∀ t : ℝ, T₀ ≤ t → q.neckRadius (3 * t / 4) ≤ C' * q.neckRadius t :=
   nrDoubling_of_blockRatio_three hanti hpos (nrBlockRatio_of_lookahead T q hobs hlook)
 
-theorem exists_pre841Data_of_retention_blockRadius (P : OrientedThreeStage.{u})
+theorem exists_kappaNoncollapsing_of_retention_blockRadius (P : OrientedThreeStage.{u})
     (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
+      (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
       ((∃ C' : ℝ, ∃ k₀ : ℕ, ∀ j : ℕ, k₀ ≤ j → rad j ≤ C' * rad (j + 1)) →
       ∀ {A : ℝ}, 0 < A → CollarWindowSupply.{u} N.params →
@@ -82,7 +82,7 @@ theorem exists_pre841Data_of_retention_blockRadius (P : OrientedThreeStage.{u})
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
       (∀ n, R n ≤ (N.params.neckRadius (t n) ^ 2)⁻¹) →
-      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
+      Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR)) := by
   obtain ⟨F, N, rad, Df, εf, cap, mf, hrad, hnr1, hev, hdomK3, hdomE, hdomU, hbridge⟩ :=
     exists_blockData_nrBridge P g
   refine ⟨F, N, rad, hbridge, fun hrat => ?_⟩
@@ -94,7 +94,7 @@ theorem exists_pre841Data_of_retention_blockRadius (P : OrientedThreeStage.{u})
     refine ⟨C', k₀, fun k hk => ?_⟩
     rw [hbridge k, hbridge (k + 1)]
     exact h (k + 1) (by omega)
-  exact nonempty_pre841Data_of_retention_seedScale N rad Df εf cap mf hrad hnr1 hev hdomK3
+  exact nonempty_kappaNoncollapsing_of_retention_seedScale N rad Df εf cap mf hrad hnr1 hev hdomK3
     hdomE hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s
     hst y R hR hradii hwin hdist
     (nrDoubling_of_blockRatio_three N.radius_antitone

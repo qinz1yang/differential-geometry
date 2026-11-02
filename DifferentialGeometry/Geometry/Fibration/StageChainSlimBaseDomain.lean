@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 section Generic
 
@@ -80,41 +80,41 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem exists_face_halfChart
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (hεr : εr < 1 / 2) {Tb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
-    {y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (hεr : εr < 1 / 2) {Tb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
+    {y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hyF : y ∈ C.slimFacePoints)
     (hyT : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' Tb : Set C.slimBs)) :
     ∃ d : DifferentialGeometry.Topology.HalfChart C.slimBs (Tb ∩ C.slimC3),
       y ∈ d.O := by
   obtain ⟨k, q, ⟨hqF, hqU⟩, rfl⟩ := mem_iUnion.mp hyF
-  have hfr := (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).2.2.1
+  have hfr := (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).2.2.1
   have hqF' : q ∈ zspFace P.toLocalChartFamily P.zero k C.E := hfr ▸ hqF
   obtain ⟨i, hY, hloc, -, hne, h0⟩ := C.slim_face_chart hεr k hqF' hqU
   obtain ⟨N, hN, hqN, hNdom⟩ := C.slim_local_domain hεr k hqF
   obtain ⟨-, OT, hOT, hyOT, hOTT⟩ :=
     DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp hyT
   obtain ⟨G, hG, hGB⟩ := C.slimAtlas.piece_relOpen i
-  set t₀ := C.toChain.gaf07SlimCoord i q with ht₀
+  set t₀ := C.toChain.slimChartCoord i q with ht₀
   have hψq : C.slimParam i t₀ = C.slimMap q := (hloc q hY).2
   have hψs := (C.slimParam_spec i).1
   set U : Set ℝ := C.slimAtlas.dom i ∩ C.slimParam i ⁻¹'
     (G ∩ OT ∩ N ∩ {w | (w (.inr (.inr (.inr (.inl k))))).snd ≠ 0}) with hU
-  have hvopen : IsOpen {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) |
+  have hvopen : IsOpen {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) |
       (w (.inr (.inr (.inr (.inl k))))).snd ≠ 0} :=
-    isOpen_ne_fun (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    isOpen_ne_fun (blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inr (.inl k))))).continuous continuous_const
   have hUo : IsOpen U := (C.slimAtlas.continuousOn_param i).isOpen_inter_preimage
     (C.slimAtlas.isOpen_dom i) (((hG.inter hOT).inter hN).inter hvopen)
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  obtain ⟨-, -, -, -, -, -, O, -, hFO, hOprop, -⟩ := C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k
+  obtain ⟨-, -, -, -, -, -, O, -, hFO, hOprop, -⟩ := C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k
   have hvq : (C.slimMap q (.inr (.inr (.inr (.inl k))))).snd ≠ 0 := by
     change ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E q)
       (.inr (.inr (.inr (.inl k))))).snd ≠ 0
@@ -125,7 +125,7 @@ theorem exists_face_halfChart
   have hdom : t₀ ∈ C.slimAtlas.dom i := by
     refine ⟨(hloc q hY).1, ?_⟩
     change C.slimParam i t₀ ∈
-      gaf07SlimRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets
+      slimRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas
     rw [hψq]
     exact hqU.2
   have hqG : C.slimMap q ∈ G := by
@@ -139,7 +139,7 @@ theorem exists_face_halfChart
       P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k (C.slimParam i t)) U := by
     intro t ht
     have hb := zero_base_function_smooth (.inr (.inr (.inr (.inl k))) :
-      CGPTag P.toLocalChartFamily P.zero) (C.slimParam i t) ht.2.2
+      GlobalBlockIndex P.toLocalChartFamily P.zero) (C.slimParam i t) ht.2.2
     have hψt : ContDiffAt ℝ ∞ (C.slimParam i) t :=
       hψs.contDiffAt (isOpen_ball.mem_nhds ht.1.1)
     exact ((hb.comp t hψt).of_le (by simp)).contDiffWithinAt
@@ -206,7 +206,7 @@ theorem exists_face_halfChart
     exact ⟨by linarith only [hδ'], by linarith only [hδ']⟩
 
 theorem exists_compact_slim_base_and_interior_domain
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     ∃ K₃ D₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
       D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
@@ -237,7 +237,7 @@ theorem exists_compact_slim_base_and_interior_domain
       (C.slim_regular hεr) (hfront.trans subset_union_right)
   set Tb := ⋃ r, C.slimAtlas.param (c' r) '' Icc (a r) (b' r) with hTb
   have hch : ∀ y : Tb, ∃ d : DifferentialGeometry.Topology.HalfChart C.slimBs Tb,
-      (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := fun y =>
+      (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := fun y =>
     C.slimAtlas.exists_halfChart_of_cover (fun r => ⟨(hab r).1, (hab r).2.1⟩) hgen y.2
   choose ch hch using hch
   obtain ⟨K₃, hK₃⟩ := DifferentialGeometry.Topology.exists_smoothCompactOneDomain ⟨ch, hch⟩ hcpt
@@ -259,7 +259,7 @@ theorem exists_compact_slim_base_and_interior_domain
       · exact (hab r).2.2.2 hyF
   have hch' : ∀ y : ↥(Tb ∩ C.slimC3),
       ∃ d : DifferentialGeometry.Topology.HalfChart C.slimBs (Tb ∩ C.slimC3),
-        (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := by
+        (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈ d.O := by
     rintro ⟨y, hyT, hyC⟩
     by_cases hyi : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 :
         Set C.slimBs)
@@ -284,12 +284,12 @@ theorem exists_compact_slim_base_and_interior_domain
   rw [hD₃, hK₃]
   exact h1
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 theorem exists_compact_slim_base {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     ∃ K₃ D₃ : DifferentialGeometry.Topology.SmoothCompactOneDomain C.slimBs,
       D₃.carrier = K₃.carrier ∩ C.slimC3 ∧

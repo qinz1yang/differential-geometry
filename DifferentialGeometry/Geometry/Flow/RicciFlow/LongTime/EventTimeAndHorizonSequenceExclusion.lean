@@ -715,7 +715,7 @@ theorem hbd_hor_late {P : OrientedThreeStage.{u}} {g : P.Metric}
     hgood' hwin2 hwin3 hroom' hradii'
     (fun k => ⟨(hlt k).1, (hlt k).2.trans_eq (hH (φ k)).2⟩)
 
-theorem hcapWL_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem left_localized_bad_at_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 →
     (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),

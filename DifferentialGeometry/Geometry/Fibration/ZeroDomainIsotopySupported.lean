@@ -56,19 +56,19 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 def zspIsoFamily (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) : ℝ × X → ℝ :=
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : ℝ × X → ℝ :=
   fun q => zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) +
     Real.smoothTransition q.1 *
       (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) *
-        (zspQCLM L Z k (f q.2) + 2 / 5 -
+        (zeroBlockRadialFunctional L Z k (f q.2) + 2 / 5 -
           (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2)) - 2 / 5
 
 theorem supported_isotopy_kernel
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -103,7 +103,7 @@ theorem supported_isotopy_kernel
       zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) +
         Real.smoothTransition q.1 *
           (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2) *
-            (zspQCLM L Z k (f q.2) + 2 / 5 -
+            (zeroBlockRadialFunctional L Z k (f q.2) + 2 / 5 -
               (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial q.2)) = 2 / 5 := by
     intro q hq
     unfold zspIsoFamily at hq
@@ -124,7 +124,7 @@ theorem supported_isotopy_kernel
         zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
           Real.smoothTransition q.1 *
             (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-              (zspQCLM L Z k (f z) + 2 / 5 -
+              (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
                 (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) q.2 :=
       ((hh0.add (contMDiff_const.mul hk)) q.2).mdifferentiableAt (by simp)
     have hm := (hd.hasMFDerivAt.sub (hasMFDerivAt_const (I := 𝓘(ℝ, E3)) (I' := 𝓘(ℝ, ℝ))
@@ -133,7 +133,7 @@ theorem supported_isotopy_kernel
         zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
           Real.smoothTransition q.1 *
             (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-              (zspQCLM L Z k (f z) + 2 / 5 -
+              (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
                 (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) -
         fun _ => (2 / 5 : ℝ) := rfl
     rw [heq, hm]
@@ -179,7 +179,7 @@ theorem supported_isotopy_kernel
   have hs1 : ∀ x, zspIsoFamily L Z k f (1, x) =
       zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) +
         zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) *
-          (zspQCLM L Z k (f x) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f x) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) - 2 / 5 := by
     intro x
     simp only [zspIsoFamily, Real.smoothTransition.one, one_mul]
@@ -194,7 +194,7 @@ theorem supported_isotopy_kernel
       exact standardSmoothRamp_le_iff.symm
     have h2 : {z | zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
         zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM L Z k (f z) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) ≤ 2 / 5} =
         {x | zspIsoFamily L Z k f (1, x) ≤ 0} := by
       ext x
@@ -209,7 +209,7 @@ theorem supported_isotopy_kernel
       exact standardSmoothRamp_eq_iff.symm
     have h2 : {z | zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
         zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM L Z k (f z) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) = 2 / 5} =
         {x | zspIsoFamily L Z k f (1, x) = 0} := by
       ext x

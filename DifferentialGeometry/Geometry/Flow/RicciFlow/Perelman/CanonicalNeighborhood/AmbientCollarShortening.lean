@@ -12,22 +12,22 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_fixed_ambient_collar_shortening_constants :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric IC Cylinder)
-      (g : ℝ → SmoothRiemannianMetric I3 M)
-      (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
+      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →
       univ ×ˢ Icc (-H₀) H₀ ⊆ U → ∀ (p q : Sphere 2) (gamma : ℝ → M),
-      ContMDiffOn 𝓘(ℝ, ℝ) I3 1 gamma (Icc (0 : ℝ) 1) →
+      ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
       gamma 0 = F (p, 0) → gamma 1 = F (q, 0) →
       (∃ s ∈ Icc (0 : ℝ) 1, gamma s ∉ F '' (univ ×ˢ Icc (-H₀) H₀)) →
       ∃ shortcut : ℝ → M,
         shortcut 0 = gamma 0 ∧ shortcut 1 = gamma 1 ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) I3 1 shortcut (Icc (0 : ℝ) 1) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 shortcut (Icc (0 : ℝ) 1) ∧
         (∀ s ∈ Icc (0 : ℝ) 1, shortcut s ∈ F '' (univ ×ˢ ({0} : Set ℝ))) ∧
         metricPathELength (g 0) shortcut 0 1 + ENNReal.ofReal (1 / 2 : ℝ) <
           metricPathELength (g 0) gamma 0 1 := by
@@ -53,14 +53,14 @@ theorem exists_fixed_ambient_collar_shortening_constants :
     _ ≤ _ := hlower
 
 theorem exists_fixed_ambient_collar_trapping_constants :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric IC Cylinder)
-      (g : ℝ → SmoothRiemannianMetric I3 M)
-      (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
+      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →
       univ ×ˢ Icc (-H₀) H₀ ⊆ U → ∀ (p q : Sphere 2) (gamma : ℝ → M),
-      ContMDiffOn 𝓘(ℝ, ℝ) I3 1 gamma (Icc (0 : ℝ) 1) →
+      ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
       gamma 0 = F (p, 0) → gamma 1 = F (q, 0) →
       metricPathELength (g 0) gamma 0 1 ≤
         riemannianEDistOf (g 0) (gamma 0) (gamma 1) + ENNReal.ofReal (1 / 2 : ℝ) →

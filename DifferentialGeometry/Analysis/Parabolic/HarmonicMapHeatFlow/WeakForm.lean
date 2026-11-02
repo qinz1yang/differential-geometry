@@ -87,7 +87,7 @@ theorem harmonicMapFlowUnknown_smul
       (c • (S.toSection x) (unitZeroSec (I := I) (M := M) x)) = _
   rw [map_smul]
 
-noncomputable def harmonicMapFlowUnknownLM
+noncomputable def harmonicMapFlowUnknownLinearMap
     (g₀ : SmoothRiemannianMetric I M) (x : M) :
     SmoothCcTensor g₀ 0 1 →ₗ[ℝ] TangentSpace I x where
   toFun S := harmonicMapFlowUnknown (I := I) g₀ S x
@@ -96,9 +96,9 @@ noncomputable def harmonicMapFlowUnknownLM
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-@[simp] theorem harmonicMapFlowUnknownLM_apply
+@[simp] theorem harmonicMapFlowUnknownLinearMap_apply
     (g₀ : SmoothRiemannianMetric I M) (x : M) (S : SmoothCcTensor g₀ 0 1) :
-    harmonicMapFlowUnknownLM (I := I) g₀ x S = harmonicMapFlowUnknown (I := I) g₀ S x := rfl
+    harmonicMapFlowUnknownLinearMap (I := I) g₀ x S = harmonicMapFlowUnknown (I := I) g₀ S x := rfl
 
 noncomputable def harmonicMapFlowUnknownSec
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 1) :

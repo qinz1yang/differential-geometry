@@ -165,12 +165,12 @@ theorem scalarRegularityOfSolution
       hscaled x
 
 omit [SigmaCompactSpace M] in
-theorem scalarSTContOfSolution
+theorem scalarContinuousOnOfSolution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) :
-    ScalarSTContOn (I := I) (M := M) S := by
-  exact CanonicalScalarRegularOn.toScalarSTCont (I := I) (M := M)
+    ScalarContinuousOn (I := I) (M := M) S := by
+  exact CanonicalScalarRegularOn.toScalarContinuousOn (I := I) (M := M)
     (scalarRegularityOfSolution (I := I) S hS)
 
 omit [SigmaCompactSpace M] in
@@ -342,7 +342,7 @@ theorem ricciLapOfSolution
     fun t x => DifferentialGeometry.Geometry.Operator.roughLap0STensor (I := I) (S.base.metric t)
                  (nabla2A t x)
   let f : Real -> M -> Real :=
-    fun t y => DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (S.base.metric t) y
+    fun t y => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.base.metric t) y
                  (A t y)
   have hf : ∀ t : Real,
       ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) (f t) := by
@@ -502,7 +502,7 @@ theorem smoothOfSolution
     IsSmoothSolutionOn (I := I) (M := M) S := by
   exact
     { isSolution := hS
-      scalarSTCont := scalarSTContOfSolution (I := I) S hS
+      scalarContinuousOn := scalarContinuousOnOfSolution (I := I) S hS
       scalarRegular := scalarRegularityOfSolution (I := I) S hS
       ricciRegular := ricciRegularityOfSolution (I := I) S hS
       scalarEvolution := scalarEvolution_of_isSolution (I := I) S hS

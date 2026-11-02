@@ -29,7 +29,7 @@ private theorem removedBand_disjoint_boundarySphere (b : T.Boundary) :
 
 theorem closedBand_subset_or_capCore_union_cylinder_cutting_side
     {K : Set M} (cap : CapCore K) (b : T.Boundary)
-    (R : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
     (hRzero : ∀ q : Sphere 2, R (q, 0) = T.boundarySphere b q)
     (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -94,10 +94,10 @@ theorem closedBand_subset_or_capCore_union_cylinder_cutting_side
 
 section
 
-variable [IsManifold I3 ∞ M] [SigmaCompactSpace M] [PreconnectedSpace M]
+variable [IsManifold ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [PreconnectedSpace M]
 
 private theorem spatial_cap_or_whole_with_domain_of_not_spatial_neck
-    {J : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) J}
     {eps C1 C2 t : ℝ} {x : M}
     (W : CanonicalWitness S eps C1 C2 x t)
     (hchart : W.capTubeHasNeckChart eps)
@@ -134,16 +134,16 @@ private theorem spatial_cap_or_whole_with_domain_of_not_spatial_neck
       (div_le_div_of_nonneg_right (by norm_num) (Real.sqrt_nonneg _)))
 
 theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
-    {J : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) J)
+    {J : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
     {eps C1 C2 t : ℝ} (heps : eps ≤ 1 / 8646)
-    (b : T.Boundary) (R : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (b : T.Boundary) (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
     (hRzero : ∀ q : Sphere 2, R (q, 0) = T.boundarySphere b q)
     (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
       (⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
         range (T.boundarySphere b))
     {p : M} (nk : SpatialNeck (S.base.metric t) eps p) (a : ℝ) (ha : |a| ≤ 4)
-    (κ : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
+    (κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
     (hRone : ∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a))
     (W : CanonicalWitness S eps C1 C2 (nk.map (nk.center, a)) t)
     (hchart : W.capTubeHasNeckChart eps)
@@ -198,7 +198,7 @@ variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
 theorem cylinder_subset_image_compl_retainedCore
     (b : E.tubes.Boundary) (q₀ : Sphere 2)
     (hb : E.tubes.coreBoundarySphere b q₀ ∉ E.retainedCore)
-    (R : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
     (hRzero : ∀ q : Sphere 2, R (q, 0) = E.tubes.boundarySphere b q)
     (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -323,7 +323,7 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph IC I3 Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
             (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -333,7 +333,7 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder
             ∀ (p : (H.stage i.castSucc).Carrier)
               (nk : SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
-              ∀ κ : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+              ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
                 (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
                 ∀ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2
                     (nk.map (nk.center, a)) t,
@@ -482,7 +482,7 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder_of_cutting
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 → C2 ≤ C →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph IC I3 Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
             (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -492,7 +492,7 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder_of_cutting
             ∀ (p : (H.stage i.castSucc).Carrier)
               (nk : SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
-              ∀ κ : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+              ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
                 (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
                 ∀ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2
                     (nk.map (nk.center, a)) t,
@@ -544,7 +544,7 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps : ℝ, eps ≤ 1 / 8646 →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph IC I3 Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
             (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -554,7 +554,7 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
             ∀ (p : (H.stage i.castSucc).Carrier)
               (nk : SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
-              ∀ κ : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+              ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
                 (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
                 ∀ U : Set (H.stage i.castSucc).Carrier,
                   (∀ x ∈ U, ∀ y ∈ U,
@@ -626,7 +626,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_cutting_scale
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 → C2 ≤ C →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph IC I3 Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
             (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -636,7 +636,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_cutting_scale
             ∀ (p : (H.stage i.castSucc).Carrier)
               (nk : SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
-              ∀ κ : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+              ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
                 (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
                 ∀ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2
                     (nk.map (nk.center, a)) t,

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem H_envelope_eventually_bbr03 :
+theorem eventually_exists_firstVolumeScale_envelope_of_no_threshold :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
         NearlyCuspidalBoundary W g K w → Prop),
@@ -40,7 +40,7 @@ theorem H_envelope_eventually_bbr03 :
     exists_boundary_counterexample_sequence_of_no_threshold K A hδ₀ Good hno
   exact ⟨W, hW, g, B, fun n => (hseq n).2.2, hP hδ₀ hδ₀S K hK W g B (fun n => (hseq n).1)⟩
 
-theorem scale_row_bbr03 :
+theorem eventually_exists_smooth_firstVolumeScale_between_and_small_on_collar_of_no_threshold :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
         NearlyCuspidalBoundary W g K w → Prop),
@@ -69,7 +69,7 @@ theorem scale_row_bbr03 :
     exists_boundary_counterexample_sequence_of_no_threshold K A hδ₀ Good hno
   exact ⟨W, hW, g, B, fun n => (hseq n).2.2, hP hδ₀ hδ₀S K hK W g B (fun n => (hseq n).1)⟩
 
-theorem row_counterexample_bbr03 :
+theorem standing_inequality_and_derivative_bounds_of_no_threshold :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
         NearlyCuspidalBoundary W g K w → Prop),
@@ -96,7 +96,7 @@ theorem row_counterexample_bbr03 :
   exact ⟨W, hW, g, B, fun n => (hseq n).2.2,
     hP hδ₀ hδ₀S K hK A W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-theorem row_eventually_bbr03 :
+theorem eventually_exists_smooth_firstVolumeScale_between_and_normalizedCenterMetric_bounds_of_no_threshold :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
@@ -149,7 +149,7 @@ theorem row_eventually_bbr03 :
   exact ⟨W, hW, g, B, fun n => (hseq n).2.2,
     hP hδ₀ hδ₀S K hK A hA W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
 
-theorem eventually_strict_scale_boundary_bbr03 :
+theorem eventually_exists_smooth_firstVolumeScale_strict_between_and_le_on_collar_of_no_threshold :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (Good : ∀ (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
         NearlyCuspidalBoundary W g K w → Prop),
@@ -194,7 +194,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem witnesses_at_scale_boundary_bbr03 :
+theorem exists_model_witness_at_scale_on_completion_of_no_threshold :
     ∃ δStar > 0, ∀ (K : ℕ), 10 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < 4 * Real.pi / 3 →

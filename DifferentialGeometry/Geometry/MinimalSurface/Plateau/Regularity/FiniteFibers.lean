@@ -24,7 +24,7 @@ private theorem morrey_interior_locally_finite_fibers
     ∃ s : Set closedDisk, IsOpen s ∧ a ∈ s ∧
       ∀ y : M, (s ∩ u ⁻¹' {y}).Finite := by
   obtain ⟨m, B, _, _, _, hrest⟩ :=
-    DiskRegularity.ConsumerAudit.morrey_leading_projection_branched_coordinate hu hγ ha
+    DiskRegularity.morrey_leading_projection_branched_coordinate hu hγ ha
   dsimp only at hrest
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, ρ, hρ, _, e,
     hesource, he, _, _, _, _, _, _, hepower⟩ := hrest
@@ -50,7 +50,7 @@ private theorem morrey_interior_locally_finite_fibers
     have hzy : u z = y := hz.2
     exact ⟨hz.1, by simpa only [diskExtension_coe] using hzy⟩
 
-theorem DiskRegularity.ConsumerAudit.morrey_finite_fibers_of_boundary_fibers_singleton
+theorem DiskRegularity.morrey_finite_fibers_of_boundary_fibers_singleton
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]

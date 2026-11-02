@@ -32,13 +32,13 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem rank_eq_src (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤ 1 / 4)
@@ -59,7 +59,7 @@ theorem rank_eq_src (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : �
 
 include C in
 def basesCore (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤ 1 / 4)
-    (hb : b ≤ 1 / (1000 * Δ)) : BoundaryGaf02BasesCore C.toChain where
+    (hb : b ≤ 1 / (1000 * Δ)) : BoundaryStageBasesCore C.toChain where
   source := C.baseSource
   isOpen_source := fun st hst => by
     fin_cases st
@@ -156,7 +156,7 @@ def basesCore (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤
 include C in
 theorem exists_basesCore_noEmb (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) :
-    ∃ Bc : BoundaryGaf02BasesCore C.toChain,
+    ∃ Bc : BoundaryStageBasesCore C.toChain,
       (∀ st, ∀ p ∈ Bc.source st,
         (actualSlots S).cutoff st (C.toChain.stage st.castSucc p) = 1) ∧
       (∀ st, Bc.base st = C.toChain.later st ''
@@ -164,6 +164,6 @@ theorem exists_basesCore_noEmb (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 
   ⟨C.basesCore hβ2 hγ hσ hb, fun st _ hp => C.baseSource_plateau st hp,
     fun st => C.baseSet_eq_later_native st⟩
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

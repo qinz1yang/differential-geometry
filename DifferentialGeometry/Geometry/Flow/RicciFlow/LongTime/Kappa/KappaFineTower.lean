@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaPre841Three
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoncollapsingData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepOfAstra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRawCapsPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
@@ -134,7 +134,7 @@ theorem budgetChoice_dominating (P : OrientedThreeStage.{u}) (g : P.Metric) {Λr
 
 theorem exists_blockData (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+      (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
       (∀ m, 0 < rad m) ∧ (∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1) ∧
       (∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -300,9 +300,9 @@ theorem exists_blockData (P : OrientedThreeStage.{u}) (g : P.Metric) :
     exact ⟨a1.trans (W m).fine_radius, a2.trans (W m).fine_order, (W m).fine_accuracy.trans a3,
       hcap0.trans a4⟩
 
-theorem exists_pre841Data_of_retention (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_kappaNoncollapsing_of_retention (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-      (N : Pre841NativeData (fun n => (F.tower.history n).toHistory)),
+      (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory)),
       ∀ {A κ' : ℝ}, 0 < A → 0 < κ' →
       (∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -364,13 +364,13 @@ theorem exists_pre841Data_of_retention (P : OrientedThreeStage.{u}) (g : P.Metri
             (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
               ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
             ENNReal.ofReal (A * r n)) →
-      Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+      Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
   obtain ⟨F, N, rad, Df, εf, cap, mf, hrad, hnr1, hev, hdomK3, hdomE, hdomU⟩ :=
     exists_blockData P g
   refine ⟨F, N, ?_⟩
   intro A κ' hA hκ' hsmallScale ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s
     hst y R hR hradii hwin hdist
-  exact nonempty_pre841Data_of_retention N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
+  exact nonempty_kappaNoncollapsing_of_retention N rad Df εf cap mf hrad hnr1 hev hdomK3 hdomE hdomU
     hA hκ' hsmallScale ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR
     hradii hwin hdist
 

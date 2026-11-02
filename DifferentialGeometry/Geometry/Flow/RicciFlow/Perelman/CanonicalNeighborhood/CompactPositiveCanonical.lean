@@ -20,9 +20,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   [CompactSpace M] [ConnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {x : M} {t : ℝ}
 
 theorem exists_positive_canonicalWitness_of_compact
@@ -32,7 +32,7 @@ theorem exists_positive_canonicalWitness_of_compact
     ∃ A C : ℝ, 1 ≤ A ∧ 1 ≤ C ∧ ∀ eps : ℝ, 0 < eps → eps < 1 →
       ∃ K : CanonicalWitness S eps A C x t, K.domain.carrier = univ ∧
         ∃ whole positive lower, K.alternative = CanonicalAlternative.positive whole positive lower := by
-  let _ : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hcont : Continuous (S.scalar t) := (metricScalar_smooth (S.base.metric t)).continuous
   obtain ⟨ymin, _hymin, hmin⟩ := isCompact_univ.exists_isMinOn (univ_nonempty : (univ : Set M).Nonempty) hcont.continuousOn
@@ -51,7 +51,7 @@ theorem exists_positive_canonicalWitness_of_compact
   let Bcurv := curvature zmax
   let G := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (nablaKRm04NormSqIntrinsic S 1 t x)
   let T := |derivWithin (fun s => S.scalar s x) (Iic t) t|
-  let mu := riemannianVolumeMeasure I3 M (S.base.metric t)
+  let mu := riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t)
   let _ : IsLocallyFiniteMeasure mu := riemannianVolumeMeasure_isLocallyFiniteMeasure (S.base.metric t)
   let _ : mu.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (S.base.metric t)
   have hvol : 0 < mu univ := isOpen_univ.measure_pos mu univ_nonempty

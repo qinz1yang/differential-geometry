@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Curvature.StabilityGaussWS
+import DifferentialGeometry.Geometry.Curvature.GaussStabilityInequality
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 
 set_option autoImplicit false

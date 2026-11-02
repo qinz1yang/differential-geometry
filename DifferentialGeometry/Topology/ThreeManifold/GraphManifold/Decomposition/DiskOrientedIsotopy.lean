@@ -4,7 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.D
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskRimApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskLiftDiffeoAT
+import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskBoundaryDiffeomorphism
 
 set_option autoImplicit false
 

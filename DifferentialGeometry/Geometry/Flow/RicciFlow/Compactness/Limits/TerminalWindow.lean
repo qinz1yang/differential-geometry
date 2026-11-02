@@ -32,7 +32,7 @@ theorem StaticTerminalLimit.terminal_metric_eq_of_bumpMetricConvergence
       (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
     (htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold
       (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
-    {rho : ℕ → ℕ} (hrho : StrictMono rho) {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {rho : ℕ → ℕ} (hrho : StrictMono rho) {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hconv : BumpMetricConvergence (pointedCGHMapsOfManifold
       (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps)
       L.space.metric bf hsrc htgt rho g (-width) 0) :
@@ -49,7 +49,7 @@ theorem StaticTerminalLimit.terminal_metric_eq_of_bumpMetricConvergence
     ⟨by linarith, le_rfl⟩ L.space.metric
   intro x v w epsilon hepsilon
   have hconv0 : ∀ K : Set L.space.M, IsCompact K →
-      metricSourceConvergesOn (I := I3) L.maps
+      metricSourceConvergesOn (I := ThreeSpaceModel) L.maps
         (CanonicalMetricCompactness.canonicalSourceData L.maps) K 0 := by
     intro K hK
     have h := L.converges.converges K hK 0
@@ -71,7 +71,7 @@ theorem StaticTerminalLimit.isSolutionOn_of_bumpMetricConvergence
       (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
     (htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold
       (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
-    {rho : ℕ → ℕ} (hrho : StrictMono rho) {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {rho : ℕ → ℕ} (hrho : StrictMono rho) {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hconv : BumpMetricConvergence (pointedCGHMapsOfManifold
       (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps)
       L.space.metric bf hsrc htgt rho g (-width) 0) :
@@ -138,7 +138,7 @@ theorem StaticTerminalLimit.slabComparison_of_bumpMetricConvergence
       (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
     (htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold
       (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
-    {rho : ℕ → ℕ} (hrho : StrictMono rho) {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    {rho : ℕ → ℕ} (hrho : StrictMono rho) {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
     (hconv : BumpMetricConvergence (pointedCGHMapsOfManifold
       (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps)
       L.space.metric bf hsrc htgt rho g (-width) 0)
@@ -165,7 +165,7 @@ theorem StaticTerminalLimit.slabComparison_of_bumpMetricConvergence
 theorem StaticTerminalLimit.exists_slab_solution
     {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
     {delta : ℝ} (hd : 0 < delta) (hdd : delta < depthBound) :
-    ∃ g : ℝ → SmoothRiemannianMetric I3 L.space.M,
+    ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M,
       IsSlabLimit L delta hd g ∧ IsSolutionOn (flowOn (N := L.space.M)
         (RealTimeInterval.closed (-delta) 0 (by linarith)) g) := by
   let width := (delta + depthBound) / 2

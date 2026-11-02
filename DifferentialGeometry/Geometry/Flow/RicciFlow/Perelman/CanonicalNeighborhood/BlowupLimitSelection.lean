@@ -26,10 +26,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 def BlowupLimitSelection {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) (kappa : ℝ) : Prop :=
   ∀ theta : ℝ, 0 < theta →
     ∀ (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
@@ -37,24 +37,24 @@ def BlowupLimitSelection {T : ℝ} (hT : 0 < T)
       (hpos : ∀ i, 0 < S.scalar (t i) (x i)),
       (∀ i, theta ≤ t i) →
       Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
-      ∃ (L : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) (phi : ℕ → ℕ)
-        (F : PointedRiemannianConvergenceMaps (I := I3)
+      ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
+        (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
           ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
-          (L.atTime (I := I3) 0) phi),
+          (L.atTime (I := ThreeSpaceModel) 0) phi),
         StrictMono phi ∧
         (letI : TopologicalSpace L.M := L.topology; ConnectedSpace L.M) ∧
         (∀ t' ∈ ancientTimeInterval.carrier,
-          MetricComplete (I := I3) (L.atTime (I := I3) t')) ∧
+          MetricComplete (I := ThreeSpaceModel) (L.atTime (I := ThreeSpaceModel) t')) ∧
         (∀ t' ∈ ancientTimeInterval.carrier,
-          PointedFlowNonnegativeCurvatureOperator (I := I3) L t') ∧
-        (∃ C : ℝ, PointedFlowScalarBounded (I := I3) L C) ∧
-        PointedFlowNoncollapsedAllScales (I := I3) L kappa ∧
+          PointedFlowNonnegativeCurvatureOperator (I := ThreeSpaceModel) L t') ∧
+        (∃ C : ℝ, PointedFlowScalarBounded (I := ThreeSpaceModel) L C) ∧
+        PointedFlowNoncollapsedAllScales (I := ThreeSpaceModel) L kappa ∧
         (∀ t' : ℝ, t' ≤ 0 →
-          ∃ Ft : PointedRiemannianConvergenceMaps (I := I3)
+          ∃ Ft : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
             ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime t')
-            (L.atTime (I := I3) t') phi,
-            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := I3) Ft
-              (CanonicalMetricCompactness.canonicalSourceData (I := I3) Ft) K 2) ∧
+            (L.atTime (I := ThreeSpaceModel) t') phi,
+            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := ThreeSpaceModel) Ft
+              (CanonicalMetricCompactness.canonicalSourceData (I := ThreeSpaceModel) Ft) K 2) ∧
         (∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
           ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
             K ⊆ (F.partialDiffeomorph i).source ∧
@@ -64,33 +64,33 @@ def BlowupLimitSelection {T : ℝ} (hT : 0 < T)
                   (phi i)).S.base.metric s)
               (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta)) ∧
         (∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
-          riemannianBallOf (I := I3)
+          riemannianBallOf (I := ThreeSpaceModel)
               (rescaledMetric S (t (phi i)) (S.scalar (t (phi i)) (x (phi i)))
                 (hpos (phi i)) 0) (x (phi i)) r ⊆
             (fun a => F.partialDiffeomorph i a) '' (F.partialDiffeomorph i).source) ∧
         (∃ ori : TangentOrientationSection L.M, ∀ i y,
           y ∈ (F.partialDiffeomorph i).source →
-          ∃ hf : Function.Bijective (mfderiv I3 I3 (F.partialDiffeomorph i) y),
+          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y),
             PreservesTangentOrientationAt ori o (F.partialDiffeomorph i) y hf)
 
 theorem pointedFlowScalarAtBase_one_of_canonicalMetricSourceConverges {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
-    {L : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval} {phi : ℕ → ℕ}
-    {F : PointedRiemannianConvergenceMaps (I := I3)
+    {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval} {phi : ℕ → ℕ}
+    {F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0)
-      (L.atTime (I := I3) 0) phi}
-    (hconv : ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := I3) F
-      (CanonicalMetricCompactness.canonicalSourceData (I := I3) F) K 2) :
-    PointedFlowScalarAtBase (I := I3) L 1 := by
+      (L.atTime (I := ThreeSpaceModel) 0) phi}
+    (hconv : ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := ThreeSpaceModel) F
+      (CanonicalMetricCompactness.canonicalSourceData (I := ThreeSpaceModel) F) K 2) :
+    PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 := by
   have hlim :=
     DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_canonical_metric_convergence
-      (I := I3)
+      (I := ThreeSpaceModel)
       (X := (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0)
-      (L := L.atTime (I := I3) 0) (subseq := phi) (Phi := F) hconv L.basepoint
-  have hconst : ∀ k : ℕ, metricScalarAt (I := I3)
+      (L := L.atTime (I := ThreeSpaceModel) 0) (subseq := phi) (Phi := F) hconv L.basepoint
+  have hconst : ∀ k : ℕ, metricScalarAt (I := ThreeSpaceModel)
       (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0).obj
         (phi k)).metric (F.map k L.basepoint) = 1 := by
     intro k
@@ -102,14 +102,14 @@ theorem pointedFlowScalarAtBase_one_of_canonicalMetricSourceConverges {T : ℝ} 
     rw [hmap]
     exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.highCurvatureFlowSequence_scalar_at_base hT S hS x t htmem htpos hpos (phi k)
   rw [funext hconst] at hlim
-  have hone : metricScalarAt (I := I3) (L.atTime (I := I3) 0).metric L.basepoint = 1 :=
+  have hone : metricScalarAt (I := ThreeSpaceModel) (L.atTime (I := ThreeSpaceModel) 0).metric L.basepoint = 1 :=
     (tendsto_nhds_unique tendsto_const_nhds hlim).symm
   change L.S.scalar 0 L.basepoint = 1
   simpa only [PointedFlowData.atTime, SolutionOn.family_metric, SolutionOn.scalar,
     SolutionFamily.scalar] using hone
 
 theorem maximalPointSlabCompactness_of_blowupLimitSelection {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) {kappa : ℝ} (hkappa : 0 < kappa)
     (h : BlowupLimitSelection hT S hS o kappa) :
     MaximalPointSlabCompactness hT S hS o := by
@@ -117,7 +117,7 @@ theorem maximalPointSlabCompactness_of_blowupLimitSelection {T : ℝ} (hT : 0 < 
   obtain ⟨L, phi, F, hphi, hconn, hcomplete, hnonneg, hscalar, hnoncoll, hconvT, hcmp,
     hcap, ori, hori⟩ := h theta htheta x t htpos htmem0 hpos htlower hdiverge
   obtain ⟨Ft, hFt⟩ := hconvT 0 le_rfl
-  have hbase : PointedFlowScalarAtBase (I := I3) L 1 :=
+  have hbase : PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 :=
     pointedFlowScalarAtBase_one_of_canonicalMetricSourceConverges hT S hS x t htmem0 htpos
       hpos hFt
   have hzero : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
@@ -132,13 +132,13 @@ theorem maximalPointSlabCompactness_of_blowupLimitSelection {T : ℝ} (hT : 0 < 
           nonnegativeCurvatureOperator := hnonneg
           globalScalarBound := hscalar
           noncollapsed := hnoncoll
-          notFlat := pointedFlowNotFlat_of_scalar_ne_zero (I := I3) L hzero L.basepoint (by
+          notFlat := pointedFlowNotFlat_of_scalar_ne_zero (I := ThreeSpaceModel) L hzero L.basepoint (by
             have h1 : L.S.scalar 0 L.basepoint = 1 := hbase
             rw [h1]
             norm_num) }
 
 theorem exists_blowupLimitSelection_of_maximalPointSlabCompactness {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactness hT S hS o) :
     ∃ kappa : ℝ, 0 < kappa ∧ BlowupLimitSelection hT S hS o kappa := by
@@ -150,7 +150,7 @@ theorem exists_blowupLimitSelection_of_maximalPointSlabCompactness {T : ℝ} (hT
       hanc.globalScalarBound, hanc.noncollapsed, hconvT, hcmp, hcap, ori, hori⟩⟩
 
 theorem maximalPointSlabCompactness_iff_exists_blowupLimitSelection {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) :
     MaximalPointSlabCompactness hT S hS o ↔
       ∃ kappa : ℝ, 0 < kappa ∧ BlowupLimitSelection hT S hS o kappa := by
@@ -162,7 +162,7 @@ theorem maximalPointSlabCompactness_iff_exists_blowupLimitSelection {T : ℝ} (h
 
 theorem maximal_point_singularity_model_of_blowupLimitSelection
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) {kappa : ℝ} (hkappa : 0 < kappa)
     (h : BlowupLimitSelection hT S hS o kappa) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →

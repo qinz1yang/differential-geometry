@@ -30,7 +30,7 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X : Type*} [MetricSpace X] [Nontrivial X]
 
-theorem exists_rank_one_packet_in_open_set
+theorem exists_rank_one_pairedAngleComparison_in_open_set
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))

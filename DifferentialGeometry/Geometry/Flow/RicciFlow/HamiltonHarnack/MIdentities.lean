@@ -449,7 +449,7 @@ private theorem hamiltonScalarHessianAt_eq_hessianScalar
   simp only [component0S_apply, hslots]
   rw [hamiltonScalarHessianAt_apply (I := I) g basis delta hinv (basis a) (basis b)]
   rw [hessianScalar_apply_def]
-  exact (DifferentialGeometry.Tensor.RSTensor.nabla2Trace02 (I := I) (M := M)
+  exact (DifferentialGeometry.Tensor.RSTensor.hessian_metricTrace_eq_sum_secondCovariantDerivative (I := I) (M := M)
     (metricCov g) (metricCov_smooth (I := I) g) g
     (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
     (metricRicci (I := I) (M := M) g) basis delta hinv (basis a) (basis b)).symm

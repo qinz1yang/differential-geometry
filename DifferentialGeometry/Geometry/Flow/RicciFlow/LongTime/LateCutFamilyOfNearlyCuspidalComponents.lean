@@ -65,6 +65,6 @@ theorem exists_lateCutFamily_of_bufferedPersistentCores_and_nearlyCuspidalBounda
             (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) (K + 4) w)) :
     Nonempty (LateCutFamily F K slices) :=
   exists_lateCutFamily_of_bufferedPersistentCores_and_noncore_points F K hK δ hadm hdec slices htimes hnonempty B base hNCB
-    (hNC slices htimes B base)
+    (noncore_point slices htimes B base)
 
 end DifferentialGeometry.RicciFlow.LongTime

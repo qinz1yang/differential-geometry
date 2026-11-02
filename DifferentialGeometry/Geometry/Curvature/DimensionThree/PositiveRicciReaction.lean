@@ -805,7 +805,7 @@ theorem ricciQuadAt_apply
   funext i
   fin_cases i <;> simp [vec2, DifferentialGeometry.Geometry.Curvature.vec2]
 
-def rm04Mid02At
+def riemannCurvatureMiddleAt
     {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
     (X Y : TangentSpace I x) :
     Tensor02At (I := I) (M := M) x :=
@@ -815,13 +815,13 @@ def rm04Mid02At
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
 @[simp]
-theorem rm04Mid02At_apply
+theorem riemannCurvatureMiddleAt_apply
     {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
     (X Y K L : TangentSpace I x) :
-    rm04Mid02At (I := I) (M := M) Rm04 X Y
+    riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y
         (vec2 (I := I) K L) =
       Rm04 (vec4 (I := I) X K Y L) := by
-  unfold rm04Mid02At
+  unfold riemannCurvatureMiddleAt
   rw [DifferentialGeometry.Tensor.RSTensor.metricTrace_tensor0S_curry_apply_cons]
   rw [DifferentialGeometry.Tensor.RSTensor.metricTrace_tensor0S_curry_apply_cons]
   rw [Tensor0SSpace.domDomCongr_apply]
@@ -844,8 +844,8 @@ theorem rm04MidCLMAt_apply
     {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
     (X Y : TangentSpace I x) :
     rm04MidCLMAt (I := I) (M := M) Rm04 X Y =
-      rm04Mid02At (I := I) (M := M) Rm04 X Y := by
-  unfold rm04MidCLMAt rm04Mid02At
+      riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y := by
+  unfold rm04MidCLMAt riemannCurvatureMiddleAt
   rfl
 
 def inner02RightCLM
@@ -873,7 +873,7 @@ def rm04ContrRightCLM
   LinearMap.toContinuousLinearMap
     { toFun := fun Y =>
         inner02RightCLM (I := I) (M := M) g Ric
-          (rm04Mid02At (I := I) (M := M) Rm04 X Y)
+          (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y)
       map_add' := by
         intro Y Z
         rw [← rm04MidCLMAt_apply (I := I) (M := M) Rm04 X (Y + Z),
@@ -882,12 +882,12 @@ def rm04ContrRightCLM
         rw [map_add]
         change
           inner02RightCLM (I := I) (M := M) g Ric
-              (rm04Mid02At (I := I) (M := M) Rm04 X Y +
-                rm04Mid02At (I := I) (M := M) Rm04 X Z) =
+              (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y +
+                riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Z) =
             inner02RightCLM (I := I) (M := M) g Ric
-                (rm04Mid02At (I := I) (M := M) Rm04 X Y) +
+                (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y) +
               inner02RightCLM (I := I) (M := M) g Ric
-                (rm04Mid02At (I := I) (M := M) Rm04 X Z)
+                (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Z)
         rw [map_add]
       map_smul' := by
         intro c Y
@@ -896,9 +896,9 @@ def rm04ContrRightCLM
         rw [map_smul]
         change
           inner02RightCLM (I := I) (M := M) g Ric
-              (c • rm04Mid02At (I := I) (M := M) Rm04 X Y) =
+              (c • riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y) =
             c • inner02RightCLM (I := I) (M := M) g Ric
-              (rm04Mid02At (I := I) (M := M) Rm04 X Y)
+              (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y)
         rw [map_smul] }
 
 omit [IsManifold I 2 M] in
@@ -910,7 +910,7 @@ theorem rm04ContrRightCLM_apply
     (X Y : TangentSpace I x) :
     rm04ContrRightCLM (I := I) (M := M) g Rm04 Ric X Y =
       inner0S (I := I) g x 2 Ric
-        (rm04Mid02At (I := I) (M := M) Rm04 X Y) := by
+        (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y) := by
   rfl
 
 def rm04ContrCurried
@@ -939,12 +939,12 @@ def rm04ContrCurried
         rw [map_add]
         change
           inner02RightCLM (I := I) (M := M) g Ric
-              (rm04Mid02At (I := I) (M := M) Rm04 X (m 0) +
-                rm04Mid02At (I := I) (M := M) Rm04 Y (m 0)) =
+              (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X (m 0) +
+                riemannCurvatureMiddleAt (I := I) (M := M) Rm04 Y (m 0)) =
             inner02RightCLM (I := I) (M := M) g Ric
-                (rm04Mid02At (I := I) (M := M) Rm04 X (m 0)) +
+                (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X (m 0)) +
               inner02RightCLM (I := I) (M := M) g Ric
-                (rm04Mid02At (I := I) (M := M) Rm04 Y (m 0))
+                (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 Y (m 0))
         rw [map_add]
       map_smul' := by
         intro c X
@@ -959,9 +959,9 @@ def rm04ContrCurried
         rw [map_smul]
         change
           inner02RightCLM (I := I) (M := M) g Ric
-              (c • rm04Mid02At (I := I) (M := M) Rm04 X (m 0)) =
+              (c • riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X (m 0)) =
             c • inner02RightCLM (I := I) (M := M) g Ric
-              (rm04Mid02At (I := I) (M := M) Rm04 X (m 0))
+              (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X (m 0))
         rw [map_smul] }
 
 def rm04RicciContrAt
@@ -983,7 +983,7 @@ theorem rm04RicciContrAt_apply
     rm04RicciContrAt (I := I) (M := M) g Rm04 Ric
         (vec2 (I := I) X Y) =
       inner0S (I := I) g x 2 Ric
-        (rm04Mid02At (I := I) (M := M) Rm04 X Y) := by
+        (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y) := by
   unfold rm04RicciContrAt
   change
     (ContinuousLinearMap.uncurryLeft
@@ -992,13 +992,13 @@ theorem rm04RicciContrAt_apply
         ContinuousMultilinearMap Real (fun _ : Fin 2 => TangentSpace I x) Real)
       (vec2 (I := I) X Y) =
     inner0S (I := I) g x 2 Ric
-      (rm04Mid02At (I := I) (M := M) Rm04 X Y)
+      (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y)
   rw [ContinuousLinearMap.uncurryLeft_apply]
   change
     (rm04ContrCurried (I := I) (M := M) g Rm04 Ric X)
         (Fin.tail (vec2 (I := I) X Y)) =
       inner0S (I := I) g x 2 Ric
-        (rm04Mid02At (I := I) (M := M) Rm04 X Y)
+        (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y)
   have htail :
       Fin.tail (vec2 (I := I) X Y) = fun _ : Fin 1 => Y := by
     funext i
@@ -1008,7 +1008,7 @@ theorem rm04RicciContrAt_apply
   change
     rm04ContrRightCLM (I := I) (M := M) g Rm04 Ric X Y =
       inner0S (I := I) g x 2 Ric
-        (rm04Mid02At (I := I) (M := M) Rm04 X Y)
+        (riemannCurvatureMiddleAt (I := I) (M := M) Rm04 X Y)
   rfl
 
 def ricciReaction3At
@@ -1205,10 +1205,10 @@ theorem rm04Contr_comp_orthonormal
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   rw [rm04RicciContrAt_apply]
   rw [inner0S_two_eq_coord (I := I) g x basis DifferentialGeometry.Geometry.Curvature.delta3 hinv]
-  norm_num [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.delta3, rm04Mid02At_apply,
+  norm_num [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.delta3, riemannCurvatureMiddleAt_apply,
     vec2, vec4, DifferentialGeometry.Geometry.Curvature.vec2,
       DifferentialGeometry.Geometry.Curvature.vec4]
-  simp [fin2_const_eq_vec2, fin2_if_eq_vec2, rm04Mid02At_apply]
+  simp [fin2_const_eq_vec2, fin2_if_eq_vec2, riemannCurvatureMiddleAt_apply]
   ring_nf
 
 omit [IsManifold I 2 M] in
@@ -1350,14 +1350,14 @@ theorem shiftNAt_add_g_quad
   have tensor_zero
       (T : Tensor02At (I := I) (M := M) x) :
       T (vec2 (I := I) (0 : TangentSpace I x) 0) = 0 := by
-    simpa only [quad02, vec2_self_eq_const, zero_smul, zero_mul] using
+    simpa only [tensorQuadraticForm, vec2_self_eq_const, zero_smul, zero_mul] using
       tensor02_smul2 (I := I) (M := M) T (0 : Real) (0 : TangentSpace I x)
   have tensor_scale
       (T : Tensor02At (I := I) (M := M) x)
       (r : Real) (w : TangentSpace I x) :
       T (vec2 (I := I) (r • w) (r • w)) =
         r ^ 2 * T (vec2 (I := I) w w) := by
-    simpa only [quad02, vec2_self_eq_const, pow_two] using
+    simpa only [tensorQuadraticForm, vec2_self_eq_const, pow_two] using
       tensor02_smul2 (I := I) (M := M) T r w
   have propagate
       (S T U : Tensor02At (I := I) (M := M) x) (k : Real)

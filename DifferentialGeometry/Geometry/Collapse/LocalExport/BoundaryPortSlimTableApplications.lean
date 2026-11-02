@@ -98,7 +98,7 @@ theorem port_slim_interior_table_transfer {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hsg :
             |S.slimEta (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
           dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
           S.slimEta (ref ⟨x, hx⟩) q = S.slimEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
-      (∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+      (∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
         (∀ x ∈ (actualSlots S).stageCloudEnlarged 2,
           (actualSlots S).stageProj 2 (S.boundaryOriginalMap (sel x).val) = x) →
         ∀ L' : ℝ, 0 ≤ L' → L' * (5 / 4 * sg) ≤ 1 / 5 →
@@ -162,7 +162,7 @@ theorem port_slim_cloud_scale_core {Δ : ℝ} (hΔ : 1200 ≤ Δ) {K : ℕ} {A :
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hΛzT : 20 * Λz ≤ T) (hΔ0 : 0 < Δ)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (he10 : e ≤ 1 / 10)
     (hsep : S.SeparatedCollarZero)
-    {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hx : x ∈ (actualSlots S).stageCloud 2) {q₁ q₂ : W.pieceInterior ⊤}
     (h1 : (actualSlots S).stageProj 2 (S.boundaryOriginalMap q₁.val) = x)
     (h2 : (actualSlots S).stageProj 2 (S.boundaryOriginalMap q₂.val) = x) :

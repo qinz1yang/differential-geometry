@@ -14,8 +14,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
+  [IsManifold ThreeSpaceModel ∞ M] {D : RealTimeInterval}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.tube_map_mem_core_iff
     (cap : LocalCap S eps x t U) {z : Sphere 2} {a : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) :
@@ -49,7 +49,7 @@ theorem LocalCap.tube_map_mem_core_iff
 variable [T2Space M] [PreconnectedSpace M]
 
 theorem LocalCap.lt_metricDistance_of_pos_tube_coordinate
-    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric I3 M) {r : ℝ}
+    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric ThreeSpaceModel M) {r : ℝ}
     (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ metricDistance g x y)
     {z : Sphere 2} {a : ℝ} (ha : a ∈ Ioc (0 : ℝ) 1) :
     r < metricDistance g x (cap.tubeMap (z, a)) := by
@@ -71,7 +71,7 @@ theorem LocalCap.lt_metricDistance_of_pos_tube_coordinate
     (riemannianEDistOf_ne_top g x (cap.tubeMap (z, a))) hr).mpr hle))
 
 theorem LocalCap.exists_uniform_depth_on_tube_strip
-    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric I3 M) {r : ℝ}
+    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric ThreeSpaceModel M) {r : ℝ}
     (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ metricDistance g x y)
     {a : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) :
     ∃ r' : ℝ, r < r' ∧ ∀ y ∈ cap.tubeMap '' (univ ×ˢ Icc a 1),

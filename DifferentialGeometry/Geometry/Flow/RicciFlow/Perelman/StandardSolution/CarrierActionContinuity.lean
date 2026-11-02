@@ -32,7 +32,7 @@ variable {E H M : Type*}
 theorem lRegLag_time_cont_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha) :
     ContinuousOn
@@ -102,7 +102,7 @@ theorem lRegLag_time_cont_on_carrier
 theorem lRegLag_integrable_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b : ℝ) (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha)
     (hback : MapsTo (fun s : ℝ ↦ T - s ^ 2) (uIcc a b) D.carrier) :

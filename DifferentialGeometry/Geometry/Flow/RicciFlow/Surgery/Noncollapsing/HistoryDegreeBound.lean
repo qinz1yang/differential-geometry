@@ -23,14 +23,14 @@ def UniformHistoryDegreeBound (P : OrientedThreeStage.{u}) (g : P.Metric) (N : �
     H.InCutoffClass g B p δ ρ →
       ∀ j : Fin (H.eventCount + 1), StageFiniteDegreeBound (H.stage j) N
 
-theorem canonicalBallConsumer_of_stage_degree (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
+theorem exists_uniform_ball_volume_lower_of_canonicalWitness_stageDegreeBound (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
       (W : SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       StageFiniteDegreeBound P N → ∀ r : ℝ, 0 < r →
       r^4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
-      ENNReal.ofReal (κ*r^3) ≤ riemannianVolumeMeasure I3 P.Carrier g
+      ENNReal.ofReal (κ*r^3) ≤ riemannianVolumeMeasure ThreeSpaceModel P.Carrier g
         (riemannianBallOf g x r) := by
-  obtain ⟨κ,hκ,hball⟩ := degreeBoundCanonicalConsumer.{u} ε C1 C2 N hN
+  obtain ⟨κ,hκ,hball⟩ := exists_uniform_ball_volume_lower_of_canonicalWitness_degreeBound.{u} ε C1 C2 N hN
   refine ⟨κ,hκ,?_⟩
   intro P g x W hc hdegree r hr hcurv
   apply hball W hc ?_ r hr hcurv

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedScaleWideC11Q4b
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolumeWide
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -49,7 +49,7 @@ theorem LocalKappaWideScaledSupply.of_tower_eq {P : OrientedThreeStage.{u}}
 
 theorem seedReducedVolumeScaled_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -104,7 +104,7 @@ theorem seedReducedVolumeScaled_of_blocks {P : OrientedThreeStage.{u}} {g : P.Me
 
 theorem localKappaWideScaled_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
     (hnr1 : ∀ s, 0 ≤ s → N.params.neckRadius s ≤ 1)
     (hev : ∀ n (j : Fin (F.tower.history n).toHistory.eventCount), ∃ m : ℕ,
@@ -153,7 +153,7 @@ theorem localKappaWideScaled_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metri
     hdomK3 hdomE hdomU
   exact localKappaWideScaled_of_reducedVolumeScaled hK5
 
-theorem hKseed_of_producers (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_localKappaWideScaledSupply (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ εκ : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εκ Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve),
@@ -183,7 +183,7 @@ theorem hKseed_of_producers (P : OrientedThreeStage.{u}) (g : P.Metric) :
     rw [(hdiagN _ hm).1.trans (hq _ hm).1.symm]
   · exact (hdiagN t ht).2.trans (hq t ht).2.symm
 
-theorem localKappaP6B_of_wideScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaSupply_of_wide_scaled {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (h : LocalKappaWideScaledSupply F δ α nr) : LocalKappaSupply F δ α nr := by
   intro A hA

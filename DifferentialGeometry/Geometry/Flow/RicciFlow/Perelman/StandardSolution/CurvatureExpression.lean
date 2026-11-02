@@ -15,7 +15,7 @@ def CurvatureExpression.baseResidual : CurvatureExpression 4 :=
   .add (.add (.add (.add (.add (.add (.add
     (.smul (-2) (baseTerm btPermE)) (.smul 2 (baseTerm σBt2)))
     (.smul (-2) (baseTerm σBt3))) (.smul 2 (baseTerm σBt4)))
-    (baseTerm σD1)) (baseTerm σD2)) (baseTerm σD3)) (baseTerm σD4)
+    (baseTerm σD1)) (baseTerm σD2)) (baseTerm σD3)) (baseTerm driftTermFourStarPermutation)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

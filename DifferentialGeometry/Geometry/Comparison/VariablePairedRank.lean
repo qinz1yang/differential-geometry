@@ -35,7 +35,7 @@ theorem exists_maximal_paired_rank_of_quality
     have h := hσbound 1 le_rfl h1top
     norm_num at h
     linarith
-  obtain ⟨x, hx, y, hy, z, hz, _, hp⟩ := exists_rank_one_packet_in_open_set
+  obtain ⟨x, hx, y, hy, z, hz, _, hp⟩ := exists_rank_one_pairedAngleComparison_in_open_set
     hcurves hO hOne (hσpos 1 le_rfl h1top) hquality1
   have hP1 : P 1 := by
     refine ⟨le_rfl, z, hz, _, _, hp, ?_⟩

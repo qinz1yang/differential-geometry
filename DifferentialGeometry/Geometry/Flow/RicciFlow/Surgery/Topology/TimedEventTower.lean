@@ -79,7 +79,7 @@ private def attach (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T
   event_initial := H.event_initial
   event_output := H.event_output
   finalSlab := S
-  final_initial := hS
+  horizon_slab_initial_metric := hS
 
 private theorem attach_isPrefixOf (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (h : H.time (Fin.last H.eventCount) < T) →

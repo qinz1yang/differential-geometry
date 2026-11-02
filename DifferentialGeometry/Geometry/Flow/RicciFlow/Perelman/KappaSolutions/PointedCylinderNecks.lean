@@ -27,20 +27,20 @@ private local instance pairedSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem pointedCylinderFlowLimit_eventually_neckWitnesses
-    {X : PointedFlowSeq.{u, 0, 0} (I := I3)}
-    {L : PointedFlowData.{u, 0, 0} (I := I3) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := I3) X (L.atTime (I := I3) 0) phi)
+    {X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := ThreeSpaceModel) X (L.atTime (I := ThreeSpaceModel) 0) phi)
     (hD : X.D = ancientTimeInterval)
     (hscalar : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
     (hconvergence : ∀ K : Set L.M, IsCompact K → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta →
       ∀ᶠ i in atTop, Nonempty (MetricComparisonOn L.S.base.metric
         (X.term (phi i)).S.base.metric (Phi.map i) K (Icc (-1 : ℝ) 0) order delta))
-    (C0 : MetricConvergenceData (I := I3) (Phi.atTime (L := L) 0))
+    (C0 : MetricConvergenceData (I := ThreeSpaceModel) (Phi.atTime (L := L) 0))
     (hC0 : ∀ k, C0.domain k = CanonicalMetricCompactness.canonicalSourceData
-      (I := I3) (Phi.atTime (L := L) 0) k)
-    (hcomplete : ∀ i, MetricComplete ((X.atZero (I := I3)).obj i))
+      (I := ThreeSpaceModel) (Phi.atTime (L := L) 0) k)
+    (hcomplete : ∀ i, MetricComplete ((X.atZero (I := ThreeSpaceModel)).obj i))
     (yStar : SpatialNeckSphere)
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I3⟯ L.M)
+    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =

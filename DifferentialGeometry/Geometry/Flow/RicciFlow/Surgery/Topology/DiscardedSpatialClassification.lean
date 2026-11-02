@@ -180,7 +180,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 → C2 ≤ C →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph IC I3 Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
             (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -190,7 +190,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
             ∀ (p : (H.stage i.castSucc).Carrier)
               (nk : SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
-              ∀ κ : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+              ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
                 (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
                 ∀ W : SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t)
                     eps C1 C2 (nk.map (nk.center, a)),

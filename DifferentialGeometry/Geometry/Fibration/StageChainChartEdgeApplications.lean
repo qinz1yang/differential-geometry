@@ -38,13 +38,13 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-namespace Gaf02Chain
+namespace StageChain
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem edgePatch_existsUnique (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset) {a : ℝ}
+theorem edgePatch_existsUnique (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset) {a : ℝ}
     (ha : a ∈ ball (0 : ℝ) (11 / 2 * Δ)) :
     ∃! w, w ∈ C.edgePatch j ∧
       ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) w = a := by
@@ -52,8 +52,8 @@ theorem edgePatch_existsUnique (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S 
   obtain ⟨w, hw, hwa⟩ := hbij.surjOn ha
   exact ⟨w, ⟨hw, hwa⟩, fun w' hw' => hbij.injOn hw'.1 hw (hw'.2.trans hwa.symm)⟩
 
-theorem edgePatch_compact_core (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
-    (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset) :
+theorem edgePatch_compact_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset) :
     IsCompact (C.edgePatch j ∩
       ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) ⁻¹'
         closedBall 0 (4 * Δ)) := by
@@ -61,6 +61,6 @@ theorem edgePatch_compact_core (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S 
   exact (C.edge_chart_one_sheet R j).2.2.choose_spec.2.2.2 _
     (closedBall_subset_ball (by linarith)) (isCompact_closedBall 0 _)
 
-end Gaf02Chain
+end StageChain
 
 end DifferentialGeometry.Geometry.Collapse

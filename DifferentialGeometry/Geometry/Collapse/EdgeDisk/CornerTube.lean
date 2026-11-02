@@ -70,7 +70,7 @@ theorem exists_open_tube_subset {f : Y → B} (hf : IsClosedMap f) {N : Set Y} (
     by_contra hyN
     exact hy.2 ⟨y, hyN, rfl⟩
 
-theorem exists_whole_corner_tube74 (hEB : Module.finrank ℝ EB = 2) {f : Y → B}
+theorem exists_corner_chart_of_surjective_mfderiv (hEB : Module.finrank ℝ EB = 2) {f : Y → B}
     (hfc : Continuous f) (hfcl : IsClosedMap f) {c₀ : B} {T h : Y → ℝ}
     {V : TopologicalSpace.Opens B} (hc₀ : c₀ ∈ V) {Tb hb : B → ℝ}
     (hTb : ContMDiffOn IB 𝓘(ℝ) ∞ Tb V) (hhb : ContMDiffOn IB 𝓘(ℝ) ∞ hb V)

@@ -46,7 +46,7 @@ theorem r4Slot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     :
     ∃ Θ' : ℕ → ℝ, R4Slot F q ε C1 C2 Ctime Θ' := by
   obtain ⟨Nf, ζ, Rn, δ₀, m₀, hNf, hζ, hδ₀, hcore⟩ := RetainedCoreHistory.r4HnotC_core.{u} Ctime
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   obtain ⟨Θ, hΘ⟩ := exists_cutoff_records_of_seed_threshold recQ hrecent hanti hδq hfine ha₀ hHI
     Nf (fun n => min (ζ n) (1 / ((n : ℝ) + 1))) (fun n => max (Rn n) ((n : ℝ) + 1))
     (fun n => min (δ₀ n) (1 / ((n : ℝ) + 1))) (fun n => max (m₀ n) (n + 2))

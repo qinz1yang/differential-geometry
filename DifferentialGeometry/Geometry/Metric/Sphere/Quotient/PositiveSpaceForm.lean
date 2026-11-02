@@ -366,7 +366,7 @@ noncomputable def roundSphereQuotientOfConstantPositiveSectionalCurvature
     DifferentialGeometry.scaleMetric (I := 𝓡 n) c hc gQ
   let data : RoundSphereQuotient.{0, u}
       (EuclideanSpace ℝ (Fin (n + 1))) n :=
-    roundQuotientUC g₁ d (by simpa only [g₁] using hd)
+    roundSphereQuotientOfUniversalCover g₁ d (by simpa only [g₁] using hd)
   refine ⟨data, ?_⟩
   change M ≃ₘ⟮I, 𝓡 n⟯ S.Q
   exact S.equiv

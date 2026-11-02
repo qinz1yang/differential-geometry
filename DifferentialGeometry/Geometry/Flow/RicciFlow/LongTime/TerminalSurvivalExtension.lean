@@ -156,11 +156,11 @@ theorem finalSurvExt_of_engine
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
     ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime ((K n).prefixAt_time_last _)
       (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl)
-      ((K n).final_initial (hfin n)) (hevF n).1 (hevF n).2
+      ((K n).horizon_slab_initial_metric (hfin n)) (hevF n).1 (hevF n).2
   have hHs' : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((hevF n).1.trans (hevF n).2)).restrictIncoming
         le_rfl ((hevF n).1.trans (hevF n).2) le_rfl)
-      ((K n).final_initial ((hevF n).1.trans (hevF n).2)) (hevF n).1 (hevF n).2).toHistory :=
+      ((K n).horizon_slab_initial_metric ((hevF n).1.trans (hevF n).2)) (hevF n).1 (hevF n).2).toHistory :=
     fun _ => rfl
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
   have hAτ : ∀ n, @Eq (Fin ((K n).toHistory.eventCount + 1)) ((Hs n).activeStage (ts n))
@@ -180,7 +180,7 @@ theorem finalSurvExt_of_engine
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl)
     (s := fun n => (K n).horizon) (t := fun n => (σ n : ℝ)) (y := yG)
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial (hfin n))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric (hfin n))
     (fun n => (hevF n).1) (fun n => (hevF n).2) Hs ts ys
     (fun n => (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl).flow.scalar
       (σ n) (yG n)) rfl HEq.rfl hys (fun _ => rfl)
@@ -194,7 +194,7 @@ theorem finalSurvExt_of_engine
   have hq0 : ∀ n : ℕ, 0 ≤ max ((n : ℝ) + 1) (Q n) := fun n =>
     (by positivity : (0 : ℝ) ≤ (n : ℝ) + 1).trans (le_max_left _ _)
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := hRlim.eventually_ge_atTop 1
-  have hsum := drvSlots_Hs_of_J10_sepT (Ctime := Ctime) (phi := phi) hphi
+  have hsum := depthExtensionBlock_of_derivativeSlots_and_separation (Ctime := Ctime) (phi := phi) hphi
     (D := fun n => (n : ℝ) + 1) (θcap := fun n => 1 - 1 / ((n : ℝ) + 2))
     (qcan := fun n => max ((n : ℝ) + 1) (Q n)) (s := fun n => (K n).horizon)
     (t := fun n => (σ n : ℝ)) (T₀ := T₀K) (p := qK) (pF := pF)
@@ -205,7 +205,7 @@ theorem finalSurvExt_of_engine
       (recordsFK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i)))
     (G := fun n => ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl)
     (y := yG) (a₀ := a₀K) (fun n x => hHIK n x)
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).final_initial (hfin n))
+    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric (hfin n))
     (fun n => (K n).prefixLateRecords_hcan (Fin.last (K n).eventCount) (recordsK n)
       (hcanK n))
     (fun n i hi => hδFK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi)
@@ -249,7 +249,7 @@ theorem finalSurvExt_of_engine
     Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim ((fun n => aE n) |> fun _ => ts) aE haTE
     (fun _ => le_rfl) haTE pTE seedE L hL hgoodE hwinE hC2 (by norm_num) hsmE hclockE a₀K
     (fun n => (ha₀pos n).le)
-    (fun n τ x => (K n).inFixedHI (hfin n) (hevF n).1 (hevF n).2
+    (fun n τ x => (K n).inFixedHamiltonIveyRegion_terminalExtension (hfin n) (hevF n).1 (hevF n).2
       (hpin_kernel K recordsFK ha₀pos hHIK n) τ x)
     (fun n => by
       have h1' : (1 : ℝ) ≤ aE n := (h1 n).trans (haa n)

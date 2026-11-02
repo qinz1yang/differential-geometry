@@ -12,15 +12,15 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-structure BoundaryEarlyOverXBA (Θ : BoundaryProducerThresholdsBA) (θ ν : ℝ)
-    (χ : BoundaryChainThresholds) extends BoundaryEarlyOverBA Θ θ ν,
-    BoundaryEarlyOverX Θ.toBoundaryProducerThresholds χ
+structure BoundaryEarlyChainScale (Θ : BoundaryStratumThresholds) (θ ν : ℝ)
+    (χ : BoundaryChainThresholds) extends BoundaryEarlyScale Θ θ ν,
+    BoundaryEarlyOverX Θ.toBoundaryParameterThresholds χ
 
-def C14PreScale.toBdryParamsScale (p : C14PreScale) : BdryParamsScale :=
+def LocalChartFamilyScaleParameters.toBdryParamsScale (p : LocalChartFamilyScaleParameters) : BdryParamsScale :=
   ⟨⟨p.γ, p.βc, p.γc⟩, p.β₂, p.Δ⟩
 
-def baRequests (Θ : BoundaryProducerThresholdsBA) (θ : ℝ) (hθ : 0 < θ) :
-    C14StagedRequestsSTG where
+def baRequests (Θ : BoundaryStratumThresholds) (θ : ℝ) (hθ : 0 < θ) :
+    LocalChartFamilyCollarScaleToleranceBounds where
   γ _ := θ ^ 2 / 10000000
   γc _ := 1
   βc _ := 1
@@ -35,14 +35,14 @@ def baRequests (Θ : BoundaryProducerThresholdsBA) (θ : ℝ) (hθ : 0 < θ) :
   s' _ := 1
   Λ _ := 1
   w _ := 1
-  b p := min (Θ.SE (C14PreScale.toBdryParamsScale p.toC14PreScale) / 3)
+  b p := min (Θ.sigmaEdge (LocalChartFamilyScaleParameters.toBdryParamsScale p.toLocalChartFamilyScaleParameters) / 3)
     (min (1 / (2 * (421 * p.Δ + 1))) (θ ^ 2 / 10000000))
   σs _ := θ ^ 2 / 10000000
   vs _ := θ / 4
   ζ _ := 1
-  β₁ p := min (Θ.ηC / 2) (min (Θ.HE (C14PreScale.toBdryParamsScale p.toC14PreScale) / 2)
-    (min (Θ.HS (C14PreScale.toBdryParamsScale p.toC14PreScale) / 2)
-      (min (Θ.SS (C14PreScale.toBdryParamsScale p.toC14PreScale) / 3)
+  β₁ p := min (Θ.ηC / 2) (min (Θ.etaEdge (LocalChartFamilyScaleParameters.toBdryParamsScale p.toLocalChartFamilyScaleParameters) / 2)
+    (min (Θ.etaSlim (LocalChartFamilyScaleParameters.toBdryParamsScale p.toLocalChartFamilyScaleParameters) / 2)
+      (min (Θ.sigmaSlim (LocalChartFamilyScaleParameters.toBdryParamsScale p.toLocalChartFamilyScaleParameters) / 3)
         (min (1 / (2 * (1950002 * p.Δ + 1))) (θ ^ 2 / 10000000)))))
   cap _ := 1
   T _ := 0
@@ -61,7 +61,7 @@ def baRequests (Θ : BoundaryProducerThresholdsBA) (θ : ℝ) (hθ : 0 < θ) :
   s'_pos _ := one_pos
   Λ_pos _ := one_pos
   w_pos _ := one_pos
-  b_pos p := lt_min (div_pos (Θ.SE_pos (C14PreScale.toBdryParamsScale p.toC14PreScale)) (by norm_num))
+  b_pos p := lt_min (div_pos (Θ.sigmaEdge_pos (LocalChartFamilyScaleParameters.toBdryParamsScale p.toLocalChartFamilyScaleParameters)) (by norm_num))
     (lt_min (div_pos (by norm_num) (mul_pos (by norm_num) (add_pos_of_pos_of_nonneg
         (mul_pos (by norm_num) ((by norm_num : (0 : ℝ) < 1000000).trans p.Δ_gt6)) (by norm_num))))
       (div_pos (pow_pos hθ 2) (by norm_num)))
@@ -69,26 +69,26 @@ def baRequests (Θ : BoundaryProducerThresholdsBA) (θ : ℝ) (hθ : 0 < θ) :
   vs_pos _ := div_pos hθ (by norm_num)
   ζ_pos _ := one_pos
   β₁_pos p := lt_min (div_pos Θ.ηC_pos (by norm_num))
-    (lt_min (div_pos (Θ.HE_pos (C14PreScale.toBdryParamsScale p.toC14PreScale)) (by norm_num))
-      (lt_min (div_pos (Θ.HS_pos (C14PreScale.toBdryParamsScale p.toC14PreScale)) (by norm_num))
-        (lt_min (div_pos (Θ.SS_pos (C14PreScale.toBdryParamsScale p.toC14PreScale)) (by norm_num))
+    (lt_min (div_pos (Θ.etaEdge_pos (LocalChartFamilyScaleParameters.toBdryParamsScale p.toLocalChartFamilyScaleParameters)) (by norm_num))
+      (lt_min (div_pos (Θ.etaSlim_pos (LocalChartFamilyScaleParameters.toBdryParamsScale p.toLocalChartFamilyScaleParameters)) (by norm_num))
+        (lt_min (div_pos (Θ.sigmaSlim_pos (LocalChartFamilyScaleParameters.toBdryParamsScale p.toLocalChartFamilyScaleParameters)) (by norm_num))
           (lt_min (div_pos (by norm_num) (mul_pos (by norm_num) (add_pos_of_pos_of_nonneg
               (mul_pos (by norm_num) ((by norm_num : (0 : ℝ) < 1000000).trans p.Δ_gt6)) (by norm_num))))
             (div_pos (pow_pos hθ 2) (by norm_num))))))
   cap_pos _ := one_pos
   e_pos _ := one_pos
 
-theorem exists_boundaryEarlyOverXBA_staged (Θ : BoundaryProducerThresholdsBA)
+theorem exists_boundaryEarlyChainScale_of_requests (Θ : BoundaryStratumThresholds)
     {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1 / 100)
     (hν : 3 * ν ≤ threeSplittingExclusionThreshold.{0, 0}) (χ : BoundaryChainThresholds)
-    (hθχ : θ ≤ χ.ϑ₀) (Rq : C14StagedRequestsSTG) :
-    ∃ E : BoundaryEarlyOverXBA Θ θ ν χ, E.ϑmin = θ ∧ ∃ P : C14Pre,
+    (hθχ : θ ≤ χ.ϑ₀) (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
+    ∃ E : BoundaryEarlyChainScale Θ θ ν χ, E.ϑmin = θ ∧ ∃ P : LocalChartFamilyParameters,
       Rq.toStagedRequests.Meets P ∧ E.toBoundaryEarlyParams = P.toBdryParams := by
   obtain ⟨E, hEϑ, P, hM', hEP⟩ := exists_boundaryEarlyOverX_staged_layer
-    Θ.toBoundaryProducerThresholds χ hθ hθ1 hθχ ((baRequests Θ θ hθ).inf Rq)
-  rw [C14StagedRequestsSTG.toC14_inf] at hM'
-  have hM : (baRequests Θ θ hθ).toStagedRequests.Meets P := C14StagedRequests.Meets.inf_left hM'
-  have hMR : Rq.toStagedRequests.Meets P := C14StagedRequests.Meets.inf_right hM'
+    Θ.toBoundaryParameterThresholds χ hθ hθ1 hθχ ((baRequests Θ θ hθ).inf Rq)
+  rw [LocalChartFamilyCollarScaleToleranceBounds.toToleranceBounds_inf] at hM'
+  have hM : (baRequests Θ θ hθ).toStagedRequests.Meets P := LocalChartFamilyToleranceBounds.Meets.inf_left hM'
+  have hMR : Rq.toStagedRequests.Meets P := LocalChartFamilyToleranceBounds.Meets.inf_right hM'
   have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams => q.γ) hEP
   have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams => q.β₂) hEP
   have eΔ : E.Δ = P.Δ := congrArg (fun q : BoundaryEarlyParams => q.Δ) hEP
@@ -99,21 +99,21 @@ theorem exists_boundaryEarlyOverXBA_staged (Θ : BoundaryProducerThresholdsBA)
   have evs : E.vs = P.vs := congrArg (fun q : BoundaryEarlyParams => q.vs) hEP
   have eβ : E.β = P.β := congrArg (fun q : BoundaryEarlyParams => q.β) hEP
   have esc : E.toBdryParamsScale =
-      C14PreScale.toBdryParamsScale P.toC14PreScale :=
+      LocalChartFamilyScaleParameters.toBdryParamsScale P.toLocalChartFamilyScaleParameters :=
     congrArg (fun q : BoundaryEarlyParams => q.toBdryParamsScale) hEP
   have hΔ : 0 < P.Δ := (by norm_num : (0 : ℝ) < 1000000).trans P.Δ_gt6
   have hγ : P.γ ≤ θ ^ 2 / 10000000 := hM.γ_le
   have hβ₂ : P.β₂ ≤ min (Θ.σC / 3) (θ ^ 2 / 10000000) := hM.β₂_le
   have hσc : P.σc ≤ θ ^ 2 / 10000000 := hM.σc_le
   have hμ : P.μ ≤ θ / (4 * P.Δ) := hM.μ_le
-  have hb : P.b ≤ min (Θ.SE (C14PreScale.toBdryParamsScale P.toC14PreScale) / 3)
+  have hb : P.b ≤ min (Θ.sigmaEdge (LocalChartFamilyScaleParameters.toBdryParamsScale P.toLocalChartFamilyScaleParameters) / 3)
       (min (1 / (2 * (421 * P.Δ + 1))) (θ ^ 2 / 10000000)) := hM.b_le
   have hσs : P.σs ≤ θ ^ 2 / 10000000 := hM.σs_le
   have hvs : P.vs ≤ θ / 4 := hM.vs_le
   have hβ₁ : P.β 1 ≤ min (Θ.ηC / 2)
-      (min (Θ.HE (C14PreScale.toBdryParamsScale P.toC14PreScale) / 2)
-        (min (Θ.HS (C14PreScale.toBdryParamsScale P.toC14PreScale) / 2)
-          (min (Θ.SS (C14PreScale.toBdryParamsScale P.toC14PreScale) / 3)
+      (min (Θ.etaEdge (LocalChartFamilyScaleParameters.toBdryParamsScale P.toLocalChartFamilyScaleParameters) / 2)
+        (min (Θ.etaSlim (LocalChartFamilyScaleParameters.toBdryParamsScale P.toLocalChartFamilyScaleParameters) / 2)
+          (min (Θ.sigmaSlim (LocalChartFamilyScaleParameters.toBdryParamsScale P.toLocalChartFamilyScaleParameters) / 3)
             (min (1 / (2 * (1950002 * P.Δ + 1))) (θ ^ 2 / 10000000))))) := hM.β₁_le
   have hβ₁pos : 0 < P.β 1 := by rw [← eβ]; exact E.β₁_pos
   have hβ₁lt : P.β 1 < 1 := by rw [← eβ]; exact E.β₁_lt

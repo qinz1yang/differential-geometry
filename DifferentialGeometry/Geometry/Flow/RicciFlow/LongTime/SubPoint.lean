@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84B4Point
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84B4Static
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84EventHev
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordTracedRegion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBallBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ProfileEventTracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubArith
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hsub86N_point {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem isTracedRegion_of_scalarBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) {C : ℝ}
     (hCrm : ∀ (s : RegularSlice F.observation)
       (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon), (v : ℝ) ≤ s.time →

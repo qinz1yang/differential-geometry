@@ -296,19 +296,19 @@ private noncomputable def ricciQuadraticConnectionBlockSum
         reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapBlocks
             (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroOne))
-          innerCoreInPerm10 +
+          innerContractionInputSwap +
         ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroThreeTwo
           (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_rotateInputs) +
         reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
             (connectionDifferenceContrInsertionInnerField (I := I) g gm))
-          innerCoreInPerm10 +
+          innerContractionInputSwap +
         ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroOneTwo
           (connectionDifferenceContrInsertionInnerField (I := I) g gm) +
         reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroTwo
             (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_rotateInputs))
-          innerCoreInPerm10
+          innerContractionInputSwap
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem ricciQuadraticConnectionKernel_eq_block_sum (g gm : SmoothRiemannianMetric I M) :
@@ -727,38 +727,38 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
   set Y1 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapBlocks
       (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroOne))
-    innerCoreInPerm10
+    innerContractionInputSwap
   set Y2 := ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroThreeTwo
     (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_rotateInputs)
   set Y3 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
       (connectionDifferenceContrInsertionInnerField (I := I) g gm))
-    innerCoreInPerm10
+    innerContractionInputSwap
   set Y4 := ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroOneTwo
     (connectionDifferenceContrInsertionInnerField (I := I) g gm)
   set Y5 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroTwo
       (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_rotateInputs))
-    innerCoreInPerm10
+    innerContractionInputSwap
   have hY1 : covariantJetNormSq (I := I) (M := M) g 2 Y1 ≤ Q := by
     rw [show Y1 = reindexCoefficientInputSlots (I := I) (M := M) g 2 4
       (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapBlocks
         (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroOne))
-      innerCoreInPerm10 by rfl,
+      innerContractionInputSwap by rfl,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx1
   have hY3 : covariantJetNormSq (I := I) (M := M) g 2 Y3 ≤ Q := by
     rw [show Y3 = reindexCoefficientInputSlots (I := I) (M := M) g 2 4
       (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
         (connectionDifferenceContrInsertionInnerField (I := I) g gm))
-      innerCoreInPerm10 by rfl,
+      innerContractionInputSwap by rfl,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx3
   have hY5 : covariantJetNormSq (I := I) (M := M) g 2 Y5 ≤ Q := by
     rw [show Y5 = reindexCoefficientInputSlots (I := I) (M := M) g 2 4
       (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroTwo
         (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_rotateInputs))
-      innerCoreInPerm10 by rfl,
+      innerContractionInputSwap by rfl,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx5
   have hsum :
@@ -1094,37 +1094,37 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
   let Y1 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapBlocks
       (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapZeroOne))
-    innerCoreInPerm10
+    innerContractionInputSwap
   let Y2 := ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_cycleZeroThreeTwo
     (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_rotateInputs)
   let Y3 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
       (connectionDifferenceContrInsertionInnerField (I := I) g gT))
-    innerCoreInPerm10
+    innerContractionInputSwap
   let Y4 := ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_cycleZeroOneTwo
     (connectionDifferenceContrInsertionInnerField (I := I) g gT)
   let Y5 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapZeroTwo
       (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_rotateInputs))
-    innerCoreInPerm10
+    innerContractionInputSwap
   let Z0 := ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo
     (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapZeroOne)
   let Z1 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapBlocks
       (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapZeroOne))
-    innerCoreInPerm10
+    innerContractionInputSwap
   let Z2 := ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_cycleZeroThreeTwo
     (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_rotateInputs)
   let Z3 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
       (connectionDifferenceContrInsertionInnerField (I := I) g gU))
-    innerCoreInPerm10
+    innerContractionInputSwap
   let Z4 := ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_cycleZeroOneTwo
     (connectionDifferenceContrInsertionInnerField (I := I) g gU)
   let Z5 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapZeroTwo
       (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_rotateInputs))
-    innerCoreInPerm10
+    innerContractionInputSwap
   change covariantJetNormSq (I := I) (M := M) g 2
       ((Y0 + Y1 + Y2 + Y3 + Y4 + Y5) -
         (Z0 + Z1 + Z2 + Z3 + Z4 + Z5)) ≤ _
@@ -1140,11 +1140,11 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
       (reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapBlocks
             (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapZeroOne))
-          innerCoreInPerm10 -
+          innerContractionInputSwap -
         reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapBlocks
             (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapZeroOne))
-          innerCoreInPerm10) ≤ Q
+          innerContractionInputSwap) ≤ Q
     rw [← reindexCoefficientInputSlots_sub (I := I) (M := M) g,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx1
@@ -1153,11 +1153,11 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
       (reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
             (connectionDifferenceContrInsertionInnerField (I := I) g gT))
-          innerCoreInPerm10 -
+          innerContractionInputSwap -
         reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
             (connectionDifferenceContrInsertionInnerField (I := I) g gU))
-          innerCoreInPerm10) ≤ Q
+          innerContractionInputSwap) ≤ Q
     rw [← reindexCoefficientInputSlots_sub (I := I) (M := M) g,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx3
@@ -1166,11 +1166,11 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
       (reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapZeroTwo
             (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_rotateInputs))
-          innerCoreInPerm10 -
+          innerContractionInputSwap -
         reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapZeroTwo
             (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_rotateInputs))
-          innerCoreInPerm10) ≤ Q
+          innerContractionInputSwap) ≤ Q
     rw [← reindexCoefficientInputSlots_sub (I := I) (M := M) g,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx5
@@ -1230,9 +1230,9 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
         (B0 R * (1 + A) * (D3 + D2 + N) +
           B1 R * A4 * (D3 + N)) ^ 2 := by
   obtain ⟨ρb, Fb, hρb, hFb, htraceB⟩ :=
-    RicciDeTurckPairing.exists_ricciCometricFourTraceCastG0_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρd, Fd, hρd, hFd, htraceD⟩ :=
-    RicciDeTurckPairing.exists_ricciCometricFourTraceCastG0_pairing_secondOrder_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨Bk, hBk, hkerB⟩ :=
     exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨Bd, hBd, hkerD⟩ :=
@@ -1302,8 +1302,8 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
   have hUd :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρd :=
     hUn.trans (min_le_right _ _)
-  let FT := ricciCometricFourTraceCastG0 (I := I) g gT
-  let FU := ricciCometricFourTraceCastG0 (I := I) g gU
+  let FT := ricciCometricFourTraceCoefficient (I := I) g gT
+  let FU := ricciCometricFourTraceCoefficient (I := I) g gU
   let KT := ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT
   let KU := ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gU
   have hFU :
@@ -2448,9 +2448,9 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
             ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gU) ≤
         (B R * (1 + A) ^ 2 * (D3 + D2 + N)) ^ 2 := by
   obtain ⟨ρb, Fb, hρb, hFb, htraceB⟩ :=
-    RicciDeTurckPairing.exists_ricciCometricFourTraceCastG0_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρd, Fd, hρd, hFd, htraceD⟩ :=
-    RicciDeTurckPairing.exists_ricciCometricFourTraceCastG0_pairing_secondOrder_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨Bk, hBk, hkerB⟩ :=
     exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨Bd, hBd, hkerD⟩ :=
@@ -2476,8 +2476,8 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
   have hUb := hUn.trans (min_le_left ρb ρd)
   have hTd := hTn.trans (min_le_right ρb ρd)
   have hUd := hUn.trans (min_le_right ρb ρd)
-  let FT := ricciCometricFourTraceCastG0 (I := I) g gT
-  let FU := ricciCometricFourTraceCastG0 (I := I) g gU
+  let FT := ricciCometricFourTraceCoefficient (I := I) g gT
+  let FU := ricciCometricFourTraceCoefficient (I := I) g gU
   let KT := ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT
   let KU := ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gU
   have hFU : covariantJetNormSq (I := I) (M := M) g 2 FU ≤ Fb ^ 2 :=

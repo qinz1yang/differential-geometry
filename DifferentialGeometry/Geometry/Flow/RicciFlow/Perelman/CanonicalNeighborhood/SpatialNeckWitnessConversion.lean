@@ -39,8 +39,8 @@ private theorem cylinderReference_zero_eq_double (C : CylinderReference) :
   have hr : (DifferentialGeometry.Geometry.roundMetric
       (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner z.1 v.1 w.1 =
       inner ℝ
-        (show ThreeSpace from mfderiv I2 I3 (fun y : Sphere 2 => (y : ThreeSpace)) z.1 v.1)
-        (show ThreeSpace from mfderiv I2 I3 (fun y : Sphere 2 => (y : ThreeSpace)) z.1 w.1) := rfl
+        (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun y : Sphere 2 => (y : ThreeSpace)) z.1 v.1)
+        (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun y : Sphere 2 => (y : ThreeSpace)) z.1 w.1) := rfl
   rw [hr] at hD
   exact hD.symm
 
@@ -78,8 +78,8 @@ private theorem cylinderReference_axial_normalized_inner (C : CylinderReference)
 
 private theorem spatialNeck_axial_embedding_deriv
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {p : M} {eta eps : ℝ}
+    [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eta eps : ℝ}
     (nk : SpatialNeck g eta p)
     (Phi : C(spatialNeckBuffer eps, M))
     (hPhi : ∀ z : spatialNeckBuffer eps,
@@ -88,8 +88,8 @@ private theorem spatialNeck_axial_embedding_deriv
       cylinderAxialScale (Real.sqrt 2) (by positivity) z.val ∈
         univ ×ˢ Ioo (-eta⁻¹) eta⁻¹)
     (w : spatialNeckBuffer eps) (v : TangentSpace SpatialNeckCylinderModel w) :
-    mfderiv SpatialNeckCylinderModel I3 Phi w v =
-      mfderiv SpatialNeckCylinderModel I3 nk.map
+    mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi w v =
+      mfderiv SpatialNeckCylinderModel ThreeSpaceModel nk.map
         (cylinderAxialScale (Real.sqrt 2) (by positivity) w.val)
         (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel
           (cylinderAxialScale (Real.sqrt 2) (by positivity)) w.val v) := by
@@ -106,11 +106,11 @@ private theorem spatialNeck_axial_embedding_deriv
 
 private theorem spatialNeck_normalized_error
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {p : M} {eta eps : ℝ}
+    [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eta eps : ℝ}
     (nk : SpatialNeck g eta p)
     (Phi : C(spatialNeckBuffer eps, M))
-    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel I3 ∞ Phi)
+    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ Phi)
     (hPhi : ∀ z : spatialNeckBuffer eps,
       Phi z = nk.map (cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
     (hdomain : ∀ z : spatialNeckBuffer eps,
@@ -140,11 +140,11 @@ private theorem spatialNeck_normalized_error
 
 private theorem spatialNeck_normalized_derivNorm
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {p : M} {eta eps : ℝ}
+    [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eta eps : ℝ}
     (nk : SpatialNeck g eta p)
     (Phi : C(spatialNeckBuffer eps, M))
-    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel I3 ∞ Phi)
+    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ Phi)
     (hPhi : ∀ z : spatialNeckBuffer eps,
       Phi z = nk.map (cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
     (hdomain : ∀ z : spatialNeckBuffer eps,
@@ -192,8 +192,8 @@ private theorem spatialNeck_normalized_derivNorm
 theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
     ∃ eta₀ : ℝ, 0 < eta₀ ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (g : SmoothRiemannianMetric I3 M), RiemannianMetricComplete g →
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (g : SmoothRiemannianMetric ThreeSpaceModel M), RiemannianMetricComplete g →
         ∀ (p : M) (eta : ℝ), eta ≤ eta₀ →
         ∀ nk : SpatialNeck g eta p,
         ∃ W : SpatialNeckWitness g nk.center p eps,
@@ -228,7 +228,7 @@ theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
       dsimp only [D, cylinderAxialScale_apply] <;> nlinarith
   let P := D.toPartialDiffeomorph.trans nk.map
   have hUsource (z : U) : z.val ∈ P.source := ⟨mem_univ _, nk.domain (hdomain z)⟩
-  have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel I3 ∞ (fun z : U => nk.map (D z.val)) :=
+  have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeSpaceModel ∞ (fun z : U => nk.map (D z.val)) :=
     isLocalDiffeomorph_restrict_open U (fun z => ⟨P, hUsource z, fun _ _ => rfl⟩)
   have hinj : Function.Injective (fun z : U => nk.map (D z.val)) := by
     intro z w hzw
@@ -236,7 +236,7 @@ theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
       (nk.domain (hdomain z)) (nk.domain (hdomain w)) hzw))
   have hemb := localDiffeomorph_isSmoothEmbedding_of_injective hlocal hinj
   let Phi : C(U, M) := ⟨fun z => nk.map (D z.val), hemb.contMDiff.continuous⟩
-  have hemb' : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel I3 ∞ Phi := hemb
+  have hemb' : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ Phi := hemb
   let G := spatialNeckNormalizedMetric g p nk.Q_pos (Phi := Phi) hemb'
   have hnorm (a : ℕ) (z : U) :=
     spatialNeck_normalized_derivNorm nk Phi hemb' (fun _ => rfl) hdomain a z
@@ -282,12 +282,12 @@ private local instance inverseNeckSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric I3 M} {yStar : SpatialNeckSphere} {p : M} {eta eps : ℝ}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {yStar : SpatialNeckSphere} {p : M} {eta eps : ℝ}
 
 private theorem spatialNeckWitness_partialDiffeomorph
     (W : SpatialNeckWitness g yStar p eta) :
-    ∃ F : PartialDiffeomorph IC I3 Cylinder M ∞,
+    ∃ F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
       F.source = spatialNeckBuffer eta ∧
       ∀ z : spatialNeckBuffer eta, F z.val = W.embedding z := by
   let U := spatialNeckBuffer eta
@@ -298,8 +298,8 @@ private theorem spatialNeckWitness_partialDiffeomorph
       W.differential_injective
       (by simp [Module.finrank_prod, ThreeSpace])
   have hVne : Nonempty V := ⟨C (spatialNeckCentralPoint eta W.epsilon_pos yStar)⟩
-  let iU := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph IC U hUne
-  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I3 V hVne
+  let iU := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph CylinderModel U hUne
+  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V hVne
   let F := (iU.symm.trans C.toPartialDiffeomorph).trans iV
   have hsource : F.source = U := by
     ext x
@@ -313,7 +313,7 @@ private theorem spatialNeckWitness_partialDiffeomorph
   change (C (iU.symm z.val) : M) = W.embedding z
   rw [show iU.symm z.val = z from
     DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply
-      IC U hUne z.property]
+      CylinderModel U hUne z.property]
   exact hC z
 
 private theorem cylinderReference_zero_eq_inverse_axial :
@@ -332,12 +332,12 @@ private theorem cylinderReference_zero_eq_inverse_axial :
 
 private theorem spatialNeckWitness_embedding_deriv
     (W : SpatialNeckWitness g yStar p eta)
-    (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hsource : F.source = spatialNeckBuffer eta)
     (hmap : ∀ z : spatialNeckBuffer eta, F z.val = W.embedding z)
     (x : spatialNeckBuffer eta) (v : TangentSpace SpatialNeckCylinderModel x) :
-    mfderiv SpatialNeckCylinderModel I3 W.embedding x v =
-      mfderiv SpatialNeckCylinderModel I3 F x.val v := by
+    mfderiv SpatialNeckCylinderModel ThreeSpaceModel W.embedding x v =
+      mfderiv SpatialNeckCylinderModel ThreeSpaceModel F x.val v := by
   have hfun : (F ∘ (Subtype.val : spatialNeckBuffer eta → Cylinder)) = W.embedding := funext hmap
   have hF := F.mdifferentiableAt (by simp) (by rw [hsource]; exact x.property)
   have hval : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel
@@ -350,9 +350,9 @@ private theorem spatialNeckWitness_embedding_deriv
 
 private theorem spatialNeckWitness_inverse_derivNorm
     (W : SpatialNeckWitness g yStar p eta)
-    (Eext : Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2)
+    (Eext : Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2)
     (hEext : ∀ x : spatialNeckBuffer eta, x.val ∈ univ ×ˢ Icc (-eta⁻¹) eta⁻¹ →
-      ∀ v : Fin 2 → TangentSpace IC x,
+      ∀ v : Fin 2 → TangentSpace CylinderModel x,
         Eext x.val v =
           (metricTensorField W.normalizedMetric -
             metricTensorField (unitCylinderMetric.restrictOpen (spatialNeckBuffer eta))) x v)
@@ -371,12 +371,12 @@ private theorem spatialNeckWitness_inverse_derivNorm
   let D := cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
   let U := spatialNeckBuffer eta
   let V : Set Cylinder := univ ×ˢ Ioo (-eta⁻¹) eta⁻¹
-  let E : Tensor0SField (I := IC) (M := U) (n := ∞) 2 :=
+  let E : Tensor0SField (I := CylinderModel) (M := U) (n := ∞) 2 :=
     metricTensorField W.normalizedMetric - metricTensorField (unitCylinderMetric.restrictOpen U)
   let x : U := ⟨D z, hzu⟩
   have hnear : {w : U | w.val ∈ V} ∈ 𝓝 x :=
     ((isOpen_univ.prod isOpen_Ioo).preimage continuous_subtype_val).mem_nhds hz
-  have heq : ∀ᶠ w : U in 𝓝 x, restrictOpen0S (I := IC) 2 (V := U) Eext w = E w := by
+  have heq : ∀ᶠ w : U in 𝓝 x, restrictOpen0S (I := CylinderModel) 2 (V := U) Eext w = E w := by
     filter_upwards [hnear] with w hw
     ext v
     exact hEext w ⟨hw.1, hw.2.1.le, hw.2.2.le⟩ v
@@ -395,7 +395,7 @@ private theorem spatialNeckWitness_inverse_derivNorm
         tensor02CovDerivNormWith_pullbackTensor02FieldCross]
       norm_num
     _ = (Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2) *
-        tensor02CovDerivNormWith a (restrictOpen0S (I := IC) 2 (V := U) Eext)
+        tensor02CovDerivNormWith a (restrictOpen0S (I := CylinderModel) 2 (V := U) Eext)
           (unitCylinderMetric.restrictOpen U) (unitCylinderMetric.restrictOpen U) x := by
       rw [tensor02CovDerivNormWith_restrictOpen0S]
     _ = (Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2) *
@@ -407,12 +407,12 @@ private theorem spatialNeckWitness_inverse_derivNorm
 
 private theorem spatialNeckWitness_inverse_tensor
     (W : SpatialNeckWitness g yStar p eta)
-    (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hsource : F.source = spatialNeckBuffer eta)
     (hmap : ∀ z : spatialNeckBuffer eta, F z.val = W.embedding z)
-    (Eext : Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2)
+    (Eext : Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2)
     (hEext : ∀ x : spatialNeckBuffer eta, x.val ∈ univ ×ˢ Icc (-eta⁻¹) eta⁻¹ →
-      ∀ v : Fin 2 → TangentSpace IC x,
+      ∀ v : Fin 2 → TangentSpace CylinderModel x,
         Eext x.val v =
           (metricTensorField W.normalizedMetric -
             metricTensorField (unitCylinderMetric.restrictOpen (spatialNeckBuffer eta))) x v)
@@ -425,9 +425,9 @@ private theorem spatialNeckWitness_inverse_tensor
       metricTensorField (cylinderReferenceMetric 0)) z v =
       (scaleMetric (metricScalarAt g p) W.scalar_pos g).inner
         (((cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z)
-        (mfderiv SpatialNeckCylinderModel I3
+        (mfderiv SpatialNeckCylinderModel ThreeSpaceModel
           ((cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z (v 0))
-        (mfderiv SpatialNeckCylinderModel I3
+        (mfderiv SpatialNeckCylinderModel ThreeSpaceModel
           ((cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z (v 1)) := by
   let D := cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
   let Phi := D.toPartialDiffeomorph.trans F
@@ -435,8 +435,8 @@ private theorem spatialNeckWitness_inverse_tensor
   have hF := F.mdifferentiableAt (by simp) (by rw [hsource]; exact x.property)
   have hD := D.mdifferentiable (by simp) z
   have hcomp (w : TangentSpace SpatialNeckCylinderModel z) :
-      mfderiv SpatialNeckCylinderModel I3 Phi z w =
-        mfderiv SpatialNeckCylinderModel I3 F (D z)
+      mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi z w =
+        mfderiv SpatialNeckCylinderModel ThreeSpaceModel F (D z)
           (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel D z w) :=
     mfderiv_comp_apply z hF hD w
   have hnormalized := W.normalized_inner x
@@ -447,14 +447,14 @@ private theorem spatialNeckWitness_inverse_tensor
       (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel D z (v 0)),
     spatialNeckWitness_embedding_deriv W F hsource hmap x
       (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel D z (v 1))] at hnormalized
-  have href := congrArg (fun h : SmoothRiemannianMetric IC Cylinder => h.inner z (v 0) (v 1))
+  have href := congrArg (fun h : SmoothRiemannianMetric CylinderModel Cylinder => h.inner z (v 0) (v 1))
     cylinderReference_zero_eq_inverse_axial
   rw [scaleMetric_inner, DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner] at href
   change 2 * pullbackTensor02FieldCross D Eext z v +
     (cylinderReferenceMetric 0).inner z (v 0) (v 1) =
     (scaleMetric (metricScalarAt g p) W.scalar_pos g).inner (Phi z)
-      (mfderiv SpatialNeckCylinderModel I3 Phi z (v 0))
-      (mfderiv SpatialNeckCylinderModel I3 Phi z (v 1))
+      (mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi z (v 0))
+      (mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi z (v 1))
   rw [pullbackTensor02FieldCross_apply]
   erw [hEext x hz (fun j => mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel D z (v j))]
   change 2 * (W.normalizedMetric.inner x
@@ -475,8 +475,8 @@ private theorem spatialNeckWitness_inverse_weight_le_one (a : ℕ) :
     Real.sqrt_nonneg ((2 : ℝ)⁻¹ ^ (a + 2))]
 
 private theorem spatialNeckWitness_zero_derivNorm
-    (h : SmoothRiemannianMetric IC Cylinder) (a : ℕ) (z : Cylinder) :
-    tensor02CovDerivNormWith a (0 : Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2)
+    (h : SmoothRiemannianMetric CylinderModel Cylinder) (a : ℕ) (z : Cylinder) :
+    tensor02CovDerivNormWith a (0 : Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2)
       h h z = 0 := by
   rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
     covDerivOfField_zero_tensor]
@@ -494,11 +494,11 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
         ∀ hz : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta,
           nk.map z = W.embedding ⟨cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z, hz⟩ := by
   classical
-  letI : IsManifold IC ∞ Cylinder := inferInstance
+  letI : IsManifold CylinderModel ∞ Cylinder := inferInstance
   letI : T2Space Cylinder := inferInstance
   let D := cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
   let U := spatialNeckBuffer eta
-  letI : IsManifold IC ∞ U := inferInstance
+  letI : IsManifold CylinderModel ∞ U := inferInstance
   letI : T2Space U := inferInstance
   let K : Set Cylinder := univ ×ˢ Icc (-eta⁻¹) eta⁻¹
   let V : Set Cylinder := univ ×ˢ Ioo (-eta⁻¹) eta⁻¹
@@ -541,12 +541,12 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
     rfl
   have hPhi (z : Cylinder) (hz : D z ∈ U) : Phi z = W.embedding ⟨D z, hz⟩ :=
     hmap ⟨D z, hz⟩
-  let E : Tensor0SField (I := IC) (M := U) (n := ∞) 2 :=
+  let E : Tensor0SField (I := CylinderModel) (M := U) (n := ∞) 2 :=
     metricTensorField W.normalizedMetric - metricTensorField (unitCylinderMetric.restrictOpen U)
   obtain ⟨Eext, hEext⟩ := exists_tensor0SField_eqOn_openSubtype 2 U hK hKU E
-  let T : Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2 :=
+  let T : Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2 :=
     (2 : ℝ) • pullbackTensor02FieldCross D Eext
-  let P : Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2 :=
+  let P : Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2 :=
     T + metricTensorField (cylinderReferenceMetric 0)
   have hbound (a : ℕ) (ha : a ≤ Nat.ceil eps⁻¹) (z : Cylinder) (hz : z ∈ A) :
       tensor02CovDerivNormWith a T (cylinderReferenceMetric 0)

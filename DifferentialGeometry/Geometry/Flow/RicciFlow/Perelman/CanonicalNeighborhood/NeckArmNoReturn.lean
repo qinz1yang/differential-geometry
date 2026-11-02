@@ -15,8 +15,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem distance_toReal_oscillation_le
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) (p v z : M)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (p v z : M)
     (hvz : riemannianEDistOf g v z ≠ ⊤) :
     |(riemannianEDistOf g p z).toReal - (riemannianEDistOf g p v).toReal| ≤
       (riemannianEDistOf g v z).toReal := by
@@ -39,21 +39,21 @@ private theorem distance_toReal_oscillation_le
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ M]
 
-theorem rescaledMetric_zero {J : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) J)
+theorem rescaledMetric_zero {J : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
     (t Q : ℝ) (hQ : 0 < Q) :
     rescaledMetric S t Q hQ 0 = scaleMetric Q hQ (S.base.metric t) := by
   simp only [rescaledMetric, parabolicTime_zero]
 
 theorem edistOf_rescaledMetric_zero {J : RealTimeInterval}
-    (S : SolutionOn (I := I3) (M := M) J) (t Q : ℝ) (hQ : 0 < Q) (y z : M) :
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) J) (t Q : ℝ) (hQ : 0 < Q) (y z : M) :
     riemannianEDistOf (rescaledMetric S t Q hQ 0) y z =
       ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (S.base.metric t) y z := by
   rw [rescaledMetric_zero S t Q hQ, edistOf_scale]
 
 theorem exists_fixed_neck_central_diameter :
-    ∃ Dc : ℝ, 0 < Dc ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
+    ∃ Dc : ℝ, 0 < Dc ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t) (p q : Sphere 2),
       riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
         (neck.map (p, 0)) (neck.map (q, 0)) ≤ ENNReal.ofReal Dc := by
@@ -76,7 +76,7 @@ theorem exists_fixed_neck_central_diameter :
   exact hdist.trans hlen
 
 theorem StrongNeck.centralSphere_distance_sub_center_le
-    {J : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) J}
     {eps : ℝ} {v : M} {t : ℝ} (neck : StrongNeck S eps v t)
     {Dc : ℝ} (hDc : 0 ≤ Dc)
     (hdiam : ∀ y z : Sphere 2,
@@ -105,7 +105,7 @@ theorem StrongNeck.centralSphere_distance_sub_center_le
   exact (distance_toReal_oscillation_le (S.base.metric t) p v (neck.map y) hfinite).trans hbound
 
 theorem StrongNeck.le_edistOf_of_height [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S eps x t) {R : ℝ} (hR : 0 < R) {q : Sphere 2} {l : ℝ}
     (hRl : R < |l|) (hl : |l| < eps⁻¹) :
     ENNReal.ofReal (R / 2) ≤
@@ -140,7 +140,7 @@ theorem StrongNeck.le_edistOf_of_height [T2Space M] {J : RealTimeInterval}
   linarith
 
 theorem MinimizingArm.not_mem_centralSphere_of_far [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (a : MinimizingArm (S.base.metric t) x) (neck : StrongNeck S eps x t)
     {Dc : ℝ} (hDc : 0 ≤ Dc)
     (hdiam : ∀ p q : Sphere 2,
@@ -171,7 +171,7 @@ theorem MinimizingArm.not_mem_centralSphere_of_far [T2Space M] {J : RealTimeInte
   linarith
 
 theorem exists_fixed_neck_arm_no_return_depth [T2Space M] :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t)
       (a : MinimizingArm (S.base.metric t) x) (s₀ : ℝ), s₀ ∈ Icc (0 : ℝ) a.length →
       ∀ (q : Sphere 2) (l : ℝ), a.point s₀ = neck.map (q, l) → H₀ ≤ |l| → |l| < eps⁻¹ →
@@ -183,7 +183,7 @@ theorem exists_fixed_neck_arm_no_return_depth [T2Space M] :
     (by linarith) hl'
 
 theorem exists_fixed_neck_two_arm_no_return_depth [T2Space M] :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) J)
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t)
       (a b : MinimizingArm (S.base.metric t) x) (s v : ℝ),
       s ∈ Icc (0 : ℝ) a.length → v ∈ Icc (0 : ℝ) b.length →

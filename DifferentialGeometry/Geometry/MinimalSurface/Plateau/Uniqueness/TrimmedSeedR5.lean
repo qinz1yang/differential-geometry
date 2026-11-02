@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryArcADP
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseScalarContinuationConsumer
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseSeamChartConsumer
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.OrientedForwardPhaseDiskConsumer
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyBoundaryArc
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseScalarContinuation
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseSeamChart
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.OrientedForwardPhaseDiskSplice
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
 import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 
@@ -198,7 +198,7 @@ theorem exists_trimmed_seed [T3Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E)
   have hb : (r₂ + 1) / 2 < 1 := by linarith
   obtain ⟨σ, ψ, -, -, -, -, aForward, φ, hφ, hp, hbranch, -, htrace, -, -, -, F, KF, -, hFLip,
       hFinner, hFmiddle, -, hFtrace, -, -, -, -, -, -, -, hAarea, hFarea⟩ :=
-    IMS03Embeddedness.ConsumerAudit.morrey_oriented_forward_phase_splice g hq u hqLip hLa
+    Embeddedness.morrey_oriented_forward_phase_splice g hq u hqLip hLa
       hr0 hrb hb hu hΓ₂ hA (W := univ) (subset_univ _) (subset_univ _)
   obtain ⟨D, hbranchD, -, -, t₀, α, χ, hseam⟩ :=
     MinimalSurface.Plateau.morrey_regular_forward_phase_seam_chart g hq u hr0 hrb hb hu hΓ₂

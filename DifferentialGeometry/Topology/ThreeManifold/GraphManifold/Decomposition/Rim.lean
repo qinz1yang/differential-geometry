@@ -28,7 +28,7 @@ theorem Rows.edgeEnd_component_eq_interval (Rw : Rows W E)
   exact mem_range_self _
 
 theorem exists_adaptedEdgeRimData (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) : Nonempty (AdaptedEdgeRimWithLocalCorners Pr safe) := by
+    (safe : SafeNeighbourhoods Pr.rows) : Nonempty (AdaptedEdgeRimWithLocalCorners Pr safe) := by
   classical
   obtain ⟨H, lam, κ, χ, hH, hc⟩ := Pr.exists_handleRimChartFamily safe
   let ib : Pr.rows.edge.EdgeEnd → Fin Pr.rows.edgeModels.intervalCount × Bool := fun e => Pr.rows.edgeModels.endpointEquiv.symm e

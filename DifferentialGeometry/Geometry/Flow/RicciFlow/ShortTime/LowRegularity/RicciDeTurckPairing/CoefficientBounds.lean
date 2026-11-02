@@ -273,7 +273,7 @@ theorem connectionDifferenceContravariantInsertionField_metricPerturbationPath_j
   rw [connectionDifferenceContravariantInsertionField_toSection]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem ricciCometricFourTraceCastG0_metricPerturbationPath_jointlySmooth
+theorem ricciCometricFourTraceCoefficient_metricPerturbationPath_jointlySmooth
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -283,13 +283,13 @@ theorem ricciCometricFourTraceCastG0_metricPerturbationPath_jointlySmooth
         (0 : SmoothCcTensor g 0 2)) δ) :
     JointlySmoothCcTensorFamily (I := I) g 4 2
       (metricPerturbationPathDomain (δ := δ) (δ' := δ))
-      (fun t => ricciCometricFourTraceCastG0 (I := I) g
+      (fun t => ricciCometricFourTraceCoefficient (I := I) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t)) := by
   apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SModel 4 ℝ E) (V₁ := fun x : M => Tensor0SSpace 4 I x)
     (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun x : M => Tensor0SSpace 2 I x)
     (φ := fun p : M × ℝ =>
-      (ricciCometricFourTraceCastG0 (I := I) g
+      (ricciCometricFourTraceCoefficient (I := I) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ p.2)).toSection p.1)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
   intro Y
@@ -304,7 +304,7 @@ theorem ricciCometricFourTraceCastG0_metricPerturbationPath_jointlySmooth
   refine h.congr (fun p _ => ?_)
   refine congrArg (fun z => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
     (E := fun x : M => Tensor0SSpace 2 I x) p.1 z) ?_
-  rw [ricciCometricFourTraceCastG0_toSection]
+  rw [ricciCometricFourTraceCoefficient_toSection]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem connectionDifferenceInsertionInnerActionCoefficient_metricPerturbationPath_jointlySmooth
@@ -410,7 +410,7 @@ theorem ricciConnectionDifferenceQuadraticDerivativeCoefficient_metricPerturbati
       (jointlySmoothCcTensorFamily_add (I := I) (M := M) g
         (jointlySmoothCcTensorFamily_add (I := I) (M := M) g
           (jointlySmoothCcTensorFamily_add (I := I) (M := M) g h₀ h₁) h₂) h₃) h₄) h₅
-  have htrace := ricciCometricFourTraceCastG0_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T hδ hδZ
+  have htrace := ricciCometricFourTraceCoefficient_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T hδ hδZ
   have hout := jointlySmoothCcTensorFamily_ccOperatorFieldComp (I := I) (M := M) g htrace hker
   simpa only [ricciConnectionDifferenceQuadraticDerivativeCoefficient, ricciQuadraticKernelDerivativeCoefficient] using hout
 
@@ -890,7 +890,7 @@ theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_eq_permuted_connecti
   rw [termSlotFib_toModel_apply, slotInsertEndoFib_apply_eval]
   rw [toModel_rsDomDomCongr_apply,
     ContinuousMultilinearMap.domDomCongr_apply]
-  rw [connectionDifferenceContravariantInsertionField_toSection, connContr21_insert]
+  rw [connectionDifferenceContravariantInsertionField_toSection, connectionContraction_two_one_insert]
   rw [connectionDifferenceEndomorphism_apply]
   congr 1
   funext k
@@ -3925,7 +3925,7 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_covariantJetNormSq_two_
         congrArg (fun x : ℝ => x * (1 + A) ^ 2) hBR.symm
     _ ≤ (B R * (1 + A)) ^ 2 := le_rfl
 
-theorem exists_ricciCometricFourTraceCastG0_covariantJetNormSq_two_bound
+theorem exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ B : ℝ, 0 < ρ ∧ 0 ≤ B ∧
@@ -3936,7 +3936,7 @@ theorem exists_ricciCometricFourTraceCastG0_covariantJetNormSq_two_bound
             g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ →
         covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCastG0 (I := I) g gm) ≤ B ^ 2 := by
+            (ricciCometricFourTraceCoefficient (I := I) g gm) ≤ B ^ 2 := by
   obtain ⟨ρ, C, hρ, hC, hbdd⟩ :=
     RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
   let L : ℝ := 22 * C ^ 2
@@ -3948,7 +3948,7 @@ theorem exists_ricciCometricFourTraceCastG0_covariantJetNormSq_two_bound
       (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) ≤ C ^ 2 := by
     rw [pure_eq]
     exact hbdd P gm htie hPn
-  rw [ricciCometricFourTraceCastG0_eq_reindex_combination
+  rw [ricciCometricFourTraceCoefficient_eq_reindex_combination
     (I := I) (M := M) g gm]
   refine (fourtrace_jet_le (I := I) (M := M) g _).trans ?_
   rw [show B ^ 2 = L by simpa only [B] using Real.sq_sqrt hL]
@@ -3988,7 +3988,7 @@ theorem exists_ricciConnectionDifferenceQuadraticDerivativeCoefficient_covariant
   obtain ⟨ρk, Bk, hρk, hBk, hker⟩ :=
     exists_ricciQuadraticKernelDerivativeCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρt, Bt, hρt, hBt, htrace⟩ :=
-    exists_ricciCometricFourTraceCastG0_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
+    exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happ⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 3 4 2
   let ρ : ℝ := min ρk ρt
@@ -4011,12 +4011,12 @@ theorem exists_ricciConnectionDifferenceQuadraticDerivativeCoefficient_covariant
   have ht := htrace P gm htie hPnt
   rw [ricciConnectionDifferenceQuadraticDerivativeCoefficient]
   have hraw := happ
-    (ricciCometricFourTraceCastG0 (I := I) g gm)
+    (ricciCometricFourTraceCoefficient (I := I) g gm)
     (ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gm W)
   refine hraw.trans ?_
   calc
     Ca * covariantJetNormSq (I := I) (M := M) g 2
-          (ricciCometricFourTraceCastG0 (I := I) g gm) *
+          (ricciCometricFourTraceCoefficient (I := I) g gm) *
         covariantJetNormSq (I := I) (M := M) g 2
           (ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gm W) ≤
       Ca * Bt ^ 2 * (Bk R * (1 + A)) ^ 2 :=

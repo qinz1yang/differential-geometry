@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
-import DifferentialGeometry.Analysis.Analytic.GaussianTensorApproxF3B1
+import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
 
 set_option autoImplicit false
 noncomputable section

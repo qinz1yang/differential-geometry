@@ -173,7 +173,7 @@ theorem half_le :
 
 namespace ObservedHistory
 
-theorem sliceBCBD_kernel_fresh_theta
+theorem incoming_slab_scalar_comparison_of_fresh_kappa_seed
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}

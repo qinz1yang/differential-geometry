@@ -51,26 +51,26 @@ theorem norm_blockMarkerCLM_le (t : κ) : ‖(blockMarkerCLM t : BlockSpace V �
 
 end Blocks
 
-theorem abs_deriv_lc87EdgeTransition_le_cgp (y : ℝ) :
-    |deriv lc87EdgeTransition y| ≤ cgpProfileBound := by
+theorem abs_deriv_edgeTransition_le_cgpProfileBound (y : ℝ) :
+    |deriv edgeTransition y| ≤ cgpProfileBound := by
   have hP := cgpProfileBound_spec.2.2.2.2.2.2.2
-  have hχd : DifferentiableAt ℝ lc87EdgeTransition y :=
-    (lc87EdgeTransition_contDiff.differentiable (by simp)) y
+  have hχd : DifferentiableAt ℝ edgeTransition y :=
+    (edgeTransition_contDiff.differentiable (by simp)) y
   have hinner : HasDerivAt (fun s : ℝ => (s - 1 / 2) / (1 - 1 / 2)) (1 / (1 - 1 / 2))
       ((y + 1) / 2) := ((hasDerivAt_id _).sub_const _).div_const _
   have hval : ((y + 1) / 2 - 1 / 2) / (1 - 1 / 2) = y := by ring
-  have h1 : HasDerivAt lc87EdgeTransition (deriv lc87EdgeTransition y)
+  have h1 : HasDerivAt edgeTransition (deriv edgeTransition y)
       (((y + 1) / 2 - 1 / 2) / (1 - 1 / 2)) := by
     rw [hval]
     exact hχd.hasDerivAt
-  have hcomp : HasDerivAt (cfsRamp lc87EdgeTransition (1 / 2) 1)
-      (deriv lc87EdgeTransition y * (1 / (1 - 1 / 2))) ((y + 1) / 2) := h1.comp ((y + 1) / 2) hinner
+  have hcomp : HasDerivAt (cfsRamp edgeTransition (1 / 2) 1)
+      (deriv edgeTransition y * (1 / (1 - 1 / 2))) ((y + 1) / 2) := h1.comp ((y + 1) / 2) hinner
   have h := hP ((y + 1) / 2)
   rw [hcomp.deriv, abs_mul] at h
   have h2 : |(1 : ℝ) / (1 - 1 / 2)| = 2 := by norm_num
   rw [h2] at h
   have hP1 := cgpProfileBound_spec.1
-  linarith [abs_nonneg (deriv lc87EdgeTransition y)]
+  linarith [abs_nonneg (deriv edgeTransition y)]
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -79,39 +79,39 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricNS
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNS
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCS
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 def gafCircleVector
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.circle.finite_centres.toFinset) :
-    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl j)
+    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ² :=
+  blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inl j)
 
 def gafCircleMarker
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.circle.finite_centres.toFinset) :
-    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl j)
+    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
+  blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inl j)
 
 theorem stageOne_sourceCutoff
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) :
     let F := cgpGlobalMap P.toLocalChartFamily P.zero
-    let ψ := markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+    let ψ := markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
       (gafCircleMarker P)
     ContDiff ℝ ∞ ψ ∧ (∀ z, ψ z ∈ Icc (0 : ℝ) 1) ∧
       (∀ p, (∃ j, p ∈ ball j.1 (200 * ρ j.1) ∧
@@ -157,15 +157,15 @@ theorem stageOne_sourceCutoff
   have hcount : ∀ p, (Finset.univ.filter fun j : P.circle.finite_centres.toFinset =>
       0 < P.circle.cutoff j.1 p).card ≤ gafMultiplicity := by
     intro p
-    have hN := cgp_active_tags_ncard_le_fc07 P hΛ hΔ hμ hτ hLΛ hLmax he hT p
-    set A : Set (CGPTag P.toLocalChartFamily P.zero) :=
+    have hN := cgp_active_tags_ncard_le_active_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT p
+    set A : Set (GlobalBlockIndex P.toLocalChartFamily P.zero) :=
       {i | i ≠ cgpScaleTag P.toLocalChartFamily P.zero ∧
         i ≠ cgpEdgeTag P.toLocalChartFamily P.zero ∧
         p ∈ tsupport (cgpCutoff P.toLocalChartFamily P.zero i)} with hA
     let S := Finset.univ.filter fun j : P.circle.finite_centres.toFinset =>
       0 < P.circle.cutoff j.1 p
     have hsub : ((S.map ⟨Sum.inl, Sum.inl_injective⟩ :
-        Finset (CGPTag P.toLocalChartFamily P.zero)) : Set _) ⊆ A := by
+        Finset (GlobalBlockIndex P.toLocalChartFamily P.zero)) : Set _) ⊆ A := by
       intro i hi
       simp only [Finset.coe_map, Function.Embedding.coeFn_mk, Set.mem_image,
         Finset.mem_coe] at hi
@@ -180,9 +180,9 @@ theorem stageOne_sourceCutoff
     exact Nat.le_floor (hcard.trans hN)
   have hu : ∀ j, ‖gafCircleVector P j‖ ≤ 1 := fun _ => norm_blockVectorCLM_le _
   have hv : ∀ j, ‖gafCircleMarker P j‖ ≤ 1 := fun _ => norm_blockMarkerCLM_le _
-  obtain ⟨h1, h2, h3, h4, -, h6⟩ := markerLocalitySourceCutoff_row lc87EdgeTransition_contDiff
-    (fun _ ht => lc87EdgeTransition_eq_zero ht) (fun _ ht => lc87EdgeTransition_eq_one ht)
-    lc87EdgeTransition_mem_Icc cgpProfileBound_spec.1 abs_deriv_lc87EdgeTransition_le_cgp
+  obtain ⟨h1, h2, h3, h4, -, h6⟩ := markerLocalitySourceCutoff_row edgeTransition_contDiff
+    (fun _ ht => edgeTransition_eq_zero ht) (fun _ ht => edgeTransition_eq_one ht)
+    edgeTransition_mem_Icc cgpProfileBound_spec.1 abs_deriv_edgeTransition_le_cgpProfileBound
     gafMultiplicity (gafCircleVector P) (gafCircleMarker P) hu hv (fun j => ρ j.1)
     (fun _ => hρ _) ρ hρ (fun j => ball j.1 (200 * ρ j.1))
     (fun j => cgpCoord P.toLocalChartFamily P.zero (.inl j)) (fun j => P.circle.cutoff j.1) F

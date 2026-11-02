@@ -49,14 +49,14 @@ theorem hsepT_hsep4_ev_of_sepRho {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
   exact theta_mul_le_and_four_mul_lt_of_neck_scale_bound (hRpos n) (hceil n) (hs i hi b hij (Or.inr hy))
     (by linarith) (by linarith)
 
-theorem hRa_of_hPN (R a : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
+theorem one_le_mul_of_natCast_add_one_le_of_one_le (R a : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
     (ha : ∀ n, 1 ≤ a n) : ∀ n, 1 ≤ R n * a n := fun n => by
   have h1 := hR n
   have h2 := ha n
   have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
   nlinarith
 
-theorem hT₀X_of_hPN (T₀ c a : ℕ → ℝ) (hc : ∀ n, 0 < c n) (h : ∀ n, T₀ n ≤ c n * a n) :
+theorem div_le_of_le_mul_of_pos (T₀ c a : ℕ → ℝ) (hc : ∀ n, 0 < c n) (h : ∀ n, T₀ n ≤ c n * a n) :
     ∀ n, T₀ n / c n ≤ a n := fun n => by
   rw [div_le_iff₀ (hc n)]
   linarith [h n]
@@ -76,7 +76,7 @@ theorem hlate_of_hwin_hRa (R a s : ℕ → ℝ) (hR : ∀ n, 0 < R n)
   filter_upwards [hwin T hT] with n hn
   exact (hRa n).trans (mul_le_mul_of_nonneg_left hn (hR n).le)
 
-theorem ObservedHistory.hclosC_of_HU_kernel (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.event_slab_distance_control_of_long_depth_admission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -130,7 +130,7 @@ theorem ObservedHistory.hclosC_of_HU_kernel (Kh : ℕ → ObservedHistory.{u})
       ha₀ hpin
       (Topology.ObservedHistory.scalar_bound_first_exit_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hU))
 
-theorem ObservedHistory.hclosCF_of_HU_kernel (Kh : ℕ → ObservedHistory.{u})
+theorem ObservedHistory.terminal_slab_distance_control_of_long_depth_admission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
@@ -183,7 +183,7 @@ theorem ObservedHistory.hclosCF_of_HU_kernel (Kh : ℕ → ObservedHistory.{u})
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-  Topology.ObservedHistory.hclosCF_of_hclosGF Kh Tn aSeed σ haT hsT has pT seedTrace y R L
+  Topology.ObservedHistory.terminal_slab_scalar_control_on_subsequence_of_global Kh Tn aSeed σ haT hsT has pT seedTrace y R L
     (Topology.ObservedHistory.last_slab_closure_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
       (fun _ => rX) hL hsmall hclock (hRr_of_hRn1 R hRn1 hrX) hwin
       (hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)

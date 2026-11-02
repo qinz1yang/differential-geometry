@@ -17,7 +17,7 @@ omit [I.Boundaryless] in
 theorem continuousOn_lRegularizedAction_end_time_of_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T : ℝ) {a b : ℝ} (hab : a ≤ b) (η : ℝ → M)
     (hη : ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Icc a b))
     (hclock : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier) :
@@ -31,7 +31,7 @@ omit [I.Boundaryless] in
 theorem eventually_lRegularizedAction_lt_of_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T : ℝ) {a b : ℝ} (hab : a ≤ b) (η : ℝ → M)
     (hη : ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Icc a b))
     (hclock : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier)
@@ -45,7 +45,7 @@ theorem eventually_lRegularizedAction_lt_of_carrier
 theorem exists_lRegularizedAction_extension_bound_on_compact
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T bmax : ℝ) (Q : Set M) (hQ : IsCompact Q)
     (hclock : ∀ t ∈ Icc 0 bmax, T - t ^ 2 ∈ D.carrier) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (a b : ℝ), 0 ≤ a → a ≤ b → b ≤ bmax →
@@ -84,7 +84,7 @@ theorem exists_lRegularizedAction_extension_bound_on_compact
 theorem exists_lRegularizedAction_lt_of_tendsto_time
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T b : ℝ) (Q : Set M) (hQ : IsCompact Q)
     (hclock : ∀ t ∈ Icc 0 b, T - t ^ 2 ∈ D.carrier)
     (time : ℕ → ℝ) (htime : ∀ n, time n ∈ Icc 0 b) (hlim : Tendsto time atTop (𝓝 b))
@@ -107,7 +107,7 @@ theorem exists_lRegularizedAction_lt_of_tendsto_time
 theorem exists_lRegularizedAction_lt_linear_of_tendsto_time
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T b : ℝ) (Q : Set M) (hQ : IsCompact Q)
     (hclock : ∀ t ∈ Icc 0 b, T - t ^ 2 ∈ D.carrier)
     (time : ℕ → ℝ) (htime : ∀ n, time n ∈ Ioc 0 b) (hlim : Tendsto time atTop (𝓝 b))

@@ -253,7 +253,7 @@ theorem tensor00ToScalarL2_norm
     change ‖scalar0ToLpLin (I := I) (M := M) g S‖ = ‖SmoothCcTensor.toL2 S‖
     rw [scalar0ToLpLin_norm_eq, Integral.L2.SmoothCcTensor.norm_toL2]
 
-noncomputable def tensor00ToScalarL2LI
+noncomputable def tensor00ToScalarL2LinearIsometry
     (g : SmoothRiemannianMetric I M) : TensorL2 0 0 g →ₗᵢ[ℝ]
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) where
   toFun := tensor00ToScalarL2 g
@@ -308,7 +308,7 @@ theorem tensor00ToScalarL2_surjective
     (g : SmoothRiemannianMetric I M) :
     Function.Surjective (tensor00ToScalarL2 g) := by
   have hclosed : IsClosed (Set.range (tensor00ToScalarL2 g)) :=
-    (tensor00ToScalarL2LI g).isometry.isUniformInducing.isComplete_range.isClosed
+    (tensor00ToScalarL2LinearIsometry g).isometry.isUniformInducing.isComplete_range.isClosed
   have hrange : Set.range (tensor00ToScalarL2 g) = Set.univ := by
     apply subset_antisymm (subset_univ _)
     intro y hy
@@ -328,7 +328,7 @@ noncomputable def tensor00ScalarL2Equiv
     (g : SmoothRiemannianMetric I M) :
     TensorL2 0 0 g ≃ₗᵢ[ℝ]
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  LinearIsometryEquiv.ofSurjective (tensor00ToScalarL2LI g)
+  LinearIsometryEquiv.ofSurjective (tensor00ToScalarL2LinearIsometry g)
     (tensor00ToScalarL2_surjective g)
 
 noncomputable def scalarHeatFlow

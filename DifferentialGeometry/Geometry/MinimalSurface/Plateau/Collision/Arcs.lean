@@ -4,10 +4,10 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmoothF4A
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ABallify
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AHeight
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ATransv
+import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmooth
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalLocalArcs
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalHeight
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalTransversality
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve
 
 set_option autoImplicit false
@@ -574,8 +574,8 @@ theorem exists_collision_arcs [FiniteDimensional ℝ E] (hd3 : Module.finrank �
       simp only [ha'eq y hy]
       exact posDef_quad (hpde y hy).1 ξ hξ
     have heq : ∀ y ∈ O, ∑ i, ∑ j, a' i j y *
-          iteratedFDeriv ℝ 2 w y ![planeBasisR3AW i, planeBasisR3AW j] +
-        ∑ i, (fun y => beta y i) y * fderiv ℝ w y (planeBasisR3AW i) + c y * w y = 0 := by
+          iteratedFDeriv ℝ 2 w y ![complexPlaneBasis i, complexPlaneBasis j] +
+        ∑ i, (fun y => beta y i) y * fderiv ℝ w y (complexPlaneBasis i) + c y * w y = 0 := by
       intro y hy
       simp only [ha'eq y hy, iteratedFDeriv_two_apply]
       exact (hpde y hy).2

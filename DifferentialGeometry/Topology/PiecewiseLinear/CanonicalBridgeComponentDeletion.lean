@@ -68,7 +68,7 @@ theorem IsCanonicalAnnularWindow.exists_bridge_component_deletion [inst : Decida
     {X : ℤ → Geometry.SimplicialComplex ℝ E3} {rows : Finset ℤ}
     (hX : IsCanonicalAnnularWindow X (fun j => φ '' S j) S'' T'' I P' a b rows)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (hI : IsOpen I)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (hI : IsOpen I)
     (havoid : ∀ j : ℤ, Disjoint (φ '' S j) ({a, b} : Set E3))
     (i : ℤ) (c d : ConnectedComponents (X i).space) (hcd : c ≠ d)
     {J₀ J₁ K₀ K₁ : Set E3}

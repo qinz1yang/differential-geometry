@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvatureConsequences
 
 set_option autoImplicit false
 
@@ -156,7 +156,7 @@ section Assembly
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
     Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+  {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
 namespace Bases
 
@@ -172,7 +172,7 @@ theorem edge_ball_subset_interior (Bs : Bases C) (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
   have hΔΛ : 2 * Δ * Λ ≤ 1 / 4 := by nlinarith
   have heta : S.edgeEta j q = S.family.edgeB.coord j q := by
     unfold BoundarySupplyCore.edgeEta
-    rw [dite_eq_left hj', S.family.edgeB.coord_BAUGA_of_mem hj']
+    rw [dite_eq_left hj', S.family.edgeB.coord_eq_coordOfMem_of_mem hj']
   have hht : S.edgeHeightRaw q = S.family.edgeB.smoothing q / S.rho q := rfl
   refine Bs.edge_original_subset q j hj ?_ ?_ ?_
   · have : 2 * Δ * S.rho j ≤ 100 * Δ * S.rho j := by nlinarith
@@ -208,7 +208,7 @@ theorem remainder_subset_source (Z : BoundaryZeroDomains C Bs)
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hcov := S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.fourFamilyCover hU q h35
+  have hcov := S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.fourFamilyCover hU q h35
   rcases hcov with ⟨z, hz, hqz⟩ | ⟨j, hj, hqj⟩ | ⟨j, hj, hqj⟩ | ⟨j, hj, hqj⟩
   · exfalso
     have hex := Kc.zero_exclusion_of_mem_M₂ Z q hqM z hz

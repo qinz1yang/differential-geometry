@@ -510,7 +510,7 @@ theorem chartConventionMatrix_det (p q a b : ℤ) (h : p * b - a * q = 1) :
   simp only [chartConventionMatrix, Matrix.det_fin_two_of]
   linear_combination -h
 
-theorem chartK20_inverse (p q a b : ℤ) (h : p * b - a * q = 1) :
+theorem neg_mul_modEq_one_of_mul_sub_mul_eq_one (p q a b : ℤ) (h : p * b - a * q = 1) :
     Int.ModEq p ((-a) * q) 1 := by
   apply Int.modEq_of_dvd
   exact ⟨b, by linear_combination -h⟩

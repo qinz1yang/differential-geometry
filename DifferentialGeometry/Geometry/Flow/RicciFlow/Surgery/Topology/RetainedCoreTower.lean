@@ -114,7 +114,7 @@ structure RetainedCoreHistory where
     (coreEvent i).toMetricCutCapEvent.outputMetric = initialMetric i.succ
   finalSlab : time (Fin.last eventCount) < horizon →
     (stage (Fin.last eventCount)).ClosedSlab (time (Fin.last eventCount)) horizon
-  final_initial : ∀ h : time (Fin.last eventCount) < horizon,
+  horizon_slab_initial_metric : ∀ h : time (Fin.last eventCount) < horizon,
     (finalSlab h).flow.base.metric (time (Fin.last eventCount)) =
       initialMetric (Fin.last eventCount)
 
@@ -134,7 +134,7 @@ abbrev toHistory (H : RetainedCoreHistory.{u}) : ObservedHistory.{u} where
   event_initial := H.event_initial
   event_output := H.event_output
   finalSlab := H.finalSlab
-  final_initial := H.final_initial
+  final_initial := H.horizon_slab_initial_metric
 
 @[simp] theorem toHistory_eventCount (H : RetainedCoreHistory.{u}) :
     H.toHistory.eventCount = H.eventCount := rfl
@@ -236,7 +236,7 @@ abbrev atZero (P : OrientedThreeStage.{u}) (g : P.Metric) : RetainedCoreHistory.
   event_initial i := Fin.elim0 i
   event_output i := Fin.elim0 i
   finalSlab := fun h => False.elim ((lt_irrefl (0 : ℝ)) h)
-  final_initial := fun h => False.elim ((lt_irrefl (0 : ℝ)) h)
+  horizon_slab_initial_metric := fun h => False.elim ((lt_irrefl (0 : ℝ)) h)
 
 def emptyExtension (H : RetainedCoreHistory.{u})
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
@@ -255,7 +255,7 @@ def emptyExtension (H : RetainedCoreHistory.{u})
   event_output := H.event_output
   finalSlab := fun h => (H.stage (Fin.last H.eventCount)).emptyClosedSlab
     (H.initialMetric (Fin.last H.eventCount)) h
-  final_initial := fun _ => rfl
+  horizon_slab_initial_metric := fun _ => rfl
 
 @[simp] theorem emptyExtension_horizon (H : RetainedCoreHistory.{u})
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]

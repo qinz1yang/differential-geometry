@@ -66,10 +66,10 @@ theorem endComparisonAngle_self_radius_eq_zero_iff
     rw [h, dist_self]
     nlinarith
 
-variable [ChartedSpace Surgery.Topology.ThreeSpace W] [IsManifold I3 ∞ W]
+variable [ChartedSpace Surgery.Topology.ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
 
 theorem EndAngles.comparison_le_angle_near_endpoint
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} (A : EndAngles H)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} (A : EndAngles H)
     (a b : EndRay H.endpoint) :
     ∃ d : ℝ, 0 < d ∧ d ≤ min a.length b.length ∧
       ∀ s ∈ Set.Ioc 0 d, ∀ t ∈ Set.Ioc 0 d,
@@ -91,7 +91,7 @@ theorem EndAngles.comparison_le_angle_near_endpoint
   linarith
 
 theorem EndAngles.angle_eq_zero_iff_eventuallyEqual
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} (A : EndAngles H)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} (A : EndAngles H)
     (a b : EndRay H.endpoint) : A.angle a b = 0 ↔ a.EventuallyEqual b := by
   let := A.metric
   constructor
@@ -107,7 +107,7 @@ theorem EndAngles.angle_eq_zero_iff_eventuallyEqual
     rw [← A.distance, A.eventual_eq a b heq, dist_self]
 
 theorem EndAngles.classOf_eq_iff_eventuallyEqual
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} (A : EndAngles H)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} (A : EndAngles H)
     (a b : EndRay H.endpoint) : A.classOf a = A.classOf b ↔ a.EventuallyEqual b := by
   let := A.metric
   rw [← dist_eq_zero, A.distance, A.angle_eq_zero_iff_eventuallyEqual]

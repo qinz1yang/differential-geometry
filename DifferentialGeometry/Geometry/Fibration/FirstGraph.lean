@@ -75,7 +75,7 @@ theorem exists_c1_model_graph_of_circle_centre {eg ν : ℝ} (heg : 0 < eg) (heg
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
       ∀ i (hi : i ∈ P.circle.centres),
-        ∃ Φ : ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
+        ∃ Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
           ContDiff ℝ ∞ Φ ∧
           (∀ j : P.circle.finite_centres.toFinset, j.1 = i → ∀ a,
             Φ a (.inl j) = WithLp.toLp 2 (a, 1)) ∧
@@ -121,28 +121,28 @@ theorem exists_c1_model_graph_of_circle_centre {eg ν : ℝ} (heg : 0 < eg) (heg
   have hΔ1 : (1 : ℝ) ≤ Δ := le_trans (by norm_num) hΔ
   have hinv : ∀ σ' : ℝ, σ ≤ σ' → σ'⁻¹ ≤ Lmax := fun σ' h => (inv_anti₀ hσ0 h).trans hσL
   have hγ' : ∀ γ' : ℝ, γ₀ ≤ γ' → γ ≤ γ' := fun γ' h => hγ.trans h
-  have hCrow := hcirc P.toLocalChartPackets hΛ hΔ1 hμ hτ hLΛ hLmax he hT hν3 hβ3
+  have hCrow := hcirc P.toLocalChartAtlas hΛ hΔ1 hμ hτ hLΛ hLmax he hT hν3 hβ3
     (h3β2.trans hσle1) (hβ2.trans (min_le_left _ _))
     (hγ' _ (min_le_left _ _)) (hinv _ hσle1) i hi
-  have hSrow := hslimΔ P.toLocalChartPacketsRVZ.toLocalChartPacketsRV hΛ hμ hτ hLΛ hLmax he hT hν3
+  have hSrow := hslimΔ P.toLocalChartAtlasWithSlimValueAndZeroShell.toLocalChartAtlasWithSlimValue hΛ hμ hτ hLΛ hLmax he hT hν3
     hβ3 (h3β2.trans hσle2) (hγ' _ ((min_le_right _ _).trans (min_le_left _ _)))
     (hβ1.trans (min_le_left _ _)) hσs hσsθ hvs (hinv _ hσle2) i hi
-  have hErow := hedgeΔ P.toLocalChartPackets hΛ hμ hτ hLΛ hLmax he hT hν3 hβ3 (h3β2.trans hσle3)
+  have hErow := hedgeΔ P.toLocalChartAtlas hΛ hμ hτ hLΛ hLmax he hT hν3 hβ3 (h3β2.trans hσle3)
     (hγ' _ ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))
     (hb.trans ((min_le_right _ _).trans (min_le_left _ _))) hσcθ hμΔ (hinv _ hσle3) i hi
-  have hZrow := hzero P.toLocalChartPacketsRVZ.toLocalChartPacketsZ hΛ hΔ1 hLΛ he hT hν3 hβ3
+  have hZrow := hzero P.toLocalChartAtlasWithSlimValueAndZeroShell.toLocalChartAtlasWithZeroShell hΛ hΔ1 hLΛ he hT hν3 hβ3
     (h3β2.trans hσle4) (hβ2.trans ((min_le_right _ _).trans (min_le_left _ _)))
     (hγ' _ ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_left _ _)))))
     (hβ1.trans ((min_le_right _ _).trans (min_le_right _ _))) hζ hζθ hεr hΛz (hinv _ hσle4) i hi
-  have hH := hheight P.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT hε hε1 hσc0
+  have hH := hheight P.toLocalChartAtlas hΛ hΔ hμ hτ hLΛ hLmax he hT hε hε1 hσc0
     (hσcθ.trans hθ21) hν3 hβ3 (h3β2.trans hσle5)
     (hβ2.trans ((min_le_right _ _).trans (min_le_right _ _)))
     (hγ' _ ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _)))))
     hγc (hγcγ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))) hβc (hinv _ hσle5) i hi
-  exact firstGraph_centre P.toLocalChartPacketsR hΛ hΔ1
+  exact firstGraph_centre P.toLocalChartAtlasWithResidual hΛ hΔ1
     hμ hτ hLΛ hLmax he hT heg hθ0 hθ1.le le_rfl hΔΛ hi
     (fun j hj hm => by
       obtain ⟨A, hA, -, hTC⟩ := hCrow j hj hm

@@ -267,11 +267,11 @@ theorem exists_low_regularity_coeff {ι : Type*}
       Q₀ hQ₀_nn hQ₀Seq hQ₀Base Q₁ hQ₁_nn hQ₁Seq hQ₁Base
       Q₂ hQ₂_nn hQ₂Seq hQ₂Base
   obtain ⟨CrhsD1, hCrhsD1, hRhsD1⟩ :=
-    chartRHSD_pou_bnd (I := I) (M := M) gBase gSeq Λ hΛ hequiv
+    chartDeTurckRHS_partialDeriv_uniform_bound_on_pouAtlas (I := I) (M := M) gBase gSeq Λ hΛ hequiv
       Q₀ hQ₀_nn hQ₀Seq Q₁ hQ₁_nn hQ₁Seq hQ₁Base
       Q₂ hQ₂_nn hQ₂Seq hQ₂Base Q₃ hQ₃_nn hQ₃Seq hQ₃Base
   obtain ⟨CrhsD1Lip, hCrhsD1Lip, hRhsD1Lip⟩ :=
-    chartRHSD_pou_lip (I := I) (M := M) gBase gSeq Λ hΛ hequiv
+    chartDeTurckRHS_partialDeriv_uniform_lipschitz_on_pouAtlas (I := I) (M := M) gBase gSeq Λ hΛ hequiv
       Q₀ hQ₀_nn hQ₀Seq Q₁ hQ₁_nn hQ₁Seq hQ₁Base
       Q₂ hQ₂_nn hQ₂Seq hQ₂Base Q₃ hQ₃_nn hQ₃Seq hQ₃Base
   let D : LowRegularityCoefficientBounds :=

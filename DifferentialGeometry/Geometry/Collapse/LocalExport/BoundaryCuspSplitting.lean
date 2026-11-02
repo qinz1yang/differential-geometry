@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KLProduct
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingProductCoordinates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
@@ -96,7 +96,7 @@ theorem cusp_splitting_req
               ∀ x, (ρ ((P.cusp.collar i).toFun q₀))⁻¹ *
                   (riemannianEDistOf (g n) x ((P.cusp.collar i).toFun q₀)).toReal ≤ βd⁻¹ + βd →
                 (f.toFun x).snd = (invFunOn (P.cusp.collar i).toFun cuspDomain x).1 := by
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := boundary_collapse_packet_req hσs hσs1 K hK A hA
+  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := eventually_exists_boundaryCollar_with_cuspTolerance hσs hσs1 K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩

@@ -29,8 +29,8 @@ private theorem exists_abs_ricciTensor_le {D : RealTimeInterval}
     S.base.metric (fun t y => S.ricci t y) isCompact_Icc isCompact_univ
     (hS.smoothMetric.metricTensor_cont.mono hcar) (hS.ricciCont.mono hcar)
   refine ⟨K, hK, fun t ht z ξ => ?_⟩
-  have hquad : quad02 (S.ricci t z) ξ = ricciTensor (S.base.metric t) z ξ ξ := by
-    simp only [quad02, SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+  have hquad : tensorQuadraticForm (S.ricci t z) ξ = ricciTensor (S.base.metric t) z ξ ξ := by
+    simp only [tensorQuadraticForm, SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
     convert metricRicciAt_apply_eq_ricciTensor (S.base.metric t) z ξ ξ using 2
     funext i
     fin_cases i <;> rfl

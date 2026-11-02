@@ -34,7 +34,7 @@ def driverResidualCrossingKernel
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale) →
-    DrvResF_DT_Cg F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
+    driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBound F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt) ∧
@@ -147,7 +147,7 @@ theorem depth_crossing_residual_with_eightfold_curvature_lower_bound_of_driver_r
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (h : driverResidualCrossingKernel F q ε C1 C2 Ctime T₀ Qt a₀) :
     depthCrossingResidualWithEightfoldCurvatureLowerBound F q ε C1 C2 Ctime T₀ Qt a₀ := by
-  have hb := hDextJF_of_drvResF_DT_Cg (by norm_num : (4 : ℝ) ≤ 8) hε hεX hεN hεle hC2 hanti
+  have hb := forall_subseq_depthExtendable_of_driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBound (by norm_num : (4 : ℝ) ≤ 8) hε hεX hεN hεle hC2 hanti
     hder hfresh records hfine (h.1 records hfine)
   refine ⟨hb, ?_⟩
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate

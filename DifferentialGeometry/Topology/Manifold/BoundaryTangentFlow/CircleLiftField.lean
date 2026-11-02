@@ -3,7 +3,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
-import DifferentialGeometry.Topology.Manifold.AddCircle.CircleSimpHGI
+import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 
 set_option autoImplicit false
 

@@ -18,20 +18,20 @@ universe u
 theorem exists_spatial_neck_first_frontier_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric I3 M) (p : M) (nk : SpatialNeck g eps p)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
         (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
         (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
         Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
           (range (fun q => (neck j).map (q, level j)))) →
-        ∀ f : Sphere 2 → ℝ, ContMDiff I2 𝓘(ℝ) ∞ f → (∀ q, |f q| < 1 / 10) →
+        ∀ f : Sphere 2 → ℝ, ContMDiff SphereModel 𝓘(ℝ) ∞ f → (∀ q, |f q| < 1 / 10) →
         (∀ i, Disjoint (range (fun q => nk.map (q, f q)))
           (range (fun q => (neck i).map (q, level i)))) →
         (∃ i, (nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
           range (fun q => (neck i).map (q, level i))).Nonempty) →
-        ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ)
-          (A : PartialDiffeomorph IC I3 Cylinder M ∞),
-          ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
+        ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
+          (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+          ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
           (∃ q, h q ≤ 3) ∧ (∀ q, h q < 31 / 10) ∧
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
           (∀ q t, A (q, t) = nk.map (q, f q + (h q - f q) * t)) ∧
@@ -50,8 +50,8 @@ theorem exists_spatial_neck_first_frontier_annulus_tolerance :
   let B := nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3}
   let s : Set ι := {i | (B ∩ S i).Nonempty}
   have hsmall (i : ι) (hi : i ∈ s) :
-      ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-        ContMDiff I2 𝓘(ℝ) ∞ h ∧
+      ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+        ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧
         (∀ q, -1 / 5 < h q ∧ h q < 31 / 10) ∧
         (∃ q, f q < h q ∧ h q ≤ 3) ∧
         (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
@@ -75,8 +75,8 @@ theorem exists_spatial_neck_first_frontier_annulus_tolerance :
   obtain ⟨i₀, hi₀⟩ := hmeet
   obtain ⟨η₀, h₀, _⟩ := hsmall i₀ hi₀
   have htotal (i : ι) :
-      ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ), i ∈ s →
-        ContMDiff I2 𝓘(ℝ) ∞ h ∧
+      ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ), i ∈ s →
+        ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧
         (∀ q, -1 / 5 < h q ∧ h q < 31 / 10) ∧
         (∃ q, f q < h q ∧ h q ≤ 3) ∧
         (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
@@ -192,13 +192,13 @@ theorem exists_spatial_neck_first_frontier_annulus_tolerance :
 theorem exists_spatial_neck_return_deleting_frontier_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric I3 M) (p : M) (nk : SpatialNeck g eps p)
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
         (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
         (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
         Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
           (range (fun q => (neck j).map (q, level j)))) →
-        ∀ f : Sphere 2 → ℝ, ContMDiff I2 𝓘(ℝ) ∞ f → (∀ q, |f q| < 1 / 10) →
+        ∀ f : Sphere 2 → ℝ, ContMDiff SphereModel 𝓘(ℝ) ∞ f → (∀ q, |f q| < 1 / 10) →
         f nk.center = 0 →
         (∀ i, Disjoint (range (fun q => nk.map (q, f q)))
           (range (fun q => (neck i).map (q, level i)))) →
@@ -208,8 +208,8 @@ theorem exists_spatial_neck_return_deleting_frontier_tolerance :
         (∃ δ > 0, ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
         (∃ i, (nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
           range (fun q => (neck i).map (q, level i))).Nonempty) →
-        ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
-          (A : PartialDiffeomorph IC I3 Cylinder M ∞),
+        ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
+          (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
           (∀ q, A (q, 0) = nk.map (q, f q)) ∧
           (∀ q, A (q, 1) = (neck i).map (η q, level i)) ∧
@@ -352,13 +352,13 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p : M) (nk : SpatialNeck g eps p)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
           (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
           Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
             (range (fun q => (neck j).map (q, level j)))) → ∀
-          (f : Sphere 2 → ℝ), ContMDiff I2 𝓘(ℝ) ∞ f →
+          (f : Sphere 2 → ℝ), ContMDiff SphereModel 𝓘(ℝ) ∞ f →
           (∀ q, |f q| < 1 / 10) → f nk.center = 0 →
           ∀ W : Set M, closure (interior W) = W →
           frontier W = range (fun q => nk.map (q, f q)) ∪
@@ -366,7 +366,7 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
           (∀ i, Disjoint (range (fun q => nk.map (q, f q)))
             (range (fun q => (neck i).map (q, level i)))) →
           (∃ δ : ℝ, 0 < δ ∧ ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
-          (∃ A : PartialDiffeomorph IC I3 Cylinder M ∞,
+          (∃ A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q t, A (q, t) = nk.map (q, f q + (3 - f q) * t)) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
@@ -379,8 +379,8 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
               (⋃ i, range (fun q => (neck i).map (q, level i))) ∪ range (fun q => nk.map (q, 3)) ∧
             nk.map '' (univ ×ˢ Icc (1 : ℝ) 2) ⊆
               (A '' (univ ×ˢ Icc (0 : ℝ) 1)) \ W) ∨
-          (∃ i, ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
-            (A : PartialDiffeomorph IC I3 Cylinder M ∞),
+          (∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
+            (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
             (∀ q, A (q, 1) = (neck i).map (η q, level i)) ∧

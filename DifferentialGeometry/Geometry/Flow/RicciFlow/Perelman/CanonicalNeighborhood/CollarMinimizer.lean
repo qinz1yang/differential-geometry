@@ -57,18 +57,18 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [T2Space (TangentBundle I3 M)] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [T2Space (TangentBundle ThreeSpaceModel M)] [SigmaCompactSpace M]
 
 theorem exists_fixed_collar_minimizer_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric IC Cylinder)
-      (g : ℝ → SmoothRiemannianMetric I3 M)
-      (F : PartialDiffeomorph IC I3 Cylinder M ∞)
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
+      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →
       univ ×ˢ Icc (-H₀) H₀ ⊆ U → ∀ p q : Sphere 2,
       ∃ gamma : ℝ → M, gamma 0 = F (p, 0) ∧ gamma 1 = F (q, 0) ∧
-        ContMDiff 𝓘(ℝ, ℝ) I3 ∞ gamma ∧
+        ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ gamma ∧
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
         metricPathELength (g 0) gamma 0 1 = riemannianEDistOf (g 0) (F (p, 0)) (F (q, 0)) := by
   obtain ⟨H₀, hH₀, htrap⟩ := exists_fixed_ambient_collar_trapping_constants (M := M)
@@ -96,10 +96,10 @@ theorem exists_fixed_collar_minimizer_depth :
     p q gamma hsmooth hstart hend
   simpa only [hstart, hend] using hnear
 
-omit [T2Space M] [T2Space (TangentBundle I3 M)] [SigmaCompactSpace M] in
+omit [T2Space M] [T2Space (TangentBundle ThreeSpaceModel M)] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem metricPathELength_scaleMetric (g : SmoothRiemannianMetric I3 M)
+theorem metricPathELength_scaleMetric (g : SmoothRiemannianMetric ThreeSpaceModel M)
     {Q : ℝ} (hQ : 0 < Q) (gamma : ℝ → M) (a b : ℝ) :
     metricPathELength (scaleMetric Q hQ g) gamma a b =
       ENNReal.ofReal (Real.sqrt Q) * metricPathELength g gamma a b := by
@@ -109,16 +109,16 @@ theorem metricPathELength_scaleMetric (g : SmoothRiemannianMetric I3 M)
   rw [scaleMetric_inner, Real.sqrt_mul hQ.le, ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [T2Space (TangentBundle I3 W)] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [T2Space (TangentBundle ThreeSpaceModel W)] [SigmaCompactSpace W]
 
 theorem exists_finiteHorn_collar_minimizer_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ i, ∀ x ∈ H.subend i,
-      ∃ (F : PartialDiffeomorph IC I3 Cylinder W ∞) (p : Sphere 2),
+      ∃ (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
         F (p, 0) = x ∧ IsCompact (F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
         ∀ q r : Sphere 2, ∃ gamma : ℝ → W,
           gamma 0 = F (q, 0) ∧ gamma 1 = F (r, 0) ∧
-          ContMDiff 𝓘(ℝ, ℝ) I3 ∞ gamma ∧
+          ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ gamma ∧
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
           metricPathELength g gamma 0 1 = riemannianEDistOf g (F (q, 0)) (F (r, 0)) := by
   obtain ⟨H₀, hH₀, hminimize⟩ := exists_fixed_collar_minimizer_depth (M := W)

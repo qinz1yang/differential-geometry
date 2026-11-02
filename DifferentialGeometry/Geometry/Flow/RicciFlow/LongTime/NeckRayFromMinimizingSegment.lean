@@ -22,8 +22,8 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
-  [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {v : M}
+  [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {v : M}
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
@@ -38,13 +38,13 @@ theorem minimizer_mem_boundary_neck_band
     (ht : gamma t ∈ interior K) :
     gamma t ∈ nk.map '' (univ ×ˢ Icc (-50 : ℝ) 50) := by
   let _ : LocallyCompactSpace M :=
-    Manifold.locallyCompact_of_finiteDimensional (M := M) I3
+    Manifold.locallyCompact_of_finiteDimensional (M := M) ThreeSpaceModel
   let _ : RegularSpace M := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) :=
+  let _ : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) :=
     ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace I3 : M → Type _) :=
+  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : M → Type _) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I3 M
+  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel M
   by_contra hband
   have hlen : (50 : ℝ) < eps⁻¹ := by
     apply (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
@@ -290,7 +290,7 @@ theorem slice_traced_of_near_segment
     (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t)
-    (hC1 : C1ceil.{u} Γf ≤ C1) (hC2 : C2ceil.{u} Γf ≤ C2) :
+    (hC1 : surgeryFirstCeiling.{u} Γf ≤ C1) (hC2 : surgerySecondCeiling.{u} Γf ≤ C2) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (Z : OrientedThreeStage.{u}), s.stage = Z → ∀ h : Z.Metric, HEq s.metric h →
       ∀ (c : ℝ) (hc : 0 < c) (y : Z.Carrier) (gamma : ℝ → Z.Carrier) (L v : ℝ),
@@ -434,7 +434,7 @@ theorem rayNeck_of_segment
     (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t)
-    (hC1 : C1ceil.{u} Γf ≤ C1) (hC2 : C2ceil.{u} Γf ≤ C2)
+    (hC1 : surgeryFirstCeiling.{u} Γf ≤ C1) (hC2 : surgerySecondCeiling.{u} Γf ≤ C2)
     (idx : ℕ → ℕ) (t : ∀ i, Icc (0 : ℝ) (F.tower.history (idx i)).toHistory.horizon)
     (anchor : ∀ i, ((F.tower.history (idx i)).toHistory.stageAt (t i)).Carrier)
     (htlim : Tendsto (fun i => (t i : ℝ)) atTop atTop)
@@ -576,7 +576,7 @@ theorem hPlN'_of_PlSeg
           pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -669,7 +669,7 @@ theorem hPlN'_of_PlSeg
           pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -789,7 +789,7 @@ theorem native_hnzero_of_PlSeg
           pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
           2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
           ε ≤ coneAccuracy →
-          C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+          surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
         ∀ A : ℝ, 0 < A →
         ∀ idx : ℕ → ℕ,
         let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
@@ -882,7 +882,7 @@ theorem native_hnzero_of_PlSeg
         pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
         2 ≤ pBase.modelOrder → CanonicalLateTimeCore F ε C1 C2 Ctime →
         ε ≤ coneAccuracy →
-        C1ceil.{u} Γf ≤ C1 → C2ceil.{u} Γf ≤ C2 →
+        surgeryFirstCeiling.{u} Γf ≤ C1 → surgerySecondCeiling.{u} Γf ≤ C2 →
       ∀ A : ℝ, 0 < A →
       ∀ idx : ℕ → ℕ,
       let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory

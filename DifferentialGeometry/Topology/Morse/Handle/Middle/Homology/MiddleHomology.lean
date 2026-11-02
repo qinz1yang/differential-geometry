@@ -976,12 +976,12 @@ open CategoryTheory SingularPair
 universe u
 
 def euMap {μ : ℕ} (A : EuclideanSpace ℝ (Fin μ) ≃L[ℝ] EuclideanSpace ℝ (Fin μ)) :
-    TopCat.of (EU.{u} μ) ⟶ TopCat.of (EU.{u} μ) :=
+    TopCat.of (EuclideanSpaceULift.{u} μ) ⟶ TopCat.of (EuclideanSpaceULift.{u} μ) :=
   TopCat.ofHom ⟨fun x => ULift.up (A x.down),
     continuous_uliftUp.comp (A.continuous.comp continuous_uliftDown)⟩
 
 theorem euMap_mapsTo {μ : ℕ} (A : EuclideanSpace ℝ (Fin μ) ≃L[ℝ] EuclideanSpace ℝ (Fin μ)) :
-    MapsTo (euMap.{u} A) ({ULift.up 0}ᶜ : Set (EU.{u} μ)) {ULift.up 0}ᶜ := by
+    MapsTo (euMap.{u} A) ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) {ULift.up 0}ᶜ := by
   intro x hx hAx
   apply hx
   have h1 : A x.down = 0 := congrArg ULift.down hAx
@@ -994,7 +994,7 @@ theorem euMap_mapsTo {μ : ℕ} (A : EuclideanSpace ℝ (Fin μ) ≃L[ℝ] Eucli
 theorem hrelMap_euMap_of_det_pos {μ : ℕ} (hμ : 1 ≤ μ)
     (A : EuclideanSpace ℝ (Fin μ) ≃L[ℝ] EuclideanSpace ℝ (Fin μ))
     (hA : 0 < LinearMap.det (A : EuclideanSpace ℝ (Fin μ) →ₗ[ℝ] EuclideanSpace ℝ (Fin μ)))
-    (y : relativeHomology integerCoefficients (TopCat.of (EU.{u} μ)) ({ULift.up 0}ᶜ : Set (EU.{u} μ)) μ) :
+    (y : relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} μ)) ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) μ) :
     relativeHomologyMap integerCoefficients (euMap.{u} A) (euMap_mapsTo A) μ y = y := by
   classical
   have hJ : ∀ M : Matrix (Fin μ) (Fin μ) ℝ, 0 < M.det →
@@ -1175,7 +1175,7 @@ theorem hrelMap_euMap_of_det_pos {μ : ℕ} (hμ : 1 ≤ μ)
   have hΦ : Continuous Φ := LinearMap.continuous_of_finiteDimensional Φ
   have hΦapp : ∀ N x, Φ N x = Matrix.toLin b b N x := fun N x => rfl
   let F : ContinuousMap.Homotopy (euMap.{u} A).hom
-      (TopCat.Hom.hom (𝟙 (TopCat.of (EU.{u} μ)))) :=
+      (TopCat.Hom.hom (𝟙 (TopCat.of (EuclideanSpaceULift.{u} μ)))) :=
     { toFun := fun p => ULift.up (Φ (γ p.1) p.2.down)
       continuous_toFun := continuous_uliftUp.comp
         ((hΦ.comp (γ.continuous.comp continuous_fst)).clm_apply
@@ -1186,8 +1186,8 @@ theorem hrelMap_euMap_of_det_pos {μ : ℕ} (hμ : 1 ≤ μ)
       map_one_left := fun x => by
         simp only [hΦapp, Path.target, Matrix.toLin_one]
         rfl }
-  have hF : ∀ t, ∀ x ∈ ({ULift.up 0}ᶜ : Set (EU.{u} μ)),
-      F (t, x) ∈ ({ULift.up 0}ᶜ : Set (EU.{u} μ)) := by
+  have hF : ∀ t, ∀ x ∈ ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)),
+      F (t, x) ∈ ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) := by
     intro t x hx
     simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hx ⊢
     intro h0
@@ -1201,8 +1201,8 @@ theorem hrelMap_euMap_of_det_pos {μ : ℕ} (hμ : 1 ≤ μ)
       rw [map_zero]
       exact congrArg ULift.down h0
     exact congrArg ULift.up (hinj h1)
-  have hid : Set.MapsTo (𝟙 (TopCat.of (EU.{u} μ))) ({ULift.up 0}ᶜ : Set (EU.{u} μ))
-      ({ULift.up 0}ᶜ : Set (EU.{u} μ)) := fun x hx => hx
+  have hid : Set.MapsTo (𝟙 (TopCat.of (EuclideanSpaceULift.{u} μ))) ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ))
+      ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) := fun x hx => hx
   rw [relativeHomologyMap_eq_of_homotopy (euMap.{u} A) (𝟙 _) (euMap_mapsTo A) hid F hF μ,
     relativeHomologyMap_id]
   rfl
@@ -1210,7 +1210,7 @@ theorem hrelMap_euMap_of_det_pos {μ : ℕ} (hμ : 1 ≤ μ)
 theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
     ∃ A : EuclideanSpace ℝ (Fin μ) ≃L[ℝ] EuclideanSpace ℝ (Fin μ),
       LinearMap.det (A : EuclideanSpace ℝ (Fin μ) →ₗ[ℝ] EuclideanSpace ℝ (Fin μ)) < 0 ∧
-      ∀ y : relativeHomology integerCoefficients (TopCat.of (EU.{u} μ)) ({ULift.up 0}ᶜ : Set (EU.{u} μ)) μ,
+      ∀ y : relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} μ)) ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) μ,
         relativeHomologyMap integerCoefficients (euMap.{u} A) (euMap_mapsTo A) μ y = -y := by
   classical
   obtain ⟨m, rfl⟩ : ∃ m, μ = m + 1 := ⟨μ - 1, by omega⟩
@@ -1237,8 +1237,8 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
     rw [h1, Submodule.det_reflection, Submodule.orthogonal_orthogonal,
       finrank_span_singleton (by simp [e0])]
     norm_num
-  have main : ∀ k (y : relativeHomology integerCoefficients.{u} (TopCat.of (EU.{u} (k + 1)))
-      ({ULift.up 0}ᶜ : Set (EU.{u} (k + 1))) (k + 1)),
+  have main : ∀ k (y : relativeHomology integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (k + 1)))
+      ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} (k + 1))) (k + 1)),
       relativeHomologyMap integerCoefficients.{u} (euMap.{u} (Rf k)) (euMap_mapsTo (Rf k)) (k + 1) y = -y := by
     intro k
     induction k with
@@ -1266,7 +1266,7 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
         have hi : i = 0 := Fin.ext (by have := i.2; simp)
         rw [hi, h0]
         rfl
-      let P : Set (EU.{u} (0 + 1)) := {ULift.up 0}ᶜ
+      let P : Set (EuclideanSpaceULift.{u} (0 + 1)) := {ULift.up 0}ᶜ
       have hP : ∀ p : P, p.1.down ≠ 0 := by
         intro p hp
         apply p.2
@@ -1274,22 +1274,22 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
         rw [← hp]
       have hr : Set.MapsTo (euMap.{u} (Rf 0)) P P := euMap_mapsTo (Rf 0)
       let r' : TopCat.of P ⟶ TopCat.of P := restr (euMap.{u} (Rf 0)) hr
-      have hδinj : Function.Injective (δ integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P 0) := by
+      have hδinj : Function.Injective (δ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (0 + 1))) P 0) := by
         rw [← ModuleCat.mono_iff_injective]
-        exact (les_exact₃ integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P 0).mono_g
+        exact (les_exact₃ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (0 + 1))) P 0).mono_g
           ((isZero_singularHomology integerCoefficients.{u} (0 + 1) (0 + 1) (by omega)).eq_of_src _ _)
       apply hδinj
-      have h1 : δ integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P 0
+      have h1 : δ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (0 + 1))) P 0
           (relativeHomologyMap integerCoefficients.{u} (euMap.{u} (Rf 0)) hr (0 + 1) y) =
-          singularHomologyMap integerCoefficients.{u} r' 0 (δ integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P 0 y) := by
+          singularHomologyMap integerCoefficients.{u} r' 0 (δ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (0 + 1))) P 0 y) := by
         rw [← ModuleCat.comp_apply, ← ModuleCat.comp_apply, δ_natural]
       rw [h1, map_neg]
-      set c := δ integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P 0 y with hc_def
+      set c := δ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (0 + 1))) P 0 y with hc_def
       have hc : ε integerCoefficients.{u} (TopCat.of P) c = 0 := by
-        have h0 : δ integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P 0 ≫
-            inclMap integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P 0 = 0 :=
-          (pair (TopCat.of (EU.{u} (0 + 1))) P).homologyδ_comp integerCoefficients.{u} (0 + 1) 0 rfl
-        rw [← inclMap_ε integerCoefficients.{u} (TopCat.of (EU.{u} (0 + 1))) P, hc_def, ← ModuleCat.comp_apply,
+        have h0 : δ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (0 + 1))) P 0 ≫
+            inclMap integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (0 + 1))) P 0 = 0 :=
+          (pair (TopCat.of (EuclideanSpaceULift.{u} (0 + 1))) P).homologyδ_comp integerCoefficients.{u} (0 + 1) 0 rfl
+        rw [← inclMap_ε integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (0 + 1))) P, hc_def, ← ModuleCat.comp_apply,
           ← Category.assoc, h0, Limits.zero_comp]
         rfl
       have : ContractibleSpace (Set.Ioi (0:ℝ)) :=
@@ -1393,7 +1393,7 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
       exact eq_neg_of_add_eq_zero_right hkey
     | succ k ih =>
       intro y
-      let P : Set (EU.{u} (k + 1 + 1)) := {ULift.up 0}ᶜ
+      let P : Set (EuclideanSpaceULift.{u} (k + 1 + 1)) := {ULift.up 0}ᶜ
       let lst : Fin (k + 1 + 1) := Fin.last (k + 1)
       let el : EuclideanSpace ℝ (Fin (k + 1 + 1)) := EuclideanSpace.single lst 1
       let J : EuclideanSpace ℝ (Fin (k + 1)) → EuclideanSpace ℝ (Fin (k + 1 + 1)) :=
@@ -1416,7 +1416,7 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
         | cast i => exact h1 i
       let B' : Set (EuclideanSpace ℝ (Fin (k + 1 + 1))) :=
         {v | (∃ i : Fin (k + 1), v (Fin.castSucc i) ≠ 0) ∨ v lst < 0}
-      let B : Set (EU.{u} (k + 1 + 1)) := ULift.down ⁻¹' B'
+      let B : Set (EuclideanSpaceULift.{u} (k + 1 + 1)) := ULift.down ⁻¹' B'
       have hBP : B ⊆ P := by
         intro x hx h0
         have h0' : x.down = 0 := congrArg ULift.down h0
@@ -1455,9 +1455,9 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
       have hπinj : Function.Injective (relπ integerCoefficients.{u} (TopCat.of P) A' (k + 1)) := by
         rw [← ModuleCat.mono_iff_injective]
         exact (les_exact₂ integerCoefficients.{u} (TopCat.of P) A' (k + 1)).mono_g (hA'0.eq_of_src _ _)
-      have hδinj : Function.Injective (δ integerCoefficients.{u} (TopCat.of (EU.{u} (k + 1 + 1))) P (k + 1)) := by
+      have hδinj : Function.Injective (δ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (k + 1 + 1))) P (k + 1)) := by
         rw [← ModuleCat.mono_iff_injective]
-        exact (les_exact₃ integerCoefficients.{u} (TopCat.of (EU.{u} (k + 1 + 1))) P (k + 1)).mono_g
+        exact (les_exact₃ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (k + 1 + 1))) P (k + 1)).mono_g
           ((isZero_singularHomology integerCoefficients.{u} (k + 1 + 1) (k + 1 + 1) (by omega)).eq_of_src _ _)
       have hlst0 : lst ≠ 0 := by
         intro h
@@ -1487,9 +1487,9 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
         · right
           rw [hRl]
           exact hl
-      have hnat1 : δ integerCoefficients.{u} (TopCat.of (EU.{u} (k + 1 + 1))) P (k + 1)
+      have hnat1 : δ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (k + 1 + 1))) P (k + 1)
           (relativeHomologyMap integerCoefficients.{u} (euMap.{u} (Rf (k + 1))) hrP (k + 1 + 1) y) =
-          singularHomologyMap integerCoefficients.{u} r' (k + 1) (δ integerCoefficients.{u} (TopCat.of (EU.{u} (k + 1 + 1))) P (k + 1) y) := by
+          singularHomologyMap integerCoefficients.{u} r' (k + 1) (δ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (k + 1 + 1))) P (k + 1) y) := by
         rw [← ModuleCat.comp_apply, ← ModuleCat.comp_apply, δ_natural]
       have hnat2 : ∀ z, relπ integerCoefficients.{u} (TopCat.of P) A' (k + 1) (singularHomologyMap integerCoefficients.{u} r' (k + 1) z) =
           relativeHomologyMap integerCoefficients.{u} r' hr'A (k + 1) (relπ integerCoefficients.{u} (TopCat.of P) A' (k + 1) z) := by
@@ -1525,9 +1525,9 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
           change p.1 = ULift.up 0
           apply ULift.ext
           exact hveq _ hne (le_antisymm hp (not_lt.1 hl))
-      have hJP : ∀ v, (ULift.up (J v) : EU.{u} (k + 1 + 1)) ∈ P := by
+      have hJP : ∀ v, (ULift.up (J v) : EuclideanSpaceULift.{u} (k + 1 + 1)) ∈ P := by
         intro v h
-        have := congrArg (fun x : EU.{u} (k + 1 + 1) => x.down lst) h
+        have := congrArg (fun x : EuclideanSpaceULift.{u} (k + 1 + 1) => x.down lst) h
         simp only [hJl] at this
         exact one_ne_zero this
       have hJT : ∀ v, (⟨ULift.up (J v), hJP v⟩ : P) ∈ Zcᶜ := by
@@ -1536,14 +1536,14 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
         rw [hJl] at h
         linarith
       have hTl : ∀ p : (Zcᶜ : Set (TopCat.of P)), 0 < p.1.1.down lst := fun p => not_le.1 p.2
-      let f : TopCat.of (EU.{u} (k + 1)) ⟶ TopCat.of (Zcᶜ : Set (TopCat.of P)) :=
+      let f : TopCat.of (EuclideanSpaceULift.{u} (k + 1)) ⟶ TopCat.of (Zcᶜ : Set (TopCat.of P)) :=
         TopCat.ofHom ⟨fun v => ⟨⟨ULift.up (J v.down), hJP v.down⟩, hJT v.down⟩,
           ((continuous_uliftUp.comp (hJcont.comp continuous_uliftDown)).subtype_mk _).subtype_mk _⟩
-      let g : TopCat.of (Zcᶜ : Set (TopCat.of P)) ⟶ TopCat.of (EU.{u} (k + 1)) :=
+      let g : TopCat.of (Zcᶜ : Set (TopCat.of P)) ⟶ TopCat.of (EuclideanSpaceULift.{u} (k + 1)) :=
         TopCat.ofHom ⟨fun p => ULift.up (SingularPair.Sphere.proj k p.1.1.down),
           continuous_uliftUp.comp ((SingularPair.Sphere.continuous_proj k).comp
             (continuous_uliftDown.comp (continuous_subtype_val.comp continuous_subtype_val)))⟩
-      have hf : Set.MapsTo f ({ULift.up 0}ᶜ : Set (EU.{u} (k + 1))) (Subtype.val ⁻¹' A') := by
+      have hf : Set.MapsTo f ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} (k + 1))) (Subtype.val ⁻¹' A') := by
         intro v hv
         change J v.down ∈ B'
         left
@@ -1556,12 +1556,12 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
         have := h i
         rw [hJc] at this
         exact this
-      have hg : Set.MapsTo g (Subtype.val ⁻¹' A') ({ULift.up 0}ᶜ : Set (EU.{u} (k + 1))) := by
+      have hg : Set.MapsTo g (Subtype.val ⁻¹' A') ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} (k + 1))) := by
         intro p hp h0
         have hp' : p.1.1.down ∈ B' := hp
         rcases hp' with ⟨i, hi⟩ | hl
         · apply hi
-          have := congrArg (fun x : EU.{u} (k + 1) => x.down i) h0
+          have := congrArg (fun x : EuclideanSpaceULift.{u} (k + 1) => x.down i) h0
           change SingularPair.Sphere.proj k p.1.1.down i = 0 at this
           rw [SingularPair.Sphere.proj_apply] at this
           exact this
@@ -1574,8 +1574,8 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
         rw [SingularPair.Sphere.proj_apply, hJc]
       let F : ContinuousMap.Homotopy (f ≫ g).hom (ContinuousMap.id _) :=
         (ContinuousMap.Homotopy.refl (ContinuousMap.id _)).cast hfg.symm rfl
-      have hF : ∀ t, ∀ x ∈ ({ULift.up 0}ᶜ : Set (EU.{u} (k + 1))), F (t, x) ∈
-          ({ULift.up 0}ᶜ : Set (EU.{u} (k + 1))) := fun _ _ hx => hx
+      have hF : ∀ t, ∀ x ∈ ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} (k + 1))), F (t, x) ∈
+          ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} (k + 1))) := fun _ _ hx => hx
       let W : unitInterval × (Zcᶜ : Set (TopCat.of P)) → EuclideanSpace ℝ (Fin (k + 1 + 1)) :=
         fun q => SingularPair.Sphere.incl k (SingularPair.Sphere.proj k q.2.1.1.down) +
           ((1 - (q.1 : ℝ)) + (q.1 : ℝ) * q.2.1.1.down lst) • el
@@ -1610,9 +1610,9 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
           (continuous_apply lst).comp ((PiLp.continuous_ofLp 2 _).comp h3)
         exact ((h1.comp (h2.comp h3)).add
           (((continuous_const.sub h4).add (h4.mul h5)).smul continuous_const))
-      have hWP : ∀ q, (ULift.up (W q) : EU.{u} (k + 1 + 1)) ∈ P := by
+      have hWP : ∀ q, (ULift.up (W q) : EuclideanSpaceULift.{u} (k + 1 + 1)) ∈ P := by
         intro q h
-        have := congrArg (fun x : EU.{u} (k + 1 + 1) => x.down lst) h
+        have := congrArg (fun x : EuclideanSpaceULift.{u} (k + 1 + 1) => x.down lst) h
         change W q lst = 0 at this
         exact (hWpos q).ne' this
       have hWT : ∀ q, (⟨ULift.up (W q), hWP q⟩ : P) ∈ Zcᶜ := by
@@ -1654,7 +1654,7 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
         rw [← ModuleCat.epi_iff_surjective]
         infer_instance
       obtain ⟨w, hw⟩ := hsurj (relπ integerCoefficients.{u} (TopCat.of P) A' (k + 1)
-        (δ integerCoefficients.{u} (TopCat.of (EU.{u} (k + 1 + 1))) P (k + 1) y))
+        (δ integerCoefficients.{u} (TopCat.of (EuclideanSpaceULift.{u} (k + 1 + 1))) P (k + 1) y))
       rw [← hw]
       have hmor : f ≫ incl (TopCat.of P) Zcᶜ ≫ r' =
           euMap.{u} (Rf k) ≫ f ≫ incl (TopCat.of P) Zcᶜ := by
@@ -1688,7 +1688,7 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
 
 theorem hrelMap_euMap {μ : ℕ} (hμ : 1 ≤ μ)
     (A : EuclideanSpace ℝ (Fin μ) ≃L[ℝ] EuclideanSpace ℝ (Fin μ))
-    (y : relativeHomology integerCoefficients (TopCat.of (EU.{u} μ)) ({ULift.up 0}ᶜ : Set (EU.{u} μ)) μ) :
+    (y : relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} μ)) ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) μ) :
     relativeHomologyMap integerCoefficients (euMap.{u} A) (euMap_mapsTo A) μ y =
       ((SignType.sign (LinearMap.det (A : EuclideanSpace ℝ (Fin μ) →ₗ[ℝ]
         EuclideanSpace ℝ (Fin μ))) : SignType) : ℤ) • y := by
@@ -1744,7 +1744,7 @@ theorem hrelMap_euMap {μ : ℕ} (hμ : 1 ≤ μ)
 open Classical in
 def euDiscClass {μ : ℕ} (F : EuclideanSpace ℝ (Fin μ) → EuclideanSpace ℝ (Fin μ))
     (g : relativeHomology integerCoefficients (TopCat.of (ULift.{u} (Disk μ))) (ULift.down ⁻¹' diskSphere μ) μ) :
-    relativeHomology integerCoefficients (TopCat.of (EU.{u} μ)) ({ULift.up 0}ᶜ : Set (EU.{u} μ)) μ :=
+    relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} μ)) ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) μ :=
   if h : ContinuousOn F (Metric.closedBall 0 1) ∧ ∀ y ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin μ)) 1, F y ≠ 0 then
     relativeHomologyMap integerCoefficients (TopCat.ofHom ⟨fun x : ULift.{u} (Disk μ) => ULift.up (F x.down.1),
         continuous_uliftUp.comp (h.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
@@ -1777,10 +1777,10 @@ theorem euDiscClass_isGen {μ : ℕ} (hμ : 1 ≤ μ)
   have hr_of_ge : ∀ z : EuclideanSpace ℝ (Fin μ), 1 ≤ ‖z‖ → r z = ‖z‖⁻¹ • z := by
     intro z hz
     simp [r, max_eq_right hz]
-  let C : Set (EU.{u} μ) := Metric.closedBall 0 (1 / 2)
-  have h0C : (ULift.up 0 : EU.{u} μ) ∈ C := by
+  let C : Set (EuclideanSpaceULift.{u} μ) := Metric.closedBall 0 (1 / 2)
+  have h0C : (ULift.up 0 : EuclideanSpaceULift.{u} μ) ∈ C := by
     simp [C, Metric.mem_closedBall]
-  let f : TopCat.of (ULift.{u} (Disk μ)) ⟶ TopCat.of (EU.{u} μ) :=
+  let f : TopCat.of (ULift.{u} (Disk μ)) ⟶ TopCat.of (EuclideanSpaceULift.{u} μ) :=
     TopCat.ofHom ⟨fun x => ULift.up x.down.1,
       continuous_uliftUp.comp (continuous_subtype_val.comp continuous_uliftDown)⟩
   have hf1 : MapsTo f (ULift.down ⁻¹' diskSphere μ) Cᶜ := by
@@ -1790,16 +1790,16 @@ theorem euDiscClass_isGen {μ : ℕ} (hμ : 1 ≤ μ)
     simp only [C, Set.mem_compl_iff, Metric.mem_closedBall, dist_zero_right, ULift.norm_def, not_le]
     change 1 / 2 < ‖(x.down : EuclideanSpace ℝ (Fin μ))‖
     rw [hx1]; norm_num
-  have hf0 : MapsTo f (ULift.down ⁻¹' diskSphere μ) ({ULift.up 0}ᶜ : Set (EU.{u} μ)) :=
+  have hf0 : MapsTo f (ULift.down ⁻¹' diskSphere μ) ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) :=
     fun x hx => compl_mapsTo h0C (hf1 hx)
-  have hr2_mem : ∀ y : EU.{u} μ,
+  have hr2_mem : ∀ y : EuclideanSpaceULift.{u} μ,
       r ((2 : ℝ) • y.down) ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin μ)) 1 :=
     fun y => by rw [Metric.mem_closedBall, dist_zero_right]; exact hr_norm _
-  have hgm_cont : Continuous fun y : EU.{u} μ =>
+  have hgm_cont : Continuous fun y : EuclideanSpaceULift.{u} μ =>
       (ULift.up.{u} (⟨r ((2 : ℝ) • y.down), hr2_mem y⟩ : Disk μ)) :=
     continuous_uliftUp.comp
       ((hr_cont.comp (continuous_uliftDown.const_smul (2 : ℝ))).subtype_mk hr2_mem)
-  let gm : TopCat.of (EU.{u} μ) ⟶ TopCat.of (ULift.{u} (Disk μ)) :=
+  let gm : TopCat.of (EuclideanSpaceULift.{u} μ) ⟶ TopCat.of (ULift.{u} (Disk μ)) :=
     TopCat.ofHom ⟨fun y => ULift.up.{u} (⟨r ((2 : ℝ) • y.down), hr2_mem y⟩ : Disk μ), hgm_cont⟩
   have hg1 : MapsTo gm Cᶜ (ULift.down ⁻¹' diskSphere μ) := by
     intro y hy
@@ -1854,7 +1854,7 @@ theorem euDiscClass_isGen {μ : ℕ} (hμ : 1 ≤ μ)
     change r ((2 - (t : ℝ)) • (x.down : EuclideanSpace ℝ (Fin μ))) ∈ Metric.sphere 0 1
     rw [hr_of_ge _ (by rw [h2]; linarith), h2, smul_smul, inv_mul_cancel₀ (by linarith), one_smul,
       mem_sphere_zero_iff_norm, hx1]
-  let G : ContinuousMap.Homotopy (gm ≫ f).hom (ContinuousMap.id (TopCat.of (EU.{u} μ))) :=
+  let G : ContinuousMap.Homotopy (gm ≫ f).hom (ContinuousMap.id (TopCat.of (EuclideanSpaceULift.{u} μ))) :=
     { toFun := fun p => ULift.up ((1 - (p.1 : ℝ)) • r ((2 : ℝ) • p.2.down) + (p.1 : ℝ) • p.2.down)
       continuous_toFun := by fun_prop
       map_zero_left := by
@@ -1895,10 +1895,10 @@ theorem euDiscClass_isGen {μ : ℕ} (hμ : 1 ≤ μ)
     · nlinarith only [hy', htp, ht0, ht1]
     · rw [← ht0']; norm_num
   have hiso1 := isIso_relativeHomologyMap_of_pairHomotopyEquiv f gm hf1 hg1 F hF G hG μ
-  have hiso2 := isIso_ptRes_of_convex integerCoefficients hμ (convex_closedBall (0 : EU.{u} μ) (1 / 2))
+  have hiso2 := isIso_ptRes_of_convex integerCoefficients hμ (convex_closedBall (0 : EuclideanSpaceULift.{u} μ) (1 / 2))
     (isCompact_closedBall _ _) h0C μ
   have hcomp : relativeHomologyMap integerCoefficients f hf0 μ =
-      relativeHomologyMap integerCoefficients f hf1 μ ≫ relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} μ))) (compl_mapsTo h0C) μ :=
+      relativeHomologyMap integerCoefficients f hf1 μ ≫ relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} μ))) (compl_mapsTo h0C) μ :=
     relativeHomologyMap_comp integerCoefficients f (𝟙 _) hf1 (compl_mapsTo h0C) hf0 μ
   have hiso : IsIso (relativeHomologyMap integerCoefficients f hf0 μ) := by
     rw [hcomp]; infer_instance
@@ -1914,7 +1914,7 @@ theorem euDiscClass_isGen {μ : ℕ} (hμ : 1 ≤ μ)
     · rfl
     · exact absurd hcond hc
   let φ := relativeHomologyMap integerCoefficients f hf0 μ
-  let e := relativeHomologyEuclideanPointIso integerCoefficients hμ (ULift.up 0 : EU.{u} μ)
+  let e := relativeHomologyEuclideanPointIso integerCoefficients hμ (ULift.up 0 : EuclideanSpaceULift.{u} μ)
   have hφ_surj : ∀ y, φ (inv φ y) = y := fun y => by
     simp [φ]
   have hgen : isGen (euDiscClass (fun y => y) g) := by
@@ -2027,10 +2027,10 @@ theorem euDiscClass_linearize {μ : ℕ} (hμ : 1 ≤ μ)
       rwa [Metric.mem_closedBall, dist_zero_right] at this
     exact ContinuousAt.comp (f := fun x : ULift.{u} (Disk μ) => r • (x.down : EuclideanSpace ℝ (Fin μ)))
       (hFc _ (hball _ hx)) (by fun_prop)
-  let f : TopCat.of (ULift.{u} (Disk μ)) ⟶ TopCat.of (EU.{u} μ) :=
+  let f : TopCat.of (ULift.{u} (Disk μ)) ⟶ TopCat.of (EuclideanSpaceULift.{u} μ) :=
     TopCat.ofHom ⟨fun x => ULift.up x.down.1,
       continuous_uliftUp.comp (continuous_subtype_val.comp continuous_uliftDown)⟩
-  have hf : MapsTo f (ULift.down ⁻¹' diskSphere μ) ({ULift.up 0}ᶜ : Set (EU.{u} μ)) := by
+  have hf : MapsTo f (ULift.down ⁻¹' diskSphere μ) ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) := by
     intro x hx h0
     have hx1 : ‖(x.down : EuclideanSpace ℝ (Fin μ))‖ = 1 := by
       simpa [diskSphere] using hx
@@ -2038,7 +2038,7 @@ theorem euDiscClass_linearize {μ : ℕ} (hμ : 1 ≤ μ)
     rw [h0', norm_zero] at hx1
     exact zero_ne_one hx1
   have hf1 : MapsTo (f ≫ euMap.{u} A) (ULift.down ⁻¹' diskSphere μ)
-      ({ULift.up 0}ᶜ : Set (EU.{u} μ)) :=
+      ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) :=
     fun x hx => euMap_mapsTo A (hf hx)
   have hid : euDiscClass (fun y => y) g = relativeHomologyMap integerCoefficients f hf μ g := by
     have hcond : ContinuousOn (fun y : EuclideanSpace ℝ (Fin μ) => y) (Metric.closedBall 0 1) ∧
@@ -2056,8 +2056,8 @@ theorem euDiscClass_linearize {μ : ℕ} (hμ : 1 ≤ μ)
           EuclideanSpace ℝ (Fin μ))) : SignType) : ℤ) • euDiscClass (fun y => y) g := by
     rw [relativeHomologyMap_comp integerCoefficients f (euMap.{u} A) hf (euMap_mapsTo A) hf1 μ, ModuleCat.comp_apply,
       hrelMap_euMap hμ A, hAL, hid]
-  have key : ∀ (f₀ : TopCat.of (ULift.{u} (Disk μ)) ⟶ TopCat.of (EU.{u} μ))
-      (h₀ : MapsTo f₀ (ULift.down ⁻¹' diskSphere μ) ({ULift.up 0}ᶜ : Set (EU.{u} μ))),
+  have key : ∀ (f₀ : TopCat.of (ULift.{u} (Disk μ)) ⟶ TopCat.of (EuclideanSpaceULift.{u} μ))
+      (h₀ : MapsTo f₀ (ULift.down ⁻¹' diskSphere μ) ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ))),
       (∀ x, f₀ x = ULift.up (F (r • (x.down : EuclideanSpace ℝ (Fin μ))))) →
       relativeHomologyMap integerCoefficients f₀ h₀ μ g = relativeHomologyMap integerCoefficients (f ≫ euMap.{u} A) hf1 μ g := by
     intro f₀ h₀ hf₀
@@ -2081,7 +2081,7 @@ theorem euDiscClass_linearize {μ : ℕ} (hμ : 1 ≤ μ)
               ULift.up (A (x.down : EuclideanSpace ℝ (Fin μ)))
           simp [hAx] }
     have hH : ∀ t, ∀ x ∈ (ULift.down ⁻¹' diskSphere μ : Set (ULift.{u} (Disk μ))),
-        Hom (t, x) ∈ ({ULift.up 0}ᶜ : Set (EU.{u} μ)) := by
+        Hom (t, x) ∈ ({ULift.up 0}ᶜ : Set (EuclideanSpaceULift.{u} μ)) := by
       intro t x hx h0
       have hx1 : ‖(x.down : EuclideanSpace ℝ (Fin μ))‖ = 1 := by
         simpa [diskSphere] using hx
@@ -2977,39 +2977,39 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
       inferInstanceAs (IsIso (TopCat.toSSet.map (incl Y Set.univ)))
     exact (HomologicalComplex.homologyFunctor (ModuleCat.{u} ℤ) (ComplexShape.down ℕ) k).map_isZero
       (SSetPair.isZero_chainComplex (pair Y Set.univ) integerCoefficients)
-  have hcompId : ∀ (A A' A'' : Set (TopCat.of (EU.{u} m)))
-      (h₁ : MapsTo (𝟙 (TopCat.of (EU.{u} m))) A A') (h₂ : MapsTo (𝟙 (TopCat.of (EU.{u} m))) A' A'')
-      (h₃ : MapsTo (𝟙 (TopCat.of (EU.{u} m))) A A'') (α : relativeHomology integerCoefficients (TopCat.of (EU.{u} m)) A m),
-      relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) h₂ m (relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) h₁ m α) =
-        relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) h₃ m α := by
+  have hcompId : ∀ (A A' A'' : Set (TopCat.of (EuclideanSpaceULift.{u} m)))
+      (h₁ : MapsTo (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) A A') (h₂ : MapsTo (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) A' A'')
+      (h₃ : MapsTo (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) A A'') (α : relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) A m),
+      relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) h₂ m (relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) h₁ m α) =
+        relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) h₃ m α := by
     intro A A' A'' h₁ h₂ h₃ α
     rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients (𝟙 _) (𝟙 _) h₁ h₂ (mapsTo_comp h₁ h₂) m]
-    exact congrArg (fun f : relativeHomology integerCoefficients (TopCat.of (EU.{u} m)) A m ⟶ relativeHomology integerCoefficients (TopCat.of (EU.{u} m)) A'' m =>
-      f α) (relativeHomologyMap_eq_of_eq integerCoefficients (Category.id_comp (𝟙 (TopCat.of (EU.{u} m)))) _ m)
-  have hstep : ∀ (A : Set (TopCat.of (EU.{u} m))) (p : TopCat.of (EU.{u} m)), IsClosed A → p ∉ A →
-      (∀ α : relativeHomology integerCoefficients (TopCat.of (EU.{u} m)) Aᶜ m,
-        (∀ (x : TopCat.of (EU.{u} m)) (hx : x ∈ A), relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) (compl_mapsTo hx) m α = 0) →
+    exact congrArg (fun f : relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) A m ⟶ relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) A'' m =>
+      f α) (relativeHomologyMap_eq_of_eq integerCoefficients (Category.id_comp (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m)))) _ m)
+  have hstep : ∀ (A : Set (TopCat.of (EuclideanSpaceULift.{u} m))) (p : TopCat.of (EuclideanSpaceULift.{u} m)), IsClosed A → p ∉ A →
+      (∀ α : relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) Aᶜ m,
+        (∀ (x : TopCat.of (EuclideanSpaceULift.{u} m)) (hx : x ∈ A), relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) (compl_mapsTo hx) m α = 0) →
           α = 0) →
-      ∀ α : relativeHomology integerCoefficients (TopCat.of (EU.{u} m)) ({p} ∪ A)ᶜ m,
-        (∀ (x : TopCat.of (EU.{u} m)) (hx : x ∈ ({p} ∪ A : Set (TopCat.of (EU.{u} m)))), relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) (compl_mapsTo hx) m α = 0) →
+      ∀ α : relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) ({p} ∪ A)ᶜ m,
+        (∀ (x : TopCat.of (EuclideanSpaceULift.{u} m)) (hx : x ∈ ({p} ∪ A : Set (TopCat.of (EuclideanSpaceULift.{u} m)))), relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) (compl_mapsTo hx) m α = 0) →
           α = 0 := by
     intro A p hA hpA hInjA α hα
-    have hP : IsOpen ({p}ᶜ : Set (TopCat.of (EU.{u} m))) := isClosed_singleton.isOpen_compl
+    have hP : IsOpen ({p}ᶜ : Set (TopCat.of (EuclideanSpaceULift.{u} m))) := isClosed_singleton.isOpen_compl
     have hQ : IsOpen Aᶜ := hA.isOpen_compl
-    have hmt : MapsTo (𝟙 (TopCat.of (EU.{u} m))) ({p} ∪ A)ᶜ ({p}ᶜ ∩ Aᶜ) :=
+    have hmt : MapsTo (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) ({p} ∪ A)ᶜ ({p}ᶜ ∩ Aᶜ) :=
       id_mapsTo (Set.compl_union _ _).le
-    have hmt' : MapsTo (𝟙 (TopCat.of (EU.{u} m))) ({p}ᶜ ∩ Aᶜ) ({p} ∪ A)ᶜ :=
+    have hmt' : MapsTo (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) ({p}ᶜ ∩ Aᶜ) ({p} ∪ A)ᶜ :=
       id_mapsTo (Set.compl_union _ _).ge
-    have hinj : Function.Injective (relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) hmt m) := by
+    have hinj : Function.Injective (relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) hmt m) := by
       intro a b hab
-      have := congrArg (relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) hmt' m) hab
+      have := congrArg (relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) hmt' m) hab
       rw [hcompId _ _ _ hmt hmt' (id_mapsTo le_rfl),
         hcompId _ _ _ hmt hmt' (id_mapsTo le_rfl), relativeHomologyMap_id] at this
       exact this
     apply hinj
     rw [map_zero]
-    have hU : Limits.IsZero (relativeHomology integerCoefficients (TopCat.of (EU.{u} m)) ({p}ᶜ ∪ Aᶜ) (m + 1)) := by
-      have e : ({p}ᶜ ∪ Aᶜ : Set (TopCat.of (EU.{u} m))) = Set.univ := by
+    have hU : Limits.IsZero (relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) ({p}ᶜ ∪ Aᶜ) (m + 1)) := by
+      have e : ({p}ᶜ ∪ Aᶜ : Set (TopCat.of (EuclideanSpaceULift.{u} m))) = Set.univ := by
         ext x
         simp only [Set.mem_union, Set.mem_compl_iff, Set.mem_singleton_iff, Set.mem_univ, iff_true]
         by_cases h : x = p
@@ -3025,24 +3025,24 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
       rw [hcompId _ _ _ _ _ (compl_mapsTo (Or.inr hx : x ∈ {p} ∪ A))]
       exact hα x (Or.inr hx)
   have hpt : ∀ T : Finset (EuclideanSpace ℝ (Fin m)),
-      ∀ α : relativeHomology integerCoefficients (TopCat.of (EU.{u} m))
-        (ULift.down ⁻¹' (T : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m)))ᶜ m,
-        (∀ (x : TopCat.of (EU.{u} m)) (hx : x ∈ (ULift.down ⁻¹' (T : Set (EuclideanSpace ℝ (Fin m))) :
-            Set (TopCat.of (EU.{u} m)))),
-          relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) (compl_mapsTo hx) m α = 0) → α = 0 := by
+      ∀ α : relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m))
+        (ULift.down ⁻¹' (T : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m)))ᶜ m,
+        (∀ (x : TopCat.of (EuclideanSpaceULift.{u} m)) (hx : x ∈ (ULift.down ⁻¹' (T : Set (EuclideanSpace ℝ (Fin m))) :
+            Set (TopCat.of (EuclideanSpaceULift.{u} m)))),
+          relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) (compl_mapsTo hx) m α = 0) → α = 0 := by
     intro T
     induction T using Finset.induction_on with
     | empty =>
       intro α _
       have e : (ULift.down ⁻¹' ((∅ : Finset (EuclideanSpace ℝ (Fin m))) :
-          Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m)))ᶜ = Set.univ := by
+          Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m)))ᶜ = Set.univ := by
         ext x
         simp
       exact (ModuleCat.isZero_iff_subsingleton.1
         ((hUniv _ m).of_iso (relativeHomologyIsoOfEq integerCoefficients _ e m))).elim α 0
     | insert a T haT ih =>
       have e : (ULift.down ⁻¹' ((insert a T : Finset (EuclideanSpace ℝ (Fin m))) :
-          Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m))) =
+          Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m))) =
           {ULift.up a} ∪ ULift.down ⁻¹' (T : Set (EuclideanSpace ℝ (Fin m))) := by
         ext x
         simp [ULift.ext_iff]
@@ -3075,15 +3075,15 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
       linarith
   have hZball : ∀ z ∈ Zs, ‖z‖ < 1 := fun z hz => by
     simpa using hZ z hz (Metric.mem_closedBall_self hr.le)
-  let aff : EuclideanSpace ℝ (Fin m) → ℝ → (TopCat.of (ULift.{u} (Disk m)) ⟶ TopCat.of (EU.{u} m)) :=
+  let aff : EuclideanSpace ℝ (Fin m) → ℝ → (TopCat.of (ULift.{u} (Disk m)) ⟶ TopCat.of (EuclideanSpaceULift.{u} m)) :=
     fun a s => TopCat.ofHom ⟨fun x => ULift.up (a + s • x.down.1),
       continuous_uliftUp.comp (continuous_const.add
         ((continuous_subtype_val.comp continuous_uliftDown).const_smul s))⟩
-  let Ft : TopCat.of (EU.{u} m) ⟶ TopCat.of ↥B :=
+  let Ft : TopCat.of (EuclideanSpaceULift.{u} m) ⟶ TopCat.of ↥B :=
     TopCat.ofHom ⟨fun w => ⟨F (ρ w.down), hFB (hρD _)⟩,
       (hF.comp_continuous (hρc.comp continuous_uliftDown) fun w => hρD _).subtype_mk _⟩
   have hFt : MapsTo Ft (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) :
-      Set (TopCat.of (EU.{u} m)))ᶜ (Subtype.val ⁻¹' (B \ C)) := by
+      Set (TopCat.of (EuclideanSpaceULift.{u} m)))ᶜ (Subtype.val ⁻¹' (B \ C)) := by
     intro w hw
     refine ⟨hFB (hρD _), fun hc => hw ?_⟩
     have h1 : ρ w.down ∈ Zs := hC _ (hρD _) hc
@@ -3095,7 +3095,7 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
       (hD : ∀ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin m)) 1,
         a + s • y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin m)) 1)
       (h : MapsTo (aff a s) (ULift.down ⁻¹' diskSphere m)
-        (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m)))ᶜ),
+        (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m)))ᶜ),
       discClass B (B \ C) (fun y => F (a + s • y)) g =
         relativeHomologyMap integerCoefficients Ft hFt m (relativeHomologyMap integerCoefficients (aff a s) h m g) := by
     intro a s hD h
@@ -3120,14 +3120,14 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
     change F (a + s • x.down.1) = F (ρ (a + s • x.down.1))
     rw [hρid _ (hD _ x.down.2)]
   have hS1 : MapsTo (aff 0 1) (ULift.down ⁻¹' diskSphere m)
-      (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m)))ᶜ := by
+      (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m)))ᶜ := by
     intro x hx hK
     have hx' : ‖x.down.1‖ = 1 := by simpa [diskSphere] using hx
     have : ‖(0 : EuclideanSpace ℝ (Fin m)) + (1 : ℝ) • x.down.1‖ < 1 := hZball _ hK
     rw [zero_add, one_smul, hx'] at this
     exact lt_irrefl _ this
   have hSz : ∀ z ∈ Zs, MapsTo (aff z r) (ULift.down ⁻¹' diskSphere m)
-      (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m)))ᶜ := by
+      (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m)))ᶜ := by
     intro z hz x hx hK
     have hx' : ‖x.down.1‖ = 1 := by simpa [diskSphere] using hx
     have hK' : z + r • x.down.1 ∈ Zs := hK
@@ -3153,18 +3153,18 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
     nlinarith
   have hres : ∀ (a : EuclideanSpace ℝ (Fin m)) (s : ℝ)
       (h : MapsTo (aff a s) (ULift.down ⁻¹' diskSphere m)
-        (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m)))ᶜ)
-      (x : TopCat.of (EU.{u} m))
-      (hx : x ∈ (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m))))
+        (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m)))ᶜ)
+      (x : TopCat.of (EuclideanSpaceULift.{u} m))
+      (hx : x ∈ (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m))))
       (h' : MapsTo (aff a s) (ULift.down ⁻¹' diskSphere m) {x}ᶜ),
-      relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) (compl_mapsTo hx) m (relativeHomologyMap integerCoefficients (aff a s) h m g) =
+      relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) (compl_mapsTo hx) m (relativeHomologyMap integerCoefficients (aff a s) h m g) =
         relativeHomologyMap integerCoefficients (aff a s) h' m g := by
     intro a s h x hx h'
     rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients (aff a s) (𝟙 _) h (compl_mapsTo hx)
       (mapsTo_comp h (compl_mapsTo hx)) m]
     exact congrArg (fun φ : relativeHomology integerCoefficients (TopCat.of (ULift.{u} (Disk m))) (ULift.down ⁻¹' diskSphere m) m ⟶
-      relativeHomology integerCoefficients (TopCat.of (EU.{u} m)) {x}ᶜ m => φ g) (relativeHomologyMap_eq_of_eq integerCoefficients (Category.comp_id _) _ m)
-  have hzero : ∀ (a : EuclideanSpace ℝ (Fin m)) (s : ℝ) (x : TopCat.of (EU.{u} m))
+      relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) {x}ᶜ m => φ g) (relativeHomologyMap_eq_of_eq integerCoefficients (Category.comp_id _) _ m)
+  have hzero : ∀ (a : EuclideanSpace ℝ (Fin m)) (s : ℝ) (x : TopCat.of (EuclideanSpaceULift.{u} m))
       (h' : MapsTo (aff a s) Set.univ {x}ᶜ) (h'' : MapsTo (aff a s) (ULift.down ⁻¹' diskSphere m) {x}ᶜ),
       relativeHomologyMap integerCoefficients (aff a s) h'' m g = 0 := by
     intro a s x h' h''
@@ -3172,8 +3172,8 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
       relativeHomologyMap_comp integerCoefficients (𝟙 _) (aff a s) (Set.mapsTo_univ _ _) h' _ m, ModuleCat.comp_apply,
       (ModuleCat.isZero_iff_subsingleton.1 (hUniv _ m)).elim
         (relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (ULift.{u} (Disk m)))) (Set.mapsTo_univ _ _) m g) 0, map_zero]
-  have hhom : ∀ (x : TopCat.of (EU.{u} m))
-      (hx : x ∈ (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m))))
+  have hhom : ∀ (x : TopCat.of (EuclideanSpaceULift.{u} m))
+      (hx : x ∈ (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m))))
       (h0' : MapsTo (aff 0 1) (ULift.down ⁻¹' diskSphere m) {x}ᶜ)
       (h1' : MapsTo (aff x.down r) (ULift.down ⁻¹' diskSphere m) {x}ᶜ),
       relativeHomologyMap integerCoefficients (aff 0 1) h0' m g = relativeHomologyMap integerCoefficients (aff x.down r) h1' m g := by
@@ -3187,7 +3187,7 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
         (fun y => by simp [aff])
         (fun y => by simp [aff])
     refine congrArg (fun φ : relativeHomology integerCoefficients (TopCat.of (ULift.{u} (Disk m))) (ULift.down ⁻¹' diskSphere m) m ⟶
-      relativeHomology integerCoefficients (TopCat.of (EU.{u} m)) {x}ᶜ m => φ g)
+      relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) {x}ᶜ m => φ g)
       (relativeHomologyMap_eq_of_homotopy (aff 0 1) (aff x.down r) h0' h1' Hh ?_ m)
     intro t y hy heq
     have hy' : ‖y.down.1‖ = 1 := by simpa [diskSphere] using hy
@@ -3209,15 +3209,15 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
     by_cases htt : τ ≤ 1 / 2
     · nlinarith
     · nlinarith
-  let cls : EuclideanSpace ℝ (Fin m) → relativeHomology integerCoefficients (TopCat.of (EU.{u} m))
-      (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m)))ᶜ m :=
+  let cls : EuclideanSpace ℝ (Fin m) → relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m))
+      (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m)))ᶜ m :=
     fun z => if hz : z ∈ Zs then relativeHomologyMap integerCoefficients (aff z r) (hSz z hz) m g else 0
   have hM : relativeHomologyMap integerCoefficients (aff 0 1) hS1 m g = ∑ z ∈ Zs, cls z := by
     refine sub_eq_zero.1 (hpt Zs _ fun x hx => ?_)
     have hx0 : x.down ∈ Zs := hx
     have hmiss : ∀ (a : EuclideanSpace ℝ (Fin m)) (s : ℝ)
         (h : MapsTo (aff a s) (ULift.down ⁻¹' diskSphere m)
-          (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EU.{u} m)))ᶜ),
+          (ULift.down ⁻¹' (Zs : Set (EuclideanSpace ℝ (Fin m))) : Set (TopCat.of (EuclideanSpaceULift.{u} m)))ᶜ),
         MapsTo (aff a s) (ULift.down ⁻¹' diskSphere m) {x}ᶜ :=
       fun a s h y hy (hyx : aff a s y = x) => h hy (hyx ▸ hx)
     rw [map_sub, map_sum, Finset.sum_eq_single_of_mem x.down hx0 ?_]
@@ -3418,8 +3418,8 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       δ integerCoefficients Y₁ B₁ μ (relativeHomologyMap integerCoefficients f hf (μ + 1) x) = singularHomologyMap integerCoefficients (restr f hf) μ (δ integerCoefficients X₁ A₁ μ x) := by
     intro X₁ Y₁ A₁ B₁ f hf x
     rw [← ModuleCat.comp_apply, ← ModuleCat.comp_apply, δ_natural]
-  let B2 : Set (EU.{u} (μ + 1)) := ULift.down ⁻¹' Metric.closedBall 0 2
-  let KS : Set (EU.{u} (μ + 1)) := {x | ‖x.down‖ ≤ 1 ∨ ‖x.down‖ = 2}
+  let B2 : Set (EuclideanSpaceULift.{u} (μ + 1)) := ULift.down ⁻¹' Metric.closedBall 0 2
+  let KS : Set (EuclideanSpaceULift.{u} (μ + 1)) := {x | ‖x.down‖ ≤ 1 ∨ ‖x.down‖ = 2}
   have hB2contr : ContractibleSpace ↥B2 := by
     have := (convex_closedBall (0 : EuclideanSpace ℝ (Fin (μ + 1))) 2).contractibleSpace
       ⟨0, Metric.mem_closedBall_self (by norm_num)⟩
@@ -3436,10 +3436,10 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
           (hz.eq_zero_of_src _)
       exact (ModuleCat.mono_iff_injective _).1 hmono
   have hann_norm : ∀ z ∈ annulus (μ + 1), 1 ≤ ‖z‖ ∧ ‖z‖ ≤ 2 := fun z hz => hz
-  have hc1 : ContinuousOn (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
+  have hc1 : ContinuousOn (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EuclideanSpaceULift.{u} (μ + 1))
         (annulus (μ + 1)) ∧
-      MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1)) (annulus (μ + 1)) B2 ∧
-      MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
+      MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EuclideanSpaceULift.{u} (μ + 1)) (annulus (μ + 1)) B2 ∧
+      MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EuclideanSpaceULift.{u} (μ + 1))
         (annulusBdry (μ + 1) ∩ annulus (μ + 1)) KS := by
     refine ⟨continuous_uliftUp.continuousOn, fun z hz => ?_, fun z hz => ?_⟩
     · change z ∈ Metric.closedBall 0 2
@@ -3449,11 +3449,11 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       · exact Or.inl h.le
       · exact Or.inr h
   have hd1 : ContinuousOn (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
-        (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) (Metric.closedBall 0 1) ∧
+        (ULift.up ((2 : ℝ) • y) : EuclideanSpaceULift.{u} (μ + 1))) (Metric.closedBall 0 1) ∧
       MapsTo (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
-        (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) (Metric.closedBall 0 1) B2 ∧
+        (ULift.up ((2 : ℝ) • y) : EuclideanSpaceULift.{u} (μ + 1))) (Metric.closedBall 0 1) B2 ∧
       MapsTo (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
-        (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) (Metric.sphere 0 1) KS := by
+        (ULift.up ((2 : ℝ) • y) : EuclideanSpaceULift.{u} (μ + 1))) (Metric.sphere 0 1) KS := by
     refine ⟨Continuous.continuousOn (by fun_prop), fun y hy => ?_, fun y hy => ?_⟩
     · change (2 : ℝ) • y ∈ Metric.closedBall 0 2
       rw [mem_closedBall_zero_iff] at hy ⊢
@@ -3466,7 +3466,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       rw [norm_smul, hy]
       norm_num
   have hclaim : annulusClass B2 KS ULift.up Γ =
-      k • discClass B2 KS (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) gD := by
+      k • discClass B2 KS (fun y => (ULift.up ((2 : ℝ) • y) : EuclideanSpaceULift.{u} (μ + 1))) gD := by
     as_aux_lemma =>
       obtain ⟨φ, hφ, hφeq, hφdef⟩ : ∃ (φ : 𝕏 ⟶ TopCat.of ↥B2)
           (hφ : MapsTo φ bd (Subtype.val ⁻¹' KS)),
@@ -3478,10 +3478,10 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
           fun x hx => hc1.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hc1], fun x => rfl⟩
       obtain ⟨ψ, hψ, hψeq, hψdef⟩ : ∃ (ψ : TopCat.of (ULift.{u} (Disk (μ + 1))) ⟶ TopCat.of ↥B2)
           (hψ : MapsTo ψ (ULift.down ⁻¹' diskSphere (μ + 1)) (Subtype.val ⁻¹' KS)),
-          discClass B2 KS (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) gD =
+          discClass B2 KS (fun y => (ULift.up ((2 : ℝ) • y) : EuclideanSpaceULift.{u} (μ + 1))) gD =
             relativeHomologyMap integerCoefficients ψ hψ (μ + 1) gD ∧ ∀ y, (ψ y).1 = ULift.up ((2 : ℝ) • y.down.1) :=
         ⟨TopCat.ofHom ⟨fun x : ULift.{u} (Disk (μ + 1)) =>
-            ⟨(ULift.up ((2 : ℝ) • x.down.1) : EU.{u} (μ + 1)), hd1.2.1 x.down.2⟩,
+            ⟨(ULift.up ((2 : ℝ) • x.down.1) : EuclideanSpaceULift.{u} (μ + 1)), hd1.2.1 x.down.2⟩,
             (hd1.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
               (fun x => x.down.2)).subtype_mk _⟩,
           fun x hx => hd1.2.2 hx, by rw [discClass, dite_eq_left hd1]; try rfl, fun y => rfl⟩
@@ -3627,7 +3627,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
     have hdzP : MapsTo dz (ULift.down ⁻¹' diskSphere (μ + 1)) P := fun y hy => hsph_ne _ hy
     have hloc : relativeHomologyMap integerCoefficients (𝟙 𝕏) hbdP (μ + 1) Γ = k • relativeHomologyMap integerCoefficients dz hdzP (μ + 1) gD := by
       as_aux_lemma =>
-        let Bz : Set (EU.{u} (μ + 1)) := B2 \ {ULift.up z₀}
+        let Bz : Set (EuclideanSpaceULift.{u} (μ + 1)) := B2 \ {ULift.up z₀}
         have hKSBz : KS ⊆ Bz := by
           intro x hx
           refine ⟨?_, ?_⟩
@@ -3650,19 +3650,19 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
         have hφzP : MapsTo φz P (Subtype.val ⁻¹' Bz) := fun x hx =>
           ⟨hc1.2.1 x.down.2, fun h => hx (congrArg ULift.down (Set.mem_singleton_iff.1 h))⟩
         have hinj : Function.Injective (relativeHomologyMap integerCoefficients φz hφzP (μ + 1)) := by
-          let Zs : Set (TopCat.of ↥B2) := {x | ‖(x.1 : EU.{u} (μ + 1)).down‖ < 1}
+          let Zs : Set (TopCat.of ↥B2) := {x | ‖(x.1 : EuclideanSpaceULift.{u} (μ + 1)).down‖ < 1}
           let As : Set (TopCat.of ↥B2) := Subtype.val ⁻¹' Bz
           have hZ : closure Zs ⊆ interior As := by
-            have hcl : closure Zs ⊆ {x : ↥B2 | ‖(x.1 : EU.{u} (μ + 1)).down‖ ≤ 1} :=
+            have hcl : closure Zs ⊆ {x : ↥B2 | ‖(x.1 : EuclideanSpaceULift.{u} (μ + 1)).down‖ ≤ 1} :=
               closure_minimal (fun x hx => by
-                  have hx' : ‖(x.1 : EU.{u} (μ + 1)).down‖ < 1 := hx
+                  have hx' : ‖(x.1 : EuclideanSpaceULift.{u} (μ + 1)).down‖ < 1 := hx
                   exact le_of_lt hx')
                 (isClosed_le (by fun_prop) continuous_const)
             have hU : IsOpen {x : ↥B2 | x.1 ≠ ULift.up z₀} :=
               isOpen_ne_fun continuous_subtype_val continuous_const
             refine hcl.trans (Set.Subset.trans ?_ (interior_maximal ?_ hU))
             · intro x hx h
-              have hx' : ‖(x.1 : EU.{u} (μ + 1)).down‖ ≤ 1 := hx
+              have hx' : ‖(x.1 : EuclideanSpaceULift.{u} (μ + 1)).down‖ ≤ 1 := hx
               rw [h] at hx'
               exact (not_le_of_gt hz₀.1) hx'
             · intro x hx
@@ -3676,15 +3676,15 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
           let e : 𝕏 ⟶ TopCat.of ↥(Zsᶜ) :=
             TopCat.ofHom ⟨fun x : ULift.{u} (annulus (μ + 1)) =>
               (⟨⟨ULift.up x.down.1, hc1.2.1 x.down.2⟩, hmemZ x⟩ : ↥(Zsᶜ)), by fun_prop⟩
-          have hmemA : ∀ y : ↥(Zsᶜ), (y.1.1 : EU.{u} (μ + 1)).down ∈ annulus (μ + 1) := by
+          have hmemA : ∀ y : ↥(Zsᶜ), (y.1.1 : EuclideanSpaceULift.{u} (μ + 1)).down ∈ annulus (μ + 1) := by
             intro y
-            have h1 : ¬ ‖(y.1.1 : EU.{u} (μ + 1)).down‖ < 1 := y.2
-            have h2 : (y.1.1 : EU.{u} (μ + 1)).down ∈ Metric.closedBall 0 2 := y.1.2
+            have h1 : ¬ ‖(y.1.1 : EuclideanSpaceULift.{u} (μ + 1)).down‖ < 1 := y.2
+            have h2 : (y.1.1 : EuclideanSpaceULift.{u} (μ + 1)).down ∈ Metric.closedBall 0 2 := y.1.2
             rw [mem_closedBall_zero_iff] at h2
             exact ⟨not_lt.1 h1, h2⟩
           let e' : TopCat.of ↥(Zsᶜ) ⟶ 𝕏 :=
             TopCat.ofHom ⟨fun y : ↥(Zsᶜ) =>
-              (ULift.up ⟨(y.1.1 : EU.{u} (μ + 1)).down, hmemA y⟩ : ULift.{u} (annulus (μ + 1))),
+              (ULift.up ⟨(y.1.1 : EuclideanSpaceULift.{u} (μ + 1)).down, hmemA y⟩ : ULift.{u} (annulus (μ + 1))),
               by fun_prop⟩
           have heP : MapsTo e P (Subtype.val ⁻¹' As) := fun x hx => hφzP hx
           have he'P : MapsTo e' (Subtype.val ⁻¹' As) P := by
@@ -3708,19 +3708,19 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
           rw [← ModuleCat.comp_apply, ← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients e e' heP he'P hcomp',
             HrelMap_congr (e ≫ e') (𝟙 𝕏) hcomp' hidP hee', relativeHomologyMap_id] at h2
           simpa using h2
-        have hcBz : ContinuousOn (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
+        have hcBz : ContinuousOn (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EuclideanSpaceULift.{u} (μ + 1))
               (annulus (μ + 1)) ∧
-            MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
+            MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EuclideanSpaceULift.{u} (μ + 1))
               (annulus (μ + 1)) B2 ∧
-            MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
+            MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EuclideanSpaceULift.{u} (μ + 1))
               (annulusBdry (μ + 1) ∩ annulus (μ + 1)) Bz :=
           ⟨hc1.1, hc1.2.1, fun z hz => hKSBz (hc1.2.2 hz)⟩
         have hdBz : ContinuousOn (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
-              (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) (Metric.closedBall 0 1) ∧
+              (ULift.up (z₀ + r • y) : EuclideanSpaceULift.{u} (μ + 1))) (Metric.closedBall 0 1) ∧
             MapsTo (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
-              (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) (Metric.closedBall 0 1) B2 ∧
+              (ULift.up (z₀ + r • y) : EuclideanSpaceULift.{u} (μ + 1))) (Metric.closedBall 0 1) B2 ∧
             MapsTo (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
-              (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) (Metric.sphere 0 1) Bz := by
+              (ULift.up (z₀ + r • y) : EuclideanSpaceULift.{u} (μ + 1))) (Metric.sphere 0 1) Bz := by
           refine ⟨Continuous.continuousOn (by fun_prop), fun y hy => ?_, fun y hy => ⟨?_, ?_⟩⟩
           · exact hc1.2.1 (hdisc_ann y hy)
           · exact hc1.2.1 (hdisc_ann y (Metric.sphere_subset_closedBall hy))
@@ -3735,14 +3735,14 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
             dite_eq_left hcBz]
           rfl
         have hR : relativeHomologyMap integerCoefficients φz hφzP (μ + 1) (relativeHomologyMap integerCoefficients dz hdzP (μ + 1) gD) =
-            discClass B2 Bz (fun y => (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) gD := by
+            discClass B2 Bz (fun y => (ULift.up (z₀ + r • y) : EuclideanSpaceULift.{u} (μ + 1))) gD := by
           rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients dz φz hdzP hφzP hcomp2, discClass,
             dite_eq_left hdBz]
           rfl
-        have hloc2 : discClass B2 Bz (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) gD =
-            discClass B2 Bz (fun y => (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) gD := by
+        have hloc2 : discClass B2 Bz (fun y => (ULift.up ((2 : ℝ) • y) : EuclideanSpaceULift.{u} (μ + 1))) gD =
+            discClass B2 Bz (fun y => (ULift.up (z₀ + r • y) : EuclideanSpaceULift.{u} (μ + 1))) gD := by
           have h := discClass_localize B2 {ULift.up z₀}
-            (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) hd1.1 hd1.2.1
+            (fun y => (ULift.up ((2 : ℝ) • y) : EuclideanSpaceULift.{u} (μ + 1))) hd1.1 hd1.2.1
             {(1 / 2 : ℝ) • z₀} (r := r / 2) (by positivity) ?_ ?_ ?_ gD
           · rw [Finset.sum_singleton] at h
             refine h.trans ?_

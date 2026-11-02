@@ -86,7 +86,7 @@ theorem stageInc_iff_of_coreLedger {Q : ConnectedClosedOrientedManifold.{u} 3}
   rw [forall_injective_iff_of_coreTrack X σ.toTorus k havoid c g htrack]
   exact forall_injective_comp_homeomorph_iff _ ψ.symm
 
-private theorem step_mx (hMX : MX.{u}) {Q : ConnectedClosedOrientedManifold.{u} 3}
+private theorem step_mx (hMX : MixedMergeAbsorbExpansion.{u}) {Q : ConnectedClosedOrientedManifold.{u} 3}
     (σ : MixedStage Q) (j : Fin σ.toTorus.pairing.count) (b : Bool)
     (h : σ.IsMergeSeam j b ∨ σ.IsAbsorbSeam j b) :
     Nonempty (Expansion Sigma.fst sphereSummand stageProt stagePred
@@ -132,7 +132,7 @@ private theorem step_split (hS : MixedSplit.{u}) (hO : OrientedSingleSphere.{u})
     ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩ seam hseam
   exact ⟨E⟩
 
-theorem step (hMX : MX.{u}) (hS : MixedSplit.{u}) (hO : OrientedSingleSphere.{u}) (s : Stage.{u})
+theorem step (hMX : MixedMergeAbsorbExpansion.{u}) (hS : MixedSplit.{u}) (hO : OrientedSingleSphere.{u}) (s : Stage.{u})
     (hs : ¬ s.2.IsTerminal) :
     Nonempty (Expansion Sigma.fst sphereSummand stageProt stagePred
       (fun t : Stage.{u} => t.2.innerCount < s.2.innerCount) s) := by
@@ -143,7 +143,7 @@ theorem step (hMX : MX.{u}) (hS : MixedSplit.{u}) (hO : OrientedSingleSphere.{u}
   · exact step_split hS hO σ j b hsplit
   · exact step_mx hMX σ j b (Or.inr ha)
 
-theorem exists_terminalExpansion_of_moves (hMX : MX.{u}) (hS : MixedSplit.{u})
+theorem exists_terminalExpansion_of_moves (hMX : MixedMergeAbsorbExpansion.{u}) (hS : MixedSplit.{u})
     (hO : OrientedSingleSphere.{u}) (s : Stage.{u}) :
     Nonempty (Expansion Sigma.fst sphereSummand stageProt stagePred
       (fun t : Stage.{u} => t.2.IsTerminal) s) :=

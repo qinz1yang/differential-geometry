@@ -86,7 +86,7 @@ theorem hconvS {P : OrientedThreeStage.{u}} {g : P.Metric}
     (postMetric_regularSlice F.observation (S.slices i)) φ U (S.slices i).time⁻¹
   refine ⟨U, subset_rfl, t1 hφs, t2 hemb, fun k hk p hp => ?_⟩
   have ht : 0 < (S.slices i).time⁻¹ := inv_pos.mpr (S.slices i).positive
-  have hb := ckErr_S45_eq_metricDerivNorm H (S.slices i).metric _ ht φ U hφs hinj k ⟨p, hp⟩
+  have hb := metricPullbackError_eq_metricDerivNorm H (S.slices i).metric _ ht φ U hφs hinj k ⟨p, hp⟩
   have heq : pullbackRestrict H (scaleMetric _ ht (S.slices i).metric) φ U hφs hinj =
       PartialDiffeomorph.pullbackMetricOn φ U hUs (S.slices i).normalizedMetric := by
     ext z v w

@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupplyPackMai
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RequestCofinal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.ReserveByPoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.S8Wire
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.SmallVolumeLargerBallScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthVolumeOrReserve
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
@@ -165,7 +165,7 @@ theorem a12EnhancedFull_of_gaps (P : OrientedThreeStage.{u}) (g : P.Metric)
                 G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
-    A12EnhancedFullConclusion P g := by
+    enhancedSurgeryFullExistence P g := by
   obtain ⟨Cdist, Γ, hmake⟩ := hpbase
   obtain ⟨ε₀, hε₀, hS8wire⟩ := s8_of_smallVol.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
     (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) P

@@ -106,14 +106,14 @@ def GuardedCone3Leaf : Prop :=
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), c n ≤ t →
       q n < ((H n).toHistory.event j).incoming.flow.scalar t
         (Bt.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX ((A n).flow.scalar (s n)) (q n) Ctime (s n) t z →
+      ScalarBackwardTimeGuard ((A n).flow.scalar (s n)) (q n) Ctime (s n) t z →
       |derivWithin (fun v => ((H n).toHistory.event j).incoming.flow.scalar v
         (Bt.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         Ctime * ((H n).toHistory.event j).incoming.flow.scalar t
           (Bt.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (_ : ∀ n, ∀ y ∈ U n, ∀ t ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (s n),
       c n ≤ t → q n < (A n).flow.scalar t y →
-      GuardKX ((A n).flow.scalar (s n)) (q n) Ctime (s n) t y →
+      ScalarBackwardTimeGuard ((A n).flow.scalar (s n)) (q n) Ctime (s n) t y →
       |derivWithin (fun v => (A n).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A n).flow.scalar t y ^ 2)
     (x : ∀ n, ((A n).restrictIncoming le_rfl (A n).lt le_rfl).terminalRegularOpen)
@@ -156,7 +156,7 @@ def GuardedCone3Leaf : Prop :=
         (((A n).restrictIncoming le_rfl (A n).lt le_rfl).closedPrefix t
           ((H n).time_le_horizon.trans_lt ht) hts) (hinit n)
       let tm : Icc (0 : ℝ) B.horizon := ⟨t, (H n).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U n, GuardKX ((A n).flow.scalar (s n)) (q n) Ctime (s n) t z →
+      ∀ z ∈ U n, ScalarBackwardTimeGuard ((A n).flow.scalar (s n)) (q n) Ctime (s n) t z →
       ∀ (y : (B.toHistory.stageAt tm).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ n →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
@@ -233,14 +233,14 @@ theorem
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
         (B.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       |derivWithin (fun v => ((H i).toHistory.event j).incoming.flow.scalar v
         (B.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         Ctime * ((H i).toHistory.event j).incoming.flow.scalar t
           (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (hfinal : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (A i).flow.scalar t y →
-      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
+      ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
@@ -261,7 +261,7 @@ theorem
         (((A i).restrictIncoming le_rfl (A i).lt le_rfl).closedPrefix t
           ((H i).time_le_horizon.trans_lt ht) hts) (hinit i)
       let tm : Icc (0 : ℝ) B.horizon := ⟨t, (H i).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U i, GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ∀ z ∈ U i, ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       ∀ (y : (B.toHistory.stageAt tm).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
@@ -474,14 +474,14 @@ theorem
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
         (B.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       |derivWithin (fun v => ((H i).toHistory.event j).incoming.flow.scalar v
         (B.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         Ctime * ((H i).toHistory.event j).incoming.flow.scalar t
           (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (hfinal : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (A i).flow.scalar t y →
-      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
+      ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
@@ -502,7 +502,7 @@ theorem
         (((A i).restrictIncoming le_rfl (A i).lt le_rfl).closedPrefix t
           ((H i).time_le_horizon.trans_lt ht) hts) (hinit i)
       let tm : Icc (0 : ℝ) B.horizon := ⟨t, (H i).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U i, GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ∀ z ∈ U i, ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       ∀ (y : (B.toHistory.stageAt tm).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
@@ -672,14 +672,14 @@ theorem RetainedCoreHistory.terminal_slab_punctured_cone_end_exclusion_of_trace_
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
         (B.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       |derivWithin (fun v => ((H i).toHistory.event j).incoming.flow.scalar v
         (B.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         Ctime * ((H i).toHistory.event j).incoming.flow.scalar t
           (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (hfinal : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (A i).flow.scalar t y →
-      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
+      ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
@@ -700,7 +700,7 @@ theorem RetainedCoreHistory.terminal_slab_punctured_cone_end_exclusion_of_trace_
         (((A i).restrictIncoming le_rfl (A i).lt le_rfl).closedPrefix t
           ((H i).time_le_horizon.trans_lt ht) hts) (hinit i)
       let tm : Icc (0 : ℝ) B.horizon := ⟨t, (H i).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U i, GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ∀ z ∈ U i, ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       ∀ (y : (B.toHistory.stageAt tm).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
@@ -912,14 +912,14 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_of_radius
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ), a i ≤ t →
       q i < ((H i).toHistory.event j).incoming.flow.scalar t
         (B.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       |derivWithin (fun v => ((H i).toHistory.event j).incoming.flow.scalar v
         (B.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         Ctime * ((H i).toHistory.event j).incoming.flow.scalar t
           (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (hfinal : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       a i ≤ t → q i < (A i).flow.scalar t y →
-      GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
+      ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t y →
       |derivWithin (fun v => (A i).flow.scalar v y) (Iic t) t| ≤
         Ctime * (A i).flow.scalar t y ^ 2)
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
@@ -944,7 +944,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_of_radius
         (((A i).restrictIncoming le_rfl (A i).lt le_rfl).closedPrefix t
           ((H i).time_le_horizon.trans_lt ht) hts) (hinit i)
       let tm : Icc (0 : ℝ) B.horizon := ⟨t, (H i).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U i, GuardKX ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
+      ∀ z ∈ U i, ScalarBackwardTimeGuard ((A i).flow.scalar (time i)) (q i) Ctime (time i) t z →
       ∀ (y : (B.toHistory.stageAt tm).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ i →
         B.toHistory.isParabolicallyRmControlledBall tm y b →
@@ -1006,13 +1006,13 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_of_radius
 
 end RetainedCoreHistory
 
-theorem guardedTCLeaf_of_cone3 (hC3 : GuardedCone3Leaf.{u, u}) :
-    GuardedTCLeaf.{u} :=
+theorem guarded_terminal_pointed_compactness_of_puncturedConeEndExclusion (hC3 : GuardedCone3Leaf.{u, u}) :
+    TerminalConeExclusion.{u} :=
   RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains_of_radius
     hC3
 
-theorem shortSLT_guarded_of_cone3 (hC3 : GuardedCone3Leaf.{u, u}) {θ : ℝ}
+theorem guarded_short_window_scalar_lower_of_puncturedConeEndExclusion (hC3 : GuardedCone3Leaf.{u, u}) {θ : ℝ}
     (hθ : 0 < θ) : ShortSLTGuarded.{u} θ :=
-  shortSLT_guarded_of_tc (guardedTCLeaf_of_cone3 hC3) hθ
+  shortSLT_guarded_of_tc (guarded_terminal_pointed_compactness_of_puncturedConeEndExclusion hC3) hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

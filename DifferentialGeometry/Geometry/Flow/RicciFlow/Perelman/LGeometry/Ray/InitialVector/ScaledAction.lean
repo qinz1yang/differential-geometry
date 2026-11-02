@@ -44,7 +44,7 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
   obtain ⟨Cr, hCr, hric⟩ := lRicci_bound (I := I) S hS hslab
   let C : Real := max Cg Cr
   have hC : 0 ≤ C := hCg.trans (le_max_left Cg Cr)
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   obtain ⟨Cp, hpot⟩ := exists_uniform_lower_bound_lRegularizedPotential (I := I) S hSc T 0 R (by
     intro s hs
     have hsI : s ∈ Set.Icc (0 : Real) R := by

@@ -23,10 +23,10 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+variable (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
 
 theorem exists_strict_axial_endpoint_sides_of_cylinder_ray_cluster
-    (e : Diffeomorph IC I3 Cylinder P.M ∞) (p : Sphere 2)
+    (e : Diffeomorph CylinderModel ThreeSpaceModel Cylinder P.M ∞) (p : Sphere 2)
     (hmark : e (p, 0) = P.basepoint)
     (hmetric : Diffeomorph.pullbackMetricCross (P.S.base.metric 0) e = cylinderReferenceMetric 0)
     (rays : Fin 2 × ℝ≥0 → P.M)
@@ -97,13 +97,13 @@ theorem exists_strict_axial_endpoint_sides_of_cylinder_ray_cluster
 
 theorem exists_strict_original_inverse_arm_endpoint_sides
     {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
-    [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold I3 ∞ (M i)]
-    (g : ∀ i, SmoothRiemannianMetric I3 (M i)) (x : ∀ i, M i)
-    (Psi : ∀ i, PartialDiffeomorph I3 I3 P.M (M i) ∞)
+    [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
+    (g : ∀ i, SmoothRiemannianMetric ThreeSpaceModel (M i)) (x : ∀ i, M i)
+    (Psi : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P.M (M i) ∞)
     (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i)
     (arms : ∀ i, Fin 2 → MinimizingArm (g i) (x i))
     (hlength : ∀ j, Tendsto (fun i => Real.sqrt (Q i) * (arms i j).length) atTop atTop)
-    (e : Diffeomorph IC I3 Cylinder P.M ∞) (p : Sphere 2)
+    (e : Diffeomorph CylinderModel ThreeSpaceModel Cylinder P.M ∞) (p : Sphere 2)
     (hmark : e (p, 0) = P.basepoint)
     (hmetric : Diffeomorph.pullbackMetricCross (P.S.base.metric 0) e = cylinderReferenceMetric 0)
     (rays : Fin 2 × ℝ≥0 → P.M)

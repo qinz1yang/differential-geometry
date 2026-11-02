@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfComparisonAndEventTransport
-import DifferentialGeometry.Geometry.Metric.Family.WindowComparisonWA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataRightST
+import DifferentialGeometry.Geometry.Metric.Family.WindowComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightWindowMetricExtension
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -180,7 +180,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_barrier_and_left_event_transp
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation s).inner p w w) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  hasAttainedExteriorAreaObstructionAfter_of_routeW_WA'
+  hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport
     (P := P) (g := g) (F := F) K hK δ H hdec (slices := slices) L j hj C
     (hcmp_of_window (P := P) (g := g) F) hbarW
     (hrightE_of_window (P := P) (g := g) (F := F) (K := K + 4) (cores := L.cores)) hleftE

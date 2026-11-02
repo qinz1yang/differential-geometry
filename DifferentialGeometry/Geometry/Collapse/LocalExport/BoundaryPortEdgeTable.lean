@@ -209,7 +209,7 @@ theorem port_edge_interior_table {Γ sg eg : ℝ} (hΓ : 0 < Γ)
           8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧ dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 1 * S.rho
           (ref ⟨x, hx⟩) ∧
           S.edgeEta (ref ⟨x, hx⟩) q = S.edgeEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
-      (∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+      (∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
         (∀ x ∈ (actualSlots S).stageCloudEnlarged 1,
           (actualSlots S).stageProj 1 (S.boundaryOriginalMap (sel x).val) = x) →
         ∀ L' : ℝ, 0 ≤ L' → L' * sg ≤ 1 / 5 →

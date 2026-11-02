@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
-import DifferentialGeometry.Geometry.Fibration.StageChainFc33Row
+import DifferentialGeometry.Geometry.Fibration.EmbeddedStratumBases
 
 set_option autoImplicit false
 
@@ -17,16 +17,16 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-theorem embedded_bases_row (S : ClosedChainEZRowsSource K R M δ εr Λz) :
+theorem embedded_bases_row (S : ClosedChainOrientedRowsSource K R M δ εr Λz) :
     type_of% (S.bases74.embedded_bases_row S.chain.c_lt_adj) :=
   S.bases74.embedded_bases_row S.chain.c_lt_adj
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

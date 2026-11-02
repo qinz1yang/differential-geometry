@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityConsumerGE
+import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityRadius
 import DifferentialGeometry.Geometry.Curvature.ConformalIndexFormGE
 
 set_option autoImplicit false

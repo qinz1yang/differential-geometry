@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProductBranchInst
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesIdx
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerT3Idx
+import DifferentialGeometry.Geometry.Collapse.BoundaryRankTwoChartFamilyConstructionIndexed
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesDoubleCuspInst
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspCertificatesIdx
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryPacketsBFRProducerT3Idx
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarAndLocalChartFamilySuccessor
 
 set_option autoImplicit false
 
@@ -31,7 +31,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem exists_double_cusp_boundary_export_packet
+theorem exists_double_cusp_boundary_with_cusp_adapted_collar_and_localChartFamily
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -164,7 +164,7 @@ theorem exists_double_cusp_boundary_export_packet
               (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
             letI := inducedMetricSpace ĝ
             ∃ _ : CompleteSpace ((W n).pieceInterior ⊤),
-            ∃ F : LocalPacketsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+            ∃ F : LocalChartFamilyWithZeroModelsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x},
@@ -199,7 +199,7 @@ theorem exists_double_cusp_boundary_export_packet
                 (⋃ i, tsupport (P.toBoundaryCollar.block i))))) := by
   obtain ⟨A, hApos, hseq⟩ := exists_doubleCusp_standing_sequence_product K
   refine ⟨A, hApos, ?_⟩
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := boundary_collapse_packet_cusp hσs hσs1 K hK A
+  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := eventually_exists_cusp_adapted_boundary_collar hσs hσs1 K hK A
     (fun w _ _ => hApos w)
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
@@ -238,7 +238,7 @@ private theorem exists_and_five_map_right {α : Sort _} {p q s t u r r' : α →
     ∃ a, p a ∧ q a ∧ s a ∧ t a ∧ u a ∧ r' a :=
   h.elim fun a ha => ⟨a, ha.1, ha.2.1, ha.2.2.1, ha.2.2.2.1, ha.2.2.2.2.1, f a ha.2.2.2.2.2⟩
 
-theorem exists_double_cusp_boundary_packets_rank_le_two
+theorem exists_double_cusp_boundary_with_localChartFamily_rank_le_two
     (K : ℕ) (hK : 10 ≤ K) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -375,7 +375,7 @@ theorem exists_double_cusp_boundary_packets_rank_le_two
               (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
             letI := inducedMetricSpace ĝ
             ∃ _ : CompleteSpace ((W n).pieceInterior ⊤),
-            ∃ F : LocalPacketsOnBFR ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+            ∃ F : LocalChartFamilyWithRankBoundOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
                 T V vs ζ Λ' {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
                 {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}
@@ -469,7 +469,7 @@ theorem exists_double_cusp_boundary_packets_rank_le_two
   obtain ⟨A, hApos, hseq⟩ := exists_doubleCusp_standing_sequence_product K
   refine ⟨A, hApos, ?_⟩
   refine exists_exists_and_map_right
-    (exists_boundary_packets_rank_le_two_successor K hK A (fun w _ _ => hApos w)) fun δStar a₂ hR => ?_
+    (exists_boundaryCollar_and_zeroModelRankTwoLocalChartFamily_successor K hK A (fun w _ _ => hApos w)) fun δStar a₂ hR => ?_
   intro γ hγ hγ1
   refine exists_and_map_right (hR γ hγ hγ1) fun β₀ hR => ?_
   refine and_of_left_of_imp hR fun hR => ?_

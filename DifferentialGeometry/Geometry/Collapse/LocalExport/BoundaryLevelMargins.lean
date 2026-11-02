@@ -25,7 +25,7 @@ variable (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
 omit [ConnectedSpace W.Carrier] in
-theorem distanceToBoundary_ne_top_of_bcp04a {p : W.Carrier} {r n : ℝ}
+theorem distanceToBoundary_ne_top_of_distance_ratio {p : W.Carrier} {r n : ℝ}
     (hbcp : n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
       (distanceToBoundary W g p).toReal / r) :
     distanceToBoundary W g p ≠ ⊤ := by
@@ -116,7 +116,7 @@ theorem ofReal_lt_of_near_centre
     (ha : ENNReal.ofReal c₁ < distanceToBoundary W g a)
     (hax : riemannianEDistOf ĝ a x < ENNReal.ofReal (C * ρa)) :
     ENNReal.ofReal c₀ < distanceToBoundary W g x := by
-  have htop := distanceToBoundary_ne_top_of_bcp04a W g hbcp
+  have htop := distanceToBoundary_ne_top_of_distance_ratio W g hbcp
   set d := (distanceToBoundary W g a).toReal with hd
   have hdc : c₁ < d := by
     rw [hd]
@@ -190,7 +190,7 @@ theorem ten_delta_scale_lt_third (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p
   have hpos : 0 < distanceToBoundary W g q :=
     lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (by norm_num)) hq
   have h := hbcp q hpos
-  have htop := distanceToBoundary_ne_top_of_bcp04a W g h
+  have htop := distanceToBoundary_ne_top_of_distance_ratio W g h
   set d := (distanceToBoundary W g q).toReal with hd
   have hd35 : 35 ≤ d := by
     rw [hd]
@@ -247,7 +247,7 @@ theorem replacement_eligible (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {�
     ENNReal.ofReal 20 < distanceToBoundary W g p := by
   have hpos : 0 < distanceToBoundary W g q :=
     lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (by norm_num)) hq
-  have htop := distanceToBoundary_ne_top_of_bcp04a W g (hbcp q hpos)
+  have htop := distanceToBoundary_ne_top_of_distance_ratio W g (hbcp q hpos)
   refine lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by norm_num : (20 : ℝ) ≤ 70 / 3))
     (replacement_level_of_third W g ρ q p hq htop
       (ten_delta_scale_lt_third W g ρ hρ hΔ hΔn hbcp q hq) hqp)

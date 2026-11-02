@@ -27,7 +27,7 @@ def scaleStrategy (D : ClosedEarlyData) : ClosedStaticThresholds D where
   Nb_nonneg := fun _ => le_rfl
   cw := fun _ => 0
   cw_nonneg := fun _ => le_rfl
-  lc18 := 1
+  threeSplittingExclusionBound := 1
   threeSplittingExclusionBound_pos := one_pos
   circleUp := fun _ _ _ _ _ => 1
   circleUp_pos := fun _ _ _ _ _ => one_pos
@@ -38,8 +38,8 @@ def scaleStrategy (D : ClosedEarlyData) : ClosedStaticThresholds D where
   errorsUp_pos := fun _ _ _ => posOr_pos _
   sectionUp := fun _ ci _ _ => posOr ((ci.γc / 4000) ^ 2 / 3780)
   sectionUp_pos := fun _ _ _ _ => posOr_pos _
-  lfr29W := fun _ _ _ _ _ => 1
-  lfr29W_pos := fun _ _ _ _ _ => one_pos
+  coarseBorderBound := fun _ _ _ _ _ => 1
+  coarseBorderBound_pos := fun _ _ _ _ _ => one_pos
   endpointUp := fun _ _ _ _ _ _ => 1
   endpointUp_pos := fun _ _ _ _ _ _ => one_pos
   σcolUp := fun _ _ _ _ _ _ _ => 1
@@ -55,7 +55,7 @@ def scaleStrategy (D : ClosedEarlyData) : ClosedStaticThresholds D where
   β₁Up := fun _ _ _ _ _ _ => 1
   β₁Up_pos := fun _ _ _ _ _ _ => one_pos
   T₀Low := fun _ _ _ _ _ _ _ => 0
-  lpa02V := fun _ _ _ _ _ _ _ T₀ => T₀
+  volumeScale := fun _ _ _ _ _ _ _ T₀ => T₀
   T₀_le_lpa02V := fun _ _ _ _ _ _ _ _ => le_rfl
   LmaxLow := fun _ _ _ _ _ _ => 0
   tailLow := fun _ _ _ _ _ _ _ => 0
@@ -105,22 +105,22 @@ theorem rowOuts_of_below {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ 
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
       R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
-    Tcp01GramOut P.toLocalChartPackets ∧
-    Tcp02Out P.toLocalChartPackets R.later.circle.E ∧
-    Tcp03ZeroOut P.toLocalChartPacketsZ R.later.circle.θ₂ ∧
-    Tcp04Out P.toLocalChartPackets R.later.circle.θ₂ ∧
-    Tcp05Out P (R.stage.e 0) ∧
-    Tcp06Out P (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) ∧
-    Egp03Out P.toLocalChartFamilyE R.later.circle.E ∧
-    Egp04Out P.toLocalChartPacketsRVZ R.later.circle.θe ∧
-    Egp06Out P.toLocalChartPacketsRVZ (R.stage.e 1) ∧
-    Egp07Out P (R.stage.Γ 1) (R.stage.Sig 1) (R.stage.e 1) ∧
-    Sgp01Out P.toLocalChartPacketsR ∧
-    Sgp02Out P.toLocalChartFamilyQ R.later.circle.E ∧
-    Sgp03ZeroOut P.toLocalChartPacketsRVZ R.later.circle.θs
+    circleCoordDifferentialAlmostIsometry P.toLocalChartAtlas ∧
+    circleRawAlignment P.toLocalChartAtlas R.later.circle.E ∧
+    circleZeroCoisometricComparison P.toLocalChartAtlasWithZeroShell R.later.circle.θ₂ ∧
+    circleEdgeSmoothingDichotomy P.toLocalChartAtlas R.later.circle.θ₂ ∧
+    circleGraphApproximation P (R.stage.e 0) ∧
+    circlePlaneApproximation P (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) ∧
+    edgeRawSignAlignment P.toLocalChartFamilyE R.later.circle.E ∧
+    edgeCoordinateComparison P.toLocalChartAtlasWithSlimValueAndZeroShell R.later.circle.θe ∧
+    edgeGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (R.stage.e 1) ∧
+    edgePlaneApproximation P (R.stage.Γ 1) (R.stage.Sig 1) (R.stage.e 1) ∧
+    slimComparison P.toLocalChartAtlasWithResidual ∧
+    slimRawSignAlignment P.toLocalChartFamilyQ R.later.circle.E ∧
+    slimZeroComparison P.toLocalChartAtlasWithSlimValueAndZeroShell R.later.circle.θs
       (R.later.circle.θs ^ 2 / (2 * 10 ^ 6)) ∧
-    Sgp04Out P.toLocalChartPacketsRVZ (R.stage.e 2) ∧
-    Sgp06Out P (R.stage.Γ 2) (R.stage.Sig 2) (R.stage.e 2) := by
+    slimGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (R.stage.e 2) ∧
+    slimPlaneApproximation P (R.stage.Γ 2) (R.stage.Sig 2) (R.stage.e 2) := by
   have h11 : ClosedStrategyBelow T (staticPartialRowsStrategy D) :=
     hTU.transitive ((ClosedStaticThresholds.inf_below_left _ _).transitive
       (ClosedStaticThresholds.inf_below_right _ _))

@@ -85,7 +85,7 @@ private lemma sum_pair_sub_bnd
   · ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem deTurckVFD2_sub
+theorem chartDeTurckVFComp_partialDeriv2_sub_abs_le
     (g₁ g₂ g_bg : SmoothRiemannianMetric I M) (α : M) {y : E}
     (hy : y ∈ interior (extChartAt I α).target)
     (d m k : Fin (Module.finrank ℝ E))

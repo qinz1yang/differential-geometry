@@ -171,7 +171,7 @@ theorem interior_immersion_of_completed_profile
   have : T3Space U := inferInstance
   let B : Set closedDisk := {w | ¬ Function.Injective
     (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q w)}
-  have hprofile := DiskRegularity.ConsumerAudit.profile_regular_value_restriction_no_coincident_germs
+  have hprofile := DiskRegularity.profile_regular_value_restriction_no_coincident_germs
     hd3 g a ha ρ hρ hbase hcontact γU q hγ hq hγzero Q hQ
   obtain ⟨Lq, hqLip⟩ := hQ.lipschitz G
   have hinner := morrey_interior_rank_of_finite_restriction hq hγ hd3

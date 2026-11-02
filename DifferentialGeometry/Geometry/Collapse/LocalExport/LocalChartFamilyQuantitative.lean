@@ -36,7 +36,7 @@ structure LocalChartFamilyQ (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     ζ = c.formulaCutoff
   slim_cutoff_eq : ∀ j (hj : j ∈ slim.centres),
     let S := slim.centre j hj
-    let P := S.packet
+    let P := S.zeroLevelChart
     letI := S.instZ
     let hMc : CompleteSpace X := complete_of_compact
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

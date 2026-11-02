@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopPackets
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopFoundations
 import DifferentialGeometry.Geometry.Fibration.StageChain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopSlimCentre
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
@@ -7,10 +7,10 @@ import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
 import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Fibration.CloudPackets
+import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 import DifferentialGeometry.Geometry.Fibration.StageClouds
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
@@ -50,7 +50,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 theorem slimCentre_cutoff_center {β₁ : ℝ} {j : X} (hΔ : 0 < Δ)
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : c.cutoff j = 1 := by
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -66,7 +66,7 @@ theorem slimCentre_cutoff_center {β₁ : ℝ} {j : X} (hΔ : 0 < Δ)
 
 theorem slimCentre_mem_core
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
-    (hj : j ∈ L.slim.centres) (hΔ : 0 < Δ) : j ∈ fc27SlimSet L 7 := by
+    (hj : j ∈ L.slim.centres) (hΔ : 0 < Δ) : j ∈ slimCloudSet L 7 := by
   refine ⟨⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩, mem_ball_self (by have := hρ j; positivity), ?_⟩
   rw [_root_.DifferentialGeometry.Geometry.Collapse.SlimCentre.coord_self, abs_zero]
   positivity
@@ -82,10 +82,10 @@ theorem gafCloud_two_nonempty
 variable {Lmax τ γ : ℝ}
 
 theorem slot_two_active
-    {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
-    {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {j : X}
+    {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
+    {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (C : StageChain P Kj Ξ Γ S eg c cw) {j : X}
     (hj : j ∈ P.slim.centres) :
-    ∃ O, C.slot 2 = Gaf02StageSlot.active O := by
+    ∃ O, C.slot 2 = StageSlot.active O := by
   rcases h : C.slot 2 with O | hempty
   · exact ⟨O, rfl⟩
   · exfalso

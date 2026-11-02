@@ -12,10 +12,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsF2 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance closedCellDiskChartedSpaceArcLoop : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothF2 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance closedCellDiskIsManifoldArcLoop : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 theorem subtypeRestr_mem_maximalAtlas_of_mem_maximalAtlas {H M : Type*} [TopologicalSpace H]

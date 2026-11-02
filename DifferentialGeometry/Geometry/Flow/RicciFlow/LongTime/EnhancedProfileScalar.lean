@@ -192,7 +192,7 @@ theorem exists_scalar_bound_at_distance_explicit
       mul_nonpos_of_nonpos_of_nonneg hB0.le (zero_le_one.trans (hQ n))
     nlinarith
 
-def W4Output {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+def scalarBoundAtDistance {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (κ : ℝ) (Ctime Cgrad : ℝ≥0)
     (phi : ℝ → ℝ) : Prop :=
   ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
@@ -219,11 +219,11 @@ def W4Output {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeomet
         ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y
 
-theorem W4_scalar_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem scalar_bound_at_distance_of_explicit_cone_tolerance {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hP4 : hasExplicitConeToleranceBound Hp) (κ : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
-    W4Output Hp κ Ctime Cgrad phi :=
+    scalarBoundAtDistance Hp κ Ctime Cgrad phi :=
   exists_scalar_bound_at_distance_explicit.{u} κ Hp.C1 Hp.C2 hκ Ctime Cgrad hphi
     Hp.epsilon hP4
 

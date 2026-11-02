@@ -72,25 +72,25 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 def MixedNormLocalBound (a b : ℕ) (C eta : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+    [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := I3) (S.base.metric t) x
+      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
         0 < S.scalar t y ∧ mixedCurvatureNorm S a b t y ≤
           C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b)
 
 def JetLocalBound (a b : ℕ) (C eta : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+    [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S, ∀ x t, t ∈ Set.Ioo 0 T →
       Q0 ≤ S.scalar t x →
-      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := I3) (S.base.metric t) x
+      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
         0 < S.scalar t y ∧ J.norm a b t y ≤
           C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b)
@@ -102,17 +102,17 @@ theorem exists_jetLocalBound_of_exists_mixedNormLocalBound (a b : ℕ)
 
 def HighCurvatureModelReduction (a b : ℕ) (C eta : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+    [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := I3) (S.base.metric t) x
+      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
         0 < S.scalar t y ∧
-          ∃ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
-            0 < kappa ∧ IsAncientKappaSolution (I := I3) kappa P ∧
-              PointedFlowScalarAtBase (I := I3) P 1 ∧
+          ∃ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
+            0 < kappa ∧ IsAncientKappaSolution (I := ThreeSpaceModel) kappa P ∧
+              PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 ∧
               mixedCurvatureNorm P.S a b 0 P.basepoint ≤ C ∧
               mixedCurvatureNorm S a b t y ≤
                 Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) *
@@ -138,19 +138,19 @@ theorem high_curvature_derivatives_of_modelReduction (a b : ℕ) {C eta : ℝ}
 
 def AncientModelMixedBound (a b : ℕ) (C : ℝ) : Prop :=
   ∀ (kappa : ℝ), 0 < kappa →
-    ∀ (P : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
-      IsAncientKappaSolution (I := I3) kappa P → PointedFlowScalarAtBase (I := I3) P 1 →
+    ∀ (P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
+      IsAncientKappaSolution (I := ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
         mixedCurvatureNorm P.S a b 0 P.basepoint ≤ C
 
 def AncientJetInhabited : Prop :=
-  ∀ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
-    IsAncientKappaSolution (I := I3) kappa P → PointedFlowScalarAtBase (I := I3) P 1 →
+  ∀ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
+    IsAncientKappaSolution (I := ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
       Nonempty (MixedCurvatureJet P.S)
 
 theorem ancientModelMixedBound_of_jetBound (a b : ℕ) {C : ℝ}
     (hjet : ∀ (kappa : ℝ), 0 < kappa →
-      ∀ (P : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
-        IsAncientKappaSolution (I := I3) kappa P → PointedFlowScalarAtBase (I := I3) P 1 →
+      ∀ (P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
+        IsAncientKappaSolution (I := ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
           ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C)
     (hne : AncientJetInhabited.{u}) :
     AncientModelMixedBound.{u} a b C := by
@@ -166,8 +166,8 @@ theorem ancientModelMixedBound_of_jetBound (a b : ℕ) {C : ℝ}
   exact hjet kappa hk P hP hbase J
 
 theorem exists_ancientModelMixedBound_of_localCurvatureBound (a b : ℕ)
-    (hlocal : KLimLocalCurvatureBound.{u, 0, 0} (I := I3) universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := I3))
+    (hlocal : KLimLocalCurvatureBound.{u, 0, 0} (I := ThreeSpaceModel) universalKappaConstant)
+    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := ThreeSpaceModel))
     (hne : AncientJetInhabited.{u}) :
     ∃ C : ℝ, 0 < C ∧ AncientModelMixedBound.{u} a b C := by
   obtain ⟨C, hC, hjet⟩ :=

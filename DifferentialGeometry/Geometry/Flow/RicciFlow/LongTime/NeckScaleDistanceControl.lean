@@ -32,7 +32,7 @@ theorem two_max_lt_of_scaleK {n C R Q : ℝ} (hn : max 245 (2 * C) < n + 1) (hR 
     (A := 3 / ((1 : ℝ) / 100) ^ 2) (C := C) (R := R) (Q := Q) (s := n + 1)
     hn0 hR hRQ h2C hA
 
-theorem sepWK_of_scaleK {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q R : ℕ → ℝ}
+theorem eventually_neck_scale_gt_of_scale_bound {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q R : ℕ → ℝ}
     {σ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
       GeometricCutoffRecord (K n).toHistory i (p n))
@@ -124,6 +124,6 @@ theorem hdistC_of_scaleK {K : ℕ → RetainedCoreHistory.{u}}
   exact riemannianEDist_le_add_of_separation (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1)
     (fun n => (hfin n).2) rfl σ y R (fun _ => rfl) hRpos (le_refl (0 : ℝ)) hpin Tn aSeed haT
     hsT has pT seedTrace (fun _ => 1) L hL hroom htime hsmall hclock hRr recordsK hcanK hacc
-    hrad hord hT₀ (sepWK_of_scaleK recordsK hscaleK hRpos hRQ)
+    hrad hord hT₀ (eventually_neck_scale_gt_of_scale_bound recordsK hscaleK hRpos hRQ)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

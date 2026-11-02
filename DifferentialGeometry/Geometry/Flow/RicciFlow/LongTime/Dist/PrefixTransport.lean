@@ -138,7 +138,7 @@ theorem hasSmallParabolicCurvature_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     rw [hx]
     exact hb
 
-theorem inFixedHI_eventPrefix (j : Fin K.eventCount) {T : ℝ}
+theorem inFixedHamiltonIveyRegion_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ) {a₀ : ℝ}
     (hpin : ∀ (τ' : Icc (0 : ℝ) K.toHistory.horizon) (x : (K.toHistory.stageAt τ').Carrier),
       InFixedHamiltonIveyRegion (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ')
@@ -151,7 +151,7 @@ theorem inFixedHI_eventPrefix (j : Fin K.eventCount) {T : ℝ}
   let τ' : Icc (0 : ℝ) K.toHistory.horizon := ⟨τ, τ.2.1, τ.2.2.trans hTH⟩
   have hidx : K.eIdx j hjT hTj ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) =
       K.toHistory.activeStage τ' := Fin.ext (K.eventPrefix_activeStage_val j hjT hTj τ τ' rfl)
-  have h := K.toHistory.inFixedHI_stage hpin τ'
+  have h := K.toHistory.inFixedHamiltonIveyRegion_stage hpin τ'
     (K.eIdx j hjT hTj ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ)) hidx.symm x
   rw [K.eventPrefix_stageMetric j hjT hTj]
   exact h

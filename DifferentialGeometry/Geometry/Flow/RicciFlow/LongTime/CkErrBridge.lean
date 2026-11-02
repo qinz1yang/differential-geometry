@@ -44,7 +44,7 @@ theorem pullbackRestrict_scale (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ)
   simp only [pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner,
     scaleMetric_inner]
 
-theorem ckErr_S45_eq_metricDerivNorm (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ)
+theorem metricPullbackError_eq_metricDerivNorm (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ)
     (hc : 0 < c) (f : H.Carrier → N) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) (j : ℕ) (x : U) :
@@ -55,7 +55,7 @@ theorem ckErr_S45_eq_metricDerivNorm (g : SmoothRiemannianMetric (𝓡 3) N) (c 
   rw [e1, ckErr_eq_scale H g c hc, ckErr_one_eq_raw]
   exact rawNorm_eq_metricDerivNorm (scaleMetric c hc g) H.metric f U hF hinj j x
 
-theorem ckErr_S45_eq_rescaled (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) {t : ℝ} (ht : 0 < t)
+theorem metricPullbackError_eq_rescaledMetricDerivNorm (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) {t : ℝ} (ht : 0 < t)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) {s : ℝ} (hs : t ≤ s)
     (j : ℕ) (x : U) :
@@ -64,7 +64,7 @@ theorem ckErr_S45_eq_rescaled (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) {t
         (rescaledMetric (fun r => pullbackRestrict H (g r) f U hF hinj) t ht s)
         (H.metric.restrictOpen U) (H.metric.restrictOpen U) x := by
   have hs0 : 0 < s := lt_of_lt_of_le ht hs
-  rw [ckErr_S45_eq_metricDerivNorm H (g s) s⁻¹ (inv_pos.2 hs0) f U hF hinj j x,
+  rw [metricPullbackError_eq_metricDerivNorm H (g s) s⁻¹ (inv_pos.2 hs0) f U hF hinj j x,
     pullbackRestrict_scale H (g s) s⁻¹ (inv_pos.2 hs0) f U hF hinj]
   have key : ∀ (c c' : ℝ) (hc : 0 < c) (hc' : 0 < c') (m : SmoothRiemannianMetric (𝓡 3) U),
       c = c' → scaleMetric c hc m = scaleMetric c' hc' m := by
@@ -101,8 +101,8 @@ theorem ckErr_window (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
   have h1 := rescaled_metricDerivNorm_window S hS (H.metric.restrictOpen U) ht htu hu hreg
     hgram N' K hη hdef s hs x hx
   rw [hres s hs, hres t ⟨le_rfl, htu⟩] at h1
-  rw [ckErr_S45_eq_rescaled H g ht f U hF hinj hs.1 N' x,
-    ckErr_S45_eq_rescaled H g ht f U hF hinj le_rfl N' x]
+  rw [metricPullbackError_eq_rescaledMetricDerivNorm H g ht f U hF hinj hs.1 N' x,
+    metricPullbackError_eq_rescaledMetricDerivNorm H g ht f U hF hinj le_rfl N' x]
   exact h1
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature in

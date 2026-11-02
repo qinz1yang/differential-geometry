@@ -18,7 +18,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem section33_fundamentalGroup_map_bijective_of_isTube
     {K : Geometry.SimplicialComplex ℝ E3} {N N' : Set E3} {C : E3 → Set E3}
     {D Dbd Ec Eint Ebd : Finset E3 → Set E3} {h : E3 → E3}
-    {XK : Geometry.SimplicialComplex ℝ E3} (h264 : Moise264Orientable)
+    {XK : Geometry.SimplicialComplex ℝ E3} (h264 : orientableLoopTheorem)
     (ht : IsTube K N C D Dbd h N')
     (h2 : IsPolyhedralTubeNeighborhood K h N' Ec Eint Ebd XK)
     (hXc : IsConnected (frontier XK.space))

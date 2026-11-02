@@ -20,8 +20,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} I3}
-  {L : PointedRiemannianManifold.{u, 0, 0} I3} {subseq : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
 theorem eventually_spatialNeck_inverse_transport_on_compact
@@ -54,8 +54,8 @@ theorem eventually_spatialNeck_inverse_transport_on_compact
     (neckSourceTolerance_pos ha).le le_rfl le_rfl hbase houter htarget
 
 private theorem spatialNeck_cast_map
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x y : M} (h : x = y)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x y : M} (h : x = y)
     (nk : SpatialNeck g eps x) : (h ▸ nk : SpatialNeck g eps y).map = nk.map := by
   cases h
   rfl
@@ -144,8 +144,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} I3}
-  {L : PointedRiemannianManifold.{u, 0, 0} I3} {subseq : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
 theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall

@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceSoulTypes
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR51Applications
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR52Applications
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.DiscCoreTypes
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedSurfaceSoul
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.CompactClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.ZeroModelRowLFR52Applications
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.TwistedSurfaceSoul
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 import DifferentialGeometry.Topology.Attachment.Defs
 import DifferentialGeometry.Topology.Handle.Manifold
@@ -43,7 +43,7 @@ local instance ballChartsRow : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3
 local instance ballSmoothRow : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-theorem classified_finite_zero_packet :
+theorem finite_zero_model_classification :
     (∀ {EB : Type uEB} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
       {HB : Type uHB} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
       {B : Type uB} [TopologicalSpace B] [ChartedSpace HB B] [IsManifold IB ∞ B]

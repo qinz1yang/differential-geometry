@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsProducer
+import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
 import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
 
 set_option autoImplicit false

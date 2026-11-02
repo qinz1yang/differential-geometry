@@ -31,7 +31,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem lapDiffA2_cont
+theorem lapDiffL2_continuousOn
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
@@ -44,7 +44,7 @@ theorem lapDiffA2_cont
             (g_fam (T : Real)) (g_fam (T : Real)) ≤
         (1 / 2 : Real)) :
     ContinuousOn
-      (fun s : Real => lapDiffA2 (I := I) (M := M) g_fam T s) S := by
+      (fun s : Real => lapDiffL2 (I := I) (M := M) g_fam T s) S := by
   let : SeminormedAddCommGroup
       (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
         TensorL2 0 0 (g_fam (T : Real))) :=
@@ -69,9 +69,9 @@ theorem lapDiffA2_cont
   obtain ⟨C, hC, hpair⟩ :=
     lapDiff_pair_norm (I := I) (M := M) q k
   change Tendsto
-    (fun s : Real => lapDiffA2 (I := I) (M := M) g_fam T s)
+    (fun s : Real => lapDiffL2 (I := I) (M := M) g_fam T s)
     (nhdsWithin s0 S)
-    (nhds (lapDiffA2 (I := I) (M := M) g_fam T s0))
+    (nhds (lapDiffL2 (I := I) (M := M) g_fam T s0))
   rw [Metric.tendsto_nhds]
   intro eta heta
   have hKsmall :
@@ -99,11 +99,11 @@ theorem lapDiffA2_cont
         (1 / 2 : Real) := by
     simpa only [rhoK] using hks.le
   rw [dist_eq_norm]
-  simpa only [lapDiffA2, q, k, K, rhoK] using
+  simpa only [lapDiffL2, q, k, K, rhoK] using
     lt_of_le_of_lt
       (hpair (g_fam ((T : Real) - s)) hqh hqk hkh) hu
 
-theorem lapDiffA20_short
+theorem lapDiff_short_time_continuous_bound
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
@@ -146,18 +146,18 @@ theorem lapDiffA20_short
       (by norm_num)
   have heps :
       ∀ᶠ s in nhds (0 : Real),
-        ‖lapDiffA2 (I := I) (M := M) g_fam T s‖ < epsilon :=
-    (lapDiffA2_zero (I := I) (M := M) g_fam hG T).eventually_lt_const
+        ‖lapDiffL2 (I := I) (M := M) g_fam T s‖ < epsilon :=
+    (lapDiffL2_norm_tendsto_zero (I := I) (M := M) g_fam hG T).eventually_lt_const
       hepsilon
   let U : Set Real := {s |
     (T : Real) - s ∈ D.regular ∧
       (Module.finrank Real E : Real) * rhoQ s ≤ (1 / 2 : Real) ∧
-      ‖lapDiffA2 (I := I) (M := M) g_fam T s‖ ≤ epsilon}
+      ‖lapDiffL2 (I := I) (M := M) g_fam T s‖ ≤ epsilon}
   have hU : U ∈ nhds (0 : Real) := by
     change ∀ᶠ s in nhds (0 : Real),
       (T : Real) - s ∈ D.regular ∧
         (Module.finrank Real E : Real) * rhoQ s ≤ (1 / 2 : Real) ∧
-        ‖lapDiffA2 (I := I) (M := M) g_fam T s‖ ≤ epsilon
+        ‖lapDiffL2 (I := I) (M := M) g_fam T s‖ ≤ epsilon
     filter_upwards [hreg, hqsmall, heps] with s hs hr he
     exact ⟨hs, hr.le, he.le⟩
   obtain ⟨delta, hdelta, hball⟩ := Metric.mem_nhds_iff.mp hU
@@ -178,14 +178,14 @@ theorem lapDiffA20_short
   have hgood (s : Real) (hs : s ∈ Set.Icc (0 : Real) tau) :
       (T : Real) - s ∈ D.regular ∧
         (Module.finrank Real E : Real) * rhoQ s ≤ (1 / 2 : Real) ∧
-        ‖lapDiffA2 (I := I) (M := M) g_fam T s‖ ≤ epsilon := by
+        ‖lapDiffL2 (I := I) (M := M) g_fam T s‖ ≤ epsilon := by
     change s ∈ U
     exact hIccU hs
   have hA2cont :
       ContinuousOn
-        (fun s : Real => lapDiffA2 (I := I) (M := M) g_fam T s)
+        (fun s : Real => lapDiffL2 (I := I) (M := M) g_fam T s)
         (Set.Icc 0 tau) := by
-    apply lapDiffA2_cont (I := I) (M := M) g_fam hG T
+    apply lapDiffL2_continuousOn (I := I) (M := M) g_fam hG T
     · intro s hs
       exact (hgood s hs).1
     · intro s hs
@@ -194,7 +194,7 @@ theorem lapDiffA20_short
       ContinuousOn
         (fun s : Real => lapDiff (I := I) (M := M) g_fam T s)
         (Set.Icc 0 tau) :=
-    lapDiffA20_cont_of (I := I) (M := M) g_fam T hA2cont
+    lapDiff_continuousOn_of_lapDiffL2 (I := I) (M := M) g_fam T hA2cont
   have hA20meas :
       AEStronglyMeasurable
         (fun s : Real => lapDiff (I := I) (M := M) g_fam T s)
@@ -205,7 +205,7 @@ theorem lapDiffA20_short
       ∀ s ∈ Set.Icc (0 : Real) tau,
         ‖lapDiff (I := I) (M := M) g_fam T s‖ ≤ epsilon := by
     intro s hs
-    rw [lapDiffA20_norm]
+    rw [lapDiff_norm_eq_lapDiffL2]
     exact (hgood s hs).2.2
   have hboundAE :
       ∀ᵐ s ∂timeMeasure tau,

@@ -34,7 +34,7 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} I3,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
       ∀ conv : MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
@@ -52,11 +52,11 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
       let H := fun n => scaleMetric (q n) (lt_of_lt_of_le zero_lt_one (hq n))
         (L.metric.restrictOpen W)
       Tendsto (fun n => q n / metricScalarAt L.metric (x (j n) : L.M)) atTop (𝓝 1) ∧
-      ∃ P : PointedRiemannianManifold.{0, 0, 0} I3,
+      ∃ P : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel,
       ∃ hpath : PathConnectedSpace P.M,
       ∃ tau : ℝ, ∃ htau : 0 < tau,
-      ∃ S : SolutionOn (I := I3) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)),
-      ∃ C : ℕ → PartialDiffeomorph I3 I3 P.M W ∞,
+      ∃ S : SolutionOn (I := ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)),
+      ∃ C : ℕ → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P.M W ∞,
         IsSolutionOn S ∧ S.base.metric 0 = P.metric ∧
         (∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ) ∧
         metricScalarAt P.metric P.basepoint = 1 ∧
@@ -102,8 +102,8 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
   rw [hYZ] at hflowY
   let H := fun n => scaleMetric (q (ell n)) (zero_lt_one.trans_le (hq1 (ell n)))
     (L.metric.restrictOpen W)
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) W ⟨x 0⟩
-  let B : ∀ n, PartialDiffeomorph I3 I3 W (Z.term n).M ∞ :=
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) W ⟨x 0⟩
+  let B : ∀ n, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel W (Z.term n).M ∞ :=
     fun n => inc.trans (maps.partialDiffeomorph (k (ell n)))
   have hZmetric (n) : (Z.term n).S.base.metric 0 =
       scaleMetric (q (ell n)) (zero_lt_one.trans_le (hq1 (ell n)))
@@ -119,11 +119,11 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
     rw [hZmetric]
     exact (hcmp (ell n)).2.2.2.1
   have hBconv : ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
-      ∀ y ∈ riemannianClosedBallOf (H n) (x (ell n)) R, ∀ v : TangentSpace I3 y,
+      ∀ y ∈ riemannianClosedBallOf (H n) (x (ell n)) R, ∀ v : TangentSpace ThreeSpaceModel y,
         (1 - eta) * (H n).inner y v v ≤ ((Z.term n).S.base.metric 0).inner (B n y)
-          (mfderiv I3 I3 (B n) y v) (mfderiv I3 I3 (B n) y v) ∧
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (B n) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (B n) y v) ∧
         ((Z.term n).S.base.metric 0).inner (B n y)
-          (mfderiv I3 I3 (B n) y v) (mfderiv I3 I3 (B n) y v) ≤
+          (mfderiv ThreeSpaceModel ThreeSpaceModel (B n) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (B n) y v) ≤
             (1 + eta) * (H n).inner y v v := by
     intro eta heta
     have hlim : Tendsto (fun n : ℕ => 1 / ((ell n : ℝ) + 2)) atTop (𝓝 0) :=
@@ -143,7 +143,7 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
   exact ⟨hratio'.comp (hell.comp hj).tendsto_atTop, P, hpath, tau, htau, S, C, hS, hterminal,
     hsec, hscalar, hbase, r, hr, hK, hcapture, hdist⟩
 
-private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} I3) :
+private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
@@ -167,7 +167,7 @@ theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kapp
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} I3,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
       ∀ conv : MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
@@ -191,11 +191,11 @@ theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kapp
       let H := fun n => scaleMetric (q n) (lt_of_lt_of_le zero_lt_one (hq n))
         (L.metric.restrictOpen W)
       Tendsto (fun n => q n / metricScalarAt L.metric (x (j n) : L.M)) atTop (𝓝 1) ∧
-      ∃ P : PointedRiemannianManifold.{0, 0, 0} I3,
+      ∃ P : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel,
       ∃ hpath : PathConnectedSpace P.M,
       ∃ tau : ℝ, ∃ htau : 0 < tau,
-      ∃ S : SolutionOn (I := I3) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)),
-      ∃ C : ℕ → PartialDiffeomorph I3 I3 P.M W ∞,
+      ∃ S : SolutionOn (I := ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)),
+      ∃ C : ℕ → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P.M W ∞,
         IsSolutionOn S ∧ S.base.metric 0 = P.metric ∧
         (∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ) ∧
         metricScalarAt P.metric P.basepoint = 1 ∧

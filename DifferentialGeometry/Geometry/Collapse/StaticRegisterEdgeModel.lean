@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterLfr29
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeStrip
 
 set_option autoImplicit false
 
@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem kernel_forms {Δ τ b' s' s Λ b : ℝ} (hnum : Lfr29NumericC Δ τ b' s' s Λ b) :
+theorem kernel_forms {Δ τ b' s' s Λ b : ℝ} (hnum : edgeStripNumericBounds Δ τ b' s' s Λ b) :
     0 < b' ∧ 0 < s' ∧ b' < 1 / 10000 ∧ s' < 1 / 10000 ∧ Λ < 1 / (1000000 * Δ) ∧
       Λ < s' / (100000000 * Δ ^ 2) ∧ b' < 1 / (1000000 * Δ) ∧ s < b' / 100000 ∧
       s < s' / 100000 ∧ b < s / 100000 ∧ b < b' / 100000 ∧ 0 < s ∧ 0 < b ∧ 0 < Λ := by
@@ -49,7 +49,7 @@ section Out
 
 variable {X : Type} [mX : MetricSpace X] {Y : Type} [mY : MetricSpace Y]
 
-def Lfr31OutC {p : X} {q : Y} {C β σ : ℝ} (hC : 0 ≤ C)
+def KleinerLottProductApprox {p : X} {q : Y} {C β σ : ℝ} (hC : 0 ≤ C)
     (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
     (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ) (a : X) (c : ℝ) (hc : 0 < c)
     (Δ β' σ' : ℝ) : Prop :=
@@ -68,13 +68,13 @@ def Lfr31OutC {p : X} {q : Y} {C β σ : ℝ} (hC : 0 ≤ C)
             (@KleinerLottApprox.toFun Y (Icc (0 : ℝ) L) (mY.rescale c hc) _ _ _ σ' Ga z).val =
               c * (G.toFun z).val
 
-theorem lfr31Out_of_numeric {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X → ℝ}
-    (hnum : Lfr29NumericC Δ τ b' s' s Λ b) (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
+theorem kleinerLottProductApprox_of_numeric {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X → ℝ}
+    (hnum : edgeStripNumericBounds Δ τ b' s' s Λ b) (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
     (hρp : ρ p = 1) (hρa : 0 < ρ a) (hΔ : 1 ≤ Δ) (hC : 0 ≤ C)
     (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) b)
     (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) s)
     (hlength : 200 * Δ ≤ C) (ha : dist a p ≤ 101 * Δ) (hqa : dist (F.toFun a).snd q < 2 * b) :
-    Lfr31OutC hC F G a (ρ a)⁻¹ (inv_pos.mpr hρa) Δ b' s' := by
+    KleinerLottProductApprox hC F G a (ρ a)⁻¹ (inv_pos.mpr hρa) Δ b' s' := by
   obtain ⟨hb', hs', hsb', hss', hscale, hend, hbΔ, hσβ, hσσ, hβσ, hββ, -, -, hΛ⟩ :=
     kernel_forms hnum
   have hΛc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ.le
@@ -92,8 +92,8 @@ theorem lfr31Out_of_numeric {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ :
   exact ⟨F.recenterRescaleRealProduct a (inv_pos.mpr hρa) hFerror (by linarith) hFdomain,
     fun x => rfl, L, hL, hstrict, hLeq, Ga, hGa0, hGav⟩
 
-theorem lfr31Out_physical {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X → ℝ}
-    (hnum : Lfr29NumericC Δ τ b' s' s Λ b) (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
+theorem kleinerLottProductApprox_rescale {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X → ℝ}
+    (hnum : edgeStripNumericBounds Δ τ b' s' s Λ b) (hρ : LipschitzWith (Real.toNNReal Λ) ρ)
     (hρpos : ∀ x, 0 < ρ x) (hΔ : 1 ≤ Δ) (hC : 0 ≤ C)
     (F : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
       p (WithLp.toLp 2 ((0 : ℝ), q)) b)
@@ -101,7 +101,7 @@ theorem lfr31Out_physical {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X
     (hlength : 200 * Δ ≤ C) (ha : dist a p ≤ 101 * Δ * ρ p)
     (hqa : dist (@KleinerLottApprox.toFun X (WithLp 2 (ℝ × Y))
       (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p _ b F a).snd q < 2 * b) :
-    @Lfr31OutC X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Y mY p q C b s hC F G a
+    @KleinerLottProductApprox X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Y mY p q C b s hC F G a
         (ρ a / ρ p)⁻¹ (inv_pos.mpr (div_pos (hρpos a) (hρpos p))) Δ b' s' ∧
       (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).rescale (ρ a / ρ p)⁻¹
           (inv_pos.mpr (div_pos (hρpos a) (hρpos p))) =
@@ -110,7 +110,7 @@ theorem lfr31Out_physical {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X
   have hra : @dist X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toDist a p ≤ 101 * Δ := by
     rw [MetricSpace.rescale_dist, ← div_eq_inv_mul, div_le_iff₀ (hρpos p)]
     exact ha
-  exact ⟨@lfr31Out_of_numeric X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Y mY p a q Δ τ C
+  exact ⟨@kleinerLottProductApprox_of_numeric X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Y mY p a q Δ τ C
     b s b' s' Λ (fun x => ρ x / ρ p) hnum hr (div_self (hρpos p).ne')
     (div_pos (hρpos a) (hρpos p)) hΔ hC F G hlength hra hqa,
     mX.rescale_inv_ratio (hρpos p) (hρpos a)⟩
@@ -118,7 +118,7 @@ theorem lfr31Out_physical {p a : X} {q : Y} {Δ τ C b s b' s' Λ : ℝ} {ρ : X
 end Out
 
 theorem ClosedFamilyInstanceAtRegister.exists_edge_model_of_mem_edge_centres {K : ℕ} {D : ClosedEarlyData}
-    {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withLfr29)
+    {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withEdgeStripBounds)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (j : M.X) (hj : j ∈ F.family.edge.centres) :
@@ -136,7 +136,7 @@ theorem ClosedFamilyInstanceAtRegister.exists_edge_model_of_mem_edge_centres {K 
         dist (@KleinerLottApprox.toFun M.X (WithLp 2 (ℝ × Y))
           (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) _ j _ R.later.split.b Fj a).snd q <
             2 * R.later.split.b →
-        @Lfr31OutC M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q C
+        @KleinerLottProductApprox M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q C
           R.later.split.b R.later.err.s hC Fj Gj a (F.ρ a / F.ρ j)⁻¹
           (inv_pos.mpr (div_pos (F.ρ_pos a) (F.ρ_pos j))) R.later.excl.Δ R.later.err.wk.b'
           R.later.err.wk.s' := by
@@ -148,11 +148,11 @@ theorem ClosedFamilyInstanceAtRegister.exists_edge_model_of_mem_edge_centres {K 
     norm_num at *
     linarith
   exact ⟨Y, mY, q, C, hC, hCl, hF, hG, fun Fj Gj a ha hqa =>
-    (@lfr31Out_physical M.X M.mX Y mY j a q _ _ _ _ _ _ _ _ F.ρ (R.numeric_of_below h)
+    (@kleinerLottProductApprox_rescale M.X M.mX Y mY j a q _ _ _ _ _ _ _ _ F.ρ (R.numeric_of_below h)
       F.family.lipschitz_scale F.ρ_pos hΔ hC Fj Gj hCl.le ha hqa).1⟩
 
 theorem ClosedFamilyInstanceDensity.exists_edge_model_of_mem_edge_centres {K : ℕ} {D : ClosedEarlyData}
-    {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withLfr29)
+    {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withEdgeStripBounds)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceDensity K R M δ εr Λz) (j : M.X) (hj : j ∈ F.family.edge.centres) :
@@ -170,7 +170,7 @@ theorem ClosedFamilyInstanceDensity.exists_edge_model_of_mem_edge_centres {K : �
         dist (@KleinerLottApprox.toFun M.X (WithLp 2 (ℝ × Y))
           (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) _ j _ R.later.split.b Fj a).snd q <
             2 * R.later.split.b →
-        @Lfr31OutC M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q C
+        @KleinerLottProductApprox M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q C
           R.later.split.b R.later.err.s hC Fj Gj a (F.ρ a / F.ρ j)⁻¹
           (inv_pos.mpr (div_pos (F.ρ_pos a) (F.ρ_pos j))) R.later.excl.Δ R.later.err.wk.b'
           R.later.err.wk.s' :=

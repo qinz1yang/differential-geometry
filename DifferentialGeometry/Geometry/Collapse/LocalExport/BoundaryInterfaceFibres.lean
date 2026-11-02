@@ -205,7 +205,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-structure WholeFiberSpec (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+structure WholeFiberSpec (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
     (Bs : Bases C) : Prop where
   circle_chart : ∀ y ∈ Bs.base 0, SmoothProductChartAt W.model (𝓡 1) (F := Circle) 2
     (C.stageMap 0) (Bs.source 0) (Bs.base 0) y
@@ -220,7 +220,7 @@ structure WholeFiberSpec (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ
 
 namespace WholeFiberSpec
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
   (WF : Collapse.WholeFiberSpec C Bs)
 include WF
 
@@ -241,23 +241,23 @@ theorem edge_fibre : ∀ y ∈ Bs.base 1, ∃ ed : Bs.fibre 1 y ≃ₜ ClosedCel
       Bs.fibre 1 y ∩ {p | C.heightRatio p = 4 * Δ} :=
   fun y hy => (WF.edge_chart y hy).fibre_disk_rim
 
-theorem toBoundaryWholeFiberSpec (Bs₁ : BoundaryGaf02Bases C) (hs : Bs₁.source = Bs.source)
+theorem toBoundaryWholeFiberSpec (Bs₁ : BoundaryStageBases C) (hs : Bs₁.source = Bs.source)
     (hb : Bs₁.base = Bs.base)
     (htor : ∀ y ∈ Bs.base 2, Nonempty (Bs.fibre 2 y ≃ₜ Circle × Circle)) :
     BoundaryWholeFiberSpec C Bs₁ where
   circle_fibre := fun y hy => by
     have hf : Bs₁.fibre 0 y = Bs.fibre 0 y := by
-      simp only [BoundaryGaf02Bases.fibre, Bases.fibre, hs]
+      simp only [BoundaryStageBases.fibre, Bases.fibre, hs]
     rw [hf]
     exact WF.circle_fibre y (hb ▸ hy)
   slim_fibre := fun y hy => by
     have hf : Bs₁.fibre 2 y = Bs.fibre 2 y := by
-      simp only [BoundaryGaf02Bases.fibre, Bases.fibre, hs]
+      simp only [BoundaryStageBases.fibre, Bases.fibre, hs]
     rw [hf]
     exact htor y (hb ▸ hy)
   edge_fibre := fun y hy => by
     have hf : Bs₁.fibre 1 y = Bs.fibre 1 y := by
-      simp only [BoundaryGaf02Bases.fibre, Bases.fibre, hs]
+      simp only [BoundaryStageBases.fibre, Bases.fibre, hs]
     rw [hf]
     exact WF.edge_fibre y (hb ▸ hy)
   source_buffered := fun st => by
@@ -266,10 +266,10 @@ theorem toBoundaryWholeFiberSpec (Bs₁ : BoundaryGaf02Bases C) (hs : Bs₁.sour
 
 end WholeFiberSpec
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S S.emptySlots}
-  (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
 
 theorem emptyWholeFiberSpec (hc : ∀ st, S.stageCentres st = ∅)
     (hF : Continuous S.boundaryOriginalMap) :
@@ -279,6 +279,6 @@ theorem emptyWholeFiberSpec (hc : ∀ st, S.stageCentres st = ∅)
   edge_chart := fun y hy => (notMem_empty y hy).elim
   source_buffered := fun _ => empty_subset _
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 end DifferentialGeometry.Geometry.Collapse

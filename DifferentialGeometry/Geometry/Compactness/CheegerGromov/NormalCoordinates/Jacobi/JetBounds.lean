@@ -439,7 +439,7 @@ theorem intrinsic_mixed_jacobi_force_le
         covDerivAlong (I := I) P.metric
           (intrinsicGeodesic (I := I) P.metric hEnorm p u)
           (intrinsicJacobi (I := I) P.metric hEnorm p u a) t from
-      intrinsicLaunchDA_zero (I := I) P.metric hEnorm p u a b t]
+      intrinsic_varFst_covariant_derivative_zero (I := I) P.metric hEnorm p u a b t]
     dsimp only [L]
     rw [hf0]
     simpa only [K] using hbound
@@ -456,7 +456,7 @@ theorem intrinsic_mixed_jacobi_force_le
         covDerivAlong (I := I) P.metric
           (intrinsicGeodesic (I := I) P.metric hEnorm p u)
           (intrinsicJacobi (I := I) P.metric hEnorm p u b) t from
-      intrinsicLaunchDJ_zero (I := I) P.metric hEnorm p u a b t]
+      intrinsic_varSnd_covariant_derivative_zero (I := I) P.metric hEnorm p u a b t]
     dsimp only [L]
     rw [hf0]
     simpa only [K] using hbound

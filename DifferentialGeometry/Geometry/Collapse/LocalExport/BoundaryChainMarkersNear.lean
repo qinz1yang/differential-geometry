@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkers
-import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputLocalityBLOC
+import DifferentialGeometry.Geometry.Metric.CloudManifoldLocality
 
 set_option autoImplicit false
 
@@ -38,7 +38,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {Γ Sg eg : Fin 3 → ℝ}
 
 theorem radius_mcb (DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg) (st : Fin 3) :
-    ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+    ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
     (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
     ∀ L' : ℝ, 0 ≤ L' → L' * Sg st ≤ 1 / 5 →
     ∀ x ∈ Φ.stageCloudEnlarged st, ∀ y ∈ Φ.stageCloudEnlarged st,
@@ -55,7 +55,7 @@ theorem small_pp (DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg) (st : Fin 3) :
       Φ.stageProj st (S.boundaryOriginalMap q.val) = x →
       ∀ m : S.MarkerIdx, S.rho (S.markerCentre m) < S.rho q / 5 →
         DP.stagePlane st x ≤ LinearMap.ker ((S.markerCLM m :
-          BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) := by
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)) := by
   fin_cases st
   · exact DP.circle_spec.small_pp
   · exact DP.edge_spec.small_pp
@@ -90,7 +90,7 @@ theorem contributor_rho_ge (DP : BoundaryAugmentedPlaneModel S (actualSlots S) �
   · have h := DP.preimage_comparable st x hxE q qi rfl (hix ▸ rfl)
     linarith
   · have hsel := stageSel_spec DP.toBoundaryAugmentedData st
-    let sel' : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤ :=
+    let sel' : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤ :=
       fun y => if y = x then q else if y = i then qi else DP.stageSel st y
     have hsx : sel' x = q := ite_eq_left rfl
     have hsi : sel' i = qi := by
@@ -186,7 +186,7 @@ theorem stage_marker_near (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ
           ball x (8 * Ξ⁻¹ * DP.stageRadius st (Sg st) x)).Nonempty →
         S.markerCLM m i = 0 ∧
           DP.stagePlane st i ≤ LinearMap.ker ((S.markerCLM m :
-            BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →ₗ[ℝ] ℝ)) := by
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)) := by
       intro i hi hwin
       obtain ⟨qi, hqi, rfl⟩ := hi
       have hρqi := S.rho_pos qi.val
@@ -235,7 +235,7 @@ theorem stage_marker_sel (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ 
   exact stageSel_spec DP.toBoundaryAugmentedData st x hxE
 
 theorem stage_marker_loc (st : Fin 3)
-    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (y : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hloc : ∀ p : W.Carrier, y p ∈ tsupport ((actualSlots S).cutoff st) →
       ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ (actualSlots S).stageCore st) :
     ∀ q : W.Carrier, (actualSlots S).cutoff st (y q) ≠ 0 →
@@ -268,7 +268,7 @@ theorem markers_stage_one (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ
           ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p)),
         |S.markerCLM m z| ≤ S.rho (S.markerCentre m) / 32 := by
   have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
-  let H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)
+  let H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)
   have hadj (Φ : BoundaryInteriorSlots S) (st : Fin 3) (f : H → H) (y : H) :
       Φ.adjust st f y = adjustmentMap (Φ.stageQ st)
         (fun z => (Φ.stageQ st).starProjection (f z)) (Φ.cutoff st) y := rfl
@@ -325,7 +325,7 @@ theorem markers_stage_two (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ
           ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p))),
         |S.markerCLM m z| ≤ S.rho (S.markerCentre m) / 32 := by
   have hΔ : 0 < Δ := by linarith only [hΔ1]
-  let H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)
+  let H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)
   have hadj (Φ : BoundaryInteriorSlots S) (st : Fin 3) (f : H → H) (y : H) :
       Φ.adjust st f y = adjustmentMap (Φ.stageQ st)
         (fun z => (Φ.stageQ st).starProjection (f z)) (Φ.cutoff st) y := rfl
@@ -339,7 +339,7 @@ theorem markers_stage_two (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ
           ((actualSlots S).cutoff 1)) (hadj₀ y))
   have hl₁ := stage_marker_loc 1 (fun p => (actualSlots S).adjust 0 σ₀.map
     (S.boundaryOriginalMap p)) hloc₁
-  have key := stage_markers_two (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+  have key := stage_markers_two (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (fun m => S.markerCLM m) (fun _ => norm_blockMarkerCLM_le _)
     (fun m => S.rho (S.markerCentre m)) (fun m => S.rho_pos _) S.rho
     S.markerCutoffW (S.markerCutoffW_nonneg hΔ) S.boundaryOriginalMap
@@ -375,7 +375,7 @@ theorem adjust_three_eq {Kj : ℕ} {Ξ₀ cw₀ Ξ₁ cw₁ Ξ₂ cw₂ : ℝ}
     (σ₀ : BoundaryStageSlot D 0 Kj Ξ₀ (Sg 0) cw₀)
     (σ₁ : BoundaryStageSlot D 1 Kj Ξ₁ (Sg 1) cw₁)
     (σ₂ : BoundaryStageSlot D 2 Kj Ξ₂ (Sg 2) cw₂)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     (actualSlots S).adjust 2 σ₂.map ((actualSlots S).adjust 1 σ₁.map
         ((actualSlots S).adjust 0 σ₀.map y)) =
       adjustmentMap ((actualSlots S).stageQ 2)
@@ -436,7 +436,7 @@ theorem markers_stage_three (DP : BoundaryAugmentedPlaneModel S (actualSlots S) 
             ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p)))),
         |S.markerCLM m z| ≤ S.rho (S.markerCentre m) / 32 := by
   have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
-  let H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)
+  let H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)
   have hall : ∀ st : Fin 3, ((actualSlots S).stageQ st).HasOrthogonalProjection :=
     fun st => inferInstance
   haveI hQ₀ : ((actualSlots S).stageQ 0).HasOrthogonalProjection := hall 0
@@ -463,7 +463,7 @@ theorem markers_stage_three (DP : BoundaryAugmentedPlaneModel S (actualSlots S) 
   have hl₂ := stage_marker_loc 2 (fun p => (actualSlots S).adjust 1 σ₁.map
     ((actualSlots S).adjust 0 σ₀.map (S.boundaryOriginalMap p))) hloc₂
   have key := stage_markers_three
-    (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (fun m => S.markerCLM m) (fun _ => norm_blockMarkerCLM_le _)
     (fun m => S.rho (S.markerCentre m)) (fun m => S.rho_pos _) S.rho
     S.markerCutoffW (S.markerCutoffW_nonneg hΔ) S.boundaryOriginalMap

@@ -62,7 +62,7 @@ theorem exists_rechoose_β₂_of_lt_bound (la₀ : ClosedStaticChoices D T st) {
   obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt
     (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
   let bd : ClosedBorder := ⟨τ, μ⟩
-  have hW := T.lfr29W_pos st ci ex co bd
+  have hW := T.coarseBorderBound_pos st ci ex co bd
   obtain ⟨b', hb', hb'l⟩ := exists_pos_lt
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   obtain ⟨s', hs', hs'l⟩ := exists_pos_lt
@@ -109,7 +109,7 @@ theorem exists_rechoose_β₂_of_lt_bound (la₀ : ClosedStaticChoices D T st) {
   obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_pos_lt
     (lt_min (T.β₁Up_pos st ci ex er sc b) (lt_min hβ₂ hζ))
   let T₀ := max (1600 * closedLongLength ex) (T.T₀Low st ci ex er sc b β₁)
-  let sp : ClosedSplittings := ⟨b, β₁, T₀, T.lpa02V st ci ex er sc b β₁ T₀⟩
+  let sp : ClosedSplittings := ⟨b, β₁, T₀, T.volumeScale st ci ex er sc b β₁ T₀⟩
   let Lm := max (400 * sp.V) (T.LmaxLow st ci ex er sc sp) + 1
   obtain ⟨α₀, hα₀⟩ := (tendsto_atTop.mp T.H_tendsto (400 * sp.V + 1)).exists_forall_of_atTop
   refine ⟨{

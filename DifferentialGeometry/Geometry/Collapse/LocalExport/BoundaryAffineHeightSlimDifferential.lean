@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeDifferential
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
 
 set_option autoImplicit false
 
@@ -59,7 +59,7 @@ theorem SlimCentreOn.split_test {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
             (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
               sp x).fst) / dist x x'| < σs) := by
   have hρj := hρ j
-  let C := c.packet
+  let C := c.zeroLevelChart
   let _ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -97,7 +97,7 @@ theorem slim_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-      (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+      (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
         vs U₁ U₂ Ue₁ Ue₂),
       3 * ν ≤ β 2 → β 2 < 1 → σ⁻¹ ≤ Lmax → 3 * β 1 ≤ σ → β 1 * (2 * (1950002 * Δ + 1)) ≤ 1 →
       vs ≤ θ / 4 → 0 < σs → σs ≤ θ ^ 2 / 10000000 → β 1 ≤ θ ^ 2 / 10000000 →
@@ -311,7 +311,7 @@ theorem slim_differential {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
       letI := inducedMetricSpace ĝ
       ∀ (_ : CompleteSpace (W.pieceInterior ⊤)) (U₁ U₂ Ue₁ Ue₂ : Set (W.pieceInterior ⊤)),
       (∀ x ∈ U₁, ENNReal.ofReal 5 < distanceToBoundary W g x) →
-      ∀ (F : LocalPacketsOnB (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      ∀ (F : LocalChartFamilyWithEdgeFamilyOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
         (j : W.pieceInterior ⊤) (hj : j ∈ F.slim.centres) (bb : Fin P.cusp.count),
         (∃ x ∈ tsupport (P.block bb),
@@ -377,8 +377,8 @@ theorem slim_differential {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
   obtain ⟨t₀, f, hf⟩ := hKL
   have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j := hU₁ j (F.slim.centres_subset hj).1
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
-  obtain ⟨-, hdistC⟩ := consumer_domain_completion W g ĝ heq ρ hρ hη0 hbcp hn j hj5
-  obtain ⟨himgC, -⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := η⁻¹ / 4)
+  obtain ⟨-, hdistC⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ hη0 hbcp hn j hj5
+  obtain ⟨himgC, -⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ (C := η⁻¹ / 4)
     (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
@@ -450,7 +450,7 @@ theorem slim_differential {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
     have h1 : 4 * (1000000 * Δ) * ρ j ≤ 4 * (ρ j * (1000000 * Δ + 2)) := by
       nlinarith only [hρj, hΔ]
     linarith only [h1, hρθ, hθ2]
-  obtain ⟨-, hdistC'⟩ := consumer_domain_completion W g ĝ heq ρ hρ (C := 1000000 * Δ)
+  obtain ⟨-, hdistC'⟩ := subtype_image_ball_eq_riemannianBall_and_edist_eq W g ĝ heq ρ hρ (C := 1000000 * Δ)
     (by linarith only [hΔ]) hbcp hnC j hj5
   have hpos : ∀ x : W.pieceInterior ⊤, dist x j < 950000 * Δ * ρ j → ∃ p ∈ cuspDomain,
       (P.cusp.collar bb).toFun p = x.val ∧ 19 < p.2.val 0 ∧ p.2.val 0 < 91 := by
@@ -473,7 +473,7 @@ theorem slim_differential {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
     (fun x hx u => by
       obtain ⟨p, hp, hpx, hz19, hz91⟩ := hpos x hx
       have hD : ENNReal.ofReal 4 ≤ distanceToBoundary W g x :=
-        le_of_lt (lt_distanceToBoundary_of_consumer W g ĝ heq ρ hρ (C := 1000000 * Δ)
+        le_of_lt (distanceToBoundary_gt_of_metric_eq_on_ge_four W g ĝ heq ρ hρ (C := 1000000 * Δ)
           (by linarith only [hΔ]) hbcp hnC j hj5 hρΔ x (by nlinarith only [hx, hΔ, hρj]))
       exact abs_mvfderiv_affineHeight_completion_le W g ĝ P hK hε1000 heq bb hp
         (by linarith only [hz19]) (by linarith only [hz91]) x hpx.symm hD (P.height bb j) hρj u)
@@ -521,7 +521,7 @@ theorem boundary_height_differential_eq_slim_coord {θ ν Δ : ℝ} (hθ : 0 < �
       letI := inducedMetricSpace ĝ
       ∀ (_ : CompleteSpace (W.pieceInterior ⊤)) (U₁ U₂ Ue₁ Ue₂ : Set (W.pieceInterior ⊤)),
       (∀ x ∈ U₁, ENNReal.ofReal 5 < distanceToBoundary W g x) →
-      ∀ (F : LocalPacketsOnBFR (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
+      ∀ (F : LocalChartFamilyWithRankBoundOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
           (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁
           Ue₂)
         (j : W.pieceInterior ⊤) (hj : j ∈ F.slim.centres) (bb : Fin P.cusp.count),
@@ -544,6 +544,6 @@ theorem boundary_height_differential_eq_slim_coord {θ ν Δ : ℝ} (hθ : 0 < �
     hwθ hLb hB5 hnC hcN U₁ U₂ Ue₁ Ue₂ hU₁ F j hj bb hmeet
   let instM_BCG8 : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   exact h W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛC hβΔ hν2 hβ2 hσL h3β hβH
-    hvs hσs0 hσsθ hβθ hεθ hwθ hLb hB5 hnC hcN U₁ U₂ Ue₁ Ue₂ hU₁ F.toLocalPacketsOnB j hj bb hmeet
+    hvs hσs0 hσsθ hβθ hεθ hwθ hLb hB5 hnC hcN U₁ U₂ Ue₁ Ue₂ hU₁ F.toLocalChartFamilyWithEdgeFamilyOn j hj bb hmeet
 
 end DifferentialGeometry.Geometry.Collapse

@@ -179,7 +179,7 @@ theorem simplyConnectedSpace_childCarrier_of_collaredStarCover (c : ConnectedCom
     d.disjoint_V (d.simplyConnectedSpace_U hcore) (fun b => d.simplyConnectedSpace_V b)
     (fun b => d.simplyConnectedSpace_inter b)
 
-def childCollaredStarCoverProducer : Prop :=
+def childCollaredStarCoverExists : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
     SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
       Nonempty (E.ChildCarrierCollaredStarCover c)
@@ -222,19 +222,19 @@ theorem childCoreSimplyConnectedOfParent_of_childCoreSimplyConnected
     (h : E.ChildCoreSimplyConnected) : E.childCoreSimplyConnectedOfParent :=
   fun c _ => h c
 
-theorem child_simplyConnected_of_producers (hcover : E.childCollaredStarCoverProducer)
+theorem child_simplyConnected_of_collaredStarCoverExists_and_childCoreSimplyConnectedOfParent (hcover : E.childCollaredStarCoverExists)
     (hcore : E.childCoreSimplyConnectedOfParent) (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).Carrier] :
     SimplyConnectedSpace (Q.component c).Carrier :=
   E.simplyConnectedSpace_childCarrier_of_collaredStarCover c (hcore c inferInstance)
     (hcover c inferInstance).some
 
-theorem child_simplyConnected_of_puncturedCoreProducer
-    (hcover : E.childCollaredStarCoverProducer)
+theorem child_simplyConnected_of_collaredStarCoverExists_and_componentwisePuncturedCoreOfParent
+    (hcover : E.childCollaredStarCoverExists)
     (hpc : E.ComponentwisePuncturedCoreOfParent) (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).Carrier] :
     SimplyConnectedSpace (Q.component c).Carrier :=
-  E.child_simplyConnected_of_producers hcover
+  E.child_simplyConnected_of_collaredStarCoverExists_and_childCoreSimplyConnectedOfParent hcover
     ((E.componentwisePuncturedCoreOfParent_iff_childCoreSimplyConnectedOfParent).mp hpc) c
 
 theorem childCoreSimplyConnectedOfParent_of_childCarrierSimplyConnected

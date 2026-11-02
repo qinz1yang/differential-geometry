@@ -31,7 +31,7 @@ theorem reducedSourceGaussianTail_small (n : ℕ) [NeZero n]
   obtain ⟨R, hR, htail⟩ := gaussianPosDef_uniform_tail (n := Fin n) eta heta
   have hstd : reducedSourceGaussianTail n R ≤ eta := by
     have hh := htail (1 : Matrix (Fin n) (Fin n) ℝ) Matrix.PosDef.one
-    rw [gaussSPDTail_eq _ Matrix.PosDef.one R] at hh
+    rw [gaussianTail_posDef_eq_standard_gaussian _ Matrix.PosDef.one R] at hh
     simpa only [reducedSourceGaussianTail, Fintype.card_fin] using hh
   let d : ℝ := 1 / (10 * (R + 1))
   have hRone : 0 < R + 1 := by linarith
@@ -76,7 +76,7 @@ theorem lSourceGaussian_tail_eq_reducedSourceGaussianTail
         reducedSourceGaussianTail (Module.finrank ℝ E) R := by
   rw [lSourceGaussian_tail_eq_spd S T x R]
   simpa only [reducedSourceGaussianTail, Fintype.card_fin] using
-    gaussSPDTail_eq (lSourceGram S T x) (lSourceGram_posDef S T x) R
+    gaussianTail_posDef_eq_standard_gaussian (lSourceGram S T x) (lSourceGram_posDef S T x) R
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem original_min_and_nonconj

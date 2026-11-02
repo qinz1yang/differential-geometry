@@ -35,7 +35,7 @@ private theorem rampUp_add {L : Real} (hL : 0 < L) (z w : E) :
 
 private def rampUpLM (L : Real) (hL : 0 < L) :
     E →ₗ[Real] timeH1 E L :=
-  timeH1.rampUpLM L hL
+  timeH1.rampUpLinearMap L hL
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem rampUp_tendsto {L : Real} (hL : 0 < L)
@@ -49,7 +49,7 @@ omit [CompactSpace M] in
 private theorem chart_tail_lim
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T c b : Real) (hcb : c < b) (p : M) (gamma : Real → M)
     (u0 : timeH1 E (b - c))
     (hsrc0 : MapsTo gamma (Icc c b) (chartAt H p).source)

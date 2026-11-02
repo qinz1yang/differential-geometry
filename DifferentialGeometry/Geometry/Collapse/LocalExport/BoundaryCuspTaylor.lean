@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
@@ -98,7 +98,7 @@ theorem cusp_taylor_req
               ((P.height i (c (x₀ + ℓ)) - a) / ρ ((P.cusp.collar i).toFun pa) -
                 (P.height i (c x₀) - a) / ρ ((P.cusp.collar i).toFun pa)) / ℓ| ≤
               ρ ((P.cusp.collar i).toFun pa) * ℓ := by
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := boundary_collapse_packet_req hσs hσs1 K hK A hA
+  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := eventually_exists_boundaryCollar_with_cuspTolerance hσs hσs1 K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩

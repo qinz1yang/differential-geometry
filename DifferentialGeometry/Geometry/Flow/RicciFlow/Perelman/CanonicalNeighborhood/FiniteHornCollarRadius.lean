@@ -14,10 +14,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W]
+  [IsManifold ThreeSpaceModel ∞ W]
 
 private theorem radius_le_endpoint_dist_of_isCompact_closedBall
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (x : W) {R : ℝ}
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (x : W) {R : ℝ}
     (hK : IsCompact (Metric.closedBall x R)) :
     R ≤ dist (x : UniformSpace.Completion W) H.endpoint := by
   by_contra hnot
@@ -48,9 +48,9 @@ private theorem radius_le_endpoint_dist_of_isCompact_closedBall
   exact H.endpoint_missing y heq
 
 theorem collar_endpoint_distance_lower_bound
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     {Q : ℝ} (hQ : 0 < Q) (C : CylinderReference)
-    (F : PartialDiffeomorph IC I3 Cylinder W ∞)
+    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps R : ℝ}
     (cmp : MetricComparisonOn (fun _ => C.metric 0)
       (fun _ => scaleMetric Q hQ g) F U times order eps)
@@ -76,7 +76,7 @@ theorem collar_endpoint_distance_lower_bound
   simpa only [mul_comm] using (div_le_iff₀ hsqrt).mp hdist
 
 theorem finiteHorn_scalar_radius_lower_bound
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ i, ∀ x ∈ H.subend i,
       H.collarDepth ^ 2 / 16 ≤
         metricScalarAt g x * dist (x : UniformSpace.Completion W) H.endpoint ^ 2 := by

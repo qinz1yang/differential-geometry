@@ -14,12 +14,12 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 theorem nonempty_metricComparisonOn_congr_reference
-    {h h' : ℝ → SmoothRiemannianMetric I3 N}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : N → M}
+    {h h' : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M}
     {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps)
     (heq : Set.EqOn h' h times) :

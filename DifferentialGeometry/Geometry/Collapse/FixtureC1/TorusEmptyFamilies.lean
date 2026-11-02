@@ -19,7 +19,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torMS
+attribute [local instance] torusMetricSpace
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
@@ -44,7 +44,7 @@ variable {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
 include hR hβ2 hβ2s hL2 hLp hβ3 in
 def torSlim :
-    SlimFamily (Tor Λ) (torMetric Λ) (torMS_hmetric Λ) (fun _ => R)
+    SlimFamily (Tor Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
       (fun _ => hR) β Δ σs K where
   centres := ∅
   finite_centres := finite_empty
@@ -59,7 +59,7 @@ def torSlim :
 
 include hR hβ2 hβ2s hL2 hLp hβ3 in
 def torEdge (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100) :
-    EdgeFamily (Tor Λ) (torMetric Λ) (torMS_hmetric Λ) (fun _ => R)
+    EdgeFamily (Tor Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
       (fun _ => hR) β Δ σc μ b s b' s' ε γc βc where
   centres := ∅
   finite_centres := finite_empty
@@ -102,7 +102,7 @@ variable (N : ℕ) (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
 
 include hR hβ2 hβ2s hL2 hLp hβ3 hL0 hL1 in
 def torFamilyE (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100) :
-    LocalChartFamilyE (Tor Λ) (torMetric Λ) (torMS_hmetric Λ) (fun _ => R)
+    LocalChartFamilyE (Tor Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ where
   contMDiff_scale := contMDiff_const
   lipschitz_scale := (LipschitzWith.const R).weaken zero_le

@@ -1186,10 +1186,10 @@ private theorem smoothCcTensor_timeJet_jointSmooth_section
           (eig.toFun x) (jetD x t) := by
       intro x
       have hL := clm_comm_iteratedDerivWithin
-        (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.innerModelCLMRS
+        (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorInnerModelContinuousLinearMap
           (I := I) (M := M) g₀ 0 2 x (eig.toFun x))
         (fun s => (Rec s).toFun x) hT ht (hfiberSec x t ht) j
-      simp only [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.innerModelCLMRS_apply] at hL
+      simp only [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorInnerModelContinuousLinearMap_apply] at hL
       rw [hfInt]
       rw [hjetD]
       exact hL

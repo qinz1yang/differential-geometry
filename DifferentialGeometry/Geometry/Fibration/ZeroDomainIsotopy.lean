@@ -67,38 +67,38 @@ theorem zsp_radial_facts (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o 
     ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace] at h1
   exact h1
 
-def zspQCLM (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+def zeroBlockRadialFunctional (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset) :
-    BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ :=
+    BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
   ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ •
     ((EuclideanSpace.proj (0 : Fin 2)).comp
-        (blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inr (.inr (.inl k))))) -
-      (2 / 5 : ℝ) • blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inr (.inr (.inl k)))))
+        (blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inr (.inr (.inl k))))) -
+      (2 / 5 : ℝ) • blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inr (.inr (.inl k)))))
 
-theorem zspQCLM_apply
+theorem zeroBlockRadialFunctional_apply
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
-    zspQCLM L Z k y = ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
+    (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
+    zeroBlockRadialFunctional L Z k y = ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
       (((y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 -
         2 / 5 * (y (.inr (.inr (.inr (.inl k))))).snd) := by
-  simp [zspQCLM, blockVectorCLM_apply, blockMarkerCLM_apply]
+  simp [zeroBlockRadialFunctional, blockVectorCLM_apply, blockMarkerCLM_apply]
 
-theorem abs_zspQCLM_le
+theorem abs_zeroBlockRadialFunctional_le
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
-    |zspQCLM L Z k y| ≤ 7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
+    (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
+    |zeroBlockRadialFunctional L Z k y| ≤ 7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
       ‖y (.inr (.inr (.inr (.inl k))))‖ ∧
-    |zspQCLM L Z k y| ≤ 7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
+    |zeroBlockRadialFunctional L Z k y| ≤ 7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
       ‖y‖ := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   obtain ⟨h1, h2⟩ := abs_block_components_le (y (.inr (.inr (.inr (.inl k)))))
   have hk : ‖y (.inr (.inr (.inr (.inl k))))‖ ≤ ‖y‖ := PiLp.norm_apply_le y _
-  have hmain : |zspQCLM L Z k y| ≤
+  have hmain : |zeroBlockRadialFunctional L Z k y| ≤
       7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
         ‖y (.inr (.inr (.inr (.inl k))))‖ := by
-    rw [zspQCLM_apply, abs_mul, abs_of_pos (inv_pos.mpr hR)]
+    rw [zeroBlockRadialFunctional_apply, abs_mul, abs_of_pos (inv_pos.mpr hR)]
     have h3 : |((y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 -
         2 / 5 * (y (.inr (.inr (.inr (.inl k))))).snd| ≤
         7 / 5 * ‖y (.inr (.inr (.inr (.inl k))))‖ := by
@@ -110,35 +110,35 @@ theorem abs_zspQCLM_le
   refine ⟨hmain, hmain.trans ?_⟩
   exact mul_le_mul_of_nonneg_left hk (by positivity)
 
-theorem zspQCLM_globalMap
+theorem zeroBlockRadialFunctional_globalMap
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
     {p : X} (hp : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p ∈
       Icc (3 / 10 : ℝ) (4 / 5)) :
-    zspQCLM L Z k (cgpGlobalMap L Z p) + 2 / 5 =
+    zeroBlockRadialFunctional L Z k (cgpGlobalMap L Z p) + 2 / 5 =
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hone, -⟩ :=
     (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial_spec
   obtain ⟨h1, h2⟩ := cgpGlobalMap_zeroBlock L Z k p
-  rw [zspQCLM_apply, h1, h2, hone p hp]
+  rw [zeroBlockRadialFunctional_apply, h1, h2, hone p hp]
   field_simp
   ring
 
 theorem zsp_q_close
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {δ₀ : ℝ}
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ}
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)
     {p : X} (hp : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p ∈
       Icc (3 / 10 : ℝ) (4 / 5)) :
-    |zspQCLM L Z k (f p) + 2 / 5 - (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p|
+    |zeroBlockRadialFunctional L Z k (f p) + 2 / 5 - (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p|
       < 7 / 5 * δ₀ := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  rw [← zspQCLM_globalMap L Z k hp, add_sub_add_right_eq_sub, ← map_sub]
-  have h1 := (abs_zspQCLM_le L Z k (f p - cgpGlobalMap L Z p)).1
+  rw [← zeroBlockRadialFunctional_globalMap L Z k hp, add_sub_add_right_eq_sub, ← map_sub]
+  have h1 := (abs_zeroBlockRadialFunctional_le L Z k (f p - cgpGlobalMap L Z p)).1
   have h2 : ‖(f p - cgpGlobalMap L Z p) (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius := hZE p
   have h3 : 7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
@@ -152,14 +152,14 @@ theorem zsp_q_close
 theorem zsp_q_deriv
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {Hd : ℝ} (hder : ∀ p (W : TangentSpace 𝓘(ℝ, E3) p), ‖mvfderiv 𝓘(ℝ, E3) f p W -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p W‖ ≤ Hd * Real.sqrt (g.inner p W W))
     {p : X} (hp : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p ∈
       Ioo (3 / 10 : ℝ) (4 / 5)) (W : TangentSpace 𝓘(ℝ, E3) p) :
-    |mvfderiv 𝓘(ℝ, E3) (fun z => zspQCLM L Z k (f z)) p W -
+    |mvfderiv 𝓘(ℝ, E3) (fun z => zeroBlockRadialFunctional L Z k (f z)) p W -
         mvfderiv 𝓘(ℝ, E3) (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p W| ≤
       7 / 5 * Hd * Real.sqrt (((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ ^ 2 *
         g.inner p W W) := by
@@ -169,25 +169,25 @@ theorem zsp_q_deriv
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p :=
     (hO'sm.contMDiffAt (hO'o.mem_nhds hpO)).mdifferentiableAt (by simp)
-  have h1 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (zspQCLM L Z k) ((hf p).mdifferentiableAt
+  have h1 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (zeroBlockRadialFunctional L Z k) ((hf p).mdifferentiableAt
     (by simp)) W
-  have h2 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (zspQCLM L Z k) ((hF p).mdifferentiableAt
+  have h2 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (zeroBlockRadialFunctional L Z k) ((hF p).mdifferentiableAt
     (by simp)) W
   have hopen : IsOpen {z | 3 / 10 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 4 / 5} :=
     (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)
-  have hev : (fun z => zspQCLM L Z k (cgpGlobalMap L Z z)) =ᶠ[𝓝 p]
+  have hev : (fun z => zeroBlockRadialFunctional L Z k (cgpGlobalMap L Z z)) =ᶠ[𝓝 p]
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial - fun _ => 2 / 5 := by
     filter_upwards [hopen.mem_nhds hp] with z hz
-    have := zspQCLM_globalMap L Z k (p := z) ⟨hz.1.le, hz.2.le⟩
+    have := zeroBlockRadialFunctional_globalMap L Z k (p := z) ⟨hz.1.le, hz.2.le⟩
     simp only [Pi.sub_apply]
     linarith
   have hη : mvfderiv 𝓘(ℝ, E3) (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p W =
-      zspQCLM L Z k (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p W) := by
+      zeroBlockRadialFunctional L Z k (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p W) := by
     rw [← h2, mvfderiv_congr_of_eventuallyEq hev, mvfderiv_sub hηd mdifferentiableAt_const,
       mvfderiv_const, sub_zero]
   rw [h1, hη, ← map_sub]
-  have h3 := (abs_zspQCLM_le L Z k (mvfderiv 𝓘(ℝ, E3) f p W -
+  have h3 := (abs_zeroBlockRadialFunctional_le L Z k (mvfderiv 𝓘(ℝ, E3) f p W -
     mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p W)).2
   have h4 := mul_le_mul_of_nonneg_left (hder p W) (by positivity : (0 : ℝ) ≤
     7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹)
@@ -199,9 +199,9 @@ theorem zsp_q_deriv
 theorem zsp_level_transversal
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -212,12 +212,12 @@ theorem zsp_level_transversal
     (hεr : εr < 1 / 2) {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) {p : X}
     (hlev : zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p) +
       τ * (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p) *
-        (zspQCLM L Z k (f p) + 2 / 5 -
+        (zeroBlockRadialFunctional L Z k (f p) + 2 / 5 -
           (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p)) = 2 / 5) :
     Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z =>
       zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
         τ * (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM L Z k (f z) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) p) := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   obtain ⟨hηc, -, ⟨O', hO'o, hO'sub, hO'sm⟩, hgrad, -⟩ := zsp_radial_facts Z k
@@ -230,18 +230,18 @@ theorem zsp_level_transversal
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p :=
     (hO'sm.contMDiffAt (hO'o.mem_nhds hpO)).mdifferentiableAt (by simp)
-  have hqd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => zspQCLM L Z k (f z)) p :=
-    (((zspQCLM L Z k).contDiff.contMDiff.comp hf) p).mdifferentiableAt (by simp)
+  have hqd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => zeroBlockRadialFunctional L Z k (f z)) p :=
+    (((zeroBlockRadialFunctional L Z k).contDiff.contMDiff.comp hf) p).mdifferentiableAt (by simp)
   have hopen : IsOpen {z | 34 / 100 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 46 / 100} :=
     (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)
   have hev : (fun z =>
       zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
         τ * (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM L Z k (f z) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) =ᶠ[𝓝 p]
       (fun z => (1 - τ) * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
-        (fun z => τ * zspQCLM L Z k (f z)) + fun _ => τ * (2 / 5) := by
+        (fun z => τ * zeroBlockRadialFunctional L Z k (f z)) + fun _ => τ * (2 / 5) := by
     filter_upwards [hopen.mem_nhds ⟨by linarith, by linarith⟩] with z hz
     rw [zspPsi_eq_self (by linarith [hz.1]) (by linarith [hz.2]),
       zspChi_eq_one hz.1.le hz.2.le]
@@ -267,12 +267,12 @@ theorem zsp_level_transversal
   rw [hsq] at hdq
   have hval : mvfderiv 𝓘(ℝ, E3) ((fun z => (1 - τ) *
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
-        (fun z => τ * zspQCLM L Z k (f z)) + fun _ => τ * (2 / 5)) p W =
+        (fun z => τ * zeroBlockRadialFunctional L Z k (f z)) + fun _ => τ * (2 / 5)) p W =
       (1 - τ) * mvfderiv 𝓘(ℝ, E3) (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p W +
-        τ * mvfderiv 𝓘(ℝ, E3) (fun z => zspQCLM L Z k (f z)) p W := by
+        τ * mvfderiv 𝓘(ℝ, E3) (fun z => zeroBlockRadialFunctional L Z k (f z)) p W := by
     have hA : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => (1 - τ) *
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) p := hηd.const_smul (1 - τ)
-    have hB : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => τ * zspQCLM L Z k (f z)) p :=
+    have hB : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => τ * zeroBlockRadialFunctional L Z k (f z)) p :=
       hqd.const_smul τ
     rw [mvfderiv_add (hA.add hB) mdifferentiableAt_const, mvfderiv_const, add_zero,
       mvfderiv_add hA hB]
@@ -280,7 +280,7 @@ theorem zsp_level_transversal
     rfl
   have hpos : 0 < mvfderiv 𝓘(ℝ, E3) ((fun z => (1 - τ) *
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
-        (fun z => τ * zspQCLM L Z k (f z)) + fun _ => τ * (2 / 5)) p W := by
+        (fun z => τ * zeroBlockRadialFunctional L Z k (f z)) + fun _ => τ * (2 / 5)) p W := by
     rw [hval, hdη]
     obtain ⟨hd1, hd2⟩ := abs_le.mp hdq
     have hτ0 := hτ.1
@@ -291,7 +291,7 @@ theorem zsp_level_transversal
   have h00 : mvfderiv 𝓘(ℝ, E3) (fun z =>
       zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
         τ * (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM L Z k (f z) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) p W = 0 := by
     unfold mvfderiv
     rw [h0]
@@ -325,18 +325,18 @@ theorem contMDiff_zspH0 (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o �
 theorem contMDiff_zspK
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ f) :
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun z =>
       zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-        (zspQCLM L Z k (f z) + 2 / 5 -
+        (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
           (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) := by
   obtain ⟨hηc, -, ⟨O', hO'o, hO'sub, hO'sm⟩, -, -⟩ := zsp_radial_facts Z k
   intro p
   by_cases hlo : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p < 33 / 100
   · have hev : (fun z =>
         zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM L Z k (f z) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) =ᶠ[𝓝 p]
         fun _ => (0 : ℝ) := by
       filter_upwards [(isOpen_lt hηc continuous_const).mem_nhds hlo] with z hz
@@ -345,7 +345,7 @@ theorem contMDiff_zspK
   by_cases hhi : 47 / 100 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p
   · have hev : (fun z =>
         zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM L Z k (f z) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) =ᶠ[𝓝 p]
         fun _ => (0 : ℝ) := by
       filter_upwards [(isOpen_lt continuous_const hηc).mem_nhds hhi] with z hz
@@ -354,14 +354,14 @@ theorem contMDiff_zspK
   push Not at hlo hhi
   have hpO : p ∈ O' := hO'sub ⟨by linarith, by linarith⟩
   have hη := hO'sm.contMDiffAt (hO'o.mem_nhds hpO)
-  have hq : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun z => zspQCLM L Z k (f z)) p :=
-    ((zspQCLM L Z k).contDiff.contMDiff.comp hf) p
+  have hq : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun z => zeroBlockRadialFunctional L Z k (f z)) p :=
+    ((zeroBlockRadialFunctional L Z k).contDiff.contMDiff.comp hf) p
   exact (contDiff_zspChi.contMDiff.contMDiffAt.comp p hη).mul
     ((hq.add contMDiffAt_const).sub hη)
 
 def zspDomain (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) : Set X :=
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : Set X :=
   ball (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
       (35 / 100 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ∪
     {p | 9 / 10 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius ≤
@@ -371,7 +371,7 @@ def zspDomain (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s
 
 def zspFace (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) : Set X :=
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) : Set X :=
   {p | 9 / 10 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius ≤
       (f p (.inr (.inr (.inr (.inl k))))).snd ∧
     ((f p (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 =
@@ -403,18 +403,18 @@ private theorem zsp_sublevel_convex_lt_ZSP35 {x y a t : ℝ}
 theorem zsp_sublevel_eq
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) (he : e < 1 / 40) :
     {z | zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
         zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM L Z k (f z) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) ≤ 2 / 5} =
       zspDomain L Z k f ∧
     {z | zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
         zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM L Z k (f z) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) = 2 / 5} =
       zspFace L Z k f := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
@@ -422,12 +422,12 @@ theorem zsp_sublevel_eq
   have hrad := original_radial L Z k f hδ₀ hZE
   have hann := original_annulus L Z k f hδ₀ hZE
   have h45 : (4 / 10 : ℝ) = 2 / 5 := by norm_num
-  have hq : ∀ z, zspQCLM L Z k (f z) + 2 / 5 - 2 / 5 =
+  have hq : ∀ z, zeroBlockRadialFunctional L Z k (f z) + 2 / 5 - 2 / 5 =
       ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
         (((f z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 -
           2 / 5 * (f z (.inr (.inr (.inr (.inl k))))).snd) := fun z => by
-    rw [add_sub_cancel_right, zspQCLM_apply]
-  have hqle : ∀ z, zspQCLM L Z k (f z) + 2 / 5 ≤ 2 / 5 ↔
+    rw [add_sub_cancel_right, zeroBlockRadialFunctional_apply]
+  have hqle : ∀ z, zeroBlockRadialFunctional L Z k (f z) + 2 / 5 ≤ 2 / 5 ↔
       ((f z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 ≤
         2 / 5 * (f z (.inr (.inr (.inr (.inl k))))).snd := fun z => by
     rw [← sub_nonpos, hq z]
@@ -442,7 +442,7 @@ theorem zsp_sublevel_eq
       linarith only [h, this]
     · intro h
       exact mul_nonpos_of_nonneg_of_nonpos (inv_pos.mpr hR).le (by linarith only [h])
-  have hqeq : ∀ z, zspQCLM L Z k (f z) + 2 / 5 = 2 / 5 ↔
+  have hqeq : ∀ z, zeroBlockRadialFunctional L Z k (f z) + 2 / 5 = 2 / 5 ↔
       ((f z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 =
         2 / 5 * (f z (.inr (.inr (.inr (.inl k))))).snd := fun z => by
     rw [← sub_eq_zero, hq z, mul_eq_zero, sub_eq_zero]
@@ -471,7 +471,7 @@ theorem zsp_sublevel_eq
     constructor <;> intro h <;> linarith only [h]
   have hdom : ∀ z, zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
       zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-        (zspQCLM L Z k (f z) + 2 / 5 -
+        (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
           (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) ≤ 2 / 5 ↔
       z ∈ zspDomain L Z k f := by
     intro z
@@ -498,7 +498,7 @@ theorem zsp_sublevel_eq
     · obtain ⟨-, hv, hu⟩ := hann z hA hC
       rw [h45] at hu
       refine ⟨fun _ => Or.inr ⟨by linarith only [hv, hR], hu.le⟩, fun _ => ?_⟩
-      have hqlt : zspQCLM L Z k (f z) + 2 / 5 < 2 / 5 := by
+      have hqlt : zeroBlockRadialFunctional L Z k (f z) + 2 / 5 < 2 / 5 := by
         have := (hqle z).mpr hu.le
         rcases this.lt_or_eq with h | h
         · exact h
@@ -524,7 +524,7 @@ theorem zsp_sublevel_eq
         zspChi_eq_one (by linarith only [hC]) hD,
         one_mul, add_sub_cancel]
     · push Not at hD
-      have hq4 : 2 / 5 < zspQCLM L Z k (f z) + 2 / 5 := by
+      have hq4 : 2 / 5 < zeroBlockRadialFunctional L Z k (f z) + 2 / 5 := by
         have := (abs_lt.mp hclose).1
         linarith only [this, hD, hδ₀]
       refine ⟨fun h => ?_, fun h => by linarith only [h, hq4]⟩
@@ -544,7 +544,7 @@ theorem zsp_sublevel_eq
   · intro h
     have hloc := zsp_level_location
       (η := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
-      (q := zspQCLM L Z k (f z) + 2 / 5) (τ := 1) ⟨zero_le_one, le_rfl⟩ (fun h1 h2 => by
+      (q := zeroBlockRadialFunctional L Z k (f z) + 2 / 5) (τ := 1) ⟨zero_le_one, le_rfl⟩ (fun h1 h2 => by
         have := zsp_q_close L Z k f hZE (p := z)
           ⟨by linarith only [h1, h2], by linarith only [h1, h2]⟩
         linarith only [this, hδ₀]) (by rw [one_mul]; exact h)
@@ -564,9 +564,9 @@ theorem zsp_sublevel_eq
 theorem exists_zero_domain_diffeomorphism
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -600,7 +600,7 @@ theorem exists_zero_domain_diffeomorphism
   have hh1c : Continuous fun z =>
       zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
         zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM L Z k (f z) + 2 / 5 -
+          (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) :=
     (hh0.add hk).continuous
   have hclosed : IsClosed (zspDomain L Z k f) := by
@@ -634,11 +634,11 @@ theorem exists_zero_domain_diffeomorphism
       have heq : (fun z =>
           zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
             1 * (zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-              (zspQCLM L Z k (f z) + 2 / 5 -
+              (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
                 (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) = fun z =>
           zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
             zspChi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-              (zspQCLM L Z k (f z) + 2 / 5 -
+              (zeroBlockRadialFunctional L Z k (f z) + 2 / 5 -
                 (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) := by
         funext z
         rw [one_mul]
@@ -689,7 +689,7 @@ theorem exists_zero_domain_diffeomorphism
 theorem zsp_band_marker
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²)) {δ₀ : ℝ}
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) {δ₀ : ℝ}
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
       δ₀ * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)
@@ -708,15 +708,15 @@ theorem zsp_band_marker
 theorem zsp_q_grad_pos
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {Hd : ℝ} (hHd : Hd < 1 / 100) (hder : ∀ p (W : TangentSpace 𝓘(ℝ, E3) p),
       ‖mvfderiv 𝓘(ℝ, E3) f p W - mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p W‖ ≤
         Hd * Real.sqrt (g.inner p W W))
     (hεr : εr < 1 / 2) {p : X} (hp : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p ∈
       Ioo (3 / 10 : ℝ) (4 / 5)) :
-    0 < mvfderiv 𝓘(ℝ, E3) (fun z => zspQCLM L Z k (f z)) p
+    0 < mvfderiv 𝓘(ℝ, E3) (fun z => zeroBlockRadialFunctional L Z k (f z)) p
       (gradFun (scaleMetric (((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ ^ 2)
         (pow_pos (inv_pos.mpr (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos) 2) g)
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p) := by
@@ -747,9 +747,9 @@ theorem zsp_q_grad_pos
 theorem zsp_defining
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (k : Z.finite_centres.toFinset)
-    (f : X → BlockSpace (fun _ : CGPTag L Z => ℝ²))
-    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ f)
-    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ f)
+    (hF : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1 / 1000)
     (hZE : ∀ p, ‖f p (.inr (.inr (.inr (.inl k)))) -
         cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k))))‖ <
@@ -775,9 +775,9 @@ theorem zsp_defining
   have hu : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
       (fun y => ((f y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0) :=
     ((EuclideanSpace.proj (0 : Fin 2)).comp (blockVectorCLM
-      (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inr (.inr (.inl k)))))).contDiff.comp_contMDiff hf
+      (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inr (.inr (.inl k)))))).contDiff.comp_contMDiff hf
   have hv : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y => (f y (.inr (.inr (.inr (.inl k))))).snd) :=
-    (blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²)
+    (blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²)
       (.inr (.inr (.inr (.inl k))))).contDiff.comp_contMDiff hf
   have hface : ∀ z ∈ zspFace L Z k f,
       |(Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z - 4 / 10| < 2 / 1000 :=
@@ -813,22 +813,22 @@ theorem zsp_defining
       nlinarith only [hvz, hδ₀, hR]
     have hpos := zsp_q_grad_pos L Z k f hf hF hHd hder hεr (p := z)
       ⟨by linarith only [h1], by linarith only [h2]⟩
-    have hℓd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => zspQCLM L Z k (f y)) z :=
-      (((zspQCLM L Z k).contDiff.contMDiff.comp hf) z).mdifferentiableAt (by simp)
+    have hℓd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => zeroBlockRadialFunctional L Z k (f y)) z :=
+      (((zeroBlockRadialFunctional L Z k).contDiff.contMDiff.comp hf) z).mdifferentiableAt (by simp)
     have hRv : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y =>
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius /
           (f y (.inr (.inr (.inr (.inl k))))).snd) z :=
       ((contMDiffAt_const.div₀ (hv z) hv0.ne').mdifferentiableAt (by simp))
     have hev : (fun y => ((f y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
           (f y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) =ᶠ[𝓝 z]
-        (fun y => zspQCLM L Z k (f y)) * fun y =>
+        (fun y => zeroBlockRadialFunctional L Z k (f y)) * fun y =>
           (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius /
             (f y (.inr (.inr (.inr (.inl k))))).snd := by
       filter_upwards [(isOpen_lt continuous_const (hv.continuous)).mem_nhds hv0] with y hy
-      simp only [Pi.mul_apply, zspQCLM_apply]
+      simp only [Pi.mul_apply, zeroBlockRadialFunctional_apply]
       field_simp
-    have hℓz : zspQCLM L Z k (f z) = 0 := by
-      rw [zspQCLM_apply, hz.2, sub_self, mul_zero]
+    have hℓz : zeroBlockRadialFunctional L Z k (f z) = 0 := by
+      rw [zeroBlockRadialFunctional_apply, hz.2, sub_self, mul_zero]
     have hval := mvfderiv_mul hℓd hRv
     rw [hℓz, zero_smul, zero_add] at hval
     intro h0
@@ -845,7 +845,7 @@ theorem zsp_defining
         (f z (.inr (.inr (.inr (.inl k))))).snd := div_pos hR hv0
     have : 0 < ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius /
         (f z (.inr (.inr (.inr (.inl k))))).snd) * mvfderiv 𝓘(ℝ, E3)
-          (fun y => zspQCLM L Z k (f y)) z
+          (fun y => zeroBlockRadialFunctional L Z k (f y)) z
           (gradFun (scaleMetric (((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ ^ 2)
             (pow_pos (inv_pos.mpr (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos) 2)
               g) (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) :=

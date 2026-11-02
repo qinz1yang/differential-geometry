@@ -36,7 +36,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_separating_nullTraceCount_eq_
     [d : DecidableEq E3] (X : Geometry.SimplicialComplex ℝ E3) [Finite X.faces]
     (hX : IsCombinatorialManifoldWithBoundary 2 X) (hXo : IsOrientable 2 X)
     {I H K R T O F : Set E3} (htrace : HasFiniteCollaredTrace X.space T)
-    (hT : IsPLTorus T) (h303 : Moise303) (hI : IsOpen I) (hIc : IsConnected I)
+    (hT : IsPLTorus T) (h303 : SeparationPreservingAnnularSplit) (hI : IsOpen I) (hIc : IsConnected I)
     (hHI : H ⊆ I) (hKI : K ⊆ I) (hHK : Disjoint H K)
     (hH : IsClosed (((↑) : I → E3) ⁻¹' H)) (hK : IsClosed (((↑) : I → E3) ⁻¹' K))
     (hCI : R ∪ (T ∪ X.space) ⊆ I) (hC : IsSeparatorIn I (R ∪ (T ∪ X.space)) H K)

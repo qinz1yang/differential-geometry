@@ -196,7 +196,7 @@ private theorem lRmFree_lsc
         liminf (fun n ↦ lRegularizedAction S T (alpha (chi n)) a b) atTop := by
   have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hregBack : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     apply hreg
@@ -349,7 +349,7 @@ theorem exists_redMin_rm [ConnectedSpace M]
       contMDiff_const, rfl, rfl⟩
   have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hregBack : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     apply hregSq

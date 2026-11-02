@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NativeObservationCertificates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecentCaptureScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11XPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlOfPositiveMaximum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
@@ -79,7 +79,7 @@ theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_
   obtain ⟨hslabs, _, hcurrent, hfinal, hpoint⟩ := W.own_threshold_native_certificates t htop
   obtain ⟨s, G, _, _, _, hG, _, _, _, _⟩ :=
     W.oldNative_estimates.exists_outgoingSlab_of_lt_horizon t htop
-  have hgradNow : ∀ w, M < G.flow.scalar t w → ∀ v : TangentSpace I3 w,
+  have hgradNow : ∀ w, M < G.flow.scalar t w → ∀ v : TangentSpace ThreeSpaceModel w,
       |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t w v| ≤
         C.Cgrad * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
           Real.sqrt ((G.flow.base.metric t).inner w v v) := by
@@ -87,8 +87,8 @@ theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_
     have hw' : M < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) w := by
       change M < metricScalarAt (G.flow.base.metric t) w at hw
       rwa [hG t] at hw
-    change ∀ v : TangentSpace I3 w,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.base.metric t)) w v)| ≤
+    change ∀ v : TangentSpace ThreeSpaceModel w,
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.base.metric t)) w v)| ≤
         C.Cgrad * metricScalarAt (G.flow.base.metric t) w *
           Real.sqrt (metricScalarAt (G.flow.base.metric t) w) *
           Real.sqrt ((G.flow.base.metric t).inner w v v)

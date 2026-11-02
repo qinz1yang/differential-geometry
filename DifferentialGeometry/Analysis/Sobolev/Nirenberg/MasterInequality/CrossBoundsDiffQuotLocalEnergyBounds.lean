@@ -305,7 +305,7 @@ noncomputable def absorbingIntegral
         (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2
     ∂(volume : Measure E)
 
-noncomputable def gradL2sqOn (Ω' : Set E) (u : E → ℝ) : ℝ :=
+noncomputable def gradientL2NormSqOn (Ω' : Set E) (u : E → ℝ) : ℝ :=
   ∫ x in Ω',
       ∑ i : Fin d, ((fderiv ℝ u x) (EuclideanSpace.single i 1)) ^ 2
     ∂(volume : Measure E)
@@ -322,24 +322,24 @@ lemma absorbingIntegral_nonneg
 
 omit [NeZero d] in
 private lemma gradL2sqOn_nonneg (Ω' : Set E) (u : E → ℝ) :
-    0 ≤ gradL2sqOn (d := d) Ω' u := by
-  unfold gradL2sqOn
+    0 ≤ gradientL2NormSqOn (d := d) Ω' u := by
+  unfold gradientL2NormSqOn
   refine integral_nonneg ?_
   intro x
   exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
 
 omit [NeZero d] in
-theorem integral_diffQuot_sq_on_tsupport_le_gradL2sqOn
+theorem integral_diffQuot_sq_on_tsupport_le_gradientL2NormSqOn
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (k : Fin d) {h : ℝ} (hh : h ≠ 0)
     (η : E → ℝ)
     {Ω' : Set E} (hΩ' : IsOpen Ω') (hΩ'_compact : IsCompact (closure Ω'))
     (hh_support_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω') :
     ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) ≤
-      gradL2sqOn (d := d) Ω' u := by
+      gradientL2NormSqOn (d := d) Ω' u := by
   have h_step1 := integral_diffQuot_sq_on_tsupport_le (d := d) hu k hh η hΩ'
     hΩ'_compact hh_support_in_Ω'
   refine h_step1.trans ?_
-  unfold gradL2sqOn
+  unfold gradientL2NormSqOn
   have hu_C1 : ContDiff ℝ 1 u := hu.of_le (by norm_cast)
   have h_fderiv_cont : Continuous (fderiv ℝ u) :=
     hu_C1.continuous_fderiv (by norm_num)

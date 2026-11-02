@@ -96,7 +96,7 @@ lemma continuousAt_bilin_of_basis_continuousAt
     (F := F) (G := F →L[ℝ] ℝ) (N := N) (v := v)
     (u := u) (x₀ := x₀) h_inner_each
 
-lemma chartTensorInnerPointwise_0sCLM_continuousAt_of_baseSet
+lemma chartTensorInnerPointwise_continuousAt_of_mem_baseSet
     (g : SmoothRiemannianMetric I M) (s : ℕ) (α : M)
     {b₀ : M} (hb₀ : b₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     ContinuousAt
@@ -113,7 +113,7 @@ lemma chartTensorInnerPointwise_0sCLM_continuousAt_of_baseSet
       = (fun b : M =>
         chartTensorInnerPointwise0s (I := I) (M := M) s g α b (basis i) (basis j)) := by
     funext b
-    rw [chartTensorInnerPointwise_0sCLM_apply]
+    rw [chartTensorInnerPointwise_continuousLinearMap_apply]
   rw [heq]
   have hSmooth := chartTensorInnerPointwise_0s_contMDiffOn (I := I) (M := M) g α s
     (basis i) (basis j)
@@ -211,7 +211,7 @@ lemma innerBundleCLM_inCoordinates_apply
     exact (ContinuousLinearEquiv.coe_apply _ _).symm
   rw [hsymm v, hsymm w]
   rw [innerBundleCLM_apply]
-  rw [chartTensorInnerPointwise_0sCLM_apply]
+  rw [chartTensorInnerPointwise_continuousLinearMap_apply]
   rw [Tensor0SSpace.toModel_ofModel, Tensor0SSpace.toModel_ofModel]
   rw [tensorInnerPointwise_0s_bridge_identity (I := I) (M := M) g α s hb]
   have hcomp : ∀ (z : Tensor0SModel s ℝ E),
@@ -249,7 +249,7 @@ theorem innerBundleCLM_continuousOn (g : SmoothRiemannianMetric I M) (s : ℕ) (
       (E := (TangentSpace I : M → Type _)) b₀
   have hOpen_b₀ : IsOpen (trivializationAt E (TangentSpace I) b₀).baseSet :=
     (trivializationAt E (TangentSpace I) b₀).open_baseSet
-  have hCont_clm := chartTensorInnerPointwise_0sCLM_continuousAt_of_baseSet
+  have hCont_clm := chartTensorInnerPointwise_continuousAt_of_mem_baseSet
     (I := I) (M := M) g s b₀ hb₀_self
   refine ContinuousAt.congr hCont_clm ?_
   have h_nhds : (trivializationAt E (TangentSpace I) b₀).baseSet ∈ 𝓝 b₀ :=

@@ -93,13 +93,13 @@ namespace SmoothCutCapTransition
 variable {P Q D N : OrientedThreeStage.{u}}
 
 def ChildSimplicityFrontier (E : SmoothCutCapTransition P Q D N) : Prop :=
-  E.childCollaredStarCoverProducer ∧ E.ComponentwisePuncturedCoreOfParent
+  E.childCollaredStarCoverExists ∧ E.ComponentwisePuncturedCoreOfParent
 
 theorem child_simplyConnected_of_childSimplicityFrontier (E : SmoothCutCapTransition P Q D N)
     (h : ChildSimplicityFrontier E) (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).Carrier] :
     SimplyConnectedSpace (Q.component c).Carrier :=
-  E.child_simplyConnected_of_puncturedCoreProducer h.1 h.2 c
+  E.child_simplyConnected_of_collaredStarCoverExists_and_componentwisePuncturedCoreOfParent h.1 h.2 c
 
 theorem childSimplicityFrontier_of_isEmpty_childCapBoundary
     (E : SmoothCutCapTransition P Q D N)
@@ -110,7 +110,7 @@ theorem childSimplicityFrontier_of_isEmpty_childCapBoundary
       (E.childCoreSimplyConnectedOfParent_of_childCoreSimplyConnected hcore)⟩
 
 theorem childSimplicityFrontier_of_childCoreSimplyConnected
-    (E : SmoothCutCapTransition P Q D N) (hcover : E.childCollaredStarCoverProducer)
+    (E : SmoothCutCapTransition P Q D N) (hcover : E.childCollaredStarCoverExists)
     (hcore : E.ChildCoreSimplyConnected) : ChildSimplicityFrontier E :=
   ⟨hcover,
     (E.componentwisePuncturedCoreOfParent_iff_childCoreSimplyConnectedOfParent).mpr

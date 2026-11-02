@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance productScalarC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-theorem metricScalarAt_eq_sum_sum_rm04_of_orthonormal
+theorem metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (b : Module.Basis Idx ℝ (TangentSpace I x))

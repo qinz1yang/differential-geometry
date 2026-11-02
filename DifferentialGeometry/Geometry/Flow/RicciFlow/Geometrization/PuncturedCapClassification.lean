@@ -25,7 +25,7 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   {Ω : Set M.Carrier} (cap : CapCore Ω) (outer : T.Boundary)
   (hfront : frontier Ω = range (T.boundarySphere outer))
   (s : Finset T.Boundary)
-  (B : T.Boundary → PartialDiffeomorph I3 I3 ThreeSpace M.Carrier ∞)
+  (B : T.Boundary → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M.Carrier ∞)
   (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source)
   (hinside : ∀ b ∈ s, B b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
   (hdis : (s : Set T.Boundary).Pairwise (fun b c =>
@@ -56,7 +56,7 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
 theorem isPoincareStandard_component_of_ball_spherical_frontier
-    (x : T.core) (A : PartialDiffeomorph I3 I3 ThreeSpace M.Carrier ∞)
+    (x : T.core) (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M.Carrier ∞)
     (hA : closedBall (0 : ThreeSpace) 1 ⊆ A.source)
     (outer : T.Boundary) (houter : A '' sphere (0 : ThreeSpace) 1 = range (T.boundarySphere outer))
     (s : Finset T.Boundary)
@@ -71,7 +71,7 @@ theorem isPoincareStandard_component_of_ball_spherical_frontier
     isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion x))).Carrier := by
   classical
   let I := {b : T.Boundary // b ∈ s}
-  have hsmooth (b : I) : IsSmoothEmbedding I2 I3 ∞ (T.boundarySphere b.val) :=
+  have hsmooth (b : I) : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (T.boundarySphere b.val) :=
     T.toTopological.isSmoothEmbedding_boundarySphere b.val (T.smooth b.val.1)
   have hfr : frontier ((Subtype.val : T.core → M.Carrier) '' connectedComponent x) =
       A '' sphere (0 : ThreeSpace) 1 ∪ ⋃ b : I, range (T.boundarySphere b.val) := by
@@ -85,7 +85,7 @@ theorem isPoincareStandard_component_of_ball_spherical_frontier
     DifferentialGeometry.Topology.ThreeManifold.exists_finite_disjoint_ball_holes_of_spherical_frontier
       A hA hregular hconnected hcontained (fun b : I => T.boundarySphere b.val)
       hsmooth (fun b => hinside b.val b.property) hfr hpair
-  let B' : T.Boundary → PartialDiffeomorph I3 I3 ThreeSpace M.Carrier ∞ :=
+  let B' : T.Boundary → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M.Carrier ∞ :=
     fun b => if hb : b ∈ s then B ⟨b,hb⟩ else A
   have hB'eq (b : T.Boundary) (hb : b ∈ s) : B' b = B ⟨b,hb⟩ := dite_eq_left hb
   have hAint : interior (A '' closedBall (0 : ThreeSpace) 1) = A '' ball (0 : ThreeSpace) 1 := by
@@ -326,17 +326,17 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 universe u
 variable {Z M N : Type u} {ι : Type*} [Finite ι]
-  [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
+  [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T3Space M]
   [TopologicalSpace N] [ChartedSpace ThreeSpace N] [T2Space N]
 
 private theorem nonempty_capCore_of_recapped_projective_holes
     (pr : ProjectivePresentation Z)
-    (C : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (F : PartialDiffeomorph I3 I3 Z M ∞)
+    (C : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
     (hC : closedBall (0 : ThreeSpace) 2 ⊆ C.source)
     (hF : (C '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
-    (K : ι → Set M) (B : ι → PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
+    (K : ι → Set M) (B : ι → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
     (hB : ∀ i, closedBall (0 : ThreeSpace) 1 ⊆ (B i).source)
     (hmodel : ∀ i, (B i '' closedBall (0 : ThreeSpace) 1 ⊆ (C '' closedBall (0 : ThreeSpace) 1)ᶜ ∧
       F '' (B i '' closedBall (0 : ThreeSpace) 1) = K i ∧ F '' (B i '' ball (0 : ThreeSpace) 1) = interior (K i)) ∨
@@ -349,8 +349,8 @@ private theorem nonempty_capCore_of_recapped_projective_holes
     (hunique : ∀ i j, F '' (B i '' ball (0 : ThreeSpace) 1)ᶜ = K i →
       F '' (B j '' ball (0 : ThreeSpace) 1)ᶜ = K j → i = j)
     {W : Set M} (hW : W = F '' (C '' ball (0 : ThreeSpace) 1)ᶜ \ ⋃ i, interior (K i))
-    (P : PartialDiffeomorph I3 I3 M N ∞) (hP : W ⊆ P.source)
-    (G : ι → PartialDiffeomorph I3 I3 ThreeSpace N ∞)
+    (P : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (hP : W ⊆ P.source)
+    (G : ι → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace N ∞)
     (hG : ∀ i, closedBall (0 : ThreeSpace) 1 ⊆ (G i).source)
     (hGpair : Pairwise (fun i j => Disjoint (G i '' closedBall (0 : ThreeSpace) 1) (G j '' closedBall (0 : ThreeSpace) 1)))
     (hboundary : ∀ i, P '' frontier (K i) = G i '' sphere (0 : ThreeSpace) 1)
@@ -359,7 +359,7 @@ private theorem nonempty_capCore_of_recapped_projective_holes
   classical
   let _ := Fintype.ofFinite ι
   let Ω := F '' (C '' ball (0 : ThreeSpace) 1)ᶜ
-  let b : ι → PartialDiffeomorph I3 I3 ThreeSpace M ∞ := fun i => (B i).trans F
+  let b : ι → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞ := fun i => (B i).trans F
   have houter : CapCore Ω := CapCore.projective Z pr C hC F hF rfl
   have hcomp (i : ι) (s : Set ThreeSpace) : b i '' s = F '' (B i '' s) := by
     rw [image_image]
@@ -471,10 +471,10 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
 
 theorem isPoincareStandard_component_of_projective_spherical_frontier
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
+    [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
     (pr : ProjectivePresentation Z)
-    (A : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (F : PartialDiffeomorph I3 I3 Z M.Carrier ∞)
+    (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M.Carrier ∞)
     (hA : closedBall (0 : ThreeSpace) 2 ⊆ A.source)
     (hF : (A '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
     (x : T.core) (outer : T.Boundary)
@@ -491,7 +491,7 @@ theorem isPoincareStandard_component_of_projective_spherical_frontier
   classical
   let I := {b : T.Boundary // b ∈ s}
   let W := (Subtype.val : T.core → M.Carrier) '' connectedComponent x
-  have hsmooth (b : I) : IsSmoothEmbedding I2 I3 ∞ (T.boundarySphere b.val) :=
+  have hsmooth (b : I) : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (T.boundarySphere b.val) :=
     T.toTopological.isSmoothEmbedding_boundarySphere b.val (T.smooth b.val.1)
   have hfr : frontier W = F '' (A '' sphere (0 : ThreeSpace) 1) ∪ ⋃ b : I, range (T.boundarySphere b.val) := by
     rw [houter,iUnion_subtype]
@@ -558,10 +558,10 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
 
 theorem isPoincareStandard_component_of_projective_containing_coreComponent
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
+    [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
     (pr : ProjectivePresentation Z)
-    (A : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (F : PartialDiffeomorph I3 I3 Z M.Carrier ∞)
+    (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M.Carrier ∞)
     (hA : closedBall (0 : ThreeSpace) 2 ⊆ A.source)
     (hF : (A '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
     (x : T.core)
@@ -636,10 +636,10 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
 
 theorem isPoincareStandard_component_of_projective_cutting_side
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
+    [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
     (pr : ProjectivePresentation Z)
-    (A : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (F : PartialDiffeomorph I3 I3 Z M.Carrier ∞)
+    (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M.Carrier ∞)
     (hA : closedBall (0 : ThreeSpace) 2 ⊆ A.source)
     (hF : (A '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
     (b : T.Boundary)
@@ -674,10 +674,10 @@ variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q
 
 theorem isPoincareStandard_discardedComponent_of_projective_cutting_side
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
+    [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
     (pr : ProjectivePresentation Z)
-    (A : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (F : PartialDiffeomorph I3 I3 Z M.Carrier ∞)
+    (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M.Carrier ∞)
     (hA : closedBall (0 : ThreeSpace) 2 ⊆ A.source)
     (hF : (A '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
     (b : E.tubes.Boundary)

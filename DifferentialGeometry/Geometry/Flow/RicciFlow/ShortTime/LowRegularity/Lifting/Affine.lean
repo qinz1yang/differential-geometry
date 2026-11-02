@@ -89,7 +89,7 @@ section A1
 
 variable (g : SmoothRiemannianMetric I M) {ρ δ : ℝ}
 
-abbrev LowA1CorePair (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
+abbrev lowerScaleFirstOrderActionSecondToFirstOrderLocallyLipschitz (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
@@ -111,7 +111,7 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrder_apply_ccToHsLin {hρ : 0 �
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ}
-    (hpair : LowA1CorePair (I := I) (M := M) g hρ hδ0 hδ_le hreal)
+    (hpair : lowerScaleFirstOrderActionSecondToFirstOrderLocallyLipschitz (I := I) (M := M) g hρ hδ0 hδ_le hreal)
     (S : SmoothCcTensor g 0 2) :
     lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
         (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
@@ -131,7 +131,7 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrder_continuous {hρ : 0 ≤ ρ}
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ}
-    (hpair : LowA1CorePair (I := I) (M := M) g hρ hδ0 hδ_le hreal) :
+    (hpair : lowerScaleFirstOrderActionSecondToFirstOrderLocallyLipschitz (I := I) (M := M) g hρ hδ0 hδ_le hreal) :
     Continuous (lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal) :=
   DifferentialGeometry.Analysis.cont_extend_pair
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))

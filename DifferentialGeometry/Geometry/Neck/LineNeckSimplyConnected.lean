@@ -16,38 +16,38 @@ open TopologicalSpace (Opens)
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
   {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N] [T2Space N]
   [ConnectedSpace N] [SigmaCompactSpace N]
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private def diffeomorphOfOpensEq {U₁ U₂ : Opens M} (h : U₁ = U₂) : U₁ ≃ₘ⟮I3, I3⟯ U₂ :=
-  h ▸ Diffeomorph.refl I3 U₁ ∞
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
+private def diffeomorphOfOpensEq {U₁ U₂ : Opens M} (h : U₁ = U₂) : U₁ ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ U₂ :=
+  h ▸ Diffeomorph.refl ThreeSpaceModel U₁ ∞
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private theorem diffeomorphOfOpensEq_val {U₁ U₂ : Opens M} (h : U₁ = U₂) (x : U₁) :
     ((diffeomorphOfOpensEq h x : U₂) : M) = x := by
   subst h
   rfl
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private theorem mfderiv_diffeomorphOfOpensEq {U₁ U₂ : Opens M} (h : U₁ = U₂) (x : U₁)
-    (v : TangentSpace I3 x) : mfderiv I3 I3 (diffeomorphOfOpensEq h) x v = v := by
+    (v : TangentSpace ThreeSpaceModel x) : mfderiv ThreeSpaceModel ThreeSpaceModel (diffeomorphOfOpensEq h) x v = v := by
   subst h
-  change mfderiv I3 I3 (Diffeomorph.refl I3 U₁ ∞) x v = v
+  change mfderiv ThreeSpaceModel ThreeSpaceModel (Diffeomorph.refl ThreeSpaceModel U₁ ∞) x v = v
   rw [Diffeomorph.coe_refl, mfderiv_id]
   rfl
 
 omit [SigmaCompactSpace M] in
 theorem SpatialNeck.exists_diffeomorph_sphere_of_product_structure
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (heps : eps ≤ 1 / 1000) (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
-    (Phi : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), I3⟯ M)
+    (Phi : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ M)
     (hemetric : Diffeomorph.pullbackMetricCross g Phi = h.prod (euclideanMetric (E := ℝ))) :
-    Nonempty (N ≃ₘ⟮J, I2⟯ Sphere 2) := by
+    Nonempty (N ≃ₘ⟮J, SphereModel⟯ Sphere 2) := by
   let O : Opens (N × ℝ) := ⟨Set.univ, isOpen_univ⟩
   let VO : Opens M := ⟨Set.univ, isOpen_univ⟩
   have hOsrc : (O : Set (N × ℝ)) ⊆ Phi.toPartialDiffeomorph.source := Set.subset_univ _
@@ -58,18 +58,18 @@ theorem SpatialNeck.exists_diffeomorph_sphere_of_product_structure
     change (Phi : N × ℝ → M) '' univ = univ
     rw [image_univ]
     exact Phi.surjective.range_eq
-  let ι : O ≃ₘ⟮J.prod 𝓘(ℝ), I3⟯ VO := d₁.trans (diffeomorphOfOpensEq himgO)
+  let ι : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ VO := d₁.trans (diffeomorphOfOpensEq himgO)
   have hιval : ∀ o : O, ((ι o : VO) : M) = Phi o.val := by
     intro o
     change ((diffeomorphOfOpensEq himgO (d₁ o) : VO) : M) = Phi o.val
     rw [diffeomorphOfOpensEq_val]
     rfl
   have hιmfd : ∀ (o : O) (v : TangentSpace (J.prod 𝓘(ℝ)) o),
-      mfderiv (J.prod 𝓘(ℝ)) I3 ι o v = mfderiv (J.prod 𝓘(ℝ)) I3 Phi o.val v := by
+      mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel ι o v = mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel Phi o.val v := by
     intro o v
-    have hcomp : mfderiv (J.prod 𝓘(ℝ)) I3 ι o v =
-        mfderiv I3 I3 (diffeomorphOfOpensEq himgO) (d₁ o)
-          (mfderiv (J.prod 𝓘(ℝ)) I3 d₁ o v) := by
+    have hcomp : mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel ι o v =
+        mfderiv ThreeSpaceModel ThreeSpaceModel (diffeomorphOfOpensEq himgO) (d₁ o)
+          (mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel d₁ o v) := by
       have h1 := mfderiv_comp o ((diffeomorphOfOpensEq himgO).mdifferentiable (by decide) (d₁ o))
         (d₁.mdifferentiable (by decide) o)
       rw [show ((diffeomorphOfOpensEq himgO) ∘ d₁ : O → VO) = ι from
@@ -86,8 +86,8 @@ theorem SpatialNeck.exists_diffeomorph_sphere_of_product_structure
       ← hemetric]
     refine Eq.trans ?_ (Diffeomorph.pullbackMetricCross_inner g Phi o.val v w).symm
     rw [SmoothRiemannianMetric.restrictOpen_inner, hιmfd, hιmfd]
-    exact congrArg (fun q => g.inner q (mfderiv (J.prod 𝓘(ℝ)) I3 Phi o.val v)
-      (mfderiv (J.prod 𝓘(ℝ)) I3 Phi o.val w)) (hιval o)
+    exact congrArg (fun q => g.inner q (mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel Phi o.val v)
+      (mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel Phi o.val w)) (hιval o)
   have heps0 : 0 < eps := nk.eps_pos
   have hs : (0 : ℝ) ∈ Ioo (-eps⁻¹) eps⁻¹ :=
     ⟨neg_lt_zero.mpr (inv_pos.mpr heps0), inv_pos.mpr heps0⟩

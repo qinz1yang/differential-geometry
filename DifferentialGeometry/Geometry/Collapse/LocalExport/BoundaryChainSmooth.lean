@@ -170,23 +170,23 @@ theorem map_contDiffAt (σ : BoundaryStageSlot D st Kj Ξ sg cw) {x : _}
     (hx : x ∈ Φ.stageCloud st) {z : _} (hz : z ∈ ball x (D.stageRadius st sg x)) :
     ContDiffAt ℝ ∞ σ.map z := by
   cases σ with
-  | active O => exact O.ambient_contDiffAt (mem_cfs15Omega_of_mem hx hz)
+  | active O => exact O.ambient_contDiffAt (mem_cloudDomain_of_mem hx hz)
   | inactive _ _ => exact contDiffAt_id
 
 end BoundaryStageSlot
 
 theorem stageProj_mem_stageQ (st : Fin 3) (z : BoundaryAmbient S.IntTag
-    (Fin S.packet.cusp.count)) : Φ.stageProj st z ∈ Φ.stageQ st :=
+    (Fin S.boundaryCollar.cusp.count)) : Φ.stageProj st z ∈ Φ.stageQ st :=
   LinearMap.mem_range_self _ z
 
 theorem norm_stageProj_sub_le (st : Fin 3) (z z' : BoundaryAmbient S.IntTag
-    (Fin S.packet.cusp.count)) : ‖Φ.stageProj st z - Φ.stageProj st z'‖ ≤ ‖z - z'‖ := by
+    (Fin S.boundaryCollar.cusp.count)) : ‖Φ.stageProj st z - Φ.stageProj st z'‖ ≤ ‖z - z'‖ := by
   rw [← map_sub, ← stageQ_starProjection]
   exact Submodule.norm_starProjection_apply_le _ _
 
 theorem adjust_sub_le {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
     (σ : BoundaryStageSlot D st Kj Ξ sg cw) {x z : BoundaryAmbient S.IntTag
-      (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st) {r : ℝ}
+      (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ Φ.stageCloud st) {r : ℝ}
     (hr : D.stageRadius st sg x = r) (hz : ‖Φ.stageProj st z - x‖ < r)
     (hψ : Φ.cutoff st z ∈ Icc (0 : ℝ) 1) :
     ‖Φ.adjust st σ.map z - z‖ ≤ Ξ * r + ‖Φ.stageProj st z - x‖ := by
@@ -204,13 +204,13 @@ theorem adjust_sub_le {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ} {
       ≤ Ξ * D.stageRadius st sg x + ‖Φ.stageProj st z - x‖ := by
         with_reducible
           exact norm_adjustmentMap_sub_le_of_affine
-            (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) (Φ.stageQ st)
+            (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) (Φ.stageQ st)
             (D.stagePlane st x) σ.map (Φ.cutoff st) hw hψ hval
     _ = Ξ * r + ‖Φ.stageProj st z - x‖ := by rw [hr]
 
 theorem adjust_contDiffAt {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ}
     {Ξ sg cw : ℝ} (σ : BoundaryStageSlot D st Kj Ξ sg cw) {x z : BoundaryAmbient
-      S.IntTag (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st) {r : ℝ}
+      S.IntTag (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ Φ.stageCloud st) {r : ℝ}
     (hr : D.stageRadius st sg x = r) (hz : ‖Φ.stageProj st z - x‖ < r)
     (hψ : ContDiffAt ℝ ∞ (Φ.cutoff st) z) : ContDiffAt ℝ ∞ (Φ.adjust st σ.map) z := by
   have hball : Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) := by
@@ -220,30 +220,30 @@ theorem adjust_contDiffAt {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : �
   exact σ.map_contDiffAt hx hball
 
 theorem adjust_contDiffAt_of_notMem (st : Fin 3)
-    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
-    {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    (a : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+    {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hz : z ∉ tsupport (Φ.cutoff st)) : ContDiffAt ℝ ∞ (Φ.adjust st a) z :=
   adjustmentMap_contDiffAt _ _ _ (Or.inl hz)
 
 theorem adjust_eq_of_notMem (st : Fin 3)
-    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
-    {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    (a : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+    {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hz : z ∉ tsupport (Φ.cutoff st)) : Φ.adjust st a z = z :=
   adjustmentMap_eq_of_notMem_tsupport _ _ _ hz
 
 private theorem adjust_comp_contMDiff_of_tube_BAUGD {D : BoundaryAugmentedData S Φ}
     {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ} (σ : BoundaryStageSlot D st Kj Ξ sg cw)
-    {f x : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
+    {f x : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     {r : W.Carrier → ℝ}
     (hf : ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞ f)
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞ f)
     (h : ∀ p, f p ∈ tsupport (Φ.cutoff st) →
       x p ∈ Φ.stageCloud st ∧ D.stageRadius st sg (x p) = r p ∧
       ‖Φ.stageProj st (f p) - x p‖ < r p ∧ ContDiffAt ℝ ∞ (Φ.cutoff st) (f p)) :
     ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞
       (Φ.adjust st σ.map ∘ f) := by
   intro p
   have hΨ : ContDiffAt ℝ ∞ (Φ.adjust st σ.map) (f p) := by
@@ -255,21 +255,21 @@ private theorem adjust_comp_contMDiff_of_tube_BAUGD {D : BoundaryAugmentedData S
 
 end SlotLevel
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {D : BoundaryAugmentedData S (markerStageSlotsWithScale S)} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
 
 theorem g₁_apply (p : W.Carrier) :
     C.g₁ p = (markerStageSlotsWithScale S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p) := by
   have hg : ∀ (Φ' : BoundaryInteriorSlots S) (D' : BoundaryAugmentedData S Φ')
-      (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ),
+      (C' : BoundaryStageChain D' Kj Ξ Sg eg c cw bcut bder κ),
       C'.g₁ = C'.Ψ 0 ∘ S.boundaryOriginalMap := fun _ _ _ => rfl
   have hΨ : ∀ (Φ' : BoundaryInteriorSlots S) (D' : BoundaryAugmentedData S Φ')
-      (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ)
-      (f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
+      (C' : BoundaryStageChain D' Kj Ξ Sg eg c cw bcut bder κ)
+      (f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)),
       C'.Ψ 0 ∘ f = Φ'.adjust 0 (C'.slot 0).map ∘ f := fun _ _ _ _ => rfl
   rw [hg (markerStageSlotsWithScale S) D C,
     hΨ (markerStageSlotsWithScale S) D C (S.boundaryOriginalMap)]
@@ -280,14 +280,14 @@ theorem g₂_apply (p : W.Carrier) :
   by
     have hg₂_eq_comp_g₁_BAUGD :
         ∀ (Φ' : BoundaryInteriorSlots S) (D' : BoundaryAugmentedData S Φ')
-          (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ),
+          (C' : BoundaryStageChain D' Kj Ξ Sg eg c cw bcut bder κ),
           C'.g₂ = C'.Ψ 1 ∘ C'.g₁ := by
       intro Φ' D' C'
       rfl
     have hΨ_eq_comp_BAUGD :
         ∀ (Φ' : BoundaryInteriorSlots S) (D' : BoundaryAugmentedData S Φ')
-          (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ)
-          (f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
+          (C' : BoundaryStageChain D' Kj Ξ Sg eg c cw bcut bder κ)
+          (f : W.Carrier → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)),
           C'.Ψ 1 ∘ f = Φ'.adjust 1 (C'.slot 1).map ∘ f := by
       intro Φ' D' C' f
       rfl
@@ -416,16 +416,16 @@ private theorem stage_smooth_F_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ �
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) :
     ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞ S.boundaryOriginalMap :=
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞ S.boundaryOriginalMap :=
   S.boundaryOriginalMap_smooth hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
 
 private theorem stage_smooth_g1_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) :
     ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞ C.g₁ := by
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞ C.g₁ := by
   have hF : ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞ S.boundaryOriginalMap :=
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞ S.boundaryOriginalMap :=
     stage_smooth_F_BAUGD hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
   have hN := C.numbers
   have hB := C.cutoff_bindings
@@ -442,7 +442,7 @@ private theorem stage_smooth_g2_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ 
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) :
     ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞ C.g₂ := by
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞ C.g₂ := by
   have h1 := stage_smooth_g1_BAUGD (C := C) hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
   have hN := C.numbers
   have hB := C.cutoff_bindings
@@ -458,11 +458,11 @@ private theorem stage_smooth_g2_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ 
   refine ⟨hx, stageRadius_of_mem D hΔ (Sg 1) hx, hz', ?_⟩
   have hscale := (hB.2.1.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩).1
   rw [sub_self, zero_smul, zero_add, one_smul] at hscale
-  have hmem : C.g₁ p ∈ {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) |
+  have hmem : C.g₁ p ∈ {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) |
       0 < S.scaleMarker z} := by
     rw [g₁_apply]
     exact hscale
-  have hopen : IsOpen {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) |
+  have hopen : IsOpen {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) |
       0 < S.scaleMarker z} :=
     isOpen_lt continuous_const S.scaleMarker.continuous
   exact hB.2.1.1.contDiffAt (hopen.mem_nhds hmem)
@@ -471,7 +471,7 @@ private theorem stage_smooth_E_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ �
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (he : e ≤ 1 / 10) :
     ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞ C.E := by
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞ C.E := by
   have h2 := stage_smooth_g2_BAUGD (C := C) hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
   have hN := C.numbers
   have hB := C.cutoff_bindings
@@ -490,7 +490,7 @@ private theorem stage_smooth_E_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ �
 theorem stage_smooth (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) :
     ∀ k : Fin 4, ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞ (C.stage k) := by
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞ (C.stage k) := by
   intro k
   fin_cases k
   · exact stage_smooth_F_BAUGD hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
@@ -500,7 +500,7 @@ theorem stage_smooth (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ
 
 theorem contMDiff_E (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) :
-    ContMDiff W.model 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞ C.E :=
+    ContMDiff W.model 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞ C.E :=
   C.stage_smooth hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he 3
 
 theorem continuous_scale (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -508,6 +508,6 @@ theorem continuous_scale (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) 
     Continuous C.scale :=
   S.scaleMarker.continuous.comp (C.contMDiff_E hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he).continuous
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 end DifferentialGeometry.Geometry.Collapse

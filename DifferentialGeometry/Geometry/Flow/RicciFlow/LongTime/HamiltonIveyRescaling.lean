@@ -15,10 +15,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem rescaledHIParam_pos {a₀ c : ℝ} (ha₀ : 0 < a₀) (hc : 0 < c) : 0 < a₀ / c :=
+theorem rescaled_hamilton_ivey_parameter_pos {a₀ c : ℝ} (ha₀ : 0 < a₀) (hc : 0 < c) : 0 < a₀ / c :=
   div_pos ha₀ hc
 
-theorem RetainedCoreHistory.rescale_initialHI (H : RetainedCoreHistory.{u}) {c : ℝ}
+theorem RetainedCoreHistory.rescale_initial_hamilton_ivey (H : RetainedCoreHistory.{u}) {c : ℝ}
     (hc : 0 < c) (j : Fin (H.eventCount + 1)) {a₀ : ℝ} (ha₀ : 0 < a₀)
     (hHI : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric j) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt (H.initialMetric j) x) (x : (H.stage j).Carrier) :
@@ -84,9 +84,9 @@ theorem hpinch_rescaled_late {T₁ : ℝ} (hT₁ : 0 < T₁) :
   exact hP (fun n => (H n).rescale (c n) (hc n))
     (fun n => (pF n).rescale (c n) (hc n))
     (fun n i => (recordsF n i).rescale (c n) (hc n))
-    (fun n => a₀ n / c n) T₀ (fun n => rescaledHIParam_pos (ha₀ n) (hc n))
-    (fun n => (hT n).trans (le_add_of_nonneg_left (rescaledHIParam_pos (ha₀ n) (hc n)).le))
-    (fun n x => (H n).rescale_initialHI (hc n) 0 (ha₀ n) (hHI n) x)
+    (fun n => a₀ n / c n) T₀ (fun n => rescaled_hamilton_ivey_parameter_pos (ha₀ n) (hc n))
+    (fun n => (hT n).trans (le_add_of_nonneg_left (rescaled_hamilton_ivey_parameter_pos (ha₀ n) (hc n)).le))
+    (fun n x => (H n).rescale_initial_hamilton_ivey (hc n) 0 (ha₀ n) (hHI n) x)
 
 theorem hpinch_rescaled_const {T₁ : ℝ} (hT₁ : 0 < T₁) :
     ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧

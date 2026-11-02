@@ -55,7 +55,7 @@ theorem hasDerivAt_drho_line {ρ : ℂ → ℝ} {p x : ℂ} {ε : ℝ}
 
 def wlF (ρ : ℂ → ℝ) (p x a b : ℂ) (ε : ℝ) : ℝ := ρ (p + ε • x) * ‖a + ε • b‖
 
-def wlG1 (ρ : ℂ → ℝ) (p x a b : ℂ) (ε : ℝ) : ℝ :=
+def weightedLengthSliceDeriv (ρ : ℂ → ℝ) (p x a b : ℂ) (ε : ℝ) : ℝ :=
   fderiv ℝ ρ (p + ε • x) x * ‖a + ε • b‖ +
     ρ (p + ε • x) * (inner ℝ (a + ε • b) b / ‖a + ε • b‖)
 
@@ -66,14 +66,14 @@ def wlG2 (ρ : ℂ → ℝ) (p x a b : ℂ) (ε : ℝ) : ℝ :=
 
 theorem hasDerivAt_wlF {ρ : ℂ → ℝ} {p x a b : ℂ} {ε : ℝ}
     (hρ : DifferentiableAt ℝ ρ (p + ε • x)) (h : a + ε • b ≠ 0) :
-    HasDerivAt (wlF ρ p x a b) (wlG1 ρ p x a b ε) ε :=
+    HasDerivAt (wlF ρ p x a b) (weightedLengthSliceDeriv ρ p x a b ε) ε :=
   (hasDerivAt_rho_line hρ).mul (hasDerivAt_norm_line a b h)
-    |>.congr_deriv (by simp only [wlG1])
+    |>.congr_deriv (by simp only [weightedLengthSliceDeriv])
 
-theorem hasDerivAt_wlG1 {ρ : ℂ → ℝ} {p x a b : ℂ} {ε : ℝ}
+theorem hasDerivAt_weightedLengthSliceDeriv {ρ : ℂ → ℝ} {p x a b : ℂ} {ε : ℝ}
     (hρ : DifferentiableAt ℝ ρ (p + ε • x))
     (hρ' : DifferentiableAt ℝ (fderiv ℝ ρ) (p + ε • x)) (h : a + ε • b ≠ 0) :
-    HasDerivAt (wlG1 ρ p x a b) (wlG2 ρ p x a b ε) ε :=
+    HasDerivAt (weightedLengthSliceDeriv ρ p x a b) (wlG2 ρ p x a b ε) ε :=
   (((hasDerivAt_drho_line hρ').mul (hasDerivAt_norm_line a b h)).add
     ((hasDerivAt_rho_line hρ).mul (hasDerivAt_ratio_line a b h)))
     |>.congr_deriv (by simp only [wlG2]; ring)

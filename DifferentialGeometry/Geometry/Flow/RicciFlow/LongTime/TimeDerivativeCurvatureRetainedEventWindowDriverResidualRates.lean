@@ -426,7 +426,7 @@ def TimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventW
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-theorem drvDTCg_HNO_at_seq
+theorem timeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventWindow_uniform_of_sequenceRates
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Ctd : ℝ≥0}
@@ -524,6 +524,6 @@ theorem uniformTimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRet
   exact ⟨DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} εb, DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} εb,
     e2.symm ▸ (Classical.choose_spec (Classical.choose_spec hX)).1,
     DifferentialGeometry.RicciFlow.LongTime.one_le_csSeq.{u} εb,
-    fun hanti hder h1 h2 h3 h => drvDTCg_HNO_at_seq hε hε' hanti hder h1 h2 h3 h⟩
+    fun hanti hder h1 h2 h3 h => timeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventWindow_uniform_of_sequenceRates hε hε' hanti hder h1 h2 h3 h⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

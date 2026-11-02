@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixCanonicalLateCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixCanonicalWitnessResidual
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
@@ -972,7 +972,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_loc :
     (F := F) (q := q) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
-      (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hL1 hL2)
+      (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness ε) hL1 hL2)
     ?_ ?_
     (hF' hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm
   · intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT

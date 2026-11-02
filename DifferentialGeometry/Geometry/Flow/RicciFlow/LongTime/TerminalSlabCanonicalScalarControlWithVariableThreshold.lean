@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVKappaClosure
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLateWindow
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Topology.EMetricSpace.TriangleBounds
@@ -255,7 +255,7 @@ theorem regionalKappa_of_closure (K : RetainedCoreHistory.{u})
 
 end RetainedCoreHistory
 
-theorem ObservedHistory.hUVGF_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.terminal_slab_canonical_control_of_selection_with_variable_threshold {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)

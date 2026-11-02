@@ -12,7 +12,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.Transition361
+import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
 
 open Set
 
@@ -23,12 +23,12 @@ universe u
 def IsNullHomotopic {X : Type u} [TopologicalSpace X] (γ : freeLoop X) : Prop :=
   ∃ x : X, γ.Homotopic (ContinuousMap.const _ x)
 
-def Moise251 : Prop :=
+def NormalSystemHasNonsingularCell : Prop :=
   ∀ {N : ℕ} (S : NormalSystem (EuclideanSpace ℝ (Fin N))),
     Nonempty (NormalSystem.NonsingularCell S)
 
 open Classical in
-def Moise252 : Prop :=
+def OrientableLoopTheorem : Prop :=
   ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) (_ : Finite K.faces),
     IsCombinatorialManifoldWithBoundary 3 K → IsOrientable 3 K →
@@ -49,7 +49,7 @@ def Moise252 : Prop :=
               (connectedComponentComplex (boundaryComplex 3 K) c).space)).Nullhomotopic
 
 open Classical in
-def Moise264 : Prop :=
+def ExtendedLoopTheorem : Prop :=
   ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) (_ : Finite K.faces),
     IsCombinatorialManifoldWithBoundary 3 K →
@@ -78,20 +78,20 @@ def IsSphericalShell {E : Type u} [TopologicalSpace E] (X B₀ B₁ : Set E) : P
     B₀ = Subtype.val '' (φ '' {p | (p.2 : ℝ) = 0}) ∧
     B₁ = Subtype.val '' (φ '' {p | (p.2 : ℝ) = 1})
 
-def Moise304 : Prop :=
+def SphericalShellContainsSeparatingPLSphere : Prop :=
   ∀ (X B₀ B₁ : Set (EuclideanSpace ℝ (Fin 3))),
     IsSphericalShell X B₀ B₁ →
     ∃ B : Set (EuclideanSpace ℝ (Fin 3)),
       IsPLSphere 2 B ∧ B ⊆ interior X ∧ Separates B B₀ B₁
 
-def Moise305 : Prop :=
+def NestedCellsContainPLBall : Prop :=
   ∀ (C₁ C₂ : Set (EuclideanSpace ℝ (Fin 3))),
     IsTopologicalCell 3 C₁ → IsTopologicalCell 3 C₂ → C₁ ⊆ interior C₂ →
     IsSphericalShell (closure (C₂ \ C₁)) (frontier C₁) (frontier C₂) →
     ∃ C : Set (EuclideanSpace ℝ (Fin 3)),
       IsPLBall 3 C ∧ C₁ ⊆ interior C ∧ C ⊆ interior C₂
 
-def Moise341 : Prop :=
+def PLBallEmbeddingApproximation : Prop :=
   ∀ (C : Set (EuclideanSpace ℝ (Fin 3))), IsPLBall 3 C →
     ∀ h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
       ContinuousOn h C → InjOn h C →
@@ -110,7 +110,7 @@ def IsToroidalShell {E : Type u} [TopologicalSpace E] (Y T₀ T₁ : Set E) : Pr
     T₀ = Subtype.val '' (φ '' {p | (p.2 : ℝ) = 0}) ∧
     T₁ = Subtype.val '' (φ '' {p | (p.2 : ℝ) = 1})
 
-def Moise306 : Prop :=
+def ToroidalShellContainsSeparatingPLTorus : Prop :=
   ∀ (Y T₀ T₁ : Set (EuclideanSpace ℝ (Fin 3))),
     IsToroidalShell Y T₀ T₁ →
     ∃ T : Set (EuclideanSpace ℝ (Fin 3)),
@@ -120,7 +120,7 @@ def HasCylindricalDiagram (S : Set (EuclideanSpace ℝ (Fin 3))) : Prop :=
   ∃ f : (Fin 3 → ℝ) × ℝ → EuclideanSpace ℝ (Fin 3),
     IsCylindricalDiagram f (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) S
 
-def Moise307 : Prop :=
+def NestedSolidToriContainCylindricalSolidTorus : Prop :=
   ∀ (S₁ S₂ : Set (EuclideanSpace ℝ (Fin 3))),
     IsTopologicalSolidTorus S₁ → IsTopologicalSolidTorus S₂ → S₁ ⊆ interior S₂ →
     IsToroidalShell (closure (S₂ \ S₁)) (frontier S₁) (frontier S₂) →
@@ -128,7 +128,7 @@ def Moise307 : Prop :=
       HasCylindricalDiagram S ∧ S₁ ⊆ interior S ∧ S ⊆ interior S₂
 
 open Classical in
-def Moise331 : Prop :=
+def PLGraphEmbeddingApproximation : Prop :=
   ∀ (L : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) (_ : Finite L.faces),
     (∀ s ∈ L.faces, s.card ≤ 2) →
     (∃ e ∈ L.faces, e.card = 2) →
@@ -155,7 +155,7 @@ def Moise331 : Prop :=
           ∀ x ∈ (derivedNeighborhood T L').space, dist (f x) (h x) < ε
 
 open Classical in
-theorem Moise331.applies_to_tetrahedron_oneSkeleton (h331 : Moise331) :
+theorem PLGraphEmbeddingApproximation.applies_to_tetrahedron_oneSkeleton (h331 : PLGraphEmbeddingApproximation) :
     ∃ L : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)),
       L.faces.Finite ∧
       (∃ v : L.vertices,
@@ -183,7 +183,7 @@ theorem Moise331.applies_to_tetrahedron_oneSkeleton (h331 : Moise331) :
   exact ⟨L, hfin, hbranch, h331 L inferInstance hdim hedge hconn hend⟩
 
 open Classical in
-def Moise351 : Prop :=
+def RegularNeighborhoodPLApproximation : Prop :=
   ∀ {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [SecondCountableTopology M₁]
     [MetricSpace M₂] [SecondCountableTopology M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
@@ -249,7 +249,7 @@ def IsSpine (S J : Set (EuclideanSpace ℝ (Fin 3))) : Prop :=
     p ∈ interior (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) ∧
     J = Subtype.val '' (φ '' {q | (q.1 : EuclideanSpace ℝ (Fin 2)) = p})
 
-def Moise308 : Prop :=
+def SpineCarriesFundamentalGroupOnto : Prop :=
   ∀ (S J : Set (EuclideanSpace ℝ (Fin 3))),
     HasCylindricalDiagram S → IsSpine S J →
     ∀ hJS : J ⊆ S, ∀ x : J,
@@ -267,7 +267,7 @@ def IsPLAnnulusWithEnds (X J₀ J₁ : Set E3) : Prop :=
     IsPLHomeomorphOn ρ (J ×ˢ Icc (0 : ℝ) 1) X ∧
     J₀ = ρ '' (J ×ˢ {(0 : ℝ)}) ∧ J₁ = ρ '' (J ×ˢ {(1 : ℝ)})
 
-def Moise303 : Prop :=
+def SeparationPreservingAnnularSplit : Prop :=
   ∀ (M H K C Δ D₁ D₂ Ω : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3),
     IsOpen M → IsConnected M → H ⊆ M → K ⊆ M → Disjoint H K →
     IsClosed (((↑) : M → E3) ⁻¹' H) → IsClosed (((↑) : M → E3) ⁻¹' K) →
@@ -290,7 +290,7 @@ def Moise303 : Prop :=
       C' = (C \ (A₁ \ (r '' stdSimplexBoundary 2 ∪ J₁))) ∪ Δ₁
 
 open Classical in
-def Moise286 : Prop :=
+def AnnularComponentBetweenPLSpheres : Prop :=
   ∀ (S : Set E3), IsCombinatorialSolidTorus S → ∀ (n : ℕ) (G : Fin n → Set E3), 1 < n →
     (∀ i, IsPLSphere 1 (G i)) → (∀ i, G i ⊆ frontier S) →
     Pairwise (fun i j => Disjoint (G i) (G j)) →
@@ -301,7 +301,7 @@ def Moise286 : Prop :=
       IsPLAnnulusWithEnds (closure (connectedComponentIn (frontier S \ ⋃ i, G i) x)) (G i) (G j)
 
 open Classical in
-def Moise267 : Prop :=
+def UnboundedComplementFrontierOfThreeSurfaces : Prop :=
   ∀ M : Fin 3 → Geometry.SimplicialComplex ℝ E3, (∀ i, (M i).faces.Finite) →
     (∀ i, IsCombinatorialManifoldWithBoundary 2 (M i)) → (∀ i, IsConnected (M i).space) →
     (∀ i j, (boundaryComplex 2 (M i)).space = (boundaryComplex 2 (M j)).space) →

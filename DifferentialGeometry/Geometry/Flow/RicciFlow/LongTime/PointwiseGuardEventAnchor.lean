@@ -31,7 +31,7 @@ def PickedBallWindowSeedGuarded (β Rad qthr : ℝ) (Ct : ℝ≥0) (K : Retained
     ∀ v' ∈ Ioo (K.time j.castSucc) v,
     v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
     qthr < (K.toHistory.event j).incoming.flow.scalar v' x →
-    GuardKX ((K.toHistory.event j).incoming.flow.scalar v) qthr Ct v v' x →
+    ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) qthr Ct v v' x →
     riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v') O x ≤ D
 
 def PickedBallGradGuarded (β Rad qthr : ℝ) (Ct Cgrad : ℝ≥0) (K : RetainedCoreHistory.{u})
@@ -41,7 +41,7 @@ def PickedBallGradGuarded (β Rad qthr : ℝ) (Ct Cgrad : ℝ≥0) (K : Retained
     ∀ v' ∈ Ioo (K.time j.castSucc) v,
     v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
     qthr < (K.toHistory.event j).incoming.flow.scalar v' x →
-    GuardKX ((K.toHistory.event j).incoming.flow.scalar v) qthr Ct v v' x →
+    ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) qthr Ct v v' x →
     ∀ ξ : TangentSpace ThreeModel x,
       |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
         Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
@@ -55,7 +55,7 @@ def PickedBallKappaGuarded (β Rad ρ κ qthr : ℝ) (Ct : ℝ≥0) (K : Retaine
     K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
     ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
         (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
-    GuardKX ((K.toHistory.event j).incoming.flow.scalar v) qthr Ct v τ z →
+    ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) qthr Ct v τ z →
     ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
     ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
       ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -123,19 +123,19 @@ def TopAnchorInputsGuarded (β : ℝ) (H : ℕ → RetainedCoreHistory.{u})
           t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
           q < ((H n).toHistory.event j).incoming.flow.scalar v
             (B.point j.castSucc hf (Fin.le_last _)) →
-          GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) v z →
+          ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) v z →
           |derivWithin (fun w => ((H n).toHistory.event j).incoming.flow.scalar w
             (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
             Ctime * ((H n).toHistory.event j).incoming.flow.scalar v
               (B.point j.castSucc hf (Fin.le_last _)) ^ 2) ∧
         (∀ x ∈ U, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
           t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
-          q < (G n).flow.scalar v x → GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) v x →
+          q < (G n).flow.scalar v x → ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) v x →
           |derivWithin (fun w => (G n).flow.scalar w x) (Iic v) v| ≤
             Ctime * (G n).flow.scalar v x ^ 2) ∧
         (∀ x ∈ U, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
           t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
-          q < (G n).flow.scalar v x → GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) v x →
+          q < (G n).flow.scalar v x → ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) v x →
           ∀ w : TangentSpace ThreeModel x,
             |scalarDifferential (G n).flow v x w| ≤
               Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
@@ -152,7 +152,7 @@ def TopAnchorInputsGuarded (β : ℝ) (H : ℕ → RetainedCoreHistory.{u})
           let B := (H n).extendHorizon T ((hend n) ▸ hT.le) ((G n).closedPrefix T hT hTs) (hGi n)
           let tm : Icc (0 : ℝ) B.horizon :=
             ⟨T, (H n).horizon_nonneg.trans ((hend n) ▸ hT.le), le_rfl⟩
-          ∀ z ∈ U, GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) T z →
+          ∀ z ∈ U, ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) T z →
           ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
           ∀ (b : ℝ), 0 < b → b ≤ ρ →
             B.toHistory.isParabolicallyRmControlledBall tm yy b →
@@ -197,7 +197,7 @@ theorem TopAnchorInputs.toGuarded {β : ℝ} {s t : ℕ → ℝ}
   intro T hT hTs hTt haT _ _ z hz _
   exact hkap T hT hTs hTt haT z hz
 
-theorem hanchor0_of_shortSLTGuarded_top {β : ℝ} (hX : ShortSLTGuarded.{u} β)
+theorem horizon_scalar_comparison_of_guarded_short_scalar_window {β : ℝ} (hX : ShortSLTGuarded.{u} β)
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -238,7 +238,7 @@ theorem hanchor0_of_topInputsGuarded {β : ℝ} (hβ : 0 < β)
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
       (fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl)
-      (fun n => (K n).final_initial ((htl n).trans (htK n))) t yG) :
+      (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) t yG) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
       ∀ z ∈ riemannianBallOf ((((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
           ((htl n).trans (htK n)) le_rfl).flow.base.metric (t n)) (yG n)
@@ -248,12 +248,12 @@ theorem hanchor0_of_topInputsGuarded {β : ℝ} (hβ : 0 < β)
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) z ≤
           Q * (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) (yG n) :=
-  hanchor0_of_shortSLTGuarded_top (shortSLT_guarded hβ)
+  horizon_scalar_comparison_of_guarded_short_scalar_window (shortSLT_guarded hβ)
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) (fun n => (K n).prefixAt_time_last _)
-    (fun n => (K n).final_initial ((htl n).trans (htK n))) htl htK hin
+    (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) htl htK hin
 
 theorem hanchor0_event_of_topInputsGuarded {β : ℝ} (hβ : 0 < β)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -269,7 +269,7 @@ theorem hanchor0_event_of_topInputsGuarded {β : ℝ} (hβ : 0 < β)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  hanchor0_of_shortSLTGuarded_top (shortSLT_guarded hβ)
+  horizon_scalar_comparison_of_guarded_short_scalar_window (shortSLT_guarded hβ)
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
@@ -387,7 +387,7 @@ theorem pickedBallDeriv_guarded {Cg β : ℝ} {Ct : ℝ≥0}
       ∀ v' ∈ Ioo ((K n).time j.castSucc) v,
       v - β / ((K n).toHistory.event j).incoming.flow.scalar v w ≤ v' →
       Cg * R n < ((K n).toHistory.event j).incoming.flow.scalar v' x →
-      GuardKX (((K n).toHistory.event j).incoming.flow.scalar v) (Cg * R n) Ct v v' x →
+      ScalarBackwardTimeGuard (((K n).toHistory.event j).incoming.flow.scalar v) (Cg * R n) Ct v v' x →
       |derivWithin (fun s => ((K n).toHistory.event j).incoming.flow.scalar s x) (Iic v') v'| ≤
         Ctg * ((K n).toHistory.event j).incoming.flow.scalar v' x ^ 2 := by
   intro x hx v' hv' hwin hRx hg
@@ -485,7 +485,7 @@ theorem pickedBallWindowSeedGuarded_top {Cg β Rad : ℝ} {Ct : ℝ≥0}
             ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal (L n / Real.sqrt (R n))) := by
   intro x hx v' hv' _ _ hg
-  unfold GuardKX at hg
+  unfold ScalarBackwardTimeGuard at hg
   have hqM : Cg * R n ≤
       max (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) x) (Cg * R n) :=
     le_max_right _ _
@@ -771,7 +771,7 @@ theorem picked_ball_time_deriv_on_guard_eventually {Cg β : ℝ} {Ct : ℝ≥0}
         ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
         t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
         Cg * R n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x →
-        GuardKX (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) (Cg * R n) Ct
+        ScalarBackwardTimeGuard (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) (Cg * R n) Ct
           (t n) v x →
         |derivWithin (fun w => ((K n).toHistory.event (j n)).incoming.flow.scalar w x)
             (Iic v) v| ≤
@@ -893,19 +893,19 @@ theorem topAnchorInputsGuarded_of_local {β : ℝ} {s t : ℕ → ℝ} {H : ℕ 
           t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
           q < ((H n).toHistory.event j).incoming.flow.scalar v
             (B.point j.castSucc hf (Fin.le_last _)) →
-          GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) v z →
+          ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) v z →
           |derivWithin (fun w => ((H n).toHistory.event j).incoming.flow.scalar w
             (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
             Ctime * ((H n).toHistory.event j).incoming.flow.scalar v
               (B.point j.castSucc hf (Fin.le_last _)) ^ 2) ∧
         (∀ x ∈ U, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
           t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
-          q < (G n).flow.scalar v x → GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) v x →
+          q < (G n).flow.scalar v x → ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) v x →
           |derivWithin (fun w => (G n).flow.scalar w x) (Iic v) v| ≤
             Ctime * (G n).flow.scalar v x ^ 2) ∧
         (∀ x ∈ U, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
           t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
-          q < (G n).flow.scalar v x → GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) v x →
+          q < (G n).flow.scalar v x → ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) v x →
           ∀ w : TangentSpace ThreeModel x,
             |scalarDifferential (G n).flow v x w| ≤
               Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
@@ -922,7 +922,7 @@ theorem topAnchorInputsGuarded_of_local {β : ℝ} {s t : ℕ → ℝ} {H : ℕ 
           let B := (H n).extendHorizon T ((hend n) ▸ hT.le) ((G n).closedPrefix T hT hTs) (hGi n)
           let tm : Icc (0 : ℝ) B.horizon :=
             ⟨T, (H n).horizon_nonneg.trans ((hend n) ▸ hT.le), le_rfl⟩
-          ∀ z ∈ U, GuardKX ((G n).flow.scalar (t n)) q Ctime (t n) T z →
+          ∀ z ∈ U, ScalarBackwardTimeGuard ((G n).flow.scalar (t n)) q Ctime (t n) T z →
           ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
           ∀ (b : ℝ), 0 < b → b ≤ ρ →
             B.toHistory.isParabolicallyRmControlledBall tm yy b →
@@ -941,7 +941,7 @@ theorem topAnchorInputsGuarded_of_local {β : ℝ} {s t : ℕ → ℝ} {H : ℕ 
   obtain ⟨q, ρ, hq, hqC, U, hU, hwit, hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ⟩ := hl
   exact ⟨q, ρ, hq, hqC, hR1, hR2, p n, T₀ n, hT, records n, hcan n, hD.trans (hDrad n), hord n,
     hac, U, hU, hwit, hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ,
-    fun hc => absurd hc (notCWP_of_hnot (hscale n) (hD2.trans hD) hθn (hnot n))⟩
+    fun hc => absurd hc (not_exists_standardCapWindowPoint_of_le (hscale n) (hD2.trans hD) hθn (hnot n))⟩
 
 theorem hlocalGuarded_of_pickedBall_top {β : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
@@ -985,7 +985,7 @@ theorem hlocalGuarded_of_pickedBall_top {β : ℝ} {K : ℕ → RetainedCoreHist
         ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
         t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
         qthr n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x →
-        GuardKX (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) (qthr n) Ctime
+        ScalarBackwardTimeGuard (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) (qthr n) Ctime
           (t n) v x →
         |derivWithin (fun w => ((K n).toHistory.event (j n)).incoming.flow.scalar w x)
             (Iic v) v| ≤
@@ -1014,7 +1014,7 @@ theorem hlocalGuarded_of_pickedBall_top {β : ℝ} {K : ℕ → RetainedCoreHist
           t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
           q < (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar v
             (B.point i.castSucc hf (Fin.le_last _)) →
-          GuardKX (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) q Ctime'
+          ScalarBackwardTimeGuard (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) q Ctime'
             (t n) v z →
           |derivWithin (fun w =>
               (((K n).prefixAt (j n).castSucc).toHistory.event i).incoming.flow.scalar w
@@ -1024,7 +1024,7 @@ theorem hlocalGuarded_of_pickedBall_top {β : ℝ} {K : ℕ → RetainedCoreHist
         (∀ x ∈ U, ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
           t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
           q < ((K n).toHistory.event (j n)).incoming.flow.scalar v x →
-          GuardKX (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) q Ctime'
+          ScalarBackwardTimeGuard (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) q Ctime'
             (t n) v x →
           |derivWithin (fun w => ((K n).toHistory.event (j n)).incoming.flow.scalar w x)
               (Iic v) v| ≤
@@ -1032,7 +1032,7 @@ theorem hlocalGuarded_of_pickedBall_top {β : ℝ} {K : ℕ → RetainedCoreHist
         (∀ x ∈ U, ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
           t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
           q < ((K n).toHistory.event (j n)).incoming.flow.scalar v x →
-          GuardKX (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) q Ctime'
+          ScalarBackwardTimeGuard (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) q Ctime'
             (t n) v x →
           ∀ w : TangentSpace ThreeModel x,
             |scalarDifferential ((K n).toHistory.event (j n)).incoming.flow v x w| ≤
@@ -1062,7 +1062,7 @@ theorem hlocalGuarded_of_pickedBall_top {β : ℝ} {K : ℕ → RetainedCoreHist
           let tm : Icc (0 : ℝ) B.horizon :=
             ⟨T, ((K n).prefixAt (j n).castSucc).horizon_nonneg.trans
               (((K n).prefixAt_time_last (j n).castSucc) ▸ hT.le), le_rfl⟩
-          ∀ z ∈ U, GuardKX (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) q Ctime'
+          ∀ z ∈ U, ScalarBackwardTimeGuard (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) q Ctime'
             (t n) T z →
           ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
           ∀ (b : ℝ), 0 < b → b ≤ ρ →
@@ -1164,7 +1164,7 @@ theorem topAnchorInputsGuarded_of_pickedBall_atEvent {β : ℝ} (hβ : β ≤ 1 
         ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
         t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
         qthr n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x →
-        GuardKX (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) (qthr n) Ctime
+        ScalarBackwardTimeGuard (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)) (qthr n) Ctime
           (t n) v x →
         |derivWithin (fun w => ((K n).toHistory.event (j n)).incoming.flow.scalar w x)
             (Iic v) v| ≤

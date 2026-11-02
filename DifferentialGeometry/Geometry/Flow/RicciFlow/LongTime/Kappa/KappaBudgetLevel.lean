@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineEndToEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineK3C11Q6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -231,7 +231,7 @@ theorem weightedMinLevel_le_levelBarrier (A : ℝ) :
 
 theorem surgeryActionBarrier_of_native_fineCap_level {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hact : ∀ n i b, CanonicalInsertion ((N.records n i).static b))
     (hδ : ∀ s, 0 ≤ s → N.params.delta s ≤ δ s)
     (hfine : KappaFineScale P g N.params α levelBarrier N.Ctime) :

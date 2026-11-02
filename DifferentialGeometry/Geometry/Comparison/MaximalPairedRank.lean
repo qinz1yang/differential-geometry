@@ -33,7 +33,7 @@ theorem exists_maximal_paired_rank
     have h := pairedChartQuality_le_rank_bound n (by omega : 0 < 1) h1top
     norm_num at h
     linarith
-  obtain ⟨x, hx, y, hy, z, hz, _, hp⟩ := exists_rank_one_packet_in_open_set
+  obtain ⟨x, hx, y, hy, z, hz, _, hp⟩ := exists_rank_one_pairedAngleComparison_in_open_set
     hcurves hO hOne (pairedChartQuality_pos n 1) hquality1
   have hP1 : P 1 := by
     refine ⟨le_rfl, z, hz, _, _, hp, ?_⟩

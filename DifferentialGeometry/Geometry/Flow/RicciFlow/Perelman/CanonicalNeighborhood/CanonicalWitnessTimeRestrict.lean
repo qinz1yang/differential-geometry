@@ -14,8 +14,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {D' : RealTimeInterval}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {D' : RealTimeInterval}
 
 def StrongNeck.timeRestrict {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
     (hD : D.carrier ⊆ D'.carrier) : StrongNeck (S.timeRestrict D') eps x t where
@@ -74,7 +74,7 @@ def RoundComponent.timeRestrict {eps : ℝ} {x : M} {t : ℝ} {U : Set M}
     RoundComponent (S.timeRestrict D') eps x t U := by
   letI : TopologicalSpace R.Z := R.topology
   letI : ChartedSpace ThreeSpace R.Z := R.charted
-  letI : IsManifold I3 ∞ R.Z := R.smooth
+  letI : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
   letI : T2Space R.Z := R.t2
   letI : CompactSpace R.Z := R.compact
   letI : ConnectedSpace R.Z := R.connected

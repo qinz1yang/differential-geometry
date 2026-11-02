@@ -33,24 +33,24 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
 
 theorem gafCloudEnlarged_fullMarker_one (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
-    ∀ x ∈ gafCloudEnlarged L Z 1, ∃ a : CGPMarkerIndex L,
+    ∀ x ∈ gafCloudEnlarged L Z 1, ∃ a : RetainedMarkerIndex L,
       blockMarkerCLM (cgpMarkerTag L Z a) x = ρ (cgpMarkerCentre L a) := by
   intro x hx
-  have hx' : x ∈ cgpProjMap L Z (cgpQ2Tags L Z) '' fc27EdgeSet L 8 := hx
+  have hx' : x ∈ cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 8 := hx
   obtain ⟨j, hj⟩ := (edge_cloud_scale L Z hΔ hΛ hsmall).2.1 x hx'
   exact ⟨.inr (.inr j), hj⟩
 
 theorem gafCloudEnlarged_fullMarker_two (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
-    ∀ x ∈ gafCloudEnlarged L Z 2, ∃ a : CGPMarkerIndex L,
+    ∀ x ∈ gafCloudEnlarged L Z 2, ∃ a : RetainedMarkerIndex L,
       blockMarkerCLM (cgpMarkerTag L Z a) x = ρ (cgpMarkerCentre L a) := by
   intro x hx
-  have hx' : x ∈ cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8 := hx
+  have hx' : x ∈ cgpProjMap L Z (cgpSlimProjectionTags L Z) '' slimCloudSet L 8 := hx
   obtain ⟨j, hj⟩ := (slim_cloud_scale L Z hΔ hΛ hsmall).2.1 x hx'
   exact ⟨.inr (.inl j), hj⟩
 
 theorem gafStage_select (hΔ : 0 ≤ Δ) (st : Fin 3)
-    (sel : BlockSpace (fun _ : CGPTag L Z => ℝ²) → X)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → X)
     (hsel : ∀ x ∈ gafCloudEnlarged L Z st, cgpProjMap L Z (gafStageTags L Z st) (sel x) = x) :
     ∀ x ∈ gafCloud L Z st, (gafStageQ L Z st).starProjection (cgpGlobalMap L Z (sel x)) = x := by
   intro x hx
@@ -101,24 +101,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_GAF5i
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_GAF5i
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_GAF5i
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem gafCloudEnlarged_fullMarker_zero
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) :
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) :
     ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
-      ∃ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∃ a : RetainedMarkerIndex P.toLocalChartFamily,
         blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) x =
           ρ (cgpMarkerCentre P.toLocalChartFamily a) := by
   intro x hx
@@ -131,10 +131,10 @@ theorem gafCloudEnlarged_fullMarker_zero
     hη, mul_one]
 
 theorem gafCloudEnlarged_fullMarker
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3) :
     ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
-      ∃ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∃ a : RetainedMarkerIndex P.toLocalChartFamily,
         blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) x =
           ρ (cgpMarkerCentre P.toLocalChartFamily a) := by
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
@@ -146,11 +146,11 @@ theorem gafCloudEnlarged_fullMarker
   · exact gafCloudEnlarged_fullMarker_two P.toLocalChartFamily P.zero hΔ hΛ hsmall
 
 theorem gafStage_fullS
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3) :
     ∀ q, (gafStageQ P.toLocalChartFamily P.zero st).starProjection
         (cgpGlobalMap P.toLocalChartFamily P.zero q) ∈ gafCloud P.toLocalChartFamily P.zero st →
-      ∃ a : CGPMarkerIndex P.toLocalChartFamily,
+      ∃ a : RetainedMarkerIndex P.toLocalChartFamily,
         blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
           ((gafStageQ P.toLocalChartFamily P.zero st).starProjection
             (cgpGlobalMap P.toLocalChartFamily P.zero q)) =

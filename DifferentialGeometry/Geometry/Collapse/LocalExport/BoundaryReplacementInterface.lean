@@ -33,8 +33,8 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-  {Bs : BoundaryGaf02Bases C} {ZC : BoundaryInitialCoresSpec C}
+  {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
+  {Bs : BoundaryStageBases C} {ZC : BoundaryInitialCoresSpec C}
 
 namespace BoundaryCompactSlimChoice
 
@@ -44,16 +44,16 @@ theorem M₂_subset (Kc : BoundaryCompactSlimChoice Bs ZC) :
   by_contra h35
   have hlt : distanceToBoundary W g x < ENNReal.ofReal 35 := not_le.mp h35
   obtain ⟨q, hq⟩ := iInf_lt_iff.mp hlt
-  have hqb : (q : W.Carrier) ∈ ⋃ i, S.packet.toBoundaryCollar.cusp.component i := by
-    rw [S.packet.toBoundaryCollar.cusp.covers]
+  have hqb : (q : W.Carrier) ∈ ⋃ i, S.boundaryCollar.toBoundaryCollar.cusp.component i := by
+    rw [S.boundaryCollar.toBoundaryCollar.cusp.covers]
     exact q.2
   obtain ⟨i, hi⟩ := mem_iUnion.mp hqb
-  set N : Set W.Carrier := S.packet.toBoundaryCollar.cuspNbhd35 i with hN
+  set N : Set W.Carrier := S.boundaryCollar.toBoundaryCollar.cuspNeighborhood i with hN
   have hNopen : IsOpen N := by
-    have hU : N = ⋃ y ∈ S.packet.toBoundaryCollar.cusp.component i,
+    have hU : N = ⋃ y ∈ S.boundaryCollar.toBoundaryCollar.cusp.component i,
         {z | riemannianEDistOf g y z < ENNReal.ofReal 35} := by
       ext z
-      simp only [hN, BoundaryCollar.cuspNbhd35, mem_ofPred_eq, mem_iUnion,
+      simp only [hN, BoundaryCollar.cuspNeighborhood, mem_ofPred_eq, mem_iUnion,
         exists_prop]
     rw [hU]
     exact isOpen_biUnion fun y _ => isOpen_lt (continuous_riemannianEDist g y) continuous_const

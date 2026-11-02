@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceRebaseWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedPositiveWindowUnboundedAge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthHI
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthHamiltonIvey
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ScalarBoundAtDistanceClosureWindow
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
@@ -231,7 +231,7 @@ theorem hpinch_of_extendAt_win
   exact (H n).curvatureOperatorLowerBoundAt_extendAt_of_pinched_window (hend n) (G n) (hGi n)
     (hat n) (hts n) (hpinch n).1 (hpinch n).2 v (hn.trans hv) _
 
-theorem hsurvive_of_extendAt_lateHI
+theorem isTracedRegion_of_extendAt_lateHamiltonIvey
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -289,7 +289,7 @@ theorem hsurvive_of_extendAt_lateHI
   obtain rfl := eq_of_heq hts'
   intro A T Q hA hT hQ2 hstep
   obtain ⟨K₀, hK₀, hev⟩ :=
-    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_lateHI hphi recordsF hHI
+    RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_lateHamiltonIvey hphi recordsF hHI
       hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hqR hnot hT₀
       (A := A) (T := T) (Q := Q) hA hT (by linarith)
   refine ⟨K₀, hK₀, ?_⟩
@@ -318,7 +318,7 @@ theorem hsurvive_of_extendAt_lateHI
     linarith
   · nlinarith [hqR n]
 
-theorem hextend_of_extendAt_lateHI
+theorem depthExtendable_of_extendAt_lateHamiltonIvey
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -388,11 +388,11 @@ theorem hextend_of_extendAt_lateHI
   have hRfun : R = fun n => (G n).flow.scalar (t n) (y n) := funext hRn
   subst hRfun
   intro σ hσ Tstar M hT hM hext hanc
-  exact depthExtendable_add_of_windowAnchorBound_lateHI hphi recordsF hHI hend hGi hcan hδF
+  exact depthExtendable_add_of_windowAnchorBound_lateHamiltonIvey hphi recordsF hHI hend hGi hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt hσ hT hM ys hys hext
     hanc
 
-theorem exists_subseq_htraced_extendAt_lateHI
+theorem exists_subsequence_depthExtendable_of_extendAt_lateHamiltonIvey
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -512,10 +512,10 @@ theorem exists_subseq_htraced_extendAt_lateHI
     rw [hRn n]
     exact mul_le_mul_of_nonneg_left (hqR n).le zero_le_two
   exact exists_subseq_forall_depthExtendable Hs ts ys R hR hRlim
-    (hsurvive_of_extendAt_lateHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
+    (isTracedRegion_of_extendAt_lateHamiltonIvey hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
       hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)
     (hanchor0_of_extendAt hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
-    (hextend_of_extendAt_lateHI hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
+    (depthExtendable_of_extendAt_lateHamiltonIvey hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
       hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)
     hr₀ hw hseed hκ ρnc hradii hkappa hphi
     (hpinch_of_extendAt_win hend hGi hat hts hpinch hT₀ Hs ts ys R hHs hts' hRn)

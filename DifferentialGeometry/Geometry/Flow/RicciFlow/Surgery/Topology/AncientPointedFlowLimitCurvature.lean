@@ -186,8 +186,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedFlowData.sigmaCompact
 
 theorem isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative
-    (P : PointedRiemannianManifold.{v, 0, 0} I3) {G : ℝ → SmoothRiemannianMetric I3 P.M}
-    (hsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+    (P : PointedRiemannianManifold.{v, 0, 0} ThreeSpaceModel) {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}
+    (hsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
       ancientTimeInterval))
     (hG0 : G 0 = P.metric) (hconn : ConnectedSpace P.M)
     (hcomplete : ∀ t ≤ 0, RiemannianMetricComplete (G t))
@@ -196,7 +196,7 @@ theorem isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative
     {C : ℝ} (hbound : ∀ t ≤ 0, ∀ x : P.M, metricScalarAt (G t) x ≤ C)
     {kappa : ℝ} (hkappa0 : 0 < kappa)
     (hkappa : ∀ rho : ℝ, 0 < rho → ParabolicallyKappaNoncollapsedBelowScale
-      ({ base.metric := G } : SolutionOn (I := I3) (M := P.M) ancientTimeInterval) kappa rho)
+      ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) kappa rho)
     (hbase : metricScalarAt P.metric P.basepoint = 1) :
     IsAncientKappaSolution (kappa / 30 ^ 3) (flowOfMetric ancientTimeInterval P G hsol) ∧
       PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hsol) 1 := by

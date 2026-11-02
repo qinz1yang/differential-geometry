@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem moise264_orientable (h252 : Moise252) : Moise264Orientable := by
+theorem moise264_orientable (h252 : OrientableLoopTheorem) : orientableLoopTheorem := by
   classical
   intro E _ _ _ K hKfin hK hKo L hLfin hL hLK htwo x g hg hgin
   let _ : Finite K.faces := hKfin

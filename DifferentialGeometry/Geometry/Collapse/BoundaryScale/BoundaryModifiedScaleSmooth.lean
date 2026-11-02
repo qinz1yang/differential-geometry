@@ -50,7 +50,7 @@ theorem NearlyCuspidalBoundary.lt_of_le_two_mul_firstVolumeScale {W : CompactCar
   have h := hρ ((B.collar i).toFun p)
   linarith
 
-theorem H_bsa05 :
+theorem exists_smooth_scale_with_small_collar_values :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
       2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,

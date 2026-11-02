@@ -68,7 +68,7 @@ theorem ricciDeTurck_remainder_centered_commutator_decomposition
     let HLT : SmoothCcTensor g 0 4 := iteratedCovGrad (I := I) g 0 2 2 LT
     let Q : SmoothCcTensor g 0 2 → SmoothCcTensor g 2 2 := fun U =>
       ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-        ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+        ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
     let Z : SmoothCcTensor g 0 2 :=
       operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
     let Cross : SmoothCcTensor g 0 2 :=
@@ -136,7 +136,7 @@ theorem ricciDeTurck_remainder_centered_commutator_decomposition
   let HLT : SmoothCcTensor g 0 4 := iteratedCovGrad (I := I) g 0 2 2 LT
   let Q : SmoothCcTensor g 0 2 → SmoothCcTensor g 2 2 := fun U =>
     ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-      ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+      ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
   let Z : SmoothCcTensor g 0 2 :=
     operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
   let Cross : SmoothCcTensor g 0 2 :=
@@ -207,7 +207,7 @@ theorem ricciDeTurck_remainder_centered_commutator_decomposition
     simpa only [rhsDecomposition2, ricciDecomposition2, lieDecomposition2] using
       ricciDeTurckTopOrderPairingCoefficientForJet_apply (I := I) (M := M) g T
         (iteratedCovGrad (I := I) g 0 2 2 T) hdelta hdeltaZ
-          ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+          ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
   have hB :
       rhsDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ s +
           RicciDeTurckLowOrder.ricciDeTurckSelfTopOrderCoefficient

@@ -1,0 +1,117 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology ENNReal NNReal
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] nezero_finrank_euclideanThree_LC87
+
+section Generic
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
+
+theorem LocalChartFamilyWithEdgeFamilyOn.trivialChain_err_fm
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+      U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ) {c₃ : ℝ} (hc₃ : 0 < c₃) :
+    let E : X → (X → ℝ × ℝ) := fun x j =>
+      (ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x), ρ j * F.edgeB.cutoff j x)
+    (∀ j ∈ F.edgeB.centres, ∀ x, |(id (E x) j).1 -
+      ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x)| < c₃ * ρ x) ∧
+    (∀ j ∈ F.edgeB.centres, ∀ x, dist x j < 100 * Δ * ρ j →
+      |F.edgeB.coord j x| < 6 * Δ → F.edgeB.smoothing x / ρ x < 6 * Δ →
+        (id (E x) j).2 = ρ j) := by
+  intro E
+  refine ⟨fun j _ x => ?_, fun j hj x hx hη ht => ?_⟩
+  · change |ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x) -
+      ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x)| < c₃ * ρ x
+    rw [sub_self, abs_zero]
+    exact mul_pos hc₃ (hρ x)
+  · change ρ j * F.edgeB.cutoff j x = ρ j
+    have h68 : 6 * Δ ≤ 8 * Δ :=
+      mul_le_mul_of_nonneg_right (by norm_num : (6 : ℝ) ≤ 8) hΔ.le
+    rw [F.edgeB.cutoff_eq_one_of_le hΔ hj (mem_ball.mpr hx)
+      (hη.le.trans h68) (ht.le.trans h68),
+      mul_one]
+
+end Generic
+
+section Carrier
+
+attribute [local instance] interiorCharted interiorManifold
+  connectedSpace_interior
+
+theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement_trivial (W : CompactCarrier.{0})
+    [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
+    (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
+    (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
+      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+    (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ}
+    (hbcp : ∀ p, 0 < distanceToBoundary W g p →
+      n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
+        (distanceToBoundary W g p).toReal / ρ p)
+    {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    (hβ₂ : 0 < β 2) (hΔβ : 100 / β 2 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8)
+    (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
+    (hn : 1140 * Δ ≤ 35 * n) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
+    (hb : b < 1 / 1000000) (hs : s < 1 / 1000000) (hβ2 : β 2 < 1 / 1000000)
+    (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3) :
+    letI := inducedMetricSpace ĝ
+    ∀ [CompleteSpace (W.pieceInterior ⊤)]
+      (F : BoundaryLocalChartFamilyWithZeroSublevelTypes (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+        (fun x => ρ x) (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        ζ Λz {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
+        {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
+        {x | ENNReal.ofReal 20 < distanceToBoundary W g x}
+        {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM)
+      (i : W.pieceInterior ⊤), i ∈ F.edgeB.centres →
+      ∀ q : W.pieceInterior ⊤, dist q i < 100 * Δ * ρ i →
+        |F.edgeB.coord i q| ≤ 401 / 100 * Δ →
+        F.edgeB.smoothing q / ρ q ≤ 401 / 100 * Δ →
+        ENNReal.ofReal 35 ≤ distanceToBoundary W g q →
+        (letI := F.instMetricN; letI := F.instChartedN; letI := F.instMetricC
+          ∀ z (hz : z ∈ F.zero.centres), 38 / 100 * (F.zero.zero z hz).radius ≤ dist q z) →
+        (∀ k (hk : k ∈ F.slim.centres), dist q k < 9 * Δ * ρ k →
+          10 * Δ ≤ |(F.slim.centre k hk).coord q|) →
+        ∃ j ∈ F.edgeB.centres, ∃ q' : W.pieceInterior ⊤, F.edgeB.cutoff j q' = 1 ∧
+          q' ∈ ball i (20 * Δ * ρ i) ∧
+          ∀ a θ c : ℝ, (a = 1 ∨ a = -1) → θ ≤ 1 / 100 →
+            (∀ x ∈ ball i (20 * Δ * ρ i),
+              |ρ j / ρ i * F.edgeB.coord j x - (a * F.edgeB.coord i x + c)| < θ) →
+            |F.edgeB.coord j q| < 2 * Δ ∧ F.edgeB.cutoff j q = 1 ∧
+              ρ j * F.edgeB.cutoff j q = ρ j ∧
+              |ρ j * (F.edgeB.coord j q * F.edgeB.cutoff j q)| / ρ j < 3 * Δ := by
+  let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
+  intro _ F i hi q hq hηq htq hq35 hZ hS
+  have hΔ : 2 ≤ Δ := register_delta hβ₂ (hβ2.trans (by norm_num)) hΔβ
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hΔ
+  have hc₃ : (1 : ℝ) ≤ Δ / 2 :=
+    (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).2 (by simpa only [one_mul] using hΔ)
+  obtain ⟨hERR, hFM⟩ := F.toLocalChartFamilyWithEdgeFamilyOn.trivialChain_err_fm hΔ0
+    (by norm_num : (0 : ℝ) < 1)
+  exact F.strict_replacement_of_comparison W g ĝ hle ρ hρ hbcp hΔ hΛ hμ hτ hlam hσc
+    hn hT hσs hσs1 hb hs hβ2 hc₃ oM
+    (fun (x j : W.pieceInterior ⊤) => (ρ j * (F.edgeB.coord j x * F.edgeB.cutoff j x),
+      ρ j * F.edgeB.cutoff j x)) id
+    (fun (j : W.pieceInterior ⊤) (y : W.pieceInterior ⊤ → ℝ × ℝ) => (y j).1)
+    (fun (j : W.pieceInterior ⊤) (y : W.pieceInterior ⊤ → ℝ × ℝ) => (y j).2) hERR hFM i hi q hq
+    hηq htq hq35 hZ hS
+
+end Carrier
+
+end DifferentialGeometry.Geometry.Collapse

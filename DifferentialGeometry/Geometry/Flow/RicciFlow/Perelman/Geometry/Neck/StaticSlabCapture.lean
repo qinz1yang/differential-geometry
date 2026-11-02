@@ -13,10 +13,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {eps : ℝ} {p y : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {eps : ℝ} {p y : M}
 
 theorem SpatialNeck.image_slab_subset_of_ball_subset
-    {g : SmoothRiemannianMetric I3 M} (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 8646)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 8646)
     (q : Sphere 2) {level : ℝ} (hlevel : |level| ≤ 4) (hy : nk.map (q, level) = y)
     {V : Set M}
     (hball : riemannianBallOf g y (1000 / Real.sqrt (metricScalarAt g y)) ⊆ V) :

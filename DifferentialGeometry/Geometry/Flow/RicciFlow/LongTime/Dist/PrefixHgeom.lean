@@ -128,7 +128,7 @@ theorem exists_hgeom_eventPrefix (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀
           ricciTensor ((Hs n).stageMetric e.castSucc t') z ξ ξ ≤
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
-  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_of_K0_pinching_radius.{u} ℓ₀ hℓ₀
+  obtain ⟨ε₀, hε₀, hA⟩ := exists_hgeom_of_pinching_radius.{u} ℓ₀ hℓ₀
   refine ⟨ε₀, hε₀, ?_⟩
   intro K j t hjt htj Hs Te pe Tk pk aSeed haT seedTrace s hst has y R r hR hTe hpe hsmallK hclock
     hX hwin hlate a₀ ha₀ hpinK hscal q T₀ recordsK hcanK hacc0 hm hDm hsepWK
@@ -136,7 +136,7 @@ theorem exists_hgeom_eventPrefix (ℓ₀ : ℝ) (hℓ₀ : 0 < ℓ₀ ∧ ℓ₀
     (fun n => (K n).hasSmallParabolicCurvature_eventPrefix (j n) (hjt n) (htj n) (Te n) (Tk n)
       (hTe n) (pe n) (pk n) (hpe n) (hsmallK n))
     hclock hX hwin hlate ha₀
-    (fun n => (K n).inFixedHI_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) hscal q T₀
+    (fun n => (K n).inFixedHamiltonIveyRegion_eventPrefix (j n) (hjt n) (htj n) (hpinK n)) hscal q T₀
     (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n))
     (fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recordsK n) (hcanK n))
     hacc0 hm hDm

@@ -390,19 +390,19 @@ theorem leviCivita
 
 end SolutionOn
 
-structure ScalarSTContOn
+structure ScalarContinuousOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) : Prop where
   scalar_continuousOn : ContinuousOn (fun q : Real × M => S.scalar q.1 q.2)
     (D.carrier ×ˢ (Set.univ : Set M))
 
-namespace ScalarSTContOn
+namespace ScalarContinuousOn
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem continuous_subtype
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
-    (hreg : ScalarSTContOn (I := I) (M := M) S) :
+    (hreg : ScalarContinuousOn (I := I) (M := M) S) :
     Continuous (fun q : {t : Real // t ∈ D.carrier} × M =>
       S.scalar q.1.1 q.2) := by
   have hmap : Continuous (fun q : {t : Real // t ∈ D.carrier} × M =>
@@ -416,7 +416,7 @@ theorem continuous_subtype
   have hcomp := hreg.scalar_continuousOn.comp_continuous hmap hmem
   simpa [Function.comp_def] using hcomp
 
-end ScalarSTContOn
+end ScalarContinuousOn
 
 structure CanonicalScalarRegularOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -471,11 +471,11 @@ structure CanonicalScalarRegularOn
 namespace CanonicalScalarRegularOn
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem toScalarSTCont
+theorem toScalarContinuousOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
     (hreg : CanonicalScalarRegularOn (I := I) (M := M) S) :
-    ScalarSTContOn (I := I) (M := M) S where
+    ScalarContinuousOn (I := I) (M := M) S where
   scalar_continuousOn := hreg.scalar_continuousOn
 
 end CanonicalScalarRegularOn
@@ -530,7 +530,7 @@ omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_continuousOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
-    (hreg : ScalarSTContOn (I := I) (M := M) S)
+    (hreg : ScalarContinuousOn (I := I) (M := M) S)
     (T : Real)
     (hT : Set.Icc 0 T ⊆ D.carrier) :
     ContinuousOn (fun p : Real × M => S.scalar p.1 p.2)

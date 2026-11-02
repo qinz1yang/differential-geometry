@@ -88,14 +88,14 @@ theorem
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), c n ≤ t →
       q n < ((H n).event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
-      GuardKX (Rtop n) (q n) C (s n) t z →
+      ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t z →
       |derivWithin (fun v => ((H n).event j).incoming.flow.scalar v
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl))) (Iic t) t| ≤
         C * ((H n).event j).incoming.flow.scalar t
           (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) ^ 2)
     (hfinal : ∀ n, ∀ y ∈ U n,
       ∀ t ∈ Ioo ((H n).time (last n)) (s n), c n ≤ t → q n < (G n).flow.scalar t y →
-      GuardKX (Rtop n) (q n) C (s n) t y →
+      ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (hpinch : ∀ n, ∀ j : Fin (H n).eventCount, j.succ ≤ last n →
       Perelman.PhiAlmostNonnegative ((H n).event j).incoming.flow
@@ -257,8 +257,8 @@ theorem
   let U' : Set ((H (phi i)).stage (last (phi i))).Carrier :=
     {z | z ∈ U (phi i) ∧ Rtop (phi i) z ≤ 2 * (A * Q (phi i))}
   have hgd : ∀ z ∈ U', ∀ t, t ≤ s (phi i) → s (phi i) - θ / Q (phi i) ≤ t →
-      GuardKX (Rtop (phi i)) (q (phi i)) C (s (phi i)) t z :=
-    fun z hz t hts hst => guardKX_of_ceiling C.coe_nonneg hz.2 hqM hts hst hMc
+      ScalarBackwardTimeGuard (Rtop (phi i)) (q (phi i)) C (s (phi i)) t z :=
+    fun z hz t hts hst => scalarBackwardTimeGuard_of_scalar_ceiling C.coe_nonneg hz.2 hqM hts hst hMc
   have hjs : ∀ j : Fin (H (phi i)).eventCount, j.succ ≤ last (phi i) →
       (H (phi i)).time j.succ ≤ s (phi i) :=
     fun j hl => ((H (phi i)).time_strictMono.monotone hl).trans (G (phi i)).lt.le
@@ -367,14 +367,14 @@ theorem
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ), c n ≤ t →
       q n < ((H n).toHistory.event j).incoming.flow.scalar t
         (A.point j.castSucc hf (Fin.le_last _)) →
-      GuardKX (Rtop n) (q n) C (s n) t z →
+      ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t z →
       |derivWithin (fun v => ((H n).toHistory.event j).incoming.flow.scalar v
         (A.point j.castSucc hf (Fin.le_last _))) (Iic t) t| ≤
         C * ((H n).toHistory.event j).incoming.flow.scalar t
           (A.point j.castSucc hf (Fin.le_last _)) ^ 2)
     (hfinal : ∀ n, ∀ y ∈ U n,
       ∀ t ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (s n), c n ≤ t →
-      q n < (G n).flow.scalar t y → GuardKX (Rtop n) (q n) C (s n) t y →
+      q n < (G n).flow.scalar t y → ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t y →
       |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
     (hpinch : ∀ n, ∀ j : Fin (H n).eventCount,
       Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
@@ -404,7 +404,7 @@ theorem
       let A := (H n).extendHorizon t ht.le
         ((G n).closedPrefix t ((H n).time_le_horizon.trans_lt ht) hts) (hinit n)
       let time : Icc (0 : ℝ) A.horizon := ⟨t, (H n).horizon_nonneg.trans ht.le, le_rfl⟩
-      ∀ z ∈ U n, GuardKX (Rtop n) (q n) C (s n) t z →
+      ∀ z ∈ U n, ScalarBackwardTimeGuard (Rtop n) (q n) C (s n) t z →
       ∀ (y : (A.toHistory.stageAt time).Carrier), HEq y z →
       ∀ (b : ℝ), 0 < b → b ≤ σ n →
         A.toHistory.isParabolicallyRmControlledBall time y b →
@@ -448,7 +448,7 @@ theorem
       hfinal hpinch hpinchFinal
       hU hbuffer σ hκ hσ₀ hσQ htested
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hM, hradial, hcompactP, hcapture, hbounds⟩ :=
-    ObservedHistory.guardedTTCLeaf
+    ObservedHistory.terminalTraceCompactness
       Phi hPhi (fun n => (H n).toHistory) (fun n => Fin.last (H n).eventCount) s G L hinit
       x q Q Rtop hRtop hq hqQ hQ U c (age_of_tendsto hQc) (fun n j first _ hf _ => hderiv n
           j first hf) hfinal
@@ -628,6 +628,6 @@ theorem guardedCone3Leaf : GuardedCone3Leaf.{u, v} := by
     hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
 theorem shortSLT_guarded {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded.{u} θ :=
-  shortSLT_guarded_of_cone3 guardedCone3Leaf hθ
+  guarded_short_window_scalar_lower_of_puncturedConeEndExclusion guardedCone3Leaf hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

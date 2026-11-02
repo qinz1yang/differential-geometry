@@ -4258,7 +4258,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
             + reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
               (traceHessianCoeff (I := I) (M := M) g₀ g₁
                 - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)
+              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose)
             - ((ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
                 - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)
               + (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
@@ -4268,7 +4268,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
           reindexCoefficientInputSlots_map_sub (I := I) (M := M) g₀ _ _
             (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA),
           reindexCoefficientInputSlots_map_sub (I := I) (M := M) g₀ _ _
-            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)]
+            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose)]
         abel
       have hreiA := norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
         (traceHessianCoeff (I := I) (M := M) g₀ g₁
@@ -4277,7 +4277,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
       have hreiB := norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
         (traceHessianCoeff (I := I) (M := M) g₀ g₁
           - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-        (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT) i
+        (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose) i
       have hth := hCth g₁ i
       have hr := hCr g₁ i
       have htri : ‖iteratedCovGrad (I := I) g₀ 4 2 i
@@ -4292,7 +4292,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
             (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
               (traceHessianCoeff (I := I) (M := M) g₀ g₁
                 - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT))‖ +
+              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))‖ +
           2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
             (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
               - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ := by
@@ -4310,7 +4310,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
             (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
               (traceHessianCoeff (I := I) (M := M) g₀ g₁
                 - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT))‖ ^ 2 +
+              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))‖ ^ 2 +
           12 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
             (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
               - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2 := by
@@ -4327,7 +4327,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
             (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
               (traceHessianCoeff (I := I) (M := M) g₀ g₁
                 - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT))))
+              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))))
           (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
             (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
               - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀))) htri
@@ -4343,7 +4343,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
               (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
                 (traceHessianCoeff (I := I) (M := M) g₀ g₁
                   - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-                (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT))‖ ^ 2 +
+                (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))‖ ^ 2 +
             12 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
               (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
                 - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2 := hsq
@@ -4751,7 +4751,7 @@ theorem exists_deTurckSmoothRemainderDiff_sub_principalCometricTerm_endpointResi
                 ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2)) := by
   classical
   obtain ⟨εCr, hεCr_nn, hεCr_cap, Kc1, hKc1_nn, εar, hεar_nn, hεar_cap, Λ₁, hΛ₁_nn, harm⟩ :=
-    exists_deTurckRHSTermG0_zero_tame_decomposition_of_symm
+    exists_deTurckRHSTerm_zero_tame_decomposition_of_symm
       (I := I) (M := M) g₀ g_bg a ha_super hR₀ hδ_le hδ_fibre
   obtain ⟨K₀, hK₀fold⟩ :=
     exists_deTurckMetricPrincipalDefectTotal_background_curvatureContraction_of_symm (I := I) (M := M) g₀
@@ -4788,9 +4788,9 @@ theorem exists_deTurckSmoothRemainderDiff_sub_principalCometricTerm_endpointResi
                 tensorHs_norm_smul]
               simpa using hR₀))
     rw [sub_zero] at h884
-    have hidTerm' : deTurckRHSTermG0 (I := I) g₀ g_bg T₀
+    have hidTerm' : deTurckRHSTerm (I := I) g₀ g_bg T₀
           (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball) -
-        deTurckRHSTermG0 (I := I) g₀ g_bg (0 : SmoothCcTensor g₀ 0 2)
+        deTurckRHSTerm (I := I) g₀ g_bg (0 : SmoothCcTensor g₀ 0 2)
           (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
           (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
             (by

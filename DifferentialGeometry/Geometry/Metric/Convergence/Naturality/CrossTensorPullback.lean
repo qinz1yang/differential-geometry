@@ -78,13 +78,13 @@ def pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
   have hframe := eTan.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞) (chartModelBasis E)
   obtain ⟨V, hV⟩ := hframe.exists_contMDiffSection_eqOn_nhd eTan.open_baseSet hx0
   have hcoords : ∀ sigma : Fin 2 → Fin (Module.finrank ℝ E),
-      ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun x => eval0SCLE (E := E) 2 (coords x) sigma) x0 := by
+      ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun x => eval0SContinuousLinearEquiv (E := E) 2 (coords x) sigma) x0 := by
     intro sigma
     have hsmooth := (tensor0SField_eval_smooth_slots_contMDiffAt A
       (fun j => pushFwdSectionCross Phi (V (sigma j))) (Phi x0)).comp x0 Phi.contMDiff.contMDiffAt
     refine hsmooth.congr_of_eventuallyEq ?_
     filter_upwards [eTan.open_baseSet.mem_nhds hx0, hV] with x hx hVx
-    rw [eval0SCLE_apply]
+    rw [eval0SContinuousLinearEquiv_apply]
     dsimp only [coords]
     rw [Tensor0SSpace.trivializationAt_apply, crossTensorPullbackValue_apply]
     apply congrArg (fun slots => A (Phi x) slots)
@@ -96,9 +96,9 @@ def pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
     exact eTan.symmL_apply hx _
   have hPi : ContMDiffAt I
       𝓘(ℝ, (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ) ∞
-      (fun x => eval0SCLE (E := E) 2 (coords x)) x0 :=
+      (fun x => eval0SContinuousLinearEquiv (E := E) 2 (coords x)) x0 :=
     contMDiffAt_pi_space.mpr hcoords
-  have hresult := (eval0SCLE (E := E) 2).symm.toContinuousLinearMap.contMDiffAt.comp x0 hPi
+  have hresult := (eval0SContinuousLinearEquiv (E := E) 2).symm.toContinuousLinearMap.contMDiffAt.comp x0 hPi
   simpa only [Function.comp_def, ContinuousLinearEquiv.coe_coe,
     ContinuousLinearEquiv.symm_apply_apply] using hresult
 

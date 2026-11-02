@@ -40,7 +40,7 @@ lemma phiDtPair_covGrad_zero (g₀ : SmoothRiemannianMetric I M) :
     (I := I) (M := M) g₀
 
 def pairTraceKernelSlotPerm : Equiv.Perm (Fin 6) :=
-  CurvatureCoefficientDifferenceJetTower.sigmaE0
+  CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
 
 set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] in

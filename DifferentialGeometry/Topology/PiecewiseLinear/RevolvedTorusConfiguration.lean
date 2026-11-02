@@ -216,8 +216,8 @@ theorem exists_generalPosition_solidTorus_triple
       fin_cases i
       · exact (hS' 0).1
       · exact hS₁.1)
-  have h01 : PairGP (S' 0) S₁ := (hGP₁ 0).symm
-  have h12 : PairGP S₁ S₂ := (hGP₂ 1).symm
+  have h01 : FrontiersInPLGeneralPosition (S' 0) S₁ := (hGP₁ 0).symm
+  have h12 : FrontiersInPLGeneralPosition S₁ S₂ := (hGP₂ 1).symm
   refine ⟨![S' 0, S₁, S₂], fun j => ?_, fun j => ?_, fun j => ?_⟩
   · fin_cases j
     · exact hS' 0
@@ -259,7 +259,7 @@ end Inhabitants
 
 section Assemblies
 
-theorem moise313 : Moise313 := by
+theorem moise313 : canonicalConfigurationSolidToriZeroTwoDisjoint := by
   intro P D Dint J A S T N h S'' T'' hc
   have hinj : InjOn h N := Set.injOn_iff_injective.mpr hc.isEmbedding.injective
   have hSN : ∀ j, S j ⊆ N := fun j => by
@@ -276,7 +276,7 @@ theorem moise313 : Moise313 := by
           ((hc.innerSubset 2).trans interior_subset)
     _ = ∅ := himg
 
-theorem moise312 : Moise312 := by
+theorem moise312 : canonicalConfigurationCircleInclusionFundamentalGroupSurjective := by
   intro P D Dint J A S T N h S'' T'' hc j k hk hsub x
   have hSN : S j ⊆ N := by
     rw [hc.unionEq]
@@ -296,7 +296,7 @@ theorem moise312 : Moise312 := by
     (hc.isPolyhedralSolidTorus j).1 hT (hc.innerSubset j)
     (isSpine_image_of_isEmbedding hemb hspine) hsub x).2
 
-theorem moise311 (h307 : Moise307) : Moise311 := by
+theorem moise311 (h307 : NestedSolidToriContainCylindricalSolidTorus) : existsCanonicalConfigurationOfRevolvedTorusChain := by
   intro P D Dint J A S T N h hc hN hh
   have hSN : ∀ j, S j ⊆ N := fun j => by
     rw [hN]
@@ -325,7 +325,7 @@ theorem moise311 (h307 : Moise307) : Moise311 := by
       crossing := hcross
       polygons := hpoly }⟩
 
-theorem exists_isCanonicalConfiguration_standard (h307 : Moise307) :
+theorem exists_isCanonicalConfiguration_standard (h307 : NestedSolidToriContainCylindricalSolidTorus) :
     ∃ S'' T'' : Fin 3 → Set (EuclideanSpace ℝ (Fin 3)),
       IsCanonicalConfiguration standardChainPoint standardChainCell standardChainCellInterior
         (fun j => revolutionOf {standardChainPoint j})
@@ -504,7 +504,7 @@ theorem moise314_pair {P : Fin 4 → EuclideanSpace ℝ (Fin 3)}
     hSaU hSbU hUa hUb hK (hKsub.trans inter_subset_left) (hKsub.trans inter_subset_right) hKgen
     ⟨y, hy⟩ hZa hZb (hgen b m hmb) hG hGa hGb
 
-theorem moise314 : Moise314 := by
+theorem moise314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk := by
   intro P D Dint J A S T N h S'' T'' hc j G hG hGsub
   have hP1 : P 1 ∈ D 0 :=
     hc.base.chain.interiorSubset 0 (hc.base.chain.segmentSubset 0 (right_mem_segment ℝ _ _))

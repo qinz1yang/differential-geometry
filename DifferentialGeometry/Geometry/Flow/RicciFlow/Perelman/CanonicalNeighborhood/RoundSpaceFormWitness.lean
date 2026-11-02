@@ -21,17 +21,17 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem metric_inner_sq_le (g : SmoothRiemannianMetric I3 M) (x : M)
-    (v w : TangentSpace I3 x) :
+theorem metric_inner_sq_le (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M)
+    (v w : TangentSpace ThreeSpaceModel x) :
     (g.inner x v w) ^ 2 ≤ g.inner x v v * g.inner x w w := by
-  let D := (tangentMetricData (I := I3) g x).metric
-  let : PreInnerProductSpace.Core ℝ (TangentSpace I3 x) := D.toCore.toCore
-  let : Inner ℝ (TangentSpace I3 x) := D.toCore.toCore.toInner
+  let D := (tangentMetricData (I := ThreeSpaceModel) g x).metric
+  let : PreInnerProductSpace.Core ℝ (TangentSpace ThreeSpaceModel x) := D.toCore.toCore
+  let : Inner ℝ (TangentSpace ThreeSpaceModel x) := D.toCore.toCore.toInner
   have hcs := InnerProductSpace.Core.inner_mul_inner_self_le (𝕜 := ℝ)
-    (F := TangentSpace I3 x) v w
+    (F := TangentSpace ThreeSpaceModel x) v w
   have hAB : Inner.inner ℝ v w = g.inner x v w :=
     (MetricFiberData.toCore_inner D v w).trans (TangentMetricData.inner_eq _ v w)
   have hBA : Inner.inner ℝ w v = g.inner x v w :=
@@ -46,8 +46,8 @@ theorem metric_inner_sq_le (g : SmoothRiemannianMetric I3 M) (x : M)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem secLower_nonneg_of_constant_nonnegative_curvature
-    (g : SmoothRiemannianMetric I3 M) {c : ℝ} (hc : 0 ≤ c)
-    (hcurv : ∀ (z : M) (v w : TangentSpace I3 z),
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {c : ℝ} (hc : 0 ≤ c)
+    (hcurv : ∀ (z : M) (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
         c * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2)) :
     SecLower g 0 (Set.univ : Set M) := by
@@ -56,8 +56,8 @@ theorem secLower_nonneg_of_constant_nonnegative_curvature
   exact metricRm04At_vec4_nonneg_of_constant_nonnegative_curvature g y hc (hcurv y) v w
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem secLower_zero_of_constantCurvature (g : SmoothRiemannianMetric I3 M)
-    (hcurv : ∀ (z : M) (v w : TangentSpace I3 z),
+theorem secLower_zero_of_constantCurvature (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (hcurv : ∀ (z : M) (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
         (1 / 6 : ℝ) * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2)) :
     SecLower g 0 (Set.univ : Set M) :=
@@ -65,13 +65,13 @@ theorem secLower_zero_of_constantCurvature (g : SmoothRiemannianMetric I3 M)
 
 omit [SigmaCompactSpace M] in
 theorem curvatureOperatorLowerBoundAt_of_constantCurvature
-    (g : SmoothRiemannianMetric I3 M)
-    (hcurv : ∀ (z : M) (v w : TangentSpace I3 z),
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (hcurv : ∀ (z : M) (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
         (1 / 6 : ℝ) * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2))
     (y : M) :
-    curvatureOperatorLowerBoundAt (I := I3) g y
-      (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g y) 0 := by
+    curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) g y
+      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g y) 0 := by
   have h := (secLower_iff_curvatureOperatorLowerBoundAt (M := M) g
     (by simp [ThreeSpace]) 0 Set.univ).mp
       (secLower_zero_of_constantCurvature g hcurv)
@@ -80,44 +80,44 @@ theorem curvatureOperatorLowerBoundAt_of_constantCurvature
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_ball_eq_univ_of_compact (g : SmoothRiemannianMetric I3 M)
+theorem exists_ball_eq_univ_of_compact (g : SmoothRiemannianMetric ThreeSpaceModel M)
     [CompactSpace M] [PreconnectedSpace M] (x : M) :
     ∃ R : ℝ, 0 < R ∧ (Set.univ : Set M) ⊆ riemannianBallOf g x R := by
   have : Nonempty M := ⟨x⟩
-  let : RiemannianBundle (fun y : M => TangentSpace I3 y) :=
+  let : RiemannianBundle (fun y : M => TangentSpace ThreeSpaceModel y) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle ThreeSpace
-      (fun y : M => TangentSpace I3 y) :=
+      (fun y : M => TangentSpace ThreeSpaceModel y) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  have hfin : ∀ y : M, Manifold.riemannianEDist I3 x y ≠ ⊤ := by
+  have hfin : ∀ y : M, Manifold.riemannianEDist ThreeSpaceModel x y ≠ ⊤ := by
     intro y
-    change riemannianEDistOf (I := I3) g x y ≠ ⊤
-    exact riemannianEDistOf_ne_top (I := I3) g x y
+    change riemannianEDistOf (I := ThreeSpaceModel) g x y ≠ ⊤
+    exact riemannianEDistOf_ne_top (I := ThreeSpaceModel) g x y
   have hcontOn := continuousOn_riemannianEDist_toReal_on_finite
-    (I := I3) g x
+    (I := ThreeSpaceModel) g x
   have hfinite_set : {q : M |
-      Manifold.riemannianEDist I3 x q ≠ (⊤ : ℝ≥0∞)} = Set.univ := by
+      Manifold.riemannianEDist ThreeSpaceModel x q ≠ (⊤ : ℝ≥0∞)} = Set.univ := by
     ext q
     simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
     exact hfin q
   have hcont : Continuous (fun y : M =>
-      (Manifold.riemannianEDist I3 x y).toReal) :=
+      (Manifold.riemannianEDist ThreeSpaceModel x y).toReal) :=
     continuousOn_univ.mp (by simpa only [hfinite_set] using hcontOn)
   obtain ⟨y₀, _, hmax⟩ :=
     isCompact_univ.exists_isMaxOn (Set.univ_nonempty) hcont.continuousOn
-  refine ⟨max ((Manifold.riemannianEDist I3 x y₀).toReal) 1 + 1,
+  refine ⟨max ((Manifold.riemannianEDist ThreeSpaceModel x y₀).toReal) 1 + 1,
     by positivity, fun y hy => ?_⟩
-  change Manifold.riemannianEDist I3 x y <
-    ENNReal.ofReal (max ((Manifold.riemannianEDist I3 x y₀).toReal) 1 + 1)
+  change Manifold.riemannianEDist ThreeSpaceModel x y <
+    ENNReal.ofReal (max ((Manifold.riemannianEDist ThreeSpaceModel x y₀).toReal) 1 + 1)
   apply (ENNReal.lt_ofReal_iff_toReal_lt (hfin y)).mpr
-  have hle : (Manifold.riemannianEDist I3 x y).toReal ≤
-      max ((Manifold.riemannianEDist I3 x y₀).toReal) 1 :=
+  have hle : (Manifold.riemannianEDist ThreeSpaceModel x y).toReal ≤
+      max ((Manifold.riemannianEDist ThreeSpaceModel x y₀).toReal) 1 :=
     (hmax trivial).trans (le_max_left _ _)
   exact hle.trans_lt (lt_add_one _)
 
-theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric I3 M)
+theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric ThreeSpaceModel M)
     [CompactSpace M] [ConnectedSpace M]
-    (hcurv : ∀ (z : M) (v w : TangentSpace I3 z),
+    (hcurv : ∀ (z : M) (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
         (1 / 6 : ℝ) * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2))
     (hscalar : ∀ z : M, metricScalarAt g z = 1)
@@ -142,7 +142,7 @@ theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric I3 M)
     p := x
     scalar_one := hscalar
     constant_curvature := ?_
-    map := PartialDiffeomorph.refl (I := I3) M
+    map := PartialDiffeomorph.refl (I := ThreeSpaceModel) M
     source_eq := rfl
     target_eq := rfl
     center_eq := rfl
@@ -164,7 +164,7 @@ theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric I3 M)
         g.inner y v w = g.inner y v w
     rw [hsx, one_mul]
   · intro z v
-    have hmap : ((↑(PartialDiffeomorph.refl (I := I3) M).toPartialEquiv) :
+    have hmap : ((↑(PartialDiffeomorph.refl (I := ThreeSpaceModel) M).toPartialEquiv) :
         M → M) = id := by
       funext y
       rfl
@@ -178,9 +178,9 @@ private theorem one_le_sqrt_three : (1 : ℝ) ≤ Real.sqrt 3 := by
   nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg 3]
 
 theorem exists_canonicalWitness_of_constantCurvature
-    (g : SmoothRiemannianMetric I3 M)
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
     [CompactSpace M] [ConnectedSpace M]
-    (hcurv : ∀ (z : M) (v w : TangentSpace I3 z),
+    (hcurv : ∀ (z : M) (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
         (1 / 6 : ℝ) * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2))
     (hscalar : ∀ z : M, metricScalarAt g z = 1)
@@ -240,7 +240,7 @@ theorem exists_canonicalWitness_of_constantCurvature
   · intro y hy
     exact Set.mem_univ y
   · intro y hy
-    exact riemannianBallOf_mono (I := I3) g x
+    exact riemannianBallOf_mono (I := ThreeSpaceModel) g x
       (by
         have h1 : 0 ≤ max R 1 := le_trans zero_le_one (le_max_right _ _)
         have h2 : max R 1 ≤ 2 * max R 1 := by
@@ -254,18 +254,18 @@ theorem exists_canonicalWitness_of_constantCurvature
     · simpa only [mul_one, one_mul] using inv_le_one_of_one_le₀ one_le_sqrt_three
     · simpa only [mul_one, one_mul] using one_le_sqrt_three
   · intro y hy
-    have hnn : curvatureOperatorLowerBoundAt (I := I3)
+    have hnn : curvatureOperatorLowerBoundAt (I := ThreeSpaceModel)
         ((SolutionOn.const g (RealTimeInterval.univ 0)).base.metric 0) y
-        (metricAlgebraicCurvatureTensorAt (I := I3) (M := M)
+        (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M)
           ((SolutionOn.const g (RealTimeInterval.univ 0)).base.metric 0) y) 0 := by
-      change curvatureOperatorLowerBoundAt (I := I3) g y
-        (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g y) 0
+      change curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) g y
+        (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g y) 0
       exact curvatureOperatorLowerBoundAt_of_constantCurvature g hcurv y
     have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
       (S := SolutionOn.const g (RealTimeInterval.univ 0)) (by simp [ThreeSpace]) 0 y hnn
     simpa only [hsall x, hsall y, one_mul] using hbound
   · intro v
-    have h0 : scalarDifferential (I := I3)
+    have h0 : scalarDifferential (I := ThreeSpaceModel)
         (SolutionOn.const g (RealTimeInterval.univ 0)) 0 x v = 0 := by
       simp only [scalarDifferential]
       have h : (fun y : M =>
@@ -316,7 +316,7 @@ theorem exists_canonicalWitness_roundSphereQuotient
       have h := hcspec.1
       positivity
     rw [inv_mul_cancel₀ hne]
-  have hcurv : ∀ (z : Dq.Q) (v w : TangentSpace I3 z),
+  have hcurv : ∀ (z : Dq.Q) (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At (roundSphereQuotientUnitMetric Dq) z (vec4 v w w v) =
         (1 / 6 : ℝ) * ((roundSphereQuotientUnitMetric Dq).inner z v v *
           (roundSphereQuotientUnitMetric Dq).inner z w w -

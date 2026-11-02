@@ -21,7 +21,7 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 section Recovery
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I3 M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
   {x : M}
 
 theorem hasMargins_mono {eps C1 C2 m m' : ℝ} {W : SpatialCanonicalWitness g eps C1 C2 x}

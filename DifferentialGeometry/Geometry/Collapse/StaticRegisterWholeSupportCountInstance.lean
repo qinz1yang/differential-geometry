@@ -65,22 +65,22 @@ theorem wholeSupportCounts_of_below_rows {D : ClosedEarlyData} (hN : gafMultipli
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
       R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
-    tcp01SupportBound + 1 ≤ D.N ∧
+    supportCountBound + 1 ≤ D.N ∧
     (∀ i : X,
-      (tcp01CircleList P.toLocalChartFamily i).ncard +
-          (tcp01EdgeList P.toLocalChartFamily i).ncard +
-          (tcp01SlimList P.toLocalChartFamily i).ncard ≤ tcp01SupportBound ∧
+      (circleSupportCentres P.toLocalChartFamily i).ncard +
+          (edgeSupportCentres P.toLocalChartFamily i).ncard +
+          (slimSupportCentres P.toLocalChartFamily i).ncard ≤ supportCountBound ∧
         (zeroMeetingList P.zero i 10).ncard ≤ 1 ∧
-        (tcp01CircleList P.toLocalChartFamily i).ncard +
-            (tcp01EdgeList P.toLocalChartFamily i).ncard +
-            (tcp01SlimList P.toLocalChartFamily i).ncard +
+        (circleSupportCentres P.toLocalChartFamily i).ncard +
+            (edgeSupportCentres P.toLocalChartFamily i).ncard +
+            (slimSupportCentres P.toLocalChartFamily i).ncard +
             (zeroMeetingList P.zero i 10).ncard ≤ D.N) ∧
     (∀ i : X, (egpEdgeList P.toLocalChartFamily i).ncard +
-        (egpSlimList P.toLocalChartFamily i).ncard ≤ tcp01SupportBound) ∧
-    (∀ i : X, (sgpSlimList P.slim i).ncard ≤ tcp01SupportBound) ∧
+        (egpSlimList P.toLocalChartFamily i).ncard ≤ supportCountBound) ∧
+    (∀ i : X, (sgpSlimList P.slim i).ncard ≤ supportCountBound) ∧
     (∀ x : X, (P.circle.centres ∩ {j | x ∈ tsupport (P.circle.cutoff j)}).ncard +
         (P.slim.centres ∩ {j | x ∈ tsupport (P.slim.cutoff j)}).ncard +
-        (P.edge.centres ∩ {j | x ∈ tsupport (P.edge.cutoff j)}).ncard ≤ tcp01SupportBound) :=
+        (P.edge.centres ∩ {j | x ∈ tsupport (P.edge.cutoff j)}).ncard ≤ supportCountBound) :=
   wholeSupportCounts_of_below hN hTU.below_partialRows R P
 
 theorem ClosedFamilyInstanceAtRegister.wholeSupportCounts {K : ℕ} {D : ClosedEarlyData}
@@ -88,23 +88,23 @@ theorem ClosedFamilyInstanceAtRegister.wholeSupportCounts {K : ℕ} {D : ClosedE
     (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) {R : ClosedStaticRegister D T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
-    tcp01SupportBound + 1 ≤ D.N ∧
+    supportCountBound + 1 ≤ D.N ∧
     (∀ i : M.X,
-      (tcp01CircleList F.family.toLocalChartFamily i).ncard +
-          (tcp01EdgeList F.family.toLocalChartFamily i).ncard +
-          (tcp01SlimList F.family.toLocalChartFamily i).ncard ≤ tcp01SupportBound ∧
+      (circleSupportCentres F.family.toLocalChartFamily i).ncard +
+          (edgeSupportCentres F.family.toLocalChartFamily i).ncard +
+          (slimSupportCentres F.family.toLocalChartFamily i).ncard ≤ supportCountBound ∧
         (zeroMeetingList F.family.zero i 10).ncard ≤ 1 ∧
-        (tcp01CircleList F.family.toLocalChartFamily i).ncard +
-            (tcp01EdgeList F.family.toLocalChartFamily i).ncard +
-            (tcp01SlimList F.family.toLocalChartFamily i).ncard +
+        (circleSupportCentres F.family.toLocalChartFamily i).ncard +
+            (edgeSupportCentres F.family.toLocalChartFamily i).ncard +
+            (slimSupportCentres F.family.toLocalChartFamily i).ncard +
             (zeroMeetingList F.family.zero i 10).ncard ≤ D.N) ∧
     (∀ i : M.X, (egpEdgeList F.family.toLocalChartFamily i).ncard +
-        (egpSlimList F.family.toLocalChartFamily i).ncard ≤ tcp01SupportBound) ∧
-    (∀ i : M.X, (sgpSlimList F.family.slim i).ncard ≤ tcp01SupportBound) ∧
+        (egpSlimList F.family.toLocalChartFamily i).ncard ≤ supportCountBound) ∧
+    (∀ i : M.X, (sgpSlimList F.family.slim i).ncard ≤ supportCountBound) ∧
     (∀ x : M.X, (F.family.circle.centres ∩ {j | x ∈ tsupport (F.family.circle.cutoff j)}).ncard +
         (F.family.slim.centres ∩ {j | x ∈ tsupport (F.family.slim.cutoff j)}).ncard +
         (F.family.edge.centres ∩ {j | x ∈ tsupport (F.family.edge.cutoff j)}).ncard ≤
-          tcp01SupportBound) :=
+          supportCountBound) :=
   wholeSupportCounts_of_below hN hTU R F.family
 
 theorem ClosedFamilyInstanceDensity.wholeSupportCounts {K : ℕ} {D : ClosedEarlyData}
@@ -112,23 +112,23 @@ theorem ClosedFamilyInstanceDensity.wholeSupportCounts {K : ℕ} {D : ClosedEarl
     (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) {R : ClosedStaticRegister D T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceDensity K R M δ εr Λz) :
-    tcp01SupportBound + 1 ≤ D.N ∧
+    supportCountBound + 1 ≤ D.N ∧
     (∀ i : M.X,
-      (tcp01CircleList F.family.toLocalChartFamily i).ncard +
-          (tcp01EdgeList F.family.toLocalChartFamily i).ncard +
-          (tcp01SlimList F.family.toLocalChartFamily i).ncard ≤ tcp01SupportBound ∧
+      (circleSupportCentres F.family.toLocalChartFamily i).ncard +
+          (edgeSupportCentres F.family.toLocalChartFamily i).ncard +
+          (slimSupportCentres F.family.toLocalChartFamily i).ncard ≤ supportCountBound ∧
         (zeroMeetingList F.family.zero i 10).ncard ≤ 1 ∧
-        (tcp01CircleList F.family.toLocalChartFamily i).ncard +
-            (tcp01EdgeList F.family.toLocalChartFamily i).ncard +
-            (tcp01SlimList F.family.toLocalChartFamily i).ncard +
+        (circleSupportCentres F.family.toLocalChartFamily i).ncard +
+            (edgeSupportCentres F.family.toLocalChartFamily i).ncard +
+            (slimSupportCentres F.family.toLocalChartFamily i).ncard +
             (zeroMeetingList F.family.zero i 10).ncard ≤ D.N) ∧
     (∀ i : M.X, (egpEdgeList F.family.toLocalChartFamily i).ncard +
-        (egpSlimList F.family.toLocalChartFamily i).ncard ≤ tcp01SupportBound) ∧
-    (∀ i : M.X, (sgpSlimList F.family.slim i).ncard ≤ tcp01SupportBound) ∧
+        (egpSlimList F.family.toLocalChartFamily i).ncard ≤ supportCountBound) ∧
+    (∀ i : M.X, (sgpSlimList F.family.slim i).ncard ≤ supportCountBound) ∧
     (∀ x : M.X, (F.family.circle.centres ∩ {j | x ∈ tsupport (F.family.circle.cutoff j)}).ncard +
         (F.family.slim.centres ∩ {j | x ∈ tsupport (F.family.slim.cutoff j)}).ncard +
         (F.family.edge.centres ∩ {j | x ∈ tsupport (F.family.edge.cutoff j)}).ncard ≤
-          tcp01SupportBound) :=
+          supportCountBound) :=
   F.toUnorientedInstance.wholeSupportCounts hN hTU
 
 theorem PartialClosedStaticThresholdValidity.wholeSupportCounts {K : ℕ} {A : ℝ → ℝ}
@@ -138,23 +138,23 @@ theorem PartialClosedStaticThresholdValidity.wholeSupportCounts {K : ℕ} {A : �
     (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) {R : ClosedStaticRegister D T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
-    tcp01SupportBound + 1 ≤ D.N ∧
+    supportCountBound + 1 ≤ D.N ∧
     (∀ i : M.X,
-      (tcp01CircleList F.family.toLocalChartFamily i).ncard +
-          (tcp01EdgeList F.family.toLocalChartFamily i).ncard +
-          (tcp01SlimList F.family.toLocalChartFamily i).ncard ≤ tcp01SupportBound ∧
+      (circleSupportCentres F.family.toLocalChartFamily i).ncard +
+          (edgeSupportCentres F.family.toLocalChartFamily i).ncard +
+          (slimSupportCentres F.family.toLocalChartFamily i).ncard ≤ supportCountBound ∧
         (zeroMeetingList F.family.zero i 10).ncard ≤ 1 ∧
-        (tcp01CircleList F.family.toLocalChartFamily i).ncard +
-            (tcp01EdgeList F.family.toLocalChartFamily i).ncard +
-            (tcp01SlimList F.family.toLocalChartFamily i).ncard +
+        (circleSupportCentres F.family.toLocalChartFamily i).ncard +
+            (edgeSupportCentres F.family.toLocalChartFamily i).ncard +
+            (slimSupportCentres F.family.toLocalChartFamily i).ncard +
             (zeroMeetingList F.family.zero i 10).ncard ≤ D.N) ∧
     (∀ i : M.X, (egpEdgeList F.family.toLocalChartFamily i).ncard +
-        (egpSlimList F.family.toLocalChartFamily i).ncard ≤ tcp01SupportBound) ∧
-    (∀ i : M.X, (sgpSlimList F.family.slim i).ncard ≤ tcp01SupportBound) ∧
+        (egpSlimList F.family.toLocalChartFamily i).ncard ≤ supportCountBound) ∧
+    (∀ i : M.X, (sgpSlimList F.family.slim i).ncard ≤ supportCountBound) ∧
     (∀ x : M.X, (F.family.circle.centres ∩ {j | x ∈ tsupport (F.family.circle.cutoff j)}).ncard +
         (F.family.slim.centres ∩ {j | x ∈ tsupport (F.family.slim.cutoff j)}).ncard +
         (F.family.edge.centres ∩ {j | x ∈ tsupport (F.family.edge.cutoff j)}).ncard ≤
-          tcp01SupportBound) :=
+          supportCountBound) :=
   F.wholeSupportCounts hv.N_ge hTU
 
 end DifferentialGeometry.Geometry.Collapse

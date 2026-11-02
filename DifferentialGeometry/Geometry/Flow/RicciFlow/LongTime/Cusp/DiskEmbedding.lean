@@ -27,7 +27,7 @@ theorem interior_disjoint_trace_of_negative {M : Type*} [TopologicalSpace M] (ρ
   rw [h, boundary_zero_of_weak_trace ρ htr hbd θ] at h1
   exact lt_irrefl 0 h1
 
-theorem hMY_concl_of_hNT
+theorem diskEmbedding_of_no_transverse_self_intersection
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -64,7 +64,7 @@ theorem hMY_concl_of_hNT
           ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
             Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
   intro U δ hδ hU G ι γU q hsm hMor hneg hbd hNT
-  obtain ⟨⟨Q, hQ⟩, hall⟩ := closed_rank_of_HC_clauses t a ha ρ hρ hcvx γU q hsm hMor hbd
+  obtain ⟨⟨Q, hQ⟩, hall⟩ := closedDisk_immersion_of_strictly_convex_barrier t a ha ρ hρ hcvx γU q hsm hMor hbd
   have hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := fun z hz => ((hall Q hQ).2 z hz).1
   have hsep := interior_disjoint_trace_of_negative (fun x : U => ρ (x : (postStage F.observation t).Carrier))

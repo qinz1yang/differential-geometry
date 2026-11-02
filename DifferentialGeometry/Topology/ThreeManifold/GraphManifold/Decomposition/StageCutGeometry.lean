@@ -18,7 +18,7 @@ local instance diskChartsStage : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-structure EdgeCutFacts74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A) where
+structure EdgeCutFacts (A : SmoothDecompositionGeometry W E) (D : CutChoice A) where
   rank_two : ∀ x : D.edgeSource, D.edgeHeight x = A.edge.level →
     Surjective fun v : TangentSpace W.model (x : W.Carrier) =>
       (mfderiv W.model (𝓡 1) (A.edge.restrictProj D.edgeBaseOpen) x v,
@@ -37,8 +37,8 @@ structure EdgeCutFacts74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A
         mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
         (Subtype.val ⁻¹' D.C₂ : Set D.edgeBaseOpen) ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'}
 
-def edgeBundle74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
-    (F : EdgeCutFacts74 A D) : EdgeBundle W where
+def edgeBundleOfCut (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
+    (F : EdgeCutFacts A D) : EdgeBundle W where
   Base := D.edgeBaseOpen
   source := D.edgeSource
   source_interior := fun _ hx => A.edge.parent_interior (A.edge.restrictParent_le _ hx)
@@ -55,7 +55,7 @@ def edgeBundle74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
   cbase_compact := F.cbase_compact
   cbase_domain := F.cbase_domain
 
-structure CircleCutFacts74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A) where
+structure CircleCutFacts (A : SmoothDecompositionGeometry W E) (D : CutChoice A) where
   neighborhood : D.circleBaseOpen → TopologicalSpace.Opens D.circleBaseOpen
   mem_neighborhood : ∀ c, c ∈ neighborhood c
   trivialization : (c : D.circleBaseOpen) →
@@ -68,8 +68,8 @@ structure CircleCutFacts74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74
   cbase_compact : IsCompact (Subtype.val ⁻¹' D.C₁ : Set D.circleBaseOpen)
   saturation : D.M₃ = D.circleRegion
 
-def circleBundle74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
-    (F : CircleCutFacts74 A D) : CircleBundle W where
+def circleBundleOfCut (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
+    (F : CircleCutFacts A D) : CircleBundle W where
   Base := D.circleBaseOpen
   domain := D.circleSource
   domain_interior := fun _ hx => A.circle.parent_interior (A.circle.restrictParent_le _ hx)
@@ -83,12 +83,12 @@ def circleBundle74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
   cbase := Subtype.val ⁻¹' D.C₁
   cbase_compact := F.cbase_compact
 
-namespace StageCutChoice74
+namespace CutChoice
 
-variable {A : SmoothStageGeometry74 W E} (D : StageCutChoice74 A)
+variable {A : SmoothDecompositionGeometry W E} (D : CutChoice A)
 
-theorem edgePiece_edgeBundle74 (F : EdgeCutFacts74 A D) :
-    (edgeBundle74 A D F).edgePiece = D.edgeSet := by
+theorem edgePiece_edgeBundleOfCut (F : EdgeCutFacts A D) :
+    (edgeBundleOfCut A D F).edgePiece = D.edgeSet := by
   ext x
   constructor
   · rintro ⟨y, ⟨hc, hh⟩, rfl⟩
@@ -96,8 +96,8 @@ theorem edgePiece_edgeBundle74 (F : EdgeCutFacts74 A D) :
   · rintro ⟨h, hc, hh⟩
     exact ⟨⟨x, A.edge.mem_restrictParent_of h (D.C₂_sub hc)⟩, ⟨hc, hh⟩, rfl⟩
 
-theorem region_circleBundle74 (F : CircleCutFacts74 A D) :
-    (circleBundle74 A D F).region = D.circleRegion := by
+theorem region_circleBundleOfCut (F : CircleCutFacts A D) :
+    (circleBundleOfCut A D F).region = D.circleRegion := by
   ext x
   constructor
   · rintro ⟨y, hc, rfl⟩
@@ -105,62 +105,62 @@ theorem region_circleBundle74 (F : CircleCutFacts74 A D) :
   · rintro ⟨h, hc⟩
     exact ⟨⟨x, A.circle.mem_restrictParent_of h (D.C₁_sub hc)⟩, hc, rfl⟩
 
-theorem region_circleBundle74_eq_M₃ (F : CircleCutFacts74 A D) :
-    (circleBundle74 A D F).region = D.M₃ :=
-  (D.region_circleBundle74 F).trans F.saturation.symm
+theorem region_circleBundleOfCut_eq_M₃ (F : CircleCutFacts A D) :
+    (circleBundleOfCut A D F).region = D.M₃ :=
+  (D.region_circleBundleOfCut F).trans F.saturation.symm
 
-end StageCutChoice74
+end CutChoice
 
-structure SlimCutPieces74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A) where
+structure SlimCutPieces (A : SmoothDecompositionGeometry W E) (D : CutChoice A) where
   pieces : SlimPieces W A.zero A.cusp
   componentEquiv : Fin pieces.count ≃ Component D.D₃
   piece_range : ∀ j, range (pieces.piece j).map =
     {x | ∃ h : x ∈ A.slim.parent, A.slim.proj ⟨x, h⟩ ∈ (componentEquiv j).1}
   shared_eq : ∀ e F, pieces.endKind e = some F → pieces.endSet e = neighbourSet F
 
-structure StageCutRows74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A) where
-  slim : SlimCutPieces74 A D
-  edgeFacts : EdgeCutFacts74 A D
-  circleFacts : CircleCutFacts74 A D
-  edgeModels : EdgeComponentModels (edgeBundle74 A D edgeFacts)
+structure CutRows (A : SmoothDecompositionGeometry W E) (D : CutChoice A) where
+  slim : SlimCutPieces A D
+  edgeFacts : EdgeCutFacts A D
+  circleFacts : CircleCutFacts A D
+  edgeModels : EdgeComponentModels (edgeBundleOfCut A D edgeFacts)
 
-namespace StageCutRows74
+namespace CutRows
 
-variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (R : StageCutRows74 A D)
+variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} (R : Decomposition.CutRows A D)
 
 abbrev slimPieces : SlimPieces W A.zero A.cusp :=
   R.slim.pieces
 
 abbrev edge : EdgeBundle W :=
-  edgeBundle74 A D R.edgeFacts
+  edgeBundleOfCut A D R.edgeFacts
 
 abbrev circle : CircleBundle W :=
-  circleBundle74 A D R.circleFacts
+  circleBundleOfCut A D R.circleFacts
 
-end StageCutRows74
+end CutRows
 
-structure CutCoverFacts74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A) where
+structure CutCoverFacts (A : SmoothDecompositionGeometry W E) (D : CutChoice A) where
   cover : ((⋃ i, range (A.zero.piece i).map) ∪ ⋃ b, range (A.cusp.piece b).map) ∪ D.slimSet ∪
     D.M₂ = univ
-  slimSet_subset_M₁ : D.slimSet ⊆ regionM1 A.zero A.cusp
+  slimSet_subset_M₁ : D.slimSet ⊆ zeroCuspComplement A.zero A.cusp
   edgeSet_subset_M₂ : D.edgeSet ⊆ D.M₂
   zero_cusp_disjoint : ∀ i b, Disjoint (range (A.zero.piece i).map) (range (A.cusp.piece b).map)
 
-structure JunctionFaceFacts74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
-    (R : StageCutRows74 A D) where
+structure JunctionFaceFacts (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
+    (R : CutRows A D) where
   horizontal : R.edge.EdgeEnd → R.slimPieces.ResidualFace
   horizontal_disk : ∀ e, R.edge.disk e.1 ⊆ R.slimPieces.residualSet (horizontal e)
   edge_faces : ∀ F, D.edgeSet ∩ R.slimPieces.residualSet F =
     ⋃ (e : R.edge.EdgeEnd) (_ : horizontal e = F), R.edge.disk e.1
-  frontier_M2 : frontier D.M₂ = R.slimPieces.boundaryM2
-  region_boundary : D.M₃ ∩ R.slimPieces.boundaryM2 =
-    R.slimPieces.boundaryM2 \ relInt R.slimPieces.boundaryM2 R.edge.horizontalDisks
+  frontier_M2 : frontier D.M₂ = R.slimPieces.residualBoundary
+  region_boundary : D.M₃ ∩ R.slimPieces.residualBoundary =
+    R.slimPieces.residualBoundary \ relInt R.slimPieces.residualBoundary R.edge.horizontalDisks
   slim_M2 : D.slimSet ∩ D.M₂ = ⋃ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1
   shared_removed : ∀ σ : SharedFace R.slimPieces,
-    R.slimPieces.endSet σ.1 ⊆ relInt (regionM1 A.zero A.cusp) D.slimSet
+    R.slimPieces.endSet σ.1 ⊆ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet
 
-structure JunctionRimFacts74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A)
-    (R : StageCutRows74 A D) where
+structure JunctionRimFacts (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
+    (R : CutRows A D) where
   rimBase : R.edge.Base → R.circle.Base
   rimBase_smooth : ContMDiffOn (𝓡 1) (𝓡 2) ∞ rimBase R.edge.cbase
   rim_fibre : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c)
@@ -180,12 +180,12 @@ structure JunctionRimFacts74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice
       R.circle.cbase ∩ U = {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0}
 
 open scoped Classical in
-def StageCutRows74.cornerT {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
-    (R : StageCutRows74 A D) (x : R.circle.domain) : ℝ :=
+def CutRows.cornerT {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+    (R : CutRows A D) (x : R.circle.domain) : ℝ :=
   if hx : (x : W.Carrier) ∈ R.edge.source then R.edge.height ⟨x, hx⟩ - R.edge.level else 0
 
-structure CornerDescent74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
-    {R : StageCutRows74 A D} (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
+structure CornerDescent {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+    {R : CutRows A D} (F : JunctionFaceFacts A D R) (G : JunctionRimFacts A D R)
     (e : R.edge.EdgeEnd) where
   patch : TopologicalSpace.Opens R.circle.Base
   rim_mem : G.rimBase e.1 ∈ patch
@@ -198,8 +198,8 @@ structure CornerDescent74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 
       R.slimPieces.residualFn (F.horizontal e) x = hb (R.circle.proj x)
   center : Tb (G.rimBase e.1) = 0 ∧ hb (G.rimBase e.1) = 0
 
-structure CornerRank74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
-    {R : StageCutRows74 A D} (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R)
+structure CornerRank {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+    {R : CutRows A D} (F : JunctionFaceFacts A D R) (G : JunctionRimFacts A D R)
     (e : R.edge.EdgeEnd) where
   point : R.circle.domain
   point_proj : R.circle.proj point = G.rimBase e.1
@@ -218,9 +218,9 @@ structure CornerRank74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
     ((x : W.Carrier) ∈ R.circle.region ↔
       0 ≤ R.cornerT x ∧ 0 ≤ R.slimPieces.residualFn (F.horizontal e) x)
 
-structure CornerDescended74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
-    {R : StageCutRows74 A D} {F : JunctionFaceFacts74 A D R} {G : JunctionRimFacts74 A D R}
-    {e : R.edge.EdgeEnd} (K : CornerRank74 F G e) where
+structure CornerDescended {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+    {R : CutRows A D} {F : JunctionFaceFacts A D R} {G : JunctionRimFacts A D R}
+    {e : R.edge.EdgeEnd} (K : CornerRank F G e) where
   descended : R.edge.Base → ℝ
   descended_smooth : ∃ U : TopologicalSpace.Opens R.edge.Base, e.1 ∈ U ∧
     ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ descended U
@@ -228,17 +228,17 @@ structure CornerDescended74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice7
   descended_eq : ∀ x ∈ K.nbhd, ∃ hx : (x : W.Carrier) ∈ R.edge.source,
     R.slimPieces.residualFn (F.horizontal e) x = descended (R.edge.proj ⟨x, hx⟩)
 
-structure CornerCutFacts74 {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
-    {R : StageCutRows74 A D} (F : JunctionFaceFacts74 A D R) (G : JunctionRimFacts74 A D R) where
-  descent : ∀ e, CornerDescent74 F G e
-  rank : ∀ e, CornerRank74 F G e
-  descended : ∀ e, CornerDescended74 (rank e)
+structure CornerCutFacts {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+    {R : CutRows A D} (F : JunctionFaceFacts A D R) (G : JunctionRimFacts A D R) where
+  descent : ∀ e, CornerDescent F G e
+  rank : ∀ e, CornerRank F G e
+  descended : ∀ e, CornerDescended (rank e)
 
-structure StageCutGeometry74 (A : SmoothStageGeometry74 W E) (D : StageCutChoice74 A) where
-  rows : StageCutRows74 A D
-  cover : CutCoverFacts74 A D
-  faces : JunctionFaceFacts74 A D rows
-  rims : JunctionRimFacts74 A D rows
-  corners : CornerCutFacts74 faces rims
+structure CutGeometry (A : SmoothDecompositionGeometry W E) (D : CutChoice A) where
+  rows : CutRows A D
+  cover : CutCoverFacts A D
+  faces : JunctionFaceFacts A D rows
+  rims : JunctionRimFacts A D rows
+  corners : CornerCutFacts faces rims
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

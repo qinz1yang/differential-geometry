@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Ims05Stability
+import DifferentialGeometry.Geometry.MinimalSurface.PlanarStabilityRadiusBound
 import DifferentialGeometry.Geometry.Curvature.StabilityConformal
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 

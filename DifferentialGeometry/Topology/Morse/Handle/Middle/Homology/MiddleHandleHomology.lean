@@ -1530,7 +1530,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
     ∃ δ₀ > (0 : ℝ), ∀ δ : ℝ, 0 < δ → δ < δ₀ →
       IsOpen (Subtype.val ⁻¹' ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ) :
         Set ↥(f ⁻¹' Icc a t' ∩ D.tube x hx δ)) ∧
-      ∃ (Φ : TopCat.of ↥(f ⁻¹' Icc a t' ∩ D.tube x hx δ) ⟶ TopCat.of (SingularPair.EU μ))
+      ∃ (Φ : TopCat.of ↥(f ⁻¹' Icc a t' ∩ D.tube x hx δ) ⟶ TopCat.of (SingularPair.EuclideanSpaceULift μ))
         (hΦ : MapsTo Φ (Subtype.val ⁻¹' ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ))
           {ULift.up 0}ᶜ),
         (∀ z, (Φ z).down = D.tubeCoordE x hx ε μ z.1) ∧
@@ -1949,7 +1949,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
       exact hmemA z
     rw [hset]
     exact isOpen_compl_singleton.preimage hΦcont
-  let Φ : TopCat.of ↥Xs ⟶ TopCat.of (SingularPair.EU k) :=
+  let Φ : TopCat.of ↥Xs ⟶ TopCat.of (SingularPair.EuclideanSpaceULift k) :=
     TopCat.ofHom ⟨fun z => ULift.up (T z.1),
       continuous_uliftUp.comp hΦcont⟩
   have hΦ : MapsTo Φ (Subtype.val ⁻¹' (Xs \ D.slabCap (f x))) {ULift.up 0}ᶜ := by
@@ -1993,9 +1993,9 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
       χ (recomb (θ y • y) 0)) :=
     hχon.comp_continuous (hrecC.comp (hρC.prodMk continuous_const))
       (fun y => (hpt (θ y • y) (hρ y)).1)
-  have hdnE : Continuous (fun y : SingularPair.EU.{u_2} k => y.down) :=
+  have hdnE : Continuous (fun y : SingularPair.EuclideanSpaceULift.{u_2} k => y.down) :=
     continuous_uliftDown
-  let g : TopCat.of (SingularPair.EU k) ⟶ TopCat.of ↥Xs :=
+  let g : TopCat.of (SingularPair.EuclideanSpaceULift k) ⟶ TopCat.of ↥Xs :=
     TopCat.ofHom ⟨fun y => ⟨χ (recomb (θ y.down • y.down) 0),
       (hpt (θ y.down • y.down) (hρ y.down)).2.1⟩, (hptC.comp hdnE).subtype_mk _⟩
   have hg : MapsTo g {ULift.up 0}ᶜ (Subtype.val ⁻¹' (Xs \ D.slabCap (f x))) := by
@@ -2004,18 +2004,18 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
     refine ⟨(hpt (θ y.down • y.down) (hρ y.down)).2.1, hAout _ (hpt (θ y.down • y.down) (hρ y.down)).1 (hpt (θ y.down • y.down) (hρ y.down)).2.1 ?_⟩
     rw [hnegrec]
     exact smul_ne_zero (hθpos _).ne' hy0
-  have hdn : Continuous (fun p : unitInterval × SingularPair.EU.{u_2} k =>
+  have hdn : Continuous (fun p : unitInterval × SingularPair.EuclideanSpaceULift.{u_2} k =>
       p.2.down) := continuous_uliftDown.comp continuous_snd
-  have hs1 : Continuous (fun p : unitInterval × SingularPair.EU.{u_2} k =>
+  have hs1 : Continuous (fun p : unitInterval × SingularPair.EuclideanSpaceULift.{u_2} k =>
       (p.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
-  have hcoef : Continuous (fun p : unitInterval × SingularPair.EU.{u_2} k =>
+  have hcoef : Continuous (fun p : unitInterval × SingularPair.EuclideanSpaceULift.{u_2} k =>
       (1 - (p.1 : ℝ)) * θ p.2.down + p.1) :=
     ((continuous_const.sub hs1).mul (hθcont.comp hdn)).add hs1
-  have hGc : Continuous (fun p : unitInterval × SingularPair.EU.{u_2} k =>
+  have hGc : Continuous (fun p : unitInterval × SingularPair.EuclideanSpaceULift.{u_2} k =>
       ULift.up.{u_2} (((1 - (p.1 : ℝ)) * θ p.2.down + p.1) • p.2.down)) :=
     continuous_uliftUp.comp (hsmE.comp (hcoef.prodMk hdn))
   let G : ContinuousMap.Homotopy (CategoryTheory.CategoryStruct.comp g Φ).hom
-      (ContinuousMap.id (TopCat.of (SingularPair.EU k))) :=
+      (ContinuousMap.id (TopCat.of (SingularPair.EuclideanSpaceULift k))) :=
     { toFun := fun p => ULift.up (((1 - (p.1 : ℝ)) * θ p.2.down + p.1) • p.2.down)
       continuous_toFun := hGc
       map_zero_left := by
@@ -2031,8 +2031,8 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
         change ((1 - ((1 : unitInterval) : ℝ)) * θ y.down + ((1 : unitInterval) : ℝ)) • y.down =
           y.down
         rw [Set.Icc.coe_one, sub_self, zero_mul, zero_add, one_smul] }
-  have hG : ∀ t, ∀ y ∈ ({ULift.up 0}ᶜ : Set (SingularPair.EU k)),
-      G (t, y) ∈ ({ULift.up 0}ᶜ : Set (SingularPair.EU k)) := by
+  have hG : ∀ t, ∀ y ∈ ({ULift.up 0}ᶜ : Set (SingularPair.EuclideanSpaceULift k)),
+      G (t, y) ∈ ({ULift.up 0}ᶜ : Set (SingularPair.EuclideanSpaceULift k)) := by
     intro t y hy h
     have hy0 : y.down ≠ 0 := fun h' => hy (by rw [mem_singleton_iff]; exact ULift.ext h')
     have hcoef : 0 < (1 - (t : ℝ)) * θ y.down + t := by
@@ -2598,11 +2598,11 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       (Subtype.val ⁻¹' ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ)) :=
     fun z hz => hmapsA hz
   let ι : TopCat.of (ULift.{u_2} (Disk (D.chart x hx).k)) ⟶
-      TopCat.of (SingularPair.EU.{u_2} (D.chart x hx).k) :=
+      TopCat.of (SingularPair.EuclideanSpaceULift.{u_2} (D.chart x hx).k) :=
     TopCat.ofHom ⟨fun z : ULift.{u_2} (Disk (D.chart x hx).k) => ULift.up z.down.1,
       continuous_uliftUp.comp (continuous_subtype_val.comp continuous_uliftDown)⟩
   have hι : MapsTo ι (ULift.down ⁻¹' diskSphere (D.chart x hx).k)
-      ({ULift.up 0}ᶜ : Set (SingularPair.EU.{u_2} (D.chart x hx).k)) := by
+      ({ULift.up 0}ᶜ : Set (SingularPair.EuclideanSpaceULift.{u_2} (D.chart x hx).k)) := by
     intro z hz h0
     have hz1 : ‖z.down.1‖ = 1 := by simpa [diskSphere] using hz
     have h0' : z.down.1 = 0 := congrArg ULift.down h0
@@ -2739,12 +2739,12 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       Metric.sphere_subset_closedBall hy
     exact (hFrA hy).2 ((hzero _ (hFrB hyb)).1 h0)
   let ιF : TopCat.of (ULift.{u_2} (Disk (D.chart x hx).k)) ⟶
-      TopCat.of (SingularPair.EU.{u_2} (D.chart x hx).k) :=
+      TopCat.of (SingularPair.EuclideanSpaceULift.{u_2} (D.chart x hx).k) :=
     TopCat.ofHom ⟨fun z : ULift.{u_2} (Disk (D.chart x hx).k) => ULift.up (Gt (r • z.down.1)),
       continuous_uliftUp.comp (hGrc.comp_continuous
         (continuous_subtype_val.comp continuous_uliftDown) (fun z => z.down.2))⟩
   have hιF : MapsTo ιF (ULift.down ⁻¹' diskSphere (D.chart x hx).k)
-      ({ULift.up 0}ᶜ : Set (SingularPair.EU.{u_2} (D.chart x hx).k)) := by
+      ({ULift.up 0}ᶜ : Set (SingularPair.EuclideanSpaceULift.{u_2} (D.chart x hx).k)) := by
     intro z hz h0
     exact hGr0 z.down.1 hz (congrArg ULift.down h0)
   have e1F : Handle.discClass (f ⁻¹' Icc a t' ∩ D.tube x hx δ)
@@ -3074,7 +3074,7 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
       (IsOpen (Subtype.val ⁻¹' ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ) :
         Set ↥(f ⁻¹' Icc a t' ∩ D.tube x hx δ)) ∧
       ∃ (Φ : TopCat.of ↥(f ⁻¹' Icc a t' ∩ D.tube x hx δ) ⟶
-          TopCat.of (SingularPair.EU (D.chart x hx).k))
+          TopCat.of (SingularPair.EuclideanSpaceULift (D.chart x hx).k))
         (hΦ : MapsTo Φ (Subtype.val ⁻¹' ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ))
           {ULift.up 0}ᶜ),
         (∀ z, (Φ z).down = D.tubeCoordE x hx ε (D.chart x hx).k z.1) ∧
@@ -3123,7 +3123,7 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
   have hk1x := hk1 x hx hxτ
   refine ⟨isOpen_tube D hx δ, hopen, fun j hj => ?_, fun g hg => ?_⟩
   · have := hiso j
-    exact (SingularPair.isZero_relativeHomology_EU_compl_singleton SingularPair.integerCoefficients hk1x (ULift.up 0) hj).of_iso
+    exact (SingularPair.isZero_relativeHomology_euclideanSpace_compl_singleton SingularPair.integerCoefficients hk1x (ULift.up 0) hj).of_iso
       (CategoryTheory.asIso (SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ j))
   · have hρ : 0 < δ / 2 := by linarith
     have hdisc : ∀ y : EuclideanSpace ℝ (Fin (D.chart x hx).k),
@@ -3216,11 +3216,11 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
         (Subtype.val ⁻¹' ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ)) :=
       fun z hz => hmapsA hz
     let ι : TopCat.of (ULift.{u_2} (Disk (D.chart x hx).k)) ⟶
-        TopCat.of (SingularPair.EU.{u_2} (D.chart x hx).k) :=
+        TopCat.of (SingularPair.EuclideanSpaceULift.{u_2} (D.chart x hx).k) :=
       TopCat.ofHom ⟨fun z : ULift.{u_2} (Disk (D.chart x hx).k) => ULift.up z.down.1,
         continuous_uliftUp.comp (continuous_subtype_val.comp continuous_uliftDown)⟩
     have hι : MapsTo ι (ULift.down ⁻¹' diskSphere (D.chart x hx).k)
-        ({ULift.up 0}ᶜ : Set (SingularPair.EU.{u_2} (D.chart x hx).k)) := by
+        ({ULift.up 0}ᶜ : Set (SingularPair.EuclideanSpaceULift.{u_2} (D.chart x hx).k)) := by
       intro z hz h0
       have hz1 : ‖z.down.1‖ = 1 := by simpa [diskSphere] using hz
       have h0' : z.down.1 = 0 := congrArg ULift.down h0
@@ -4391,7 +4391,7 @@ theorem sign_det_sphereSard (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
   obtain ⟨hw0, hland⟩ := hdom
   have hw0' : w₀ ≠ 0 := hw0
   have hland' : D.landing p hq ε c ε w₀ ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' :=
-    (D.chart p hp).image_lt_subset_image_ball (D.chart p hp).hRR'.le hland
+    (D.chart p hp).image_lt_subset_image_ball (D.chart p hp).normalFormRadius_lt_chartBallRadius.le hland
   set X : (Fin (D.chart q hq).k → ℝ) → (Fin n → ℝ) :=
     fun w => (D.chart p hp).χ.symm (D.landing p hq ε c ε w) with hX
   have hXd : DifferentiableAt ℝ X w₀ := by
@@ -5079,7 +5079,7 @@ theorem discClass_zero_eq_sign (hf : MorseStrip I f a b) (B : BlockConfig I f a 
   have hland_sm : ∀ w : Fin (B.D.chart q hqc).k → ℝ, w ∈ B.D.sardDom p hqc B.ε B.c B.ε hpc →
       ContDiffAt ℝ ∞ (fun w => (B.D.chart p hpc).χ.symm (B.D.landing p hqc B.ε B.c B.ε w)) w := by
     rintro w ⟨hw0, hland⟩
-    have hland' := (B.D.chart p hpc).image_lt_subset_image_ball (B.D.chart p hpc).hRR'.le hland
+    have hland' := (B.D.chart p hpc).image_lt_subset_image_ball (B.D.chart p hpc).normalFormRadius_lt_chartBallRadius.le hland
     have hsymm : ContMDiffAt I 𝓘(ℝ, Fin n → ℝ) ∞ (B.D.chart p hpc).χ.symm
         (B.D.landing p hqc B.ε B.c B.ε w) :=
       (B.D.chart p hpc).contMDiffAt_symm hland'

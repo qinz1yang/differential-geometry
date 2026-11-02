@@ -97,7 +97,7 @@ theorem selected_sublevels_compact_withCarrier
           ∀ c (hc : c ∈ Z.centres), ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2,
             IsCompact {x | (Z.zero c hc).radial x ≤ ρ'} := by
   obtain ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', h⟩ :=
-    selected_zero_packets_with_witnesses_withCarrier hβ hβone hβζ hζone
+    exists_uniform_zeroModelFamily_with_carrier hβ hβone hβζ hζone
   refine ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', ?_⟩
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder Λ w hΛ hw hwc
   obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := h T hT hTΛ e he he1 X g hmetric α hα hstand K hK A hA hder

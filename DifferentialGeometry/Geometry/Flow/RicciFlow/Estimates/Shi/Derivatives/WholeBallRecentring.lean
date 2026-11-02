@@ -48,7 +48,7 @@ theorem shiLocalUniformBound_recentred_eq (n m : ℕ) {τ s C₀ : ℝ} (hτ : 0
   field_simp
   ring
 
-theorem A11a_shi_whole_ball_of_uniform_bound
+theorem _root_.DifferentialGeometry.RicciFlow.shi_curvDerivNorm_le_on_ball_of_uniform_curvature_bound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {t τ s C₀ : ℝ} (hτ : 0 < τ) (hs : 0 < s) (hC₀ : 0 < C₀)
     (hcarrier : Icc (t - τ * s ^ 2) t ⊆ D.carrier)

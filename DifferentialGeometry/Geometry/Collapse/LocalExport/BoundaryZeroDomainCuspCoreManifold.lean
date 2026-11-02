@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryM1ManifoldBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySublevelSetManifold
 
 set_option autoImplicit false
 
@@ -69,7 +69,7 @@ theorem exists_chartedSpace_isManifold_zeroDomainCuspCoreInteriorComplement (Kj 
         1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2 →
         θ < 1 / 100 →
         ∃ DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg,
-          ∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst
+          ∃ C : BoundaryStageChainWithBounds DP Kj Ξ c cw boundaryChainCutoffConst
               boundaryDerivBound cutoffKappa cadj,
             (∀ st, ∃ O, C.toChain.slot st = .active O) ∧
     ∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥C.toChain.zeroDomainCuspCoreInteriorComplement,
@@ -82,7 +82,7 @@ theorem exists_chartedSpace_isManifold_zeroDomainCuspCoreInteriorComplement (Kj 
         x.1 ∈ (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i) ∧
       CompactSpace ↥C.toChain.zeroDomainCuspCoreInteriorComplement := by
   obtain ⟨Ξ, Γ, Sg, eg, c, cw, hval, σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, hP⟩ :=
-    exists_boundaryGaf02ChainE Kj hcadj hν hν1
+    exists_stageChain_of_boundarySupply Kj hcadj hν hν1
   refine ⟨Ξ, Γ, Sg, eg, c, cw, hval, σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1,
     fun β₂ hβ₂ hβ₂' Δ hΔ => ?_⟩
   obtain ⟨η₁, θs, Lc, η₀, hη₁, hθs, hθs1, hLc, hη₀, hP'⟩ := hP β₂ hβ₂ hβ₂' Δ hΔ

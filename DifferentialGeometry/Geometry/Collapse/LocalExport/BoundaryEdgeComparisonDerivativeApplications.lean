@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDeriv
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
 
 set_option autoImplicit false
 

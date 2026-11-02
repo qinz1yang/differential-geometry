@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.KLRelax
+import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottRelaxation
 import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
 
 set_option autoImplicit false

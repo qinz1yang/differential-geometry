@@ -85,12 +85,12 @@ theorem middleSphereCuttingSeparation_iff_componentwisePuncturedCoreOfParent :
     E.middleSphereCuttingSeparation ↔ E.ComponentwisePuncturedCoreOfParent :=
   Iff.rfl
 
-theorem child_simplyConnected_of_collaredStarCoverProducer_and_middleSphereCuttingSeparation
-    (hcover : E.childCollaredStarCoverProducer) (hsep : E.middleSphereCuttingSeparation)
+theorem child_simplyConnected_of_collaredStarCoverExists_and_middleSphereCuttingSeparation
+    (hcover : E.childCollaredStarCoverExists) (hsep : E.middleSphereCuttingSeparation)
     (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).Carrier] :
     SimplyConnectedSpace (Q.component c).Carrier :=
-  E.child_simplyConnected_of_puncturedCoreProducer hcover
+  E.child_simplyConnected_of_collaredStarCoverExists_and_componentwisePuncturedCoreOfParent hcover
     (E.componentwisePuncturedCoreOfParent_of_middleSphereCuttingSeparation hsep) c
 
 end SmoothCutCapTransition
@@ -104,7 +104,7 @@ run_cmd do
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.rfs_collapse_degree_of_lipschitzInput_and_classGenerator,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.rfs_child_comparison_of_inputs,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.middleSphereCuttingSeparation_iff_componentwisePuncturedCoreOfParent,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.child_simplyConnected_of_collaredStarCoverProducer_and_middleSphereCuttingSeparation] do
+      ``_root_.DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.child_simplyConnected_of_collaredStarCoverExists_and_middleSphereCuttingSeparation] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected dependencies for {n}: {axs}"

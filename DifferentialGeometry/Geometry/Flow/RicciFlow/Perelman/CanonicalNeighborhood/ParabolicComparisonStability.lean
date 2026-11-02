@@ -16,13 +16,13 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold I3 ∞ P] [T2Space P] [SigmaCompactSpace P]
+  [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
-private local instance comparisonStabilityC1 : IsManifold I3 1 P :=
+private local instance comparisonStabilityC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_rescaledMetric_comparison_tolerance_on_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := P) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := P) D) (hS : IsSolutionOn S)
     {a t depth Q : ℝ} (hdepth : 0 < depth) (hQ : 0 < Q)
     (hbuffer : a < t - depth / Q)
     (hslab : Icc a t ⊆ D.carrier) (hreg : Ioo a t ⊆ D.regular)
@@ -32,10 +32,10 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
     ∃ eta beta : ℝ, 0 < eta ∧ 0 < beta ∧
       ∀ c : ℝ, ∀ hc : 0 < c, |c - Q| < eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ {D' : RealTimeInterval} (T : SolutionOn (I := I3) (M := M) D'), IsSolutionOn T →
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+      ∀ {D' : RealTimeInterval} (T : SolutionOn (I := ThreeSpaceModel) (M := M) D'), IsSolutionOn T →
       ∀ {b : ℝ}, b < -depth → Icc b 0 ⊆ D'.carrier → Ioo b 0 ⊆ D'.regular →
-      ∀ F : PartialDiffeomorph I3 I3 P M ∞, (U : Set P) ⊆ F.source →
+      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source →
       MetricComparisonOn (rescaledMetric S t c hc) T.base.metric F U
         (Icc (-depth) 0) order beta →
       Nonempty (MetricComparisonOn (rescaledMetric S t Q hQ) T.base.metric F K
@@ -78,7 +78,7 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
   intro c hc hclose M _ _ _ _ _ D' T hT b hb hTdomain hTregular F hF C'
   obtain ⟨⟨_hc, ⟨C₀⟩⟩, _hc', hstartc⟩ := hball (by
     simpa only [Metric.mem_ball, Real.dist_eq] using hclose)
-  let Phi := PartialDiffeomorph.refl (I := I3) P
+  let Phi := PartialDiffeomorph.refl (I := ThreeSpaceModel) P
   let C : MetricComparisonOn (rescaledMetric S t Q hQ) (rescaledMetric S t c hc)
       Phi U (Icc (-depth) 0) order alpha := C₀.mono subset_closure le_rfl le_rfl
   have hscaledDomain (R : ℝ) (hR : 0 < R) (hstartR : a < parabolicTime t R start) :

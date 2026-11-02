@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TwoMapGermClosure
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PiecewiseAreaConsumerAREA
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PiecewiseAreaEstimate
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuationLocalR5
 import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
 

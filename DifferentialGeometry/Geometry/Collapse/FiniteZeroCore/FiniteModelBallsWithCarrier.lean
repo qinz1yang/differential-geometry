@@ -233,7 +233,7 @@ theorem finite_model_ball_type_all_scales_withCarrier
             hdS b hbinj hbS hbinv ι hι hιb hιlin hιnorm hιν hιonto q
         obtain ⟨N', mN', cN', hMN', rbN', hRM', r', hr', G', κ, D', W', jt, hpN', hG'norm, hκ, hκG,
             -, hW', hW'X, hdu', hjtpt, hjtexh, hjtconv, hjtdist, hjtcov⟩ :=
-          lfr49A_carrier_package (X := fun i => X (φ i))
+          exists_carrierRechart_with_unitRadialField (X := fun i => X (φ i))
             (show (6 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) by exact_mod_cast (show 6 ≤ m + 8 by omega))
             G8 hGnorm8 (fun i => g (φ i))
             (fun i => hmetric (φ i)) q jN hjNexh

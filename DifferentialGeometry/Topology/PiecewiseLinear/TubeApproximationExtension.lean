@@ -15,7 +15,7 @@ open Set Topology
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 open Classical in
-def Moise331OnTube : Prop :=
+def PLTubeApproximationExtension : Prop :=
   ∀ (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
     (N N' : Set (EuclideanSpace ℝ (Fin 3)))
     (C : EuclideanSpace ℝ (Fin 3) → Set (EuclideanSpace ℝ (Fin 3)))
@@ -39,7 +39,7 @@ variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {XK : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {AK : EuclideanSpace ℝ (Fin 3) → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 
-theorem exists_section33Extension_image_dualCell_subset (h324 : Moise324)
+theorem exists_section33Extension_image_dualCell_subset (h324 : PseudoCellLocalDisk)
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (h2 : IsPolyhedralTubeNeighborhood K h N' Ec Eint Ebd XK)
     (h34 : HasSinglePolygonTraces K h Ec XK.space)
@@ -304,8 +304,8 @@ theorem exists_section33Extension_image_dualCell_subset (h324 : Moise324)
 
 end Extension
 
-theorem moise331OnTube_of_moise323_of_moise324_of_moise264Orientable (h323 : Moise323)
-    (h324 : Moise324) (h264 : Moise264Orientable) : Moise331OnTube := by
+theorem moise331OnTube_of_moise323_of_moise324_of_moise264Orientable (h323 : TubeHandleDecompositionRefinement)
+    (h324 : PseudoCellLocalDisk) (h264 : orientableLoopTheorem) : PLTubeApproximationExtension := by
   intro K N N' C D Dbd h ht hconn hend W hW
   have hr : ∀ v : EuclideanSpace ℝ (Fin 3), ∃ r : ℝ, v ∈ K.vertices →
       0 < r ∧ Metric.thickening (2 * r) (h '' C v) ⊆ W v := by
@@ -364,7 +364,7 @@ theorem moise331OnTube_of_moise323_of_moise324_of_moise264Orientable (h323 : Moi
     linarith [hle v hv]
 
 open Classical in
-theorem Moise331OnTube.moise331 (h331 : Moise331OnTube) : Moise331 := by
+theorem PLTubeApproximationExtension.toGraphApproximation (h331 : PLTubeApproximationExtension) : PLGraphEmbeddingApproximation := by
   intro L hfin hdim hedge hconn hend U hU hLU h hh ε hε
   obtain ⟨T, L', C, D, Dbd, hTfin, hsub, hLT, hT, hDN, hNU, hend', ht, -, hCsmall⟩ :=
     exists_section33TubeFrame L hdim hedge hend hU hLU hh hε

@@ -64,7 +64,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
 theorem lRegularizedKinetic_bound
     [CompactSpace M]
     (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (hS : ScalarContinuousOn (I := I) (M := M) S)
     (T a b A : Real) (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.carrier) :
     ∃ C : Real, ∀ alpha : Real → M,

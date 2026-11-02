@@ -97,7 +97,7 @@ theorem exists_inner_time_deriv_bound [CompactSpace M] [T2Space M]
       |deriv (fun s => (g s).inner x) t w w| ≤ max R 0 * q.inner x w w := by
     intro t ht
     have hunit : ∀ p : MetricUnitTangent (I := I) (M := M) q,
-        |quad02 (A t (MetricUnitTangent.base p)) (MetricUnitTangent.vec p)| ≤ max R 0 := by
+        |tensorQuadraticForm (A t (MetricUnitTangent.base p)) (MetricUnitTangent.vec p)| ≤ max R 0 := by
       intro p
       have h := hR (⟨t, ht⟩, p) (mem_univ _)
       rw [Real.norm_eq_abs] at h

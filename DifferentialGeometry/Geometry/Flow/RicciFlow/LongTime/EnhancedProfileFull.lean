@@ -112,8 +112,8 @@ theorem capWindowClause (Hp : AnalyticSurgeryProfile F δ) : CapWindowClause Hp 
   exact ⟨x, by linarith, hwin⟩
 
 def EnhancedFieldsFull (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) : Prop :=
-  linkedWindows Hp ∧ P2_C11E Hp Ctime ∧ P3_C11E Hp ∧ P4_C11E Hp ∧ P5Linked_C11E Hp ∧ P6_C11E Hp ∧
-    StrongCanonicalSupply_C11E Hp ∧ CompatibleUpgradedCapRecords Hp ∧
+  linkedWindows Hp ∧ profileTimeDerivativeSupply Hp Ctime ∧ profileCollarWindowSupply Hp ∧ profileConeEpsilonSupply Hp ∧ profileLateLinkedRecordsSupply Hp ∧ profileLargerBallCanonicalLateSupply Hp ∧
+    profileStrongCanonicalSupply Hp ∧ CompatibleUpgradedCapRecords Hp ∧
     hprof Hp εProf.{u} ∧ RFCaFull Hp
 
 end Profile
@@ -171,17 +171,17 @@ theorem EnhancedSurgeryProfileFull.heps (E : EnhancedSurgeryProfileFull F δ) :
 
 end API
 
-def A12EnhancedFullConclusion (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def enhancedSurgeryFullExistence (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
     AntitoneOn δ (Ici 0) ∧
     (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
     hasEnhancedAdmissibilityFull F δ
 
-def A12EnhancedFullStatement.{v} : Prop :=
-  ∀ (P : OrientedThreeStage.{v}) (g : P.Metric), A12EnhancedFullConclusion P g
+def enhancedSurgeryFullExistenceStatement.{v} : Prop :=
+  ∀ (P : OrientedThreeStage.{v}) (g : P.Metric), enhancedSurgeryFullExistence P g
 
 theorem a12EnhancedConclusion_of_full {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (h : A12EnhancedFullConclusion P g) :
+    (h : enhancedSurgeryFullExistence P g) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧

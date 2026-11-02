@@ -58,8 +58,8 @@ universe u
 private theorem exists_homeomorph_annular_end
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [T2Space M]
-    (ann : ℕ → PartialDiffeomorph IC I3 Cylinder M ∞)
-    (eta : ℕ → Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (F : ℕ → Cylinder → M)
+    (ann : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (F : ℕ → Cylinder → M)
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (ann n).source)
     (hleft : ∀ n p, ann n (p, 0) = F n (p, 0))
     (hright : ∀ n p, ann n (p, 1) = F (n + 1) (eta n p, 0))
@@ -80,7 +80,7 @@ private theorem exists_homeomorph_annular_end
           (E (p, ⟨n + (s : ℝ), add_nonneg (Nat.cast_nonneg n) s.property.1⟩) : M) =
             ann (n + 1) (theta n p, s)) ∧
         (∀ s : Ici (0 : ℝ), Nonempty (DifferentialGeometry.Topology.SmoothTwoSidedCollar
-          I2 I3 (fun p : Sphere 2 => (E (p, s) : M)))) ∧
+          SphereModel ThreeSpaceModel (fun p : Sphere 2 => (E (p, s) : M)))) ∧
         ∃ D : Sphere 2 × Ioi (0 : ℝ) ≃ₜ
             interior (⋃ n, ann (n + 1) '' (univ ×ˢ Icc (0 : ℝ) 1)),
           ∀ (p : Sphere 2) (s : Ioi (0 : ℝ)), (D (p, s) : M) =
@@ -139,25 +139,25 @@ private theorem exists_homeomorph_annular_end
       exact ⟨p, (hEzero p).trans hp⟩
     · rintro ⟨p, hp⟩
       exact ⟨(p, 0), ⟨mem_univ _, rfl⟩, (hEzero p).symm.trans hp⟩
-  have hthetaSmooth (n : ℕ) : ContMDiff I2 I2 ∞ (theta n) := by
+  have hthetaSmooth (n : ℕ) : ContMDiff SphereModel SphereModel ∞ (theta n) := by
     induction n with
     | zero => rw [htheta0]; exact contMDiff_id
     | succ n ih =>
       rw [htheta]
       exact (eta (n + 1)).contMDiff.comp ih
-  have hthetaInverse (n : ℕ) : ContMDiff I2 I2 ∞ (theta n).symm := by
+  have hthetaInverse (n : ℕ) : ContMDiff SphereModel SphereModel ∞ (theta n).symm := by
     induction n with
     | zero => rw [htheta0]; exact contMDiff_id
     | succ n ih =>
       rw [htheta]
       exact ih.comp (eta (n + 1)).symm.contMDiff
-  let thetaD (n : ℕ) : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2 :=
+  let thetaD (n : ℕ) : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2 :=
     { toEquiv := (theta n).toEquiv
       contMDiff_toFun := hthetaSmooth n
       contMDiff_invFun := hthetaInverse n }
   have hsections (s : Ici (0 : ℝ)) :
       Nonempty (DifferentialGeometry.Topology.SmoothTwoSidedCollar
-        I2 I3 (fun p : Sphere 2 => (E (p, s) : M))) := by
+        SphereModel ThreeSpaceModel (fun p : Sphere 2 => (E (p, s) : M))) := by
     let n := Nat.floor (s : ℝ)
     let t : Icc (0 : ℝ) 1 := ⟨(s : ℝ) - n,
       sub_nonneg.mpr (Nat.floor_le s.property),
@@ -198,8 +198,8 @@ private theorem pathConnectedSpace_of_cylinder_homeomorph
 
 private theorem exists_restricted_neck
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric I3 M) (W : TopologicalSpace.Opens M)
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : TopologicalSpace.Opens M)
     {eps : ℝ} (x : W) (nk : SpatialNeck g eps (x : M))
     (hmap : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ (W : Set M)) :
     ∃ nkW : SpatialNeck (g.restrictOpen W) eps x,
@@ -213,8 +213,8 @@ private theorem exists_restricted_neck
     (hmap ⟨y, hy, rfl⟩)
 
 private theorem scalar_distance_lower_bound_of_mem_neck_ball
-    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M)
+    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hM : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) (hsmall : eps ≤ 1 / 8646)
     (q : UniformSpace.Completion M)
@@ -223,7 +223,7 @@ private theorem scalar_distance_lower_bound_of_mem_neck_ball
     (hball : y ∈ riemannianClosedBallOf g x
       ((3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g x))) :
     eps⁻¹ ^ 2 / 8 ≤ metricScalarAt g y * dist q (y : UniformSpace.Completion M) ^ 2 := by
-  haveI : IsManifold I3 1 M := inferInstance
+  haveI : IsManifold ThreeSpaceModel 1 M := inferInstance
   have hip : 0 ≤ eps⁻¹ := (inv_pos.mpr nk.eps_pos).le
   change riemannianEDistOf g x y ≤ ENNReal.ofReal
     ((3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g x)) at hball
@@ -242,8 +242,8 @@ private theorem scalar_distance_lower_bound_of_mem_neck_ball
   nlinarith only [mul_le_mul_of_nonneg_right hfactor (sq_nonneg eps⁻¹)]
 
 private theorem axis_mem_interior_of_frontier_eq_central_sphere
-    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (metric : SmoothRiemannianMetric I3 M)
+    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (metric : SmoothRiemannianMetric ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf metric x y)
     {r eps : ℝ} (hsmall : eps < 1 / 1000000)
     (gamma : C(Ico 0 r, M)) (hgamma : Isometry gamma)
@@ -308,10 +308,10 @@ private theorem inv_sq_div_eight_gt_of_small {alpha : ℝ}
 
 private theorem exists_restricted_completion_endpoint
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M)
+    [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hM : ∀ x y : M, edist x y = riemannianEDistOf g x y)
-    (hsec : ∀ (x : M) (v w : TangentSpace I3 x), 0 ≤ metricRm04StandardAt g x v w w v)
+    (hsec : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x), 0 ≤ metricRm04StandardAt g x v w w v)
     (W : TopologicalSpace.Opens M) (D : Sphere 2 × Ioi (0 : ℝ) ≃ₜ W)
     [ConnectedSpace (Sphere 2)]
     {a b : ℝ} (hab : a < b) (γ : C(Ico a b, W))
@@ -381,8 +381,8 @@ private theorem exists_restricted_completion_endpoint
             let _ := K.metricSpace
             TotallyBounded (univ : Set (Quotient K.setoid)) ∧
               CompactSpace (UniformSpace.Completion (Quotient K.setoid)) := by
-  haveI : IsManifold I3 1 M := inferInstance
-  haveI : IsManifold I3 1 W := inferInstance
+  haveI : IsManifold ThreeSpaceModel 1 M := inferInstance
+  haveI : IsManifold ThreeSpaceModel 1 W := inferInstance
   let hW := pathConnectedSpace_of_cylinder_homeomorph W D
   let _ : PathConnectedSpace W := hW
   refine ⟨hW, ?_⟩
@@ -649,11 +649,11 @@ private theorem exists_restricted_completion_endpoint
     exact ⟨K, hK, htb⟩
 
 theorem exists_spatialNeck_sequence_with_punctured_completion
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (metric : SmoothRiemannianMetric I3 M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (metric : SmoothRiemannianMetric ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf metric x y)
     {b alpha : ℝ} (hb : 0 < b) (ha : 0 < alpha) (hsmall : alpha < 1 / 2000000)
-    (hsec : ∀ (x : M) (v w : TangentSpace I3 x),
+    (hsec : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x),
       0 ≤ metricRm04StandardAt metric x v w w v)
     (g : C(Ico 0 b, M)) (hg : Isometry g)
     (hblow : Tendsto (fun t => metricScalarAt metric (g t))
@@ -670,8 +670,8 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
             (∀ n, (t (n + 1) : ℝ) - t n =
               ((2 * alpha)⁻¹ / 40) /
                 Real.sqrt (metricScalarAt metric (g (t n)))) ∧
-            (∀ n, ∃ (eta : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
-              (height : Sphere 2 → ℝ), ContMDiff I2 𝓘(ℝ, ℝ) ∞ height ∧
+            (∀ n, ∃ (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
+              (height : Sphere 2 → ℝ), ContMDiff SphereModel 𝓘(ℝ, ℝ) ∞ height ∧
               (∀ p, height p ∈ Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹) ∧
               ∀ p, (nk n).map (p, height p) = (nk (n + 1)).map (eta p, 0)) ∧
             Pairwise (fun i j =>
@@ -679,8 +679,8 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
                 ((nk j).map '' (univ ×ˢ ({0} : Set ℝ)))) ∧
             LocallyFinite (fun n =>
               (nk n).map '' (univ ×ˢ Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹)) ∧
-            ∃ eta : ℕ → Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
-              ∃ Ψ : ℕ → PartialDiffeomorph IC I3 Cylinder M ∞,
+            ∃ eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
+              ∃ Ψ : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
                 (∀ n, (univ ×ˢ Icc (0 : ℝ) 1 ⊆ (Ψ n).source) ∧
                   (∀ p, Ψ n (p, 0) = (nk n).map (p, 0)) ∧
                   (∀ p, Ψ n (p, 1) = (nk (n + 1)).map (eta n p, 0)) ∧
@@ -742,7 +742,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
                         add_nonneg (Nat.cast_nonneg n) s.property.1⟩) : M) =
                           Ψ (n + 1) (theta n p, s)) ∧
                     (∀ s : Ici (0 : ℝ), Nonempty
-                      (DifferentialGeometry.Topology.SmoothTwoSidedCollar I2 I3
+                      (DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel
                         (fun p : Sphere 2 => (E (p, s) : M)))) ∧
                     ∃ D : Sphere 2 × Ioi (0 : ℝ) ≃ₜ
                       interior (⋃ n, Ψ (n + 1) '' (univ ×ˢ Icc (0 : ℝ) 1)),
@@ -835,7 +835,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
                                     let _ := K.metricSpace
                                     TotallyBounded (univ : Set (Quotient K.setoid)) ∧
                                       CompactSpace (UniformSpace.Completion (Quotient K.setoid)) := by
-  haveI : IsManifold I3 1 M := inferInstance
+  haveI : IsManifold ThreeSpaceModel 1 M := inferInstance
   have hmap : NeBot (map (Subtype.val : Ico 0 b → ℝ)
       (comap (Subtype.val : Ico 0 b → ℝ) (𝓝 b))) := by
     rw [map_comap_setCoe_val]
@@ -1108,11 +1108,11 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
   exact hcompletion
 
 theorem exists_punctured_cone_end_of_spatial_necks
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (metric : SmoothRiemannianMetric I3 M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (metric : SmoothRiemannianMetric ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf metric x y)
     {b alpha : ℝ} (hb : 0 < b) (ha : 0 < alpha) (hsmall : alpha < 1 / 2000000)
-    (hsec : ∀ (x : M) (v w : TangentSpace I3 x),
+    (hsec : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x),
       0 ≤ metricRm04StandardAt metric x v w w v)
     (g : C(Ico 0 b, M)) (hg : Isometry g)
     (hblow : Tendsto (fun t => metricScalarAt metric (g t))
@@ -1153,7 +1153,7 @@ theorem exists_punctured_cone_end_of_spatial_necks
             metricScalarAt (metric.restrictOpen W) (x n) *
               dist (x n : UniformSpace.Completion W) qW ^ 2 ≤ B) ∧
           Nonempty (DifferentialGeometry.Toponogov.PuncturedConeApproximation qW delta) := by
-  haveI : IsManifold I3 1 M := inferInstance
+  haveI : IsManifold ThreeSpaceModel 1 M := inferInstance
   obtain ⟨t, nk, hsequence⟩ :=
     exists_spatialNeck_sequence_with_punctured_completion metric hmetric hb ha hsmall
       hsec g hg hblow q hq hnecks

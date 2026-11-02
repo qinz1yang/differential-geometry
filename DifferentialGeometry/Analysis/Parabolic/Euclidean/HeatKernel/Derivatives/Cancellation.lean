@@ -169,12 +169,12 @@ theorem integral_heatD2Half {t : ℝ} (ht : 0 < t) :
   simp only [smul_eq_mul]
   field_simp [hr.ne']
 
-def heatScale34 (t : ℝ) : ℝ :=
+def heatScaleThreeQuartersInv (t : ℝ) : ℝ :=
   t ^ (-(3 : ℝ) / 4)
 
-theorem heatScale34_eq {t : ℝ} (ht : 0 < t) :
-    t⁻¹ * Real.sqrt (heatScale t) = heatScale34 t := by
-  unfold heatScale34 heatScale
+theorem heatScaleThreeQuartersInv_eq {t : ℝ} (ht : 0 < t) :
+    t⁻¹ * Real.sqrt (heatScale t) = heatScaleThreeQuartersInv t := by
+  unfold heatScaleThreeQuartersInv heatScale
   rw [Real.sqrt_eq_rpow, Real.sqrt_eq_rpow, ← Real.rpow_neg_one,
     ← Real.rpow_mul ht.le, ← Real.rpow_add ht]
   congr 1
@@ -193,7 +193,7 @@ theorem heatD2_half_bound {t : ℝ} (ht : 0 < t) (v w x : V) :
 
 theorem integral_halfD2 {t : ℝ} (ht : 0 < t) (v w : V) :
     (∫ x : V, ‖heatD2 t v w x‖ * Real.sqrt ‖x‖) ≤
-      ‖v‖ * ‖w‖ * heatScale34 t * heatC2Half V := by
+      ‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V := by
   have hmajor : Integrable
       (fun x : V => (‖v‖ * ‖w‖) * heatD2Half t x) :=
     (heatD2Half_int (V := V) ht).const_mul _
@@ -214,8 +214,8 @@ theorem integral_halfD2 {t : ℝ} (ht : 0 < t) (v w : V) :
     _ = (‖v‖ * ‖w‖) *
         (t⁻¹ * Real.sqrt (heatScale t) * heatC2Half V) := by
       rw [integral_const_mul, integral_heatD2Half ht]
-    _ = ‖v‖ * ‖w‖ * heatScale34 t * heatC2Half V := by
-      rw [heatScale34_eq ht]
+    _ = ‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V := by
+      rw [heatScaleThreeQuartersInv_eq ht]
       ring
 
 end HalfMoment
@@ -315,7 +315,7 @@ theorem heatD2Cancel_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
     {f : V → F} (hf : HolderWith K (1 / 2 : ℝ≥0) f)
     (v w x : V) :
     ‖heatD2Cancel t v w f x‖ ≤
-      ‖v‖ * ‖w‖ * (K : ℝ) * heatScale34 t * heatC2Half V := by
+      ‖v‖ * ‖w‖ * (K : ℝ) * heatScaleThreeQuartersInv t * heatC2Half V := by
   have hmom : Integrable
       fun y : V => ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) * ‖heatD2 t v w y‖ := by
     refine ((heatD2Half_int (V := V) ht).const_mul (‖v‖ * ‖w‖)).mono' ?_ ?_
@@ -343,7 +343,7 @@ theorem heatD2Cancel_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
       simp only [heatD2Cancel]
     _ ≤ (K : ℝ) * ∫ y : V, ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) * ‖heatD2 t v w y‖ :=
       hmain
-    _ ≤ (K : ℝ) * (‖v‖ * ‖w‖ * heatScale34 t * heatC2Half V) := by
+    _ ≤ (K : ℝ) * (‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V) := by
       gcongr
       calc
         (∫ y : V, ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) * ‖heatD2 t v w y‖) =
@@ -353,8 +353,8 @@ theorem heatD2Cancel_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
           rw [Real.sqrt_eq_rpow]
           norm_num
           ring
-        _ ≤ ‖v‖ * ‖w‖ * heatScale34 t * heatC2Half V := integral_halfD2 ht v w
-    _ = ‖v‖ * ‖w‖ * (K : ℝ) * heatScale34 t * heatC2Half V := by
+        _ ≤ ‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V := integral_halfD2 ht v w
+    _ = ‖v‖ * ‖w‖ * (K : ℝ) * heatScaleThreeQuartersInv t * heatC2Half V := by
       ring
 
 end CancelOperator

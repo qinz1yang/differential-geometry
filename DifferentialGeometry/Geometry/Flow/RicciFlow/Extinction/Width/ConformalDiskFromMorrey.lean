@@ -24,7 +24,7 @@ def HasConformalMinimizingInteriorDisk (g : SmoothRiemannianMetric I Q)
         (∀ theta, w.map (diskBoundary theta) = γ theta) →
           diskArea g u.map ≤ diskArea g w.map
 
-theorem conformal_disk_producer_of_hasConformalMinimizingInteriorDisk
+theorem exists_conformal_harmonic_minimizing_disk_of_hasConformalMinimizingInteriorDisk
     [I.Boundaryless] [T2Space Q] [CompactSpace Q]
     (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3) (γ : RegularLoop I Q)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))

@@ -64,7 +64,7 @@ theorem false_of_terminalSlab_without_canonicalTimeControl_of_pinching_and_slice
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       {Phi : ℝ → ℝ} → (hPhi : Perelman.AdmissiblePinchingFunction Phi) →
@@ -181,7 +181,7 @@ theorem false_of_terminalSlab_without_canonicalTimeControl_of_pinching_and_slice
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount)) (G := G)
     (s := fun n => (K n).horizon) (y := yG) (ρ := ρnc) hεcone d.kappa_pos hphi
     (fun n => (K n).prefixAt_time_last _)
-    (fun n => by rw [hG n]; exact (K n).final_initial (hfin n)) hrec hqcan hpar
+    (fun n => by rw [hG n]; exact (K n).horizon_slab_initial_metric (hfin n)) hrec hqcan hpar
     hθcap hpinch hslab htl htK hderG hqR hnot hRt (Cq := 4) (fun n => 4 * R n) hq2 hqC hW hgrad
     hnc hρ
   exact hB' hC1 hC2 hCt hphi htl htK hG hinit hrec hqcan hpar hscale hθcap hpinch hslab hderG hqR
@@ -231,7 +231,7 @@ theorem false_of_selection_finalSlab_main :
       (R : ℕ → ℝ) → (hσ : ∀ n, (σ n : ℝ) = t n) → (hyG : ∀ n, HEq (y n) (yG n)) →
       (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n)) →
       {r₀ : ℝ} → (hr₀ : 0 < r₀) → (hRpos : ∀ n, 0 < R n) →
-      (d : DifferentialGeometry.RicciFlow.LongTime.Pre841Data Kh σ y R hRpos) →
+      (d : DifferentialGeometry.RicciFlow.LongTime.NoncollapsedCanonicalHypotheses Kh σ y R hRpos) →
       (hctrl : ∀ᶠ n in atTop,
         (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r₀ / Real.sqrt (R n))) →
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
@@ -312,7 +312,7 @@ theorem false_of_selection_finalSlab_main :
   intro P₀ g₀ Ctime phi hphi K t htl htK G hG D θcap qcan p₀ p δb ρb records yG hinit hrec hqcan
     hpar hscale hθcap hpinch hslab hderG hqR hnot hRt Kh hKh σ y R hσ hyG hRn r₀ hr₀ hRpos d hctrl
     Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice hsel
-  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_pre841 d
+  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_noncollapsedCanonicalHypotheses d
   exact hB' hC1 hC2 hCt hphi htl htK hG hinit hrec hqcan hpar hscale hθcap hpinch hslab hderG hqR
     hnot hRt Kh hKh σ y R hσ hyG hRn hr₀ hRpos d hctrl hPhi hpinchK Tn aSeed haT hsT has pT
     seedTrace L hL hgood hwin hdist hslice hsel

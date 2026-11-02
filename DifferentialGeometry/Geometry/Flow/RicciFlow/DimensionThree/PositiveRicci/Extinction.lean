@@ -247,7 +247,7 @@ theorem hamilton_scalar_slab_continuous_on
       (fun p : Real × M => hamiltonScalar (I := I) P p.1 p.2)
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) := by
   have hreg :
-      DifferentialGeometry.RicciFlow.ScalarSTContOn
+      DifferentialGeometry.RicciFlow.ScalarContinuousOn
         (I := I) (M := M) (hamiltonSolution (I := I) P) :=
     hamilton_scalar_space_time_continuous (I := I) (M := M) P
   change ContinuousOn

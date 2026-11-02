@@ -105,9 +105,9 @@ theorem curve2_planar_interface :
   obtain ⟨R, hfin, hsp, hRs, hlev, hvert⟩ := exists_subdiv
   have : Finite R.faces := hfin.to_subtype
   refine ⟨R, this, ⟨hfin, subdiv_dim_le R, ?_, ?_, ?_, ?_, subdiv_smooth hRs,
-    subdiv_rank hRs, curve2_ext_consumer, curve2_rank_consumer,
-    curve2_collar_consumer, ?_, curve2_tangency_consumer R radialGrid,
-    curve2_nodal_consumer⟩, ?_⟩
+    subdiv_rank hRs, curve2_smoothDiskExtension, curve2_rank_closedDisk,
+    curve2_collar_closedDisk, ?_, curve2_exists_vertex_of_not_surjective R radialGrid,
+    curve2_isCollisionNodalHalfOpen⟩, ?_⟩
   · rw [hsp]; exact radialGrid_bijOn
   · rw [hsp]; exact radialGrid_continuous.continuousOn
   · intro z hz

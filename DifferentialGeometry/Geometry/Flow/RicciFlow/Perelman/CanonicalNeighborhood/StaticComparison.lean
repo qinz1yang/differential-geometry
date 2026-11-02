@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N M : Type*}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 private local instance staticComparisonComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
@@ -30,12 +30,12 @@ private local instance staticComparisonOne {P : Type*} [TopologicalSpace P]
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_static_metricComparisonOn_of_local_metric
-    (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I3 M)
+    (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (F : N → M) (U : TopologicalSpace.Opens N)
     (G : SmoothRiemannianMetric I U)
     (hG : ∀ x : U, ∀ v w : TangentSpace I x,
-      G.inner x v w = g.inner (F x) (mfderiv I I3 F (x : N) v)
-        (mfderiv I I3 F (x : N) w))
+      G.inner x v w = g.inner (F x) (mfderiv I ThreeSpaceModel F (x : N) v)
+        (mfderiv I ThreeSpaceModel F (x : N) w))
     (K : Set N) (hK : IsCompact K) (hKU : K ⊆ U)
     (order : ℕ) {eps : ℝ} (heps : 0 ≤ eps)
     (hbound : ∀ x : U, (x : N) ∈ K → ∀ a : ℕ, a ≤ order →
@@ -49,7 +49,7 @@ theorem exists_static_metricComparisonOn_of_local_metric
   obtain ⟨P, hP, _hout⟩ := exists_tensor_bump_extension U 2 (metricTensorField G)
     chi hchi hsupp
   have hPvalue (x : N) (hx : x ∈ K) (v : Fin 2 → TangentSpace I x) :
-      P x v = g.inner (F x) (mfderiv I I3 F x (v 0)) (mfderiv I I3 F x (v 1)) := by
+      P x v = g.inner (F x) (mfderiv I ThreeSpaceModel F x (v 0)) (mfderiv I ThreeSpaceModel F x (v 1)) := by
     rw [hP x (hKU hx), show chi x = 1 from subset_of_mem_nhdsSet hone hx, one_mul]
     exact hG ⟨x, hKU hx⟩ (v 0) (v 1)
   have hclose (a : ℕ) (ha : a ≤ order) (x : N) (hx : x ∈ K) :

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterLfr29
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeStrip
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 
@@ -34,7 +34,7 @@ theorem exists_closed_realization_with_edge_approximation (K : ℕ) (hK : 10 ≤
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
-    ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T U.withLfr29 ∧
+    ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T U.withEdgeStripBounds ∧
       ClosedStrategyBelow T U ∧ closedFamilyAtDensity K Wseq gseq T ∧
       ∀ R : ClosedStaticRegister D T, ∃ εr δ' Λz : ℝ, ∃ δ : ℝ, δ < δ' ∧ ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δ εr Λz,
@@ -50,14 +50,14 @@ theorem exists_closed_realization_with_edge_approximation (K : ℕ) (hK : 10 ≤
                   dist (@KleinerLottApprox.toFun M.X (WithLp 2 (ℝ × Y))
                     (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) _ j _ R.later.split.b
                     Fj a).snd q < 2 * R.later.split.b →
-                  @Lfr31OutC M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q
+                  @KleinerLottProductApprox M.X (M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))) Y mY j q
                     C R.later.split.b R.later.err.s hC Fj Gj a (F.ρ a / F.ρ j)⁻¹
                     (inv_pos.mpr (div_pos (F.ρ_pos a) (F.ρ_pos j))) R.later.excl.Δ
                     R.later.err.wk.b' R.later.err.wk.s' := by
   obtain ⟨T, hTU, -, -, hfam⟩ :=
-    exists_closed_realization_density K hK A hA Wseq gseq hf hg U.withLfr29
-  have hb : ClosedStrategyBelow T U.withLfr29 := hTU.below
-  refine ⟨T, hTU, hb.transitive U.withLfr29_below, hfam, fun R => ?_⟩
+    exists_closed_realization_density K hK A hA Wseq gseq hf hg U.withEdgeStripBounds
+  have hb : ClosedStrategyBelow T U.withEdgeStripBounds := hTU.below
+  refine ⟨T, hTU, hb.transitive U.with_edge_strip_bounds_below, hfam, fun R => ?_⟩
   obtain ⟨εrF, δ'F, ΛzF, hF⟩ := hfam
   obtain ⟨-, -, -, -, -, -, δc, -, hδc, ht⟩ := hF R
   refine ⟨εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b

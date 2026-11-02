@@ -118,7 +118,7 @@ def R4HnotC {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometr
         ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (Q n)
           (min ((K n).time i.succ) (Tn n : ℝ))) →
       (∀ n, T₀K n ≤ (aSeed n : ℝ)) →
-      J10ResE3 K t y' qK T₀K recordsK
+      pointwiseCapWindowAvoidanceResidual K t y' qK T₀K recordsK
 
 def R4Slot {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (Θ' : ℕ → ℝ) : Prop :=
@@ -196,7 +196,7 @@ def R4Slot {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry
               4 * R k ≤ metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage v) v) z →
               (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z) →
       (∀ k, Θ' k ≤ c k * (Tn k : ℝ)) →
-      J10Blk (fun k => (F.tower.history (ind k)).rescale (c k) (hc k)) t y'
+      depthExtensionBlock (fun k => (F.tower.history (ind k)).rescale (c k) (hc k)) t y'
         (centerScalar (fun k => (F.tower.history (ind k)).rescale (c k) (hc k)) t y')
 
 theorem ne_top_of_compR {a b c d e : ℝ≥0∞} (hc : c ≠ ⊤) (he : e ≠ ⊤) (h1 : a ≤ b + c)
@@ -248,7 +248,7 @@ theorem exists_cutoffSlot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hnotC : R4HnotC F ε C1 C2 Ctime) :
     ∃ Θ' : ℕ → ℝ, R4Slot F q ε C1 C2 Ctime Θ' := by
   obtain ⟨Nf, ζ, Rn, δ₀, m₀, hNf, hζ, hδ₀, hnot⟩ := hnotC
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI F
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
   obtain ⟨Θ, hΘ⟩ := exists_cutoff_records_of_seed_threshold recQ hrecent hanti hδq hfine ha₀ hHI
     Nf (fun n => min (ζ n) (1 / ((n : ℝ) + 1))) (fun n => max (Rn n) ((n : ℝ) + 1))
     (fun n => min (δ₀ n) (1 / ((n : ℝ) + 1))) (fun n => max (m₀ n) (n + 2))

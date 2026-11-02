@@ -87,7 +87,7 @@ theorem edge_center_pairing_abs_of_carrier_bound
               let HLT := iteratedCovGrad (I := I) g 0 2 2 LT
               let Q : SmoothCcTensor g 0 2 → SmoothCcTensor g 2 2 := fun U =>
                 ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-                  ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+                  ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
               let Z := operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
               let Cross :=
                 operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T +
@@ -151,7 +151,7 @@ theorem edge_center_pairing_abs_of_carrier_bound
   let HLT := iteratedCovGrad (I := I) g 0 2 2 LT
   let Q : SmoothCcTensor g 0 2 → SmoothCcTensor g 2 2 := fun U =>
     ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-      ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+      ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
   let Z := operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
   let Cross := operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T +
     operatorFieldApply (I := I) (M := M) g 2 2 (Q T) LT

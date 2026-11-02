@@ -25,17 +25,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 def AncientModelClassificationDichotomy : Prop :=
   ∀ (kappa : ℝ), 0 < kappa →
-    ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-      IsAncientKappaSolution (I := I3) kappa P →
-        IsShrinkingSphericalSpaceFormFlow (I := I3) P ∨
-          IsAncientKappaSolution (I := I3) universalKappaConstant P
+    ∀ P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
+      IsAncientKappaSolution (I := ThreeSpaceModel) kappa P →
+        IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P ∨
+          IsAncientKappaSolution (I := ThreeSpaceModel) universalKappaConstant P
 
 def RoundModelCanonicalWitness : Prop :=
   ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 44 →
     ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
-      ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-        IsShrinkingSphericalSpaceFormFlow (I := I3) P →
-          PointedFlowScalarAtBase (I := I3) P 1 →
+      ∀ P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
+        IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P →
+          PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
             Nonempty (CanonicalWitness P.S (eps / 2) C1 C2 P.basepoint 0)
 
 theorem round_model_canonical_witness : RoundModelCanonicalWitness.{u} := by
@@ -50,9 +50,9 @@ theorem round_model_canonical_witness : RoundModelCanonicalWitness.{u} := by
 def UniversalKappaModelCanonicalWitness : Prop :=
   ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 44 →
     ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
-      ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-        IsAncientKappaSolution (I := I3) universalKappaConstant P →
-          PointedFlowScalarAtBase (I := I3) P 1 →
+      ∀ P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
+        IsAncientKappaSolution (I := ThreeSpaceModel) universalKappaConstant P →
+          PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
             Nonempty (CanonicalWitness P.S (eps / 2) C1 C2 P.basepoint 0)
 
 def ModelCanonicalWitnessBranches : Prop :=
@@ -61,10 +61,10 @@ def ModelCanonicalWitnessBranches : Prop :=
 theorem modelCanonicalWitness_of_branches (hbranches : ModelCanonicalWitnessBranches.{u}) :
     ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 44 →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
-        ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-          (IsShrinkingSphericalSpaceFormFlow (I := I3) P ∨
-            IsAncientKappaSolution (I := I3) universalKappaConstant P) →
-          PointedFlowScalarAtBase (I := I3) P 1 →
+        ∀ P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
+          (IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P ∨
+            IsAncientKappaSolution (I := ThreeSpaceModel) universalKappaConstant P) →
+          PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
             Nonempty (CanonicalWitness P.S (eps / 2) C1 C2 P.basepoint 0) := by
   intro eps heps hsmall
   obtain ⟨hround, huniversal⟩ := hbranches
@@ -84,8 +84,8 @@ theorem kappaUniformCanonicalClassification_of_modelBranches
     (hbranches : ModelCanonicalWitnessBranches.{u})
     (htransfer : ∀ (eps C1 C2 kappa : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
+      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
       IsSolutionOn S → ∀ (x : M) (t : ℝ),
       Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),
       Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
@@ -99,17 +99,17 @@ theorem ancientCanonicalNeighborhood_of_modelBranches
     (hbranches : ModelCanonicalWitnessBranches.{u})
     (htransfer : ∀ (eps C1 C2 kappa : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
+      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
       IsSolutionOn S → ∀ (x : M) (t : ℝ),
       Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),
       Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
         Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)) :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
-        ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-          IsAncientKappaSolution (I := I3) kappa P →
-            PointedFlowScalarAtBase (I := I3) P 1 →
+        ∀ P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
+          IsAncientKappaSolution (I := ThreeSpaceModel) kappa P →
+            PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
               TangentOrientationSection P.M →
                 Nonempty (CanonicalWitness P.S eps C1 C2 P.basepoint 0) := by
   obtain ⟨epsCan, hepsCan, hpullback⟩ :=

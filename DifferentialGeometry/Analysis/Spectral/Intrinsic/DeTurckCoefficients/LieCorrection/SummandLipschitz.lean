@@ -354,7 +354,7 @@ theorem deTurckVF_abs_le
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem deTurckVFD_abs_le
+theorem chartDeTurckVFComp_partialDeriv_abs_le
     (g g_bg : SmoothRiemannianMetric I M) (α : M) {y : E}
     (hy : y ∈ interior (extChartAt I α).target)
     (m k : Fin (Module.finrank ℝ E)) {D P M_b R : ℝ}
@@ -1129,7 +1129,7 @@ theorem chartLie_pou_lip
         (chartDeTurckVFComp (I := I) (gSeq k₁) gBase α q) (extChartAt I α b)| ≤ V := by
     intro m q
     simpa only [V, D, n] using
-      deTurckVFD_abs_le (I := I) (M := M) (gSeq k₁) gBase α hy m q
+      chartDeTurckVFComp_partialDeriv_abs_le (I := I) (M := M) (gSeq k₁) gBase α hy m q
         hD_nn hM_b_pos.le (hD1 m) (fun a c => hP1 a c q) hMb1
         (fun a c => hR1 m a c q)
   have hpoint := chartLie_sub_abs_le (I := I) (M := M)

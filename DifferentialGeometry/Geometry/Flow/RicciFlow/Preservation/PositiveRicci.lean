@@ -265,7 +265,7 @@ theorem metricMin_unit
           (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0 := by
       have hzero' :
           D.K.ricci x (fun _ : Fin 2 => (0 : TangentSpace I x)) = 0 := by
-        simpa [quad02] using
+        simpa [tensorQuadraticForm] using
           DifferentialGeometry.tensor02_smul2 (I := I) (M := M) (D.K.ricci x)
             0 (0 : TangentSpace I x)
       have hvec :
@@ -306,7 +306,7 @@ theorem metricMin_unit
     have hscale' :
         D.K.ricci x (fun _ : Fin 2 => a • v) =
           a * a * D.K.ricci x (fun _ : Fin 2 => v) := by
-      simpa [quad02] using
+      simpa [tensorQuadraticForm] using
         DifferentialGeometry.tensor02_smul2 (I := I) (M := M)
           (D.K.ricci x) a v
     have hvecu :
@@ -395,7 +395,7 @@ theorem unitRic_cont
     Continuous (unitRicEval (I := I) (M := M) D) := by
   refine (metricUnit_quadCont (I := I) (M := M) (G 0) D.K.ricci).congr ?_
   intro p
-  dsimp [unitRicEval, quad02, UnitTangent.base, UnitTangent.vec,
+  dsimp [unitRicEval, tensorQuadraticForm, UnitTangent.base, UnitTangent.vec,
     MetricUnitTangent.base, MetricUnitTangent.vec]
   congr 1
   funext i
@@ -1160,7 +1160,7 @@ theorem shiftNRaw_barrier_diff
         T (vec2 (I := I) (0 : TangentSpace I x) 0) = 0 := by
       have h := tensor02_smul2 (I := I) (M := M) T
         (0 : Real) (0 : TangentSpace I x)
-      simpa [quad02, vec2_self_eq_const] using h
+      simpa [tensorQuadraticForm, vec2_self_eq_const] using h
     by_cases hv : v = 0
     · subst v
       simp [tensor_zero]
@@ -1271,7 +1271,7 @@ private theorem ricciQuadAt_comp_basis
     finCons1_eq_vec2,
     ricciEnd_repr_basis (I := I) (M := M) basis gInv hinv Ric,
     DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt,
-      DifferentialGeometry.Geometry.Curvature.oneUp02CompAt, smul_eq_mul, mul_comm]
+      DifferentialGeometry.Geometry.Curvature.raisedSecondCompAt, smul_eq_mul, mul_comm]
 
 private theorem rm04ContrAt_comp_basis
     {g : SmoothRiemannianMetric I M} {x : M}
@@ -1296,7 +1296,7 @@ private theorem rm04ContrAt_comp_basis
     (∑ a : Idx, ∑ b : Idx, ∑ k : Idx, ∑ l : Idx,
         (gInv a k * gInv b l *
           Ric (vec2 (I := I) (basis a) (basis b))) *
-            rm04Mid02At (I := I) (M := M) Rm04 (basis i) (basis j)
+            riemannCurvatureMiddleAt (I := I) (M := M) Rm04 (basis i) (basis j)
               (vec2 (I := I) (basis k) (basis l))) =
       ∑ k : Idx, ∑ l : Idx,
         Rm04 (vec4 (I := I) (basis i) (basis k) (basis j) (basis l)) *
@@ -1304,17 +1304,17 @@ private theorem rm04ContrAt_comp_basis
             gInv k a * gInv l b *
               Ric (vec2 (I := I) (basis a) (basis b)))
   have hmid : ∀ k l : Idx,
-      rm04Mid02At (I := I) (M := M) Rm04 (basis i) (basis j)
+      riemannCurvatureMiddleAt (I := I) (M := M) Rm04 (basis i) (basis j)
           (vec2 (I := I) (basis k) (basis l)) =
         Rm04 (vec4 (I := I) (basis i) (basis k) (basis j) (basis l)) := by
     intro k l
-    exact rm04Mid02At_apply (I := I) (M := M) Rm04
+    exact riemannCurvatureMiddleAt_apply (I := I) (M := M) Rm04
       (basis i) (basis j) (basis k) (basis l)
   calc
     (∑ a : Idx, ∑ b : Idx, ∑ k : Idx, ∑ l : Idx,
         (gInv a k * gInv b l *
           Ric (vec2 (I := I) (basis a) (basis b))) *
-            rm04Mid02At (I := I) (M := M) Rm04 (basis i) (basis j)
+            riemannCurvatureMiddleAt (I := I) (M := M) Rm04 (basis i) (basis j)
               (vec2 (I := I) (basis k) (basis l))) =
       ∑ a : Idx, ∑ b : Idx, ∑ k : Idx, ∑ l : Idx,
         (gInv a k * gInv b l *
@@ -2956,7 +2956,7 @@ theorem ricciCoordReact_eq
             DifferentialGeometry.Geometry.Curvature.rm04RicciContractionAt,
               DifferentialGeometry.Geometry.Curvature.raised02CompAt,
             DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt,
-              DifferentialGeometry.Geometry.Curvature.oneUp02CompAt,
+              DifferentialGeometry.Geometry.Curvature.raisedSecondCompAt,
             SolutionOn.ricciAt, SolutionFamily.ricciAt, SolutionOn.ricci,
             SolutionFamily.ricci, b, frame, gInvAt, hbasis,
             DifferentialGeometry.Geometry.Curvature.raisedRicciComponentsInFrame,
@@ -3096,7 +3096,7 @@ theorem pairReact_eq
             DifferentialGeometry.Geometry.Curvature.rm04RicciContractionAt,
             DifferentialGeometry.Geometry.Curvature.raised02CompAt,
             DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt,
-            DifferentialGeometry.Geometry.Curvature.oneUp02CompAt,
+            DifferentialGeometry.Geometry.Curvature.raisedSecondCompAt,
             SolutionOn.ricciAt, SolutionFamily.ricciAt, SolutionOn.ricci,
             SolutionFamily.ricci, b, frame, gInvAt, hbasis,
             DifferentialGeometry.Geometry.Curvature.raisedRicciComponentsInFrame,

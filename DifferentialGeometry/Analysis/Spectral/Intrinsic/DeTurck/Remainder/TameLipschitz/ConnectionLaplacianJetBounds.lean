@@ -546,7 +546,7 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local5
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-def deTurckRHSTermG0 (g₀ g_bg : SmoothRiemannianMetric I M)
+def deTurckRHSTerm (g₀ g_bg : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
@@ -561,15 +561,15 @@ def deTurckRHSTermG0 (g₀ g_bg : SmoothRiemannianMetric I M)
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem deTurckRHSTermG0_ccTensor02Symm_eq
+theorem deTurckRHSTerm_symmetrization_eq
     (g₀ g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ₁ : ℝ} (hδ₁_lt : δ₁ < 1)
     (hδ₁ : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T)) δ₁) :
-    deTurckRHSTermG0 (I := I) g₀ g_bg (ccTensor02Symm (I := I) g₀ T) hδ₁_lt hδ₁ =
-      deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ := by
+    deTurckRHSTerm (I := I) g₀ g_bg (ccTensor02Symm (I := I) g₀ T) hδ₁_lt hδ₁ =
+      deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ := by
   refine SmoothCcTensor.ext ?_
   change (deTurckRHSSection (I := I) g_bg
       (tensorSectionRealizeMetric (I := I) g₀ (ccTensor02Symm (I := I) g₀ T) hδ₁_lt hδ₁)).toSection
@@ -585,7 +585,7 @@ private theorem deTurckSmoothRemainder_eq_term_sub_connLap
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
     deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ =
-      deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ -
+      deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ -
         rawTensorConnLapSmooth (I := I) g₀ 0 2 T :=
   rfl
 
@@ -599,8 +599,8 @@ theorem deTurckSmoothRemainderDiff_eq_termDiff_sub_connLapDiff
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ') :
     deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ -
         deTurckSmoothRemainder (I := I) g₀ g_bg T' hδ'_lt hδ' =
-      (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ -
-          deTurckRHSTermG0 (I := I) g₀ g_bg T' hδ'_lt hδ') -
+      (deTurckRHSTerm (I := I) g₀ g_bg T hδ_lt hδ -
+          deTurckRHSTerm (I := I) g₀ g_bg T' hδ'_lt hδ') -
         rawTensorConnLapSmooth (I := I) g₀ 0 2 (T - T') := by
   rw [deTurckSmoothRemainder_eq_term_sub_connLap (I := I) g₀ g_bg T hδ_lt hδ,
     deTurckSmoothRemainder_eq_term_sub_connLap (I := I) g₀ g_bg T' hδ'_lt hδ',

@@ -13,8 +13,8 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surg
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
 
 private theorem preconnectedSpace_sphereTwo : PreconnectedSpace (Sphere 2) :=
   Subtype.preconnectedSpace (isConnected_sphere (by
@@ -96,12 +96,12 @@ universe v
 attribute [local instance] DifferentialGeometry.Topology.uliftChartedSpace
 
 variable {P : Type (max u v)} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold I3 ∞ P] [T2Space P] [SigmaCompactSpace P] {gP : SmoothRiemannianMetric I3 P}
-  {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
+  [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P] {gP : SmoothRiemannianMetric ThreeSpaceModel P}
+  {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 theorem SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier {f : N → P}
-    (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Function.Injective f) {z : N}
+    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {z : N}
     (W : SpatialCanonicalWitness (localPullMetric gP f hf) eps C1 C2 z) {R : ℝ}
     (hR : 2 * W.radius < R)
     (hcpt : IsCompact (riemannianClosedBallOf (localPullMetric gP f hf) z R)) :
@@ -115,11 +115,11 @@ theorem SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier {f : 
   rw [key]
   exact congrArg (fun F : N → P => F '' W.domain.carrier)
     (Classical.choose_spec
-      (p := fun e : PartialDiffeomorph I3 I3 N P ∞ => e.source = univ ∧ (e : N → P) = f) _).2
+      (p := fun e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N P ∞ => e.source = univ ∧ (e : N → P) = f) _).2
 
-omit [IsManifold I3 ∞ P] [SigmaCompactSpace P] [IsManifold I3 ∞ N] [SigmaCompactSpace N] in
+omit [IsManifold ThreeSpaceModel ∞ P] [SigmaCompactSpace P] [IsManifold ThreeSpaceModel ∞ N] [SigmaCompactSpace N] in
 theorem isPreconnected_frontier_image_of_injective {f : N → P}
-    (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Function.Injective f) {D : Set N}
+    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {D : Set N}
     (hD : IsCompact D) (h : IsPreconnected (frontier D)) : IsPreconnected (frontier (f '' D)) := by
   have he : Topology.IsOpenEmbedding f :=
     Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap hf.contMDiff.continuous hinj
@@ -135,7 +135,7 @@ theorem isPreconnected_frontier_image_of_injective {f : N → P}
   exact h.image _ he.continuous.continuousOn
 
 theorem SpatialCanonicalWitness.isPreconnected_frontier_pushforwardOfInjectiveULift
-    {f : N → P} (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Function.Injective f) {z : N}
+    {f : N → P} (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {z : N}
     (W : SpatialCanonicalWitness (localPullMetric gP f hf) eps C1 C2 z) {R : ℝ}
     (hR : 2 * W.radius < R)
     (hcpt : IsCompact (riemannianClosedBallOf (localPullMetric gP f hf) z R))

@@ -215,7 +215,7 @@ theorem SlimCentreOn.test_at_scale {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     field_simp
   rw [← hlin, halg]
   unfold Collapse.SlimCentreOn.coord
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

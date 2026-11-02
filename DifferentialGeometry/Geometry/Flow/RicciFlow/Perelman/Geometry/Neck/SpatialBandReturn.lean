@@ -13,8 +13,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-  [T2Space M] (g : SmoothRiemannianMetric I3 M) {eps : ℝ} {K : Set M}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} {K : Set M}
   (hK : IsCompact K) (heps : eps ≤ 1 / 156000) (p : ℕ → M)
   (neck : ∀ n, SpatialNeck g eps (p n))
 
@@ -32,7 +32,7 @@ theorem exists_spatial_neck_band_return_in_compact
       out.center = (neck n).center ∧
       out.map = partialDiffeomorphTransMixed
         (DifferentialGeometry.Geometry.Metric.cylinderAxialDiffeomorph
-          (I := I2) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
+          (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
         (neck n).map :=
     ((neck n).exists_at_coordinate_mul heps (neck n).center ha).2
   choose out hcenter hmap using hchoose

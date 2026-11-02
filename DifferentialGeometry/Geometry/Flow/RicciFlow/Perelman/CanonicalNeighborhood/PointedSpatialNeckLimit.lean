@@ -22,8 +22,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 theorem exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
-    ∃ D : ℝ, 0 < D ∧ ∀ (X : PointedRiemannianSeq.{u, 0, 0} (I := I3)) (f : ℕ → ℕ)
-      (L : PointedRiemannianManifold.{u, 0, 0} (I := I3))
+    ∃ D : ℝ, 0 < D ∧ ∀ (X : PointedRiemannianSeq.{u, 0, 0} (I := ThreeSpaceModel)) (f : ℕ → ℕ)
+      (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
       (maps : PointedRiemannianConvergenceMaps X L f) (C : MetricConvergenceData maps),
       (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
       ∀ x : L.M, 0 < metricScalarAt L.metric x → ∀ R : ℝ, 0 < R →
@@ -63,17 +63,17 @@ theorem exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball
   obtain ⟨n, hn, ⟨nk⟩, hbufn, hKn, hqn, hQn, ⟨cmp⟩⟩ :=
     ((eventually_ge_atTop N).and (hnecks.and
       ((hbuflim.eventually (eventually_lt_nhds hbuf)).and hcmp))).exists
-  have hquad (z : L.M) (hz : z ∈ K) (v : TangentSpace I3 z) :
+  have hquad (z : L.M) (hz : z ∈ K) (v : TangentSpace ThreeSpaceModel z) :
       L.metric.inner z v v ≤ 2 ^ 2 * (X.obj (f n)).metric.inner
-        (maps.partialDiffeomorph n z) (mfderiv I3 I3 (maps.partialDiffeomorph n) z v)
-        (mfderiv I3 I3 (maps.partialDiffeomorph n) z v) := by
+        (maps.partialDiffeomorph n z) (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) z v)
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) z v) := by
     have hh := (abs_le.mp ((hN n hn).2 z hz v)).1
     change -((1 / 2 : ℝ) * L.metric.inner z v v) ≤
       (X.obj (f n)).metric.inner (maps.partialDiffeomorph n z)
-        (mfderiv I3 I3 (maps.partialDiffeomorph n) z v)
-        (mfderiv I3 I3 (maps.partialDiffeomorph n) z v) - L.metric.inner z v v at hh
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) z v)
+        (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) z v) - L.metric.inner z v v at hh
     have hnonneg := HasCurvDerivBound.inner_self_nonneg (X.obj (f n)).metric
-      (maps.partialDiffeomorph n z) (mfderiv I3 I3 (maps.partialDiffeomorph n) z v)
+      (maps.partialDiffeomorph n z) (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) z v)
     nlinarith
   have houter (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹) :
       nk.map y ∈ (maps.partialDiffeomorph n) '' K := by

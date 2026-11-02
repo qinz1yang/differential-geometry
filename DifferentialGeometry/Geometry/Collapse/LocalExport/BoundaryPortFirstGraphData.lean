@@ -40,7 +40,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def isListedBlockTag (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def isListedBlockTag (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : BlockTag L Z →
         Prop
@@ -52,20 +52,20 @@ def isListedBlockTag (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc 
   | .inr (.inr (.inr (.inr _))) => False
 
 open Classical in
-def listedBlockTags (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def listedBlockTags (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : Finset
         (BlockTag L Z) :=
   Finset.univ.filter (isListedBlockTag L Z i)
 
 open Classical in
-def listedEdgeTags (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def listedEdgeTags (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (i : X) : Finset L.edgeB.finite_centres.toFinset :=
   Finset.univ.filter fun j => (tsupport (L.edgeB.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
 
 theorem mem_listedBlockTags
-    {L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    {L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂}
     {Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂} {i : X} {t : BlockTag L
         Z} :
@@ -74,7 +74,7 @@ theorem mem_listedBlockTags
   simp [listedBlockTags]
 
 theorem mem_listedEdgeTags
-    {L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    {L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂} {i : X}
     {j : L.edgeB.finite_centres.toFinset} :
     j ∈ listedEdgeTags L i ↔ (tsupport (L.edgeB.cutoff j.1) ∩ ball i (10 * ρ
@@ -84,7 +84,7 @@ theorem mem_listedEdgeTags
 
 open Classical in
 theorem card_listedBlockTags_add_card_listedEdgeTags_le
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (hcount : ({j | j ∈ L.circle.centres ∧
@@ -93,9 +93,9 @@ theorem card_listedBlockTags_add_card_listedEdgeTags_le
           (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         {j | j ∈ L.edgeB.centres ∧
           (tsupport (L.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
-        (zeroMeetingList_BAUGP Z i 10).ncard ≤ fc07ActiveBound) :
-    ((listedBlockTags L Z i).card : ℝ) + (listedEdgeTags L i).card ≤ fc07ActiveBound + 1 ∧
-      ((listedEdgeTags L i).card : ℝ) ≤ fc07ActiveBound := by
+        (zeroMeetingList_BAUGP Z i 10).ncard ≤ activeSupportBound) :
+    ((listedBlockTags L Z i).card : ℝ) + (listedEdgeTags L i).card ≤ activeSupportBound + 1 ∧
+      ((listedEdgeTags L i).card : ℝ) ≤ activeSupportBound := by
   set Sown : Finset L.circle.finite_centres.toFinset := Finset.univ.filter (fun j => j.1 = i)
     with hSown
   set Sc : Finset L.circle.finite_centres.toFinset := Finset.univ.filter
@@ -185,24 +185,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricN_TCP05D_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP05D_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP05D_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-def circleBlockLinear (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
+def circleBlockLinear (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
@@ -212,13 +212,13 @@ def circleBlockLinear (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc
   | .inr _ => 0
 
 def circleBlockOffset
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (i : X) : BlockTag P P.zero → ℝ²
   | .inl j => (ρ j.1 / ρ i) • circleRawCoord P j.1 i
   | .inr _ => 0
 
-def scalarBlockLinear (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
+def scalarBlockLinear (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
@@ -230,7 +230,7 @@ def scalarBlockLinear (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc
   | .inr (.inr (.inr (.inl k))) => (EuclideanSpace.proj (0 : Fin 1)).comp (Azf k.1)
   | .inr (.inr (.inr (.inr _))) => 0
 
-def scalarBlockOffset (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
+def scalarBlockOffset (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
@@ -256,7 +256,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 theorem exists_edgeHeight_approximation
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 ≤ θ)
     (hball : ∀ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ
@@ -369,7 +369,7 @@ theorem exists_edgeHeight_approximation
         unfold edgeCutoffSum
         exact Finset.sum_eq_zero fun j _ => hH.1 hnone j.1 y hy
       rw [edgeMarker, hsum,
-        cfsRamp_eq_zero (fun t ht => lc87EdgeTransition_eq_zero ht) (by norm_num) (by norm_num),
+        cfsRamp_eq_zero (fun t ht => edgeTransition_eq_zero ht) (by norm_num) (by norm_num),
         mul_zero]
 
 end Height

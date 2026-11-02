@@ -66,7 +66,7 @@ def innerGeometry
       rw [subcomplex_inf_space S.source S.region S.fixed S.region_faces S.fixed_faces] at hx
       exact S.fixed_space.subset hx.2))
   exact {
-    gp := m.toFiniteGPFaceModel
+    gp := m.toFiniteGeneralPositionFaceModel
     affine := S.total_affine m
     injective := S.total_injective m
     chart := S.correctedChart

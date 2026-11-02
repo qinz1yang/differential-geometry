@@ -76,7 +76,7 @@ def coprimeNormalizer (p q a b : ℤ) (hab : a * p + b * q = 1) :
       simp only [Prod.mk_mul_mk, toAdd_mul, toAdd_ofAdd, Prod.mk.injEq]
       constructor <;> (apply congrArg Multiplicative.ofAdd; simp only [toAdd_ofAdd]; ring) }
 
-theorem coprimeNormalizer_CPP_apply (p q a b : ℤ) (hab : a * p + b * q = 1) :
+theorem coprimeNormalizer_apply (p q a b : ℤ) (hab : a * p + b * q = 1) :
     coprimeNormalizer p q a b hab (Multiplicative.ofAdd p, Multiplicative.ofAdd q) =
       (Multiplicative.ofAdd 1, 1) := by
   simp only [coprimeNormalizer, MulEquiv.coe_mk, Equiv.coe_fn_mk, toAdd_ofAdd, Prod.mk.injEq]
@@ -111,6 +111,6 @@ theorem primitive_of_coprime
     (fundamentalGroupChangeBasepoint β (loopDegreeClass γ 1))) = _
   have : v = (Multiplicative.ofAdd v.1.toAdd, Multiplicative.ofAdd v.2.toAdd) := rfl
   exact (congrArg (coprimeNormalizer _ _ a b hab) this).trans
-    (coprimeNormalizer_CPP_apply _ _ a b hab)
+    (coprimeNormalizer_apply _ _ a b hab)
 
 end DifferentialGeometry.RicciFlow.LongTime

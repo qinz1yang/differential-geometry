@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceG3b
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeedTracedRegion
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

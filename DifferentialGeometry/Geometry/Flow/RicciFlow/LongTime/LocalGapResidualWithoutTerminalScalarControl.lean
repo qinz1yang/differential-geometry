@@ -208,7 +208,7 @@ def HgwResE
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T))
 
-def HgwResJ8F
+def localGapResidualAtEightRadiusWithoutTerminalScalarControl
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
     (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)

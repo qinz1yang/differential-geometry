@@ -214,7 +214,7 @@ theorem dyadicCloud_cutoff_sum (n : ℕ) (χ : ℝ → ℝ)
       linarith
     _ = (n + 1 : ℕ) := by simp [dyadicCloud_card]
 
-theorem dyadicCloud_packet (n : ℕ) (δ : ℝ) (hδ : 0 < δ) :
+theorem dyadicCloud_bounds (n : ℕ) (δ : ℝ) (hδ : 0 < δ) :
     (dyadicCloudCenters n : Set ℝ) ⊆ dyadicCloudTestSet δ ∧
     Bornology.IsBounded (dyadicCloudCenters n : Set ℝ) ∧
     0 < dyadicCloudFloor n ∧
@@ -264,8 +264,8 @@ theorem dyadicCloud_counterexample (n : ℕ) (δ : ℝ) (hδ : 0 < δ) (hn : 1 �
   classical
   refine ⟨?_, dyadicCloud_card n, dyadicCloud_disjoint n,
     fun x hx => dyadicCloud_centers_in_fiveBall hx,
-    fun x hx => dyadicCloud_cutoff_argument hx, (dyadicCloud_packet n δ hδ).1,
-    fun x => (dyadicCloud_packet n δ hδ).2.2.2.2 x |>.2⟩
+    fun x hx => dyadicCloud_cutoff_argument hx, (dyadicCloud_bounds n δ hδ).1,
+    fun x => (dyadicCloud_bounds n δ hδ).2.2.2.2 x |>.2⟩
   apply Finset.mem_insert_of_mem
   exact Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr hn, by simp⟩
 

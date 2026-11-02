@@ -18,11 +18,11 @@ attribute [local instance] FiniteHorn.ambientMetric
 attribute [local instance] EndAngles.metric
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_of_hornRadialOuterPosition
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hout : HornRadialOuterPosition g H ray d) :
     HornRadialExitPositionAtEndChart g H ray d := by
   intro e he he10
@@ -34,7 +34,7 @@ theorem hornRadialExitPositionAtEndChart_of_hornRadialOuterPosition
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_iff_hornRadialOuterPosition
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
     HornRadialExitPositionAtEndChart g H ray d ↔ HornRadialOuterPosition g H ray d := by
@@ -49,7 +49,7 @@ theorem hornRadialExitPositionAtEndChart_iff_hornRadialOuterPosition
   exact hi hgood x hxfar
 
 theorem hornRadialPosition_iff_hornRadialExitPositionAtEndChart
-    {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -58,7 +58,7 @@ theorem hornRadialPosition_iff_hornRadialExitPositionAtEndChart
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).trans
     (hornRadialExitPositionAtEndChart_iff_hornRadialOuterPosition H ray d hd hzero).symm
 
-theorem finite_horn_barriers_iff_without_endGeometry (g : SmoothRiemannianMetric I3 W) :
+theorem finite_horn_barriers_iff_without_endGeometry (g : SmoothRiemannianMetric ThreeSpaceModel W) :
     (∀ (H : FiniteHorn g) (_endData : EndGeometry H) (ray : EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
         Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)

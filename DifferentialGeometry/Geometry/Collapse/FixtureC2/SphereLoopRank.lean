@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopKL
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopKleinerLott
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopNoEdge
 import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 
@@ -34,7 +34,7 @@ theorem loopRank_eq_one (hD0 : ∀ s s' : S2, sphereDist s s' ≤ D0) (hβ1 : 0 
   have hℓ' : 4 * R / (β 1 / 2) ≤ ℓ.1 := by
     have : 4 * R / (β 1 / 2) = 8 * R / β 1 := by field_simp; ring
     linarith
-  obtain ⟨Z, mZ, z, hZ, ⟨f⟩⟩ := loopKL_exists ℓ hR hδ hδ1 hℓ' hD0 p
+  obtain ⟨Z, mZ, z, hZ, ⟨f⟩⟩ := exists_kleinerLottApprox_loop_with_bounded_fibre ℓ hR hδ hδ1 hℓ' hD0 p
   exact scaledSplittingRank_eq_one_of_thin_line_only (hρ := fun _ => hR) (m := loop ℓ)
     f hZ hthin (by linarith) hβ1' hβ2 hβ3
 
@@ -65,7 +65,7 @@ theorem loopNotEdge (hD0 : ∀ s s' : S2, sphereDist s s' ≤ D0) (hβ1 : 0 < β
     linarith
   exact @not_isEdgePoint_of_thin_line.{0, 0, 0} (LoopC ℓ)
     ((loop ℓ).rescale R⁻¹ (inv_pos.mpr hR)) p Δ b s (β 1 / 2) (D0 / R) hΔ hbs hthin
-    (loopKL_exists ℓ hR hδ hδ1 hℓ' hD0 p)
+    (exists_kleinerLottApprox_loop_with_bounded_fibre ℓ hR hδ hδ1 hℓ' hD0 p)
 
 theorem loopSlimFactor (hD0 : ∀ s s' : S2, sphereDist s s' ≤ D0) (hβ1 : 0 < β 1)
     (hβ1' : β 1 < 1) (hthin : β 1 / 2 + D0 / R ≤ 1 / 100) (hℓ : 8 * R / β 1 ≤ ℓ.1) {Δ : ℝ}
@@ -80,7 +80,7 @@ theorem loopSlimFactor (hD0 : ∀ s s' : S2, sphereDist s s' ≤ D0) (hβ1 : 0 <
       apply div_le_div_of_nonneg_right _ hβ1.le
       linarith
     linarith
-  obtain ⟨Z, mZ, z, hZ, hK⟩ := loopKL_exists ℓ hR hβ1 hβ1' hℓ' hD0 p
+  obtain ⟨Z, mZ, z, hZ, hK⟩ := exists_kleinerLottApprox_loop_with_bounded_fibre ℓ hR hβ1 hβ1' hℓ' hD0 p
   refine ⟨Z, mZ, z, Metric.isBounded_iff.mpr ⟨D0 / R, fun a _ b _ => hZ a b⟩, ?_, hK⟩
   have hD00 : 0 ≤ D0 / R := le_trans dist_nonneg (hZ z z)
   have : Metric.diam (univ : Set Z) ≤ D0 / R :=

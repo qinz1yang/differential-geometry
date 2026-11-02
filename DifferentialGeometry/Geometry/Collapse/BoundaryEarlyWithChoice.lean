@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsumers
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsequences
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentJoint
 
 set_option autoImplicit false

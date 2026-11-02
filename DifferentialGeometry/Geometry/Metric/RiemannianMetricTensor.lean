@@ -122,7 +122,7 @@ private lemma to02Tensor_trivialization_eq {x₀ x : M}
     Bundle.Trivial.fiberBundle_trivializationAt', Bundle.Trivial.linearMapAt_trivialization,
     LinearMap.id_coe, id_eq]
 
-theorem joint_to02 {S : Set ℝ}
+theorem contMDiffOn_toTensor0S {S : Set ℝ}
     (A : ∀ p : M × ℝ, TangentSpace I p.1 →L[ℝ] TangentSpace I p.1 →L[ℝ] ℝ)
     (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞

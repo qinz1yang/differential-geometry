@@ -49,12 +49,12 @@ open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricLmodel)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (lieDeTurckChartSlope deriv_metricPerturbationPath_chartLieDeTurckComp_eq_chartSlope)
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA deTurckLieSecondOrderDivSlotPermAT traceHessianCoeff_toSection)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA deTurckLieSecondOrderDivSlotPermATranspose traceHessianCoeff_toSection)
 
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
 
-lemma pAO_range_subset {m n : ℕ} (h : m ≤ n) :
+lemma finset_range_subset_range_of_le {m n : ℕ} (h : m ≤ n) :
     Finset.range m ⊆ Finset.range n := by
   intro x hx
   exact Finset.mem_range.mpr (lt_of_lt_of_le (Finset.mem_range.mp hx) h)
@@ -96,7 +96,7 @@ private theorem inverseMetricDifferenceSlotCoefficient_jetL2_allOrder_tame (g₀
   exact mul_le_mul_of_nonneg_left (le_trans hbound (le_of_eq rfl)) (hC_nn j)
 
 set_option backward.isDefEq.respectTransparency false in
-theorem pAO_traceHessian_jetSum_tame (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
+theorem traceHessianCoeff_jetL2_sum_le_of_uniform_jet_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Q : ℕ → ℝ, (∀ i, 0 ≤ Q i) ∧
@@ -153,7 +153,7 @@ theorem pAO_traceHessian_jetSum_tame (g₀ : SmoothRiemannianMetric I M) (a : �
     have hmono : ∑ q' ∈ Finset.range (q + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q' P‖ ^ 2 ≤
         ∑ q' ∈ Finset.range (i + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q' P‖ ^ 2 :=
       Finset.sum_le_sum_of_subset_of_nonneg
-        (pAO_range_subset hq_le) (fun _ _ _ => sq_nonneg _)
+        (finset_range_subset_range_of_le hq_le) (fun _ _ _ => sq_nonneg _)
     linarith
   have hgsum : ∑ q ∈ Finset.range (i + 1),
       ‖iteratedCovGrad (I := I) g₀ 2 2 q (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 ≤
@@ -187,7 +187,7 @@ theorem pAO_traceHessian_jetSum_tame (g₀ : SmoothRiemannianMetric I M) (a : �
       refine le_trans hdiff ?_
       refine mul_le_mul_of_nonneg_left ?_ (hCth_nn n)
       exact Finset.sum_le_sum_of_subset_of_nonneg
-        (pAO_range_subset hn_le) (fun _ _ _ => sq_nonneg _)
+        (finset_range_subset_range_of_le hn_le) (fun _ _ _ => sq_nonneg _)
     calc ‖iteratedCovGrad (I := I) g₀ 4 2 n
             (traceHessianCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2
         = ‖iteratedCovGrad (I := I) g₀ 4 2 n
@@ -256,7 +256,7 @@ theorem pAO_traceHessian_jetSum_tame (g₀ : SmoothRiemannianMetric I M) (a : �
           le_mul_of_one_le_right h1 hW1
         nlinarith [e1]
 
-theorem pAO_connectionDifferenceSection_jetL2_tame (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
+theorem connectionDifferenceSection_jetL2_le_of_uniform_jet_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ F : ℕ → ℝ, (∀ l, 0 ≤ F l) ∧
@@ -381,7 +381,7 @@ theorem pAO_connectionDifferenceSection_jetL2_tame (g₀ : SmoothRiemannianMetri
   have hmono : ∑ q ∈ Finset.range (k + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2 ≤
       ∑ q ∈ Finset.range (l + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2 :=
     Finset.sum_le_sum_of_subset_of_nonneg
-      (pAO_range_subset hk2) (fun _ _ _ => sq_nonneg _)
+      (finset_range_subset_range_of_le hk2) (fun _ _ _ => sq_nonneg _)
   linarith
 
 omit [I.Boundaryless] in
@@ -437,7 +437,7 @@ private lemma pAO_riemannianFiberNormSq_lieFirstOrderKappa_eq (g₀ g₁ g_bg : 
   exact riemannianFiberNormSq_neg_fib (I := I) (M := M) g₀ 0 3 x _
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (sharpFlatEndoCc) in
-theorem pAO_sharpFlat_jetSum_tame (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
+theorem sharpFlatEndoCc_jetL2_sum_le_of_uniform_jet_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ F : ℕ → ℝ, (∀ l, 0 ≤ F l) ∧
@@ -507,7 +507,7 @@ theorem pAO_sharpFlat_jetSum_tame (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
         have hmono : ∑ j ∈ Finset.range (q + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 ≤
             ∑ j ∈ Finset.range (l + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
-          Finset.sum_le_sum_of_subset_of_nonneg (pAO_range_subset hq_le)
+          Finset.sum_le_sum_of_subset_of_nonneg (finset_range_subset_range_of_le hq_le)
             (fun _ _ _ => sq_nonneg _)
         linarith
       refine le_trans (mul_le_mul_of_nonneg_left hgb (hCb_nn q)) ?_
@@ -528,7 +528,7 @@ theorem pAO_sharpFlat_jetSum_tame (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
   rw [← Finset.sum_mul]
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (metricLoweredConnectionDifferenceCoefficient cometricRaiseSlot0Field) in
-theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
+theorem lieCorrectionZeroKappa_jetL2_sum_le_of_uniform_jet_bound (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ F : ℕ → ℝ, (∀ l, 0 ≤ F l) ∧
@@ -552,7 +552,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
       ABCD ≤ 8 * A + 8 * B + 4 * C + 2 * D := by
     linarith only [h₁, h₂, h₃]
   obtain ⟨Fcd, hFcd_nn, hFcd⟩ :=
-    pAO_connectionDifferenceSection_jetL2_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
+    connectionDifferenceSection_jetL2_le_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Λcd, Fcdtr, hΛcd_nn, hFcdtr_nn, hcd⟩ :=
     lieFirstOrder_connectionDifference_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Λlow, hΛlow_nn, hΛlow⟩ :=
@@ -633,7 +633,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     rw [hW_def]
     have hmono : ∑ j ∈ Finset.range (q + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 ≤
         ∑ j ∈ Finset.range (l + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
-      Finset.sum_le_sum_of_subset_of_nonneg (pAO_range_subset (by omega : q + 1 ≤ l + 2))
+      Finset.sum_le_sum_of_subset_of_nonneg (finset_range_subset_range_of_le (by omega : q + 1 ≤ l + 2))
         (fun _ _ _ => sq_nonneg _)
     exact le_trans hmono (le_add_of_nonneg_left zero_le_one)
   have hcdsum : ∀ q : ℕ, q ≤ l →
@@ -653,7 +653,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
         omega
       have hmono : ∑ q' ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 q' P‖ ^ 2 ≤
           ∑ q' ∈ Finset.range (l + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 q' P‖ ^ 2 :=
-        Finset.sum_le_sum_of_subset_of_nonneg (pAO_range_subset hnle)
+        Finset.sum_le_sum_of_subset_of_nonneg (finset_range_subset_range_of_le hnle)
           (fun _ _ _ => sq_nonneg _)
       exact add_le_add le_rfl hmono
     refine le_trans (Finset.sum_le_sum hstep) ?_
@@ -772,7 +772,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
       (mul_le_mul_of_nonneg_left hCsum (by norm_num)))
     (mul_le_mul_of_nonneg_left hDsum (by norm_num))
 
-theorem pAO_deTurckLieFirstOrderBackgroundCoefficient_jetL2_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
+theorem deTurckLieFirstOrderBackgroundCoefficient_jetL2_le_of_uniform_jet_bound (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ F : ℕ → ℝ, (∀ l, 0 ≤ F l) ∧
@@ -793,9 +793,9 @@ theorem pAO_deTurckLieFirstOrderBackgroundCoefficient_jetL2_tame (g₀ g_bg : Sm
   obtain ⟨Λsf, Fsftr, hΛsf_nn, hFsftr_nn, hsf⟩ :=
     lieFirstOrder_sharpFlat_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Fκt, hFκt_nn, hκt⟩ :=
-    pAO_kappa_jetSum_tame (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
+    lieCorrectionZeroKappa_jetL2_sum_le_of_uniform_jet_bound (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
   obtain ⟨Fsft, hFsft_nn, hsft⟩ :=
-    pAO_sharpFlat_jetSum_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
+    sharpFlatEndoCc_jetL2_sum_le_of_uniform_jet_bound (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨C2b, hC2b_nn, hC2b⟩ := lieCorrectionZero_twoTerm_fn (I := I) (M := M) g₀ 1 1 2 1
   refine ⟨fun l => diagonalGridGrowthFactor (E := E) l * (C2b l * (Λsf * Fκt l + Λκ * Fsft l)),
     fun l => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) l)

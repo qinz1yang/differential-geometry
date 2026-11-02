@@ -2009,7 +2009,7 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_eigenPairing_jointCk_t
               (eig.toFun x) ((Rjet j t).toFun x) := by
       intro x
       have hL := clm_comm_iteratedDerivWithin_finiteOrder
-        (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.innerModelCLMRS
+        (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorInnerModelContinuousLinearMap
           (I := I) (M := M) g₀ 0 2 x (eig.toFun x))
         (fun s => (deTurckRHSReconSectionFiniteOrder (I := I) g₀ g_bg (F s) hδ_lt (hδ s)).toFun x)
         hT ht j (hγfam x)

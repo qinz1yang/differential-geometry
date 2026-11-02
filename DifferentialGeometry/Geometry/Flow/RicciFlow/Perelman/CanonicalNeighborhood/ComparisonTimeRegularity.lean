@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance comparisonTimeComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -26,7 +26,7 @@ private local instance comparisonTimeComplete : CompleteSpace E := FiniteDimensi
 theorem MetricComparisonOn.jet_contDiffOn_of_solutions
     {D₁ D₂ : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D₁) (hS : IsSolutionOn S)
-    (T : SolutionOn (I := I3) (M := M) D₂) (hT : IsSolutionOn T)
+    (T : SolutionOn (I := ThreeSpaceModel) (M := M) D₂) (hT : IsSolutionOn T)
     {a₁ a₂ c b : ℝ} (ha₁ : a₁ < c) (ha₂ : a₂ < c) (hcb : c < b)
     (hSdomain : Icc a₁ b ⊆ D₁.carrier) (hSregular : Ioo a₁ b ⊆ D₁.regular)
     (hTdomain : Icc a₂ b ⊆ D₂.carrier) (hTregular : Ioo a₂ b ⊆ D₂.regular)
@@ -44,10 +44,10 @@ theorem MetricComparisonOn.jet_contDiffOn_of_solutions
     exact contDiffOn_const
   · let : Nontrivial E := hE
     let : NeZero (Module.finrank ℝ E) := ⟨ne_of_gt (Module.finrank_pos (R := ℝ) (M := E))⟩
-    let w : Fin 2 → TangentSpace I3 (F y) := fun j => mfderiv I I3 F y (v j)
+    let w : Fin 2 → TangentSpace ThreeSpaceModel (F y) := fun j => mfderiv I ThreeSpaceModel F y (v j)
     have htarget : ContDiffOn ℝ ∞
-        (fun s => metricTensorField (I := I3) (T.base.metric s) (F y) w) (Icc c b) :=
-      (tensor0SEvalCLM (I := I3) (x := F y) w).contDiff.comp_contDiffOn
+        (fun s => metricTensorField (I := ThreeSpaceModel) (T.base.metric s) (F y) w) (Icc c b) :=
+      (tensor0SEvalCLM (I := ThreeSpaceModel) (x := F y) w).contDiff.comp_contDiffOn
         (metricTensor_contDiffOn_time T hT ha₂ hcb hTdomain hTregular (F y))
     have hsource : ContDiffOn ℝ ∞
         (fun s => metricTensorField (I := I) (S.base.metric s) y v) (Icc c b) :=

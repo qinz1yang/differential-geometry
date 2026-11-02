@@ -20,9 +20,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 private local instance localComparisonComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 
@@ -43,9 +43,9 @@ private theorem backgroundJetConstant_eq (E : Type*) [NormedAddCommGroup E] [Nor
     backgroundJetConstant]
 
 theorem MetricComparisonOn.exists_trans_on_compact
-    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric I3 P}
-    {g : ℝ → SmoothRiemannianMetric I3 M}
-    (Phi : PartialDiffeomorph I I3 N P ∞) (F : PartialDiffeomorph I3 I3 P M ∞)
+    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    (Phi : PartialDiffeomorph I ThreeSpaceModel N P ∞) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
     (U : TopologicalSpace.Opens N) {V : Set P} {times : Set ℝ}
     (hU : (U : Set N) ⊆ Phi.source) (hV : V ⊆ F.source) (hUV : MapsTo Phi U V)
     {order order' : ℕ} {alpha eps : ℝ}
@@ -57,7 +57,7 @@ theorem MetricComparisonOn.exists_trans_on_compact
       ∀ v : Fin 2 → TangentSpace I y,
         DifferentiableWithinAt ℝ (fun a => C.jet b a y v) times s)
     (hC' : ∀ b s, s ∈ times → ∀ z ∈ Phi '' (U : Set N),
-      ∀ v : Fin 2 → TangentSpace I3 z,
+      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel z,
         DifferentiableWithinAt ℝ (fun a => C'.jet b a z v) times s)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) :
     Nonempty (MetricComparisonOn h g (fun y => F (Phi y)) K times order

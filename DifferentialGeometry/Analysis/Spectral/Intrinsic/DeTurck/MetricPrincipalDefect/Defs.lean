@@ -75,12 +75,12 @@ theorem deTurckMetricPrincipalDefectTotal_eq_reindex (g₀ g : SmoothRiemannianM
           (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
           (traceHessianCoeff (I := I) (M := M) g₀ g)
-          (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)
+          (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose)
         - (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g
             + ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g) := by
   have hPhi : deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g =
       (deTurckLieTraceCoeff (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermA
-        + deTurckLieTraceCoeff (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermAT
+        + deTurckLieTraceCoeff (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermATranspose
         - traceHessianCoeff (I := I) (M := M) g₀ g)
       + traceHessianCoeff (I := I) (M := M) g₀ g
       - (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g
@@ -89,9 +89,9 @@ theorem deTurckMetricPrincipalDefectTotal_eq_reindex (g₀ g : SmoothRiemannianM
     deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermA
       (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
       (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermA),
-    deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermAT
-      (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)
-      (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermAT)]
+    deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermATranspose
+      (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose)
+      (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermATranspose)]
   abel
 
 omit [SigmaCompactSpace M] in

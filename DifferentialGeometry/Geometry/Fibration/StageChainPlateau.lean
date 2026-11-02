@@ -17,8 +17,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -26,36 +26,36 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-namespace Gaf02StageSlot
+namespace StageSlot
 
-variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
-  {st : Fin 3} {Kj : ℕ} {sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X}
-  {plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-    Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))}
+  {st : Fin 3} {Kj : ℕ} {sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X}
+  {plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+    Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
   {Ξ sg cw : ℝ}
 
-def zeroSet : Gaf02StageSlot P st Kj sel plane Ξ sg cw →
-    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-  | .active O => O.Z
+def zeroSet : StageSlot P st Kj sel plane Ξ sg cw →
+    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+  | .active O => O.zeroSet
   | .inactive _ => ∅
 
-theorem zeroSet_active (O : Cfs15StageOutput (gafStageDim st) Kj Ξ cw
+theorem zeroSet_active (O : CloudManifold (gafStageDim st) Kj Ξ cw
     (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
     (fun x => sg * ρ (sel x)) plane) :
-    (Gaf02StageSlot.active O : Gaf02StageSlot P st Kj sel plane Ξ sg cw).zeroSet = O.Z := rfl
+    (StageSlot.active O : StageSlot P st Kj sel plane Ξ sg cw).zeroSet = O.zeroSet := rfl
 
-end Gaf02StageSlot
+end StageSlot
 
-def gafStageCutoff (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def gafStageCutoff (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) (st : Fin 3) :
-    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ :=
-  ![markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
+    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ :=
+  ![markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
       (gafCircleMarker P),
     gafStageTwoCutoff P.toLocalChartFamily P.zero, gafStageThreeCutoff P.toLocalChartFamily P.zero]
     st
 
-def gafStagePlateau (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def gafStagePlateau (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) (st : Fin 3) : Set X :=
   ![{p | ∃ j : P.toLocalChartFamily.circle.finite_centres.toFinset,
         p ∈ ball j.1 (200 * ρ j.1) ∧ ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 6},
@@ -65,31 +65,31 @@ def gafStagePlateau (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc
         |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 6 * (10 ^ 5 * Δ)}]
     st
 
-namespace Gaf02Chain
+namespace StageChain
 
-variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-def stageIn (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
-    X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+def stageIn (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+    X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
   ![cgpGlobalMap P.toLocalChartFamily P.zero, C.g₁, C.g₂] st
 
-def stageOut (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
-    X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+def stageOut (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+    X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
   ![C.g₁, C.g₂, C.E] st
 
-def stageMap (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
-    X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+def stageMap (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+    X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
   fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.stageOut st p)
 
-theorem stageOut_eq_adjust (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
+theorem stageOut_eq_adjust (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
     C.stageOut st p = adjustmentMap (gafStageQ P.toLocalChartFamily P.zero st)
       (fun y => (gafStageQ P.toLocalChartFamily P.zero st).starProjection ((C.slot st).map y))
       (gafStageCutoff P st) (C.stageIn st p) := by
   fin_cases st <;> rfl
 
-theorem cutoff_eq_one_of_plateau (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3} {p : X}
+theorem cutoff_eq_one_of_plateau (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3} {p : X}
     (hp : p ∈ gafStagePlateau P st) : gafStageCutoff P st (C.stageIn st p) = 1 := by
   have cb := C.cutoff_bindings
   fin_cases st
@@ -97,7 +97,7 @@ theorem cutoff_eq_one_of_plateau (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin
   · exact cb.2.1.2.2.1 p hp
   · exact cb.2.2.2.2.1 p hp
 
-theorem stage_input_mem_omega (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3} {p : X}
+theorem stage_input_mem_omega (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3} {p : X}
     (hp : gafStageCutoff P st (C.stageIn st p) ≠ 0) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection
         (cgpGlobalMap P.toLocalChartFamily P.zero p) ∈ gafCloud P.toLocalChartFamily P.zero st ∧
@@ -107,7 +107,7 @@ theorem stage_input_mem_omega (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
           (S st * ρ (C.sel st ((gafStageQ P.toLocalChartFamily P.zero st).starProjection
             (cgpGlobalMap P.toLocalChartFamily P.zero p)))) ∧
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.stageIn st p) ∈
-        cfs15Omega (gafCloud P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x)) := by
+        cloudDomain (gafCloud P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x)) := by
   have hsupp : C.stageIn st p ∈ tsupport (gafStageCutoff P st) :=
     subset_tsupport _ (Function.mem_support.mpr hp)
   have key : (gafStageQ P.toLocalChartFamily P.zero st).starProjection
@@ -122,7 +122,7 @@ theorem stage_input_mem_omega (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     · exact tube.1 hsupp
     · exact tube.2.1 hsupp
     · exact tube.2.2 hsupp
-  exact ⟨key.1, key.2, mem_cfs15Omega_of_mem key.1 key.2⟩
+  exact ⟨key.1, key.2, mem_cloudDomain_of_mem key.1 key.2⟩
 
 theorem cloud_subset_stageQ (st : Fin 3) :
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, x ∈ gafStageQ P.toLocalChartFamily P.zero st := by
@@ -130,7 +130,7 @@ theorem cloud_subset_stageQ (st : Fin 3) :
   rw [← gafStageQ_starProjection_globalMap]
   exact Submodule.starProjection_apply_mem _ _
 
-theorem plane_le_stageQ (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+theorem plane_le_stageQ (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
       C.plane st x ≤ gafStageQ P.toLocalChartFamily P.zero st := by
   intro x hx
@@ -149,19 +149,19 @@ theorem starProjection_adjust_of_one {H : Type*} [NormedAddCommGroup H]
     Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem Q _)]
   abel
 
-theorem plat (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
-    {O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)
+theorem plat (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3}
+    {O : CloudManifold (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x))
       (C.plane st)}
     (hO : C.slot st = .active O) {p : X} (hp : p ∈ gafStagePlateau P st) :
     ∃ hz : (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.stageIn st p) ∈
-        cfs15Omega (gafCloud P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x)),
-      C.stageMap st p = (O.p ⟨_, hz⟩ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily
-        P.zero => ℝ²)) ∧ C.stageMap st p ∈ O.Z := by
+        cloudDomain (gafCloud P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x)),
+      C.stageMap st p = (O.p ⟨_, hz⟩ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
+        P.zero => ℝ²)) ∧ C.stageMap st p ∈ O.zeroSet := by
   have h1 := C.cutoff_eq_one_of_plateau hp
   have hz := (C.stage_input_mem_omega (st := st) (p := p) (by rw [h1]; exact one_ne_zero)).2.2
   refine ⟨hz, ?_⟩
-  have hval : C.stageMap st p = (O.p ⟨_, hz⟩ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily
+  have hval : C.stageMap st p = (O.p ⟨_, hz⟩ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
       P.zero => ℝ²)) := by
     rw [stageMap, C.stageOut_eq_adjust st p,
       starProjection_adjust_of_one _ (C.slot st).map _ h1, hO]
@@ -171,7 +171,7 @@ theorem plat (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
   rw [hval]
   exact (O.p ⟨_, hz⟩).2
 
-theorem plat_mem_zeroSet (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3} {p : X}
+theorem plat_mem_zeroSet (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3} {p : X}
     (hp : p ∈ gafStagePlateau P st) : C.stageMap st p ∈ (C.slot st).zeroSet := by
   cases hO : C.slot st with
   | active O =>
@@ -192,14 +192,14 @@ theorem plat_mem_zeroSet (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3} {p :
       have h' : P.slim.centres = ∅ := h
       exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
 
-theorem stageMap_contMDiff (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+theorem stageMap_contMDiff (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (C.stageMap st) := by
-  have hout : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero =>
+  have hout : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
       ℝ²)) ∞ (C.stageOut st) := by
     have hs := C.stage_smooth
     exact Topology.PiecewiseLinear.forall_three_of_zero_one_two (Q := fun i =>
-      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         (C.stageOut i)) hs.1 hs.2.1 hs.2.2 st
   exact (gafStageQ P.toLocalChartFamily P.zero st).starProjection.contDiff.contMDiff.comp hout
 
@@ -226,7 +226,7 @@ theorem plateau_eq_empty_of_inactive {st : Fin 3} (h : gafStageCentres P st = �
     have h' : P.slim.centres = ∅ := h
     exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
 
-theorem stageOut_eq_stageIn_of_inactive (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3}
+theorem stageOut_eq_stageIn_of_inactive (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     {h : gafStageCentres P st = ∅} (hO : C.slot st = .inactive h) (p : X) :
     C.stageOut st p = C.stageIn st p := by
   have hid := C.inactive_stage_id
@@ -237,6 +237,6 @@ theorem stageOut_eq_stageIn_of_inactive (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {s
     (fun h hO => congrFun (hid.2.1 h hO) _)
     (fun h hO => congrFun (hid.2.2 h hO) _) st h hO
 
-end Gaf02Chain
+end StageChain
 
 end DifferentialGeometry.Geometry.Collapse

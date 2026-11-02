@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.KLVertexImages
+import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
 import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
 import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 

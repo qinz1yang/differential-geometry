@@ -19,8 +19,8 @@ theorem good_point_buffered_canonical {kappa alpha theta : ℝ}
     ∃ Lmin Lmax : ℝ, 0 < Lmin ∧ Lmin < Lmax ∧ ∀ H : ℝ, 0 < H →
       ∃ epsStar C : ℝ, 0 < epsStar ∧ epsStar < alpha ∧ 1 ≤ C ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
           (o : TangentOrientationSection M) (x : M) (t : ℝ),
           IsSolutionOn S →
           Set.Ioo (t - (epsStar * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -56,7 +56,7 @@ theorem good_point_buffered_canonical {kappa alpha theta : ℝ}
     (min_le_left _ _).trans_lt hepsAlpha, hC, ?_⟩
   intro M _ _ _ _ _ D S o x t hS hreg hw
   obtain ⟨B⟩ := hbuffer kappa M D S hS epsStar o x t (min_le_right _ _) hreg hw
-  let P : PointedFlowData.{u, 0, 0} I3 D := { M := M, basepoint := x, S := S, isSolution := hS }
+  let P : PointedFlowData.{u, 0, 0} ThreeSpaceModel D := { M := M, basepoint := x, S := S, isSolution := hS }
   have harm' := harm D P o epsStar x t hw.choose (min_le_left _ _) hreg
   refine ⟨⟨B.enlargeConstants (by dsimp only [C]; linarith [le_max_right CArm CBuffer])⟩, ?_⟩
   intro a b s v hs hv hsa hvb hang

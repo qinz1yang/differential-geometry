@@ -366,7 +366,7 @@ theorem exists_plSeamTube_of_straightening (L : Geometry.SimplicialComplex ℝ E
       exact mem_nhdsWithin.mpr ⟨u₁, hu₁, hw, hu₁B⟩
 
 open Classical in
-theorem isPLBoundaryTubeProducer_of_exists_endChart (L : Geometry.SimplicialComplex ℝ E)
+theorem isPLBoundaryTube_of_exists_endChart (L : Geometry.SimplicialComplex ℝ E)
     [Finite L.faces] (hL : IsCombinatorialManifold 3 L) :
     letI := combinatorialChartedSpace L hL
     (∀ (D : SingularTwoCell L.space) (BdM B W : Set L.space), NormalSingularCellData D BdM B →
@@ -377,7 +377,7 @@ theorem isPLBoundaryTubeProducer_of_exists_endChart (L : Geometry.SimplicialComp
             (∀ p ∈ V, ψ p ∈ Subtype.val '' doublePointSet D D.domain ↔ p.1 = 0 ∧ 0 ≤ p.2) ∧
             (∀ p ∈ V, ψ p ∈ Subtype.val '' W ↔ 0 ≤ p.2) ∧
             ∀ p ∈ V, ψ p ∈ Subtype.val '' BdM ↔ p.2 = 0) →
-      IsPLBoundaryTubeProducer L.space := by
+      hasPLBoundarySeamTubeCharts L.space := by
   let _ := combinatorialChartedSpace L hL
   intro hend D BdM B W hD c hc hside hbuf
   obtain ⟨γ, hγc, hγi, hγimg, hγ0, hγ1, hγint⟩ :=

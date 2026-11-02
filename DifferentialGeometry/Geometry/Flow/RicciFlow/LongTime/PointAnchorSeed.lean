@@ -162,7 +162,7 @@ theorem hseedG_top {Cg β Rad : ℝ} {Ct : ℝ≥0}
       (K n).toHistory.time ((K n).toHistory.activeStage (σ n)) < s →
       Cg * R n < metricScalarAt
         ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s) x →
-      GuardKX
+      ScalarBackwardTimeGuard
         (metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)))
         (Cg * R n) Ct (σ n) s x →
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s)
@@ -204,7 +204,7 @@ theorem hseedG_top {Cg β Rad : ℝ} {Ct : ℝ≥0}
       x' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) yk (Rad / Real.sqrt (R n)) →
       (K n).toHistory.time k < s →
       Cg * R n < metricScalarAt ((K n).toHistory.stageMetric k s) x' →
-      GuardKX (metricScalarAt ((K n).toHistory.stageMetric k (σ n))) (Cg * R n) Ct
+      ScalarBackwardTimeGuard (metricScalarAt ((K n).toHistory.stageMetric k (σ n))) (Cg * R n) Ct
         (σ n) s x' →
       riemannianEDistOf ((K n).toHistory.stageMetric k s) ((seedTrace n).point k h1' h2') x' ≤
         D0 + ENNReal.ofReal (L n / Real.sqrt (R n)) := by
@@ -213,7 +213,7 @@ theorem hseedG_top {Cg β Rad : ℝ} {Ct : ℝ≥0}
     intro h1' h2' x' yk hy hx' hts' _ hg'
     have hxG0 := ktri (Fin.last (K n).eventCount) hact h1' h2' x' yk hy hx'
     simp only [(K n).stageMetric_last_restrict hfin] at hxG0 hg' ⊢
-    unfold GuardKX at hg'
+    unfold ScalarBackwardTimeGuard at hg'
     have hqM : Cg * R n ≤ max (metricScalarAt ((((K n).finalSlab hfin).restrictIncoming le_rfl
         hfin le_rfl).flow.base.metric (σ n)) x') (Cg * R n) :=
       le_max_right _ _
@@ -312,7 +312,7 @@ theorem hseedG_seq {Cg β : ℝ} {Ct : ℝ≥0}
         (K n).toHistory.time ((K n).toHistory.activeStage (σ n)) < s →
         Cg * R n < metricScalarAt
           ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s) x →
-        GuardKX
+        ScalarBackwardTimeGuard
           (metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)))
           (Cg * R n) Ct (σ n) s x →
         riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) s)

@@ -27,20 +27,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N M : Type*}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 private local instance localComparisonComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 theorem MetricComparisonOn.metricDerivNorm_of_local_metric
-    {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric I3 M}
+    {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {K : Set N} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (P : MetricComparisonOn h g F K times order eps)
     (U : TopologicalSpace.Opens N) (hUK : (U : Set N) ⊆ K) (s : ℝ)
     (G : SmoothRiemannianMetric J U)
     (hG : ∀ z : U, ∀ v w : TangentSpace J z,
-      G.inner z v w = (g s).inner (F z) (mfderiv J I3 F (z : N) v)
-        (mfderiv J I3 F (z : N) w)) (a : ℕ) (y : U) :
+      G.inner z v w = (g s).inner (F z) (mfderiv J ThreeSpaceModel F (z : N) v)
+        (mfderiv J ThreeSpaceModel F (z : N) w)) (a : ℕ) (y : U) :
     metricDerivNorm a G ((h s).restrictOpen U) ((h s).restrictOpen U) y =
       tensor02CovDerivNormWith a (P.jet 0 s) (h s) (h s) (y : N) := by
   let hR := (h s).restrictOpen U
@@ -76,44 +76,44 @@ end LocalComparison
 section OpenComparison
 
 variable {N M : Type u}
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem MetricComparisonOn.openPullback_metricDerivNorm
-    {h : ℝ → SmoothRiemannianMetric I3 N} {g : ℝ → SmoothRiemannianMetric I3 M}
-    {F : PartialDiffeomorph I3 I3 N M ∞} {K : Set N} {times : Set ℝ}
+    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {K : Set N} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (P : MetricComparisonOn h g F K times order eps)
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ F.source)
     (hUK : (U : Set N) ⊆ K) (s : ℝ) (a : ℕ) (y : U) :
-    metricDerivNorm (I := I3) a (openPullbackMetric F U hU (g s))
+    metricDerivNorm (I := ThreeSpaceModel) a (openPullbackMetric F U hU (g s))
         ((h s).restrictOpen U) ((h s).restrictOpen U) y =
-      tensor02CovDerivNormWith (I := I3) a (P.jet 0 s) (h s) (h s) (y : N) := by
+      tensor02CovDerivNormWith (I := ThreeSpaceModel) a (P.jet 0 s) (h s) (h s) (y : N) := by
   exact P.metricDerivNorm_of_local_metric U hUK s (openPullbackMetric F U hU (g s))
     (openPullbackMetric_inner F U hU (g s)) a y
 
 end OpenComparison
 
 variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
-  [T2Space N] [SigmaCompactSpace N] [T2Space (TangentBundle I3 N)]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+  [T2Space N] [SigmaCompactSpace N] [T2Space (TangentBundle ThreeSpaceModel N)]
 
-private local instance transportSourceC1 : IsManifold I3 1 M :=
+private local instance transportSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance transportModelC1 : IsManifold I3 1 N :=
+private local instance transportModelC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance transportDimension : NeZero (Module.finrank ℝ ThreeSpace) :=
   ⟨by simp [ThreeSpace]⟩
 
-variable {h : ℝ → SmoothRiemannianMetric I3 N}
-  {g : ℝ → SmoothRiemannianMetric I3 M}
-  {F : PartialDiffeomorph I3 I3 N M ∞} {K : Set N} {J : Set ℝ}
+variable {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
+  {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+  {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {K : Set N} {J : Set ℝ}
   {order : ℕ} {eps : ℝ}
 
-omit [T2Space M] [T2Space (TangentBundle I3 N)] in
+omit [T2Space M] [T2Space (TangentBundle ThreeSpaceModel N)] in
 theorem MetricComparisonOn.jet_zero_eq
     (C : MetricComparisonOn h g F K J order eps) (s : ℝ) :
     C.jet 0 s = C.pullback s - metricTensorField (h s) := by
@@ -125,7 +125,7 @@ theorem MetricComparisonOn.jet_zero_eq
   exact tensor0SSpace_ext 2 y (fun v => by
     rw [C.jet_zero, Tensor0SSpace.sub_apply, metricTensorField_apply])
 
-omit [T2Space (TangentBundle I3 N)] in
+omit [T2Space (TangentBundle ThreeSpaceModel N)] in
 theorem MetricComparisonOn.metricUniformEquivalentOn
     (C : MetricComparisonOn h g F K J order eps)
     (heps : 0 ≤ eps) (heps1 : eps < 1) {s : ℝ} (hs : s ∈ J) :
@@ -146,7 +146,7 @@ theorem MetricComparisonOn.metricUniformEquivalentOn
       (HasCurvDerivBound.inner_self_nonneg (h s) (y : N) v))
 
 theorem MetricComparisonOn.metricCovDerivOrderBoundOn
-    (g₀ : SmoothRiemannianMetric I3 N) (hg₀ : RiemannianMetricComplete g₀)
+    (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hg₀ : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
     (C : MetricComparisonOn h g F (riemannianClosedBallOf g₀ p R) J order eps)
     {s : ℝ} (hs : s ∈ J) {a : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ order) :
@@ -155,7 +155,7 @@ theorem MetricComparisonOn.metricCovDerivOrderBoundOn
       (witnessPullbackMetric F g s) (witnessModelMetric F h s) eps := by
   let V := sourceOpen F
   let A := metricTensorField (witnessPullbackMetric F g s)
-  let B := restrictOpen0S (I := I3) 2 (V := V) (C.pullback s)
+  let B := restrictOpen0S (I := ThreeSpaceModel) 2 (V := V) (C.pullback s)
   let O : Set V := Subtype.val ⁻¹' riemannianBallOf g₀ p R
   have hO : IsOpen O :=
     (isOpen_lt (continuous_riemannianEDist g₀ p) continuous_const).preimage continuous_subtype_val
@@ -199,12 +199,12 @@ theorem MetricComparisonOn.metricCovDerivOrderBoundOn
   exact C.close a 0 (by simpa only [mul_zero, add_zero] using ha) s hs (y : N) hy
 
 theorem MetricComparisonOn.riemannOp_sub_norm_le
-    (g₀ : SmoothRiemannianMetric I3 N) (hg₀ : RiemannianMetricComplete g₀)
+    (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hg₀ : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
     (C : MetricComparisonOn h g F (riemannianClosedBallOf g₀ p R) J order eps)
     (heps : 0 ≤ eps) (heps1 : eps < 1) (horder : 2 ≤ order)
     {s : ℝ} (hs : s ∈ J) {y : sourceOpen F}
-    (hy : (y : N) ∈ riemannianClosedBallOf g₀ p R) (v w u : TangentSpace I3 y) :
+    (hy : (y : N) ∈ riemannianClosedBallOf g₀ p R) (v w u : TangentSpace ThreeSpaceModel y) :
     Real.sqrt ((witnessModelMetric F h s).inner y
       (riemannOp (cov := LeviCivita (witnessPullbackMetric F g s)) y v w u -
         riemannOp (cov := LeviCivita (witnessModelMetric F h s)) y v w u)
@@ -222,20 +222,20 @@ theorem MetricComparisonOn.riemannOp_sub_norm_le
     (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _) hh
 
 theorem MetricComparisonOn.riemannOp_norm_le
-    (g₀ : SmoothRiemannianMetric I3 N) (hg₀ : RiemannianMetricComplete g₀)
+    (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hg₀ : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
     (C : MetricComparisonOn h g F (riemannianClosedBallOf g₀ p R) J order eps)
     (heps : 0 ≤ eps) (heps1 : eps < 1) (horder : 2 ≤ order)
     {s : ℝ} (hs : s ∈ J) {y : sourceOpen F}
     (hy : (y : N) ∈ riemannianClosedBallOf g₀ p R)
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)
-    (hKb : ∀ a b c : TangentSpace I3 y,
+    (hKb : ∀ a b c : TangentSpace ThreeSpaceModel y,
       (witnessModelMetric F h s).inner y
         (riemannOp (cov := LeviCivita (witnessModelMetric F h s)) y a b c)
         (riemannOp (cov := LeviCivita (witnessModelMetric F h s)) y a b c) ≤
         Kb * (witnessModelMetric F h s).inner y a a *
           (witnessModelMetric F h s).inner y b b * (witnessModelMetric F h s).inner y c c)
-    (v w u : TangentSpace I3 y) :
+    (v w u : TangentSpace ThreeSpaceModel y) :
     Real.sqrt ((witnessPullbackMetric F g s).inner y
       (riemannOp (cov := LeviCivita (witnessPullbackMetric F g s)) y v w u)
       (riemannOp (cov := LeviCivita (witnessPullbackMetric F g s)) y v w u)) ≤
@@ -250,12 +250,12 @@ theorem MetricComparisonOn.riemannOp_norm_le
   have hL1 : 1 ≤ L := hEq.1
   have hLpos : 0 < L := zero_lt_one.trans_le hL1
   have hL0 : 0 ≤ L := hLpos.le
-  have hA (v : TangentSpace I3 y) :
+  have hA (v : TangentSpace ThreeSpaceModel y) :
       Real.sqrt (pb.inner y v v) ≤ Real.sqrt L * Real.sqrt (href.inner y v v) := by
     calc Real.sqrt (pb.inner y v v) ≤ Real.sqrt (L * href.inner y v v) :=
         Real.sqrt_le_sqrt (hEq.2 y hy v).2
       _ = _ := Real.sqrt_mul hL0 _
-  have hB (v : TangentSpace I3 y) :
+  have hB (v : TangentSpace ThreeSpaceModel y) :
       Real.sqrt (href.inner y v v) ≤ Real.sqrt L * Real.sqrt (pb.inner y v v) := by
     have hlow := (hEq.2 y hy v).1
     have hup : href.inner y v v ≤ L * pb.inner y v v := by

@@ -98,11 +98,11 @@ theorem tsupport_cutoff_subset (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ
 
 end EdgeFamilyOn
 
-namespace LocalPacketsOnB
+namespace LocalChartFamilyWithEdgeFamilyOn
 
 variable {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
-end LocalPacketsOnB
+end LocalChartFamilyWithEdgeFamilyOn
 
 end Family
 

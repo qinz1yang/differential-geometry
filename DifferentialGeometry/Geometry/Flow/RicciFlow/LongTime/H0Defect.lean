@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.S7Embed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WBNLevelAux
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
 import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
 
 set_option autoImplicit false
@@ -23,7 +23,7 @@ theorem ricci_hyperbolic (H : FiniteVolumeHyperbolicModel.{u}) (x : H.Carrier)
     ricciTensor H.metric x v w = -(1 / 2) * H.metric.inner x v w := by
   have h := ricci_of_op (I := 𝓡 3) H.metric x (-(1 / 4 : ℝ))
     (fun X Y Z => DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature
-      H.curvature.toGC x X Y Z) v w
+      H.curvature.to_canonical x X Y Z) v w
   rw [h]
   simp only [finrank_euclideanSpace_fin]
   push_cast
@@ -47,7 +47,7 @@ theorem defect_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k u h h xU ≤ δ := by
     intro k hk
     have e : metricPullbackError H g' t⁻¹ f k x = metricDerivNorm k u h h xU :=
-      ckErr_S45_eq_metricDerivNorm H g' t⁻¹ htinv f U hF hinj k xU
+      metricPullbackError_eq_metricDerivNorm H g' t⁻¹ htinv f U hF hinj k xU
     exact (le_of_eq e.symm).trans (hck k hk).le
   have hε0 : 0 ≤ δ := le_trans (Real.sqrt_nonneg _) (hsmall 0 (by norm_num))
   have hloc : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun z : U => f z) :=

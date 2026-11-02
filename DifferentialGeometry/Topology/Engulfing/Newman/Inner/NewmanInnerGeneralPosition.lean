@@ -9,7 +9,7 @@ open scoped ContinuousMap
 variable {E : Type*} [DecidableEq E]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-structure FiniteGPFaceModel {n : ℕ} (K : SimplicialComplex ℝ E)
+structure FiniteGeneralPositionFaceModel {n : ℕ} (K : SimplicialComplex ℝ E)
     (raw : E → EuclideanSpace ℝ (Fin n)) where
   jointDimension : ℕ
   joint : SimplicialComplex ℝ (EuclideanSpace ℝ (Fin jointDimension))
@@ -27,9 +27,9 @@ structure FiniteGPFaceModel {n : ℕ} (K : SimplicialComplex ℝ E)
         raw '' (convexHull ℝ (s.val : Set E) ∩ convexHull ℝ (t.val : Set E))
 
 omit [DecidableEq E] [FiniteDimensional ℝ E] in
-theorem FiniteGPFaceModel.exists_exceptional_columns {n p q : ℕ}
+theorem FiniteGeneralPositionFaceModel.exists_exceptional_columns {n p q : ℕ}
     {K : SimplicialComplex ℝ E} {raw : E → EuclideanSpace ℝ (Fin n)}
-    (m : FiniteGPFaceModel K raw) (hK : K.faces.Finite)
+    (m : FiniteGeneralPositionFaceModel K raw) (hK : K.faces.Finite)
     (hp : p + 3 ≤ n) (hqp : q ≤ p)
     (H : SimplicialComplex ℝ E) (hHK : H.faces ⊆ K.faces)
     (hHd : ∀ s ∈ H.faces, s.card ≤ p + 1)

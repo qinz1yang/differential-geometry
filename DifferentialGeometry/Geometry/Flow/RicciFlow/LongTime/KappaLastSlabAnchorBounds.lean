@@ -115,7 +115,7 @@ theorem last_slab_scalar_le_mul_of_mem_ball {ε C1' C2' : ℝ} {Ctime' Ctime : �
   have htKK : ∀ n, t n ≤ tK n := fun n => by
     have h1 : (σ n : ℝ) ≤ Tn n := hsT n
     linarith [hσ n, hTnK n]
-  exact sliceBCBD_body_sep_alignedG_ev (θ₀ := 1) (hεcone := hεcone) (hC20 := hC20)
+  exact incomingBall_scalarComparison_of_parabolicNoncollapsing_noCapWindow_and_separation_terminalSlab_eventually (θ₀ := 1) (hεcone := hεcone) (hC20 := hC20)
     (hphi := hphi) (hθ₀ := one_pos) (htl := htl) (htK := htK) (G := G) (hG := hG)
     (hcanK := hcanK) (hacc := Eventually.of_forall hacc) (hrad := Eventually.of_forall hrad)
     (hord := Eventually.of_forall hord) (hpinchK0 := hpinchK0) (hpinchF := hpinchF)

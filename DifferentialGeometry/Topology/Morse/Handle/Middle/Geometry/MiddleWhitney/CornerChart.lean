@@ -205,7 +205,7 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
       hfl1.comp w c1
     have hfl2 : ContMDiffAt I I ∞ (D.flow (c - (f p + ε))) x := (D.contMDiff_flow _).contMDiffAt
     have hland' : D.landing p hq ε c ε w ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' :=
-      (D.chart p hp).image_lt_subset_image_ball (D.chart p hp).hRR'.le ⟨Y, hYR, hYland⟩
+      (D.chart p hp).image_lt_subset_image_ball (D.chart p hp).normalFormRadius_lt_chartBallRadius.le ⟨Y, hYR, hYland⟩
     have hsymm : ContMDiffAt I 𝓘(ℝ, Fin n → ℝ) ∞ (D.chart p hp).χ.symm
         (D.flow (c - (f p + ε)) x) := (D.chart p hp).contMDiffAt_symm hland'
     have c3 : ContMDiffAt 𝓘(ℝ, Fin (D.chart q hq).k → ℝ) I ∞

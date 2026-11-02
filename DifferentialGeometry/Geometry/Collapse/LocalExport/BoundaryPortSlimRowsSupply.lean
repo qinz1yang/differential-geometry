@@ -24,7 +24,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem BoundarySupplyCore.slimEta_BIF_of_mem {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+theorem BoundarySupplyCore.slimEta_eq_coord_of_mem {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
     {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
     {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
@@ -68,13 +68,13 @@ theorem slim_value_supply {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   have h := hrow (W.pieceInterior ⊤) S.completion.metric
     (inducedMetricSpace_hmetric S.completion.metric) (fun x => S.rho x) (fun x => S.rho_pos x) Λ
     β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz _ _ _ _
-    S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hβ2 hβ1 hLmax hΛ hLΛ hσs hσθ hvθ i hi j hj
+    S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hβ2 hβ1 hLmax hΛ hLΛ hσs hσθ hvθ i hi j hj
   refine h.elim fun a ha => ⟨a, ha.1, fun x hx hxj => ?_⟩
   exact (congrArg₂ (fun u v : ℝ =>
     |S.rho j / S.rho i * v -
       (a * u + S.rho j / S.rho i * slimRaw S.family.slim j i)| < θ)
-    (congrFun (S.slimEta_BIF_of_mem hi) x)
-    (congrFun (S.slimEta_BIF_of_mem hj.1) x)).mpr (ha.2.2.2.2 x hx hxj)
+    (congrFun (S.slimEta_eq_coord_of_mem hi) x)
+    (congrFun (S.slimEta_eq_coord_of_mem hj.1) x)).mpr (ha.2.2.2.2 x hx hxj)
 
 theorem zero_value_supply {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
@@ -117,13 +117,13 @@ theorem zero_value_supply {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   have h := hrow (W.pieceInterior ⊤) S.completion.metric
     (inducedMetricSpace_hmetric S.completion.metric) (fun x => S.rho x) (fun x => S.rho_pos x) Λ
     β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz _ _ _ _
-    S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ
+    S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ
     hζθ hζL hεr i hi k hk hmeet
   refine h.elim fun a₀ ha => ⟨a₀, ha.1, fun x hx => ?_⟩
   exact (congrArg (fun u : ℝ =>
     |(S.family.zero.zero k hk).radius / S.rho i * (S.family.zero.zero k hk).radial x -
       (a₀ * u + (S.family.zero.zero k hk).radius / S.rho i *
         (S.family.zero.zero k hk).radial i)| < θ)
-    (congrFun (S.slimEta_BIF_of_mem hi) x)).mpr (ha.2.2.2 x hx)
+    (congrFun (S.slimEta_eq_coord_of_mem hi) x)).mpr (ha.2.2.2 x hx)
 
 end DifferentialGeometry.Geometry.Collapse

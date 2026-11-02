@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 
 set_option autoImplicit false
@@ -21,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-namespace LocalPacketsOnB
+namespace LocalChartFamilyWithEdgeFamilyOn
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -31,7 +31,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 theorem slim_cutoff_apply
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.slim.centres) (x : X) :
     (L.slim.centre j hj).cutoff x =
       if dist x j < 10 ^ 6 * Δ * ρ j then
@@ -52,7 +52,7 @@ theorem slim_cutoff_apply
     simp only [Set.mem_ofPred_eq, hx, hx', ↓reduceIte]
 
 theorem circle_cutoff_apply
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.circle.centres) (x : X) :
     let c := L.circle.chart j hj
     let ζ := L.circle.cutoff j
@@ -79,6 +79,6 @@ theorem circle_cutoff_apply
   · have hx' : x ∉ ball c.center 200 := fun h => hx (hmem.mp h)
     simp only [hx, hx', ↓reduceIte]
 
-end LocalPacketsOnB
+end LocalChartFamilyWithEdgeFamilyOn
 
 end DifferentialGeometry.Geometry.Collapse

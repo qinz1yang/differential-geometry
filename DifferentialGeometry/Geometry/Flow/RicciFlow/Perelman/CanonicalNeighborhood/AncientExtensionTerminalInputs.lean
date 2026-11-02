@@ -28,7 +28,7 @@ def TerminalCompactnessInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       BoundedAtDistance X → TerminalDerivativeBounds X →
-      ∃ P : MetricCompactLimit.{u, 0, 0} (I := I3) (X.toFlowSequence.atTime 0),
+      ∃ P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0),
         (∀ k : ℕ, P.convergence.metrics.domain k =
           CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
         ConnectedSpace P.limit.M ∧
@@ -39,7 +39,7 @@ def TerminalCompactnessInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
           (P.maps.partialDiffeomorph (i + 1)).source) ∧
         (∃ o : TangentOrientationSection P.limit.M,
           ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-            ∃ hf : Function.Bijective (mfderiv I3 I3 (P.maps.partialDiffeomorph i) y),
+            ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
               PreservesTangentOrientationAt o (X.orientation (P.subseq i))
                 (P.maps.partialDiffeomorph i) y hf) ∧
         (∃ C : ℝ, ∀ x, metricScalarAt P.limit.metric x ≤ C) ∧
@@ -138,8 +138,8 @@ theorem exists_scalar_le_of_mem_recenteredBall_of_localPropagation {kappa : ℝ}
     refine ⟨?_, ?_⟩
     · refine le_trans ?_ (ENNReal.ofReal_le_ofReal hrad)
       have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-      have hfin : riemannianEDistOf (I := I3) ((X.term i).S.base.metric s) z y ≠ ⊤ :=
-        riemannianEDistOf_ne_top (I := I3) ((X.term i).S.base.metric s) z y
+      have hfin : riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric s) z y ≠ ⊤ :=
+        riemannianEDistOf_ne_top (I := ThreeSpaceModel) ((X.term i).S.base.metric s) z y
       exact (ENNReal.le_ofReal_iff_toReal_le hfin
         (div_pos hc (Real.sqrt_pos.mpr hLam)).le).mpr
         (by simpa only [metricDistance] using hd)

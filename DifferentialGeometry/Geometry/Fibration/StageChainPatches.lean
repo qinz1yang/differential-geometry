@@ -19,8 +19,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -28,7 +28,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-def gafStageDomain5 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def gafStageDomain5 (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) (st : Fin 3) : Set X :=
   ![{p | ∃ j : P.toLocalChartFamily.circle.finite_centres.toFinset,
         p ∈ ball j.1 (200 * ρ j.1) ∧ ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 5},
@@ -38,7 +38,7 @@ def gafStageDomain5 (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc
         |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 5 * (10 ^ 5 * Δ)}]
     st
 
-theorem gafStageDomain5_subset_plateau (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ
+theorem gafStageDomain5_subset_plateau (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ
     b s b' s' ε γc βc Lmax τ γ δ εr e T V) (hΔ : 0 ≤ Δ) (st : Fin 3) :
     gafStageDomain5 P st ⊆ gafStagePlateau P st := by
   intro p hp
@@ -50,9 +50,9 @@ theorem gafStageDomain5_subset_plateau (P : LocalChartPackets X g hmetric ρ hρ
   · obtain ⟨j, hj, hη⟩ := hp
     exact ⟨j, hj, by linarith⟩
 
-theorem gafStageQ_zero_starProjection (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b
+theorem gafStageQ_zero_starProjection (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b
     s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
+    (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
     (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = y := by
   classical
   rw [gafStageQ_starProjection]
@@ -60,28 +60,28 @@ theorem gafStageQ_zero_starProjection (P : LocalChartPackets X g hmetric ρ hρ 
   have ht : t ∈ gafStageTags P.toLocalChartFamily P.zero 0 := Finset.mem_univ t
   simp only [blockRestrict_apply, ht, ↓reduceIte]
 
-namespace Gaf02Chain
+namespace StageChain
 
-variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-def circlePatch (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+def circlePatch (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   markedPatch (C.slot 0).zeroSet (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1
 
-def edgePatch (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (j : P.edge.finite_centres.toFinset) :
-    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+def edgePatch (C : StageChain P Kj Ξ Γ S eg c cw) (j : P.edge.finite_centres.toFinset) :
+    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   markedPatch (C.slot 1).zeroSet (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily
     P.zero j)) (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ
 
-def slimPatch (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (j : P.slim.finite_centres.toFinset) :
-    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+def slimPatch (C : StageChain P Kj Ξ Γ S eg c cw) (j : P.slim.finite_centres.toFinset) :
+    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   markedPatch (C.slot 2).zeroSet (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily
     P.zero j)) (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ)
 
-theorem circlePatch_witness (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem circlePatch_witness (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     ∀ w ∈ C.circlePatch j, ∃ q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 0,
       q ∈ ball j.1 (200 * ρ j.1) ∧ P.circle.cutoff j.1 q = 1 ∧
@@ -95,13 +95,13 @@ theorem circlePatch_witness (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   unfold circlePatch at hw
   cases hO : C.slot 0 with
   | active O =>
-    rw [hO, Gaf02StageSlot.zeroSet_active] at hw
+    rw [hO, StageSlot.zeroSet_active] at hw
     exact C.circle_full O j w hw
   | inactive h =>
     rw [hO] at hw
     exact absurd hw.1 (Set.notMem_empty w)
 
-theorem edgePatch_witness (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem edgePatch_witness (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
     ∀ w ∈ C.edgePatch j, ∃ q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 1,
       q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ cgpHeight P.toLocalChartFamily q ≤ 8 * Δ ∧
@@ -119,13 +119,13 @@ theorem edgePatch_witness (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   unfold edgePatch at hw
   cases hO : C.slot 1 with
   | active O =>
-    rw [hO, Gaf02StageSlot.zeroSet_active] at hw
+    rw [hO, StageSlot.zeroSet_active] at hw
     exact C.edge_full O j w hw
   | inactive h =>
     rw [hO] at hw
     exact absurd hw.1 (Set.notMem_empty w)
 
-theorem slimPatch_witness (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem slimPatch_witness (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset) :
     ∀ w ∈ C.slimPatch j, ∃ q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 2,
       q ∈ ball j.1 (1000000 * Δ * ρ j.1) ∧ P.slim.cutoff j.1 q = 1 ∧
@@ -144,13 +144,13 @@ theorem slimPatch_witness (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   unfold slimPatch at hw
   cases hO : C.slot 2 with
   | active O =>
-    rw [hO, Gaf02StageSlot.zeroSet_active] at hw
+    rw [hO, StageSlot.zeroSet_active] at hw
     exact C.slim_full O j w hw
   | inactive h =>
     rw [hO] at hw
     exact absurd hw.1 (Set.notMem_empty w)
 
-theorem stageMap_error (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
+theorem stageMap_error (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
     ‖C.stageMap st p - (gafStageQ P.toLocalChartFamily P.zero st).starProjection
         (cgpGlobalMap P.toLocalChartFamily P.zero p)‖ < c st * ρ p := by
   have herr : ‖C.stageOut st p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ < c st * ρ p := by
@@ -162,14 +162,14 @@ theorem stageMap_error (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X
   rw [stageMap, ← map_sub]
   exact (Submodule.norm_starProjection_apply_le _ _).trans_lt herr
 
-theorem c_le (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) : c st ≤ 1 / 512 := by
+theorem c_le (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) : c st ≤ 1 / 512 := by
   obtain ⟨-, -, h0, -, -, -, -, h1, -, -, -, -, h2, -⟩ := C.numbers
   fin_cases st
   · exact h0
   · exact h1
   · exact h2
 
-theorem c_pos (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) : 0 < c st := by
+theorem c_pos (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) : 0 < c st := by
   obtain ⟨hnum, hv₁, -, -, -, -, hv₂, -, -, -, -, hv₃, -, -⟩ := C.numbers
   have hp : ∀ j, 0 < 5 / 3 * Ξ j * S j := fun j => by
     have := (hnum j).1
@@ -186,7 +186,7 @@ theorem c_pos (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) : 0 < c st := b
   · exact hc1
   · exact hc2
 
-theorem circle_mem_patch_of_domain5 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem circle_mem_patch_of_domain5 (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 5) :
@@ -208,15 +208,15 @@ theorem circle_mem_patch_of_domain5 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hc := C.c_le 0
   have hc0 := C.c_pos 0
   exact mem_markedPatch_of_full_marker _ (gafCircleVector P j)
-    (norm_blockVectorCLM_le (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) _)
-    (gafCircleMarker P j) (norm_blockMarkerCLM_le (V := fun _ : CGPTag P.toLocalChartFamily
+    (norm_blockVectorCLM_le (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) _)
+    (gafCircleMarker P j) (norm_blockMarkerCLM_le (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
       P.zero => ℝ²) _)
     (C.stageMap 0) (cgpGlobalMap P.toLocalChartFamily P.zero)
     (cgpCoord P.toLocalChartFamily P.zero (.inl j)) ρ (hρ j.1) hc0.le hZ hb.1 hb.2
     (by linarith only [hη]) herr.le (by linarith only [hs2])
     (by linarith only [hc]) (by linarith only [hc])
 
-theorem edge_mem_patch_of_domain5 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem edge_mem_patch_of_domain5 (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) {p : X} (hp : p ∈ ball j.1 (100 * Δ * ρ j.1))
     (hη : |P.edge.coord j.1 p| < 5 * Δ) (ht : cgpHeight P.toLocalChartFamily p < 5 * Δ) :
     C.stageMap 1 p ∈ C.edgePatch j := by
@@ -230,7 +230,7 @@ theorem edge_mem_patch_of_domain5 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inr (.inr j)) p = 1 := hcut
   have htag : cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr j)) ∈
       gafStageTags P.toLocalChartFamily P.zero 1 := by
-    change cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr j)) ∈ cgpQ2Tags P.toLocalChartFamily P.zero
+    change cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr j)) ∈ cgpEdgeProjectionTags P.toLocalChartFamily P.zero
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
   have hs := cgpMarkerCutoff_scale_lip P.toLocalChartFamily hΔ hΛ C.small (.inr (.inr j)) p
     (by rw [hcut']; exact one_ne_zero)
@@ -252,22 +252,22 @@ theorem edge_mem_patch_of_domain5 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
         rw [axisCoordCLM_planeAxis]
   have hu : ‖axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)‖ ≤ 1 := by
     have h1 := norm_axisCoordCLM_le
-    have h2 := norm_blockVectorCLM_le (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero)
+    have h2 := norm_blockVectorCLM_le (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+      (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero)
     have h3 := norm_nonneg (gafEdgeVector P.toLocalChartFamily P.zero j)
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (by
-      change ‖axisCoordCLM‖ * ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily
-        P.zero => ℝ²) (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero)‖ ≤ 1
+      change ‖axisCoordCLM‖ * ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
+        P.zero => ℝ²) (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero)‖ ≤ 1
       nlinarith [norm_nonneg axisCoordCLM])
   exact mem_markedPatch_of_full_marker _ _ hu (gafEdgeMarker P.toLocalChartFamily P.zero j)
-    (norm_blockMarkerCLM_le (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) _)
+    (norm_blockMarkerCLM_le (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) _)
     (C.stageMap 1) (fun q => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero q))
     (fun q => P.edge.coord j.1 q) ρ (hρ j.1) hc0.le hZ hb1 hb.2
     (by rw [Real.norm_eq_abs]; exact hη) herr.le (by linarith only [hs2])
     (by linarith only [hc]) (by linarith only [hc, hΔ])
 
-theorem slim_mem_patch_of_domain5 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
+theorem slim_mem_patch_of_domain5 (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset) {p : X} (hp : p ∈ ball j.1 (1000000 * Δ * ρ j.1))
     (hη : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 5 * (10 ^ 5 * Δ)) :
     C.stageMap 2 p ∈ C.slimPatch j := by
@@ -283,7 +283,7 @@ theorem slim_mem_patch_of_domain5 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inr (.inl j)) p = 1 := hcut
   have htag : cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl j)) ∈
       gafStageTags P.toLocalChartFamily P.zero 2 := by
-    change cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl j)) ∈ cgpQ3Tags P.toLocalChartFamily P.zero
+    change cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl j)) ∈ cgpSlimProjectionTags P.toLocalChartFamily P.zero
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
   have hs := cgpMarkerCutoff_scale_lip P.toLocalChartFamily hΔ hΛ C.small (.inr (.inl j)) p
     (by rw [hcut']; exact one_ne_zero)
@@ -306,21 +306,21 @@ theorem slim_mem_patch_of_domain5 (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
         rw [axisCoordCLM_planeAxis]
   have hu : ‖axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)‖ ≤ 1 := by
     have h1 := norm_axisCoordCLM_le
-    have h2 := norm_blockVectorCLM_le (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero)
+    have h2 := norm_blockVectorCLM_le (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+      (.inr (.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero)
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (by
-      change ‖axisCoordCLM‖ * ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily
-        P.zero => ℝ²) (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero)‖ ≤ 1
+      change ‖axisCoordCLM‖ * ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
+        P.zero => ℝ²) (.inr (.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero)‖ ≤ 1
       exact (mul_le_mul h1 h2 (norm_nonneg _) zero_le_one).trans_eq (mul_one 1))
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by linarith only [hΔ]
   exact mem_markedPatch_of_full_marker _ _ hu (gafSlimMarker P.toLocalChartFamily P.zero j)
-    (norm_blockMarkerCLM_le (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) _)
+    (norm_blockMarkerCLM_le (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) _)
     (C.stageMap 2) (fun q => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero q))
     (fun q => (P.slim.centre j.1 hj).coord q) ρ (hρ j.1) hc0.le hZ hb1 hb.2
     (by rw [Real.norm_eq_abs]; exact hη) herr.le (by linarith only [hs2])
     (by linarith only [hc]) (by linarith only [hc, hΔ])
 
-end Gaf02Chain
+end StageChain
 
 end DifferentialGeometry.Geometry.Collapse

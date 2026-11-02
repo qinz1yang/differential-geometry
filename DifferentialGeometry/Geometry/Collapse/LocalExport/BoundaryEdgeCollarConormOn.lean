@@ -87,7 +87,7 @@ theorem EdgeFamilyOn.collar_conorm
     rw [hq]
     exact ht2
   have h := Fe.collar_conorm_anchor hγc hγc1 hβc1 hj
-  have hcoordeq := Fe.coord_BAUGA_of_mem hj
+  have hcoordeq := Fe.coord_eq_coordOfMem_of_mem hj
   rw [hcoordeq] at hη ⊢
   unfold Collapse.EdgeFamilyOn.coordOfMem at hη ⊢
   set Fs := Fe.smoothing with hFsdef

@@ -229,7 +229,7 @@ theorem metricPrincipalDefect_cap
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g gm -
       deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g
   let ρA := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
-  let ρAT := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
+  let ρAT := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
   have hDev : Dev =
       reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTH ρA +
         reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTH ρAT - (DR + DR) := by
@@ -479,7 +479,7 @@ theorem phi_dev_h2
   let ρA : Equiv.Perm (Fin 4) :=
     traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
   let ρAT : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
+    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
   have hdev_eq : Dev =
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA +
         reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT -

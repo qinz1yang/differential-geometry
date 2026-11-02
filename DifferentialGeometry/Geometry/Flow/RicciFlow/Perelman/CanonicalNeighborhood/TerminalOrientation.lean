@@ -21,15 +21,15 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_subsequence_preserves_tangentOrientation
-    {X : PointedRiemannianSeq.{u, 0, 0} I3}
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X P f)
     (hconn : ∀ i, IsPreconnected (F.partialDiffeomorph i).source)
     (o : ∀ i, TangentOrientationSection (X.obj i).M) :
     ∃ σ : ℕ → ℕ, ∃ hσ : StrictMono σ, ∃ O : TangentOrientationSection P.M,
       ∀ i y, y ∈ ((F.compSubseq σ hσ).partialDiffeomorph i).source →
         ∃ hf : Function.Bijective
-            (mfderiv I3 I3 ((F.compSubseq σ hσ).partialDiffeomorph i) y),
+            (mfderiv ThreeSpaceModel ThreeSpaceModel ((F.compSubseq σ hσ).partialDiffeomorph i) y),
           PreservesTangentOrientationAt O (o ((f ∘ σ) i))
             ((F.compSubseq σ hσ).partialDiffeomorph i) y hf := by
   let U : ℕ → TopologicalSpace.Opens P.M := fun i =>
@@ -40,25 +40,25 @@ theorem exists_subsequence_preserves_tangentOrientation
     obtain ⟨i, hi⟩ := F.source_exhausts.subset {x} isCompact_singleton
     exact ⟨i, hi i le_rfl (Set.mem_singleton x)⟩
   have hmain (n : ℕ) (hn : Module.finrank ℝ ThreeSpace = n)
-      (oN : ∀ i, ManifoldOrientation I3 (X.obj (f i)).M n) :
-      ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ O : ManifoldOrientation I3 P.M n,
+      (oN : ∀ i, ManifoldOrientation ThreeSpaceModel (X.obj (f i)).M n) :
+      ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ O : ManifoldOrientation ThreeSpaceModel P.M n,
         ∀ i y, y ∈ (F.partialDiffeomorph (σ i)).source →
-          ∃ hf : Function.Bijective (mfderiv I3 I3 (F.partialDiffeomorph (σ i)) y),
+          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph (σ i)) y),
             Orientation.map (Fin n)
               (LinearEquiv.ofBijective
-                (mfderiv I3 I3 (F.partialDiffeomorph (σ i)) y).toLinearMap hf)
+                (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph (σ i)) y).toLinearMap hf)
               (O.orientation y) = (oN (σ i)).orientation (F.partialDiffeomorph (σ i) y) := by
     cases hn
-    let oS := fun i => smoothOrientationOfManifoldOrientation I3 (oN i)
+    let oS := fun i => smoothOrientationOfManifoldOrientation ThreeSpaceModel (oN i)
     obtain ⟨σ, hσ, O, hO⟩ :=
-      exists_subsequence_preserves_smoothOrientation_on_monotone_open_cover I3
+      exists_subsequence_preserves_smoothOrientation_on_monotone_open_cover ThreeSpaceModel
         U hU hcover hconn P.basepoint F.base_mem F.partialDiffeomorph
         (fun _ => Set.Subset.rfl) oS
-    obtain ⟨O', hO'⟩ := exists_manifoldOrientation_eq_of_smoothOrientation I3 O
+    obtain ⟨O', hO'⟩ := exists_manifoldOrientation_eq_of_smoothOrientation ThreeSpaceModel O
     refine ⟨σ, hσ, O', fun i y hy => ?_⟩
     rw [hO']
     exact hO i y hy
-  let oN : ∀ i, ManifoldOrientation I3 (X.obj (f i)).M 3 := fun i =>
+  let oN : ∀ i, ManifoldOrientation ThreeSpaceModel (X.obj (f i)).M 3 := fun i =>
     { dimension_eq := by simp [ThreeSpace]
       orientation := (o (f i)).orientation
       locally_constant := (o (f i)).locally_constant }
@@ -66,8 +66,8 @@ theorem exists_subsequence_preserves_tangentOrientation
   exact ⟨σ, hσ, ⟨O.orientation, O.locally_constant⟩, hO⟩
 
 theorem exists_oriented_subsequence_with_canonical_domains
-    {X : PointedRiemannianSeq.{u, 0, 0} I3}
-    {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
     (hf : StrictMono f) (F : PointedRiemannianConvergenceMaps X P f)
     (C : MetricConvergenceData F)
     (hC : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
@@ -88,7 +88,7 @@ theorem exists_oriented_subsequence_with_canonical_domains
         ((F.compSubseq σ hσ).partialDiffeomorph (i + 1)).source) ∧
       ∀ i y, y ∈ ((F.compSubseq σ hσ).partialDiffeomorph i).source →
         ∃ hg : Function.Bijective
-            (mfderiv I3 I3 ((F.compSubseq σ hσ).partialDiffeomorph i) y),
+            (mfderiv ThreeSpaceModel ThreeSpaceModel ((F.compSubseq σ hσ).partialDiffeomorph i) y),
           PreservesTangentOrientationAt O (o ((f ∘ σ) i))
             ((F.compSubseq σ hσ).partialDiffeomorph i) y hg := by
   obtain ⟨σ, hσ, O, hO⟩ :=

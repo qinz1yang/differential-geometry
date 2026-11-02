@@ -33,19 +33,19 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-def BoundaryGaf02Chain.zeroDomainCuspCoreInteriorComplement (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) :
+def BoundaryStageChain.zeroDomainCuspCoreInteriorComplement (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ) :
     Set W.Carrier :=
   (interior ((⋃ k, C.actualZeroDomain k) ∪ C.cuspCores))ᶜ
 
-def Bases.slimBaseDomain {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+def Bases.slimBaseDomain {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
     (Bs : Bases C) :
-    Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+    Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   C.stageMap 2 '' (C.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2)
 
-structure CompactSlimChoice {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+structure CompactSlimChoice {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
     (Bs : Bases C) : Type where
   arcCount : ℕ
-  arc : Fin arcCount → ℝ → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)
+  arc : Fin arcCount → ℝ → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)
   arc_smooth : ∀ k, ContDiffOn ℝ ∞ (arc k) (Icc 0 1)
   arc_injOn : ∀ k, InjOn (arc k) (Icc 0 1)
   arc_deriv : ∀ k, ∀ t ∈ Icc (0 : ℝ) 1, derivWithin (arc k) (Icc 0 1) t ≠ 0
@@ -61,10 +61,10 @@ structure CompactSlimChoice {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder
 
 namespace CompactSlimChoice
 
-variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
+variable {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
   (Kc : Collapse.CompactSlimChoice Bs)
 
-def K₃ : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :=
+def K₃ : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   ⋃ k, Kc.arc k '' Icc 0 1
 
 def piece : Set W.Carrier :=
@@ -92,7 +92,7 @@ theorem closure_interior_piece : closure (interior Kc.piece) = Kc.piece :=
   Kc.piece_regular
 
 abbrev EdgeFaceLabel : Type :=
-  S.ZeroIdx ⊕ Fin S.packet.cusp.count ⊕ (Fin Kc.arcCount × Bool)
+  S.ZeroIdx ⊕ Fin S.boundaryCollar.cusp.count ⊕ (Fin Kc.arcCount × Bool)
 
 def arcEnd (e : Bool) : ℝ :=
   if e then 1 else 0
@@ -104,9 +104,9 @@ def edgeFaceSet : Kc.EdgeFaceLabel → Set W.Carrier
 
 end CompactSlimChoice
 
-structure RelativeEdgeRestriction {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+structure RelativeEdgeRestriction {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
     {Bs : Bases C} (Kc : CompactSlimChoice Bs) : Type where
-  faceFun : Kc.EdgeFaceLabel → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ
+  faceFun : Kc.EdgeFaceLabel → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ
   saturated : Kc.M₂ ∩ Bs.source 1 =
     Bs.source 1 ∩ C.stageMap 1 ⁻¹' (C.stageMap 1 '' (Kc.M₂ ∩ Bs.source 1))
   base_eq : C.stageMap 1 '' (Kc.M₂ ∩ Bs.source 1) = {y ∈ Bs.base 1 | ∀ ℓ, 0 ≤ faceFun ℓ y}
@@ -124,10 +124,10 @@ structure RelativeEdgeRestriction {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcu
     p ∈ Kc.edgeFaceSet ℓ
   face_complete : ∀ p ∈ Kc.horizontalFace, ∃ ℓ, faceFun ℓ (C.stageMap 1 p) = 0
   local_single : ∀ y ∈ C.stageMap 1 '' (Kc.M₂ ∩ Bs.source 1), ∀ ℓ, faceFun ℓ y = 0 →
-    ∃ O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)), IsOpen O ∧ y ∈ O ∧
+    ∃ O : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)), IsOpen O ∧ y ∈ O ∧
       ∀ ℓ', ℓ' ≠ ℓ → ∀ y' ∈ O ∩ Bs.base 1, 0 < faceFun ℓ' y'
 
-structure Decomposition (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) :
+structure Decomposition (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ) :
     Type where
   bases : Bases C
   fibres : WholeFiberSpec C bases
@@ -135,10 +135,10 @@ structure Decomposition (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
   slim : CompactSlimChoice bases
   edge : RelativeEdgeRestriction slim
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S S.emptySlots}
-  (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
   (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
 
 def emptySlimChoice : CompactSlimChoice (C.emptyBases hc hF) where
@@ -193,6 +193,6 @@ def emptyDecomposition
   slim := C.emptySlimChoice hc hF
   edge := C.emptyEdgeRestriction hc hF
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 end DifferentialGeometry.Geometry.Collapse

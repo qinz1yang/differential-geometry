@@ -28,7 +28,7 @@ theorem sharedModulus_tendsto (k K : ℕ) :
 theorem sharedModulus_on_range (k K : ℕ) {Γ : ℝ} (hΓ : 0 < Γ)
     (hΓ1 : Γ < sharedRange k K) :
     (∃ m : ℕ, sharedModulus k K Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
-      Cfs15ModulusAt k K (5 / 3) (sharedModulus k K) Γ ∧
+      smoothingModulusAt k K (5 / 3) (sharedModulus k K) Γ ∧
       Γ * ((80 * (5 / 3) + 31) * (sharedModulus k K Γ)⁻¹ + 2) < 1 :=
   let h := (Classical.choose_spec (Classical.choose_spec
     (shared_modulus k K)).2).2 Γ hΓ hΓ1
@@ -37,10 +37,10 @@ theorem sharedModulus_on_range (k K : ℕ) {Γ : ℝ} (hΓ : 0 < Γ)
 def modulusShared (K : ℕ) (j : Fin 3) (Γ : ℝ) : ℝ :=
   if Γ < sharedRange (gafStageDim j) K then sharedModulus (gafStageDim j) K Γ else 1
 
-theorem modulusShared_cfs15 (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ)
+theorem modulusShared_smoothing_modulus_at (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ)
     (hΓ1 : Γ < sharedRange (gafStageDim j) K) :
-    Cfs15ModulusAt (gafStageDim j) K (5 / 3) (modulusShared K j) Γ :=
-  cfs15ModulusAt_congr (by simp only [modulusShared, hΓ1, ↓reduceIte])
+    smoothingModulusAt (gafStageDim j) K (5 / 3) (modulusShared K j) Γ :=
+  smoothing_modulus_at_congr (by simp only [modulusShared, hΓ1, ↓reduceIte])
     (sharedModulus_on_range _ K hΓ hΓ1).2.1
 
 theorem modulusShared_pos (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ) :
@@ -94,17 +94,17 @@ theorem earlyDataShared_fields (K : ℕ) :
       sgpProfileBound ≤ (earlyDataShared K).P ∧
       zeroProfileBound ≤ (earlyDataShared K).P ∧
       gafDerivativeBound ≤ (earlyDataShared K).L₀ ∧
-      (∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) ((earlyDataShared K).Ξ j)) ∧
+      (∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) ((earlyDataShared K).Ξ j)) ∧
       (∀ (st : ClosedStage (earlyDataShared K)) j,
-        Cfs15ModulusAt (gafStageDim j) K (5 / 3) ((earlyDataShared K).Ξ j) (st.Γ j)) ∧
+        smoothingModulusAt (gafStageDim j) K (5 / 3) ((earlyDataShared K).Ξ j) (st.Γ j)) ∧
       ∀ j, gafGraphConst j ≤ (earlyDataShared K).C j := by
   refine ⟨le_rfl, (le_max_left _ _).trans (le_max_right _ _),
     ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _),
     ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _), le_max_right _ _,
-    fun j => ?_, fun st j => modulusShared_cfs15 K j (st.Γ_pos j)
+    fun j => ?_, fun st j => modulusShared_smoothing_modulus_at K j (st.Γ_pos j)
       (st.Γ_lt_sharedRange j), fun j => le_rfl⟩
   exact ⟨_, sharedRange_pos (gafStageDim j) K, modulusShared_tendsto K j,
-    fun Γ hΓ hΓ1 => modulusShared_cfs15 K j hΓ hΓ1⟩
+    fun Γ hΓ hΓ1 => modulusShared_smoothing_modulus_at K j hΓ hΓ1⟩
 
 theorem earlyDataShared_stage_mean {K : ℕ} (st : ClosedStage (earlyDataShared K))
     (j : Fin 3) :
@@ -175,7 +175,7 @@ def sharedClosedThresholds (K : ℕ) : ClosedStaticThresholds (earlyDataShared K
   Nb_nonneg := fun _ => Nat.cast_nonneg _
   cw := sharedCw
   cw_nonneg := sharedCw_nonneg
-  lc18 := 1
+  threeSplittingExclusionBound := 1
   threeSplittingExclusionBound_pos := one_pos
   circleUp := fun _ _ _ _ _ => 1
   circleUp_pos := fun _ _ _ _ _ => one_pos
@@ -186,8 +186,8 @@ def sharedClosedThresholds (K : ℕ) : ClosedStaticThresholds (earlyDataShared K
   errorsUp_pos := fun _ _ _ => one_pos
   sectionUp := fun _ _ _ _ => 1
   sectionUp_pos := fun _ _ _ _ => one_pos
-  lfr29W := fun _ _ _ _ _ => 1
-  lfr29W_pos := fun _ _ _ _ _ => one_pos
+  coarseBorderBound := fun _ _ _ _ _ => 1
+  coarseBorderBound_pos := fun _ _ _ _ _ => one_pos
   endpointUp := fun _ _ _ _ _ _ => 1
   endpointUp_pos := fun _ _ _ _ _ _ => one_pos
   σcolUp := fun _ _ _ _ _ _ _ => 1
@@ -203,7 +203,7 @@ def sharedClosedThresholds (K : ℕ) : ClosedStaticThresholds (earlyDataShared K
   β₁Up := fun _ _ _ _ _ _ => 1
   β₁Up_pos := fun _ _ _ _ _ _ => one_pos
   T₀Low := fun _ _ _ _ _ _ _ => 0
-  lpa02V := fun _ _ _ _ _ _ _ T₀ => T₀
+  volumeScale := fun _ _ _ _ _ _ _ T₀ => T₀
   T₀_le_lpa02V := fun _ _ _ _ _ _ _ _ => le_rfl
   LmaxLow := fun _ _ _ _ _ _ => 0
   tailLow := fun _ _ _ _ _ _ _ => 0
@@ -212,7 +212,7 @@ def sharedClosedThresholds (K : ℕ) : ClosedStaticThresholds (earlyDataShared K
 
 theorem shared_closedRegister_facts (K : ℕ) :
     ∃ R : ClosedStaticRegister (earlyDataShared K) (sharedClosedThresholds K),
-      Cfs15ModulusAt (gafStageDim 0) K (5 / 3) ((earlyDataShared K).Ξ 0) (R.stage.Γ 0) ∧
+      smoothingModulusAt (gafStageDim 0) K (5 / 3) ((earlyDataShared K).Ξ 0) (R.stage.Γ 0) ∧
       1 ≤ stageBuffer R.stage ∧
       R.stage.Γ 0 * ((80 * (5 / 3) + 31) * stageBuffer R.stage + 2) < 1 ∧
       (sharedClosedThresholds K).Nb R.stage =

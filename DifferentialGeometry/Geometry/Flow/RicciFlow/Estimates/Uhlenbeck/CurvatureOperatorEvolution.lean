@@ -81,7 +81,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolut
     (hRm : HasDerivWithinAt (fun s => S.base.rm04 s x)
       (roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-        ricciDrift04 (S.family.metric t) x) J t)
+        ricciDrift (S.family.metric t) x) J t)
     (hode : ∀ v, HasDerivWithinAt (fun s => ι s x v)
       (ricciSharp (I := I) (S.family.metric t) x (ι t x v)) J t) :
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
@@ -268,7 +268,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_evoluti
     (hRm : HasDerivWithinAt (fun s => S.base.rm04 s x)
       (roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-        ricciDrift04 (S.family.metric t) x) J t)
+        ricciDrift (S.family.metric t) x) J t)
     (hode : ∀ v, HasDerivWithinAt (fun s => ι s x v)
       (ricciSharp (I := I) (S.family.metric t) x (ι t x v)) J t) :
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y

@@ -1,0 +1,86 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
+import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
+import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianLinearity
+import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialGaugeFlow
+import DifferentialGeometry.Geometry.Metric.SolutionBasic
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Tensor.RSTensor
+open Bundle Filter Topology Set
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  {T : ℝ} {hT : 0 < T}
+
+theorem surfaceFlow_tracelessHess_normSq_evolution [NeZero (Module.finrank ℝ E)]
+    [CompactSpace M] [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
+    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (hscal : ∀ x, 0 < S.scalar 0 x) (f : ℝ → C^∞⟮I, M; ℝ⟯)
+    (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
+    (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
+      ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+    {a : ℝ → ℝ} (hft : ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => f s x)
+      (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
+    (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) 2)
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x) :
+    ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => normSq0S (S.family.metric s) x 2 (Mf s x))
+      (laplacianAt (flowG S) t (fun y => normSq0S (S.family.metric t) y 2 (Mf t y)) x +
+        (2 / (flowExtinctionTime S - t) - 2 * S.scalar t x) *
+          normSq0S (S.family.metric t) x 2 (Mf t x) -
+        2 * normSq0S (S.family.metric t) x (2 + 1)
+          (iterCov (S.family.metric t) 2 (Mf t) 1 x)) t := by
+  intro t ht x
+  set g := S.family.metric t with hgdef
+  set c := 1 / (flowExtinctionTime S - t) - 2 * S.scalar t x with hc
+  set Mdot : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x :=
+    roughLap0STensor g (iterCov g 2 (Mf t) 2 x) + c • Mf t x with hMdot
+  have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := ht
+  have hT' : ∀ v : Fin 2 → TangentSpace I x,
+      HasDerivWithinAt (fun r => Mf r x v) (Mdot v) univ t := by
+    intro v
+    have h := surfaceFlow_tracelessHess_tensor_evolution hdim S hS hscal f hf hfeq hft Mf hM t ht
+      x v
+    rw [hMdot, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+    exact h.hasDerivWithinAt
+  have hflow : ∀ v w : TangentSpace I x, HasDerivWithinAt
+      (fun r => (S.family.metric r).inner x v w) (-2 * ricciTensor g x v w) univ t := by
+    intro v w
+    have h := metricDerivAt S hS ⟨t, hreg⟩ x v w
+    simp only [SolutionOn.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor,
+      SolutionOn.family_metric] at h
+    exact h.hasDerivWithinAt
+  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
+  have hd := hasDerivWithinAt_normSq0S_covariantTime S.family.metric (fun r => Mf r x) Mdot univ
+    t uniqueDiffWithinAt_univ b hb hflow hT'
+  have he : covariantTimeDerivWithin S.family.metric (fun r => Mf r x) univ t =
+      Mdot + metricScalarAt g x • Mf t x := by
+    have hh : derivWithin (fun r => Mf r x) univ t = Mdot :=
+      (hasDerivWithinAt_tensor0S_of_eval (fun r => Mf r x) Mdot univ t hT').derivWithin
+        uniqueDiffWithinAt_univ
+    rw [covariantTimeDerivWithin, hh, ricciTimeCorrection_of_finrank_eq_two hdim]
+  rw [he, hasDerivWithinAt_univ] at hd
+  refine hd.congr_deriv ?_
+  have hlap : laplacianAt (flowG S) t (fun y => normSq0S g y 2 (Mf t y)) x =
+      ΔG g (⟨fun y => normSq0S g y 2 (Mf t y), normSq0S_smooth g (Mf t)⟩ : C^∞⟮I, M; ℝ⟯) x :=
+    laplacian_levi_eq g (normSq0S_smooth g (Mf t)) x
+  rw [hlap, laplacian_normSq0S_eq, hMdot, inner0S_add_left, inner0S_add_left, inner0S_smul_left,
+    inner0S_smul_left]
+  have hRx : metricScalarAt g x = S.scalar t x := rfl
+  rw [hRx, hc]
+  unfold normSq0S
+  ring
+
+end DifferentialGeometry.Geometry

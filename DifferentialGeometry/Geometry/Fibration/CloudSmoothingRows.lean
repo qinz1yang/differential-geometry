@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.Cfs15StageOutputMean
+import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
 
 set_option autoImplicit false
 
@@ -8,29 +8,29 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.MetricGeometry.Cfs15StageOutput
+namespace DifferentialGeometry.MetricGeometry.CloudManifold
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-theorem smoothing_properties (O : Cfs15StageOutput k K ε cw S T r P) :
+theorem smoothing_properties (O : CloudManifold k K ε cw S T r P) :
     ((∀ x ∈ S,
       hausdorffEDist (((fun y => (r x)⁻¹ • (y - x)) '' T) ∩ closedBall 0 ε⁻¹)
-          (((fun y => (r x)⁻¹ • (y - x)) '' O.Z) ∩ closedBall 0 ε⁻¹) ≤ ENNReal.ofReal ε ∧
+          (((fun y => (r x)⁻¹ • (y - x)) '' O.zeroSet) ∩ closedBall 0 ε⁻¹) ≤ ENNReal.ofReal ε ∧
         hausdorffEDist (((fun y => (r x)⁻¹ • (y - x)) '' T) ∩ ball 0 ε⁻¹)
-          (((fun y => (r x)⁻¹ • (y - x)) '' O.Z) ∩ ball 0 ε⁻¹) ≤ ENNReal.ofReal ε) ∧
-      O.Z ⊆ ⋃ q ∈ T, ball q (ε * r q)) ∧
+          (((fun y => (r x)⁻¹ • (y - x)) '' O.zeroSet) ∩ ball 0 ε⁻¹) ≤ ENNReal.ofReal ε) ∧
+      O.zeroSet ⊆ ⋃ q ∈ T, ball q (ε * r q)) ∧
     (IsProperMap (Subtype.val :
-        {z : (⋃ x ∈ S, ball x (r x) : Set H) | (z : H) ∈ O.Z} → (⋃ x ∈ S, ball x (r x) : Set H)) ∧
+        {z : (⋃ x ∈ S, ball x (r x) : Set H) | (z : H) ∈ O.zeroSet} → (⋃ x ∈ S, ball x (r x) : Set H)) ∧
       (let _ := O.cs
-       ∀ x : S, ∀ z : O.Z, (z : H) ∈ ball (x : H) (r x) →
-        ‖actualZeroSetNormalProjector k O.Z z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
+       ∀ x : S, ∀ z : O.zeroSet, (z : H) ∈ ball (x : H) (r x) →
+        ‖actualZeroSetNormalProjector k O.zeroSet z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
     (let _ := O.cs
      _root_.Manifold.IsSubmersion 𝓘(ℝ, H) 𝓘(ℝ, Fin k → ℝ) ∞ O.p ∧
-      (∀ z : cfs15Omega S r,
-        IsMinOn (fun y => dist (z : H) y) O.Z (O.p z : H) ∧
-          (∀ y ∈ O.Z, IsMinOn (fun w => dist (z : H) w) O.Z y → y = (O.p z : H))) ∧
-      (∀ z : cfs15Omega S r, O.ambient z = O.p z) ∧
+      (∀ z : cloudDomain S r,
+        IsMinOn (fun y => dist (z : H) y) O.zeroSet (O.p z : H) ∧
+          (∀ y ∈ O.zeroSet, IsMinOn (fun w => dist (z : H) w) O.zeroSet y → y = (O.p z : H))) ∧
+      (∀ z : cloudDomain S r, O.ambient z = O.p z) ∧
       ∀ x ∈ S, ∀ z ∈ ball x (r x),
         ‖O.ambient z - (x + (P x).starProjection (z - x))‖ ≤ ε * r x ∧
         ∀ q, 1 ≤ q → q ≤ K →
@@ -52,7 +52,7 @@ theorem smoothing_properties (O : Cfs15StageOutput k K ε cw S T r P) :
     _ ≤ ε * (r x * (r x)⁻¹ ^ q) := mul_le_mul_of_nonneg_right (by linarith) hnn
     _ = ε * r x * (r x)⁻¹ ^ q := by ring
 
-end DifferentialGeometry.MetricGeometry.Cfs15StageOutput
+end DifferentialGeometry.MetricGeometry.CloudManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -102,13 +102,13 @@ theorem exists_smoothing_on_cloud (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 
           εr e T V vs ζ Λz),
         0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
         1000000 * Δ * Λ < 1 / 100000 →
-        ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+        ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
         (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
             (sel x) = x) →
         ∀ sg : ℝ, 0 < sg → 128 * εa⁻¹ * sg ≤ 1 / 5 →
-        ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-          Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+        ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+          Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
           Module.finrank ℝ (plane x) = gafStageDim st) →
         ∀ δc : ℝ, 0 < δc → δc ≤ dstar →
@@ -116,46 +116,46 @@ theorem exists_smoothing_on_cloud (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 
           hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
               ball x (sg * ρ (sel x) / δc))
             ((AffineSubspace.mk' x (plane x) :
-                Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
               ball x (sg * ρ (sel x) / δc)) ≤ ENNReal.ofReal (δc * (sg * ρ (sel x)))) →
-        ∃ O : Cfs15StageOutput (gafStageDim st) Kj εa cw (gafCloud P.toLocalChartFamily P.zero st)
+        ∃ O : CloudManifold (gafStageDim st) Kj εa cw (gafCloud P.toLocalChartFamily P.zero st)
             (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => sg * ρ (sel x)) plane,
           ((∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
             hausdorffEDist (((fun y => (sg * ρ (sel x))⁻¹ • (y - x)) ''
                 gafCloudEnlarged P.toLocalChartFamily P.zero st) ∩ closedBall 0 εa⁻¹)
-              (((fun y => (sg * ρ (sel x))⁻¹ • (y - x)) '' O.Z) ∩ closedBall 0 εa⁻¹) ≤
+              (((fun y => (sg * ρ (sel x))⁻¹ • (y - x)) '' O.zeroSet) ∩ closedBall 0 εa⁻¹) ≤
               ENNReal.ofReal εa ∧
             hausdorffEDist (((fun y => (sg * ρ (sel x))⁻¹ • (y - x)) ''
                 gafCloudEnlarged P.toLocalChartFamily P.zero st) ∩ ball 0 εa⁻¹)
-              (((fun y => (sg * ρ (sel x))⁻¹ • (y - x)) '' O.Z) ∩ ball 0 εa⁻¹) ≤
+              (((fun y => (sg * ρ (sel x))⁻¹ • (y - x)) '' O.zeroSet) ∩ ball 0 εa⁻¹) ≤
               ENNReal.ofReal εa) ∧
-            O.Z ⊆ ⋃ q ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
+            O.zeroSet ⊆ ⋃ q ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
               ball q (εa * (sg * ρ (sel q)))) ∧
           (IsProperMap (Subtype.val :
               {z : (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (sg * ρ (sel x)) :
-                  Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) |
-                (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∈ O.Z} →
+                  Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) |
+                (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈ O.zeroSet} →
               (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (sg * ρ (sel x)) :
-                Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))) ∧
+                Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))) ∧
             (let _ := O.cs
-             ∀ x : gafCloud P.toLocalChartFamily P.zero st, ∀ z : O.Z,
-              (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∈
-                ball (x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+             ∀ x : gafCloud P.toLocalChartFamily P.zero st, ∀ z : O.zeroSet,
+              (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∈
+                ball (x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
                   (sg * ρ (sel x)) →
-              ‖actualZeroSetNormalProjector (gafStageDim st) O.Z z -
+              ‖actualZeroSetNormalProjector (gafStageDim st) O.zeroSet z -
                 (plane x)ᗮ.starProjection‖ ≤ εa)) ∧
           (let _ := O.cs
            _root_.Manifold.IsSubmersion
-              𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+              𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
               𝓘(ℝ, Fin (gafStageDim st) → ℝ) ∞ O.p ∧
-            (∀ z : cfs15Omega (gafCloud P.toLocalChartFamily P.zero st)
+            (∀ z : cloudDomain (gafCloud P.toLocalChartFamily P.zero st)
                 (fun x => sg * ρ (sel x)),
-              IsMinOn (fun y => dist (z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero =>
-                ℝ²)) y) O.Z (O.p z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∧
-                (∀ y ∈ O.Z, IsMinOn (fun w => dist (z : BlockSpace (fun _ : CGPTag
-                  P.toLocalChartFamily P.zero => ℝ²)) w) O.Z y →
-                  y = (O.p z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))) ∧
-            (∀ z : cfs15Omega (gafCloud P.toLocalChartFamily P.zero st)
+              IsMinOn (fun y => dist (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
+                ℝ²)) y) O.zeroSet (O.p z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
+                (∀ y ∈ O.zeroSet, IsMinOn (fun w => dist (z : BlockSpace (fun _ : GlobalBlockIndex
+                  P.toLocalChartFamily P.zero => ℝ²)) w) O.zeroSet y →
+                  y = (O.p z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))) ∧
+            (∀ z : cloudDomain (gafCloud P.toLocalChartFamily P.zero st)
                 (fun x => sg * ρ (sel x)),
               O.ambient z = O.p z) ∧
             ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∀ z ∈ ball x (sg * ρ (sel x)),
@@ -164,7 +164,7 @@ theorem exists_smoothing_on_cloud (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 
                 ‖iteratedFDeriv ℝ q (fun y => O.ambient y - (x + (plane x).starProjection (y - x)))
                     z‖ ≤ εa * (sg * ρ (sel x)) * (sg * ρ (sel x))⁻¹ ^ q) := by
   have hmain :=
-    exists_cfs15StageOutput.{0} (gafStageDim st) Kj (5 / 3) εa (by norm_num) hεa hεa10
+    exists_cloudManifold.{0} (gafStageDim st) Kj (5 / 3) εa (by norm_num) hεa hεa10
   let cw : ℝ := hmain.choose
   have hcw : 0 ≤ cw := hmain.choose_spec.1
   let δ₀ : ℝ := hmain.choose_spec.2.choose
@@ -173,10 +173,10 @@ theorem exists_smoothing_on_cloud (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 
   refine ⟨δ₀, hδ₀, cw, hcw, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hmo plane hdim δc hδc hδcd hcloud
-  have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hεa hsg
+  have hin := stage_inputs P.toLocalChartAtlas hΛ hΔ hμ hτ he hLΛ st sel hsel hεa hsg
     hmo
   have h3 := hin.2.2.1
-  have hO : Nonempty (Cfs15StageOutput (gafStageDim st) Kj εa cw
+  have hO : Nonempty (CloudManifold (gafStageDim st) Kj εa cw
       (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st)
       (fun x => sg * ρ (sel x)) plane) :=
@@ -209,25 +209,25 @@ theorem exists_smoothing_modulus (st : Fin 3) (Kj : ℕ) :
           εr e T V vs ζ Λz),
         0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
         1000000 * Δ * Λ < 1 / 100000 →
-        ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+        ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
         (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
             (sel x) = x) →
         ∀ sg : ℝ, 0 < sg → sg ≤ Ξ Γ / 640 →
-        ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-          Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+        ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+          Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
           Module.finrank ℝ (plane x) = gafStageDim st) →
         (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
           hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
               ball x (sg * ρ (sel x) / Γ))
             ((AffineSubspace.mk' x (plane x) :
-                Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
               ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) →
-        Nonempty (Cfs15StageOutput (gafStageDim st) Kj (Ξ Γ) cw
+        Nonempty (CloudManifold (gafStageDim st) Kj (Ξ Γ) cw
           (gafCloud P.toLocalChartFamily P.zero st)
           (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => sg * ρ (sel x)) plane) := by
-  have hθ := exists_cfs15StageOutput_with_mean (gafStageDim st) Kj
+  have hθ := exists_stage_output_with_mean (gafStageDim st) Kj
   have hΞex := hθ.choose_spec.2
   have hΞspec := hΞex.choose_spec
   have h := hΞspec.2
@@ -246,12 +246,12 @@ theorem exists_smoothing_modulus (st : Fin 3) (Kj : ℕ) :
     calc (1 / 2 : ℝ) ^ (hmex.choose + 4) ≤ (1 / 2 : ℝ) ^ 4 :=
           pow_le_pow_of_le_one (by norm_num) (by norm_num) (Nat.le_add_left 4 hmex.choose)
       _ ≤ 1 / 10 := by norm_num
-  have hcwex := cfs15StageOutput_of_modulusAt hΓ hat hint
+  have hcwex := exists_stage_output_of_modulus hΓ hat hint
   have hcwspec := hcwex.choose_spec
   refine ⟨hΞpos, hΞ10, hcwex.choose, hcwspec.1, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ plane hdim hcloud
-  have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞpos
+  have hin := stage_inputs P.toLocalChartAtlas hΛ hΔ hμ hτ he hLΛ st sel hsel hΞpos
     hsg (modulus_buffer_bound hΞpos hsgΞ)
   have hrm := hin.2.2.1
   have hrmspec := hrm.choose_spec

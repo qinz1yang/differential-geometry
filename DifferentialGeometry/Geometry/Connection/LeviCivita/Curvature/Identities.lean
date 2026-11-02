@@ -1112,7 +1112,7 @@ theorem rm04InputSkew_ofRealizes
     hleft.trans (hinner.trans (congrArg Neg.neg hright.symm))
 
 omit [SigmaCompactSpace M] in
-theorem firstBianchi_ofTF
+theorem firstBianchiAt_of_torsionFree_realizes
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -1220,7 +1220,7 @@ theorem rm04OutputSkewAt_of_leviCivita_realizes
   exact hleft.trans (hskew.trans (congrArg (fun r : Real => -r) hright.symm))
 
 omit [SigmaCompactSpace M] in
-theorem rm04OutputSkew_ofMC
+theorem riemannTensorOutputSkew_of_metricCompatible
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -1239,7 +1239,7 @@ theorem rm04OutputSkew_ofMC
   exact hleft.trans (hskew.trans (congrArg (fun r : Real => -r) hright.symm))
 
 omit [SigmaCompactSpace M] in
-theorem rm04PairSymm_ofLC
+theorem riemannTensorPairSymmetry_of_leviCivita
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -1252,9 +1252,9 @@ theorem rm04PairSymm_ofLC
       Rm04 x (vec4 X Y Z W) = Rm04 x (vec4 Z W X Y) :=
   rm04_pair_symm_of_input_output_first (I := I)
     (rm04InputSkew_ofRealizes (I := I) g cov Rm04 hRm04)
-    (rm04OutputSkew_ofMC (I := I) g cov hcov
+    (riemannTensorOutputSkew_of_metricCompatible (I := I) g cov hcov
       (metricCompatible_of_isLeviCivita (I := I) hLC) Rm04 hRm04)
-    (firstBianchi_ofTF (I := I) g cov hcov
+    (firstBianchiAt_of_torsionFree_realizes (I := I) g cov hcov
       (torsionFree_of_isLeviCivita (I := I) hLC) Rm04 hRm04)
 
 omit [SigmaCompactSpace M] in
@@ -1602,7 +1602,7 @@ theorem tensor0S_ricciIdentity_of_leviCivita
       (leviCivitaConnectionOfMetric (I := I) g) Rm13)
     (halpha : alphaSec x = alpha)
     (hnablaAlpha : nablaAlphaSec x = nablaAlpha)
-    (hnabla2 : Nabla20SRealizesAt (I := I) s
+    (hnabla2 : SecondNablaRealizesAt (I := I) s
       (leviCivitaConnectionOfMetric (I := I) g) alphaSec nablaAlphaSec x
       nabla2Alpha) :
     Tensor0SRicciIdentityAt (I := I) Rm13 alpha nabla2Alpha := by

@@ -38,19 +38,19 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 local instance instMetricNG
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNG
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCG
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
@@ -63,7 +63,7 @@ theorem SlimCentreOn.derivative {β₁ : ℝ} {j : X} (c : SlimCentreOn X g hmet
   have hd : (ρ j)⁻¹ * dist x j < 91 / 100 * (10 ^ 6 * Δ) := by
     rw [inv_mul_lt_iff₀ hr]
     linarith
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -86,7 +86,7 @@ theorem SlimCentreOn.enclosure {β₁ : ℝ} {j : X} (c : SlimCentreOn X g hmetr
     rw [inv_mul_lt_iff₀ hr]
     linarith
   have h' : (ρ j)⁻¹ * dist x j < 91 / 100 * (10 ^ 6 * Δ) := by
-    let P := c.packet
+    let P := c.zeroLevelChart
     let iZ := c.instZ
     let hMc : CompleteSpace X := ‹CompleteSpace X›
     let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -139,7 +139,7 @@ variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
   ζ Λz W g δn n B oM)
 
 def circleKappa (j : S.CircleIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ² :=
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ² :=
   (S.rho j.1)⁻¹ • S.circleVector j
 
 theorem norm_circleKappa_le (j : S.CircleIdx) :
@@ -244,7 +244,7 @@ theorem four_le_distanceToBoundary_of_circle_plateau (hΛ : 0 ≤ Λ) (hΔ : 0 <
 theorem circleEta_eq_cgpCircleCoord (j : S.CircleIdx) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
-    S.circleEta j.1 = circleCoord S.family.toLocalPacketsOnB j.1
+    S.circleEta j.1 = circleCoord S.family.toLocalChartFamilyWithEdgeFamilyOn j.1
       ((Set.Finite.mem_toFinset _).mp j.2) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
@@ -254,7 +254,7 @@ theorem circleEta_eq_cgpCircleCoord (j : S.CircleIdx) :
   rfl
 
 def slimKappa (j : S.SlimIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ :=
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ :=
   (S.rho j.1)⁻¹ • ((EuclideanSpace.proj (0 : Fin 2)).comp (S.slimVector j))
 
 theorem norm_slimKappa_le (j : S.SlimIdx) : ‖S.slimKappa j‖ ≤ (S.rho j.1)⁻¹ := by
@@ -309,7 +309,7 @@ theorem slim_cutoff_eq_one (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj := (Set.Finite.mem_toFinset _).mp j.2
-  rw [S.slimCutoffW_val, S.family.slim.cutoff_BCNT_of_mem hj]
+  rw [S.slimCutoffW_val, S.family.slim.cutoff_eq_centre_cutoff_of_mem hj]
   refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_ ?_
   · rw [mem_ball]
     convert hq using 2
@@ -471,7 +471,7 @@ theorem surjective_of_apply_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 theorem stageProj_zero (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ
     γ δ εr e T V vs ζ Λz θ W g δn n B oM)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     (actualSlots S).stageProj 0 y = y := by
   have h : (actualSlots S).stageTagsAug 0 = Finset.univ := by
     change (S.stageTags 0).disjSum Finset.univ = Finset.univ
@@ -483,7 +483,7 @@ theorem stageProj_zero (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s
 
 theorem stageQ_zero_starProjection (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     ((actualSlots S).stageQ 0).starProjection y = y :=
   (DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) 0) y).trans
     (DifferentialGeometry.Geometry.Collapse.stageProj_zero S y)
@@ -498,23 +498,23 @@ theorem adjustmentMap_of_one_of_top {H : Type*} [NormedAddCommGroup H] [InnerPro
 theorem blockVector_stageProj (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (st : Fin 3) {t : S.IntTag}
     (ht : t ∈ S.stageTags st)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
-    blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inl t)
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
+    blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) (Sum.inl t)
         ((actualSlots S).stageProj st y) =
-      blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²) (Sum.inl t)
+      blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) (Sum.inl t)
         y := by
-  have hiff : (Sum.inl t : S.IntTag ⊕ Fin S.packet.cusp.count) ∈
+  have hiff : (Sum.inl t : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) ∈
       (actualSlots S).stageTagsAug st := Finset.inl_mem_disjSum.mpr ht
   simp only [blockVectorCLM_apply, BoundaryInteriorSlots.stageProj, blockRestrict_apply, hiff,
     ite_true]
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem native_zero_eventuallyEq (j : S.CircleIdx) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
@@ -528,7 +528,7 @@ theorem native_zero_eventuallyEq (j : S.CircleIdx) {q : W.pieceInterior ⊤}
   have hψ : (actualSlots S).cutoff 0 (S.boundaryOriginalMap q'.val) = 1 :=
     C.toChain.cutoff_bindings.1.2.2.1 q' ⟨j.1, hj, hq'.1, hq'.2⟩
   have e1 : C.toChain.nativeStageMap 0 q'.val = C.toChain.g₁ q'.val := by
-    simp only [BoundaryGaf02Chain.nativeStageMap]
+    simp only [BoundaryStageChain.nativeStageMap]
     rw [DifferentialGeometry.Geometry.Collapse.stageProj_zero]
     rfl
   have e3 : (actualSlots S).adjust 0 (C.toChain.slot 0).map
@@ -616,15 +616,15 @@ theorem circle_native_mvfderiv (j : S.CircleIdx) {q : W.pieceInterior ⊤}
   have hmap : DifferentiableAt ℝ (C.toChain.slot 0).map (S.boundaryOriginalMap q.val) :=
     ((C.toChain.slot 0).map_contDiffAt hx hball).differentiableAt (by simp)
   have hFd : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       S.boundaryOriginalMap q.val :=
     ((C.stage_smooth 0) q.val).mdifferentiableAt (by simp)
   have hFv : MDifferentiableAt (𝓡 3)
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) q :=
     hFd.comp q (mdifferentiableAt_val W q)
   have h1d : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.stage 1) q.val :=
     ((C.stage_smooth 1) q.val).mdifferentiableAt (by simp)
   have hhd : MDifferentiableAt W.model 𝓘(ℝ, ℝ²)
@@ -636,7 +636,7 @@ theorem circle_native_mvfderiv (j : S.CircleIdx) {q : W.pieceInterior ⊤}
       fun q' => S.circleKappa j ((C.toChain.slot 0).map (S.boundaryOriginalMap q'.val)) :=
     (C.native_zero_eventuallyEq j hq hη).fun_comp (S.circleKappa j)
   have hin : MDifferentiableAt (𝓡 3)
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (fun q' : W.pieceInterior ⊤ => (C.toChain.slot 0).map (S.boundaryOriginalMap q'.val)) q :=
     DifferentiableAt.comp_mdifferentiableAt (g := (C.toChain.slot 0).map)
       (f := fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) hmap hFv
@@ -656,16 +656,16 @@ theorem circleKappa_mvfderiv_eq (j : S.CircleIdx) {q : W.pieceInterior ⊤}
         (mfderiv (𝓡 3) W.model Subtype.val q u)) =
       (letI := inducedMetricSpace S.completion.metric
        letI := S.completion.complete
-       mvfderiv (𝓡 3) (circleCoord S.family.toLocalPacketsOnB j.1
+       mvfderiv (𝓡 3) (circleCoord S.family.toLocalChartFamilyWithEdgeFamilyOn j.1
         ((Set.Finite.mem_toFinset _).mp j.2)) q u) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hFd : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       S.boundaryOriginalMap q.val :=
     ((C.stage_smooth 0) q.val).mdifferentiableAt (by simp)
   have hFv : MDifferentiableAt (𝓡 3)
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) q :=
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
@@ -701,7 +701,7 @@ theorem stage_submersion_circle (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 /
   have key : ∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ v, ‖mvfderiv W.model
       (fun p => S.circleKappa j (C.toChain.nativeStageMap 0 p)) q.val v - ξ‖ < 1 := by
     intro ξ hξ
-    obtain ⟨u, hu1, hu2⟩ := circleAdapted_gram_lower_local S.family.toLocalPacketsOnB hβ2 hj hq ξ hξ
+    obtain ⟨u, hu1, hu2⟩ := circleAdapted_gram_lower_local S.family.toLocalChartFamilyWithEdgeFamilyOn hβ2 hj hq ξ hξ
     refine ⟨mfderiv (𝓡 3) W.model Subtype.val q u, ?_⟩
     have hgv := inner_mfderiv_val W g S.completion.metric heq q hD4 u u
     have hI : S.completion.metric.inner q u u = S.rho j.1 ^ 2 := by
@@ -751,7 +751,7 @@ theorem native_eventuallyEq (st : Fin 3) {q : W.pieceInterior ⊤}
       (hπ _)))))
 
 theorem native_mvfderiv (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (κ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] F)
+    (κ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] F)
     (hκ : ∀ y, κ ((actualSlots S).stageProj st y) = κ y) {q : W.pieceInterior ⊤}
     {U : Set (W.pieceInterior ⊤)} (hU : U ∈ 𝓝 q)
     (hψ : ∀ q' ∈ U, (actualSlots S).cutoff st (C.toChain.stage st.castSucc q'.val) = 1)
@@ -765,15 +765,15 @@ theorem native_mvfderiv (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedS
         ((actualSlots S).stageProj st (mvfderiv W.model (C.toChain.stage st.castSucc)
           q.val (mfderiv (𝓡 3) W.model Subtype.val q u)))) := by
   have hgd : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.stage st.castSucc) q.val :=
     ((C.stage_smooth st.castSucc) q.val).mdifferentiableAt (by simp)
   have hgv : MDifferentiableAt (𝓡 3)
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (fun q' : W.pieceInterior ⊤ => C.toChain.stage st.castSucc q'.val) q :=
     hgd.comp q (mdifferentiableAt_val W q)
   have hsd : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.stage st.succ) q.val :=
     ((C.stage_smooth st.succ) q.val).mdifferentiableAt (by simp)
   have hhd : MDifferentiableAt W.model 𝓘(ℝ, F)
@@ -827,7 +827,7 @@ theorem stage_tube (st : Fin 3) {q : W.pieceInterior ⊤}
 
 include C in
 theorem stage_deriv_close (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (κ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] F) {k : ℝ}
+    (κ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] F) {k : ℝ}
     (hk : ‖κ‖ ≤ k) {q : W.pieceInterior ⊤} (hcore : q ∈ (actualSlots S).stageCore st)
     (hball : (actualSlots S).stageProj st (C.toChain.stage st.castSucc q.val) ∈
       ball ((actualSlots S).stageProj st (S.boundaryOriginalMap q.val))
@@ -896,11 +896,11 @@ theorem slimKappa_mvfderiv_eq (j : S.SlimIdx) {q : W.pieceInterior ⊤}
       mvfderiv (𝓡 3) (S.slimEta j.1) q u := by
   have hΔ := C.std.2.1
   have hFd : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       S.boundaryOriginalMap q.val :=
     ((C.stage_smooth 0) q.val).mdifferentiableAt (by simp)
   have hFv : MDifferentiableAt (𝓡 3)
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) q :=
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
@@ -909,6 +909,6 @@ theorem slimKappa_mvfderiv_eq (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     (S.slimKappa_boundaryOriginalMap_eventuallyEq j hq hη hΔ.le) u
   exact (congrArg (S.slimKappa j) f1).symm.trans (f2.symm.trans f3)
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

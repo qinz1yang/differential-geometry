@@ -24,29 +24,29 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 private theorem secLower_zero_of_shrinkingSphericalSpaceFormFlow
-    (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
-    [IsManifold I3 1 P.M]
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) P) :
+    (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    [IsManifold ThreeSpaceModel 1 P.M]
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P) :
     SecLower (P.S.base.metric 0) 0 Set.univ := by
   obtain ⟨T, hT, Dq, e, hmetric⟩ := hround
   intro y _ v w
   have ha : 0 < 4 * (T - 0) := by positivity
   have hm : P.S.base.metric 0 = scaleMetric (4 * (T - 0)) ha
       (Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric 0 le_rfl
-  have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+  have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
     funext i
     fin_cases i <;> rfl
   rw [zero_mul, hvec, ← metricRm04StandardAt_apply, hm,
     DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale, metricRm04Standard_pullbackCross, Dq.gQuot_sectional_one]
   apply mul_nonneg ha.le
   have hcs := metric_inner_sq_le Dq.gQuot (e y)
-    (mfderiv I3 (𝓡 3) e y v) (mfderiv I3 (𝓡 3) e y w)
+    (mfderiv ThreeSpaceModel (𝓡 3) e y v) (mfderiv ThreeSpaceModel (𝓡 3) e y w)
   nlinarith only [hcs]
 
 theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
-    (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) P)
-    (hbase : PointedFlowScalarAtBase (I := I3) P 1)
+    (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P)
+    (hbase : PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1)
     {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1) :
     ∃ W : CanonicalWitness P.S eps
       (2 * (Real.pi / Real.sqrt (1 / 6)) + 1) 2 P.basepoint 0, W.domain.carrier = Set.univ := by
@@ -54,12 +54,12 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
   have hDia : 0 ≤ Dia := by dsimp [Dia]; positivity
   let C1 : ℝ := 2 * Dia + 1
   have hC1 : 1 ≤ C1 := by dsimp [C1]; linarith only [hDia]
-  let _ : IsManifold I3 1 P.M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 P.M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨RC⟩ := roundComponent_of_shrinkingSphericalSpaceFormFlow P hround le_rfl
     P.basepoint heps
   let _ : TopologicalSpace RC.Z := RC.topology
   let _ : ChartedSpace ThreeSpace RC.Z := RC.charted
-  let _ : IsManifold I3 ∞ RC.Z := RC.smooth
+  let _ : IsManifold ThreeSpaceModel ∞ RC.Z := RC.smooth
   let _ : T2Space RC.Z := RC.t2
   let _ : CompactSpace RC.Z := RC.compact
   let _ : ConnectedSpace RC.Z := RC.connected
@@ -78,7 +78,7 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
     simpa using scalar_eq_of_normalized_shrinking_spherical_space_form_flow P hround hbase
       le_rfl y
   have hball : (Set.univ : Set P.M) ⊆
-      riemannianBallOf (I := I3) (P.S.base.metric 0) P.basepoint (2 * C1) := by
+      riemannianBallOf (I := ThreeSpaceModel) (P.S.base.metric 0) P.basepoint (2 * C1) := by
     intro y _
     obtain ⟨z, rfl⟩ := hsurj y
     have hd := metricDistance_le_of_roundComponent_edistDiameter
@@ -91,9 +91,9 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
       · linarith only [heps1]
     have hD : metricDistance (P.S.base.metric 0) P.basepoint (RC.map z) ≤ 2 * Dia :=
       hd.trans (mul_le_mul_of_nonneg_right hsqrt hDia)
-    change riemannianEDistOf (I := I3) (P.S.base.metric 0) P.basepoint (RC.map z) < _
+    change riemannianEDistOf (I := ThreeSpaceModel) (P.S.base.metric 0) P.basepoint (RC.map z) < _
     apply (ENNReal.lt_ofReal_iff_toReal_lt (riemannianEDistOf_ne_top
-      (I := I3) (P.S.base.metric 0) P.basepoint (RC.map z))).mpr
+      (I := ThreeSpaceModel) (P.S.base.metric 0) P.basepoint (RC.map z))).mpr
     change metricDistance (P.S.base.metric 0) P.basepoint (RC.map z) < 2 * C1
     dsimp [C1]
     linarith only [hD, hDia]
@@ -156,9 +156,9 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
     norm_num
 
 theorem exists_canonicalWitness_of_shrinkingSphericalSpaceFormFlow
-    (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) P)
-    (hbase : PointedFlowScalarAtBase (I := I3) P 1)
+    (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P)
+    (hbase : PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1)
     {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1) :
     Nonempty (CanonicalWitness P.S eps
       (2 * (Real.pi / Real.sqrt (1 / 6)) + 1) 2 P.basepoint 0) := by

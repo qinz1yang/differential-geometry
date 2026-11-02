@@ -69,22 +69,22 @@ theorem sourceFlow_central (x : sourceSlab) (hx : sourceCoord x = 0) (t : ℝ)
   rw [sourceCoord_model] at hx
   exact slabFlow_central _ hx t ht
 
-def packetBoundary (x : sourceSlab) : ℝ :=
+def capBoundary (x : sourceSlab) : ℝ :=
   4 * capExampleDelta - edgeRowHeight capExampleDelta capExampleF (fun _ => 1) x
 
-theorem packetBoundary_eq : packetBoundary = sourceBoundary := by
+theorem capBoundary_eq : capBoundary = sourceBoundary := by
   funext x
   exact (sourceBoundary_literal x).symm
 
-theorem packetBoundary_smooth :
-    ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ packetBoundary := by
-  rw [packetBoundary_eq]
+theorem capBoundary_smooth :
+    ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ capBoundary := by
+  rw [capBoundary_eq]
   exact sourceBoundary_smooth
 
-theorem packetBoundary_regular (x : sourceSlab) (hx : packetBoundary x = 0) :
+theorem capBoundary_regular (x : sourceSlab) (hx : capBoundary x = 0) :
     Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-      (fun q : sourceSlab => (sourceCoord q, packetBoundary q)) x) := by
-  rw [packetBoundary_eq] at hx ⊢
+      (fun q : sourceSlab => (sourceCoord q, capBoundary q)) x) := by
+  rw [capBoundary_eq] at hx ⊢
   exact sourceBoundary_regular x hx
 
 def productRetraction (p : productSlab) : productSlab :=
@@ -120,8 +120,8 @@ theorem sourceRetraction_coord (x : sourceSlab) : sourceCoord (sourceRetraction 
   rfl
 
 theorem sourceRetraction_boundary (x : sourceSlab) :
-    packetBoundary (sourceRetraction x) = packetBoundary x := by
-  rw [packetBoundary_eq]
+    capBoundary (sourceRetraction x) = capBoundary x := by
+  rw [capBoundary_eq]
   change slabBoundary (nativeSlabCoordinates.symm
     (nativeSlabCoordinates (productRetraction (nativeSlabCoordinates.symm x)))) =
       slabBoundary (nativeSlabCoordinates.symm x)
@@ -136,39 +136,39 @@ theorem sourceRetraction_recovery (x : sourceSlab) (hx : |sourceCoord x| < 4 * c
   rw [sourceCoord_model] at hx ⊢
   rw [productRetraction_recovery _ hx, Diffeomorph.apply_symm_apply]
 
-abbrev actualFibre : Type := {x : sourceSlab // sourceCoord x = 0 ∧ 0 ≤ packetBoundary x}
+abbrev actualFibre : Type := {x : sourceSlab // sourceCoord x = 0 ∧ 0 ≤ capBoundary x}
 
 local instance actualFibreChart : ChartedSpace (EuclideanHalfSpace 2) actualFibre :=
   DifferentialGeometry.Manifold.RegularLevel.regularSublevelChartedSpace
-    finrank_real_prod_euclideanTwo sourceCoord_smooth packetBoundary_smooth
-    (fun x _ _ => sourceCoord_regular x) (fun x _ hb => packetBoundary_regular x hb)
+    finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
+    (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
 
 local instance actualFibreManifold : IsManifold (𝓡∂ 2) ∞ actualFibre :=
   DifferentialGeometry.Manifold.RegularLevel.regularSublevel_isManifold
-    finrank_real_prod_euclideanTwo sourceCoord_smooth packetBoundary_smooth
-    (fun x _ _ => sourceCoord_regular x) (fun x _ hb => packetBoundary_regular x hb)
+    finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
+    (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
 
 theorem actualFibre_disk : Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ actualFibre) := by
   exact nonempty_diffeomorph_regularSublevel_of_lift
-    finrank_real_prod_euclideanTwo sourceCoord_smooth packetBoundary_smooth
-    (fun x _ _ => sourceCoord_regular x) (fun x _ hb => packetBoundary_regular x hb)
+    finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
+    (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
     diskEmbedding_smoothEmbedding sourceRadialProjection_smooth sourceDiskLift_smooth
     (fun c => ⟨sourceDiskLift_coord c, by
-      rw [packetBoundary_eq]; exact sourceDiskLift_boundary c⟩)
+      rw [capBoundary_eq]; exact sourceDiskLift_boundary c⟩)
     sourceDiskLift_projection (fun x hc hb => sourceDiskLift_surjective x hc (by
-      rw [← packetBoundary_eq]; exact hb))
+      rw [← capBoundary_eq]; exact hb))
 
 theorem actualFibre_boundary {x : actualFibre} :
-    (𝓡∂ 2).IsBoundaryPoint x ↔ packetBoundary (x : sourceSlab) = 0 :=
+    (𝓡∂ 2).IsBoundaryPoint x ↔ capBoundary (x : sourceSlab) = 0 :=
   DifferentialGeometry.Manifold.RegularLevel.regularSublevel_isBoundaryPoint_iff
-    finrank_real_prod_euclideanTwo sourceCoord_smooth packetBoundary_smooth
-    (fun x _ _ => sourceCoord_regular x) (fun x _ hb => packetBoundary_regular x hb)
+    finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
+    (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
 
 theorem actualFibre_val_smooth :
     ContMDiff (𝓡∂ 2) (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ (Subtype.val : actualFibre → sourceSlab) :=
   DifferentialGeometry.Manifold.RegularLevel.regularSublevel_contMDiff_val
-    finrank_real_prod_euclideanTwo sourceCoord_smooth packetBoundary_smooth
-    (fun x _ _ => sourceCoord_regular x) (fun x _ hb => packetBoundary_regular x hb)
+    finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
+    (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
 
 def timeInterval (a b : ℝ) : TopologicalSpace.Opens ℝ := ⟨Ioo a b, isOpen_Ioo⟩
 
@@ -209,11 +209,11 @@ theorem trivialization_coord (a b : ℝ) (ha : -(4 * capExampleDelta) < a)
   sourceFlow_central p.1 p.1.2.1 p.2 (timeInterval_bound a b ha hb p.2)
 
 theorem trivialization_boundary (a b : ℝ) (p : actualFibre × timeInterval a b) :
-    0 ≤ packetBoundary (trivialization a b p) := by
-  rw [packetBoundary_eq]
+    0 ≤ capBoundary (trivialization a b p) := by
+  rw [capBoundary_eq]
   change 0 ≤ sourceBoundary (sourceFlow p.2 p.1)
   rw [sourceFlow_boundary]
-  rw [← packetBoundary_eq]
+  rw [← capBoundary_eq]
   exact p.1.2.2
 
 theorem trivialization_height (a b : ℝ) (p : actualFibre × timeInterval a b) :
@@ -242,8 +242,8 @@ theorem trivialization_injective (a b : ℝ) (ha : -(4 * capExampleDelta) < a)
 
 theorem trivialization_recovery (a b : ℝ) (ha : -(4 * capExampleDelta) < a)
     (hb : b < 4 * capExampleDelta) (y : sourceSlab) (hy : sourceCoord y ∈ Ioo a b)
-    (hB : 0 ≤ packetBoundary y) :
-    ∃ hR : sourceCoord (sourceRetraction y) = 0 ∧ 0 ≤ packetBoundary (sourceRetraction y),
+    (hB : 0 ≤ capBoundary y) :
+    ∃ hR : sourceCoord (sourceRetraction y) = 0 ∧ 0 ≤ capBoundary (sourceRetraction y),
       trivialization a b (⟨sourceRetraction y, hR⟩, ⟨sourceCoord y, hy⟩) = y := by
   refine ⟨⟨sourceRetraction_coord y, ?_⟩, ?_⟩
   · rw [sourceRetraction_boundary]
@@ -287,10 +287,10 @@ theorem exists_flow_trivialization (a b : ℝ) (ha : -(4 * capExampleDelta) < a)
     (h0 : (0 : ℝ) ∈ Ioo a b) (hb : b < 4 * capExampleDelta) :
     ∃ Θ' : actualFibre × timeInterval a b → sourceSlab,
       ContMDiff ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ Θ' ∧
-      (∀ p, sourceCoord (Θ' p) = p.2 ∧ 0 ≤ packetBoundary (Θ' p)) ∧
+      (∀ p, sourceCoord (Θ' p) = p.2 ∧ 0 ≤ capBoundary (Θ' p)) ∧
       (∀ x, Θ' (x, ⟨0, h0⟩) = x) ∧ Injective Θ' ∧
       (∃ r' : ℝ, 0 < r' ∧
-        (∀ p, packetBoundary p.1 < r' →
+        (∀ p, capBoundary p.1 < r' →
           edgeRowHeight capExampleDelta capExampleF (fun _ => 1) (Θ' p : sourceSlab) =
             edgeRowHeight capExampleDelta capExampleF (fun _ => 1) (p.1 : sourceSlab)) ∧
         ∃ (U : Set sourceSlab) (hU : IsOpen U),
@@ -304,18 +304,18 @@ theorem exists_flow_trivialization (a b : ℝ) (ha : -(4 * capExampleDelta) < a)
           (∀ p, ∃ hp : (p.1 : sourceSlab) ∈ U,
             Θ' p = (D (p.2 : ℝ) ⟨p.1, hp⟩ : sourceSlab)) ∧
           (∀ z : (⟨U, hU⟩ : TopologicalSpace.Opens sourceSlab),
-            sourceCoord (z : sourceSlab) = 0 → -r' ≤ packetBoundary (z : sourceSlab) →
+            sourceCoord (z : sourceSlab) = 0 → -r' ≤ capBoundary (z : sourceSlab) →
               ∀ t ∈ Ioo a b, sourceCoord (D t z : sourceSlab) = t) ∧
           ∀ (z : (⟨U, hU⟩ : TopologicalSpace.Opens sourceSlab)) (t : ℝ),
-            |packetBoundary (z : sourceSlab)| < r' →
+            |capBoundary (z : sourceSlab)| < r' →
               edgeRowHeight capExampleDelta capExampleF (fun _ => 1) (D t z : sourceSlab) =
                 edgeRowHeight capExampleDelta capExampleF (fun _ => 1) (z : sourceSlab)) ∧
       ∃ O' : Set sourceSlab, IsOpen O' ∧
-        (∀ y : sourceSlab, sourceCoord y ∈ Ioo a b → 0 ≤ packetBoundary y → y ∈ O') ∧
+        (∀ y : sourceSlab, sourceCoord y ∈ Ioo a b → 0 ≤ capBoundary y → y ∈ O') ∧
         ∃ R : sourceSlab → sourceSlab,
           ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ R O' ∧
-          ∀ (y : sourceSlab) (hy : sourceCoord y ∈ Ioo a b), 0 ≤ packetBoundary y →
-            ∃ hR : sourceCoord (R y) = 0 ∧ 0 ≤ packetBoundary (R y),
+          ∀ (y : sourceSlab) (hy : sourceCoord y ∈ Ioo a b), 0 ≤ capBoundary y →
+            ∃ hR : sourceCoord (R y) = 0 ∧ 0 ≤ capBoundary (R y),
               Θ' (⟨R y, hR⟩, ⟨sourceCoord y, hy⟩) = y := by
   refine ⟨trivialization a b, trivialization_smooth a b,
     fun p => ⟨trivialization_coord a b ha hb p, trivialization_boundary a b p⟩,

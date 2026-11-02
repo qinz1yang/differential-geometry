@@ -38,24 +38,24 @@ theorem flatDisk_collaredPrepared :
   local_product := flatDisk_localProduct
   ambient_collar := flatDisk_ambientCollar
 
-theorem line2_tangency_consumer (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) :
+theorem line2_exists_vertex_of_not_surjective (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) :
     ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w →
       line2 z = line2 w →
       ¬ Function.Surjective
-        ((show ℂ →L[ℝ] E3P from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 z).coprod
-          (-(show ℂ →L[ℝ] E3P from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 w))) →
+        ((show ℂ →L[ℝ] RealTriple from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, RealTriple) line2 z).coprod
+          (-(show ℂ →L[ℝ] RealTriple from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, RealTriple) line2 w))) →
       ∃ v ∈ T.vertices, α v = z :=
   fun _ _ _ _ hzw hF hns => absurd (line2_all_transverse hzw hF) hns
 
-theorem line2_nodal_consumer :
+theorem line2_isCollisionNodalHalfOpen :
     ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w →
-      line2 z = line2 w → IsCollisionNodalHalfOpen (E := E3P) line2 z w :=
+      line2 z = line2 w → IsCollisionNodalHalfOpen (E := RealTriple) line2 z w :=
   fun _ hz _ _ hzw hF => line2_nodal hz hzw hF
 
 theorem line2_collision_nonempty :
     ∃ z ∈ closedBall (0 : ℂ) 1, ∃ w ∈ closedBall (0 : ℂ) 1, w ≠ z ∧
       line2 w = line2 z ∧ Function.Injective
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 z) := by
+        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, RealTriple) line2 z) := by
   have hz : (⟨0, 1 / 2⟩ : ℂ) ∈ {z : ℂ | z ∈ closedBall (0 : ℂ) 1 ∧
       (z.im = 1 / 2 ∨ z.im = -(1 / 2))} := by
     refine ⟨?_, Or.inl rfl⟩

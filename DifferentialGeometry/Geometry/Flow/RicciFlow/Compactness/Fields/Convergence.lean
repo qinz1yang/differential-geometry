@@ -364,7 +364,7 @@ private theorem ofRP_supOn_def
 open DifferentialGeometry.Tensor0SBundle in
 include finiteE in
 omit neZeroE [I.Boundaryless] in
-theorem ofRP_supOn_eq
+theorem restrictPullback_derivNormSupOn_eq
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
@@ -505,7 +505,7 @@ theorem ofRP_supOn_eq
 
 include finiteE in
 omit neZeroE [I.Boundaryless] in
-theorem ofRP_supOn_convergence
+theorem restrictPullback_derivNormSupOn_tendsto_zero
     (R : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted; letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M)
@@ -539,7 +539,7 @@ theorem ofRP_supOn_convergence
   refine ⟨max k0c k0g, fun k hk t ht => ?_⟩
   have hkg : K ⊆ bf.grow (co.φ k) :=
     hk0g (co.φ k) (le_trans (le_trans (le_max_right _ _) hk) (co.strictMono.id_le k))
-  rw [ofRP_supOn_eq (I := I) Φ R bf hsrc htgt (co.φ k) K p t (co.gInf t) gInf
+  rw [restrictPullback_derivNormSupOn_eq (I := I) Φ R bf hsrc htgt (co.φ k) K p t (co.gInf t) gInf
     (hmetric t ht) hkg]
   exact hk0c k (le_trans (le_max_left _ _) hk) t ht
 

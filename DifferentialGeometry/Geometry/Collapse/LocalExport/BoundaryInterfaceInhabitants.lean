@@ -43,7 +43,7 @@ theorem BoundarySupplyCore.continuous_heightCoord (S : BoundarySupplyCore K A β
     σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) :
     Continuous S.heightCoord :=
   (EuclideanSpace.proj (0 : Fin 2)).continuous.comp
-    (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.packet.cusp.count => ℝ²)
+    (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl S.edgeTag)).continuous
 
 namespace BoundarySupply
@@ -58,8 +58,8 @@ def emptySlots : BoundaryInteriorSlots S where
   cutoff := fun _ _ => 0
 
 theorem emptySlots_adjust (st : Fin 3)
-    (a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (a : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.emptySlots.adjust st a = id := by
   funext x
   simp [BoundaryInteriorSlots.adjust, adjustmentMap, emptySlots]
@@ -79,7 +79,7 @@ theorem isEmpty_emptySlots_stageCloudEnlarged (st : Fin 3) :
 open Classical in
 def emptyStageReferences (st : Fin 3) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-    (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) :
+    (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ) :
     BoundaryStageReferences S.emptySlots st E eta row where
   planes :=
     { rpre := fun x => (S.isEmpty_emptySlots_stageCloudEnlarged st).elim x
@@ -87,7 +87,7 @@ def emptyStageReferences (st : Fin 3) (E : Type) [NormedAddCommGroup E] [NormedS
       ref := fun x => (S.isEmpty_emptySlots_stageCloud st).elim x
       model := fun a z => WithLp.toLp 2 (Sum.elim (fun _ => 0) fun i =>
         if i ∈ S.boundaryList st a then
-          planeBlockEmbed (boundaryModel (S.packet.height i a) (S.rho a) (row a i)
+          planeBlockEmbed (boundaryModel (S.boundaryCollar.height i a) (S.rho a) (row a i)
             (eta a a) z)
         else 0)
       prune := fun _ => ContinuousLinearMap.id ℝ _
@@ -109,7 +109,7 @@ def emptyAugmentedData (hsep : S.SeparatedCollarZero) :
 
 theorem product_or_augmentedData :
     S.LabelledWholeProduct ∨ Nonempty (BoundaryAugmentedData S S.emptySlots) := by
-  rcases S.geometric_cases_BIF with h | h
+  rcases S.labelledWholeProduct_or_separatedCollarZero with h | h
   · exact Or.inl h
   · exact Or.inr ⟨S.emptyAugmentedData h⟩
 
@@ -174,7 +174,7 @@ namespace BoundaryAugmentedData
 
 def emptyChain (D : BoundaryAugmentedData S S.emptySlots)
     (hc : ∀ st, S.stageCentres st = ∅) (Kj : ℕ) :
-    BoundaryGaf02Chain D Kj emptyChainXi emptyChainSg (fun _ => 0) emptyChainSg
+    BoundaryStageChain D Kj emptyChainXi emptyChainSg (fun _ => 0) emptyChainSg
       (fun _ => 0) 0 0 1 where
   numbers := emptyChain_numbers
   slot := fun _ => .inactive rfl rfl
@@ -182,9 +182,9 @@ def emptyChain (D : BoundaryAugmentedData S S.emptySlots)
     have hnot : ∀ st (j : W.pieceInterior ⊤), j ∉ S.stageCentres st := fun st j hj => by
       rw [hc st] at hj
       exact notMem_empty j hj
-    have hts : tsupport (fun _ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) =>
+    have hts : tsupport (fun _ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) =>
         (0 : ℝ)) = ∅ := tsupport_zero
-    have hseg : ∀ (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) (t : ℝ),
+    have hseg : ∀ (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) (t : ℝ),
         (1 - t) • x + t • x = x := fun x t => by
       rw [← add_smul, sub_add_cancel, one_smul]
     simp only [BoundarySupply.emptySlots_adjust, id, hseg]
@@ -204,10 +204,10 @@ def emptyChain (D : BoundaryAugmentedData S S.emptySlots)
 
 end BoundaryAugmentedData
 
-namespace BoundaryGaf02Chain
+namespace BoundaryStageChain
 
 variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
-  {bcut bder κ : ℝ} (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+  {bcut bder κ : ℝ} (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
   (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
   (hz0 : letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -218,7 +218,7 @@ variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : 
 
 theorem E_eq_of_emptySlots : C.E = S.boundaryOriginalMap := by
   rw [C.E_eq]
-  simp [BoundaryGaf02Chain.Ψ, BoundarySupply.emptySlots_adjust]
+  simp [BoundaryStageChain.Ψ, BoundarySupply.emptySlots_adjust]
 
 theorem continuous_heightRatio_of_emptySlots (hF : Continuous S.boundaryOriginalMap) :
     Continuous C.heightRatio := by
@@ -226,8 +226,8 @@ theorem continuous_heightRatio_of_emptySlots (hF : Continuous S.boundaryOriginal
   have h : C.heightRatio = fun p => S.heightCoord (S.boundaryOriginalMap p) /
       S.scaleMarker (S.boundaryOriginalMap p) := by
     funext p
-    simp only [BoundaryGaf02Chain.heightRatio, BoundaryGaf02Chain.height,
-      BoundaryGaf02Chain.scale, hE]
+    simp only [BoundaryStageChain.heightRatio, BoundaryStageChain.height,
+      BoundaryStageChain.scale, hE]
   rw [h]
   exact (S.continuous_heightCoord.comp hF).div (S.scaleMarker.continuous.comp hF)
     fun p => by
@@ -235,7 +235,7 @@ theorem continuous_heightRatio_of_emptySlots (hF : Continuous S.boundaryOriginal
       exact (S.rho_pos p).ne'
 
 def emptyBoundaryBases (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap) :
-    BoundaryGaf02Bases C where
+    BoundaryStageBases C where
   source := fun _ => ∅
   isOpen_source := fun _ _ => isOpen_empty
   base := fun _ => ∅
@@ -325,7 +325,7 @@ def emptyBoundaryDecomposition : BoundaryDecomposition C where
   slim := C.emptyBoundarySlimChoice hc hF hz0
   edge := C.emptyBoundaryEdgeRestriction hc hF hz0
 
-end BoundaryGaf02Chain
+end BoundaryStageChain
 
 theorem nonempty_boundaryGeometricOutput (hc : ∀ st, S.stageCentres st = ∅)
     (hz0 : letI := inducedMetricSpace S.completion.metric
@@ -341,7 +341,7 @@ theorem nonempty_boundaryGeometricOutput (hc : ∀ st, S.stageCentres st = ∅)
       (fun _ => 0) emptyChainSg (fun _ => 0) 0 0 1) := by
   have hF : Continuous S.boundaryOriginalMap :=
     (S.boundaryOriginalMap_smooth hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he).continuous
-  rcases S.geometric_cases_BIF with h | h
+  rcases S.labelledWholeProduct_or_separatedCollarZero with h | h
   · exact ⟨.product h⟩
   · exact ⟨.separated (S.emptyAugmentedData h)
       ((S.emptyAugmentedData h).emptyChain hc Kj)

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlatFIX
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlat
 import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutConfig
 import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
@@ -19,23 +19,23 @@ theorem flatDisk_relRegularNbhd :
 
 abbrev e3 : Euclidean3 := mk3 0 0 1
 
-theorem planarProjection_verticalUnit_eq_zero : proj12 e3 = 0 := by
+theorem planarProjection_verticalUnit_eq_zero : planarProjection e3 = 0 := by
   rw [planarProjection_mk3]
   exact Complex.ext rfl rfl
 
 theorem pz_e3 : pzCLM e3 = 1 := pz_mk3 0 0 1
 
-theorem decomp (q : Euclidean3) : flatCLM (proj12 q) + pzCLM q • e3 = q := by
+theorem decomp (q : Euclidean3) : flatCLM (planarProjection q) + pzCLM q • e3 = q := by
   rw [flat_eq_mk3, mk3_add_smul, pzCLM_apply]
   exact (mk3_coord q).symm
 
-theorem add_e3 (q : Euclidean3) (c : ℝ) : proj12 (q + c • e3) = proj12 q := by
+theorem add_e3 (q : Euclidean3) (c : ℝ) : planarProjection (q + c • e3) = planarProjection q := by
   rw [add, smul, planarProjection_verticalUnit_eq_zero, smul_zero, add_zero]
 
 theorem pz_add_e3 (q : Euclidean3) (c : ℝ) : pzCLM (q + c • e3) = pzCLM q + c := by
   rw [map_add, map_smul, pz_e3, smul_eq_mul, mul_one]
 
-def lensGauge (q : Euclidean3) : ℝ := ‖proj12 q‖ + |pzCLM q|
+def lensGauge (q : Euclidean3) : ℝ := ‖planarProjection q‖ + |pzCLM q|
 
 theorem continuous_lensGauge : Continuous lensGauge := continuous_realizationGauge
 
@@ -51,10 +51,10 @@ theorem frontier_W : frontier realizationImage = {q | lensGauge q = 1} :=
   Subset.antisymm (frontier_le_subset_eq continuous_lensGauge continuous_const) fun _ hq =>
     mem_frontier_sublevel continuous_lensGauge (fun _ q ht => lensGauge_smul ht q) hq
 
-def lensProj (q : Euclidean3) : Euclidean3 := flatCLM (proj12 q)
+def lensProj (q : Euclidean3) : Euclidean3 := flatCLM (planarProjection q)
 
 theorem continuous_lensProj : Continuous lensProj :=
-  flatCLM.continuous.comp continuous_proj12
+  flatCLM.continuous.comp continuous_planarProjection
 
 def lensHom (p : unitInterval × Euclidean3) : Euclidean3 :=
   p.2 + (-((p.1 : ℝ) * pzCLM p.2)) • e3
@@ -64,7 +64,7 @@ theorem continuous_lensHom : Continuous lensHom := by
   fun_prop
 
 theorem norm_planarProjection_lt_one_of_lensProj_mem_image_ball {q : Euclidean3} (hq : lensProj q ∈ flatCLM '' ball (0 : ℂ) 1) :
-    ‖proj12 q‖ < 1 := by
+    ‖planarProjection q‖ < 1 := by
   obtain ⟨w, hw, hwq⟩ := hq
   rw [← flatCLM_injective hwq]
   rwa [mem_ball, dist_zero_right] at hw
@@ -78,11 +78,11 @@ theorem abs_bsgn_mul (b : Bool) (x : ℝ) : |bsgn b * x| = |x| := by
   cases b <;> simp [bsgn]
 
 def lensSec (b : Bool) (y : Euclidean3) : Euclidean3 :=
-  flatCLM (proj12 y) + (bsgn b * (1 - ‖proj12 y‖)) • e3
+  flatCLM (planarProjection y) + (bsgn b * (1 - ‖planarProjection y‖)) • e3
 
 theorem continuous_lensSec (b : Bool) : Continuous (lensSec b) := by
   unfold lensSec
-  have := continuous_proj12
+  have := continuous_planarProjection
   fun_prop
 
 def lensSide (O : Set Euclidean3) (b : Bool) : Set Euclidean3 :=
@@ -93,7 +93,7 @@ theorem lensSec_mem {O : Set Euclidean3} (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 
     lensSec b y ∈ lensSide O b ∧ lensProj (lensSec b y) = y := by
   obtain ⟨w, hw, rfl⟩ := hOD hy
   have hw1 : ‖w‖ < 1 := by rwa [mem_ball, dist_zero_right] at hw
-  have hp : proj12 (lensSec b (flatCLM w)) = w := by
+  have hp : planarProjection (lensSec b (flatCLM w)) = w := by
     rw [lensSec, add_e3, flat, flat]
   have hz : pzCLM (lensSec b (flatCLM w)) = bsgn b * (1 - ‖w‖) := by
     rw [lensSec, pz_add_e3, pz_flat, flat, zero_add]
@@ -113,8 +113,8 @@ theorem eq_lensSec {O : Set Euclidean3} (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 1
   rw [frontier_W, mem_ofPred_eq, lensGauge] at hfr
   have habs : |pzCLM q| = bsgn b * pzCLM q := by
     rw [← abs_bsgn_mul b, abs_of_pos hpos]
-  have hz : pzCLM q = bsgn b * (1 - ‖proj12 q‖) := by
-    have h1 : bsgn b * pzCLM q = 1 - ‖proj12 q‖ := by linarith
+  have hz : pzCLM q = bsgn b * (1 - ‖planarProjection q‖) := by
+    have h1 : bsgn b * pzCLM q = 1 - ‖planarProjection q‖ := by linarith
     rw [← h1, ← mul_assoc, bsgn_mul_self, one_mul]
   rw [lensSec, lensProj, flat, ← hz, decomp]
 
@@ -167,16 +167,16 @@ theorem lens_isTwoSided {O : Set Euclidean3} (hO : IsPreconnected O)
 theorem closure_lensSide_inter {O O' : Set Euclidean3}
     (hO'D : O' ⊆ flatCLM '' ball (0 : ℂ) 1) (b : Bool) :
     closure (lensSide O b) ∩ lensProj ⁻¹' O' ⊆ lensSide O' b := by
-  have hC : lensSide O b ⊆ {q | bsgn b * pzCLM q = 1 - ‖proj12 q‖} := by
+  have hC : lensSide O b ⊆ {q | bsgn b * pzCLM q = 1 - ‖planarProjection q‖} := by
     rintro q ⟨hfr, -, hpos⟩
     rw [frontier_W, mem_ofPred_eq, lensGauge] at hfr
     rw [mem_ofPred_eq, ← abs_of_pos hpos, abs_bsgn_mul]
     linarith
-  have hCc : IsClosed {q : Euclidean3 | bsgn b * pzCLM q = 1 - ‖proj12 q‖} :=
+  have hCc : IsClosed {q : Euclidean3 | bsgn b * pzCLM q = 1 - ‖planarProjection q‖} :=
     isClosed_eq (continuous_const.mul pzCLM.continuous)
-      (continuous_const.sub continuous_proj12.norm)
+      (continuous_const.sub continuous_planarProjection.norm)
   rintro q ⟨hq, hqO'⟩
-  have hq' : bsgn b * pzCLM q = 1 - ‖proj12 q‖ := closure_minimal hC hCc hq
+  have hq' : bsgn b * pzCLM q = 1 - ‖planarProjection q‖ := closure_minimal hC hCc hq
   have hlt := norm_planarProjection_lt_one_of_lensProj_mem_image_ball (hO'D hqO')
   refine ⟨?_, hqO', by linarith⟩
   rw [frontier_W, mem_ofPred_eq, lensGauge, ← abs_bsgn_mul b, hq',
@@ -192,8 +192,8 @@ theorem closure_lensSide_inter_nonempty {O O' : Set Euclidean3}
   rintro _ ⟨y', hy', rfl⟩
   exact (lensSec_mem hOD b hy').1
 
-theorem lensHom_proj12 (p : unitInterval × Euclidean3) :
-    proj12 (lensHom p) = proj12 p.2 := add_e3 _ _
+theorem lensHom_planarProjection (p : unitInterval × Euclidean3) :
+    planarProjection (lensHom p) = planarProjection p.2 := add_e3 _ _
 
 theorem lensHom_pz (p : unitInterval × Euclidean3) :
     pzCLM (lensHom p) = (1 - (p.1 : ℝ)) * pzCLM p.2 := by
@@ -496,19 +496,19 @@ theorem flatDisk_localProduct :
   · intro q hq
     have hq' : lensGauge q ≤ 1 := hq
     rw [range_flatDisk]
-    refine ⟨proj12 q, ?_, rfl⟩
+    refine ⟨planarProjection q, ?_, rfl⟩
     rw [mem_closedBall, dist_zero_right]
     have := abs_nonneg (pzCLM q)
     rw [lensGauge] at hq'
     linarith
   · rintro _ ⟨z, rfl⟩
-    change flatCLM (proj12 (flatCLM z)) = flatCLM z
+    change flatCLM (planarProjection (flatCLM z)) = flatCLM z
     rw [flat]
   · intro x _
     simp [lensHom]
   · intro x _
     have hx := decomp x
-    change x + (-((1 : ℝ) * pzCLM x)) • e3 = flatCLM (proj12 x)
+    change x + (-((1 : ℝ) * pzCLM x)) • e3 = flatCLM (planarProjection x)
     rw [one_mul, neg_smul, ← sub_eq_add_neg, sub_eq_iff_eq_add]
     exact hx.symm
   · rintro t _ ⟨z, rfl⟩
@@ -517,13 +517,13 @@ theorem flatDisk_localProduct :
   · intro t q hq
     have hq' : lensGauge q ≤ 1 := hq
     change lensGauge (lensHom (t, q)) ≤ 1
-    rw [lensGauge, lensHom_proj12, lensHom_pz, abs_mul,
+    rw [lensGauge, lensHom_planarProjection, lensHom_pz, abs_mul,
       abs_of_nonneg (sub_nonneg.mpr t.2.2)]
     rw [lensGauge] at hq'
     have h1 : (1 - (t : ℝ)) * |pzCLM q| ≤ |pzCLM q| := by
       have := abs_nonneg (pzCLM q)
       nlinarith [t.2.1]
-    change ‖proj12 q‖ + (1 - (t : ℝ)) * |pzCLM q| ≤ 1
+    change ‖planarProjection q‖ + (1 - (t : ℝ)) * |pzCLM q| ≤ 1
     linarith
 
 theorem flatDisk_sectorControlled :

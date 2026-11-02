@@ -36,7 +36,7 @@ private theorem isBounded_component_of_not_mem_unbounded_component
     · exact (hyx ((connectedComponentIn_eq hxB).subset hyB)).elim
   exact (connectedComponentIn_eq hyA) ▸ hbounded
 
-theorem moise267 : Moise267 := by
+theorem moise267 : UnboundedComplementFrontierOfThreeSurfaces := by
   classical
   intro M hfin hM hconn hboundary hne hdisjoint x hx hunbounded
   let d : DecidableEq E3 := inferInstance

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem moise286 : Moise286 := by
+theorem moise286 : AnnularComponentBetweenPLSpheres := by
   classical
   intro S hS n G hn hG hGS hdisj hess x hx
   obtain ⟨J, Q, f, q, hJ, hQ, hf, hq, hinj, hfamily⟩ :=

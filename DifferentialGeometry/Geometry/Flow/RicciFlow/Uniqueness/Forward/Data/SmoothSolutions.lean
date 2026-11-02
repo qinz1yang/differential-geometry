@@ -231,7 +231,7 @@ theorem forwardUniquenessDrift_low (gN g : Real → SmoothRiemannianMetric I M)
         (fun i j k l =>
           riemann04RicciDriftInFrame (forwardUniquenessRicUp (I := I) g) (forwardUniquenessRm04 (I := I) g)
             t x i j k l) =
-      ricciDrift04 (I := I) (g t) x := by
+      ricciDrift (I := I) (g t) x := by
   let basis := coordBasisAt (I := I) x
   let gInv := fun i j =>
     coordInv (I := I) (solutionOfMetric (I := I) (D := refD) g) x t x i j
@@ -248,7 +248,7 @@ theorem forwardUniquenessDrift_low (gN g : Real → SmoothRiemannianMetric I M)
   apply lowOfComp_ext (I := I)
   intro i j k l
   change Tensor0SSpace.eval
-    (ricciDrift04 (I := I) (g t) x)
+    (ricciDrift (I := I) (g t) x)
         (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)) =
       riemann04RicciDriftInFrame (forwardUniquenessRicUp (I := I) g) (forwardUniquenessRm04 (I := I) g)
         t x i j k l
@@ -321,7 +321,7 @@ theorem forwardUniquenessDrift_lowOfComp_eq_ricciDrift04_sub (g₁ g₂ : Real �
               t x i j k l -
             riemann04RicciDriftInFrame (forwardUniquenessRicUp (I := I) g₂) (forwardUniquenessRm04 (I := I) g₂)
               t x i j k l) =
-      ricciDrift04 (I := I) (g₁ t) x - ricciDrift04 (I := I) (g₂ t) x := by
+      ricciDrift (I := I) (g₁ t) x - ricciDrift (I := I) (g₂ t) x := by
   rw [← forwardUniquenessDrift_low (I := I) g₁ g₁ t x, ← forwardUniquenessDrift_low (I := I) g₁ g₂ t x]
   apply lowOfComp_ext (I := I)
   intro i j k l

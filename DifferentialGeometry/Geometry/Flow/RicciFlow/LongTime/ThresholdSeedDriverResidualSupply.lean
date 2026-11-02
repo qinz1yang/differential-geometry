@@ -28,11 +28,11 @@ theorem t0K_eq_aSeed {c a : ℝ} (hc : 0 < c) (h1 : 1 ≤ a) : max 1 (c * a / c)
   rw [h]
   exact max_eq_right h1
 
-theorem hT0X_aSeed {c a Tn σ L R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
+theorem seedStartTime_le_slabTime_sub_oneHundredthSq {c a Tn σ L R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
     (hclock : ∀ n, a n = Tn n - 1 ^ 2) (h1 : ∀ n, 1 ≤ a n)
     (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) :
     ∀ n, max 1 (c n * a n / c n) ≤ σ n - (1 / 100 : ℝ) ^ 2 :=
-  hT0X_of_contract (T₀ := fun n => c n * a n) (T₀K := fun n => max 1 (c n * a n / c n))
+  threshold_le_slabTime_sub_oneHundredthSq (T₀ := fun n => c n * a n) (T₀K := fun n => max 1 (c n * a n / c n))
     hc hR (fun _ => le_rfl) hclock h1 hroom (fun _ => le_rfl)
 
 theorem t0K_tail_aSeed {c a σ R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (h1 : ∀ n, 1 ≤ a n)
@@ -179,7 +179,7 @@ theorem exists_cutoff_records_of_seed_threshold {P : OrientedThreeStage.{u}} {g 
       n i hi b
   refine ⟨p, fun n i hi => rec' n i (hrec n i hi), hpacc, hpD, hpord,
     fun n i hi b => hcan n i (hrec n i hi) b, ?_, ?_, ?_, ?_,
-    hT0X_aSeed hc hRpos haS h1 hroom, t0K_tail_aSeed hc h1 hwin⟩
+    seedStartTime_le_slabTime_sub_oneHundredthSq hc hRpos haS h1 hroom, t0K_tail_aSeed hc h1 hwin⟩
   · intro n i hi
     exact (F.tower.history (ind n)).hδF_rescale (hc n) (pF := q)
       (T₀ := c n * aS n) (δ := δ₀ n)
@@ -208,12 +208,12 @@ theorem exists_cutoff_records_of_seed_threshold {P : OrientedThreeStage.{u}} {g 
     rw [div_le_iff₀ ha₀] at h1'
     linarith
   · intro n x
-    exact (F.tower.history (ind n)).hHI_rescale (hc n) (fun x' => hHI (ind n) x') x
+    exact (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (fun x' => hHI (ind n) x') x
 
-theorem hT0X_ev_aSeed {c a Tn σ L R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
+theorem seedStartTime_le_slabTime_sub_oneHundredthSq_eventually {c a Tn σ L R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
     (hclock : ∀ n, a n = Tn n - 1 ^ 2) (h1 : ∀ n, 1 ≤ a n)
     (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) :
     ∀ᶠ n in atTop, max 1 (c n * a n / c n) ≤ σ n - (1 / 100 : ℝ) ^ 2 :=
-  Filter.Eventually.of_forall (hT0X_aSeed hc hR hclock h1 hroom)
+  Filter.Eventually.of_forall (seedStartTime_le_slabTime_sub_oneHundredthSq hc hR hclock h1 hroom)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

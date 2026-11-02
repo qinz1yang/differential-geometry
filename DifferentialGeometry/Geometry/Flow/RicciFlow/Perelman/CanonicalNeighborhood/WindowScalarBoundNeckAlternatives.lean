@@ -48,14 +48,14 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_scalar_bound_far_of_neck_alternatives :
-    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} I3} [ConnectedSpace P.M]
+    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} [ConnectedSpace P.M]
       [NoncompactSpace P.M], RiemannianMetricComplete P.metric →
       (∀ x : P.M, metricAlgebraicCurvatureTensorAt P.metric x ∈
         algebraicCurvatureOperatorNonnegativeCone) →
       ∀ {κ K : ℝ}, 0 < κ → MetricNoncollapsed P κ (Ioc 0 1) →
       (∀ x : P.M, Tensor0SBundle.normSq0S P.metric x 4 (metricRm04At P.metric x) ≤ K) →
       ∀ {ε C q A : ℝ}, ε ≤ εfar → 0 ≤ A → ∀ p : P.M,
-      ∃ Rf Cf : ℝ, ∀ g : SmoothRiemannianMetric I3 P.M, RiemannianMetricComplete g →
+      ∃ Rf Cf : ℝ, ∀ g : SmoothRiemannianMetric ThreeSpaceModel P.M, RiemannianMetricComplete g →
         (∀ x : P.M, metricAlgebraicCurvatureTensorAt g x ∈
           algebraicCurvatureOperatorNonnegativeCone) →
         (∀ x : P.M, q < metricScalarAt g x →
@@ -72,7 +72,7 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
   refine ⟨eta0, heta0, ?_⟩
   intro P _ _ hcomplete0 hcone0 κ K hκ hnc hK ε C q A heps hA p
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hsecOf : ∀ g : SmoothRiemannianMetric I3 P.M, (∀ x : P.M,
+  have hsecOf : ∀ g : SmoothRiemannianMetric ThreeSpaceModel P.M, (∀ x : P.M,
       metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone) →
       DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g := fun g hc =>
     (DifferentialGeometry.Geometry.hasNonnegativeSectionalCurvature_iff g).mpr fun x v w =>
@@ -182,9 +182,9 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
   exact hzcomp (hcomponent hz)
 
 theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
-    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} I3} [ConnectedSpace P.M]
-      {Tstar : ℝ} (hT : 0 < Tstar) (G : ℝ → SmoothRiemannianMetric I3 P.M),
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+    ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} [ConnectedSpace P.M]
+      {Tstar : ℝ} (hT : 0 < Tstar) (G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M),
+      IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
         (RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith, le_rfl⟩)) →
       G 0 = P.metric →
       (∀ τ ∈ Ioc (-Tstar) 0, RiemannianMetricComplete (G τ)) →
@@ -211,7 +211,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
   refine ⟨min eps₀ εF, lt_min heps₀ hεF, ?_⟩
   intro P _ Tstar hT G hS hG0 hcomplete hcone hnc ε C q Ctime heps hW hderiv hRP
   let D := RealTimeInterval.openClosed (-Tstar) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
-  let S : SolutionOn (I := I3) (M := P.M) D := { base.metric := G }
+  let S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D := { base.metric := G }
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have h0mem : (0 : ℝ) ∈ Ioc (-Tstar) 0 := ⟨neg_lt_zero.mpr hT, le_rfl⟩
   obtain ⟨Q₀, hQ₀⟩ : ∃ Q₀ : ℝ, ∀ x : P.M, metricScalarAt (G 0) x ≤ Q₀ := by

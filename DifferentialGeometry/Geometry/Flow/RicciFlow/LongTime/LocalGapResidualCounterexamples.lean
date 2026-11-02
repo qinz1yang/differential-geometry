@@ -28,7 +28,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
-open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal C1P6 C2P6 p6X1std p6X2std p6Ctime p6BadC htransMBad)
+open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
 
 namespace ObservedHistory
 
@@ -38,13 +38,13 @@ def cexDelta : ℝ≥0 → ℕ → ℝ := fun _ n => 1 / ((n : ℝ) + 1)
 
 def cexRn : ℝ≥0 → ℕ → ℝ := fun _ n => (n : ℝ) + 1
 
-def cexM0 : ℝ≥0 → ℕ → ℕ := fun _ n => n + 2
+def counterexampleModelOrder : ℝ≥0 → ℕ → ℕ := fun _ n => n + 2
 
 theorem cexTuple_premises :
     (∀ (C : ℝ≥0) (n : ℕ), 0 < cexCb C n ∧ cexCb C n ≤ 1 / ((n : ℝ) + 1) ^ (2 : ℕ)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), 0 < cexDelta C n ∧ cexDelta C n ≤ 1 / ((n : ℝ) + 1)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), (n : ℝ) + 1 ≤ cexRn C n) ∧
-    (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ cexM0 C n) := by
+    (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ counterexampleModelOrder C n) := by
   refine ⟨fun C n => ⟨by unfold cexCb; positivity, le_rfl⟩,
     fun C n => ⟨by unfold cexDelta; positivity, le_rfl⟩, fun C n => le_rfl, fun C n => le_rfl⟩
 
@@ -59,43 +59,43 @@ theorem hgwResE2_cex_false {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
     ¬ HgwResE2 F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
-      cexDelta cexDelta cexM0 a₀ :=
+      cexDelta cexDelta counterexampleModelOrder a₀ :=
   fun h => not_hδ₀Cb_cex h.2.1
 
-theorem hgwResJ8F_cex_false {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem not_local_gap_residual_without_terminal_scalar_control_counterexample {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
-    ¬ HgwResJ8F F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
-      cexDelta cexDelta cexM0 a₀ :=
+    ¬ localGapResidualAtEightRadiusWithoutTerminalScalarControl F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
+      cexDelta cexDelta counterexampleModelOrder a₀ :=
   fun h => not_hδ₀Cb_cex h.2.1
 
-theorem hgwResJ8E_cex_false {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem not_local_gap_residual_with_depth_extension_counterexample {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
-    ¬ HgwResJ8E F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
-      cexDelta cexDelta cexM0 a₀ :=
+    ¬ localGapResidualAtEightRadiusWithDepthExtension F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
+      cexDelta cexDelta counterexampleModelOrder a₀ :=
   fun h => not_hδ₀Cb_cex h.2.1
 
-theorem hgwResJ8D_cex_false {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem not_local_gap_residual_with_scalar_control_counterexample {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
-    ¬ HgwResJ8D F q records ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
-      cexDelta cexDelta cexM0 a₀ :=
+    ¬ localGapResidualAtEightRadiusWithScalarControl F q records ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
+      cexDelta cexDelta counterexampleModelOrder a₀ :=
   fun h => not_hδ₀Cb_cex h.2.1
 
 theorem hgwResE3_cex_false {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
     ¬ HgwResE3 F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
-      cexDelta cexDelta cexM0 a₀ :=
+      cexDelta cexDelta counterexampleModelOrder a₀ :=
   fun h => not_hδ₀Cb_cex h.2.1
 
-theorem hgwResJ8G_cex_false {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem not_local_gap_residual_with_depth_extension_and_crossing_counterexample {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
-    ¬ HgwResJ8G F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
-      cexDelta cexDelta cexM0 a₀ :=
+    ¬ canonicalDepthCrossingResidualWithEightfoldCurvatureLowerBound F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
+      cexDelta cexDelta counterexampleModelOrder a₀ :=
   fun h => not_hδ₀Cb_cex h.2.1
 
 theorem hgw5_hresJ_refuted (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -122,8 +122,8 @@ theorem hgw5_hresJ_refuted (P : OrientedThreeStage.{u}) (g : P.Metric)
           -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
         ∃ Θ : ℕ → ℝ,
         ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-        C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-        C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+        C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+        C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
         Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
         HgwResE2 F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀)
     {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants} (hfine : LongTime.FineOf.{u} Γf Γ)
@@ -142,12 +142,12 @@ theorem hgw5_hresJ_refuted (P : OrientedThreeStage.{u}) (g : P.Metric)
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) :
     False := by
   obtain ⟨hCb, hδ, hRn, hm⟩ := cexTuple_premises
-  obtain ⟨Θ, hΘ⟩ := _hresJ cexCb cexRn cexDelta cexDelta cexM0 hCb hδ hδ
+  obtain ⟨Θ, hΘ⟩ := _hresJ cexCb cexRn cexDelta cexDelta counterexampleModelOrder hCb hδ hδ
     hRn hm hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ha₀ hHI
   exact hgwResE2_cex_false F q _ _ _ _ _ Θ _ a₀
     (hΘ rfl rfl rfl rfl rfl (fun n => le_refl (Θ n)))
 
-theorem hgw5_hresJ8_refuted (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem not_uniform_local_gap_residual_supply (P : OrientedThreeStage.{u}) (g : P.Metric)
     (_hresJ8 :
         ∀ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
         (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ (2 : ℕ)) →
@@ -171,10 +171,10 @@ theorem hgw5_hresJ8_refuted (P : OrientedThreeStage.{u}) (g : P.Metric)
           -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) →
         ∃ Θ : ℕ → ℝ,
         ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-        C1 = LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ →
-        C2 = LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ →
+        C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
+        C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
         Ctime = LongTime.p6Ctime.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-        HgwResJ8F F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀)
+        localGapResidualAtEightRadiusWithoutTerminalScalarControl F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀)
     {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants} (hfine : LongTime.FineOf.{u} Γf Γ)
     (hs : Γ.epsilon ≤ εStrong.{u}) (hW : Γ.epsilon ≤ LongTime.epsW.{u})
     (Cdist : ℝ≥0) (εReserve : ℝ)
@@ -191,9 +191,9 @@ theorem hgw5_hresJ8_refuted (P : OrientedThreeStage.{u}) (g : P.Metric)
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) :
     False := by
   obtain ⟨hCb, hδ, hRn, hm⟩ := cexTuple_premises
-  obtain ⟨Θ, hΘ⟩ := _hresJ8 cexCb cexRn cexDelta cexDelta cexM0 hCb hδ hδ
+  obtain ⟨Θ, hΘ⟩ := _hresJ8 cexCb cexRn cexDelta cexDelta counterexampleModelOrder hCb hδ hδ
     hRn hm hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ha₀ hHI
-  exact hgwResJ8F_cex_false F q _ _ _ _ _ Θ _ a₀
+  exact not_local_gap_residual_without_terminal_scalar_control_counterexample F q _ _ _ _ _ Θ _ a₀
     (hΘ rfl rfl rfl rfl rfl (fun n => le_refl (Θ n)))
 
 theorem hgwResE4_tuple_indep {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -202,21 +202,21 @@ theorem hgwResE4_tuple_indep {P : OrientedThreeStage.{u}} {g : P.Metric}
     HgwResE4 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ ↔
       HgwResE4 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb' Rn' ζ' δ₀' m₀' a₀' := Iff.rfl
 
-theorem hgwResJ8H_tuple_indep {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_gap_residual_with_selected_cutoffs_parameter_independent {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} (Cb Rn ζ δ₀ Cb' Rn' ζ' δ₀' : ℝ≥0 → ℕ → ℝ) (m₀ m₀' : ℝ≥0 → ℕ → ℕ) (a₀ a₀' : ℝ) :
-    HgwResJ8H F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ ↔
-      HgwResJ8H F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb' Rn' ζ' δ₀' m₀' a₀' := Iff.rfl
+    localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ ↔
+      localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb' Rn' ζ' δ₀' m₀' a₀' := Iff.rfl
 
 theorem cexTuple_shrink :
     ∃ d : ℝ≥0 → ℕ → ℝ, (∀ (C : ℝ≥0) (n : ℕ), 0 < d C n ∧ d C n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ C n, d C n ≤ cexDelta C n) ∧ (∀ (C : ℝ≥0) (n : ℕ), 2 * d C n ^ 2 ≤ cexCb C n) :=
   kernelDelta_shrink_all cexTuple_premises.1 cexTuple_premises.2.1
 
-theorem hgapJQ_sameWitness_Qsρ {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_gap_estimate_at_four_radius_same_witness_scale {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
-    (h : hgapJQ_loc F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀) :
+    (h : localGapCutoff F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀) :
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
     let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
     ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -294,11 +294,11 @@ theorem hgapJQ_sameWitness_Qsρ {P : OrientedThreeStage.{u}} {g : P.Metric}
     le_trans (mul_le_mul_of_nonneg_left ((hQs n).trans (le_max_right _ _))
       (Nat.cast_add_one_pos n).le) (hJ6 n i hi b)⟩
 
-theorem hgapJ8Q_sameWitness_Qsρ {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_gap_estimate_at_eight_radius_same_witness_scale {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
-    (h : hgapJ8Q_loc F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀) :
+    (h : localGapCutoffWithSpatialCeilings F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀) :
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
     let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
     ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)

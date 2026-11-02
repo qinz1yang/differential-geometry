@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.OverlapBindings
-import DifferentialGeometry.Geometry.Fibration.RiemannianOverlapConsumers
+import DifferentialGeometry.Geometry.Fibration.RiemannianOverlapComparison
 
 set_option autoImplicit false
 

@@ -260,7 +260,7 @@ theorem childCore_simplyConnected_iff_childCarrier_of_isEmpty_childCapBoundary
   (E.childCoreHomeomorphOfIsEmptyChildCapBoundary c).toHomotopyEquiv.simplyConnectedSpace_iff
 
 theorem childCoreSimplyConnectedOfParent_of_childCollaredStarCover_of_childCarrier
-    (hcover : E.childCollaredStarCoverProducer)
+    (hcover : E.childCollaredStarCoverExists)
     (hchild : ∀ c : ConnectedComponents Q.Carrier,
       SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
         SimplyConnectedSpace (E.ChildCarrier c)) :
@@ -268,8 +268,8 @@ theorem childCoreSimplyConnectedOfParent_of_childCollaredStarCover_of_childCarri
   fun c hpar => E.childCore_simplyConnected_of_childCarrierSimplyConnected c
     (hcover c hpar).some (hchild c hpar)
 
-theorem componentwisePuncturedCoreOfParent_of_childCollaredStarCoverProducer
-    (hcover : E.childCollaredStarCoverProducer)
+theorem componentwisePuncturedCoreOfParent_of_childCollaredStarCoverExists_and_childCarrierSimplyConnected
+    (hcover : E.childCollaredStarCoverExists)
     (hchild : ∀ c : ConnectedComponents Q.Carrier,
       SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
         SimplyConnectedSpace (E.ChildCarrier c)) :
@@ -277,15 +277,15 @@ theorem componentwisePuncturedCoreOfParent_of_childCollaredStarCoverProducer
   (E.componentwisePuncturedCoreOfParent_iff_childCoreSimplyConnectedOfParent).mpr
     (E.childCoreSimplyConnectedOfParent_of_childCollaredStarCover_of_childCarrier hcover hchild)
 
-theorem childSimplicityFrontier_iff_childCollaredStarCoverProducer_and_childCarrier :
+theorem childSimplicityFrontier_iff_childCollaredStarCoverExists_and_childCarrierSimplyConnected :
     ChildSimplicityFrontier E ↔
-      E.childCollaredStarCoverProducer ∧
+      E.childCollaredStarCoverExists ∧
         ∀ c : ConnectedComponents Q.Carrier,
           SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
             SimplyConnectedSpace (E.ChildCarrier c) :=
   ⟨fun h => ⟨h.1, fun c _ => E.child_simplyConnected_of_childSimplicityFrontier h c⟩,
     fun h => ⟨h.1,
-      E.componentwisePuncturedCoreOfParent_of_childCollaredStarCoverProducer h.1 h.2⟩⟩
+      E.componentwisePuncturedCoreOfParent_of_childCollaredStarCoverExists_and_childCarrierSimplyConnected h.1 h.2⟩⟩
 
 end SmoothCutCapTransition
 

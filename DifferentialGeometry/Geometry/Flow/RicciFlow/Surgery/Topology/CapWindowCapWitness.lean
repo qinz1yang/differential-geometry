@@ -45,7 +45,7 @@ theorem exists_capWindowPoint_nonNeck_spatialCanonicalWitness (P₀ : OrientedTh
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore Ctime qcan t →
     ∀ y : (H.stage k).Carrier, H.CapWindowPoint records k y t Dw θcap →
       qcan < Gk.flow.scalar t y →
-      (∀ v : TangentSpace I3 y,
+      (∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.base.metric t).inner y v v)) →
@@ -128,8 +128,8 @@ theorem exists_capWindowPoint_nonNeck_spatialCanonicalWitness (P₀ : OrientedTh
     hΞs.isEmbedding.injective
   rw [← hyz] at hgrad hRy ⊢
   set C2 := max Cw (Cgrad : ℝ) with hC2def
-  have hgradY : ∀ w : TangentSpace I3 (Ξ z).val.val,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
+  have hgradY : ∀ w : TangentSpace ThreeSpaceModel (Ξ z).val.val,
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
         (Ξ z).val.val w)| ≤
         C2 * metricScalarAt (Gk.flow.base.metric t) (Ξ z).val.val *
           Real.sqrt (metricScalarAt (Gk.flow.base.metric t) (Ξ z).val.val) *
@@ -143,7 +143,7 @@ theorem exists_capWindowPoint_nonNeck_spatialCanonicalWitness (P₀ : OrientedTh
         (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   have hgS := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
     (Gk.flow.base.metric t) (fun w => (Ξ w).val.val) hΦ hq z hgradY
-  have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace I3 v),
+  have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace ThreeSpaceModel v),
       (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow D)).inner v w w ≤
         (S.base.metric T).inner v w w := fun v w =>
     (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ v
@@ -162,12 +162,12 @@ theorem exists_capWindowPoint_nonNeck_spatialCanonicalWitness (P₀ : OrientedTh
       W.capTubeHasNeckChart ε ∧ IsPreconnected (frontier W.domain.carrier) ∧
         2 * W.radius < L := by
     rw [← hST]
-    have hgS' : ∀ v : TangentSpace I3 z,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
+    have hgS' : ∀ v : TangentSpace ThreeSpaceModel z,
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
           C2 * S.scalar T z * Real.sqrt (S.scalar T z) *
             Real.sqrt ((S.base.metric T).inner z v v) := by
-      change ∀ v : TangentSpace I3 z,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
+      change ∀ v : TangentSpace ThreeSpaceModel z,
+        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
           C2 * metricScalarAt (S.base.metric T) z *
             Real.sqrt (metricScalarAt (S.base.metric T) z) *
             Real.sqrt ((S.base.metric T).inner z v v)

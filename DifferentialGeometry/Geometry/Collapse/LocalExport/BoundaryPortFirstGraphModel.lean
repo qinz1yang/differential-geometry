@@ -41,7 +41,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def edgeModelInput (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
+def edgeModelInput (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
@@ -51,7 +51,7 @@ def edgeModelInput (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ
     WithLp.toLp 2 (fun o => Option.elim o cτ fun j => c1 (.inr (.inr (.inl j.1))))
 
 open Classical in
-def modelComponent (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def modelComponent (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
@@ -86,7 +86,7 @@ def modelComponent (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ
       fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (edgeModelInput L Z Se A1 c1 Bτ cτ a) none)
 
-def blockModelGraph (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def blockModelGraph (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
@@ -144,7 +144,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem edgeModelInput_eq_rows_add_offset (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc
+theorem edgeModelInput_eq_rows_add_offset (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
@@ -156,7 +156,7 @@ theorem edgeModelInput_eq_rows_add_offset (L : LocalPacketsOnB X g hmetric ρ h�
 
 open Classical in
 theorem contDiff_modelComponent
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
@@ -200,7 +200,7 @@ theorem contDiff_modelComponent
     · exact hnet none
 
 theorem contDiff_blockModelGraph
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
@@ -212,7 +212,7 @@ theorem contDiff_blockModelGraph
     (contDiff_modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
 
 theorem blockModelGraph_own_apply
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
@@ -226,7 +226,7 @@ theorem blockModelGraph_own_apply
   simp only [hj, ite_true]
 
 open Classical in
-def modelActiveTags (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def modelActiveTags (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset) :
@@ -236,7 +236,7 @@ def modelActiveTags (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc �
 
 open Classical in
 theorem modelComponent_eq_zero_of_not_mem_modelActiveTags
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
@@ -263,19 +263,19 @@ theorem modelComponent_eq_zero_of_not_mem_modelActiveTags
       edgeMarkerBlockTag]))).elim
 
 theorem networkComponent_derivative_bounds
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (Se : Finset L.edgeB.finite_centres.toFinset) (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ)
     (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (hΔ : 1 ≤ Δ)
     (hE : ∀ j ∈ Se, ‖A1 (.inr (.inr (.inl j)))‖ ≤ 2 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ fc07ActiveBound) (o : Option Se) (b : ℝ²) :
+    (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ activeSupportBound) (o : Option Se) (b : ℝ²) :
     ‖fderiv ℝ (fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (edgeModelInput L Z Se A1 c1 Bτ cτ a) o)) b‖ ≤ tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i)
         (edgeModelInput L Z Se A1 c1 Bτ cτ a) o))) b‖ ≤ tcpBlockBound := by
   have hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2 := fun k => (hE k.1 k.2).2
-  have hcard : (Fintype.card Se : ℝ) ≤ fc07ActiveBound := by
+  have hcard : (Fintype.card Se : ℝ) ≤ activeSupportBound := by
     rw [Fintype.card_coe]
     exact hcountE
   have hA : ∀ o' : Option Se,
@@ -290,7 +290,7 @@ theorem networkComponent_derivative_bounds
 
 open Classical in
 theorem modelComponent_derivative_bounds
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
@@ -305,7 +305,7 @@ theorem modelComponent_derivative_bounds
       ‖A1 (.inr (.inr (.inr (.inl k))))‖ ≤ 1 ∧
         1 ≤ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
     (hE : ∀ j ∈ Se, ‖A1 (.inr (.inr (.inl j)))‖ ≤ 2 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ fc07ActiveBound) (t : BlockTag L Z) (b : ℝ²) :
+    (hB : ‖Bτ‖ ≤ 2) (hcountE : (Se.card : ℝ) ≤ activeSupportBound) (t : BlockTag L Z) (b : ℝ²) :
     ‖fderiv ℝ (modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t) b‖ ≤ tcpBlockBound ∧
       ‖fderiv ℝ (fderiv ℝ (modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t)) b‖ ≤
         tcpBlockBound := by
@@ -339,12 +339,12 @@ theorem modelComponent_derivative_bounds
 
 open Classical in
 theorem modelActiveTags_card_le
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
-    (hcount : (S.card : ℝ) + Se.card ≤ fc07ActiveBound + 1) :
-    ((modelActiveTags L Z S Se).card : ℝ) ≤ fc07ActiveBound + 3 := by
+    (hcount : (S.card : ℝ) + Se.card ≤ activeSupportBound + 1) :
+    ((modelActiveTags L Z S Se).card : ℝ) ≤ activeSupportBound + 3 := by
   have h1 : (modelActiveTags L Z S Se).card ≤
       (S ∪ Se.image (fun j => (.inr (.inr (.inl j)) : BlockTag L Z))).card +
         ({scaleBlockTag L Z, edgeMarkerBlockTag L Z} : Finset (BlockTag L Z)).card :=
@@ -362,7 +362,7 @@ theorem modelActiveTags_card_le
 
 open Classical in
 theorem blockModelGraph_derivative_bounds
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
@@ -378,13 +378,13 @@ theorem blockModelGraph_derivative_bounds
       ‖A1 (.inr (.inr (.inr (.inl k))))‖ ≤ 1 ∧
         1 ≤ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
     (hE : ∀ j ∈ Se, ‖A1 (.inr (.inr (.inl j)))‖ ≤ 2 ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hB : ‖Bτ‖ ≤ 2) (hcount : (S.card : ℝ) + Se.card ≤ fc07ActiveBound + 1)
-    (hcountE : (Se.card : ℝ) ≤ fc07ActiveBound) (a : ℝ²) :
+    (hB : ‖Bτ‖ ≤ 2) (hcount : (S.card : ℝ) + Se.card ≤ activeSupportBound + 1)
+    (hcountE : (Se.card : ℝ) ≤ activeSupportBound) (a : ℝ²) :
     ‖fderiv ℝ (blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) a‖ ≤ tcpGraphConst ∧
       ‖fderiv ℝ (fderiv ℝ (blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ)) a‖ ≤
           tcpGraphConst := by
   have hB0 : 0 ≤ tcpBlockBound := le_trans zero_le_one one_le_tcpBlockBound
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   have hblock := modelComponent_derivative_bounds L Z i S Se Ac cc A1 c1 Bτ cτ hΔ hC hS hZ hE hB
     hcountE
   have hmain := orthogonalBlocks_support_bounds
@@ -394,7 +394,7 @@ theorem blockModelGraph_derivative_bounds
         cτ hown)
     (fun t _ b => (hblock t b).1) (fun t _ b => (hblock t b).2) a
   have hcard := modelActiveTags_card_le L Z S Se hcount
-  have hsq : Real.sqrt ((modelActiveTags L Z S Se).card : ℝ) ≤ fc07ActiveBound + 3 := by
+  have hsq : Real.sqrt ((modelActiveTags L Z S Se).card : ℝ) ≤ activeSupportBound + 3 := by
     rw [Real.sqrt_le_left (by linarith only [hN])]
     nlinarith only [hcard, hN]
   have hfin : Real.sqrt ((modelActiveTags L Z S Se).card : ℝ) * tcpBlockBound ≤

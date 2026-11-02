@@ -27,7 +27,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
     {kappa : ℝ} (hkappa : 0 < kappa)
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -36,7 +36,7 @@ theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
             ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ δ : ℕ → ℝ,
               (∀ n, 0 < δ n ∧ δ n ≤ ε n ∧ δ n ≤ (1 / 2 : ℝ) ^ (n + 1)) ∧
               Summable δ ∧
-              ∃ Ψ : ∀ n, PartialDiffeomorph I3 I3
+              ∃ Ψ : ∀ n, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel
                   (Y.obj (σ n)).M (Y.obj (σ (n + 1))).M ∞,
                 (∀ n, Ψ n (Y.obj (σ n)).basepoint = (Y.obj (σ (n + 1))).basepoint) ∧
                 (∀ n, Nonempty (PartialDiffeomorphMetricApproximation
@@ -44,13 +44,13 @@ theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
                     (finiteComparisonRadius F.radius n)) (δ n) n (Ψ n)
                   (Y.obj (σ n)).metric (Y.obj (σ (n + 1))).metric)) ∧
                 let M := fun n => (Y.obj (σ n)).M
-                let g : ∀ n, SmoothRiemannianMetric I3 (M n) :=
+                let g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (M n) :=
                   fun n => (Y.obj (σ n)).metric
                 let K : ∀ n, Set (M n) := fun n =>
                   riemannianClosedBallOf (g n) (Y.obj (σ n)).basepoint
                     (finiteStageRadius F.radius n)
                 ∃ N : ℕ,
-                  let Ψ' : ∀ j, PartialDiffeomorph I3 I3
+                  let Ψ' : ∀ j, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel
                       (M (N + j)) (M (N + (j + 1))) ∞ := fun j => Ψ (N + j)
                   let U : ∀ j, Opens (M (N + j)) := fun j =>
                     ⟨riemannianBallOf (g (N + j)) (Y.obj (σ (N + j))).basepoint
@@ -77,16 +77,16 @@ theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
                           let := hne
                           ∃ φ : ℕ → ℕ, StrictMono φ ∧
                             StrictMono (fun k => σ (N + φ k)) ∧
-                            ∃ gInf : ∀ j, SmoothRiemannianMetric I3 (U j),
+                            ∃ gInf : ∀ j, SmoothRiemannianMetric ThreeSpaceModel (U j),
                               (∀ j,
                                 letI : SigmaCompactSpace (U j) :=
                                   isSigmaCompact_iff_sigmaCompactSpace.mp
-                                    (Geometry.isSigmaCompact_of_isOpen I3 (U j).isOpen)
+                                    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U j).isOpen)
                                 MetricCInfConvergenceOnCompacts
                                   (fun k => PartialDiffeomorph.pullbackMetricOn
                                     (chainComp (Mf := fun j => M (N + j)) Ψ' j (φ k - j))
                                     (U j) (hU j (φ k - j)) (g (N + (j + (φ k - j)))))
-                                  (gInf j) ((g (N + j)).restrictOpen (I := I3) (U j))) ∧
+                                  (gInf j) ((g (N + j)).restrictOpen (I := ThreeSpaceModel) (U j))) ∧
                               ∃ hU0 : ∀ j k, (U j : Set (M (N + j))) ⊆
                                   (chainComp Ψ (N + j) k).source,
                                 ∃ hmap0 : ∀ j,
@@ -136,10 +136,10 @@ theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
     exists_subsequence_chain_metric_bounds_below_radius Y hcomplete X.connected
       F.radius_pos ε hε hjets hinj
   let M := fun n => (Y.obj (σ n)).M
-  let g : ∀ n, SmoothRiemannianMetric I3 (M n) := fun n => (Y.obj (σ n)).metric
+  let g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (M n) := fun n => (Y.obj (σ n)).metric
   let K : ∀ n, Set (M n) := fun n =>
     riemannianClosedBallOf (g n) (Y.obj (σ n)).basepoint (finiteStageRadius F.radius n)
-  let Ψ' : ∀ j, PartialDiffeomorph I3 I3
+  let Ψ' : ∀ j, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel
       (M (N + j)) (M (N + (j + 1))) ∞ := fun j => Ψ (N + j)
   let U : ∀ j, Opens (M (N + j)) := fun j =>
     ⟨riemannianBallOf (g (N + j)) (Y.obj (σ (N + j))).basepoint
@@ -178,7 +178,7 @@ theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
       (chainComp Ψ (N + j) k).source := by
     intro j k
     have hcast : ∀ {a b : ℕ} (h : a = b)
-        (G : PartialDiffeomorph I3 I3 (M (N + j)) (M a) ∞),
+        (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel (M (N + j)) (M a) ∞),
         (h ▸ G).source = G.source := by
       intro a b h G
       cases h
@@ -209,7 +209,7 @@ theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
       (fun j => chainComp Ψ (N + j) 1)
       (fun j => hsource0 j 1) hmap0).toSeqSystem.map (Nat.le_succ j)
   change (gInf (j + 1)).inner (φ x)
-      (mfderiv I3 I3 φ x v) (mfderiv I3 I3 φ x w) = (gInf j).inner x v w
+      (mfderiv ThreeSpaceModel ThreeSpaceModel φ x v) (mfderiv ThreeSpaceModel ThreeSpaceModel φ x w) = (gInf j).inner x v w
   have hφ : φ = PartialDiffeomorph.opensMap
       (chainComp (Mf := fun j => M (N + j)) Ψ' j 1) (hmap j) := by
     dsimp only [φ]

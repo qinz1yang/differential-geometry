@@ -94,8 +94,8 @@ theorem hspineTwoLevelTime_of_sepRho (P : OrientedThreeStage.{u}) (g : P.Metric)
           ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
               ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
-        CanonicalLateTimeCore F Γ.epsilon (C1P6.{u} p6X1std.{u} Γ)
-          (C2P6.{u} p6X2std.{u} Γ) (p6Ctime.{u} Γ) →
+        CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+          (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) (p6Ctime.{u} Γ) →
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A) := by
   obtain ⟨Rn, mn, hN⟩ := hNRprime_of_sepRho_supply.{u} P g
   refine ⟨Rn, mn, fun hSEP => ?_⟩
@@ -106,8 +106,8 @@ theorem hspineTwoLevelTime_of_sepRho (P : OrientedThreeStage.{u}) (g : P.Metric)
       (native_hnreg_of_hnzero_SupFn P g Rn mn
         (native_hnzero_of_flowRay_SupFn P g Rn mn
           (hflowNRay_of_NJseg_SupFn P g Rn mn
-            (native_NJslot_of_SL1_radial_SupFn P g Rn mn
-              (native_trace_window_of_CC_radial_SupFn P g Rn mn
+            (exists_uniform_local_curvature_derivative_bound_of_radial_sup P g Rn mn
+              (exists_trace_window_of_cap_count_control_and_radial_trace_sup_norm P g Rn mn
                 (largeCap_crossing_count_of_nonResurgery_SupFn P g Rn mn (hN hSEP))))))))
 
 end DifferentialGeometry.RicciFlow.LongTime

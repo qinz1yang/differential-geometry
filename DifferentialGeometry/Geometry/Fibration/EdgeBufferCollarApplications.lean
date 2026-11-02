@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
 
@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem preSplit_parameter_bounds (P : C14PreSplit) :
+theorem preSplit_parameter_bounds (P : LocalChartFamilySplitParameters) :
     1 ≤ P.Δ ∧ P.μ ≤ 1 / 10 ^ 8 ∧ P.τ ≤ 1 / 10 ^ 8 ∧ 100 * P.Δ * P.Λ ≤ 1 / 10 ^ 8 ∧
       P.σc ≤ 1 / 1000 ∧ P.b * (1000 * P.Δ) ≤ 1 ∧ 0 < P.γc ∧ P.γc ≤ 1 / 100 ∧
       P.βc ≤ 1 / 100000 := by
@@ -34,7 +34,7 @@ theorem preSplit_parameter_bounds (P : C14PreSplit) :
   have hbs := P.b_lt_s
   have hb0 := P.b_pos
   have hbb' : P.b ≤ P.b' := by linarith
-  have hσ := P.σc_le10
+  have hσ := P.sigma_c_le_one_over_ten_pow_ten
   have hγ := P.γc_lt
   have hβ := P.βc_lt
   refine ⟨by linarith, P.μ_le8, by linarith [P.τ_lt8], P.Λ_c6, by linarith, ?_, P.γc_pos,
@@ -102,7 +102,7 @@ theorem efree
       change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ
       linarith⟩
 
-theorem efree_staged (P : C14Pre)
+theorem efree_staged (P : LocalChartFamilyParameters)
     (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ P.Λ β P.Δ σs K P.σc P.μ P.b s b' s' ε P.γc P.βc
       Lmax P.τ γ δ εr e T V vs ζ Λz)
     {j : X} (hj : j ∈ L.edge.centres) :
@@ -129,7 +129,7 @@ theorem efree_staged (P : C14Pre)
         (1 - (P.γc + P.βc)) / (ρ p / ρ j) <
           inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ ∧
         9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ := by
-  obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, hγc, hγc1, hβc1⟩ := preSplit_parameter_bounds P.toC14PreSplit
+  obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, hγc, hγc1, hβc1⟩ := preSplit_parameter_bounds P.toLocalChartFamilySplitParameters
   exact efree L hΔ hμ hτ hlam hσc hb hγc hγc1 hβc1 hj
 
 end DifferentialGeometry.Geometry.Collapse

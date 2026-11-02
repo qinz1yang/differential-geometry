@@ -962,7 +962,7 @@ private theorem insert_h2
         (reindexCoefficientInputSlots (I := I) (M := M) g 3 4
           (slotExtend (I := I) (M := M) g 2 3
             (slotExtend (I := I) (M := M) g 1 2 S))
-          coreInPerm201) ≤
+          connectionDifferenceContractionInputCycleZeroTwoOne) ≤
       9 * covariantJetNormSq (I := I) (M := M) g 2 S := by
   classical
   have hper : ∀ i : ℕ,
@@ -970,7 +970,7 @@ private theorem insert_h2
           (reindexCoefficientInputSlots (I := I) (M := M) g 3 4
             (slotExtend (I := I) (M := M) g 2 3
               (slotExtend (I := I) (M := M) g 1 2 S))
-            coreInPerm201)‖ ≤
+            connectionDifferenceContractionInputCycleZeroTwoOne)‖ ≤
         3 * ‖iteratedCovGrad (I := I) g 1 2 i S‖ := by
     intro i
     rw [iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M),
@@ -1002,7 +1002,7 @@ private theorem insert_h2
           (reindexCoefficientInputSlots (I := I) (M := M) g 3 4
             (slotExtend (I := I) (M := M) g 2 3
               (slotExtend (I := I) (M := M) g 1 2 S))
-            coreInPerm201)‖ ^ 2 ≤
+            connectionDifferenceContractionInputCycleZeroTwoOne)‖ ^ 2 ≤
         9 * ‖iteratedCovGrad (I := I) g 1 2 i S‖ ^ 2 := by
     intro i
     have h := pow_le_pow_left₀ (norm_nonneg _) (hper i) 2
@@ -1014,7 +1014,7 @@ private theorem insert_h2
           (reindexCoefficientInputSlots (I := I) (M := M) g 3 4
             (slotExtend (I := I) (M := M) g 2 3
               (slotExtend (I := I) (M := M) g 1 2 S))
-            coreInPerm201)‖ ^ 2) ≤
+            connectionDifferenceContractionInputCycleZeroTwoOne)‖ ^ 2) ≤
       ∑ i ∈ Finset.range (2 + 1),
         9 * ‖iteratedCovGrad (I := I) g 1 2 i S‖ ^ 2 :=
       Finset.sum_le_sum fun i _ => hsq i
@@ -1032,14 +1032,14 @@ private theorem connIns_sub_eq
           (slotExtend (I := I) (M := M) g 1 2
             (connectionDifferenceSection (I := I) gT g -
               connectionDifferenceSection (I := I) gU g)))
-        coreInPerm201 := by
+        connectionDifferenceContractionInputCycleZeroTwoOne := by
   rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
       (I := I) (M := M) g gT,
     connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
       (I := I) (M := M) g gU,
     ← reindex_sub_c1 (I := I) (M := M) g,
     ← slotExtend_sub, ← slotExtend_sub]
-  rw [show connectionDifferenceContrInsertionReindexPerm = coreInPerm201 from rfl]
+  rw [show connectionDifferenceContrInsertionReindexPerm = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
 
 private def kO0312 : Equiv.Perm (Fin 4) :=
   ⟨![0, 3, 1, 2], ![0, 2, 3, 1], by decide, by decide⟩
@@ -2542,7 +2542,7 @@ theorem connIns_sub_tame
             (slotExtend (I := I) (M := M) g 1 2
               (connectionDifferenceSection (I := I) gT g -
                 connectionDifferenceSection (I := I) gU g)))
-          coreInPerm201) := by
+          connectionDifferenceContractionInputCycleZeroTwoOne) := by
             rw [connIns_sub_eq (I := I) (M := M) g gT gU]
     _ ≤ 9 * covariantJetNormSq (I := I) (M := M) g 2
         (connectionDifferenceSection (I := I) gT g -
@@ -2897,17 +2897,17 @@ private noncomputable def fourOf
         fourTraceArgPerm0321 -
       P -
       reindexCoefficientInputSlots (I := I) (M := M) g 4 2 P
-        fourTraceArgPerm2301)
+        fourTraceArgumentDoubleTransposition)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem four_eq
     (g gm : SmoothRiemannianMetric I M) :
-    ricciCometricFourTraceCastG0 (I := I) g gm =
+    ricciCometricFourTraceCoefficient (I := I) g gm =
       fourOf (I := I) (M := M) g
         (pureTrace (I := I) (M := M) g gm 2) := by
   rw [← pure_eq (I := I) (M := M) g gm]
-  exact ricciCometricFourTraceCastG0_eq_reindex_combination
+  exact ricciCometricFourTraceCoefficient_eq_reindex_combination
     (I := I) g gm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
@@ -2935,7 +2935,7 @@ private theorem four_h2
       fourTraceArgPerm0321
   let R₃ : SmoothCcTensor g 4 2 :=
     reindexCoefficientInputSlots (I := I) (M := M) g 4 2 P
-      fourTraceArgPerm2301
+      fourTraceArgumentDoubleTransposition
   have hR₁ :
       covariantJetNormSq (I := I) (M := M) g 2 R₁ =
         covariantJetNormSq (I := I) (M := M) g 2 P :=
@@ -2947,7 +2947,7 @@ private theorem four_h2
   have hR₃ :
       covariantJetNormSq (I := I) (M := M) g 2 R₃ =
         covariantJetNormSq (I := I) (M := M) g 2 P :=
-    covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgPerm2301
+    covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgumentDoubleTransposition
   have h12 :
       covariantJetNormSq (I := I) (M := M) g 2 (R₁ + R₂) ≤
         4 * covariantJetNormSq (I := I) (M := M) g 2 P := by
@@ -2983,12 +2983,12 @@ private theorem linearizedRicciConnectionDifferenceOrderOneCoefficient_sub
     linearizedRicciConnectionDifferenceOrder1CoeffField (I := I) (M := M) g gT -
         linearizedRicciConnectionDifferenceOrder1CoeffField (I := I) (M := M) g gU =
       ccOperatorFieldComp (I := I) (M := M) g 3 4 2
-          (ricciCometricFourTraceCastG0 (I := I) g gU)
+          (ricciCometricFourTraceCoefficient (I := I) g gU)
           (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g gT -
             linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g gU) +
         ccOperatorFieldComp (I := I) (M := M) g 3 4 2
-          (ricciCometricFourTraceCastG0 (I := I) g gT -
-            ricciCometricFourTraceCastG0 (I := I) g gU)
+          (ricciCometricFourTraceCoefficient (I := I) g gT -
+            ricciCometricFourTraceCoefficient (I := I) g gU)
           (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g gT) := by
   rw [linearizedRicciConnectionDifferenceOrder1CoeffField_eq_ccOperatorFieldComp
       (I := I) (M := M) g gT,
@@ -3005,7 +3005,7 @@ private theorem connIns_zero
   rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
     (I := I) (M := M) g g,
     connectionDifferenceSection_self (I := I) (M := M) g]
-  rw [show connectionDifferenceContrInsertionReindexPerm = coreInPerm201 from rfl]
+  rw [show connectionDifferenceContrInsertionReindexPerm = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
   simpa only [sub_self] using h.symm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -3116,9 +3116,9 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_se
   let N : ℝ :=
     ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
   let TrT : SmoothCcTensor g 4 2 :=
-    ricciCometricFourTraceCastG0 (I := I) g gT
+    ricciCometricFourTraceCoefficient (I := I) g gT
   let TrU : SmoothCcTensor g 4 2 :=
-    ricciCometricFourTraceCastG0 (I := I) g gU
+    ricciCometricFourTraceCoefficient (I := I) g gU
   let KT : SmoothCcTensor g 3 4 :=
     linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g gT
   let KU : SmoothCcTensor g 3 4 :=

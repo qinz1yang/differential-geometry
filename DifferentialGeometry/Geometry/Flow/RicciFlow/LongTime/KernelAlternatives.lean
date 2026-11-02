@@ -25,7 +25,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_CXOU2_pos p6CoarseC)
+open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos p6CoarseC)
 
 def NotKBodyNo (ε C : ℝ) : Prop :=
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
@@ -445,25 +445,25 @@ def KernelExpNo : Prop :=
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     BodyNo.{u} ε (LongTime.p6CoarseC.{u} ε)
 
-theorem notKKernelNoJ10_of_exp (h : NotKKernelExpNo.{u}) :
+theorem not_kappa_kernel_uniform_of_coarse_kernel (h : NotKKernelExpNo.{u}) :
     NotKKernelNo.{u} :=
-  ⟨LongTime.epsW.{u}, epsW_CXOU2_pos.{u}, fun ε hε hs hW hX hN hc =>
+  ⟨LongTime.epsW.{u}, LongTime.epsW_pos.{u}, fun ε hε hs hW hX hN hc =>
     ⟨LongTime.p6CoarseC.{u} ε, DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC.{u} ε,
       h ε hε hs hW hX hN hc⟩⟩
 
-theorem finalKernelNoJ10_of_exp (h : KernelExpNo.{u}) :
+theorem kernel_uniform_of_coarse_kernel (h : KernelExpNo.{u}) :
     KernelNo.{u} :=
-  ⟨LongTime.epsW.{u}, epsW_CXOU2_pos.{u}, fun ε hε hs hW hX hN hc =>
+  ⟨LongTime.epsW.{u}, LongTime.epsW_pos.{u}, fun ε hε hs hW hX hN hc =>
     ⟨LongTime.p6CoarseC.{u} ε, DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC.{u} ε,
       h ε hε hs hW hX hN hc⟩⟩
 
-theorem notKBodyNoJ10_mono {ε C C' : ℝ} (hCC : C' ≤ C)
+theorem not_kappa_body_untruncated_mono {ε C C' : ℝ} (hCC : C' ≤ C)
     (h : NotKBodyNo.{u} ε C') : NotKBodyNo.{u} ε C := by
   unfold NotKBodyNo at h ⊢
   intro C1' C2' Ctime' h1 h2 h3
   exact h (hCC.trans h1) (hCC.trans h2) ((Real.toNNReal_le_toNNReal hCC).trans h3)
 
-theorem finalBodyNoJ10_mono {ε C C' : ℝ} (hCC : C' ≤ C)
+theorem body_untruncated_mono {ε C C' : ℝ} (hCC : C' ≤ C)
     (h : BodyNo.{u} ε C') : BodyNo.{u} ε C := by
   unfold BodyNo at h ⊢
   intro C1' C2' Ctime' h1 h2 h3
@@ -476,7 +476,7 @@ theorem notKKernelExp_of_le
     NotKKernelExpNo.{u} := by
   intro ε hε hs hW hX hN hc
   obtain ⟨C, hC, hB⟩ := h ε hε hs hW hX hN hc
-  exact notKBodyNoJ10_mono hC hB
+  exact not_kappa_body_untruncated_mono hC hB
 
 theorem finalKernelExp_of_le
     (h : ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
@@ -485,7 +485,7 @@ theorem finalKernelExp_of_le
     KernelExpNo.{u} := by
   intro ε hε hs hW hX hN hc
   obtain ⟨C, hC, hB⟩ := h ε hε hs hW hX hN hc
-  exact finalBodyNoJ10_mono hC hB
+  exact body_untruncated_mono hC hB
 
 theorem canonicalLateTimeCore_of_jointD_coarse_no :
     NotKKernelExpNo.{u} →
@@ -750,12 +750,12 @@ theorem canonicalLateTimeCore_of_jointD_coarse_no :
   intro hkerJx
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hmap⟩ :=
     canonicalLateCore_of_jointD_gap_no.{u}
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW_CXOU2_pos.{u},
+  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, LongTime.epsW_pos.{u},
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   have hC := DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC.{u} ε
   refine ⟨hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
-  exact canonicalLateTimeCore_of_jointWN_exp_no.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX
+  exact canonicalLateTimeCore_of_joint_gap.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX
     hεN hεcone _ hC (hkerJx ε hε hsmall hεW hεX hεN hεcone)
     hC1 hC2 hCt hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm (hmap ε Ctime₀ T₀ Qt hgap) hrest
 theorem outerTwoLevelTime_no :
@@ -777,8 +777,8 @@ theorem outerTwoLevelTime_no :
       (∀ t : ℝ, 0 ≤ t → q.delta t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).delta t ∧
         q.neckRadius t = (DifferentialGeometry.RicciFlow.LongTime.chainDiagonal Tw.toChain).neckRadius t) →
       ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0},
-      C1 = DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ →
-      C2 = DifferentialGeometry.RicciFlow.LongTime.C2P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ →
+      C1 = DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ →
+      C2 = DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Γ.Ctime ≤ Ctime → (DifferentialGeometry.RicciFlow.LongTime.p6CoarseC.{u} ε).toNNReal ≤ Ctime →
       ∀ (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ), Monotone T₀ → Monotone Qt →
       (hgapJ : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -1033,8 +1033,8 @@ theorem outerTwoLevelTime_no :
   obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth.{u} hs hW
   obtain ⟨-, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
   obtain ⟨hanti, hcan, -, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
-    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ) hCt
+    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.firstStandardAdditionalCeiling.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.secondStandardAdditionalCeiling.{u} Γ) hCt
   exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
     hgap hrest
@@ -1349,7 +1349,7 @@ theorem false_of_jointPrefix_coarse_no :
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
   intro hkerFx
-  refine ⟨epsW_CXOU2_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
+  refine ⟨LongTime.epsW_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   have hC := DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC.{u} ε
   exact ⟨hC, false_of_jointPrefix_exp_no.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX
     hεN hεcone _ hC (hkerFx ε hε hsmall hεW hεX hεN hεcone)⟩

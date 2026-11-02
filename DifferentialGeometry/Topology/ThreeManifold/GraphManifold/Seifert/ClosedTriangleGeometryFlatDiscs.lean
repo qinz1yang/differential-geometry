@@ -49,7 +49,7 @@ theorem rhoZero_pos : 0 < rhoZero σ := by
   exact div_pos (sProd_pos (σ := σ)) (by norm_num)
 
 omit D in
-theorem sProd_le_sin23 : sProd σ ≤ Real.sin σ.θ₂ * Real.sin σ.θ₃ := by
+theorem sProd_le_sin_thetaTwo_mul_sin_thetaThree : sProd σ ≤ Real.sin σ.θ₂ * Real.sin σ.θ₃ := by
   unfold sProd
   rw [mul_assoc]
   simpa using
@@ -57,7 +57,7 @@ theorem sProd_le_sin23 : sProd σ ≤ Real.sin σ.θ₂ * Real.sin σ.θ₃ := b
       (le_of_lt (mul_pos σ.sin_θ₂_pos σ.sin_θ₃_pos))
 
 omit D in
-theorem sProd_le_sin13 : sProd σ ≤ Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
+theorem sProd_le_sin_thetaOne_mul_sin_thetaThree : sProd σ ≤ Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
   unfold sProd
   simpa only [mul_one] using
     mul_le_mul_of_nonneg_right
@@ -65,7 +65,7 @@ theorem sProd_le_sin13 : sProd σ ≤ Real.sin σ.θ₁ * Real.sin σ.θ₃ := b
       (le_of_lt σ.sin_θ₃_pos)
 
 omit D in
-theorem sProd_le_sin12 : sProd σ ≤ Real.sin σ.θ₁ * Real.sin σ.θ₂ := by
+theorem sProd_le_sin_thetaOne_mul_sin_thetaTwo : sProd σ ≤ Real.sin σ.θ₁ * Real.sin σ.θ₂ := by
   unfold sProd
   simpa only [mul_one] using
     mul_le_mul_of_nonneg_left (_root_.Real.sin_le_one σ.θ₃)
@@ -73,19 +73,19 @@ theorem sProd_le_sin12 : sProd σ ≤ Real.sin σ.θ₁ * Real.sin σ.θ₂ := b
 
 omit D in
 theorem sProd_le_sin1 : sProd σ ≤ Real.sin σ.θ₁ :=
-  (sProd_le_sin12 (σ := σ)).trans (by
+  (sProd_le_sin_thetaOne_mul_sin_thetaTwo (σ := σ)).trans (by
     simpa only [mul_one] using
       mul_le_mul_of_nonneg_left (_root_.Real.sin_le_one σ.θ₂) (le_of_lt σ.sin_θ₁_pos))
 
 omit D in
 theorem sProd_le_sin2 : sProd σ ≤ Real.sin σ.θ₂ :=
-  (sProd_le_sin12 (σ := σ)).trans (by
+  (sProd_le_sin_thetaOne_mul_sin_thetaTwo (σ := σ)).trans (by
     simpa only [one_mul] using
       mul_le_mul_of_nonneg_right (_root_.Real.sin_le_one σ.θ₁) (le_of_lt σ.sin_θ₂_pos))
 
 omit D in
 theorem sProd_le_sin3 : sProd σ ≤ Real.sin σ.θ₃ :=
-  (sProd_le_sin13 (σ := σ)).trans (by
+  (sProd_le_sin_thetaOne_mul_sin_thetaThree (σ := σ)).trans (by
     simpa only [one_mul] using
       mul_le_mul_of_nonneg_right (_root_.Real.sin_le_one σ.θ₁) (le_of_lt σ.sin_θ₃_pos))
 
@@ -236,7 +236,7 @@ theorem mem_discOneMirror_iff {z : ℂ} : z ∈ discOneMirror D ↔ conj z ∈ d
 theorem im_pos_of_mem_discOne {z : ℂ} (hz : z ∈ discOne D) : 3 * rhoZero σ < z.im := by
   have h := abs_im_le_norm (z - σ.vertexOne)
   rw [sub_im, vertexOne_im] at h
-  have hs := sProd_le_sin23 (σ := σ)
+  have hs := sProd_le_sin_thetaTwo_mul_sin_thetaThree (σ := σ)
   have hr := radOne_le_rhoZero D
   have := abs_lt.mp (h.trans_lt hz)
   unfold rhoZero at hr ⊢
@@ -256,7 +256,7 @@ theorem wallSide_one_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) :
     ring
   rw [hv] at h
   have hr := radTwo_le_rhoZero D
-  have hs := sProd_le_sin13 (σ := σ)
+  have hs := sProd_le_sin_thetaOne_mul_sin_thetaThree (σ := σ)
   have := abs_lt.mp (h.trans_lt hz)
   unfold rhoZero at hr ⊢
   linarith [this.1]
@@ -269,7 +269,7 @@ theorem wallSide_two_of_mem_discThree {z : ℂ} (hz : z ∈ discThree D) :
     simp
   rw [hv, sub_zero] at h
   have hr := radThree_le_rhoZero D
-  have hs := sProd_le_sin12 (σ := σ)
+  have hs := sProd_le_sin_thetaOne_mul_sin_thetaTwo (σ := σ)
   have := abs_lt.mp (h.trans_lt hz)
   unfold rhoZero at hr ⊢
   linarith [this.1]

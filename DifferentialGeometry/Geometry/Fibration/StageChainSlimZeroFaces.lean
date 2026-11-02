@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 section Generic
 
@@ -92,112 +92,112 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 def zspBaseFun
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (k : P.zero.finite_centres.toFinset) :
-    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ :=
+    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ :=
   fun y => ((y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 / (y (.inr (.inr (.inr (.inl k))))).snd -
     2 / 5
 
-namespace Gaf02ChainE
+namespace StageChainWithPlanes
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-def slimMap (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
-    X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+def slimMap (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
+    X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
   fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p)
 
-def zeroUnion (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) : Set X :=
+def zeroUnion (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) : Set X :=
   ⋃ k : P.zero.finite_centres.toFinset, zspDomain P.toLocalChartFamily P.zero k C.E
 
-def slimFacePoints (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
-    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+def slimFacePoints (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
+    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   ⋃ k : P.zero.finite_centres.toFinset, C.slimMap ''
     (frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∩
       C.slimMap ⁻¹' C.slimBs)
 
-def slimC3 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
-    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+def slimC3 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
+    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   C.slimMap '' ((interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' C.slimBs)
 
-theorem continuous_slimMap (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
+theorem continuous_slimMap (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
     Continuous C.slimMap :=
   (gafStageQ P.toLocalChartFamily P.zero 2).starProjection.continuous.comp
     C.toChain.stage_smooth.2.2.continuous
 
-theorem baseFun_slimMap (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem baseFun_slimMap (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (k : P.zero.finite_centres.toFinset) (y : X) :
     zspBaseFun P k (C.slimMap y) =
       ((C.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (C.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 :=
   (C.toChain.zero_base_function 2 k).1 y
 
-theorem isCompact_zeroUnion (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) :
+theorem isCompact_zeroUnion (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) :
     IsCompact C.zeroUnion :=
   isCompact_iUnion fun k => (C.zeroDomain_isCompact_and_defined hεr k).1
 
-end Gaf02ChainE
+end StageChainWithPlanes
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {cadj : ℝ}
 
-theorem slim_face_chart (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hεr : εr < 1 / 2)
+theorem slim_face_chart (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (hεr : εr < 1 / 2)
     (k : P.zero.finite_centres.toFinset) {q : X}
     (hqF : q ∈ zspFace P.toLocalChartFamily P.zero k C.E)
     (hqU : C.slimMap q ∈ C.slimBs) :
-    ∃ i : P.slim.finite_centres.toFinset, q ∈ gaf07SlimY P.toLocalChartPackets i ∧
-      (∀ y ∈ gaf07SlimY P.toLocalChartPackets i,
-        C.toChain.gaf07SlimCoord i y ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∧
-        C.slimParam i (C.toChain.gaf07SlimCoord i y) = C.slimMap y) ∧
+    ∃ i : P.slim.finite_centres.toFinset, q ∈ slimChartDomain P.toLocalChartAtlas i ∧
+      (∀ y ∈ slimChartDomain P.toLocalChartAtlas i,
+        C.toChain.slimChartCoord i y ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∧
+        C.slimParam i (C.toChain.slimChartCoord i y) = C.slimMap y) ∧
       DifferentiableAt ℝ (fun t => zspBaseFun P k (C.slimParam i t))
-        (C.toChain.gaf07SlimCoord i q) ∧
+        (C.toChain.slimChartCoord i q) ∧
       deriv (fun t => zspBaseFun P k (C.slimParam i t))
-        (C.toChain.gaf07SlimCoord i q) ≠ 0 ∧
-      zspBaseFun P k (C.slimParam i (C.toChain.gaf07SlimCoord i q)) = 0 := by
+        (C.toChain.slimChartCoord i q) ≠ 0 ∧
+      zspBaseFun P k (C.slimParam i (C.toChain.slimChartCoord i q)) = 0 := by
   obtain ⟨i, hY, -, hloc⟩ := C.slim_chart_local hqU
   obtain ⟨O, -, hFO, hOprop, hdne⟩ :=
-    (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).2.2.2.2.2.2
+    (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).2.2.2.2.2.2
   have hR : (0 : ℝ) < (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius :=
     (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   have h1 : 99 / 100 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius <
       (C.E q (.inr (.inr (.inr (.inl k))))).snd := (hOprop q (hFO hqF)).1
   have hvq : 0 < (C.E q (.inr (.inr (.inr (.inl k))))).snd := by
     linarith only [hR, h1]
-  have hfq : C.slimParam i (C.toChain.gaf07SlimCoord i q) = C.slimMap q :=
+  have hfq : C.slimParam i (C.toChain.slimChartCoord i q) = C.slimMap q :=
     (hloc q hY).2
   have hzero : zspBaseFun P k (C.slimMap q) = 0 := by
     rw [C.baseFun_slimMap k q, hqF.2, mul_div_assoc, div_self hvq.ne', mul_one, sub_self]
   have hbk : ContDiffAt ℝ ∞ (zspBaseFun P k) (C.slimMap q) :=
-    zero_base_function_smooth (κ := CGPTag P.toLocalChartFamily P.zero)
+    zero_base_function_smooth (κ := GlobalBlockIndex P.toLocalChartFamily P.zero)
       (.inr (.inr (.inr (.inl k)))) (C.slimMap q) (by
-        simp only [Gaf02ChainE.slimMap, gafStageQ_starProjection_zeroTag P 2 k]
+        simp only [StageChainWithPlanes.slimMap, gafStageQ_starProjection_zeroTag P 2 k]
         exact hvq.ne')
-  have hψ : DifferentiableAt ℝ (C.slimParam i) (C.toChain.gaf07SlimCoord i q) :=
+  have hψ : DifferentiableAt ℝ (C.slimParam i) (C.toChain.slimChartCoord i q) :=
     ((C.slimParam_spec i).1.contDiffAt (isOpen_ball.mem_nhds (hloc q hY).1)).differentiableAt
       (by simp)
   have hh : DifferentiableAt ℝ (fun t => zspBaseFun P k (C.slimParam i t))
-      (C.toChain.gaf07SlimCoord i q) := by
+      (C.toChain.slimChartCoord i q) := by
     have hb' : DifferentiableAt ℝ (zspBaseFun P k)
-        (C.slimParam i (C.toChain.gaf07SlimCoord i q)) := by
+        (C.slimParam i (C.toChain.slimChartCoord i q)) := by
       rw [hfq]
       exact hbk.differentiableAt (by simp)
     exact hb'.comp _ hψ
   have heq : (fun y => ((C.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
       (C.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) =ᶠ[𝓝 q]
       (fun t => zspBaseFun P k (C.slimParam i t)) ∘
-        C.toChain.gaf07SlimCoord i := by
-    filter_upwards [(isOpen_gaf07SlimY P.toLocalChartPackets i).mem_nhds hY] with y hy
+        C.toChain.slimChartCoord i := by
+    filter_upwards [(isOpen_slimChartDomain P.toLocalChartAtlas i).mem_nhds hY] with y hy
     exact ((congrArg (zspBaseFun P k) (hloc y hy).2).trans
       (C.baseFun_slimMap k y)).symm
-  have hg : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (C.toChain.gaf07SlimCoord i) q :=
+  have hg : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (C.toChain.slimChartCoord i) q :=
     ((C.contMDiff_slimCoord i) q).mdifferentiableAt (by simp)
   refine ⟨i, hY, hloc, hh, ?_, ?_⟩
   · exact deriv_ne_zero_of_eventuallyEq_comp heq hg hh (hdne q hqF)
   · rw [hfq]
     exact hzero
 
-theorem slim_fibre (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hεr : εr < 1 / 2)
-    {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
+theorem slim_fibre (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) (hεr : εr < 1 / 2)
+    {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : w ∈ C.slimBs) :
     C.slimMap ⁻¹' {w} ⊆ interior C.zeroUnion ∨
       C.slimMap ⁻¹' {w} ⊆ (interior C.zeroUnion)ᶜ := by
@@ -205,17 +205,17 @@ theorem slim_fibre (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hεr : εr < 1
   let Z : P.zero.finite_centres.toFinset → Set X :=
     fun k => zspDomain P.toLocalChartFamily P.zero k C.E
   have hclk : ∀ k, IsClosed (Z k) := fun k =>
-    (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).1.isClosed
+    (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed
   obtain ⟨hfrk, hfrU⟩ := frontier_disjoint_iUnion Z hclk
-    (fun k k' hkk => C.toGaf02ChainE.disjoint hεr hkk)
+    (fun k k' hkk => C.toStageChainWithPlanes.disjoint hεr hkk)
   obtain ⟨i, hi⟩ := mem_iUnion.mp hw.2
   have hcon : IsConnected F :=
-    (C.toGaf02ChainE.slim_whole_fibre C.c_two_lt w hw.1 i hi.1 hi.2).2.2.2
+    (C.toStageChainWithPlanes.slim_whole_fibre C.c_two_lt w hw.1 i hi.1 hi.2).2.2.2
   by_cases hmeet : ∃ k : P.zero.finite_centres.toFinset, (F ∩ frontier (Z k)).Nonempty
   · obtain ⟨k, p, hpF, hp⟩ := hmeet
     refine Or.inr fun q hq => hfrk k ?_
     have hpq := (show _ = w from hpF).trans (show _ = w from hq).symm
-    exact (Gaf02ChainE.face_saturated (Ĉ := C.toGaf02ChainE) (k := k) hεr 2
+    exact (StageChainWithPlanes.face_saturated (Ĉ := C.toStageChainWithPlanes) (k := k) hεr 2
       hpq).mp hp
   · have hF : F ⊆ interior (⋃ k : P.zero.finite_centres.toFinset, Z k) ∪
         (closure (⋃ k : P.zero.finite_centres.toFinset, Z k))ᶜ := by
@@ -233,7 +233,7 @@ theorem slim_fibre (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hεr : εr < 1
     · exact Or.inl h
     · exact Or.inr (h.trans (compl_subset_compl.mpr interior_subset_closure))
 
-theorem slim_saturated (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem slim_saturated (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     (interior C.zeroUnion)ᶜ ∩ C.slimMap ⁻¹' C.slimBs =
         C.slimMap ⁻¹' C.slimBs ∩ C.slimMap ⁻¹' C.slimC3 ∧
@@ -245,10 +245,10 @@ theorem slim_saturated (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
           Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs) ⊆
         C.slimFacePoints := by
   have honto : ∀ w ∈ C.slimBs, ∃ p, C.slimMap p = w := by
-    have honto' := fun (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-        (hw : w ∈ C.slimBs) => C.toGaf02ChainE.slim_onto w hw.1
+    have honto' := fun (w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+        (hw : w ∈ C.slimBs) => C.toStageChainWithPlanes.slim_onto w hw.1
     intro w hw
-    simpa only [Gaf02ChainE.slimMap] using honto' w hw
+    simpa only [StageChainWithPlanes.slimMap] using honto' w hw
   have h := DifferentialGeometry.Topology.relative_frontier_image_of_saturated_closed_union
     C.slimMap C.slimBs
     (fun k : P.zero.finite_centres.toFinset =>
@@ -258,36 +258,36 @@ theorem slim_saturated (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     honto
     (IsClosedMap.restrictPreimage (Continuous.isClosedMap C.continuous_slimMap)
       C.slimBs)
-    (fun k => (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).1.isClosed)
-  simpa only [Gaf02ChainE.slimC3, Gaf02ChainE.zeroUnion,
-    Gaf02ChainE.slimFacePoints] using h
+    (fun k => (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed)
+  simpa only [StageChainWithPlanes.slimC3, StageChainWithPlanes.zeroUnion,
+    StageChainWithPlanes.slimFacePoints] using h
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
-variable {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+variable {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz oM}
 
 theorem slim_face_fibre
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (k : P.zero.finite_centres.toFinset) {p : X}
     (hpF : p ∈ frontier (zspDomain P.toLocalChartFamily P.zero k C.E))
     (hpU : C.slimMap p ∈ C.slimBs) :
     C.slimMap ⁻¹' {C.slimMap p} =
       frontier (zspDomain P.toLocalChartFamily P.zero k C.E) := by
-  have hfr := (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).2.2.1
+  have hfr := (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).2.2.1
   have hsub : C.slimMap ⁻¹' {C.slimMap p} ⊆
       frontier (zspDomain P.toLocalChartFamily P.zero k C.E) :=
-    C.toGaf02ChainE.whole_fibre hεr 2 k hpF
+    C.toStageChainWithPlanes.whole_fibre hεr 2 k hpF
   refine Subset.antisymm hsub ?_
   rw [hfr] at hpF ⊢
   have hcon : IsConnected (zspFace P.toLocalChartFamily P.zero k C.E) :=
-    ((C.toGaf02ChainE.zeroDomain_types hεr k).2.2.2 ⟨p, hpF⟩).2
+    ((C.toStageChainWithPlanes.zeroDomain_types hεr k).2.2.2 ⟨p, hpF⟩).2
   have : ConnectedSpace (zspFace P.toLocalChartFamily P.zero k C.E) :=
     isConnected_iff_connectedSpace.mp hcon
   set A : Set (zspFace P.toLocalChartFamily P.zero k C.E) :=
@@ -310,24 +310,24 @@ theorem slim_face_fibre
       exact hpU
     obtain ⟨i, hY, hloc, hh, hne, -⟩ := C.slim_face_chart hεr k x.2 hxU
     obtain ⟨O, hO, htO, hiso⟩ := exists_isolated_zero hh hne
-    have hgc : Continuous (C.toChain.gaf07SlimCoord i) :=
+    have hgc : Continuous (C.toChain.slimChartCoord i) :=
       (C.contMDiff_slimCoord i).continuous
-    refine ⟨Subtype.val ⁻¹' (gaf07SlimY P.toLocalChartPackets i ∩
-      C.toChain.gaf07SlimCoord i ⁻¹' O), fun y hy => ?_,
-      ((isOpen_gaf07SlimY P.toLocalChartPackets i).inter (hO.preimage hgc)).preimage
+    refine ⟨Subtype.val ⁻¹' (slimChartDomain P.toLocalChartAtlas i ∩
+      C.toChain.slimChartCoord i ⁻¹' O), fun y hy => ?_,
+      ((isOpen_slimChartDomain P.toLocalChartAtlas i).inter (hO.preimage hgc)).preimage
         continuous_subtype_val, ⟨hY, htO⟩⟩
     have hy0 : zspBaseFun P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k
-        (C.slimParam i (C.toChain.gaf07SlimCoord i y.1)) =
+        (C.slimParam i (C.toChain.slimChartCoord i y.1)) =
         zspBaseFun P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections k
-          (C.slimParam i (C.toChain.gaf07SlimCoord i x.1)) := by
+          (C.slimParam i (C.toChain.slimChartCoord i x.1)) := by
       rw [(hloc y.1 hy.1).2, (hloc x.1 hY).2]
       exact (hzero y.2).trans (hzero x.2).symm
     have ht := hiso _ hy.2 hy0
     change C.slimMap y.1 = C.slimMap p
     calc C.slimMap y.1
-        = C.slimParam i (C.toChain.gaf07SlimCoord i y.1) :=
+        = C.slimParam i (C.toChain.slimChartCoord i y.1) :=
           ((hloc y.1 hy.1).2).symm
-      _ = C.slimParam i (C.toChain.gaf07SlimCoord i x.1) := by rw [ht]
+      _ = C.slimParam i (C.toChain.slimChartCoord i x.1) := by rw [ht]
       _ = C.slimMap x.1 := (hloc x.1 hY).2
       _ = C.slimMap p := hxw
   have hpA : (⟨p, hpF⟩ : zspFace P.toLocalChartFamily P.zero k C.E) ∈ A := rfl
@@ -341,7 +341,7 @@ theorem slim_face_fibre
     exact this
 
 theorem slim_face_points
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     (∀ k : P.zero.finite_centres.toFinset, (C.slimMap ''
       (frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∩
@@ -359,7 +359,7 @@ theorem slim_face_points
   exact ⟨hsub, finite_iUnion fun k => (hsub k).finite⟩
 
 theorem slim_regular
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     C.slimC3 ⊆ closure
       (Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) := by
@@ -368,40 +368,40 @@ theorem slim_regular
   by_cases hwi : w ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)
   · exact subset_closure hwi
   obtain ⟨k, q, ⟨hqF, hqU⟩, rfl⟩ := mem_iUnion.mp (hfront ⟨hw, hwi⟩)
-  have hfr := (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).2.2.1
+  have hfr := (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).2.2.1
   have hqF' : q ∈ zspFace P.toLocalChartFamily P.zero k C.E := hfr ▸ hqF
   obtain ⟨i, hY, hloc, hh, hne, h0⟩ := C.slim_face_chart hεr k hqF' hqU
-  obtain ⟨-, -, -, -, -, -, O, hO, hFO, hOprop, -⟩ := C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k
+  obtain ⟨-, -, -, -, -, -, O, hO, hFO, hOprop, -⟩ := C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k
   set Vn : Set X := O ∩ ⋂ l ∈ ({k}ᶜ : Set P.zero.finite_centres.toFinset),
     (zspDomain P.toLocalChartFamily P.zero l C.E)ᶜ with hVn
   have hVo : IsOpen Vn := hO.inter ((toFinite _).isOpen_biInter fun l _ =>
-    (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr l).1.isClosed.isOpen_compl)
+    (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr l).1.isClosed.isOpen_compl)
   have hfib : C.slimMap ⁻¹' {C.slimMap q} ⊆ Vn := by
     rw [C.slim_face_fibre hεr k hqF hqU, hfr]
     intro y hy
     refine ⟨hFO hy, mem_iInter₂.mpr fun l hl => ?_⟩
     have hyk : y ∈ zspDomain P.toLocalChartFamily P.zero k C.E :=
-      (C.toGaf02ChainE.zeroDomain_isCompact_and_defined hεr k).1.isClosed.frontier_subset (hfr ▸ hy)
-    exact Set.disjoint_left.mp (C.toGaf02ChainE.disjoint hεr
+      (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed.frontier_subset (hfr ▸ hy)
+    exact Set.disjoint_left.mp (C.toStageChainWithPlanes.disjoint hεr
       (Ne.symm (show l ≠ k from hl))) hyk
   have hGc : IsClosed (C.slimMap '' Vnᶜ) :=
     (hVo.isClosed_compl.isCompact.image C.continuous_slimMap).isClosed
   have hqG : C.slimMap q ∉ C.slimMap '' Vnᶜ := by
     rintro ⟨y, hy, hyq⟩
     exact hy (hfib hyq)
-  have hdom : C.toChain.gaf07SlimCoord i q ∈ C.slimAtlas.dom i := by
+  have hdom : C.toChain.slimChartCoord i q ∈ C.slimAtlas.dom i := by
     refine ⟨(hloc q hY).1, ?_⟩
-    change C.slimParam i (C.toChain.gaf07SlimCoord i q) ∈
-      gaf07SlimRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets
+    change C.slimParam i (C.toChain.slimChartCoord i q) ∈
+      slimRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas
     rw [(hloc q hY).2]
     exact hqU.2
-  have hψc : ContinuousAt (C.slimParam i) (C.toChain.gaf07SlimCoord i q) :=
+  have hψc : ContinuousAt (C.slimParam i) (C.toChain.slimChartCoord i q) :=
     (C.slimAtlas.continuousOn_param i).continuousAt
       ((C.slimAtlas.isOpen_dom i).mem_nhds hdom)
   rw [_root_.mem_closure_iff]
   intro N hN hqN
   have hT : C.slimAtlas.dom i ∩ C.slimParam i ⁻¹' (N ∩ (C.slimMap '' Vnᶜ)ᶜ) ∈
-      𝓝 (C.toChain.gaf07SlimCoord i q) := by
+      𝓝 (C.toChain.slimChartCoord i q) := by
     refine Filter.inter_mem ((C.slimAtlas.isOpen_dom i).mem_nhds hdom)
       (hψc.preimage_mem_nhds ?_)
     rw [(hloc q hY).2]
@@ -424,12 +424,12 @@ theorem slim_regular
   rw [hyt'] at hneg
   linarith
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 theorem slim_zero_face_structure
-    {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) :
     (∀ (k : P.zero.finite_centres.toFinset) (p : X),
       p ∈ frontier (zspDomain P.toLocalChartFamily P.zero k C.E) →

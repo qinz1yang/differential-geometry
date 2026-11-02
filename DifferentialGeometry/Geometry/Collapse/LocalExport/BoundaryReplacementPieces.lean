@@ -26,19 +26,19 @@ attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
 open Classical in
-def bcf02Sigma (Δ : ℝ) : ℝ :=
-  if h : 2 ≤ Δ then Classical.choose (LocalPacketsOnBFRZ.original_replacement h)
+def edgeReplacementScale (Δ : ℝ) : ℝ :=
+  if h : 2 ≤ Δ then Classical.choose (BoundaryLocalChartFamilyWithZeroSublevelTypes.original_replacement h)
   else 1
 
 open Classical in
-def bcf02Eta (Δ : ℝ) : ℝ :=
+def edgeReplacementCutoff (Δ : ℝ) : ℝ :=
   if h : 2 ≤ Δ then
     Classical.choose (Classical.choose_spec
-      (LocalPacketsOnBFRZ.original_replacement h)).2.2
+      (BoundaryLocalChartFamilyWithZeroSublevelTypes.original_replacement h)).2.2
   else 1
 
 theorem constants_spec {Δ : ℝ} (hΔ : 2 ≤ Δ) :
-    0 < bcf02Sigma Δ ∧ bcf02Sigma Δ < 1 ∧ 0 < bcf02Eta Δ ∧
+    0 < edgeReplacementScale Δ ∧ edgeReplacementScale Δ < 1 ∧ 0 < edgeReplacementCutoff Δ ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier)
       (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
@@ -53,12 +53,12 @@ theorem constants_spec {Δ : ℝ} (hΔ : 2 ≤ Δ) :
       0 ≤ Λ → μ ≤ 1 / 10 ^ 8 → τ ≤ 1 / 10 ^ 8 → σc ≤ 1 / 1000 → 1140 * Δ ≤ 35 * n →
       1000 * Δ ≤ T → 0 ≤ σs → σs ≤ 1 / 100 → b < 1 / 1000000 → s < 1 / 1000000 →
       β 2 < 1 / 1000000 →
-      (bcf02Sigma Δ)⁻¹ ≤ Lmax → b ≤ bcf02Eta Δ → 3 * b ≤ bcf02Sigma Δ →
+      (edgeReplacementScale Δ)⁻¹ ≤ Lmax → b ≤ edgeReplacementCutoff Δ → 3 * b ≤ edgeReplacementScale Δ →
       b * (2 * (20 * Δ + 1)) ≤ 1 → 1000000 * Δ * Λ < 1 / 100000 → μ * Δ < 1 / 10000 →
     ∀ (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3),
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]
-      (F : LocalPacketsOnBFRZ (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+      (F : BoundaryLocalChartFamilyWithZeroSublevelTypes (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
         (fun x => ρ x) (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
         {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
@@ -75,12 +75,12 @@ theorem constants_spec {Δ : ℝ} (hΔ : 2 ≤ Δ) :
           10 * Δ ≤ |(F.slim.centre k hk).coord q|) →
         ∃ j ∈ F.edgeB.centres, q ∈ ball j (100 * Δ * ρ j) ∧
           |F.edgeB.coord j q| < 2 * Δ ∧ F.edgeB.cutoff j q = 1 := by
-  have h := LocalPacketsOnBFRZ.original_replacement hΔ
-  have hs : bcf02Sigma Δ = Classical.choose h := by
-    unfold bcf02Sigma
+  have h := BoundaryLocalChartFamilyWithZeroSublevelTypes.original_replacement hΔ
+  have hs : edgeReplacementScale Δ = Classical.choose h := by
+    unfold edgeReplacementScale
     rw [dite_eq_left hΔ]
-  have he : bcf02Eta Δ = Classical.choose (Classical.choose_spec h).2.2 := by
-    unfold bcf02Eta
+  have he : edgeReplacementCutoff Δ = Classical.choose (Classical.choose_spec h).2.2 := by
+    unfold edgeReplacementCutoff
     rw [dite_eq_left hΔ]
   rw [hs, he]
   obtain ⟨h1, h2, h3⟩ := Classical.choose_spec h
@@ -94,8 +94,8 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
     Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
-  {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
-  {Bs : BoundaryGaf02Bases C} {ZC : BoundaryInitialCoresSpec C}
+  {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
+  {Bs : BoundaryStageBases C} {ZC : BoundaryInitialCoresSpec C}
 
 namespace BoundaryCompactSlimChoice
 
@@ -143,8 +143,8 @@ theorem isCompact_edgePiece (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ 
     (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hn : 1140 * Δ ≤ 35 * (n : ℝ)) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000) (hβ2 : β 2 < 1 / 1000000)
-    (hσL : (bcf02Sigma Δ)⁻¹ ≤ Lmax) (hbη : b ≤ bcf02Eta Δ)
-    (h3b : 3 * b ≤ bcf02Sigma Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000) :
     IsCompact Kc.edgePiece := by
   let _ := inducedMetricSpace S.completion.metric
@@ -156,7 +156,7 @@ theorem isCompact_edgePiece (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ 
       S.edgeEta j p = S.family.edgeB.coord j p := by
     intro j hj p
     unfold BoundarySupplyCore.edgeEta
-    rw [dite_eq_left hj, S.family.edgeB.coord_BAUGA_of_mem hj]
+    rw [dite_eq_left hj, S.family.edgeB.coord_eq_coordOfMem_of_mem hj]
   have hht : ∀ p : W.pieceInterior ⊤,
       S.edgeHeightRaw p = S.family.edgeB.smoothing p / S.rho p := fun p => rfl
   have hM : IsClosed (Subtype.val ⁻¹' Kc.M₂ : Set (W.pieceInterior ⊤)) :=
@@ -180,7 +180,7 @@ theorem isCompact_edgePiece (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ 
     have hic : i ∈ S.family.edgeB.centres := hi
     rw [heta i hic] at hηi
     rw [hht] at hti
-    have henc := (dist_lt_of_coord_height_le S.family.toLocalPacketsOnB hΔ0 hμ hτ hlam hic
+    have henc := (dist_lt_of_coord_height_le S.family.toLocalChartFamilyWithEdgeFamilyOn hΔ0 hμ hτ hlam hic
       (a := 401 / 100) (by norm_num) (by norm_num) (mem_ball.mpr hqi) hηi.le hti.le).2
       (by norm_num)
     exact ⟨hxM, hxX'.2, i, hic, henc.le, hηi.le, hti.le⟩
@@ -205,7 +205,7 @@ theorem isCompact_edgePiece (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ 
     · rw [hht]
       linarith only [hti, hΔ]
   obtain ⟨-, hcl⟩ := isClosed_of_finite_cover S.family.edgeB.finite_centres hM hV
-    (fun i hi => S.family.toLocalPacketsOnB.isClosed_edgeOriginalDomain hi _ _) hbase hre
+    (fun i hi => S.family.toLocalChartFamilyWithEdgeFamilyOn.isClosed_edgeOriginalDomain hi _ _) hbase hre
   have hK := isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 35)
   have hPc : IsCompact (Subtype.val ⁻¹' Kc.edgePiece : Set (W.pieceInterior ⊤)) :=
     hK.of_isClosed_subset hcl fun x hx => Kc.M₂_subset hx.1
@@ -225,8 +225,8 @@ theorem isCompact_pieces (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ Δ)
     (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hn : 1140 * Δ ≤ 35 * (n : ℝ)) (hT : 1000 * Δ ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hb : b < 1 / 1000000) (hs : s < 1 / 1000000) (hβ2 : β 2 < 1 / 1000000)
-    (hσL : (bcf02Sigma Δ)⁻¹ ≤ Lmax) (hbη : b ≤ bcf02Eta Δ)
-    (h3b : 3 * b ≤ bcf02Sigma Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
+    (hσL : (edgeReplacementScale Δ)⁻¹ ≤ Lmax) (hbη : b ≤ edgeReplacementCutoff Δ)
+    (h3b : 3 * b ≤ edgeReplacementScale Δ) (hbH : b * (2 * (20 * Δ + 1)) ≤ 1)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000) :
     IsCompact Kc.M₂ ∧ IsCompact Kc.edgePiece ∧ IsCompact Kc.remainder ∧
       IsCompact (Kc.edgePiece ∩ Kc.remainder) := by

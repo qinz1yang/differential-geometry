@@ -135,7 +135,7 @@ theorem zero_sublevel_types_of_carrier
       ext y
       simp only [mem_ofPred_eq, hu]
     obtain ⟨Φ, hΦ1, hΦ2⟩ :=
-      (ZeroModel.classified_finite_zero_packet.{0, 0, 0, 0, 0, 0, 0, 0, 0}).1
+      (ZeroModel.finite_zero_model_classification.{0, 0, 0, 0, 0, 0, 0, 0, 0}).1
         (B := Fin 0 → ℝ) hd (Module.finrank_fin_fun ℝ) D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ1,
       hΦ2⟩
@@ -148,7 +148,7 @@ theorem zero_sublevel_types_of_carrier
     obtain ⟨oV⟩ := nonempty_smoothOrientation_of_ball_chart oM
       ((Z.zero c hc).modelChart 1 h1) hballT D
     obtain ⟨Φ, hΦ⟩ :=
-      (ZeroModel.classified_finite_zero_packet.{0, 0, 0, 0, 0, 0, 0, 0, 0}).2.1
+      (ZeroModel.finite_zero_model_classification.{0, 0, 0, 0, 0, 0, 0, 0, 0}).2.1
         hF2 oV D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ⟩
   · right; right; right
@@ -160,7 +160,7 @@ theorem zero_sublevel_types_of_carrier
       simp only [mem_ofPred_eq, hu]
     obtain ⟨oN⟩ := nonempty_smoothOrientation_of_ball_chart oM
       ((Z.zero c hc).modelChart 1 h1) hballT D
-    rcases (ZeroModel.classified_finite_zero_packet.{0, 0, 0, 0, 0, 0, 0, 0, 0}).2.2.1
+    rcases (ZeroModel.finite_zero_model_classification.{0, 0, 0, 0, 0, 0, 0, 0, 0}).2.2.1
         hd oN hnB kB hkB D (Z.one_end c hc) T₀ hT₀ with
       ⟨cb, f, hf1, hf2, hf3⟩ | ⟨Φ, hΦ⟩
     · left

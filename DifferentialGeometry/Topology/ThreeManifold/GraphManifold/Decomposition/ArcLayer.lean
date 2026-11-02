@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcAnnulus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcTraceComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponentsEIM
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
 
 set_option autoImplicit false
 
@@ -17,7 +17,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-  {Pr : PreparedGraphManifoldRows W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
+  {Pr : PreparedGraphManifoldRows W E} {safe : SafeNeighbourhoods Pr.rows}
   {V : VertexLayer W} {vlink : VertexModelLink Pr.rows V} {O : PortLayer W E V}
   {circ' : CircleRegion W} {S : SeamLayer W V circ'} {F : FaceLayer W E V S O}
   {N : Pr.rows.SharedFace → TopologicalSpace.Opens W.Carrier}
@@ -405,7 +405,7 @@ theorem AdaptedEdgeRimWithLocalCorners.endDisk_arcEnd_inter (A : AdaptedEdgeRimW
     exact ⟨hx'.1, A.circ.fibre_subset_tube (K := range (A.gArc sf j)) ⟨_, rfl⟩ hx⟩
 
 theorem exists_arcLayer (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
+    (safe : SafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)

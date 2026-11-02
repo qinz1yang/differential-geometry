@@ -11,10 +11,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem SpatialNeck.nonempty_at_of_mem_image_central_band
-    {g : SmoothRiemannianMetric I3 M} {eps alpha : ℝ} {p : M}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps alpha : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (hsmall : alpha < 1 / 11)
     (hreserve : 13000 * eps ≤ alpha) {x : M}
     (hx : x ∈ nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4)) :
@@ -26,7 +26,7 @@ theorem SpatialNeck.nonempty_at_of_mem_image_central_band
   exact ⟨hxt.symm ▸ out⟩
 
 theorem nonempty_spatial_neck_of_subset_iUnion_central_bands
-    {g : SmoothRiemannianMetric I3 M} {eps alpha : ℝ} {ι : Type*}
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps alpha : ℝ} {ι : Type*}
     (hsmall : alpha < 1 / 11) (hreserve : 13000 * eps ≤ alpha)
     (A : ι → Set M) (point : ι → M) (nk : ∀ i, SpatialNeck g eps (point i))
     (hcover : ∀ i, A i ⊆ (nk i).map '' (univ ×ˢ Icc (-4 : ℝ) 4))

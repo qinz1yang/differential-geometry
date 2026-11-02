@@ -92,41 +92,41 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 private local instance klimBridgeC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 F.M :=
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance klimBridgeC2 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 2 F.M :=
+    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 2 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 def KLimBlowupLimitBridge (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∀ K : ℝ → ℝ, (∀ A, 0 < K A) →
-    (∀ (D : RealTimeInterval) (F : PointedFlowData.{u, 0, 0} (I := I3) D),
-        KLim (I := I3) kappa F → F.S.scalar 0 F.basepoint = 1 →
+    (∀ (D : RealTimeInterval) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D),
+        KLim (I := ThreeSpaceModel) kappa F → F.S.scalar 0 F.basepoint = 1 →
           ∀ A : ℝ, 0 ≤ A → ∀ m : ℕ, ∀ y : F.M,
-            riemannianEDistOf (I := I3) (F.S.base.metric 0) F.basepoint y ≤
+            riemannianEDistOf (I := ThreeSpaceModel) (F.S.base.metric 0) F.basepoint y ≤
               ENNReal.ofReal A →
-            curvDerivNorm (I := I3) m (F.S.base.metric 0) y ≤
+            curvDerivNorm (I := ThreeSpaceModel) m (F.S.base.metric 0) y ≤
               shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K A)
                 (Real.sqrt (K A)) * K A) →
       ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, TerminalDerivativeBounds X
 
-theorem terminalDerivativeBoundProducer_of_kLimTerminalDerivativeBound_and_blowupBridge
+theorem exists_terminalDerivativeBounds_of_kLimTerminalDerivativeBound_and_blowupBridge
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hK : KLimTerminalDerivativeBound.{u, 0, 0} (I := I3) kappa)
+    (hK : KLimTerminalDerivativeBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
     (hb : KLimBlowupLimitBridge.{u} kappa sigma Phi) :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi := by
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi := by
   obtain ⟨K, hKpos, hKbound⟩ := hK
   exact hb K hKpos fun D F hKL hbase A hA m y hy =>
     hKbound D F hKL hbase A hA m y hy
 
-theorem terminalDerivativeBoundProducer_of_harnackCollapseBound_and_blowupBridge
+theorem exists_terminalDerivativeBounds_of_harnackCollapseBound_and_blowupBridge
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : KLimHarnackCollapseBound.{u, 0, 0} (I := I3) kappa)
+    (h : KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
     (hb : KLimBlowupLimitBridge.{u} kappa sigma Phi) :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi :=
-  terminalDerivativeBoundProducer_of_kLimTerminalDerivativeBound_and_blowupBridge
-    (kLimTerminalDerivativeBound_of_harnackCollapseBound (I := I3)
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi :=
+  exists_terminalDerivativeBounds_of_kLimTerminalDerivativeBound_and_blowupBridge
+    (kLimTerminalDerivativeBound_of_harnackCollapseBound (I := ThreeSpaceModel)
       (by simp [ThreeSpace]) h) hb
 
 end ThreeSpace

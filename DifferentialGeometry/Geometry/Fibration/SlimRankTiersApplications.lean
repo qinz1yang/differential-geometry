@@ -31,7 +31,7 @@ theorem slim_reference_bounds_of_preimage
     (hσs1 : σs < 1 / 100) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (1 / 2 / 100))
     (i : L.slim.finite_centres.toFinset) {p q : X} (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 8 * 10 ^ 5 * Δ)
-    (hpq : cgpProjMap L Z (cgpQ3Tags L Z) q = cgpProjMap L Z (cgpQ3Tags L Z) p) :
+    (hpq : cgpProjMap L Z (cgpSlimProjectionTags L Z) q = cgpProjMap L Z (cgpSlimProjectionTags L Z) p) :
     q ∈ ball i.1 (95 / 100 * (1000000 * Δ) * ρ i.1) ∧
       (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q =
         (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p ∧

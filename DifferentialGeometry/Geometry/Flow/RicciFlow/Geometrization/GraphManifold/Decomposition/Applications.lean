@@ -17,7 +17,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem exists_graph_threshold_disj_of_rimProduct_bindings (K : ℕ) (A : ℝ → ℝ)
+theorem exists_graph_threshold_disj_of_rimProduct_bindings_of_rawGraph_or_nonnegativeSectional (K : ℕ) (A : ℝ → ℝ)
     (closedBinding : ∃ D : ClosedEarlyData, ∃ T : ClosedThresholds D,
       ∀ (R : ClosedRegister D T) (n : ℕ), max 2 R.later.tail ≤ n →
         ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -63,7 +63,7 @@ theorem exists_graph_threshold_disj_of_rimProduct_bindings (K : ℕ) (A : ℝ �
   · obtain ⟨C, hC⟩ := hcb Rc _ le_rfl W g hfin hcol
     exact consumer W C.cert hC
   · obtain ⟨E, ⟨C, hC⟩, -⟩ := hbb Rb _ le_rfl W g B hvol hder
-    exact exists_boundary_presentation_of_rimProduct_of_consumer consumer W B C hC
+    exact exists_boundary_presentation_of_rimProduct_of_certificatePresentation consumer W B C hC
 
 theorem exists_graph_threshold_disj_of_rimProduct_bindings_of_steps (K : ℕ) (A : ℝ → ℝ)
     (hL1 : ∀ {W : CompactCarrier.{u}} (C : BallHandleCycle W), C.RimProduct →
@@ -151,7 +151,7 @@ theorem exists_graph_threshold_disj_of_rimProduct_bindings_of_steps (K : ℕ) (A
             (W.model.boundary W.Carrier = ∅ ∧
               ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
-  exists_graph_threshold_disj_of_rimProduct_bindings K A closedBinding boundaryBinding
+  exists_graph_threshold_disj_of_rimProduct_bindings_of_rawGraph_or_nonnegativeSectional K A closedBinding boundaryBinding
     fun W _ _ _ D hprod => exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct_of_steps
       hL1 hS5 hN2 hN3 hA4 hA3 W D hprod
 

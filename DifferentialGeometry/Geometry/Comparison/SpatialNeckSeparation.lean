@@ -23,11 +23,11 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-private theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric I3 M) (x : M)
+private theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M)
     (r : ℝ) : IsClosed (riemannianClosedBallOf g x r) := by
   have hdist : Continuous (fun z => riemannianEDistOf g x z) := continuous_riemannianEDist g x
   exact isClosed_le hdist continuous_const
@@ -37,7 +37,7 @@ private theorem ofReal_le_of_le_add {a b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c)
   rw [← ENNReal.ofReal_add hb hc] at h
   exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg hb hc)).mp h
 
-private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemannianMetric I3 M)
+private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemannianMetric ThreeSpaceModel M)
     {x y : M} {ell r : ℝ} (hell : 0 < ell) (hy : ENNReal.ofReal ell ≤ riemannianEDistOf g x y)
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) :
@@ -66,7 +66,7 @@ private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemanni
 
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem minimizingArm_edistOf_eq {g : SmoothRiemannianMetric I3 M} {x : M}
+private theorem minimizingArm_edistOf_eq {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
     (a : MinimizingArm g x) {y z : ℝ} (hy : y ∈ Icc (0 : ℝ) a.length)
     (hz : z ∈ Icc (0 : ℝ) a.length) :
     riemannianEDistOf g (a.point y) (a.point z) = ENNReal.ofReal |y - z| := by
@@ -84,22 +84,22 @@ private theorem minimizingArm_edistOf_eq {g : SmoothRiemannianMetric I3 M} {x : 
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem minimizingArm_continuousOn_point {g : SmoothRiemannianMetric I3 M} {x : M}
+private theorem minimizingArm_continuousOn_point {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
     (a : MinimizingArm g x) : ContinuousOn a.point (Icc 0 a.length) := by
-  let : RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace I3 : M → Type _) :=
+  let : RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : M → Type _) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) I3
+  let : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) ThreeSpaceModel
   let : RegularSpace M := inferInstance
-  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I3 M
+  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric ThreeSpaceModel M
   have hlip : LipschitzOnWith 1 a.point (Icc 0 a.length) := by
     intro y hy z hz
-    rw [IsRiemannianManifold.out (I := I3) (a.point y) (a.point z), ENNReal.coe_one,
+    rw [IsRiemannianManifold.out (I := ThreeSpaceModel) (a.point y) (a.point z), ENNReal.coe_one,
       one_mul, edist_dist, Real.dist_eq]
     exact le_of_eq (minimizingArm_edistOf_eq a hy hz)
   exact hlip.continuousOn
 
-private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
+private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {D r : ℝ} (hD : 7 < D)
     (hcentral : nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆
       riemannianClosedBallOf g x (7 / Real.sqrt (metricScalarAt g x)))
@@ -143,7 +143,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric I3 M} {eps
   · exact absurd (hT hyT) (disjoint_left.mp hWW' hyW)
 
 theorem SpatialNeck.exists_minimizing_arms_of_locally_separating_central_sphere
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D r : ℝ} (hD : 28 ≤ D) (hr : 3 * (D / Real.sqrt (metricScalarAt g x)) < r)
     (hK : IsCompact (riemannianClosedBallOf g x r))
     (hcentral : nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆

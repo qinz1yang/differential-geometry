@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.ShortBufferSupplierBSTG
+import DifferentialGeometry.Geometry.Collapse.ShortBufferBounds
 import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
 
 set_option autoImplicit false

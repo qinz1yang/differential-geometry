@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterScalarControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaRescaledCurvatureFrame
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterNormalizedProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterNormalizedScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeparationCeiling
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -288,7 +288,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
                   ENNReal.ofReal ((L k - 2) / Real.sqrt (R k)) →
               4 * R k ≤ metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage v) v) z →
               (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z) →
-      J10Blk (fun k => (F.tower.history (ind k)).rescale (c k) (hc k)) t y'
+      depthExtensionBlock (fun k => (F.tower.history (ind k)).rescale (c k) (hc k)) t y'
         (centerScalar (fun k => (F.tower.history (ind k)).rescale (c k) (hc k)) t y')) →
       ∀ Aseed : ℝ, 1 < Aseed →
       ∀ (T r : ℝ), 0 < T → 0 < r → ∃ Kt : ℝ, 0 ≤ Kt ∧
@@ -348,8 +348,8 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
               ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
                 (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
   obtain ⟨ε₁, hε₁, hG1⟩ := exists_canonicalCenterFamily_of_not_tracedRegion.{u}
-  obtain ⟨ε₂, hε₂, hW⟩ := hwitC_hderivC_of_hPN_anyPos_le.{u}
-  obtain ⟨ε₃, hε₃, hKap⟩ := hkappaC_R4frame_Rc_of_fresh.{u}
+  obtain ⟨ε₂, hε₂, hW⟩ := exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of_dist_le_atHalfDepth.{u}
+  obtain ⟨ε₃, hε₃, hKap⟩ := exists_kappa_volume_lower_bound_of_rescaled_curvature.{u}
   refine ⟨min (min ε₁ ε₂) ε₃, lt_min (lt_min hε₁ hε₂) hε₃, ?_⟩
   intro P g F ε C1 C2 Ctime pF records hcanF hacc hord hrad hε hεX hεN hεcone hC20 q hanti hδq
     recQ hrecent hfine hTD hsupA hsepWK hJ10 Aseed hA T r hT hr
@@ -357,13 +357,13 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
     hrecent (1 / (2 * ((k : ℝ) + 1)))
       (one_div_pos.2 (mul_pos two_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) one_pos)))
   obtain ⟨Tδ, hTδ0, hTδ⟩ := exists_late_recenter hδq
-  obtain ⟨phi, hphi, hpinK, -⟩ := hpinch_core_of_HIProp F
+  obtain ⟨phi, hphi, hpinK, -⟩ := exists_admissiblePinchingFunction_of_hamiltonIvey F
     (fun n => by
-      obtain ⟨a, ha, h⟩ := exists_initialHI F
+      obtain ⟨a, ha, h⟩ := exists_initial_hamilton_ivey_region_and_scalar_lower_bound_tower F
       exact ⟨a, ha, fun x => h n x⟩)
     (fun n => ⟨pF, ⟨records n⟩⟩)
   obtain ⟨κA, hκA, Tf, hsupK⟩ := hsupA Aseed hA
-  obtain ⟨Θb, hΘb⟩ := hbcadC_R4center_Rc F hεcone hC20 q hanti hδq recQ hrecent hfine hTD hsupA
+  obtain ⟨Θb, hΘb⟩ := backward_scalar_bound_on_traced_ball_of_center_normalization F hεcone hC20 q hanti hδq recQ hrecent hfine hTD hsupA
   by_contra hcon
   refine hG1 (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) F records hcanF
     (hacc.trans ((min_le_left _ _).trans (min_le_left _ _))) hord hrad q Aseed
@@ -415,7 +415,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
     linarith only [hcmpL n, hRpos n]
-  have hhK := hK_R4center_of_env F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
+  have hhK := exists_anchored_scalar_bound_of_cutoff_records F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
     hphi hA hκA hsupK ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat
     hts hy' hcross hslab hclose hcompR hcmp hcmpL hgood'
@@ -547,7 +547,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing :
     have hvw : (1 / 2 : ℝ) ≤ v :=
       (half_le_self zero_le_one).trans ((hone n).trans (hn.trans hv))
     have hvj : (v : ℝ) < (K n).time (i n).succ := lt_of_le_of_lt hvt (hslab n).2
-    exact ObservedHistory.curvatureLB_stage_of_eventPinched (K n) (hpinK ind c hc n) v hvw
+    exact ObservedHistory.curvature_operator_lower_bound_of_event_pinched (K n) (hpinK ind c hc n) v hvw
       (i n) hvj _
   obtain ⟨σd, hσd, hDE⟩ := ObservedHistory.exists_subseq_forall_depthExtendable_kappaC Kh t y'
     Rc hRcpos hRclim hhsurvive hanchor0 hhextend hr₀pos hκA hhseed hκA (fun _ => 1 / 200) hradiic

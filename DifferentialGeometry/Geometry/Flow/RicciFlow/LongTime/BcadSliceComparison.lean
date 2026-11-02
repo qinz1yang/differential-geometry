@@ -136,7 +136,7 @@ theorem ObservedHistory.hbcadC_of_slice_data
           C * R n := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
     Topology.ObservedHistory.hbcadC_of_slice_dichotomy_open.{u}
-  have hsl := Topology.ObservedHistory.hsliceRC_of_slice_data hεle hκ hphi hη₃ hLc htj hrecK hqcan hpar
+  have hsl := Topology.ObservedHistory.slice_dichotomy_of_sliceData hεle hκ hphi hη₃ hLc htj hrecK hqcan hpar
     hscaleK hpinchK0 hslabK ha₀ hHI0 hlow0 Kh hKh σ y R hσ hRpos hqR hRt Tn aSeed haT hsT has pT
     seedTrace L hL hwin hdistQC ρV hρV hUVC
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by

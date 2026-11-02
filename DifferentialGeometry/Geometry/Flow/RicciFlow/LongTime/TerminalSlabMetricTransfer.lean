@@ -78,7 +78,7 @@ theorem abs_derivWithin_terminalSlab_scalar_le_of_stageMetric (K : RetainedCoreH
 
 end RetainedCoreHistory
 
-theorem ObservedHistory.hderSelGF_of_selection_sameSlab_Cg
+theorem ObservedHistory.scalar_derivWithin_abs_le_of_sameSlab_selection
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
@@ -197,7 +197,7 @@ theorem ObservedHistory.hderSelGF_of_selection_sameSlab_Cg
     exact hv.1
   exact (K n).abs_derivWithin_terminalSlab_scalar_le_of_stageMetric hfin (G n) (hG n) hvact.symm v x _ hptx (hgoodv.2 htv hvh)
 
-theorem ObservedHistory.hgradGF_of_selection_sameSlab_Cg
+theorem ObservedHistory.scalarDifferential_abs_le_of_sameSlab_selection
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}

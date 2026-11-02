@@ -99,7 +99,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_lRegularizedAction_minimizer
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     {T u v : ℝ} (_hu : 0 ≤ u) (huv : u < v) (B : ℝ) (_hB : 0 ≤ B)
     (_hscalar : ∀ r ∈ Ioo u v, ∀ z : M, -B ≤ S.scalar (T - r ^ 2) z)
     (hreg : ∀ r ∈ Icc u v, T - r ^ 2 ∈ D.regular)

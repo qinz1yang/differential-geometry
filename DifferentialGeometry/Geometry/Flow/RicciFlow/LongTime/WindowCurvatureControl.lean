@@ -163,7 +163,7 @@ theorem exists_hgeom_of_window_dichotomy :
             (3 / (ℓ / Real.sqrt (R n)) ^ 2) *
               ((Hs n).stageMetric e.castSucc t').inner z ξ ξ) := by
   obtain ⟨η₃, Cup, Lc, h1, h2, h3, hscalW⟩ := ObservedHistory.hscal_of_window_dichotomy.{u}
-  obtain ⟨ε₀, hε₀, hG⟩ := exists_hgeom_of_K0_pinching.{u}
+  obtain ⟨ε₀, hε₀, hG⟩ := exists_epsilon_uniformRmNormSqBound_and_ricciTensorBound_of_pinching.{u}
   refine ⟨η₃, Cup, Lc, h1, h2, h3, ε₀, hε₀, ?_⟩
   intro Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate a₀ ha₀ hpin hW
   exact hG Hs t p aSeed haT seedTrace s hst has y R r hR hsmall hclock hX hwin hlate ha₀ hpin

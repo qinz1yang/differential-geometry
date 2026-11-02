@@ -224,7 +224,7 @@ theorem slimCentre_orientation_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ
                 Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯
                   (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) := by
   obtain ⟨βnew, hβnew, Hnew⟩ :=
-    slimChart_oriented_packet_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos hv 𝒜 hεm Rm
+    slimChart_oriented_zeroLevel_sphere_or_torus_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos hv 𝒜 hεm Rm
   refine ⟨βnew, hβnew, ?_⟩
   intro β₁ hβ hβb X mX slimInst1 slimInst2 slimInst3 g hmetric oM ρ hρpos j a ha hdata hslim
   obtain ⟨Z, mZ, z, hD, αs, c, hc1, hc2, hc3, hc4⟩ := hslim
@@ -392,7 +392,7 @@ private theorem slimOrientationTailBound_apply {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) 
                   (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) :=
   (Classical.choose_spec (slimCentre_orientation_upgrade_threshold.{u}
     hΔ1 hσs hσs1 K hK hv 𝒜 hεm Rm)).2 β₁ hβ hβm
-theorem eventually_simultaneous_slim_packets_with_orientation_reordered
+theorem eventually_simultaneous_slim_cover_with_orientation
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

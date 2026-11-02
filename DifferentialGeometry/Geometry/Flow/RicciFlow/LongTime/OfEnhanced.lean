@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MGLAdmission
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MargulisThickBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.A09
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyExistence
 import DifferentialGeometry.Geometry.Hyperbolic.EndCountCkStability
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Nonempty
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -27,7 +27,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ckErr_O19_eq (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+theorem ckErr_eq_hyperbolic_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (k : ℕ) (p : H.Carrier) :
     LongTime.ckErr H g' c f k p = Geometry.Hyperbolic.ckErr H g' c f k p := rfl
@@ -60,7 +60,7 @@ theorem exists_late_cut_family_of_enhanced {P : OrientedThreeStage.{u}} {g : P.M
     Nonempty (LateCutFamily F K slices) := by
   have hadm' : hasAnalyticAdmissibility F δ := hasAnalyticAdmissibility_of_full hadm
   obtain ⟨E⟩ := hadm
-  exact LongTime.A09_of_supplies (F := F) (K := K) (hK := hK) (δ := δ) (hadm := hadm')
+  exact LongTime.exists_lateCutFamily_of_supplies (F := F) (K := K) (hK := hK) (δ := δ) (hadm := hadm')
     (hdec := hdec) (slices := slices) (htimes := htimes) (hnonempty := hnonempty)
     (hHG03 := nonempty_hyperbolicTruncation.{u})
     (Hp := E.toAnalyticSurgeryProfile)

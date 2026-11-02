@@ -48,7 +48,7 @@ theorem hpin_of_prefixLast {K : ℕ → RetainedCoreHistory.{u}} {pF : ℕ → C
     (ha₀ n) (fun x => (hHI n x).1) (fun x => (hHI n x).2)).1 _ τ
     ((K n).toHistory.activeStage_mem τ) x).1
 
-theorem hdistW_eventSlab_of_hgood_local_initialHI :
+theorem seed_trace_edist_le_add_drift_of_hgood_event_slab_initial_hamilton_ivey :
       ∀ {Ctime : ℝ≥0},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
@@ -222,7 +222,7 @@ theorem hdistW_eventSlab_of_hgood_local_initialHI :
     C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace L r Cg εg C1g C2g Ctg hCg hεg
     hgood Cgrad hC2 hseedTop hL hsmall hclock hRr hwin 0 le_rfl hpinT
 
-theorem hdistW_finalSlab_of_hgood_local_initialHI :
+theorem seed_trace_edist_le_add_drift_of_hgood_last_slab_initial_hamilton_ivey :
       ∀ {Ctime : ℝ≥0},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →

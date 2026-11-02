@@ -1,5 +1,5 @@
 import Mathlib.Topology.UniformSpace.HeineCantor
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.BallContinuityPortHGI
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.BallContinuity
 import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
 

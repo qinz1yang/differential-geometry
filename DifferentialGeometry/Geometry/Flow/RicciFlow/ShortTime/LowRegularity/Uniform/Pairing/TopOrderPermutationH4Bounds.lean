@@ -397,7 +397,7 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
         ring
   have hcap_nonneg : 0 ≤ Cmor * C2 * R :=
     mul_nonneg (mul_nonneg hCmor hC2) hR
-  have hholderLT := fiber_mul3_linf22 (I := I) (M := M) g
+  have hholderLT := fiber_tripleProduct_linfty_l2_l2_integral_le (I := I) (M := M) g
     0 2 0 4 0 2 T D2LT V (Cmor * C2 * R) hcap_nonneg hTcap
   have htermLT : |Inner.inner ℝ V YLT| ≤ B * R * z ^ 2 := by
     calc
@@ -595,7 +595,7 @@ theorem top_order_path_pairing_diagonal_h4_uniform_bound
       (ricciDeTurckTopOrderPathIntegral_inner (I := I) (M := M) g T T T V hδ₀_lt
         hδ hδZ qA qB q epsilon)
   have hcap_nonneg : 0 ≤ Cmor * C2 * R := by positivity
-  have hholder := fiber_mul3_linf22 (I := I) (M := M) g
+  have hholder := fiber_tripleProduct_linfty_l2_l2_integral_le (I := I) (M := M) g
     0 2 0 4 0 2 T D2T V (Cmor * C2 * R) hcap_nonneg hTcap
   have hpair : |Inner.inner ℝ V QTT| ≤
       Kedge * ((Cmor * C2 * R) * (C3 * y) * z) := by

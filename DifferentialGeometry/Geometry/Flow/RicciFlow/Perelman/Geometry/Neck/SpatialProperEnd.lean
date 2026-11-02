@@ -14,16 +14,16 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem SpatialNeck.exists_at_graph_band_point_of_tolerance
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 156000)
     (f : Sphere 2 → ℝ) (hfsmall : ∀ q, |f q| < 1 / 10)
-    (A : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hformula : ∀ q t, A (q, t) = nk.map (q, f q + (3 - f q) * t))
     (q : Sphere 2) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
     ∃ out : SpatialNeck g (13000 * eps) (A (q, t)),
       out.center = q ∧ out.map = partialDiffeomorphTransMixed
-        (DifferentialGeometry.Geometry.Metric.cylinderAxialDiffeomorph (I := I2) (M := Sphere 2)
+        (DifferentialGeometry.Geometry.Metric.cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2)
           (f q + (3 - f q) * t) 1 (by norm_num)).toPartialDiffeomorph nk.map := by
   have ha : |f q + (3 - f q) * t| ≤ 4 := by
     have hf := abs_lt.mp (hfsmall q)
@@ -36,10 +36,10 @@ theorem SpatialNeck.exists_at_graph_band_point_of_tolerance
 
 theorem SpatialNeck.exists_at_central_band_point_of_tolerance
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 156000)
-    (A : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hcentral : A '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆
       nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4))
     (q : Sphere 2) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :

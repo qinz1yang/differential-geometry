@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
 import DifferentialGeometry.Geometry.Fibration.StageChainBasesManifold
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainBasesManifold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainRowsEZ
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
 
 set_option autoImplicit false
 
@@ -19,13 +19,13 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 theorem eventually_stage_submersion (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
@@ -37,9 +37,9 @@ theorem eventually_stage_submersion (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ᶠ m in atTop,
         ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
-          ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
+          ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             type_of% S.submersion_manifold := by
-  have key := exists_closedChainEZRowsSource K hK A hA Wseq gseq hf hg
+  have key := exists_closedFamily_with_oriented_chain K hK A hA Wseq gseq hf hg
   refine key.imp fun T hT => ⟨hT.1, hT.2.1, fun R => ?_⟩
   exact (hT.2.2.2.2 R).imp fun εr h => h.imp fun δ h => h.imp fun Λz ht =>
     eventually_atTop.mpr ⟨R.later.tail, fun m hm => (ht m hm).imp fun M hM =>

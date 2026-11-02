@@ -67,8 +67,8 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_ceiling_full_neck (P : Or
       2 ≤ pB.modelOrder →
       ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
         ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-        ∃ W : SpatialCanonicalWitness s.metric Γ.epsilon (C1ceil.{u} Γ)
-            (C2ceil.{u} Γ) x,
+        ∃ W : SpatialCanonicalWitness s.metric Γ.epsilon (surgeryFirstCeiling.{u} Γ)
+            (surgerySecondCeiling.{u} Γ) x,
           W.capTubeHasNeckChart Γ.epsilon ∧
           ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ)
@@ -77,7 +77,7 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_ceiling_full_neck (P : Or
                 G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
-    A12EnhancedFullConclusion P g := by
+    enhancedSurgeryFullExistence P g := by
   obtain ⟨Cdist, Γ, hmake⟩ := hpbase_of_provider P g
   obtain ⟨εκ, hεκ, hKp⟩ := hK
   obtain ⟨εsp, hεsp, hspinep⟩ := hspine
@@ -166,7 +166,7 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_ceiling_full_neck (P : Or
   have hS17 := compatibleCapsSupply_of_eventDelta records
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
   exact a12EnhancedFull_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
-    C1ceil.{u} Γ, C2ceil.{u} Γ, hTower, rfl,
+    surgeryFirstCeiling.{u} Γ, surgerySecondCeiling.{u} Γ, hTower, rfl,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ, hκanti, hδanti, hρanti,
     historyCanonicalSupply_mono hcan (oldC1_le.{u} Γ)
       (oldC2_le.{u} Γ), hnc, hδlim, hrecent, hS8, hlinkS, hTD, hlate,
@@ -185,8 +185,8 @@ theorem hfull_ceiling (P : OrientedThreeStage.{u}) (g : P.Metric) :
       2 ≤ pB.modelOrder →
       ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
         ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-        ∃ W : SpatialCanonicalWitness s.metric Γ.epsilon (C1ceil.{u} Γ)
-            (C2ceil.{u} Γ) x,
+        ∃ W : SpatialCanonicalWitness s.metric Γ.epsilon (surgeryFirstCeiling.{u} Γ)
+            (surgerySecondCeiling.{u} Γ) x,
           W.capTubeHasNeckChart Γ.epsilon ∧
           ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ)
@@ -234,7 +234,7 @@ theorem a12EnhancedFull_of_gaps_noFull (P : OrientedThreeStage.{u}) (g : P.Metri
       pB.modelAccuracy ≤ εP6 Γ → capWindowRadius + 1 ≤ pB.modelRadius → 2 ≤ pB.modelOrder →
       CanonicalLateCore F Γ.epsilon (max Γ.C1s Γ.Cbirth)
         (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ)))) :
-    A12EnhancedFullConclusion P g :=
+    enhancedSurgeryFullExistence P g :=
   exists_enhancedSurgeryProfileFull_of_spine_and_ceiling_full_neck P g hK hspine hP6b (hfull_ceiling P g)
 
 end DifferentialGeometry.RicciFlow.LongTime

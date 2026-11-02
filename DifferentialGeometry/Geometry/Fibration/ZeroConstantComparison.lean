@@ -57,22 +57,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
 
 local instance instMetricNZ_TCP03Z_KA5
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNZ_TCP03Z_KA5
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCZ_TCP03Z_KA5
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem zero_component_saturation
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈ P.zero.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius)
@@ -81,14 +81,14 @@ theorem zero_component_saturation
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
       ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k z - dist k i)) -
-        A (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i z)‖ <
+        A (circleRaw P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i z)‖ <
         E₀) :
     ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧
       1 - (γ + ζ + E₀ + β 2) ≤
         (P.zero.zero k hk).radius * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w₀ ∧
       1 - (γ + ζ + E₀ + β 2) ≤
         A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀) 0 := by
-  let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+  let P' := P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas
   have hri := hρ i
   have hγ0 := circle_quality_nonneg P' hi
   have hE0 : 0 ≤ E₀ := by
@@ -133,7 +133,7 @@ theorem zero_component_saturation
   exact ⟨w₀, hw₀, by linarith, by linarith⟩
 
 theorem circle_zero_derivative_comparison
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈ P.zero.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius)
@@ -142,7 +142,7 @@ theorem circle_zero_derivative_comparison
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
       ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k z - dist k i)) -
-        A (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i z)‖ <
+        A (circleRaw P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i z)‖ <
         E₀)
     (w : TangentSpace 𝓘(ℝ, E3) x) :
     ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
@@ -150,7 +150,7 @@ theorem circle_zero_derivative_comparison
         A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
       2 * Real.sqrt (4 * (γ + ζ + E₀ + β 2) + (γ + ζ + E₀ + β 2) ^ 2) *
         Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+  let P' := P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas
   have hri := hρ i
   have hR := (P.zero.zero k hk).radius_pos
   let _ := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
@@ -271,8 +271,8 @@ theorem circle_zero_derivative_comparison
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hRz (Real.sqrt_nonneg _))
 
-theorem zero_value_lc67
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+theorem zero_radial_value_comparison
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {k : X} (hk : k ∈ P.zero.centres) {r : ℝ} (hr : 0 < r) (x y : X) :
     |(P.zero.zero k hk).radius / r *
         ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial y) -
@@ -310,31 +310,31 @@ theorem zero_value_lc67
     _ = εr * (r⁻¹ * dist x y) := by field_simp
 
 theorem circle_zero_value_comparison
-    (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+    (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (hγ : 0 ≤ γ) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈ P.zero.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
-        A (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x)‖ <
+        A (circleRaw P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas i x)‖ <
         E₀) :
     ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
           ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial i)) -
         A (cgpCircleCoord P.toLocalChartFamily i hi x)‖ <
       εr * ((ρ i)⁻¹ * dist x i) + E₀ + γ := by
-  let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+  let P' := P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas
   have hri := hρ i
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]; have := mem_ball.mp hx; linarith
   have hvi : ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x‖ < γ := by
     have h := (circleAdapted_physical P' hγ hi).1 x hxi
-    rw [circleRaw_KA3_eq P' hi]
+    rw [circleRaw_eq_fst_split P' hi]
     exact h
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
   have h3 : ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x)‖ < γ := by
     refine lt_of_le_of_lt ?_ hvi
     have := A.le_opNorm (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x)
     nlinarith [norm_nonneg (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x)]
-  have h1 := zero_value_lc67 P hk hri x i
+  have h1 := zero_radial_value_comparison P hk hri x i
   set a := (P.zero.zero k hk).radius / ρ i *
     ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial i) with ha
   set c := (ρ i)⁻¹ * (dist k x - dist k i) with hcdef
@@ -365,7 +365,7 @@ theorem exists_coisometric_zero_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : 
       {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ}
-      (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+      (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
         T V ζ Λz),
       0 ≤ Λ → 1 ≤ Δ → 1000000 * Δ * Λ < 1 / 100000 → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ → γ ≤ γ₀ → β 1 ≤ η₁ → 0 < ζ →
@@ -377,7 +377,7 @@ theorem exists_coisometric_zero_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : 
           A₀.comp (ContinuousLinearMap.adjoint A₀) = ContinuousLinearMap.id ℝ _ ∧
           (∀ x, dist x i < 1000 * ρ i →
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
-              A₀ (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+              A₀ (circleRaw P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas
                 i x)‖ < θ ^ 2 / 2000) ∧
           ∀ x ∈ ball i (10 * ρ i),
             ‖EuclideanSpace.single 0 ((P.zero.zero k hk).radius / ρ i *
@@ -393,7 +393,7 @@ theorem exists_coisometric_zero_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : 
   refine ⟨σz, hσz, hσz1, θ ^ 2 / 2000, hE₀, θ ^ 2 / 1000, by positivity, ηz, hηz, ?_⟩
   intro X mX _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz P hΛ
     hΔ hLΛ he hT hν3 hβ3 hβ2σ hβ2 hγ hβ1 hζ hζθ hεr hΛz hσL i hi k hk hmeet
-  let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
+  let P' := P.toLocalChartAtlasWithResidual.toLocalChartAtlasWithEdgeDisk.toLocalChartAtlas
   have hri := hρ i
   have hγ0 := circle_quality_nonneg P' hi
   have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
@@ -402,7 +402,7 @@ theorem exists_coisometric_zero_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : 
   have hβ1000 : β 2 ≤ 1 / 1000 := by linarith only [hβ2, hθ21]
   have hE1 : θ ^ 2 / 2000 ≤ 1 := by linarith only [hθ21]
   obtain ⟨A, hA, hTR⟩ := hzero P hΛ hΔ hLΛ he hT hν3 hβ3 hβ2σ hβ1 hσL i hi k hk hmeet
-  have hin := circle_zero_shell_inputs P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hΛz i hk hmeet
+  have hin := circle_zero_shell_inputs P.toLocalChartAtlasWithResidual hΛ hΔ hLΛ he hT hΛz i hk hmeet
   obtain ⟨-, -, hΛi⟩ := hin i (mem_ball_self (by positivity))
   refine ⟨A, hA, hTR, fun x hx => ⟨?_, fun w => ?_⟩⟩
   · have hv := circle_zero_value_comparison P hγ0 hi hk hx A hA

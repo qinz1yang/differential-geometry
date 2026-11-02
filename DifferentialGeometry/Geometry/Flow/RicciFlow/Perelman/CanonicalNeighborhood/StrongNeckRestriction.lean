@@ -16,16 +16,16 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {U : TopologicalSpace.Opens M} {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {S' : SolutionOn (I := I3) (M := U) D}
+  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {S' : SolutionOn (I := ThreeSpaceModel) (M := U) D}
   {eps t : ℝ} {x : U}
 
 def StrongNeck.restrictOpen (nk : StrongNeck S eps (x : M) t)
     (hS : ∀ τ, S'.base.metric τ = (S.base.metric τ).restrictOpen U)
     (hmap : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ U) :
     StrongNeck S' eps x t := by
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U ⟨x⟩
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨x⟩
   let F := nk.map.trans i.symm
   have hdom : univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ ⊆ F.source := by
@@ -44,17 +44,17 @@ def StrongNeck.restrictOpen (nk : StrongNeck S eps (x : M) t)
     rw [hitarget]
     exact hmap ⟨y, hy, rfl⟩
   have hdf (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
-      mfderiv IC I3 F y = mfderiv IC I3 nk.map y := by
+      mfderiv CylinderModel ThreeSpaceModel F y = mfderiv CylinderModel ThreeSpaceModel nk.map y := by
     have hlocal : (fun z => (F z : M)) =ᶠ[𝓝 y] nk.map :=
       Filter.eventuallyEq_of_mem ((isOpen_univ.prod isOpen_Ioo).mem_nhds hy) hval
     have hFd := (F.contMDiffOn_toFun.contMDiffAt
       (F.open_source.mem_nhds (hdom hy))).mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-    have hcomp := mfderiv_comp y (hasMFDerivAt_subtype_val (I := I3) U (F y)).mdifferentiableAt hFd
+    have hcomp := mfderiv_comp y (hasMFDerivAt_subtype_val (I := ThreeSpaceModel) U (F y)).mdifferentiableAt hFd
     rw [mfderiv_subtype_val] at hcomp
-    have heq : mfderiv IC I3 (fun z => (F z : M)) y = mfderiv IC I3 nk.map y :=
+    have heq : mfderiv CylinderModel ThreeSpaceModel (fun z => (F z : M)) y = mfderiv CylinderModel ThreeSpaceModel nk.map y :=
       hlocal.mfderiv_eq
     ext v
-    have hc : mfderiv IC I3 (fun z => (F z : M)) y v = mfderiv IC I3 F y v :=
+    have hc : mfderiv CylinderModel ThreeSpaceModel (fun z => (F z : M)) y v = mfderiv CylinderModel ThreeSpaceModel F y v :=
       DFunLike.congr_fun hcomp v
     exact hc.symm.trans (DFunLike.congr_fun heq v)
   have hR : S'.scalar t x = S.scalar t (x : M) := by

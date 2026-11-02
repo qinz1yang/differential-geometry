@@ -19,8 +19,8 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem cornerRank_surjective_rb {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
-    {R : StageCutRows74 A D}
+theorem cornerRank_surjective_rb {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
+    {R : CutRows A D}
     (e : R.edge.EdgeEnd) (Fh : R.slimPieces.ResidualFace) (p : R.circle.domain)
     (hpS : (p : W.Carrier) ∈ R.edge.source) (hpe : R.edge.proj ⟨p, hpS⟩ = e.1)
     (hph : R.edge.height ⟨p, hpS⟩ = R.edge.level)
@@ -111,13 +111,13 @@ theorem mfderiv_pair_apply {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod, mfderiv_prodMk hf hg]
   rfl
 
-namespace StageCutRows74
+namespace CutRows
 
-variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (R : StageCutRows74 A D)
+variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} (R : CutRows A D)
 
-theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
+theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (regionM1 A.zero A.cusp) D.slimSet)
+      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (rimBase : R.edge.Base → R.circle.Base)
     (hrim : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c))
     (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical) (hsub : D.edgeSet ⊆ D.M₂)
@@ -149,9 +149,9 @@ theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) (rimBase e.1) w) ∧
         R.circle.cbase ∩ U' = {c'' | c'' ∈ U' ∧ ∀ f ∈ L, φ f c'' ≤ 0} := by
   classical
-  have hcl : IsClosedMap R.circle.proj := isClosedMap_circleBundle74 R.circleFacts
+  have hcl : IsClosedMap R.circle.proj := isClosedMap_circleBundle_proj R.circleFacts
   have hrelint := R.relInt_edgeSet_eq hreg hsub
-  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundle74 R.edgeFacts
+  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundleOfCut R.edgeFacts
   have hec : e.1 ∈ R.edge.cbase := R.edge.frontier_cbase_subset e.2
   have hfibrim : R.circle.fibre (rimBase e.1) = R.edge.rim e.1 := (hrim _ hec).symm
   obtain ⟨N', hN'o, hrimN', hN'eq⟩ := hNeq
@@ -250,7 +250,7 @@ theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     intro x hx
     obtain ⟨hPx, hxS, hπU', hxeq⟩ := hO x hx
     have hT : R.cornerT x = R.edge.height ⟨x, hxS⟩ - R.edge.level := by
-      simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte]
+      simp only [CutRows.cornerT, hxS, ↓reduceDIte]
     have hπC : R.edge.proj ⟨x, hxS⟩ ∈ R.edge.cbase ↔
         0 ≤ R.slimPieces.residualFn (F.horizontal e) x := by
       rw [hxeq]
@@ -292,7 +292,7 @@ theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
   have hcb : ∀ b' : R.circle.Base, b' ∈ V →
       (b' ∈ R.circle.cbase ↔ 0 ≤ Tb b' ∧ 0 ≤ hbb b') := by
     intro b' hbV
-    rw [StageCutRows74.mem_cbase_iff_fibre_subset (R := R)]
+    rw [CutRows.mem_cbase_iff_fibre_subset (R := R)]
     constructor
     · intro hsubM
       obtain ⟨_, x, hx, rfl⟩ := R.fibre_nonempty b'
@@ -316,7 +316,7 @@ theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
   obtain ⟨hpS, hpe, hph⟩ := hrimsrc _ hpr
   have hTc : Tb (rimBase e.1) = 0 := by
     have hT : R.cornerT p = 0 := by
-      simp only [StageCutRows74.cornerT, hpS, ↓reduceDIte, hph, sub_self]
+      simp only [CutRows.cornerT, hpS, ↓reduceDIte, hph, sub_self]
     rw [← hpc, ← hTbdesc p hpV, hT]
   have hhc : hbb (rimBase e.1) = 0 := by
     rw [← hpc, ← hbbdesc p hpV]
@@ -389,7 +389,7 @@ theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
       have hxV : R.circle.proj x ∈ V := by rw [hxb]; exact hbV
       obtain ⟨-, hxS, hπU', hxeq⟩ := hO x hxV
       have hT : R.cornerT x = R.edge.height ⟨x, hxS⟩ - R.edge.level := by
-        simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte]
+        simp only [CutRows.cornerT, hxS, ↓reduceDIte]
       have h0 : R.cornerT x = 0 := by
         rw [hTbdesc x hxV, hxb]
         exact hT0
@@ -397,7 +397,7 @@ theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
         rw [hT] at h0
         exact sub_eq_zero.1 h0
       have hxM3 : (x : W.Carrier) ∈ D.M₃ :=
-        ((StageCutRows74.mem_cbase_iff_fibre_subset (R := R)).1 hbc) ⟨x, hx, rfl⟩
+        ((CutRows.mem_cbase_iff_fibre_subset (R := R)).1 hbc) ⟨x, hx, rfl⟩
       have hh0 : 0 ≤ R.slimPieces.residualFn (F.horizontal e) x := ((hsign x hxV).1 hxM3).2
       have hbπ : 0 ≤ b (R.edge.proj ⟨x, hxS⟩) := by
         rw [← hxeq]
@@ -415,7 +415,7 @@ theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
         rw [← hz]
         exact hz2
       have hT : R.cornerT x = 0 := by
-        simp only [StageCutRows74.cornerT, hxS, ↓reduceDIte, hh, sub_self]
+        simp only [CutRows.cornerT, hxS, ↓reduceDIte, hh, sub_self]
       rw [← hxb, ← hTbdesc x hxV, hT]
   have hsign' : R.circle.cbase ∩ Vo = {c'' | c'' ∈ Vo ∧ (fun b' => -hbb b') c'' ≤ 0 ∧
       (fun b' => -Tb b') c'' ≤ 0} := by
@@ -453,6 +453,6 @@ theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     rw [e2, h1]
     exact neg_neg _
 
-end StageCutRows74
+end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

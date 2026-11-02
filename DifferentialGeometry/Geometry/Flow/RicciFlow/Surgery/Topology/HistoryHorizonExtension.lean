@@ -174,7 +174,7 @@ theorem exists_extendHorizon_gt :
       rfl
     refine ⟨T', h1, G, ?_, ?_⟩
     · rw [heq _ hlt.le]
-      exact H.final_initial hlt
+      exact H.horizon_slab_initial_metric hlt
     · intro τ hτ
       rw [hmet τ hτ]
       simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ

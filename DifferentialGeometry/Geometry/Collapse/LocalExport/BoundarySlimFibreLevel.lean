@@ -57,38 +57,38 @@ variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
   ζ Λz W g δn n B oM)
 
 def slimKappa1 (j : S.SlimIdx) :
-    BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ¹ :=
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ¹ :=
   (realToFin1 : ℝ →L[ℝ] ℝ¹).comp (S.slimKappa j)
 
 theorem slimKappa1_apply (j : S.SlimIdx)
-    (y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
+    (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     S.slimKappa1 j y = realToFin1 (S.slimKappa j y) :=
   rfl
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem slim_localInverse
-    (O : Cfs15StageOutput (gafStageDim 2) Kj (Ξ 2) (cw 2)
+    (O : CloudManifold (gafStageDim 2) Kj (Ξ 2) (cw 2)
       ((actualSlots S).stageCloud 2) ((actualSlots S).stageCloudEnlarged 2)
       (DP.stageRadius 2 (Sg 2)) (DP.stagePlane 2))
     (hO : C.toChain.slot 2 = .active O) (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 1000000 * Δ * S.rho j.1)
     (hη : |S.slimEta j.1 q| < 6 * (10 ^ 5 * Δ)) :
-    ∃ (V : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) (δ : ℝ)
-      (ζ : ℝ¹ → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
+    ∃ (V : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) (δ : ℝ)
+      (ζ : ℝ¹ → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)),
       IsOpen V ∧ C.toChain.nativeStageMap 2 q.val ∈ V ∧ 0 < δ ∧
       ContDiffOn ℝ ∞ ζ (ball (S.slimKappa1 j (C.toChain.nativeStageMap 2 q.val)) δ) ∧
       (∀ b ∈ ball (S.slimKappa1 j (C.toChain.nativeStageMap 2 q.val)) δ,
-        ζ b ∈ O.Z ∩ V ∧ S.slimKappa1 j (ζ b) = b) ∧
-      (∀ w ∈ O.Z ∩ V,
+        ζ b ∈ O.zeroSet ∩ V ∧ S.slimKappa1 j (ζ b) = b) ∧
+      (∀ w ∈ O.zeroSet ∩ V,
         S.slimKappa1 j w ∈ ball (S.slimKappa1 j (C.toChain.nativeStageMap 2 q.val))
           δ ∧ ζ (S.slimKappa1 j w) = w) := by
   have hnd : MDifferentiableAt W.model 𝓘(ℝ, ℝ)
@@ -136,7 +136,7 @@ theorem slim_norm_kappa_lt (j : S.SlimIdx) {p : W.Carrier}
     C.marker_pos (Sum.inr (Sum.inl j)) hy.1
   have herr := C.err_le (Sum.inr (Sum.inl j)) hζ
   have hv1 : ‖(S.slimMarker j :
-      BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   have h := norm_kappa_lt_four_of_piece (S.rho_pos j.1) (by positivity) hv1 herr
     (S.slimBlock_boundaryOriginalMap j p).2 (S.slimCutoffW_mem_Icc j p).2 hy
@@ -144,6 +144,6 @@ theorem slim_norm_kappa_lt (j : S.SlimIdx) {p : W.Carrier}
   rw [hk, ← Real.norm_eq_abs]
   exact h
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

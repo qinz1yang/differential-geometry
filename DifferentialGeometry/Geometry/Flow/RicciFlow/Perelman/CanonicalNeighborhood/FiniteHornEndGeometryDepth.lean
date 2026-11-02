@@ -14,7 +14,7 @@ universe u
 
 theorem exists_finiteHorn_end_geometry_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
-      [IsManifold I3 ∞ W] [SigmaCompactSpace W], ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
+      [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W], ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth →
       (∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
@@ -46,8 +46,8 @@ theorem hornEndGeometryDepth_pos : 0 < hornEndGeometryDepth.{u} :=
 
 theorem hornEndGeometryDepth_spec
     (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
-    [IsManifold I3 ∞ W] [SigmaCompactSpace W]
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+    [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (hdepth : hornEndGeometryDepth.{u} ≤ H.collarDepth) :
     (∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
       ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →

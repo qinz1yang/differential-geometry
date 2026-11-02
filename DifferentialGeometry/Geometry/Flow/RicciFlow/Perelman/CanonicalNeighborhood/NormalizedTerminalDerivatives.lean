@@ -26,7 +26,7 @@ private theorem exists_eventually_curvDerivNorm_le_on_scalar_sublevel
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ A : ℝ, ∀ m : ℕ,
             ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop, ∀ p : (X.term i).M,
               (X.term i).S.scalar 0 p ≤ A →
-                curvDerivNorm (I := I3) m ((X.term i).S.base.metric 0) p ≤ B := by
+                curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤ B := by
   obtain ⟨epsStar, hepsStar, B, hB, hmain⟩ :=
     exists_curvDerivNorm_bound_at_terminal_scalar_scale.{u} hkappa
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -39,7 +39,7 @@ private theorem exists_eventually_curvDerivNorm_le_on_scalar_sublevel
 private theorem exists_source_curvDerivNorm_bound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i m : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ p : (X.term i).M,
-      curvDerivNorm (I := I3) m ((X.term i).S.base.metric 0) p ≤ B := by
+      curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤ B := by
   obtain ⟨C, hC⟩ := X.source_bound i
   let K : ℝ := max C 1
   have hK1 : 1 ≤ K := le_max_right _ _
@@ -73,7 +73,7 @@ private theorem exists_source_curvDerivNorm_bound {eps kappa sigma : ℝ} {Phi :
 private theorem exists_prefix_curvDerivNorm_bound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (N m : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ i, i < N → ∀ p : (X.term i).M,
-      curvDerivNorm (I := I3) m ((X.term i).S.base.metric 0) p ≤ B := by
+      curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤ B := by
   induction N with
   | zero => exact ⟨0, le_rfl, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
   | succ N ih =>
@@ -92,7 +92,7 @@ theorem exists_curvDerivNorm_le_on_scalar_sublevel {kappa : ℝ} (hkappa : 0 < k
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ A : ℝ, ∀ m : ℕ,
             ∃ B : ℝ, 0 ≤ B ∧ ∀ i, ∀ p : (X.term i).M,
               (X.term i).S.scalar 0 p ≤ A →
-                curvDerivNorm (I := I3) m ((X.term i).S.base.metric 0) p ≤ B := by
+                curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤ B := by
   obtain ⟨epsStar, hepsStar, htail⟩ :=
     exists_eventually_curvDerivNorm_le_on_scalar_sublevel hkappa
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -125,7 +125,7 @@ theorem exists_curvDerivNorm_bound_on_terminal_ball {kappa : ℝ} (hkappa : 0 < 
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ m : ℕ,
             ∃ B : ℝ, 0 ≤ B ∧ ∀ i, ∀ y : (X.term i).M,
               metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-                curvDerivNorm (I := I3) m ((X.term i).S.base.metric 0) y ≤ B := by
+                curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ B := by
   obtain ⟨e₁, he₁, hsublevel⟩ := exists_curvDerivNorm_le_on_scalar_sublevel hkappa
   obtain ⟨e₂, c, _, he₂, hc, _, hprop⟩ := canonical_neighborhood_local_propagation hkappa
   refine ⟨min e₁ e₂, c / Real.sqrt 2, lt_min he₁ he₂, by positivity, ?_⟩

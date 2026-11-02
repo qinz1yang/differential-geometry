@@ -85,7 +85,7 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleR
 
 theorem CornerCompatibility.rounding_in_safe {Pr : PreparedGraphManifoldRows W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
-    (L : CornerCompatibility Pr H circ K) {safe : ProducerSafeNeighbourhoods Pr.rows}
+    (L : CornerCompatibility Pr H circ K) {safe : SafeNeighbourhoods Pr.rows}
     (hsafe : ∀ h b, closure (K.rimChart h b).target ⊆ safe.corner (L.edgeLink.endOfHandle h b)) :
     Subtype.val '' (circ.proj ⁻¹' symmDiff {c | circ.rounding c ≤ 0} circ.cornerBase) ⊆
       ⋃ e, safe.corner e := by

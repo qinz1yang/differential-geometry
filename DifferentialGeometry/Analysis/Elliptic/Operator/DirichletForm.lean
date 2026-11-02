@@ -289,7 +289,7 @@ theorem dirichletForm_smul_right (g : SmoothRiemannianMetric I M) (c : ℝ)
     dirichletForm_smul_left (I := I) (M := M) g c v u,
     dirichletForm_symm (I := I) (M := M) g v u]
 
-def dirichletFormLM (g : SmoothRiemannianMetric I M) :
+def dirichletFormBilin (g : SmoothRiemannianMetric I M) :
     H1Intrinsic (I := I) (M := M) g →ₗ[ℝ]
       H1Intrinsic (I := I) (M := M) g →ₗ[ℝ] ℝ where
   toFun u :=
@@ -310,9 +310,9 @@ def dirichletFormLM (g : SmoothRiemannianMetric I M) :
     rw [dirichletForm_smul_left (I := I) (M := M) g c u v]
     rfl
 
-@[simp] lemma dirichletFormLM_apply (g : SmoothRiemannianMetric I M)
+@[simp] lemma dirichletFormBilin_apply (g : SmoothRiemannianMetric I M)
     (u v : H1Intrinsic (I := I) (M := M) g) :
-    dirichletFormLM (I := I) (M := M) g u v =
+    dirichletFormBilin (I := I) (M := M) g u v =
       dirichletForm (I := I) (M := M) g u v := rfl
 
 theorem shiftedForm_add_left (g : SmoothRiemannianMetric I M)
@@ -421,7 +421,7 @@ theorem shiftedForm_smul_right (g : SmoothRiemannianMetric I M) (c : ℝ)
     shiftedForm_smul_left (I := I) (M := M) g c v u,
     shiftedForm_symm (I := I) (M := M) g v u]
 
-def shiftedFormLM (g : SmoothRiemannianMetric I M) :
+def shiftedFormBilin (g : SmoothRiemannianMetric I M) :
     H1Intrinsic (I := I) (M := M) g →ₗ[ℝ]
       H1Intrinsic (I := I) (M := M) g →ₗ[ℝ] ℝ where
   toFun u :=
@@ -442,9 +442,9 @@ def shiftedFormLM (g : SmoothRiemannianMetric I M) :
     rw [shiftedForm_smul_left (I := I) (M := M) g c u v]
     rfl
 
-@[simp] lemma shiftedFormLM_apply (g : SmoothRiemannianMetric I M)
+@[simp] lemma shiftedFormBilin_apply (g : SmoothRiemannianMetric I M)
     (u v : H1Intrinsic (I := I) (M := M) g) :
-    shiftedFormLM (I := I) (M := M) g u v =
+    shiftedFormBilin (I := I) (M := M) g u v =
       shiftedForm (I := I) (M := M) g u v := rfl
 
 end H1Intrinsic

@@ -97,7 +97,7 @@ def raised02CompAt
   ∑ a : Idx, ∑ b : Idx,
     gInv i a * gInv j b * A (vec2 (basis a) (basis b))
 
-def oneUp02CompAt
+def raisedSecondCompAt
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (A : Tensor02At (I := I) (M := M) x)
@@ -120,7 +120,7 @@ def ricciQuadraticAt
     (A : Tensor02At (I := I) (M := M) x)
     (a b : Idx) : Real :=
   ∑ k : Idx,
-    oneUp02CompAt (I := I) basis gInv A a k *
+    raisedSecondCompAt (I := I) basis gInv A a k *
       A (vec2 (basis k) (basis b))
 
 omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
@@ -163,7 +163,7 @@ theorem ricciQuadraticAt_symm
     ricciQuadraticAt (I := I) basis gInv A a b =
       ricciQuadraticAt (I := I) basis gInv A b a := by
   classical
-  unfold ricciQuadraticAt oneUp02CompAt
+  unfold ricciQuadraticAt raisedSecondCompAt
   calc
     (∑ k : Idx,
         (∑ p : Idx, gInv k p * A (vec2 (basis a) (basis p))) *
@@ -394,7 +394,7 @@ private theorem contracted_slot1_eq_quadratic
           rw [hA a p]
           ring
     _ = ricciQuadraticAt (I := I) basis gInv A a b := by
-          unfold ricciQuadraticAt oneUp02CompAt
+          unfold ricciQuadraticAt raisedSecondCompAt
           calc
             (∑ p : Idx,
               (∑ q : Idx, gInv p q * A (vec2 (basis b) (basis q))) *

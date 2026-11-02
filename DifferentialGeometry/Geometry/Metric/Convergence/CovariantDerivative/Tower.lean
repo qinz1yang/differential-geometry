@@ -314,7 +314,7 @@ private theorem towerCrossOne_le
         covStepZero (I := I) g₀ (s + 0)]
       simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sqrt_normSq0S_zero,
         zero_mul, le_refl]
-    have h1 := iterCovG1_le (I := I) gBase g₀ s U x (fun _ => (0 : ℝ))
+    have h1 := sqrt_normSq_iterCov_le_of_metricUniformEquivalent (I := I) gBase g₀ s U x (fun _ => (0 : ℝ))
       (fun _ => le_refl 0) hEq hjet (Set.mem_univ x) 1 hacc
     nlinarith
 
@@ -446,7 +446,7 @@ private theorem towerCross_le
       rw [show telescAccum (I := I) gBase g₀ s U 0 = 0 from rfl,
         covStepZero (I := I) g₀ (s + 0)]
       simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sqrt_normSq0S_zero, zero_mul, le_refl]
-    have h1 := iterCovG1_le (I := I) gBase g₀ s U x (fun _ => (0 : ℝ))
+    have h1 := sqrt_normSq_iterCov_le_of_metricUniformEquivalent (I := I) gBase g₀ s U x (fun _ => (0 : ℝ))
       (fun _ => le_refl 0) hEq hjet (Set.mem_univ x) 1 hacc
     have hsubset : Finset.range 2 ⊆ Finset.range 3 := by
       intro k hk
@@ -458,7 +458,7 @@ private theorem towerCross_le
           Real.sqrt (normSq0S (I := I) g₀ x (s + k) (iterCov (I := I) g₀ s U k x)) :=
       Finset.sum_le_sum_of_subset_of_nonneg hsubset (fun k _ _ => Real.sqrt_nonneg _)
     nlinarith
-  · have h2 := iterCovG1_two (I := I) gBase g₀ s U x hEq hjet hJet1 hJet2 (Set.mem_univ x)
+  · have h2 := sqrt_normSq_iterCov_two_le_of_metricUniformEquivalent (I := I) gBase g₀ s U x hEq hjet hJet1 hJet2 (Set.mem_univ x)
     nlinarith
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

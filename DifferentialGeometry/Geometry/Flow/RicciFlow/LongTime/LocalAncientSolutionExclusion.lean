@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyExclusionFromCompactness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -343,7 +343,7 @@ theorem false_of_jointPrefix_exp :
           False := by
   intro epsW ε hε hsmall hεW hεX hεN hεcone C hC hB0
   have hB' : ProdBodyExp.{u} ε C :=
-    finalBody_producer_noJ10_exp.{u} epsW ε hε hsmall hεW hεX hεN hεcone C hC hB0
+    last_slab_body_exclusion_of_ancient_solution_control.{u} epsW ε hε hsmall hεW hεX hεN hεcone C hC hB0
   refine fun {C1 C2 Ctime} hC1 hC2 hCt => ?_
   intro P g F q T₀ Qt hgapJF A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT
     aSeed haT hclock h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin
@@ -723,7 +723,7 @@ theorem false_of_jointPrefixV_finalRerun8
       linarith [hT₀a n]
   have hB : ProdDecBodyT.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁)
       (Ctime₁ := Ctime₁) (C1' := C1) (C2' := C2) (Ctime' := Ctime) :=
-    finalBody_producer_noJ10_dec.{u} hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2'
+    last_slab_body_exclusion_decoupled.{u} hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2'
   exact hB hphi
     (K := K) (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1) (fun n => (hfin n).2)
     (fun n => rfl) (tK := fun n => (Tn n : ℝ)) (recordsK := recordsK)

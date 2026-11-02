@@ -10,7 +10,7 @@ open Set Metric Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold
 
-theorem IMS03Embeddedness.ConsumerAudit.proper_restriction_regular_value_source_connected
+theorem Embeddedness.proper_restriction_regular_value_source_connected
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -62,7 +62,7 @@ theorem IMS03Embeddedness.ConsumerAudit.proper_restriction_regular_value_source_
       simpa only [inv_smul_smul₀ hr.ne'] using hh
     exact (Subtype.ext hcoord).trans hθz
   have hfiber :=
-    DiskRegularity.ConsumerAudit.morrey_finite_fibers_of_boundary_fibers_singleton
+    DiskRegularity.morrey_finite_fibers_of_boundary_fibers_singleton
       hqRest hloop hsingle
   have hK : K.Countable :=
     (hqRest.countable_interior_critical_values hloop).union

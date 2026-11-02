@@ -15,11 +15,11 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-abbrev E3P := ℝ × ℝ × ℝ
+abbrev RealTriple := ℝ × ℝ × ℝ
 
-def line2 (w : ℂ) : E3P := (w.re, w.im ^ 2 - 1 / 4, w.im * (w.im ^ 2 - 1 / 4))
+def line2 (w : ℂ) : RealTriple := (w.re, w.im ^ 2 - 1 / 4, w.im * (w.im ^ 2 - 1 / 4))
 
-def line2D (z : ℂ) : ℂ →L[ℝ] E3P :=
+def line2D (z : ℂ) : ℂ →L[ℝ] RealTriple :=
   Complex.reCLM.prod (((2 * z.im) • Complex.imCLM).prod
     ((3 * z.im ^ 2 - 1 / 4) • Complex.imCLM))
 
@@ -42,7 +42,7 @@ theorem hasFDerivAt_line2 (z : ℂ) : HasFDerivAt line2 (line2D z) z := by
   exact hre.prodMk ((h1.comp_hasFDerivAt z him).prodMk (h2.comp_hasFDerivAt z him))
 
 theorem mfderiv_line2 (z : ℂ) :
-    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 z : ℂ →L[ℝ] E3P) = line2D z := by
+    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, RealTriple) line2 z : ℂ →L[ℝ] RealTriple) = line2D z := by
   rw [mfderiv_eq_fderiv, (hasFDerivAt_line2 z).fderiv]
   rfl
 
@@ -91,8 +91,8 @@ theorem line2_injOn_neg {z w : ℂ} (hz : z.im < 0) (hw : w.im < 0)
 
 theorem line2_surjective {z w : ℂ} (hF : line2 z = line2 w) (hne : z ≠ w) :
     Function.Surjective
-      ((show ℂ →L[ℝ] E3P from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 z).coprod
-        (-(show ℂ →L[ℝ] E3P from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 w))) := by
+      ((show ℂ →L[ℝ] RealTriple from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, RealTriple) line2 z).coprod
+        (-(show ℂ →L[ℝ] RealTriple from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, RealTriple) line2 w))) := by
   obtain ⟨hre, h | ⟨hneg, hsq⟩⟩ := line2_eq_iff.mp hF
   · exact absurd (Complex.ext hre h) hne
   · rw [mfderiv_line2, mfderiv_line2]
@@ -128,7 +128,7 @@ theorem line2D_injective (z : ℂ) : Function.Injective (line2D z) := by
   norm_num at e3
 
 theorem line2_rank (z : ℂ) :
-    Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 z) := by
+    Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, RealTriple) line2 z) := by
   have h := line2D_injective z
   rw [← mfderiv_line2] at h
   exact h
@@ -222,7 +222,7 @@ theorem arc2_props (z : ℂ) {s : ℝ} (hs : s ^ 2 = 1) (ρ : ℝ) :
 
 theorem line2_nodal {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hne : z ≠ w)
     (hF : line2 z = line2 w) :
-    IsCollisionNodalHalfOpen (E := E3P) line2 z w := by
+    IsCollisionNodalHalfOpen (E := RealTriple) line2 z w := by
   obtain ⟨hre, h | ⟨hneg, hsq⟩⟩ := line2_eq_iff.mp hF
   · exact absurd (Complex.ext hre h) hne
   have hz1 : ‖z‖ < 1 := mem_ball_zero_iff.mp hz
@@ -347,8 +347,8 @@ theorem line2_nodal {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hne : z ≠ w)
 
 theorem line2_all_transverse {z w : ℂ} (hne : z ≠ w) (hF : line2 z = line2 w) :
     Function.Surjective
-      ((show ℂ →L[ℝ] E3P from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 z).coprod
-        (-(show ℂ →L[ℝ] E3P from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E3P) line2 w))) :=
+      ((show ℂ →L[ℝ] RealTriple from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, RealTriple) line2 z).coprod
+        (-(show ℂ →L[ℝ] RealTriple from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, RealTriple) line2 w))) :=
   line2_surjective hF hne
 
 theorem line2_collision_set :

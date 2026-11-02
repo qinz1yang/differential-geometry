@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.ODE.SeedsKL84Sub86Barrier
+import DifferentialGeometry.Analysis.ODE.BackwardBarrier
 
 set_option autoImplicit false
 

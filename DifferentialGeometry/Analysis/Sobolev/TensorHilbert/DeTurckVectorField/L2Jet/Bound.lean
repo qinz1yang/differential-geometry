@@ -123,7 +123,7 @@ private theorem cometricCastG0_sup_and_jetL2_bound
         with hW_def
       have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ =
           Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W := by
-        have h := cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+        have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
         rw [← hΦ_def, ← hW_def] at h
         exact h
       have hΛT : ∀ x : M,
@@ -945,7 +945,7 @@ private theorem cometricCastG0_riemannianFiberNormSq_lowOrder_le (g₀ : SmoothR
           exact mul_le_mul_of_nonneg_left hgrid (hC_base_nn l)
   have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ =
       Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W33 := by
-    have h := cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+    have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
     rw [← hΦ_def, ← hW33_def] at h
     exact h
   have hsplit : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + n) x

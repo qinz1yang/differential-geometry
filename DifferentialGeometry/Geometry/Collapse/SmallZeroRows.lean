@@ -130,7 +130,7 @@ theorem lfr49_finite_joint_zero_packet_smallSources
     simpa only [mem_preimage, pY, Diffeomorph.apply_symm_apply] using hy
   obtain ⟨k, hk, R, hTR, hR, N, mN, cN, sN, G, q, hproper, hconnected, hriem,
     hsecN, hGH, C, mC, o, hcone, hlim, Ns, tNs, cNs, sNs, hhome, hpackets⟩ :=
-    finite_joint_zero_packet K hK hr hv A gY hm pY hvY hcY hη hL hsY
+    finite_joint_zero_compactness K hK hr hv A gY hm pY hvY hcY hη hL hsY
       hδ hδ1 hε hε1 he he1
   let limitMetric := mN
   let limitCharts := cN

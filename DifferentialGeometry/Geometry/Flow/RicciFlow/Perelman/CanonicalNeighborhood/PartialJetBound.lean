@@ -20,49 +20,49 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {J : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
 private local instance partialJetSourceC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance partialJetTargetC1 : IsManifold I3 1 P :=
+private local instance partialJetTargetC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [SigmaCompactSpace P] in
 theorem tensor02CovDerivNormWith_le_of_partial_pullback_comparison
-    {h : ℝ → SmoothRiemannianMetric J N} {k : ℝ → SmoothRiemannianMetric I3 P}
-    (Phi : PartialDiffeomorph J I3 N P ∞)
+    {h : ℝ → SmoothRiemannianMetric J N} {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+    (Phi : PartialDiffeomorph J ThreeSpaceModel N P ∞)
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ Phi.source)
     {times : Set ℝ} {order : ℕ} {alpha : ℝ}
     (c : MetricComparisonOn h k Phi U times order alpha)
     (halpha : 0 < alpha) (hsmall : alpha ≤ backgroundJetSmallness E order)
     {s : ℝ} (hs : s ∈ times)
-    (A : Tensor0SField (I := I3) (M := P) (n := ∞) 2)
+    (A : Tensor0SField (I := ThreeSpaceModel) (M := P) (n := ∞) 2)
     (B : Tensor0SField (I := J) (M := N) (n := ∞) 2)
     (hB : ∀ y ∈ (U : Set N), ∀ v : Fin 2 → TangentSpace J y,
-      B y v = A (Phi y) (fun q => mfderiv J I3 Phi y (v q)))
+      B y v = A (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)))
     {a : ℕ} (ha : a ≤ order) {y : N} (hy : y ∈ U) :
     tensor02CovDerivNormWith a B (h s) (h s) y ≤
       backgroundJetConstant E order * ∑ j ∈ Finset.range (a + 1),
         tensor02CovDerivNormWith j A (k s) (k s) (Phi y) := by
   let V : TopologicalSpace.Opens P := ⟨Phi '' (U : Set N), image_opens_isOpen Phi hU⟩
-  let psi : Diffeomorph J I3 U V ∞ :=
+  let psi : Diffeomorph J ThreeSpaceModel U V ∞ :=
     DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU
   let href : SmoothRiemannianMetric J U := (h s).restrictOpen U
-  let kref : SmoothRiemannianMetric I3 V := (k s).restrictOpen V
+  let kref : SmoothRiemannianMetric ThreeSpaceModel V := (k s).restrictOpen V
   let pulled : SmoothRiemannianMetric J U :=
     DifferentialGeometry.Diffeomorph.pullbackMetricCross kref psi
   let B' : Tensor0SField (I := J) (M := U) (n := ∞) 2 :=
     restrictOpen0S (I := J) 2 (V := U) B
-  let A' : Tensor0SField (I := I3) (M := V) (n := ∞) 2 :=
-    restrictOpen0S (I := I3) 2 (V := V) A
+  let A' : Tensor0SField (I := ThreeSpaceModel) (M := V) (n := ∞) 2 :=
+    restrictOpen0S (I := ThreeSpaceModel) 2 (V := V) A
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen J U.isOpen)
   have hpull (z : U) (v w : TangentSpace J z) :
       pulled.inner z v w = (k s).inner (Phi z)
-        (mfderiv J I3 Phi (z : N) v) (mfderiv J I3 Phi (z : N) w) := by
+        (mfderiv J ThreeSpaceModel Phi (z : N) v) (mfderiv J ThreeSpaceModel Phi (z : N) w) := by
     rw [DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner]
-    change (k s).inner (Phi z) (mfderiv J I3 psi z v) (mfderiv J I3 psi z w) = _
+    change (k s).inner (Phi z) (mfderiv J ThreeSpaceModel psi z v) (mfderiv J ThreeSpaceModel psi z w) = _
     rw [DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU z v,
       DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU z w]
   have hmetric : metricTensorField (I := J) pulled - metricTensorField (I := J) href =
@@ -98,9 +98,9 @@ theorem tensor02CovDerivNormWith_le_of_partial_pullback_comparison
       tensor02CovDerivNormWith j B' pulled pulled z =
         tensor02CovDerivNormWith j A (k s) (k s) (Phi z) := by
     have hcompat : ∀ z : U, ∀ v : Fin 2 → TangentSpace J z,
-        B' z v = A' (psi z) (fun q => mfderiv J I3 psi z (v q)) := by
+        B' z v = A' (psi z) (fun q => mfderiv J ThreeSpaceModel psi z (v q)) := by
       intro z v
-      change B (z : N) v = A (Phi z) (fun q => mfderiv J I3 psi z (v q))
+      change B (z : N) v = A (Phi z) (fun q => mfderiv J ThreeSpaceModel psi z (v q))
       refine (hB (z : N) z.property (show Fin 2 → TangentSpace J (z : N) from v)).trans ?_
       congr 1
       funext q

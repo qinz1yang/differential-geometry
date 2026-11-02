@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_enhanced_surgery_with_late_sequence_tests
-    (hA12' : A12EnhancedFullStatement.{u})
+    (hA12' : enhancedSurgeryFullExistenceStatement.{u})
     (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (hK : lateDerivativeOrder ≤ K) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
@@ -27,7 +27,7 @@ theorem exists_enhanced_surgery_with_late_sequence_tests
   exists_enhanced_surgery_with_late_sequence_tests_of_enhanced P g (hA12' P g) K hK
 
 theorem exists_admissible_surgery_with_late_sequence_tests
-    (hA12' : A12EnhancedFullStatement.{u})
+    (hA12' : enhancedSurgeryFullExistenceStatement.{u})
     (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (hK : lateDerivativeOrder ≤ K) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
@@ -38,7 +38,7 @@ theorem exists_admissible_surgery_with_late_sequence_tests
     DifferentialGeometry.RicciFlow.LongTime.hasLateSequenceTests_of_thick_thin_and_obstruction_routeW F K hK δ hprofile hd⟩
 
 theorem exists_surgery_with_late_sequence_tests
-    (hA12' : A12EnhancedFullStatement.{u})
+    (hA12' : enhancedSurgeryFullExistenceStatement.{u})
     (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (hK : lateDerivativeOrder ≤ K) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       (∀ t : ℝ, 0 ≤ t → 0 < δ t ∧ δ t < 1) ∧
@@ -50,7 +50,7 @@ theorem exists_surgery_with_late_sequence_tests
   exact ⟨δ, F, H.commonNeckAccuracy.bounds, ha, hd, H.commonNeckAccuracy, ht⟩
 
 theorem geometrizes_of_metric
-    (hA12' : A12EnhancedFullStatement.{u})
+    (hA12' : enhancedSurgeryFullExistenceStatement.{u})
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric) :
     Geometrizes M := by

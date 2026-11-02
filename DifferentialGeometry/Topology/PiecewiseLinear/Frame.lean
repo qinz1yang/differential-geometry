@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 import Mathlib.Logic.Relation
-import DifferentialGeometry.Topology.PiecewiseLinear.Moise308Nested
+import DifferentialGeometry.Topology.PiecewiseLinear.SpineInclusionFundamentalGroup
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 import DifferentialGeometry.Topology.FundamentalGroup.Carrying
 

@@ -32,7 +32,7 @@ universe u
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 theorem sqrt_scalarAt_mul_le_three_of_rm_le {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] (g : SmoothRiemannianMetric I3 M)
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (x : M)
     {r : ℝ} (hcurv : r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1) :
     Real.sqrt (metricScalarAt g x) * r ≤ 3 := by
@@ -63,7 +63,7 @@ theorem exists_ball_volume_of_spatialRoundComponent (C1 C2 : ℝ) :
       SimplyConnectedSpace (connectedComponent x) → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r) := by
+        riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x r) := by
   set A := max C1 1 with hAdef
   set B := max C2 1 with hBdef
   have hA : 1 ≤ A := le_max_right _ _
@@ -84,7 +84,7 @@ theorem exists_ball_volume_of_spatialRoundComponent (C1 C2 : ℝ) :
   have hball : riemannianBallOf g x L ⊆ W.domain.carrier := by
     rw [whole]
     exact DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen
-      (I := I3) g x L
+      (I := ThreeSpaceModel) g x L
   have hdomain : W.domain.carrier ⊆ riemannianBallOf g x L := by
     refine W.inside_ball.trans (riemannianBallOf_mono g x ?_)
     have hrad : W.radius ≤ A / Real.sqrt Q :=
@@ -94,14 +94,14 @@ theorem exists_ball_volume_of_spatialRoundComponent (C1 C2 : ℝ) :
     linarith
   set q := 3 * Real.sqrt (B * Q) with hqdef
   have hq : 0 ≤ q := by positivity
-  have hRic : ∀ y ∈ riemannianBallOf g x L, ∀ v : TangentSpace I3 y,
+  have hRic : ∀ y ∈ riemannianBallOf g x L, ∀ v : TangentSpace ThreeSpaceModel y,
       -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) * q ^ 2) * g.inner y v v ≤
-        ricciTensor (I := I3) g y v v := by
+        ricciTensor (I := ThreeSpaceModel) g y v v := by
     intro y hy v
     have hrm : Real.sqrt (normSq0S g y 4 (metricRm04At g y)) ≤ B * Q :=
       (W.rm_bound y (hball hy)).trans
         (mul_le_mul_of_nonneg_right (le_max_left _ _) hQ.le)
-    have hlow := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := I3) g hrm v
+    have hlow := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := ThreeSpaceModel) g hrm v
     have hinner : 0 ≤ g.inner y v v := by
       rcases eq_or_ne v 0 with hv | hv
       · subst v
@@ -123,7 +123,7 @@ theorem exists_ball_volume_of_spatialRoundComponent (C1 C2 : ℝ) :
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
   rw [hdim] at hmain
   have hU : ENNReal.ofReal (4 * Real.sqrt 3 * Real.pi / (Q * Real.sqrt Q)) ≤
-      riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x L) := by
+      riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x L) := by
     rw [← whole] at hsc
     exact (D.volume_lower_of_simplyConnected).trans (measure_mono hdomain)
   have hexp : q * ((3 - 1 : ℕ) : ℝ) * L = 18 * A * Real.sqrt B := by

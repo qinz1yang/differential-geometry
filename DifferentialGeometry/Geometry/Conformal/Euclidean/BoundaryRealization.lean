@@ -20,26 +20,26 @@ open DifferentialGeometry.LiouvilleRigidity
 
 variable {m : ℕ}
 
-noncomputable def eucEquiv : ES m ≃L[ℝ] (Fin m → ℝ) := EuclideanSpace.equiv (Fin m) ℝ
+noncomputable def eucEquiv : EuclideanModelSpace m ≃L[ℝ] (Fin m → ℝ) := EuclideanSpace.equiv (Fin m) ℝ
 
-theorem eucEquiv_apply_coord (u : ES m) (i : Fin m) : eucEquiv u i = u i := rfl
+theorem eucEquiv_apply_coord (u : EuclideanModelSpace m) (i : Fin m) : eucEquiv u i = u i := rfl
 
 theorem eucEquiv_symm_apply_coord (x : Fin m → ℝ) (i : Fin m) :
-    (eucEquiv.symm x : ES m) i = x i := rfl
+    (eucEquiv.symm x : EuclideanModelSpace m) i = x i := rfl
 
 theorem dotB_eq_inner (x y : Fin m → ℝ) :
-    @inner ℝ (ES m) _ (eucEquiv.symm x) (eucEquiv.symm y) = dotB x y := by
+    @inner ℝ (EuclideanModelSpace m) _ (eucEquiv.symm x) (eucEquiv.symm y) = dotB x y := by
   rw [PiLp.inner_apply]
   simp [dotB, eucEquiv_symm_apply_coord, RCLike.inner_apply, mul_comm]
 
-noncomputable def transLinear (li : ES m →ₗᵢ[ℝ] ES m) : (Fin m → ℝ) →ₗ[ℝ] (Fin m → ℝ) :=
+noncomputable def transLinear (li : EuclideanModelSpace m →ₗᵢ[ℝ] EuclideanModelSpace m) : (Fin m → ℝ) →ₗ[ℝ] (Fin m → ℝ) :=
   eucEquiv.toLinearEquiv.toLinearMap ∘ₗ li.toLinearMap
     ∘ₗ eucEquiv.symm.toLinearEquiv.toLinearMap
 
-theorem transLinear_apply (li : ES m →ₗᵢ[ℝ] ES m) (x : Fin m → ℝ) :
+theorem transLinear_apply (li : EuclideanModelSpace m →ₗᵢ[ℝ] EuclideanModelSpace m) (x : Fin m → ℝ) :
     transLinear li x = eucEquiv (li (eucEquiv.symm x)) := rfl
 
-theorem transLinear_dotB (li : ES m →ₗᵢ[ℝ] ES m) (x y : Fin m → ℝ) :
+theorem transLinear_dotB (li : EuclideanModelSpace m →ₗᵢ[ℝ] EuclideanModelSpace m) (x y : Fin m → ℝ) :
     dotB (transLinear li x) (transLinear li y) = dotB x y := by
   have happ : ∀ w : Fin m → ℝ, eucEquiv.symm (transLinear li w) = li (eucEquiv.symm w) := by
     intro w
@@ -64,10 +64,10 @@ theorem dotB_single_single (i j : Fin m) :
       rw [Pi.single_eq_same, Pi.single_eq_of_ne h]; norm_num
     · rw [Pi.single_eq_of_ne hki]; norm_num
 
-noncomputable def conformalMatrix (li : ES m →ₗᵢ[ℝ] ES m) : Matrix (Fin m) (Fin m) ℝ :=
+noncomputable def conformalMatrix (li : EuclideanModelSpace m →ₗᵢ[ℝ] EuclideanModelSpace m) : Matrix (Fin m) (Fin m) ℝ :=
   LinearMap.toMatrix' (transLinear li)
 
-theorem conformalMatrix_orthogonal (li : ES m →ₗᵢ[ℝ] ES m) :
+theorem conformalMatrix_orthogonal (li : EuclideanModelSpace m →ₗᵢ[ℝ] EuclideanModelSpace m) :
     (conformalMatrix li)ᵀ * (conformalMatrix li) = 1 := by
   ext i j
   simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, conformalMatrix,
@@ -76,12 +76,12 @@ theorem conformalMatrix_orthogonal (li : ES m →ₗᵢ[ℝ] ES m) :
       = dotB (transLinear li (Pi.single i 1)) (transLinear li (Pi.single j 1)) from rfl]
   rw [transLinear_dotB, dotB_single_single]
 
-theorem transLinear_eq_mulVec (li : ES m →ₗᵢ[ℝ] ES m) (z : Fin m → ℝ) :
+theorem transLinear_eq_mulVec (li : EuclideanModelSpace m →ₗᵢ[ℝ] EuclideanModelSpace m) (z : Fin m → ℝ) :
     transLinear li z = conformalMatrix li *ᵥ z := by
   rw [conformalMatrix, LinearMap.toMatrix'_mulVec]
 
-theorem realizedByPo_similarity_of_isConformalMap {L : ES m →L[ℝ] ES m}
-    (hL : IsConformalMap L) (t : ES m) :
+theorem realizedByPo_similarity_of_isConformalMap {L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m}
+    (hL : IsConformalMap L) (t : EuclideanModelSpace m) :
     RealizedByPo (fun z : Fin m → ℝ => eucEquiv (L (eucEquiv.symm z) + t)) := by
   obtain ⟨c, hc0, li, hLeq⟩ := hL
   have hA : (conformalMatrix li)ᵀ * (conformalMatrix li) = 1 := conformalMatrix_orthogonal li
@@ -105,14 +105,14 @@ theorem realizedByPo_similarity_of_isConformalMap {L : ES m →L[ℝ] ES m}
       (realizedByPo_similarity hA c hpos (eucEquiv t))
     rw [hpt]
 
-theorem norm_sq_eq_normSq (u : ES m) : ‖u‖^2 = normSq (eucEquiv u) := by
+theorem norm_sq_eq_normSq (u : EuclideanModelSpace m) : ‖u‖^2 = normSq (eucEquiv u) := by
   rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun i _ => by positivity)]
   unfold normSq
   apply Finset.sum_congr rfl
   intro i _
   rw [eucEquiv_apply_coord, Real.norm_eq_abs, sq_abs]
 
-theorem eucEquiv_inversion (x₀ : ES m) (z : Fin m → ℝ) :
+theorem eucEquiv_inversion (x₀ : EuclideanModelSpace m) (z : Fin m → ℝ) :
     eucEquiv (DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm z))
       = inversionAbout (eucEquiv x₀) z := by
   have hw : eucEquiv (eucEquiv.symm z) = z := eucEquiv.apply_symm_apply z
@@ -121,14 +121,14 @@ theorem eucEquiv_inversion (x₀ : ES m) (z : Fin m → ℝ) :
   unfold DifferentialGeometry.LiouvilleMobius.inversion inversionAbout
   rw [map_add, map_smul, map_sub, hw, hnorm, add_comm]
 
-theorem eucEquiv_symm_inversionAbout (x₀ : ES m) (z : Fin m → ℝ) :
+theorem eucEquiv_symm_inversionAbout (x₀ : EuclideanModelSpace m) (z : Fin m → ℝ) :
     eucEquiv.symm (inversionAbout (eucEquiv x₀) z)
       = DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm z) := by
   have h := eucEquiv_inversion x₀ z
   rw [← h, eucEquiv.symm_apply_apply]
 
-theorem realizedByPo_conformal_inversion {L : ES m →L[ℝ] ES m}
-    (hL : IsConformalMap L) (t x₀ : ES m) (z : Fin m → ℝ) (hz : z ≠ eucEquiv x₀) :
+theorem realizedByPo_conformal_inversion {L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m}
+    (hL : IsConformalMap L) (t x₀ : EuclideanModelSpace m) (z : Fin m → ℝ) (hz : z ≠ eucEquiv x₀) :
     ∃ g : PO (m+1) 1, (poBoundaryMulAction (Nat.le_add_left 1 m)).smul g (horo z)
       = horo (eucEquiv (L (DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm z)) + t)) := by
   obtain ⟨c, hc0, li, hLeq⟩ := hL
@@ -196,19 +196,19 @@ theorem boundaryHCongr_smul {a b : ℕ} (h : a = b) (ha : 1 ≤ a) (hb : 1 ≤ b
   subst h
   rfl
 
-theorem isSimilarity_global_of_contDiff_conformal {F : ES m → ES m} (hm : 3 ≤ m)
+theorem isSimilarity_global_of_contDiff_conformal {F : EuclideanModelSpace m → EuclideanModelSpace m} (hm : 3 ≤ m)
     (hF : ContDiff ℝ 3 F) (hconf : ∀ x, IsConformalMap (fderiv ℝ F x)) :
-    ∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m, ∀ z, F z = L z + t := by
-  have hconfU : ∀ x ∈ (Set.univ : Set (ES m)), IsConformalMap (fderiv ℝ F x) :=
+    ∃ L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m, IsConformalMap L ∧ ∃ t : EuclideanModelSpace m, ∀ z, F z = L z + t := by
+  have hconfU : ∀ x ∈ (Set.univ : Set (EuclideanModelSpace m)), IsConformalMap (fderiv ℝ F x) :=
     fun x _ => hconf x
   obtain hs | hi := LiouvilleMobius.mobius_classification_on_domain hm hF
-    isOpen_univ hconfU isPreconnected_univ (Set.mem_univ (0 : ES m))
+    isOpen_univ hconfU isPreconnected_univ (Set.mem_univ (0 : EuclideanModelSpace m))
   · obtain ⟨L, hL, t, ht⟩ := hs
     exact ⟨L, hL, t, fun z => ht z (Set.mem_univ z)⟩
   · obtain ⟨L, hL, t, x₀, hFx⟩ := hi
     obtain ⟨c, hc0, li, hLeq⟩ := hL
     have hcabs : (0 : ℝ) < |c| := abs_pos.mpr hc0
-    have hnormL : ∀ w : ES m, ‖L w‖ = |c| * ‖w‖ := by
+    have hnormL : ∀ w : EuclideanModelSpace m, ‖L w‖ = |c| * ‖w‖ := by
       intro w
       have hw : L w = c • li w := by
         rw [hLeq]
@@ -221,7 +221,7 @@ theorem isSimilarity_global_of_contDiff_conformal {F : ES m → ES m} (hm : 3 �
       filter_upwards [hcn hmem] with z hz using le_of_lt hz
     obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp hbdd
     have hm1 : 1 ≤ m := by omega
-    set e : ES m := stdBasis m ⟨0, hm1⟩ with he_def
+    set e : EuclideanModelSpace m := stdBasis m ⟨0, hm1⟩ with he_def
     have he : ‖e‖ = 1 := (stdBasis m).orthonormal.1 _
     set M : ℝ := ‖F x₀‖ + 1 + ‖t‖ + |c| * ‖x₀‖ with hM_def
     have hM : (0 : ℝ) < M := by positivity
@@ -245,7 +245,7 @@ theorem isSimilarity_global_of_contDiff_conformal {F : ES m → ES m} (hm : 3 �
             mul_le_mul_of_nonneg_right hcs' (by positivity)
     have he_ne : e ≠ 0 := by
       intro h0; rw [h0, norm_zero] at he; norm_num at he
-    set z : ES m := x₀ + s • e with hz_def
+    set z : EuclideanModelSpace m := x₀ + s • e with hz_def
     have hz_sub : z - x₀ = s • e := by rw [hz_def, add_sub_cancel_left]
     have hz_ne : z ≠ x₀ := by
       intro hzz
@@ -283,7 +283,7 @@ theorem isSimilarity_global_of_contDiff_conformal {F : ES m → ES m} (hm : 3 �
 
 theorem mobius_boundary_of_contDiff_conformal {m : ℕ} (hm : 3 ≤ m)
     (φ : BoundaryH (m + 1) ≃ₜ BoundaryH (m + 1))
-    (F : ES m → ES m) (hF : ContDiff ℝ 3 F)
+    (F : EuclideanModelSpace m → EuclideanModelSpace m) (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x, IsConformalMap (fderiv ℝ F x))
     (hφF : ∀ x : Fin m → ℝ, φ (horo x) = horo (eucEquiv (F (eucEquiv.symm x)))) :
     ∃ g : PO (m+1) 1, ∀ v : BoundaryH (m+1),
@@ -303,7 +303,7 @@ theorem mobius_boundary_of_contDiff_conformal {m : ℕ} (hm : 3 ≤ m)
 
 theorem mobius_boundary_of_smoothConformal_dim {n : ℕ} (hn : 4 ≤ n)
     (φ : BoundaryH n ≃ₜ BoundaryH n)
-    (F : ES (n - 1) → ES (n - 1)) (hF : ContDiff ℝ 3 F)
+    (F : EuclideanModelSpace (n - 1) → EuclideanModelSpace (n - 1)) (hF : ContDiff ℝ 3 F)
     (hconf : ∀ x, IsConformalMap (fderiv ℝ F x))
     (hφF : ∀ x : Fin (n-1) → ℝ,
       φ ((boundaryHCongr (by omega : (n-1)+1 = n)) (horo x))

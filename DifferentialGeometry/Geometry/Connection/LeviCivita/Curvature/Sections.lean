@@ -122,12 +122,12 @@ theorem scalar_curvature_hessian_trace_symmetric
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       3 cov nablaRic x
   have hleft :=
-    nabla2Trace02 (I := I) (M := M) cov hcov g
+    hessian_metricTrace_eq_sum_secondCovariantDerivative (I := I) (M := M) cov hcov g
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
         (I := I) g)
       Ric basis gInv hinv (basis i) (basis j)
   have hright :=
-    nabla2Trace02 (I := I) (M := M) cov hcov g
+    hessian_metricTrace_eq_sum_secondCovariantDerivative (I := I) (M := M) cov hcov g
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
         (I := I) g)
       Ric basis gInv hinv (basis j) (basis i)

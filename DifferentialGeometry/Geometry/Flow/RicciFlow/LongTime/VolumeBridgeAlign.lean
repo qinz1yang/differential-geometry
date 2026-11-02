@@ -20,7 +20,7 @@ theorem normalizedTotalVolume_eq_self {P : OrientedThreeStage.{u}} {g : P.Metric
     {T : ObservationTower P g} (s : RegularSlice T) :
     normalizedTotalVolume s = normalizedTotalVolume_S13 s := rfl
 
-theorem normalizedVolumeBounded_S13_of_eventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normalizedVolumeBounded_of_eventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hB : ∀ n (i : Fin (F.tower.history n).eventCount),
       ∃ K : Set ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen, IsCompact K ∧

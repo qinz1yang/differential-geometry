@@ -19,7 +19,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem exists_subseq_forall_depthExtendable_of_hPN
+theorem exists_subseq_forall_depthExtendable_of_eventSlab
     (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (t : ℕ → ℝ)
     (hjt : ∀ᶠ n in atTop, (K n).time (j n).castSucc < t n)
     (htj : ∀ᶠ n in atTop, t n < (K n).time (j n).succ)
@@ -159,7 +159,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ((∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hW⟩ := hwitC_hderivC_of_hPN.{u}
+  obtain ⟨ε₀, hε₀, hW⟩ := exists_eventually_canonicalWitness_and_scalarDerivativeBound.{u}
   refine ⟨ε₀, hε₀, fun hacc => ?_⟩
   obtain ⟨hwC, hdC⟩ := hW K j t hjt htj ts ys R r L Tn aSeed haT hsT has p seedTrace hσt hhalf
     htime hR hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀ hgood hwin
@@ -168,7 +168,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN
     (qs := fun n => 4 * R n) (fun _ => le_rfl) hwC (Cq := 4) (qcan := fun n => 4 * R n)
     (fun _ => le_rfl) hdC hbcadC
 
-theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos
+theorem exists_subseq_forall_depthExtendable_of_anyTime
     (K : ℕ → RetainedCoreHistory.{u})
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -305,7 +305,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ((∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T) := by
   subst hKh
-  obtain ⟨ε₀, hε₀, hW⟩ := hwitC_hderivC_of_hPN_anyPos.{u}
+  obtain ⟨ε₀, hε₀, hW⟩ := exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of_dist_le.{u}
   refine ⟨ε₀, hε₀, fun hacc => ?_⟩
   obtain ⟨hwC, hdC⟩ := hW K ts ys R r L Tn aSeed haT hsT has p seedTrace hhalf
     htime hR hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀ hgood hwin

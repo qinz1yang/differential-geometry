@@ -105,10 +105,10 @@ theorem ObservedHistory.ricciTensor_le_of_seed_trace_or_scalar_bound (H : Observ
       have h := H.seed_rmNorm_le_of_smallParabolic haT hsmall hclock seedTrace τI has hsT
         (Fin.last H.eventCount) hk h1 h2 z hzr
       exact h.trans hKr
-    · have hfix := H.inFixedHI_stage hpin τI (Fin.last H.eventCount) hk z
+    · have hfix := H.inFixedHamiltonIveyRegion_stage hpin τI (Fin.last H.eventCount) hk z
       have hsc : metricScalarAt (H.stageMetric (Fin.last H.eventCount) s) z ≤ C * Q :=
         hscal z hz
-      exact (sqrt_rmNormSq_le_of_HI_scalar _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
+      exact (sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
   have hg : 0 ≤ (H.stageMetric (Fin.last H.eventCount) s).inner z ξ ξ :=
     metric_inner_self_nonneg _ z ξ
   have hK' : K ≤ 1 / ℓ ^ 2 := by

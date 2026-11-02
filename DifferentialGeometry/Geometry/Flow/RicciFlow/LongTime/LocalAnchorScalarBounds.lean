@@ -112,7 +112,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_of_
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * ((G n).flow.scalar (t n) (y n)) :=
   @Topology.RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local.{u}
-    hWBloc_of_shortSLT_guarded.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi Cq θ₀ hθ₀ H hend s G
+    local_scalar_comparison_of_short_time_lower_bound.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi Cq θ₀ hθ₀ H hend s G
     hG t ht hts y q ρ hq hqy hR hRt p T₀ hT₀ records hcan hradius horder haccuracy hW hslabsLoc hder
     hgrad hpinch hpinchG hnc hρ D θ hD hθ hnot
 
@@ -207,7 +207,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_of_canonical_witness_supply
       ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * ((G n).flow.scalar (t n) (y n)) :=
-  @Topology.RetainedCoreHistory.hanchor0_lateW_local.{u} hWBloc_of_shortSLT_guarded.{u} ε hεle κ
+  @Topology.RetainedCoreHistory.hanchor0_lateW_local.{u} local_scalar_comparison_of_short_time_lower_bound.{u} ε hεle κ
     C1 C2 hκ Ctime Cgrad phi hphi D θcap s t ρ T₀ p δb H records G y hend hGi hcan hpar hθcap hpinch
     hat hts hnot hT₀ hRt hR hRpos Cq q hq hqC hslabsLoc hderSel hW hgrad hnc hρ
 
@@ -328,7 +328,7 @@ theorem hanchor0_eventSlab_local_of_canonical_witness_supply
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  @ObservedHistory.hanchor0_eventSlab_local.{u} hWBloc_of_shortSLT_guarded.{u} ε C1' C2'
+  @ObservedHistory.hanchor0_eventSlab_local.{u} local_scalar_comparison_of_short_time_lower_bound.{u} ε C1' C2'
     Ctime' hεcone hC20 phi hphi K j t hjt htj D θcap T₀ p δb records yG hcan hpar hθcap hpinch hnot
     hT₀ hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt κd hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL
     Cg hCg hgood hwin hdistW hslabsLoc

@@ -323,7 +323,7 @@ theorem sum5_swap_fourth_last
   rw [Fintype.sum_prod_type]
   rw [Fintype.sum_prod_type]
 
-theorem inner0S_two_metricCompatible_coord_correctionA1
+theorem inner0S_two_metricCompatible_coord_connection_firstTensor_firstSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B : Idx -> Idx -> Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -361,7 +361,7 @@ theorem inner0S_two_metricCompatible_coord_correctionA1
             _ = (∑ a : Idx, Γ a i * U a k) * U j l * A i j * B k l := by
                   ring
 
-theorem inner0S_two_metricCompatible_coord_correctionA2
+theorem inner0S_two_metricCompatible_coord_connection_firstTensor_secondSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B : Idx -> Idx -> Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -403,7 +403,7 @@ theorem inner0S_two_metricCompatible_coord_correctionA2
             _ = U i k * (∑ a : Idx, Γ a j * U a l) * A i j * B k l := by
                   ring
 
-theorem inner0S_two_metricCompatible_coord_correctionB1
+theorem inner0S_two_metricCompatible_coord_connection_secondTensor_firstSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B : Idx -> Idx -> Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -441,7 +441,7 @@ theorem inner0S_two_metricCompatible_coord_correctionB1
             _ = (∑ a : Idx, Γ a k * U i a) * U j l * A i j * B k l := by
                   ring
 
-theorem inner0S_two_metricCompatible_coord_correctionB2
+theorem inner0S_two_metricCompatible_coord_connection_secondTensor_secondSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B : Idx -> Idx -> Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -551,7 +551,7 @@ theorem sum_neg_eq_neg_sum {Idx : Type*} [Fintype Idx]
       simpa only using (Finset.sum_neg_distrib (s := Finset.univ)
         (fun i : Idx => ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, f i j k l))
 
-theorem inner0S_two_metricCompatible_coord_DU_first
+theorem inner0S_two_metricCompatible_coord_inverseMetricDerivative_firstSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B DU : Idx -> Idx -> Real)
     (hDU : ∀ p q : Idx,
@@ -564,8 +564,8 @@ theorem inner0S_two_metricCompatible_coord_DU_first
         (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           U i k * U j l * (A i j * (∑ a : Idx, Γ k a * B a l))) := by
   classical
-  have hA1 := inner0S_two_metricCompatible_coord_correctionA1 (U := U) (Γ := Γ) (A := A) (B := B)
-  have hB1 := inner0S_two_metricCompatible_coord_correctionB1 (U := U) (Γ := Γ) (A := A) (B := B)
+  have hA1 := inner0S_two_metricCompatible_coord_connection_firstTensor_firstSlot (U := U) (Γ := Γ) (A := A) (B := B)
+  have hB1 := inner0S_two_metricCompatible_coord_connection_secondTensor_firstSlot (U := U) (Γ := Γ) (A := A) (B := B)
   rw [hA1, hB1]
   calc
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -588,7 +588,7 @@ theorem inner0S_two_metricCompatible_coord_DU_first
           rw [sum_four_sub]
           rw [sum_neg_eq_neg_sum]
 
-theorem inner0S_two_metricCompatible_coord_DU_second
+theorem inner0S_two_metricCompatible_coord_inverseMetricDerivative_secondSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B DU : Idx -> Idx -> Real)
     (hDU : ∀ p q : Idx,
@@ -601,8 +601,8 @@ theorem inner0S_two_metricCompatible_coord_DU_second
         (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           U i k * U j l * (A i j * (∑ a : Idx, Γ l a * B k a))) := by
   classical
-  have hA2 := inner0S_two_metricCompatible_coord_correctionA2 (U := U) (Γ := Γ) (A := A) (B := B)
-  have hB2 := inner0S_two_metricCompatible_coord_correctionB2 (U := U) (Γ := Γ) (A := A) (B := B)
+  have hA2 := inner0S_two_metricCompatible_coord_connection_firstTensor_secondSlot (U := U) (Γ := Γ) (A := A) (B := B)
+  have hB2 := inner0S_two_metricCompatible_coord_connection_secondTensor_secondSlot (U := U) (Γ := Γ) (A := A) (B := B)
   rw [hA2, hB2]
   calc
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -625,7 +625,7 @@ theorem inner0S_two_metricCompatible_coord_DU_second
           rw [sum_four_sub]
           rw [sum_neg_eq_neg_sum]
 
-theorem inner0S_two_metricCompatible_coord_NA_sum
+theorem inner0S_two_metricCompatible_coord_firstTensor_connectionCorrection_sum
     {Idx : Type*} [Fintype Idx]
     (U Γ A B DA NA : Idx -> Idx -> Real)
     (hNA : ∀ p q : Idx,
@@ -665,7 +665,7 @@ theorem inner0S_two_metricCompatible_coord_NA_sum
           rw [sum_four_sub]
           rw [sum_four_sub]
 
-theorem inner0S_two_metricCompatible_coord_NB_sum
+theorem inner0S_two_metricCompatible_coord_secondTensor_connectionCorrection_sum
     {Idx : Type*} [Fintype Idx]
     (U Γ A B DB NB : Idx -> Idx -> Real)
     (hNB : ∀ p q : Idx,
@@ -753,25 +753,25 @@ theorem inner0S_two_metricCompatible_coord_algebra
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         DU i k * U j l * A i j * B k l) = -A1 - B1 := by
     simpa [A1, B1] using
-      inner0S_two_metricCompatible_coord_DU_first
+      inner0S_two_metricCompatible_coord_inverseMetricDerivative_firstSlot
         (U := U) (Γ := Γ) (A := A) (B := B) (DU := DU) hDU
   have hDU2 :
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         U i k * DU j l * A i j * B k l) = -A2 - B2 := by
     simpa [A2, B2] using
-      inner0S_two_metricCompatible_coord_DU_second
+      inner0S_two_metricCompatible_coord_inverseMetricDerivative_secondSlot
         (U := U) (Γ := Γ) (A := A) (B := B) (DU := DU) hDU
   have hNA_sum :
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         U i k * U j l * (NA i j * B k l)) = P - A1 - A2 := by
     simpa [P, A1, A2] using
-      inner0S_two_metricCompatible_coord_NA_sum
+      inner0S_two_metricCompatible_coord_firstTensor_connectionCorrection_sum
         (U := U) (Γ := Γ) (A := A) (B := B) (DA := DA) (NA := NA) hNA
   have hNB_sum :
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         U i k * U j l * (A i j * NB k l)) = Q - B1 - B2 := by
     simpa [Q, B1, B2] using
-      inner0S_two_metricCompatible_coord_NB_sum
+      inner0S_two_metricCompatible_coord_secondTensor_connectionCorrection_sum
         (U := U) (Γ := Γ) (A := A) (B := B) (DB := DB) (NB := NB) hNB
   have hleft :
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,

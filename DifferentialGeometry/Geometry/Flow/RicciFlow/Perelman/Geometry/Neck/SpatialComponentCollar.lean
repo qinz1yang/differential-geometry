@@ -14,8 +14,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
 
 theorem SpatialNeck.signed_collar_connectedComponentIn
     {K : Set M} {x : M} {level σ r : ℝ}
@@ -51,8 +51,8 @@ universe u
 
 theorem spatial_neck_component_union_meeting
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] {ι : Type*} [Finite ι]
-    (g : SmoothRiemannianMetric I3 M) {eps : ℝ} (point : ι → M)
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {ι : Type*} [Finite ι]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i, |level i| < eps⁻¹)
     (hdisjoint : Pairwise (fun i j => Disjoint
@@ -66,7 +66,7 @@ theorem spatial_neck_component_union_meeting
     IsCompact R ∧ R ⊆ W ∧ L ⊆ interior R ∧ closure (interior R) = R ∧
       frontier R = ⋃ i ∈ alive, range (fun q : Sphere 2 => (neck i).map (q, level i)) ∧
       (∀ x ∈ interior R, ∃ a ∈ connectedComponentIn (interior R) x, a ∈ L) ∧
-      (∃ atlas : DifferentialGeometry.Topology.SmoothBoundaryAtlas I3 3 R,
+      (∃ atlas : DifferentialGeometry.Topology.SmoothBoundaryAtlas ThreeSpaceModel 3 R,
         ∀ x : R, atlas.ambientChart x x.val 0 = 0 ↔ x.val ∈ frontier R) ∧
       ∀ i ∈ alive, ∀ (r σ : ℝ),
         (∀ q t, t ∈ Ioo (-r) r → (q, level i + σ * t) ∈ (neck i).map.source) →

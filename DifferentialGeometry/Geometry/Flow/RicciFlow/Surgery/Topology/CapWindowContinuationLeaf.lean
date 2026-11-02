@@ -52,7 +52,7 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
       (τmin ≤ Gk.flow.scalar t y * (t - H.time k) →
         ∃ W : CanonicalWitness Gk.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤ Ctime * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace I3 y,
+      ∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.base.metric t).inner y v v) := by
@@ -154,7 +154,7 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hderivClause : |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤
         Ctime * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace I3 y,
+      ∀ v : TangentSpace ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.base.metric t).inner y v v) := by

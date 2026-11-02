@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01Applications
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightChordEstimate
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
@@ -171,7 +171,7 @@ theorem hasEuclideanSplitting_of_coordinate_bounds {Xs : Type u} [MetricSpace Xs
     rw [hy', hd]
     exact hxy
 
-theorem collarBCP_budget {β δ ρ ρ' : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (hδ0 : 0 ≤ δ)
+theorem collar_exp_bounds {β δ ρ ρ' : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ β ^ 2 / 1000) (hρ0 : 0 < ρ) (hρ : ρ ≤ β ^ 2 / 1000) (hρ' : ρ' ≤ ρ) :
     Real.exp (4 * ρ) ≤ (1 + β ^ 2 / 40) * Real.sqrt (1 - δ) ∧
       (1 - β ^ 2 / 40) ^ 2 * ((1 + δ) * Real.exp (4 * ρ)) ≤ 1 ∧
@@ -266,7 +266,7 @@ theorem CuspEmbedding.bilipschitz_product_comparison [ConnectedSpace W.Carrier] 
   have hup16 : z₀ + 16 * ρ₁ < cuspDepth := by
     have : z₀ + 16 * ρ₁ < 100 := by nlinarith
     simpa [cuspDepth] using this
-  obtain ⟨hL, hU, -⟩ := collarBCP_budget (ρ' := ρ₁) hβ hβ1 hδ0 hδ hρ0 hρ le_rfl
+  obtain ⟨hL, hU, -⟩ := collar_exp_bounds (ρ' := ρ₁) hβ hβ1 hδ0 hδ hρ0 hρ le_rfl
   obtain ⟨q, hq, q', hq', rfl, rfl, -, -, hlo, hhi⟩ :=
     e.frozen_bilipschitz_toReal (ρ₁ := ρ₁) (by nlinarith) (by
       have : z₀ + 8 * ρ₁ < 100 := by nlinarith
@@ -596,7 +596,7 @@ theorem CuspEmbedding.coordinate_coverage (e : CuspEmbedding W g K δ X)
         (β⁻¹ + β - β / 4) ^ 2 := by
       have := pow_le_pow_left₀ (Real.sqrt_nonneg _) hst 2
       rwa [Real.sq_sqrt hA0] at this
-    obtain ⟨-, -, hC⟩ := collarBCP_budget (ρ' := |r * s|) hβ hβ1 hδ0 hδβ hρ0 hρ hrsρ
+    obtain ⟨-, -, hC⟩ := collar_exp_bounds (ρ' := |r * s|) hβ hβ1 hδ0 hδβ hρ0 hρ hrsρ
     have hroot : Real.sqrt ((1 + δ) * Real.exp |r * s| * (r ^ 2 * (s ^ 2 +
         (r⁻¹ * Real.exp (-z₀ / 2) *
           (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal) ^ 2))) ≤
@@ -705,7 +705,7 @@ theorem CuspEmbedding.slab_derivative (e : CuspEmbedding W g K δ X) {η : W.Car
   exact ((hη (e.toFun p)).mdifferentiableAt (by simp)).sub
     ((e.contMDiffAt_height_of_pos hp (by linarith only [h2])).mdifferentiableAt (by simp))
 
-theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K δ X)
+theorem CuspEmbedding.exists_height_with_euclidean_splitting [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
     ∃ η : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η ∧
       (∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 → |η (e.toFun p) - p.2.val 0| < ε) ∧
@@ -747,7 +747,7 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
           |(η xp - η (e.toFun q₀)) / r - 1| < γ ∧ |(η xm - η (e.toFun q₀)) / r + 1| < γ) ∧
         ∀ x : W.Carrier, r⁻¹ * (riemannianEDistOf g x (e.toFun q₀)).toReal < 1 →
           |(η x - η (e.toFun q₀)) / r| < 1 + γ := by
-  obtain ⟨η, -, -, -, hη, -, hb, -⟩ := e.bcp01 hK hδ0 hδ hε hε1
+  obtain ⟨η, -, -, -, hη, -, hb, -⟩ := e.exists_smooth_height_and_sublevel_diffeomorph_with_c2_bounds hK hδ0 hδ hε hε1
   refine ⟨η, hη, fun p hp h2 h98 => (hb p hp h2 h98).1, ?_⟩
   intro β γ L r q₀ hr hβ hβγ hγ1 hL hδβ hεβ hrβ hz2 hz98 hη5 hη95
   obtain ⟨hρ, hε'0, hε'b, hrγ3, hrγ, hδγ, hε'γ, hδ34, hinvβ⟩ :=

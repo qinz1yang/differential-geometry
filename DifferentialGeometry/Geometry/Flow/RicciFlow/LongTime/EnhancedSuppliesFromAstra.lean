@@ -165,7 +165,7 @@ theorem a12Enhanced_of_chain {pBase : CutoffParameters}
         LateLinkedRecordsSupply F q ∧ LargerBallCanonicalLateSupply F ε C1 C2 ∧
         strongCanonicalSupply F q.neckRadius ε C1 C2 ∧
         CompatibleCapsSupply F q records ∧ FrontierCollarSupply F q) :
-    A12EnhancedConclusion P g := by
+    enhancedSurgeryExistence P g := by
   obtain ⟨_, F, q, κ, records, ε, C1, C2, -, rfl, ⟨hfixed, hrad, hord, hacc⟩, hconst, hκ, hκanti,
     hδanti, hρanti, hcan, hnc, hδlim, hrecent, hS8, hP1, hP2, hP5, hP6, hStrong, hCompat,
     hRFC⟩ := hext

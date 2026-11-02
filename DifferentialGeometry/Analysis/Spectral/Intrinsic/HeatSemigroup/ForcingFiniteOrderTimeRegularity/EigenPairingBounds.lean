@@ -654,10 +654,10 @@ theorem smoothCcTensorPath_eigenPairing_timeJet_uniform_bound
             (iteratedDerivWithin j (fun s => (Sfam s).toFun x) (Set.Icc (0 : ℝ) T) t) := by
     intro x
     have hL := clm_comm_iteratedDerivWithin_finiteOrder
-      (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.innerModelCLMRS
+      (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorInnerModelContinuousLinearMap
         (I := I) (M := M) g₀ 0 2 x (eig.toFun x))
       (fun s => (Sfam s).toFun x) hT ht j (hγfam x)
-    simpa only [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.innerModelCLMRS_apply]
+    simpa only [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorInnerModelContinuousLinearMap_apply]
       using hL
   have hjet_slice_cont : Continuous (fun x : M =>
       DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g₀ 0 2 x

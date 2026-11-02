@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainEReadyRNUM
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryH2InstanceHB
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainRows
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberRowReadiness
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateEdge
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SequenceBindings
 

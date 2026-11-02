@@ -40,8 +40,8 @@ theorem hfull_of_chain {pBase : CutoffParameters} {C : ClosedBirthConstants}
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      ∃ W : SpatialCanonicalWitness s.metric C.epsilon (C1ceil.{u} C)
-          (C2ceil.{u} C) x,
+      ∃ W : SpatialCanonicalWitness s.metric C.epsilon (surgeryFirstCeiling.{u} C)
+          (surgerySecondCeiling.{u} C) x,
         W.capTubeHasNeckChart C.epsilon ∧
         ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
           ∃ (s' : ℝ)
@@ -58,8 +58,8 @@ theorem strongCanonicalSupply_ceiling {pBase : CutoffParameters}
     (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t) :
-    strongCanonicalSupply F q.neckRadius C.epsilon (C1ceil.{u} C)
-      (C2ceil.{u} C) :=
+    strongCanonicalSupply F q.neckRadius C.epsilon (surgeryFirstCeiling.{u} C)
+      (surgerySecondCeiling.{u} C) :=
   strongCanonicalSupply_of_pointwise_full (hfull_of_chain S F hTower q hdiag)
 
 theorem exists_w1_params_ceiling {pBase : CutoffParameters} {C : ClosedBirthConstants}
@@ -68,7 +68,7 @@ theorem exists_w1_params_ceiling {pBase : CutoffParameters} {C : ClosedBirthCons
     (hprof : ModelConstraintsSupply pBase εProf.{u}) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : CutoffRecords F q) (ε C1 C2 : ℝ),
-      F.tower = S.tower ∧ ε = C.epsilon ∧ C1 = C1ceil.{u} C ∧ C2 = C2ceil.{u} C ∧
+      F.tower = S.tower ∧ ε = C.epsilon ∧ C1 = surgeryFirstCeiling.{u} C ∧ C2 = surgerySecondCeiling.{u} C ∧
       (q.fixed = pBase.fixed ∧ q.modelRadius = pBase.modelRadius ∧
         q.modelOrder = pBase.modelOrder ∧ q.modelAccuracy = pBase.modelAccuracy) ∧
       (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t) ∧
@@ -84,7 +84,7 @@ theorem exists_w1_params_ceiling {pBase : CutoffParameters} {C : ClosedBirthCons
   obtain ⟨F, q, κ, records, hTower, hstatic, hκ, hκanti, hδanti, hρanti, hpref, -, hcan, hwin,
     hnc, -, hδlim, hrecent⟩ := S.exists_surgery_with_spatial_control_and_decay
   obtain ⟨hfixed, hrad, hord, hacc, -⟩ := hstatic
-  refine ⟨F, q, κ, records, C.epsilon, C1ceil.{u} C, C2ceil.{u} C, hTower, rfl, rfl,
+  refine ⟨F, q, κ, records, C.epsilon, surgeryFirstCeiling.{u} C, surgerySecondCeiling.{u} C, hTower, rfl, rfl,
     rfl, ⟨hfixed, hrad, hord, hacc⟩, fun t ht => ?_,
     canonicalConstantsSupply_mono (canonicalConstantsSupply_of_closedBirthConstants C)
       (oldC1_le C) (oldC2_le C), hκ, hκanti, hδanti, hρanti,

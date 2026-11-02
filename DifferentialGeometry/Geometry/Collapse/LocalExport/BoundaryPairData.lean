@@ -64,7 +64,7 @@ theorem volume_and_curvature_data_at_scale :
           n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
             (distanceToBoundary W g p).toReal / r) := by
   obtain ⟨δS, hδS, h4⟩ := standing_inequality_and_derivative_bounds.{u}
-  obtain ⟨δG, hδG, hG⟩ := G_consumer_clauses.{u}
+  obtain ⟨δG, hδG, hG⟩ := boundary_curvature_and_volume_bounds.{u}
   refine ⟨min δS δG, lt_min hδS hδG, ?_⟩
   intro W _ g K δ hK hδ0 hδ B hcoll A hderiv hA n w' hn hδn hwn hwc p r hr hru
   have hnpos : 0 < n := by linarith
@@ -128,7 +128,7 @@ theorem completion_pair_data
     simp at hbcp
   have hd : 5 < (distanceToBoundary W g q).toReal :=
     (ENNReal.ofReal_lt_iff_lt_toReal (by norm_num) htop).mp hq
-  have hbud' := buffer_lt_of_bcp04a hd hr (show 24 * (R / 3) ≤ n by linarith) hbcp
+  have hbud' := buffer_lt_of_distance_ratio hd hr (show 24 * (R / 3) ≤ n by linarith) hbcp
   have hbud : ENNReal.ofReal (R * r + 4) ≤ distanceToBoundary W g q := by
     rw [← ENNReal.ofReal_toReal htop]
     exact ENNReal.ofReal_le_ofReal (by nlinarith)

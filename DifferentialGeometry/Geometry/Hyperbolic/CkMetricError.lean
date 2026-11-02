@@ -37,7 +37,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.IsometryDiffeomorph
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
 import DifferentialGeometry.Geometry.Metric.Approximation.Maps
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
-import DifferentialGeometry.Topology.Manifold.OpenEmbeddingPartialDiffeomorphHGA
+import DifferentialGeometry.Topology.Manifold.OpenEmbeddingPartialDiffeomorph
 
 set_option autoImplicit false
 

@@ -1473,7 +1473,7 @@ abbrev cometricCastG0 (g₀ g₁ : SmoothRiemannianMetric I M) :
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0
+theorem ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCast
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciFirstOrderKoszulCoeff
         (I := I) g₀ g₁ =
@@ -1492,7 +1492,7 @@ theorem ricciFirstOrderKoszulCoeff_eq_ccOperatorFieldComp
         (I := I) g₀ g₁ =
       ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 2 (raisedKoszul (I := I) g₀ g₁)
         (cometricCastG0 (I := I) g₀ g₁) :=
-  ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0
+  ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCast
     (I := I) (M := M) g₀ g₁
 
 section RaisedKoszulOrder0SumHelpers
@@ -1696,7 +1696,7 @@ private lemma cometricCastG0_sub_doubleTrace_clm
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp
+theorem cometricDoubleTraceCast_eq_add_operatorFieldComp
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     cometricDoubleTraceCastG0 (I := I) g₀ g₁ =
       cometricDoubleTraceField (I := I) g₀ 1 +
@@ -1812,7 +1812,7 @@ theorem cometricDoubleTraceField_order0sup_jetL2_ballUniform
         with hW_def
       have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ =
           Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W := by
-        have h := cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+        have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
         rw [← hΦ_def, ← hW_def] at h
         exact h
       have hΛT : ∀ x : M,
@@ -2032,7 +2032,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_ballUniform
       (I := I) (M := M) g₀ 1 3 2 1 i).choose_spec.2
       (raisedKoszul (I := I) g₀ g₁) (cometricDoubleTraceCastG0 (I := I) g₀ g₁) ΛA ΛB hΛA hΛB hΦsup
         hWsup
-  rw [ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0 (I := I) (M := M)
+  rw [ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCast (I := I) (M := M)
     g₀ g₁]
   have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ 3 (2 + i)
     (iteratedCovGrad (I := I) g₀ 3 2 i

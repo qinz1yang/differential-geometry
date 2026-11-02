@@ -46,7 +46,7 @@ theorem barrier_of_frontier_windows {H : ObservedHistory.{u}} {pp : CutoffParame
   obtain ⟨b, w, hw, hn⟩ := hFront q hqF
   exact hfree b w hn (hw ▸ hqU)
 
-theorem located_barrier_of_noCAP {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem preconnected_subset_interior_oldOutput_of_no_cap_event {H : ObservedHistory.{u}} {pp : CutoffParameters}
     (T₀ θ Dc r K : ℝ) (W : Fin H.eventCount → Prop)
     (records : ∀ i : Fin H.eventCount, T₀ - θ ≤ H.time i.succ → GeometricCutoffRecord H i pp)
     (hFront : ∀ (j : Fin H.eventCount) (hj : T₀ - θ ≤ H.time j.succ),
@@ -81,7 +81,7 @@ theorem located_barrier_of_noCAP {H : ObservedHistory.{u}} {pp : CutoffParameter
     exact hno i (hAbs i hi hW U hUb hs ⟨b, w, hw, hmem⟩)
   · exact hold i hW hi U hUb hU hs x y hy hc
 
-theorem located_barrier_of_noCAP_young {H : ObservedHistory.{u}} {pp : CutoffParameters}
+theorem preconnected_subset_interior_oldOutput_of_no_cap_event_young {H : ObservedHistory.{u}} {pp : CutoffParameters}
     (T₀ θ Dc r K : ℝ) (W : Fin H.eventCount → Prop)
     (hyoung : ∀ i, W i → T₀ - θ ≤ H.time i.succ)
     (records : ∀ i : Fin H.eventCount, T₀ - θ ≤ H.time i.succ → GeometricCutoffRecord H i pp)
@@ -103,7 +103,7 @@ theorem located_barrier_of_noCAP_young {H : ObservedHistory.{u}} {pp : CutoffPar
       ∀ (x : (H.event i).incoming.terminalRegularOpen) (y : (H.stage i.succ).Carrier),
         y ∈ U → (H.event i).RegularCrossing x.val y →
         U ⊆ interior (range (H.event i).oldOutput) :=
-  located_barrier_of_noCAP T₀ θ Dc r K W records hFront c CAPat hno hAbs
+  preconnected_subset_interior_oldOutput_of_no_cap_event T₀ θ Dc r K W records hFront c CAPat hno hAbs
     (fun i hW hi => absurd (hyoung i hW) hi)
 
 theorem age_le_of_scalar {q a S c₀ θ τ r K : ℝ} (hq : 0 < q) (hc : 0 < c₀) (hr : 0 < r)

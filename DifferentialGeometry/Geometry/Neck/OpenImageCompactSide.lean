@@ -19,8 +19,8 @@ theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (X M : Type*) [TopologicalSpace X] [ConnectedSpace X]
           [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p : M) (nk : SpatialNeck g eps p)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
           (f : X → M), _root_.Topology.IsOpenEmbedding f →
           (∀ x ∈ range f, Nonempty (SpatialNeck g eps x)) →
           ¬ IsCompact (connectedComponent p) →
@@ -29,7 +29,7 @@ theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
   obtain ⟨eta,heta,hexclude⟩ := exists_spatial_neck_compact_side_exclusion_tolerance
   refine ⟨eta,heta,?_⟩
   intro eps heps X M _ _ _ _ _ _ g p nk f hf hall hnoncompact S hS ⟨d⟩
-  let U := DifferentialGeometry.connectedComponentOpen (I := I3) p
+  let U := DifferentialGeometry.connectedComponentOpen (I := ThreeSpaceModel) p
   let : LocallyConnectedSpace U := ChartedSpace.locallyConnectedSpace ThreeSpace U
   let : ConnectedSpace U := DifferentialGeometry.connectedComponentOpen_connectedSpace p
   let : NoncompactSpace U := ⟨by

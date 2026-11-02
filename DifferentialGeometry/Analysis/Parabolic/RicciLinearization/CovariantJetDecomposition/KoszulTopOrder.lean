@@ -110,7 +110,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
     have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ = Φ + ccOperatorFieldComp (I := I) (M := M)
       g₀ 3 3 1 Φ W := by
       rw [hΦ_def, hW_def]
-      exact cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+      exact cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
     rw [hid, iteratedCovGrad_add (I := I) g₀ 3 1 l Φ
       (ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W)]
     rw [show ((iteratedCovGrad (I := I) g₀ 3 1 l Φ +
@@ -291,7 +291,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
               (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
               (cometricDoubleTraceCastG0 (I := I) g₀ g₁) := by
-        rw [ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0 (I := I) g₀
+        rw [ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCast (I := I) g₀
           g₁,
           iteratedCovGrad_operatorFieldComposition_eq (I := I) (M := M) g₀ 3 1 2 (raisedKoszul (I := I) g₀ g₁)
             (cometricDoubleTraceCastG0 (I := I) g₀ g₁) i,

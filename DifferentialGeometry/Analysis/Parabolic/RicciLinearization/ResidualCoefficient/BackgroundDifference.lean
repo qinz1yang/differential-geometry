@@ -995,7 +995,7 @@ private lemma connectionDifference_quadratic_kernel_split (g₀ g₁ : SmoothRie
           (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v1 p) =
     connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x p q v0 v1
       + sharpGradKoszulKernelBilin (I := I) g₀ g₁ P x p q v0 v1 := by
-  rw [connectionDifferenceAACommKernelBilin_apply, sharpGradKoszulKernelBilin_apply]
+  rw [connectionDifferenceIteratedCommutatorKernel_apply, sharpGradKoszulKernelBilin_apply]
   rw [sharpRaisedKoszulVec_eq_connectionDifference (I := I) (M := M) g₀ g₁ P htie hccTensor02Symm x q v0,
     sharpRaisedKoszulVec_eq_connectionDifference (I := I) (M := M) g₀ g₁ P htie hccTensor02Symm x q p]
   rw [show RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
@@ -1022,7 +1022,7 @@ private lemma connectionDifferenceAACommCoeffField_apply (g₀ g₁ : SmoothRiem
     (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → E) :
     unitModel (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ 2 2
-          (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁) W) x v =
+          (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁) W) x v =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         Tensor0SBundle.Tensor0SSpace.toModel
             ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
@@ -1035,15 +1035,15 @@ private lemma connectionDifferenceAACommCoeffField_apply (g₀ g₁ : SmoothRiem
             (v 0) (v 1) := by
   rw [show unitModel (I := I) (M := M) g₀ 2
       (operatorFieldApply (I := I) (M := M) g₀ 2 2
-        (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁) W) x =
+        (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁) W) x =
     Tensor0SBundle.Tensor0SSpace.toModel
-      (connectionDifferenceAACommBiContrFib (I := I) g₀ g₁ x
+      (connectionDifferenceIteratedCommutatorBicontraction (I := I) g₀ g₁ x
         ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
             Tensor0SBundle.Tensor0SSpace 2 I x from
           W.toSection x) (unitTensor (I := I) (M := M) x))) from by
     rw [unitModel, operatorFieldApplication_toSection]
     rfl]
-  rw [connectionDifferenceAACommBiContrFib_toModel]
+  rw [connectionDifferenceIteratedCommutatorBicontraction_toModel]
 
 omit [SigmaCompactSpace M] in
 private lemma sharpGradKoszulResidualField_apply (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -1201,7 +1201,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
           - operatorFieldApply (I := I) (M := M) g₀ 2 2
               (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀) W) =
       operatorFieldApply (I := I) (M := M) g₀ 2 2
-          (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁
+          (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁
             + (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
                   (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₁
                     - ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)

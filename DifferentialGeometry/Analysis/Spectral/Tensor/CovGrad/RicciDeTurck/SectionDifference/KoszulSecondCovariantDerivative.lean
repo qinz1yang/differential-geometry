@@ -280,7 +280,7 @@ theorem covDerivConnectionDifference_eq_invGramSharp_graded
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem covDerivConnectionDifference_diff_endpoint_graded
+theorem covDerivConnectionDifference_diff_eq_graded
     (g₀ g₁ g₁' : SmoothRiemannianMetric I M)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x

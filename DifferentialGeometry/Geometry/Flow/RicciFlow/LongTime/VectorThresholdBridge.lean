@@ -61,7 +61,7 @@ theorem seed_transport {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.Metric
 
 variable {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
-theorem hK03_bridge {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+theorem uniformVectorThreshold_on_surgeryHistory {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar F)
     (hLTF03 : ∀ (S : LatePointSequence F) (a v L : ℝ),

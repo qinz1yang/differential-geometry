@@ -19,30 +19,30 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 section Transition
 
-def lc87EdgeTransition (y : ℝ) : ℝ := 1 - CutoffProfile.value (1 + y)
+def edgeTransition (y : ℝ) : ℝ := 1 - CutoffProfile.value (1 + y)
 
-theorem lc87EdgeTransition_contDiff : ContDiff ℝ ∞ lc87EdgeTransition :=
+theorem edgeTransition_contDiff : ContDiff ℝ ∞ edgeTransition :=
   contDiff_const.sub (CutoffProfile.contDiff.comp (contDiff_const.add contDiff_id))
 
-theorem lc87EdgeTransition_eq_zero {y : ℝ} (hy : y ≤ 0) : lc87EdgeTransition y = 0 := by
-  rw [lc87EdgeTransition, CutoffProfile.one_of_le_one (by linarith), sub_self]
+theorem edgeTransition_eq_zero {y : ℝ} (hy : y ≤ 0) : edgeTransition y = 0 := by
+  rw [edgeTransition, CutoffProfile.one_of_le_one (by linarith), sub_self]
 
-theorem lc87EdgeTransition_eq_one {y : ℝ} (hy : 1 ≤ y) : lc87EdgeTransition y = 1 := by
-  rw [lc87EdgeTransition, CutoffProfile.zero_of_two_le (by linarith), sub_zero]
+theorem edgeTransition_eq_one {y : ℝ} (hy : 1 ≤ y) : edgeTransition y = 1 := by
+  rw [edgeTransition, CutoffProfile.zero_of_two_le (by linarith), sub_zero]
 
-theorem lc87EdgeTransition_mem_Icc (y : ℝ) : lc87EdgeTransition y ∈ Icc (0 : ℝ) 1 := by
+theorem edgeTransition_mem_Icc (y : ℝ) : edgeTransition y ∈ Icc (0 : ℝ) 1 := by
   have h := CutoffProfile.mem_Icc (1 + y)
-  rw [lc87EdgeTransition]
+  rw [edgeTransition]
   constructor <;> linarith [h.1, h.2]
 
-theorem lc87EdgeTransition_monotone : Monotone lc87EdgeTransition := fun a b hab => by
+theorem edgeTransition_monotone : Monotone edgeTransition := fun a b hab => by
   have := CutoffProfile.antitone_value (show 1 + a ≤ 1 + b by linarith)
-  rw [lc87EdgeTransition, lc87EdgeTransition]
+  rw [edgeTransition, edgeTransition]
   linarith
 
-theorem abs_deriv_lc87EdgeTransition_le (y : ℝ) :
-    |deriv lc87EdgeTransition y| ≤ max 1 CutoffProfile.derivBound := by
-  have hd : HasDerivAt lc87EdgeTransition (-(deriv CutoffProfile.value (1 + y) * 1)) y := by
+theorem abs_deriv_edgeTransition_le (y : ℝ) :
+    |deriv edgeTransition y| ≤ max 1 CutoffProfile.derivBound := by
+  have hd : HasDerivAt edgeTransition (-(deriv CutoffProfile.value (1 + y) * 1)) y := by
     have h1 : HasDerivAt (fun y : ℝ => 1 + y) 1 y := (hasDerivAt_id y).const_add 1
     have h2 := ((CutoffProfile.contDiff.differentiable (by simp)) (1 + y)).hasDerivAt.comp y h1
     exact h2.const_sub 1
@@ -50,19 +50,19 @@ theorem abs_deriv_lc87EdgeTransition_le (y : ℝ) :
   exact (CutoffProfile.abs_deriv_le_derivBound (1 + y)).trans (le_max_right _ _)
 
 theorem descendingIntervalProfile_eq_one_sub_cfsRamp (a b x : ℝ) :
-    descendingIntervalProfile a b x = 1 - cfsRamp lc87EdgeTransition a b x := by
-  rw [descendingIntervalProfile, cfsRamp, lc87EdgeTransition, sub_sub_cancel]
+    descendingIntervalProfile a b x = 1 - cfsRamp edgeTransition a b x := by
+  rw [descendingIntervalProfile, cfsRamp, edgeTransition, sub_sub_cancel]
 
 theorem edgeHeightProfile_eq_one_sub_cfsRamp (x : ℝ) :
-    edgeHeightProfile x = 1 - cfsRamp lc87EdgeTransition 8 9 x :=
+    edgeHeightProfile x = 1 - cfsRamp edgeTransition 8 9 x :=
   descendingIntervalProfile_eq_one_sub_cfsRamp 8 9 x
 
 theorem edgeCoordinateProfile_eq_one_sub_cfsRamp_abs (s : ℝ) :
-    edgeCoordinateProfile s = 1 - cfsRamp lc87EdgeTransition 8 9 |s| := by
-  have h0 : ∀ t : ℝ, t ≤ 8 → cfsRamp lc87EdgeTransition 8 9 t = 0 := fun t ht =>
-    cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ht
+    edgeCoordinateProfile s = 1 - cfsRamp edgeTransition 8 9 |s| := by
+  have h0 : ∀ t : ℝ, t ≤ 8 → cfsRamp edgeTransition 8 9 t = 0 := fun t ht =>
+    cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) ht
   have hdef : edgeCoordinateProfile s =
-      (1 - cfsRamp lc87EdgeTransition 8 9 (-s)) * (1 - cfsRamp lc87EdgeTransition 8 9 s) := by
+      (1 - cfsRamp edgeTransition 8 9 (-s)) * (1 - cfsRamp edgeTransition 8 9 s) := by
     rw [edgeCoordinateProfile, intervalPlateauProfile, descendingIntervalProfile_eq_one_sub_cfsRamp,
       descendingIntervalProfile_eq_one_sub_cfsRamp, neg_neg, neg_neg]
   rw [hdef]
@@ -289,7 +289,7 @@ theorem norm_planeAxis (t : ℝ) : ‖planeAxis t‖ = |t| := by
   rw [planeAxis_apply, norm_smul, h1, mul_one, Real.norm_eq_abs]
 
 def cgpEdgeH (u : ℝ) : ℝ :=
-  cfsRamp lc87EdgeTransition (1 / 5) (3 / 10) u * (1 - cfsRamp lc87EdgeTransition 8 9 u)
+  cfsRamp edgeTransition (1 / 5) (3 / 10) u * (1 - cfsRamp edgeTransition 8 9 u)
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -299,7 +299,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-abbrev CGPTag (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+abbrev GlobalBlockIndex (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : Type :=
   L.circle.finite_centres.toFinset ⊕ L.slim.finite_centres.toFinset ⊕
     L.edge.finite_centres.toFinset ⊕ Z.finite_centres.toFinset ⊕ Bool
@@ -314,10 +314,10 @@ def cgpEdgeSum (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b 
 
 def cgpEdgeMarker (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (x : X) : ℝ :=
-  cgpEdgeH (cgpHeight L x / Δ) * cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L x)
+  cgpEdgeH (cgpHeight L x / Δ) * cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L x)
 
 def cgpRadius (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
-    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : CGPTag L Z → X → ℝ
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : GlobalBlockIndex L Z → X → ℝ
   | .inl j => fun _ => ρ j
   | .inr (.inl j) => fun _ => ρ j
   | .inr (.inr (.inl j)) => fun _ => ρ j
@@ -326,7 +326,7 @@ def cgpRadius (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s
   | .inr (.inr (.inr (.inr _))) => ρ
 
 def cgpCutoff (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
-    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : CGPTag L Z → X → ℝ
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : GlobalBlockIndex L Z → X → ℝ
   | .inl j => L.circle.cutoff j
   | .inr (.inl j) => L.slim.cutoff j
   | .inr (.inr (.inl j)) => L.edge.cutoff j
@@ -336,7 +336,7 @@ def cgpCutoff (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s
   | .inr (.inr (.inr (.inr true))) => cgpEdgeMarker L
 
 def cgpCoord (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
-    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : CGPTag L Z → X → ℝ²
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) : GlobalBlockIndex L Z → X → ℝ²
   | .inl j =>
       let c := L.circle.chart j.1 ((Set.Finite.mem_toFinset _).mp j.2)
       letI := mX.rescale (ρ j.1)⁻¹ (inv_pos.mpr (hρ j.1))
@@ -351,7 +351,7 @@ def cgpCoord (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s 
 
 def cgpGlobalMap (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) :
-    X → BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
+    X → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
   blockMap (cgpRadius L Z) (cgpCutoff L Z) (cgpCoord L Z)
 
 section Domains
@@ -363,7 +363,7 @@ def cgpEdgeDomain : Set X :=
   {x | ∃ j ∈ L.edge.centres, x ∈ ball j (100 * Δ * ρ j) ∧ |L.edge.coord j x| < 10 * Δ ∧
     Δ / 10 < cgpHeight L x ∧ cgpHeight L x < 10 * Δ}
 
-def cgpDomain : CGPTag L Z → Set X
+def cgpDomain : GlobalBlockIndex L Z → Set X
   | .inl j => ball j.1 (200 * ρ j.1)
   | .inr (.inl j) => ball j.1 (10 ^ 6 * Δ * ρ j.1)
   | .inr (.inr (.inl j)) => ball j.1 (100 * Δ * ρ j.1)
@@ -413,15 +413,15 @@ theorem exists_edge_cutoff_ne_zero_of_half_le {x : X} (hx : 1 / 2 ≤ cgpEdgeSum
   exact ⟨j.1, (Set.Finite.mem_toFinset _).mp j.2, hj⟩
 
 theorem cgpEdgeH_contDiff : ContDiff ℝ ∞ cgpEdgeH :=
-  (contDiff_cfsRamp lc87EdgeTransition_contDiff _ _).mul
-    (contDiff_const.sub (contDiff_cfsRamp lc87EdgeTransition_contDiff _ _))
+  (contDiff_cfsRamp edgeTransition_contDiff _ _).mul
+    (contDiff_const.sub (contDiff_cfsRamp edgeTransition_contDiff _ _))
 
 theorem cgpEdgeH_eq_zero_of_le {u : ℝ} (hu : u ≤ 1 / 5) : cgpEdgeH u = 0 := by
-  rw [cgpEdgeH, cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) hu,
+  rw [cgpEdgeH, cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) hu,
     zero_mul]
 
 theorem cgpEdgeH_eq_zero_of_ge {u : ℝ} (hu : 9 ≤ u) : cgpEdgeH u = 0 := by
-  rw [cgpEdgeH, cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hu,
+  rw [cgpEdgeH, cfsRamp_eq_one (fun y hy => edgeTransition_eq_one hy) (by norm_num) hu,
     sub_self, mul_zero]
 
 theorem mem_cgpEdgeDomain_of (hΔ : 0 < Δ) {j x : X} (hjx : L.edge.cutoff j x ≠ 0)
@@ -442,7 +442,7 @@ theorem contMDiff_cgpEdgeMarker (hΔ : 0 < Δ)
   by_cases hx : cgpEdgeSum L x < 1 / 2
   · have h0 : cgpEdgeMarker L =ᶠ[𝓝 x] fun _ => 0 := by
       filter_upwards [hsum.continuous.continuousAt.eventually (gt_mem_nhds hx)] with y hy
-      rw [cgpEdgeMarker, cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy)
+      rw [cgpEdgeMarker, cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy)
         (by norm_num) hy.le, mul_zero]
     exact contMDiffAt_const.congr_of_eventuallyEq h0
   rw [not_lt] at hx
@@ -471,8 +471,8 @@ theorem contMDiff_cgpEdgeMarker (hΔ : 0 < Δ)
   have hA : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y => cgpEdgeH (cgpHeight L y / Δ)) x :=
     (cgpEdgeH_contDiff.comp (contDiff_id.div_const Δ)).contMDiff.contMDiffAt.comp x hH
   have hB : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
-      (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L y)) x :=
-    (contDiff_cfsRamp lc87EdgeTransition_contDiff _ _).contMDiff.contMDiffAt.comp x (hsum x)
+      (fun y => cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L y)) x :=
+    (contDiff_cfsRamp edgeTransition_contDiff _ _).contMDiff.contMDiffAt.comp x (hsum x)
   exact hA.mul hB
 
 theorem tsupport_cgpEdgeMarker_subset (hΔ : 0 < Δ)
@@ -489,7 +489,7 @@ theorem tsupport_cgpEdgeMarker_subset (hΔ : 0 < Δ)
     have hx' : cgpEdgeMarker L x ≠ 0 := hx
     rw [cgpEdgeMarker] at hx'
     have hH : cgpEdgeH (cgpHeight L x / Δ) ≠ 0 := left_ne_zero_of_mul hx'
-    have hR : cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L x) ≠ 0 :=
+    have hR : cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum L x) ≠ 0 :=
       right_ne_zero_of_mul hx'
     refine ⟨?_, ?_, ?_⟩
     · by_contra hlt
@@ -503,7 +503,7 @@ theorem tsupport_cgpEdgeMarker_subset (hΔ : 0 < Δ)
       rw [le_div_iff₀ hΔ]
       linarith [not_le.mp hlt]
     · by_contra hlt
-      exact hR (cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num)
+      exact hR (cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num)
         (not_le.mp hlt).le)
   intro x hx
   obtain ⟨h1, h2, h3⟩ := closure_minimal hsupp hS hx
@@ -516,7 +516,7 @@ theorem contMDiff_cgpGlobalMap
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ (cgpGlobalMap L Z) := by
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z) := by
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
   refine contMDiff_blockMap (U := cgpDomain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
     (fun i => ?_) (fun i => ?_)
@@ -601,11 +601,11 @@ section Identities
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-abbrev cgpScaleTag : CGPTag L Z := .inr (.inr (.inr (.inr false)))
+abbrev cgpScaleTag : GlobalBlockIndex L Z := .inr (.inr (.inr (.inr false)))
 
-abbrev cgpEdgeTag : CGPTag L Z := .inr (.inr (.inr (.inr true)))
+abbrev cgpEdgeTag : GlobalBlockIndex L Z := .inr (.inr (.inr (.inr true)))
 
-abbrev cgpEdgeBlockTag (j : L.edge.finite_centres.toFinset) : CGPTag L Z := .inr (.inr (.inl j))
+abbrev cgpEdgeBlockTag (j : L.edge.finite_centres.toFinset) : GlobalBlockIndex L Z := .inr (.inr (.inl j))
 
 theorem cgpGlobalMap_scale (p : X) : (cgpGlobalMap L Z p (cgpScaleTag L Z)).snd = ρ p := by
   change ρ p * 1 = ρ p
@@ -630,14 +630,14 @@ theorem cgpHeight_nonneg (p : X) : 0 ≤ cgpHeight L p :=
   div_nonneg (L.edge.smoothing_nonneg p) (hρ p).le
 
 theorem cgpEdgeH_mem_Icc (u : ℝ) : cgpEdgeH u ∈ Icc (0 : ℝ) 1 := by
-  have h1 := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 5) (3 / 10) u
-  have h2 := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc 8 9 u
+  have h1 := cfsRamp_mem_Icc edgeTransition_mem_Icc (1 / 5) (3 / 10) u
+  have h2 := cfsRamp_mem_Icc edgeTransition_mem_Icc 8 9 u
   rw [cgpEdgeH]
   constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
 
 theorem cgpEdgeH_eq_of_le {u : ℝ} (hu : 3 / 10 ≤ u) :
-    cgpEdgeH u = 1 - cfsRamp lc87EdgeTransition 8 9 u := by
-  rw [cgpEdgeH, cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hu,
+    cgpEdgeH u = 1 - cfsRamp edgeTransition 8 9 u := by
+  rw [cgpEdgeH, cfsRamp_eq_one (fun y hy => edgeTransition_eq_one hy) (by norm_num) hu,
     one_mul]
 
 theorem cgpEdgeCutoff_mem_Icc (hΔ : 0 < Δ) (j x : X) : L.edge.cutoff j x ∈ Icc (0 : ℝ) 1 := by
@@ -658,7 +658,7 @@ theorem cgpEdgeCutoff_mem_Icc (hΔ : 0 < Δ) (j x : X) : L.edge.cutoff j x ∈ I
 
 theorem cgpEdgeMarker_mem_Icc (p : X) : cgpEdgeMarker L p ∈ Icc (0 : ℝ) 1 := by
   have h1 := cgpEdgeH_mem_Icc (cgpHeight L p / Δ)
-  have h2 := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 2) 1 (cgpEdgeSum L p)
+  have h2 := cfsRamp_mem_Icc edgeTransition_mem_Icc (1 / 2) 1 (cgpEdgeSum L p)
   rw [cgpEdgeMarker]
   constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
 
@@ -671,11 +671,11 @@ theorem norm_cgpGlobalMap_edgeCoord (p : X) :
 
 theorem edge_identity {j : X} (hj : j ∈ L.edge.centres) {p : X}
     (hp : p ∈ ball j (100 * Δ * ρ j)) (hη : |L.edge.coord j p| < 8 * Δ) (hΔ : 0 < Δ) :
-    L.edge.cutoff j p = 1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight L p / Δ) := by
+    L.edge.cutoff j p = 1 - cfsRamp edgeTransition 8 9 (cgpHeight L p / Δ) := by
   rw [L.edge.cutoff_eq_formula hj hp, edgeCoordinateProfile_eq_one_sub_cfsRamp_abs,
     edgeHeightProfile_eq_one_sub_cfsRamp]
-  have h0 : cfsRamp lc87EdgeTransition 8 9 |L.edge.coord j p / Δ| = 0 := by
-    refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
+  have h0 : cfsRamp edgeTransition 8 9 |L.edge.coord j p / Δ| = 0 := by
+    refine cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) ?_
     rw [abs_div, abs_of_pos hΔ, div_le_iff₀ hΔ]
     linarith
   rw [h0, sub_zero, one_mul]
@@ -695,17 +695,17 @@ end Identities
 theorem globalBlockMap_smooth_and_block_identities (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²)) ∞ (cgpGlobalMap L Z) ∧
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ∞ (cgpGlobalMap L Z) ∧
       (∀ p, (cgpGlobalMap L Z p (cgpScaleTag L Z)).snd = ρ p) ∧
       (∀ p, ‖(cgpGlobalMap L Z p (cgpEdgeTag L Z)).fst‖ =
           ρ p * cgpHeight L p * cgpEdgeMarker L p ∧
         (cgpGlobalMap L Z p (cgpEdgeTag L Z)).snd = ρ p * cgpEdgeMarker L p) ∧
       (∀ p, 0 ≤ cgpHeight L p) ∧
       (∀ p, cgpEdgeMarker L p = cgpEdgeH (cgpHeight L p / Δ) *
-        cfsRamp lc87EdgeTransition (1 / 2) 1
+        cfsRamp edgeTransition (1 / 2) 1
           (∑ j : L.edge.finite_centres.toFinset, L.edge.cutoff j p)) ∧
       (∀ u, cgpEdgeH u ∈ Icc (0 : ℝ) 1) ∧
-      (∀ u, 3 / 10 ≤ u → cgpEdgeH u = 1 - cfsRamp lc87EdgeTransition 8 9 u) ∧
+      (∀ u, 3 / 10 ≤ u → cgpEdgeH u = 1 - cfsRamp edgeTransition 8 9 u) ∧
       (∀ (j : L.edge.finite_centres.toFinset) p,
         (cgpGlobalMap L Z p (cgpEdgeBlockTag L Z j)).fst =
             (ρ j * L.edge.cutoff j p) • planeAxis (L.edge.coord j p) ∧
@@ -713,7 +713,7 @@ theorem globalBlockMap_smooth_and_block_identities (L : LocalChartFamily X g hme
       (∀ j p, L.edge.cutoff j p ∈ Icc (0 : ℝ) 1) ∧
       (∀ j p, p ∉ ball j (100 * Δ * ρ j) → L.edge.cutoff j p = 0) ∧
       (∀ j ∈ L.edge.centres, ∀ p ∈ ball j (100 * Δ * ρ j), |L.edge.coord j p| < 8 * Δ →
-        L.edge.cutoff j p = 1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight L p / Δ)) :=
+        L.edge.cutoff j p = 1 - cfsRamp edgeTransition 8 9 (cgpHeight L p / Δ)) :=
   ⟨contMDiff_cgpGlobalMap L Z hΔ he hmargin, cgpGlobalMap_scale L Z,
     fun p => ⟨norm_cgpGlobalMap_edgeCoord L Z p, cgpGlobalMap_edgeMarker L Z p⟩,
     cgpHeight_nonneg L, fun _ => rfl, cgpEdgeH_mem_Icc, fun _ hu => cgpEdgeH_eq_of_le hu,
@@ -756,14 +756,14 @@ local instance instMetricC_C14KA
 
 abbrev cgpGlobalMap'
     (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V) :
-    X → BlockSpace (fun _ : CGPTag W.toLocalChartFamily W.zero => ℝ²) :=
+    X → BlockSpace (fun _ : GlobalBlockIndex W.toLocalChartFamily W.zero => ℝ²) :=
   cgpGlobalMap W.toLocalChartFamily W.zero
 
 theorem contMDiff_cgpGlobalMap'
     (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V)
     (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ W.edge.centres, tsupport (W.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag W.toLocalChartFamily W.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex W.toLocalChartFamily W.zero => ℝ²)) ∞
       (cgpGlobalMap' W) :=
   contMDiff_cgpGlobalMap W.toLocalChartFamily W.zero hΔ he hmargin
 

@@ -79,7 +79,7 @@ theorem pointwise_sign_of_fibre {W' H' : Type*} {X : Set W'} {f : W' → H'} {R 
       ⟨fun h0 => absurd h0 hgt.ne', fun hpP => absurd (Or.inr hpP) hpn⟩,
       ⟨fun _ => hpn, fun _ => hgt⟩⟩
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -90,7 +90,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 def labelRemoved {Bs : Bases C.toChain} (Kc : CompactSlimChoice Bs) :
     Kc.EdgeFaceLabel → Set W.Carrier
@@ -114,7 +114,7 @@ theorem stageMap_two_eq_proj (p : W.Carrier) :
 variable {C} in
 theorem arc_Icc_iff {Bs : Bases C.toChain}
     {Kc : CompactSlimChoice Bs} {j : Fin Kc.arcCount} {ta tb : ℝ} (hab : ta ≤ tb)
-    {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} :
+    {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} :
     z ∈ Kc.arc j '' Icc ta tb ↔
       z ∈ Kc.arc j '' Ioo ta tb ∨ z = Kc.arc j ta ∨ z = Kc.arc j tb := by
   constructor
@@ -130,11 +130,11 @@ theorem arc_Icc_iff {Bs : Bases C.toChain}
     · exact ⟨tb, ⟨hab, le_rfl⟩, rfl⟩
 
 theorem exists_labelFun {Bs : Bases C.toChain}
-    (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) (ℓ : Kc.EdgeFaceLabel) :
-    ∃ h : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ,
+    ∃ h : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ,
       ContinuousOn h (Bs.base 1) ∧
       (∀ p ∈ Bs.source 1,
         (h (C.toChain.stageMap 1 p) < 0 ↔ p ∈ C.labelRemoved Kc ℓ) ∧
@@ -142,7 +142,7 @@ theorem exists_labelFun {Bs : Bases C.toChain}
         (0 < h (C.toChain.stageMap 1 p) ↔
           p ∉ C.labelRemoved Kc ℓ ∪ C.labelZero Kc ℓ)) ∧
       (∀ y ∈ Bs.base 1, h y = 0 → ∃ O : Set (BoundaryAmbient S.IntTag
-        (Fin S.packet.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
+        (Fin S.boundaryCollar.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
       (∀ p ∈ Bs.source 1, h (C.toChain.stageMap 1 p) = 0 →
         ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ (fun q => h (C.toChain.stageMap 1 q)) p ∧
         mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0 ∧
@@ -198,6 +198,6 @@ theorem exists_labelFun {Bs : Bases C.toChain}
         C.toChain.stageMap 2 p = Kc.arc je.1 (slimLabelHi je.2))
     rw [arc_Icc_iff (C := C) (Kc := Kc) (j := je.1) (slimLabelLo_lt_Hi je.2).le]
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

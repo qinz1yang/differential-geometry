@@ -33,22 +33,22 @@ namespace DifferentialGeometry.Geometry
 def curve2Disk : C(closedDisk, EcR) :=
   ⟨fun z => curve2 z, curve2_contDiff.continuous.comp continuous_subtype_val⟩
 
-theorem curve2_ext_consumer :
+theorem curve2_smoothDiskExtension :
     SmoothDiskExtension (E := EcR) curve2Disk curve2 :=
   ⟨fun _ => rfl, univ, isOpen_univ, subset_univ _, curve2_contDiff.contMDiff.contMDiffOn⟩
 
-theorem curve2_rank_consumer :
+theorem curve2_rank_closedDisk :
     ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, EcR) curve2 z) :=
   fun _ hz => curve2_rank hz
 
-theorem curve2_collar_consumer :
+theorem curve2_collar_closedDisk :
     ∃ μ : ℝ, μ < 1 ∧ ∀ z w : closedDisk, μ < ‖(z : ℂ)‖ → curve2Disk z = curve2Disk w →
       z = w := by
   refine ⟨7 / 8, by norm_num, fun z w hz hF => Subtype.ext ?_⟩
   exact curve2_collar (mem_closedBall_zero_iff.mp z.2) (mem_closedBall_zero_iff.mp w.2) hz hF
 
-theorem curve2_tangency_consumer (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) :
+theorem curve2_exists_vertex_of_not_surjective (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) :
     ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w →
       curve2 z = curve2 w →
       ¬ Function.Surjective
@@ -57,7 +57,7 @@ theorem curve2_tangency_consumer (T : _root_.Geometry.SimplicialComplex ℝ ℂ)
       ∃ v ∈ T.vertices, α v = z :=
   fun _ hz _ hw hzw hF hns => absurd (curve2_all_transverse hz hw hzw hF) hns
 
-theorem curve2_nodal_consumer :
+theorem curve2_isCollisionNodalHalfOpen :
     ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w →
       curve2 z = curve2 w → IsCollisionNodalHalfOpen (E := EcR) curve2 z w :=
   fun _ hz _ hw hzw hF => curve2_nodal hz hw hzw hF

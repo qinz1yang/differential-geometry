@@ -97,7 +97,7 @@ theorem pickedCenterFootprintGuarded
     (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
     (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n))
     (τ : ℝ) (hτ1 : (K n).time j'.castSucc < τ) (hτ2 : τ ≤ v)
-    (hg : GuardKX (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x) :
+    (hg : ScalarBackwardTimeGuard (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x) :
     riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric τ)
         ((seedTrace n).point j'.castSucc h1 h2) x < ENNReal.ofReal (A * r) := by
   have hs : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
@@ -136,7 +136,7 @@ theorem pickedCenterFootprintGuarded
         norm_num at hθ2
     have hCt1 : 0 < (Ct : ℝ) := lt_of_lt_of_le hCt0 hCt
     have hd0 : 0 ≤ v - τ := by linarith
-    unfold GuardKX at hg
+    unfold ScalarBackwardTimeGuard at hg
     have hguard : 2 * (Ct : ℝ) * Λ *
         max (R n) (((K n).toHistory.event j').incoming.flow.scalar v x / Λ) * (v - τ) ≤ 1 := by
       calc
@@ -243,7 +243,7 @@ theorem pickedCenterKappaGuarded_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ A r Tκ q
     ∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon),
       v - θ / R n ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
       (K n).time j'.castSucc < τ → (τ : ℝ) < (K n).time j'.succ →
-      GuardKX (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x →
+      ScalarBackwardTimeGuard (((K n).toHistory.event j').incoming.flow.scalar v) qthr Ct v τ x →
       ∀ zz : ((K n).toHistory.stageAt τ).Carrier, HEq zz x →
       ∀ b : ℝ, 0 < b → b ≤ ρ → (K n).toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -408,11 +408,11 @@ theorem pickedCenterNeighborhoodGuarded_of_hgood_fresh
     have hvv : 0 ≤ v - v' := by linarith [hv'.2]
     have hg' : 2 * (Ctime : ℝ) * max (((K n).toHistory.event j').incoming.flow.scalar v x) qthr *
         (v - v') ≤ 1 := by
-      unfold GuardKX at hg
+      unfold ScalarBackwardTimeGuard at hg
       have h2' := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hCt (by norm_num : (0 : ℝ) ≤ 2)) hMq) hvv
       linarith
-    have hd := pickedCenterWindowSeed_guardKX hC20 (K n) (haT n) (hsT n) (has n) hsmall
+    have hd := pickedCenterWindowSeed_of_scalar_ceiling hC20 (K n) (haT n) (hsT n) (has n) hsmall
       hclock (seedTrace n) ha₀ hpin (y n) hRn (hgood n) hDc hθw hDcL hTLw haSw hlatew hΛ hCgΛ hbud
       hθ2 hC1 hΛC hρC hRr hLw hρL hdl O hO j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx qthr hΛq v' hv'
       hg'

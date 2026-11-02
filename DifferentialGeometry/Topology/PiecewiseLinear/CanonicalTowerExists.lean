@@ -17,7 +17,7 @@ theorem exists_fits_image_annulus_of_isRevolvedTorusChain
     {P : Fin 4 → E3} {Dp Dpint : Fin 3 → Set E3} {J : Fin 4 → Set E3}
     {A S T : Fin 3 → Set E3} {φ : E3 → E3}
     (hc : IsRevolvedTorusChain P Dp Dpint J A S T)
-    (he : IsEmbedding ((⋃ j, S j).domRestrict φ)) (h307 : Moise307) (j : Fin 3) :
+    (he : IsEmbedding ((⋃ j, S j).domRestrict φ)) (h307 : NestedSolidToriContainCylindricalSolidTorus) (j : Fin 3) :
     ∃ R, Fits (φ '' A j) (interior (φ '' S j)) R := by
   have heS : IsEmbedding ((S j).domRestrict φ) :=
     he.comp (IsEmbedding.inclusion (subset_iUnion S j))
@@ -31,14 +31,14 @@ theorem exists_fits_image_annulus_of_isRevolvedTorusChain
   exact ⟨R, isCombinatorialSolidTorus_of_hasCylindricalDiagram hR,
     hAS₁.trans (interior_subset.trans hS₁R), hRS⟩
 
-theorem exists_fits_family_pairGP_succ {A U : ℤ → Set E3}
+theorem exists_fits_family_frontiersGeneralPosition_succ {A U : ℤ → Set E3}
     (hA : ∀ i, IsCompact (A i)) (hU : ∀ i, IsOpen (U i))
     (hseed : ∀ i, ∃ R, Fits (A i) (U i) R) :
-    ∃ S : ℤ → Set E3, (∀ i, Fits (A i) (U i) (S i)) ∧ ∀ i, PairGP (S i) (S (i + 1)) := by
+    ∃ S : ℤ → Set E3, (∀ i, Fits (A i) (U i) (S i)) ∧ ∀ i, FrontiersInPLGeneralPosition (S i) (S (i + 1)) := by
   classical
   choose R hR using hseed
   have hodd : ∀ k : ℤ, ∃ Q, Fits (A (2 * k + 1)) (U (2 * k + 1)) Q ∧
-      PairGP Q (R (2 * k)) ∧ PairGP Q (R (2 * k + 2)) := by
+      FrontiersInPLGeneralPosition Q (R (2 * k)) ∧ FrontiersInPLGeneralPosition Q (R (2 * k + 2)) := by
     intro k
     obtain ⟨Q, hQ, hGP⟩ := exists_generalPosition_solidTorus_relative (hA (2 * k + 1))
       (hU (2 * k + 1)) (hR (2 * k + 1)) ![R (2 * k), R (2 * k + 2)]
@@ -86,7 +86,7 @@ theorem exists_canonicalTower (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.verti
     (hWint : h '' (D {u, v} \ Dbd {u, v}) \ {P'} ⊆ interior W)
     (hWsub : W ⊆ h '' C u ∪ h '' C v)
     (hWfr : W ∩ frontier (h '' C u ∪ h '' C v) = h '' Dbd {u, v})
-    (hWK : W ∩ h '' K.space = {P'}) (h307 : Moise307) {Z : Set E3} (hZ : IsClosed Z)
+    (hWK : W ∩ h '' K.space = {P'}) (h307 : NestedSolidToriContainCylindricalSolidTorus) {Z : Set E3} (hZ : IsClosed Z)
     (hZD : Disjoint Z (h '' D {u, v})) :
     ∃ (φ : E3 → E3) (Pt : ℤ → E3) (Dp Dpint J A S T S'' T'' : ℤ → Set E3),
       IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' (h '' D {u, v}) (h '' Dbd {u, v}) W
@@ -206,7 +206,7 @@ theorem exists_canonicalTower (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.verti
   have hseed : ∀ i, ∃ R, Fits (φ '' A i) (interior (φ '' S i)) R := fun i => by
     simpa using exists_fits_image_annulus_of_isRevolvedTorusChain (hbase i) (hembi i) h307
       (0 : Fin 3)
-  obtain ⟨R, hR, hGP⟩ := exists_fits_family_pairGP_succ hAcpt (fun _ => isOpen_interior) hseed
+  obtain ⟨R, hR, hGP⟩ := exists_fits_family_frontiersGeneralPosition_succ hAcpt (fun _ => isOpen_interior) hseed
   refine ⟨φ, Pt, Dp, Dpint, J, A, S, T, R, fun i => frontier (R i),
     { config := ?_
       apart := hapart'

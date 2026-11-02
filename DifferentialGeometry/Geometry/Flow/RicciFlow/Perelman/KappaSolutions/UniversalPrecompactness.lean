@@ -25,41 +25,41 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-variable (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
+variable (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
 
 def universalNormalizedFlow {kappa : ℝ}
-    (hF : IsAncientKappaSolution (I := I3) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
-    PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval :=
+    (hF : IsAncientKappaSolution (I := ThreeSpaceModel) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
+    PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval :=
   curvatureNormalizedFlow F hF.carrier_eq hF.regular_eq t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p
 
 theorem universalNormalizedFlow_isAncientKappaSolution {kappa : ℝ}
-    (hF : IsAncientKappaSolution (I := I3) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
-    IsAncientKappaSolution (I := I3) kappa (universalNormalizedFlow F hF ht p) :=
+    (hF : IsAncientKappaSolution (I := ThreeSpaceModel) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
+    IsAncientKappaSolution (I := ThreeSpaceModel) kappa (universalNormalizedFlow F hF ht p) :=
   isAncientKappaSolution_curvatureNormalizedFlow F hF t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p rfl
 
 theorem universalNormalizedFlow_scalarAtBase {kappa : ℝ}
-    (hF : IsAncientKappaSolution (I := I3) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
-    PointedFlowScalarAtBase (I := I3) (universalNormalizedFlow F hF ht p) 1 :=
+    (hF : IsAncientKappaSolution (I := ThreeSpaceModel) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
+    PointedFlowScalarAtBase (I := ThreeSpaceModel) (universalNormalizedFlow F hF ht p) 1 :=
   curvatureNormalizedFlow_scalar_base F hF.carrier_eq hF.regular_eq t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p rfl
 
 theorem universalNormalizedFlow_not_isShrinkingSphericalSpaceFormFlow {kappa : ℝ}
-    (hF : IsAncientKappaSolution (I := I3) kappa F)
-    (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow (I := I3) F)
+    (hF : IsAncientKappaSolution (I := ThreeSpaceModel) kappa F)
+    (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F)
     {t : ℝ} (ht : t ≤ 0) (p : F.M) :
-    ¬ IsShrinkingSphericalSpaceFormFlow (I := I3) (universalNormalizedFlow F hF ht p) := by
+    ¬ IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) (universalNormalizedFlow F hF ht p) := by
   intro hround
   exact hnotround (round_of_curvatureNormalizedFlow_round F finrank_threeSpace_eq_three
     hF.connected t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p hround)
 
 theorem universalNormalizedFlow_isAncientKappaSolution_universal {kappa : ℝ}
-    (hF : IsAncientKappaSolution (I := I3) kappa F)
-    (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow (I := I3) F)
+    (hF : IsAncientKappaSolution (I := ThreeSpaceModel) kappa F)
+    (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F)
     {t : ℝ} (ht : t ≤ 0) (p : F.M) :
-    IsAncientKappaSolution (I := I3) universalKappaConstant
+    IsAncientKappaSolution (I := ThreeSpaceModel) universalKappaConstant
       (universalNormalizedFlow F hF ht p) := by
   rcases ancientKappaThree_universal_kappa_gap (universalNormalizedFlow F hF ht p)
     (universalNormalizedFlow_isAncientKappaSolution F hF ht p) finrank_threeSpace_eq_three with
@@ -69,30 +69,30 @@ theorem universalNormalizedFlow_isAncientKappaSolution_universal {kappa : ℝ}
   · exact huniversal
 
 def universalNormalizedSeq
-    (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
-    {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (I := I3) (kappa i) (X i))
+    (X : ℕ → PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
+    {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (I := ThreeSpaceModel) (kappa i) (X i))
     {t : ℕ → ℝ} (ht : ∀ i, t i ≤ 0) (p : ∀ i, (X i).M) :
-    PointedFlowSeq.{u, 0, 0} (I := I3) where
+    PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel) where
   D := ancientTimeInterval
   term := fun i => universalNormalizedFlow (X i) (hX i) (ht i) (p i)
 
 theorem exists_universal_precompactness
-    (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
-    {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (I := I3) (kappa i) (X i))
-    (hnotround : ∀ i, ¬ IsShrinkingSphericalSpaceFormFlow (I := I3) (X i))
+    (X : ℕ → PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
+    {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (I := ThreeSpaceModel) (kappa i) (X i))
+    (hnotround : ∀ i, ¬ IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) (X i))
     {t : ℕ → ℝ} (ht : ∀ i, t i ≤ 0) (p : ∀ i, (X i).M) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval) (phi : ℕ → ℕ),
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ Phi : PointedCGHMaps (I := I3) (universalNormalizedSeq X hX ht p)
-        (L.atTime (I := I3) 0) phi,
-        IsAncientKappaSolution (I := I3) universalKappaConstant L ∧
-        PointedFlowScalarAtBase (I := I3) L 1 ∧
-        KLim (I := I3) universalKappaConstant L ∧
+      ∃ Phi : PointedCGHMaps (I := ThreeSpaceModel) (universalNormalizedSeq X hX ht p)
+        (L.atTime (I := ThreeSpaceModel) 0) phi,
+        IsAncientKappaSolution (I := ThreeSpaceModel) universalKappaConstant L ∧
+        PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
+        KLim (I := ThreeSpaceModel) universalKappaConstant L ∧
         (∀ s : ℝ, s ≤ 0 →
-          ∃ C : MetricConvergenceData (I := I3)
+          ∃ C : MetricConvergenceData (I := ThreeSpaceModel)
             (Phi.atTime (X := universalNormalizedSeq X hX ht p) (L := L) s),
             ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-              (I := I3)
+              (I := ThreeSpaceModel)
               (Phi.atTime (X := universalNormalizedSeq X hX ht p) (L := L) s) k) ∧
         (∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
@@ -101,11 +101,11 @@ theorem exists_universal_precompactness
               (fun s => ((universalNormalizedSeq X hX ht p).term (phi i)).S.base.metric s)
               (Phi.map i) K (Icc a b) order ε)) ∧
         ((∀ i, NoncompactSpace (X i).M) → NoncompactSpace L.M) := by
-  have hnorm (i : ℕ) : IsAncientKappaSolution (I := I3) universalKappaConstant
+  have hnorm (i : ℕ) : IsAncientKappaSolution (I := ThreeSpaceModel) universalKappaConstant
       ((universalNormalizedSeq X hX ht p).term i) :=
     universalNormalizedFlow_isAncientKappaSolution_universal (X i) (hX i)
       (hnotround i) (ht i) (p i)
-  have hbase (i : ℕ) : PointedFlowScalarAtBase (I := I3)
+  have hbase (i : ℕ) : PointedFlowScalarAtBase (I := ThreeSpaceModel)
       ((universalNormalizedSeq X hX ht p).term i) 1 :=
     universalNormalizedFlow_scalarAtBase (X i) (hX i) (ht i) (p i)
   obtain ⟨L, phi, hphi, Phi, hKL, hbaseL, hconv, hcmp, hanc⟩ :=

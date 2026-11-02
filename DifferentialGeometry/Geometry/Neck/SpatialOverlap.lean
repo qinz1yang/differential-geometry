@@ -35,8 +35,8 @@ universe u
 
 theorem SpatialNeck.ball_subset_closed_slab
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric I3 M} {p : M} {eps r : ℝ}
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps r : ℝ}
     (nk : SpatialNeck g eps p) (hr : 0 < r) (hreps : r < eps⁻¹) :
     riemannianBallOf (DifferentialGeometry.scaleMetric (metricScalarAt g p) nk.Q_pos g) p (r / 2) ⊆
       nk.map '' (univ ×ˢ Icc (-r) r) := by
@@ -49,8 +49,8 @@ theorem SpatialNeck.ball_subset_closed_slab
 
 private theorem exists_uniform_closed_slab_radius :
     ∃ R : ℝ, 0 < R ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-        (g : SmoothRiemannianMetric I3 M) (p : M) (eps : ℝ),
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+        (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (eps : ℝ),
         eps ≤ 1 / 32 → ∀ nk : SpatialNeck g eps p,
           ∀ z ∈ univ ×ˢ Icc (-1 : ℝ) 1,
             riemannianEDistOf (scaleMetric (metricScalarAt g p) nk.Q_pos g)
@@ -65,8 +65,8 @@ private theorem exists_uniform_closed_slab_radius :
   constructor <;> linarith [hz.2.1, hz.2.2]
 
 private theorem scaled_edist_le_twice
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hab : a ≤ 4 * b) (x y : M) :
     riemannianEDistOf (scaleMetric a ha g) x y ≤
       2 * riemannianEDistOf (scaleMetric b hb g) x y := by
@@ -82,25 +82,25 @@ private theorem scaled_edist_le_twice
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem intrinsic_edist_triangle
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) (x y z : M) :
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
     riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z := by
-  let : RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle (I := I3) (x := x) (y := y) (z := z)
+  let : RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.riemannianEDist_triangle (I := ThreeSpaceModel) (x := x) (y := y) (z := z)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem intrinsic_edist_comm
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) (x y : M) :
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
     riemannianEDistOf g x y = riemannianEDistOf g y x := by
-  let : RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm (I := I3) (x := x) (y := y)
+  let : RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.riemannianEDist_comm (I := ThreeSpaceModel) (x := x) (y := y)
 
 private theorem spatial_unit_slab_subset_closed_slab_of_common_point
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric I3 M} {eps R B : ℝ}
+    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps R B : ℝ}
     (hB : 1 < B) (hBinv : B + 1 < eps⁻¹) (hRB : 5 * R < B / 2)
     (himage : ∀ (p : M) (np : SpatialNeck g eps p) (y : M),
       y ∈ np.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
@@ -146,8 +146,8 @@ theorem exists_spatial_neck_intersection_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 / 200000 ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
@@ -257,8 +257,8 @@ theorem exists_spatial_neck_overlap_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 / 200000 ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           riemannianEDistOf (scaleMetric (metricScalarAt g p₀) nk₀.Q_pos g) p₀ p₁ <
             ENNReal.ofReal (1 / 8 : ℝ) →
@@ -312,11 +312,11 @@ theorem exists_spatial_neck_overlap_tolerance :
   exact ⟨hcompact, hconnected, h₀₁, h₁₀, hsub₀, hsub₁, hgrad⟩
 
 private theorem axial_contMDiffAt
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p x : M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p x : M}
     (nk : SpatialNeck g eps p) (heps : eps < 1 / 200000)
     (hx : x ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) :
-    ContMDiffAt I3 𝓘(ℝ) 1 nk.cylindricalChart.axial x := by
+    ContMDiffAt ThreeSpaceModel 𝓘(ℝ) 1 nk.cylindricalChart.axial x := by
   obtain ⟨_, _, hsmooth, _⟩ := nk.cylindricalChart.exists_least_ricci_field_close_to_gradient g
     isOpen_univ eps heps nk.cylindricalChart_metricCloseOn
   have hmem : x ∈ nk.cylindricalChart.target := hx
@@ -324,24 +324,24 @@ private theorem axial_contMDiffAt
     (nk.cylindricalChart.target.isOpen.mem_nhds hmem)).of_le (by simp)
 
 private theorem signed_axial_mfderiv_bound
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) {u v : M → ℝ} {σ L : ℝ} {x : M}
-    (hu : MDifferentiableAt I3 𝓘(ℝ) u x) (hv : MDifferentiableAt I3 𝓘(ℝ) v x)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeSpaceModel M) {u v : M → ℝ} {σ L : ℝ} {x : M}
+    (hu : MDifferentiableAt ThreeSpaceModel 𝓘(ℝ) u x) (hv : MDifferentiableAt ThreeSpaceModel 𝓘(ℝ) v x)
     (hgrad : Real.sqrt (g.inner x
       (Geometry.Operator.gradFun g u x - σ • Geometry.Operator.gradFun g v x)
       (Geometry.Operator.gradFun g u x - σ • Geometry.Operator.gradFun g v x)) ≤ L) :
-    ∀ w : TangentSpace I3 x,
-      |(show ℝ from mfderiv I3 𝓘(ℝ) (fun y => u y - σ * v y) x w)| ≤
+    ∀ w : TangentSpace ThreeSpaceModel x,
+      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ) (fun y => u y - σ * v y) x w)| ≤
         L * Real.sqrt (g.inner x w w) := by
   intro w
   have hh := (Geometry.Gradient.abs_mvfderiv_signed_difference_le_gradient_norm g u v σ x w).trans
     (mul_le_mul_of_nonneg_right hgrad (Real.sqrt_nonneg _))
-  have heq : mvfderiv I3 (fun y => u y - σ * v y) x w =
-      mvfderiv I3 u x w - σ * mvfderiv I3 v x w := by
-    have hconst : MDifferentiableAt I3 𝓘(ℝ) (fun y => σ * v y) x :=
+  have heq : mvfderiv ThreeSpaceModel (fun y => u y - σ * v y) x w =
+      mvfderiv ThreeSpaceModel u x w - σ * mvfderiv ThreeSpaceModel v x w := by
+    have hconst : MDifferentiableAt ThreeSpaceModel 𝓘(ℝ) (fun y => σ * v y) x :=
       mdifferentiableAt_const.mul hv
     rw [mvfderiv_fun_sub hu hconst]
-    rw [DifferentialGeometry.mvfderiv_const_mul I3 σ hv]
+    rw [DifferentialGeometry.mvfderiv_const_mul ThreeSpaceModel σ hv]
     rfl
   exact heq ▸ hh
 
@@ -349,8 +349,8 @@ theorem exists_spatial_neck_anchored_overlap_estimates :
     ∃ eta C : ℝ, 0 < eta ∧ eta < 1 / 200000 ∧ 0 < C ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (z : M), z ∈ nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
           z ∈ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
@@ -385,7 +385,7 @@ theorem exists_spatial_neck_anchored_overlap_estimates :
   let f : M → ℝ := fun x => nk₀.cylindricalChart.axial x - σ * nk₁.cylindricalChart.axial x
   have hf₀ (x : M) (hx : x ∈ S) := axial_contMDiffAt nk₀ (heps.trans_lt heta_small) (hfull x hx).1
   have hf₁ (x : M) (hx : x ∈ S) := axial_contMDiffAt nk₁ (heps.trans_lt heta_small) (hfull x hx).2
-  have hf (x : M) (hx : x ∈ S) : ContMDiffAt I3 𝓘(ℝ) 1 f x :=
+  have hf (x : M) (hx : x ∈ S) : ContMDiffAt ThreeSpaceModel 𝓘(ℝ) 1 f x :=
     (hf₀ x hx).sub (contMDiffAt_const.mul (hf₁ x hx))
   have hb (x : M) (hx : x ∈ S) := signed_axial_mfderiv_bound g
     ((hf₀ x hx).mdifferentiableAt one_ne_zero) ((hf₁ x hx).mdifferentiableAt one_ne_zero)
@@ -421,8 +421,8 @@ theorem exists_spatial_neck_ordered_overlap_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (z : M), z ∈ nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
           z ∈ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
@@ -500,8 +500,8 @@ theorem exists_spatial_neck_graph_band_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
@@ -556,8 +556,8 @@ theorem exists_spatial_neck_triple_gap_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ p₂ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ p₂ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (nk₂ : SpatialNeck g eps p₂),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
@@ -627,8 +627,8 @@ theorem exists_spatial_neck_triple_order_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ p₂ : M)
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ p₂ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (nk₂ : SpatialNeck g eps p₂),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩

@@ -318,42 +318,42 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 universe u v
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold I3 ∞ N] [T2Space N] [SigmaCompactSpace N]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
-private local instance pullbackAmbientC1 : IsManifold I3 1 M :=
+private local instance pullbackAmbientC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance pullbackModelC1 : IsManifold I3 1 N :=
+private local instance pullbackModelC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem pullback_tower_chart_eq {D : RealTimeInterval}
-    (X : SolutionOn (I := I3) (M := M) D) (hX : IsSolutionOn X)
+    (X : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hX : IsSolutionOn X)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
-    (Phi : PartialDiffeomorph I3 I3 N M ∞) (U : TopologicalSpace.Opens N)
+    (Phi : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) (U : TopologicalSpace.Opens N)
     [SigmaCompactSpace U] (hU : (U : Set N) ⊆ Phi.source)
     [SigmaCompactSpace (⟨Phi '' (U : Set N), image_opens_isOpen Phi hU⟩ :
       TopologicalSpace.Opens M)]
-    (A : ℕ → ℝ → Tensor0SField (I := I3) (M := N) (n := ∞) 2)
-    (hzero : ∀ t, ∀ x ∈ U, ∀ v : Fin 2 → TangentSpace I3 x,
+    (A : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := N) (n := ∞) 2)
+    (hzero : ∀ t, ∀ x ∈ U, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel x,
       A 0 t x v = (X.base.metric t).inner (Phi x)
-        (mfderiv I3 I3 Phi x (v 0)) (mfderiv I3 I3 Phi x (v 1)))
+        (mfderiv ThreeSpaceModel ThreeSpaceModel Phi x (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel Phi x (v 1)))
     (hA : ∀ q t, t ∈ Icc c b → ∀ x ∈ U,
       HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) (Icc c b) t)
     (p : U) (q : ℕ) (slots : Fin 2 → Fin (Module.finrank ℝ ThreeSpace))
-    {τ : ℝ} (hτ : τ ∈ Icc c b) {z : ThreeSpace} (hz : z ∈ (extChartAt I3 p).target) :
+    {τ : ℝ} (hτ : τ ∈ Icc c b) {z : ThreeSpace} (hz : z ∈ (extChartAt ThreeSpaceModel p).target) :
     (iteratedDerivWithin q (fun s => metricTensorField
       ((solutionOnPullback (solutionOnRestrictOpen
         (X.timeRestrict (RealTimeInterval.closed a b (hac.trans hcb).le))
         ⟨Phi '' (U : Set N), image_opens_isOpen Phi hU⟩)
         (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU)).base.metric s)
-        ((extChartAt I3 p).symm z)) (Icc c b) τ)
-        (fun j => chartBasisVecFiber (I := I3) p (slots j) ((extChartAt I3 p).symm z)) =
-      A q τ ((extChartAt I3 (p : N)).symm z)
-        (fun j => chartBasisVecFiber (I := I3) (p : N) (slots j)
-          ((extChartAt I3 (p : N)).symm z)) := by
+        ((extChartAt ThreeSpaceModel p).symm z)) (Icc c b) τ)
+        (fun j => chartBasisVecFiber (I := ThreeSpaceModel) p (slots j) ((extChartAt ThreeSpaceModel p).symm z)) =
+      A q τ ((extChartAt ThreeSpaceModel (p : N)).symm z)
+        (fun j => chartBasisVecFiber (I := ThreeSpaceModel) (p : N) (slots j)
+          ((extChartAt ThreeSpaceModel (p : N)).symm z)) := by
   let D' := RealTimeInterval.closed a b (hac.trans hcb).le
   let W : TopologicalSpace.Opens M := ⟨Phi '' (U : Set N), image_opens_isOpen Phi hU⟩
   let e := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU
@@ -362,26 +362,26 @@ private theorem pullback_tower_chart_eq {D : RealTimeInterval}
     (isSolutionOn_timeRestrict hX hslab hreg) W) e
   obtain ⟨C, hC0, hC⟩ := exists_closedWindow_metric_time_fields T hT hac hcb
     (fun _ hs => hs) (fun _ hs => hs)
-  let x : U := (extChartAt I3 p).symm z
+  let x : U := (extChartAt ThreeSpaceModel p).symm z
   have hxchart : (x : N) ∈ (chartAt ThreeSpace (p : N)).source := by
-    have hxlocal := (extChartAt I3 p).map_target hz
+    have hxlocal := (extChartAt ThreeSpaceModel p).map_target hz
     rw [extChartAt_source_eq_chartAt_source, TopologicalSpace.Opens.chartAt_eq,
       OpenPartialHomeomorph.subtypeRestr_source] at hxlocal
     exact hxlocal
-  have hxcoe : (x : N) = (extChartAt I3 (p : N)).symm z :=
+  have hxcoe : (x : N) = (extChartAt ThreeSpaceModel (p : N)).symm z :=
     extChartAt_subtype_symm_eq U p hz
-  let vU : Fin 2 → TangentSpace I3 x := fun j => chartBasisVecFiber (I := I3) p (slots j) x
-  let v : Fin 2 → TangentSpace I3 (x : N) :=
-    fun j => chartBasisVecFiber (I := I3) (p : N) (slots j) (x : N)
+  let vU : Fin 2 → TangentSpace ThreeSpaceModel x := fun j => chartBasisVecFiber (I := ThreeSpaceModel) p (slots j) x
+  let v : Fin 2 → TangentSpace ThreeSpaceModel (x : N) :=
+    fun j => chartBasisVecFiber (I := ThreeSpaceModel) (p : N) (slots j) (x : N)
   have hvv : ∀ j, vU j = v j := fun j =>
     chartBasisVecFiber_open U p x hxchart (slots j)
   rw [← (hC q τ hτ x).1]
   rw [← hxcoe]
   have heq := scalar_time_towers_eq (uniqueDiffOn_Icc hcb)
     (fun k s => C k s x vU) (fun k s => A k s (x : N) v)
-    (fun k s hs => (tensor0SEvalCLM (I := I3) (M := U) (x := x) vU).hasFDerivAt
+    (fun k s hs => (tensor0SEvalCLM (I := ThreeSpaceModel) (M := U) (x := x) vU).hasFDerivAt
       |>.comp_hasDerivWithinAt s (hC k s hs x).2)
-    (fun k s hs => (tensor0SEvalCLM (I := I3) (M := N) (x := (x : N)) v).hasFDerivAt
+    (fun k s hs => (tensor0SEvalCLM (I := ThreeSpaceModel) (M := N) (x := (x : N)) v).hasFDerivAt
       |>.comp_hasDerivWithinAt s (hA k s hs x x.property))
     (fun s _ => by
       rw [hC0 s, metricTensorField_apply, hzero s x x.property v]
@@ -395,46 +395,46 @@ private theorem pullback_tower_chart_eq {D : RealTimeInterval}
   exact heq
 
 theorem uniform_pullback_time_tower_chart_jets_of_metric_convergence {D : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I3) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
-    (S₀ : SolutionOn (I := I3) (M := M) D) (hS₀ : IsSolutionOn S₀)
+    (S : ℕ → SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
+    (S₀ : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS₀ : IsSolutionOn S₀)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
-    (Phi : PartialDiffeomorph I3 I3 N M ∞) (U : TopologicalSpace.Opens N)
+    (Phi : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) (U : TopologicalSpace.Opens N)
     (hU : (U : Set N) ⊆ Phi.source)
-    (A : ℕ → ℝ → Tensor0SField (I := I3) (M := N) (n := ∞) 2)
-    (A' : ℕ → ℕ → ℝ → Tensor0SField (I := I3) (M := N) (n := ∞) 2)
-    (hzero : ∀ t, ∀ x ∈ U, ∀ v : Fin 2 → TangentSpace I3 x,
+    (A : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := N) (n := ∞) 2)
+    (A' : ℕ → ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := N) (n := ∞) 2)
+    (hzero : ∀ t, ∀ x ∈ U, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel x,
       A 0 t x v = (S₀.base.metric t).inner (Phi x)
-        (mfderiv I3 I3 Phi x (v 0)) (mfderiv I3 I3 Phi x (v 1)))
+        (mfderiv ThreeSpaceModel ThreeSpaceModel Phi x (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel Phi x (v 1)))
     (hA : ∀ q t, t ∈ Icc c b → ∀ x ∈ U,
       HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) (Icc c b) t)
-    (hzero' : ∀ n t, ∀ x ∈ U, ∀ v : Fin 2 → TangentSpace I3 x,
+    (hzero' : ∀ n t, ∀ x ∈ U, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel x,
       A' n 0 t x v = ((S n).base.metric t).inner (Phi x)
-        (mfderiv I3 I3 Phi x (v 0)) (mfderiv I3 I3 Phi x (v 1)))
+        (mfderiv ThreeSpaceModel ThreeSpaceModel Phi x (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel Phi x (v 1)))
     (hA' : ∀ n q t, t ∈ Icc c b → ∀ x ∈ U,
       HasDerivWithinAt (fun s => A' n q s x) (A' n (q + 1) t x) (Icc c b) t)
-    (R : SmoothRiemannianMetric I3 M)
+    (R : SmoothRiemannianMetric ThreeSpaceModel M)
     (hconv : ∀ K : Set M, IsCompact K → ∀ r : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N₀ : ℕ, ∀ n ≥ N₀, ∀ τ ∈ Icc c b,
         metricDerivNormSupOn K r ((S n).base.metric τ) (S₀.base.metric τ) R < e)
     (y : N) (hy : y ∈ U) (q : ℕ) :
-    ∃ V : Set ThreeSpace, IsOpen V ∧ extChartAt I3 y y ∈ V ∧
-      V ⊆ (extChartAt I3 y).target ∧ ∀ slots : Fin 2 → Fin (Module.finrank ℝ ThreeSpace),
+    ∃ V : Set ThreeSpace, IsOpen V ∧ extChartAt ThreeSpaceModel y y ∈ V ∧
+      V ⊆ (extChartAt ThreeSpaceModel y).target ∧ ∀ slots : Fin 2 → Fin (Module.finrank ℝ ThreeSpace),
       ∀ Q : Set ThreeSpace, IsCompact Q → Q ⊆ V → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N₀ : ℕ, ∀ n ≥ N₀, ∀ τ ∈ Icc c b, ∀ z ∈ Q,
-        ‖iteratedFDeriv ℝ r (fun w => (A' n q τ - A q τ) ((extChartAt I3 y).symm w)
-          (fun j => chartBasisVecFiber (I := I3) y (slots j) ((extChartAt I3 y).symm w))) z‖
+        ‖iteratedFDeriv ℝ r (fun w => (A' n q τ - A q τ) ((extChartAt ThreeSpaceModel y).symm w)
+          (fun j => chartBasisVecFiber (I := ThreeSpaceModel) y (slots j) ((extChartAt ThreeSpaceModel y).symm w))) z‖
           ≤ ε := by
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
   let D' := RealTimeInterval.closed a b (hac.trans hcb).le
   let W : TopologicalSpace.Opens M := ⟨Phi '' (U : Set N), image_opens_isOpen Phi hU⟩
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 W.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel W.isOpen)
   let e := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU
-  let T (X : SolutionOn (I := I3) (M := M) D) :=
+  let T (X : SolutionOn (I := ThreeSpaceModel) (M := M) D) :=
     solutionOnPullback (solutionOnRestrictOpen (X.timeRestrict D') W) e
-  have hT (X : SolutionOn (I := I3) (M := M) D) (hX : IsSolutionOn X) : IsSolutionOn (T X) :=
+  have hT (X : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hX : IsSolutionOn X) : IsSolutionOn (T X) :=
     isSolutionOn_pullback _ (isSolutionOn_restrictOpen _
       (isSolutionOn_timeRestrict hX hslab hreg) W) e
   let RU := Diffeomorph.pullbackMetric (R.restrictOpen W) e
@@ -451,8 +451,8 @@ theorem uniform_pullback_time_tower_chart_jets_of_metric_convergence {D : RealTi
     rw [metricDerivNormSupOn_pullback_image, metricDerivNormSupOn_restrictOpen]
     exact hN₀ n hn τ hτ
   let p : U := ⟨y, hy⟩
-  have hpy : extChartAt I3 y y = extChartAt I3 p p := rfl
-  refine ⟨(extChartAt I3 p).target, isOpen_extChartAt_target p, ?_,
+  have hpy : extChartAt ThreeSpaceModel y y = extChartAt ThreeSpaceModel p p := rfl
+  refine ⟨(extChartAt ThreeSpaceModel p).target, isOpen_extChartAt_target p, ?_,
     extChartAt_opens_target_subset U p, ?_⟩
   · rw [hpy]
     exact mem_extChartAt_target p
@@ -462,35 +462,35 @@ theorem uniform_pullback_time_tower_chart_jets_of_metric_convergence {D : RealTi
     (fun _ hs => hs) isCompact_Icc Subset.rfl p (isOpen_extChartAt_target p) Subset.rfl RU
     hconvU hQ hQV r q slots ε hε
   refine ⟨N₀, fun n hn τ hτ w hw => ?_⟩
-  have hwV : w ∈ (extChartAt I3 p).target := hQV hw
-  have hwN : w ∈ (extChartAt I3 y).target := extChartAt_opens_target_subset U p hwV
-  let F (B : Tensor0SField (I := I3) (M := N) (n := ∞) 2) (w' : ThreeSpace) : ℝ :=
-    B ((extChartAt I3 y).symm w')
-      (fun j => chartBasisVecFiber (I := I3) y (slots j) ((extChartAt I3 y).symm w'))
-  have hFc (B : Tensor0SField (I := I3) (M := N) (n := ∞) 2) :
+  have hwV : w ∈ (extChartAt ThreeSpaceModel p).target := hQV hw
+  have hwN : w ∈ (extChartAt ThreeSpaceModel y).target := extChartAt_opens_target_subset U p hwV
+  let F (B : Tensor0SField (I := ThreeSpaceModel) (M := N) (n := ∞) 2) (w' : ThreeSpace) : ℝ :=
+    B ((extChartAt ThreeSpaceModel y).symm w')
+      (fun j => chartBasisVecFiber (I := ThreeSpaceModel) y (slots j) ((extChartAt ThreeSpaceModel y).symm w'))
+  have hFc (B : Tensor0SField (I := ThreeSpaceModel) (M := N) (n := ∞) 2) :
       ContDiffAt ℝ r (F B) w :=
     ((tensor_field_chart_components_contDiffOn B y Subset.rfl slots).contDiffAt
       ((isOpen_extChartAt_target y).mem_nhds hwN)).of_le (by exact_mod_cast le_top)
-  have hsplit : (fun w' => (A' n q τ - A q τ) ((extChartAt I3 y).symm w')
-      (fun j => chartBasisVecFiber (I := I3) y (slots j) ((extChartAt I3 y).symm w'))) =
+  have hsplit : (fun w' => (A' n q τ - A q τ) ((extChartAt ThreeSpaceModel y).symm w')
+      (fun j => chartBasisVecFiber (I := ThreeSpaceModel) y (slots j) ((extChartAt ThreeSpaceModel y).symm w'))) =
       F (A' n q τ) - F (A q τ) := by
     funext w'
     simp only [F, ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply]
-  have hlocal (X : SolutionOn (I := I3) (M := M) D) (hX : IsSolutionOn X)
-      (B : ℕ → ℝ → Tensor0SField (I := I3) (M := N) (n := ∞) 2)
-      (hB0 : ∀ t, ∀ x ∈ U, ∀ v : Fin 2 → TangentSpace I3 x,
+  have hlocal (X : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hX : IsSolutionOn X)
+      (B : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := N) (n := ∞) 2)
+      (hB0 : ∀ t, ∀ x ∈ U, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel x,
         B 0 t x v = (X.base.metric t).inner (Phi x)
-          (mfderiv I3 I3 Phi x (v 0)) (mfderiv I3 I3 Phi x (v 1)))
+          (mfderiv ThreeSpaceModel ThreeSpaceModel Phi x (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel Phi x (v 1)))
       (hB : ∀ q t, t ∈ Icc c b → ∀ x ∈ U,
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c b) t) :
       iteratedFDeriv ℝ r (F (B q τ)) w = iteratedFDeriv ℝ r (fun w' =>
         (iteratedDerivWithin q (fun s => metricTensorField ((T X).base.metric s)
-          ((extChartAt I3 p).symm w')) (Icc c b) τ)
-          (fun j => chartBasisVecFiber (I := I3) p (slots j) ((extChartAt I3 p).symm w'))) w := by
+          ((extChartAt ThreeSpaceModel p).symm w')) (Icc c b) τ)
+          (fun j => chartBasisVecFiber (I := ThreeSpaceModel) p (slots j) ((extChartAt ThreeSpaceModel p).symm w'))) w := by
     have hev : F (B q τ) =ᶠ[𝓝 w] fun w' =>
         (iteratedDerivWithin q (fun s => metricTensorField ((T X).base.metric s)
-          ((extChartAt I3 p).symm w')) (Icc c b) τ)
-          (fun j => chartBasisVecFiber (I := I3) p (slots j) ((extChartAt I3 p).symm w')) := by
+          ((extChartAt ThreeSpaceModel p).symm w')) (Icc c b) τ)
+          (fun j => chartBasisVecFiber (I := ThreeSpaceModel) p (slots j) ((extChartAt ThreeSpaceModel p).symm w')) := by
       filter_upwards [(isOpen_extChartAt_target p).mem_nhds hwV] with w' hw'
       exact (pullback_tower_chart_eq X hX hac hcb hslab hreg Phi U hU B hB0 hB p q slots hτ
         hw').symm
@@ -513,15 +513,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-private local instance recenterFlowC1 : IsManifold I3 1 M :=
+private local instance recenterFlowC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem WindowedModelWitness.exists_recentered_strict_of_flow_time_towers
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t)
-    (S' : SolutionOn (I := I3) (M := M) D) (z : W.model.M) (t' : ℝ)
+    (S' : SolutionOn (I := ThreeSpaceModel) (M := M) D) (z : W.model.M) (t' : ℝ)
     (hc : 0 < W.model.S.scalar 0 z) (hQ : 0 < S'.scalar t' (W.embedding z))
     (ht' : t' ∈ D.carrier)
     (hwindow : Icc (t' - (eps * S'.scalar t' (W.embedding z))⁻¹) t' ⊆ D.carrier)
@@ -532,10 +532,10 @@ theorem WindowedModelWitness.exists_recentered_strict_of_flow_time_towers
     (hcompare : riemannianClosedBallOf
       (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z
       (modelRadius eps) ⊆ U)
-    (A B : ℕ → ℝ → Tensor0SField (I := I3) (M := W.model.M) (n := ∞) 2)
-    (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace I3 y,
+    (A B : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := W.model.M) (n := ∞) 2)
+    (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
       A 0 s y v = (S'.base.metric s).inner (W.embedding y)
-        (mfderiv I3 I3 W.embedding y (v 0)) (mfderiv I3 I3 W.embedding y (v 1)))
+        (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 1)))
     (hB₀ : ∀ s, B 0 s = metricTensorField (W.model.S.base.metric s))
     (J L : Set ℝ)
     (hA : ∀ q s, s ∈ J → ∀ y,
@@ -548,22 +548,22 @@ theorem WindowedModelWitness.exists_recentered_strict_of_flow_time_towers
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf
         (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (modelRadius eps),
-        tensor02CovDerivNormWith (I := I3) a
+        tensor02CovDerivNormWith (I := ThreeSpaceModel) a
           (rescaledTensorTimeTower A t' (S'.scalar t' (W.embedding z)) b s -
             rescaledTensorTimeTower B 0 (W.model.S.scalar 0 z) b s)
           (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hc s)
           (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hc s) y < eps) :
     ∃ W' : WindowedModelWitness eps kappa S' (W.embedding z) t',
       (∀ (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M),
-        (∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv I3 I3 W.embedding y),
+        (∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y),
           PreservesTangentOrientationAt oN o W.embedding y hf) →
         ∃ oN' : TangentOrientationSection W'.model.M, ∀ y ∈ W'.embedding.source,
-          ∃ hf : Function.Bijective (mfderiv I3 I3 W'.embedding y),
+          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W'.embedding y),
             PreservesTangentOrientationAt oN' o W'.embedding y hf) ∧
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint
             (modelRadius eps),
-          tensor02CovDerivNormWith (I := I3) a (W'.comparison.jet b s)
+          tensor02CovDerivNormWith (I := ThreeSpaceModel) a (W'.comparison.jet b s)
             (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let P := curvatureNormalizedFlow W.model W.model_ancient.carrier_eq
@@ -584,13 +584,13 @@ theorem WindowedModelWitness.exists_recentered_strict_of_flow_time_towers
     simpa only [V, h, rescaledMetric, parabolicTime_zero] using hcompare
   have hbuff : riemannianClosedBallOf (h 0) z (modelRadius eps + 1) ⊆ W.embedding.source := by
     simpa only [h, rescaledMetric, parabolicTime_zero] using hbuffer
-  have hA'₀ (s : ℝ) (y : W.model.M) (hy : y ∈ V) (v : Fin 2 → TangentSpace I3 y) :
+  have hA'₀ (s : ℝ) (y : W.model.M) (hy : y ∈ V) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
       A' 0 s y v = (g s).inner (W.embedding y)
-        (mfderiv I3 I3 W.embedding y (v 0)) (mfderiv I3 I3 W.embedding y (v 1)) := by
+        (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 1)) := by
     simp only [A', rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
       Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul, hA₀ _ y (hVU hy) v,
       g, rescaledMetric, scaleMetric_inner]
-  have hB'₀ (s : ℝ) (y : W.model.M) (v : Fin 2 → TangentSpace I3 y) :
+  have hB'₀ (s : ℝ) (y : W.model.M) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
       B' 0 s y v = (h s).inner y (v 0) (v 1) := by
     simp only [B', rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
       Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul, hB₀, metricTensorField_apply,
@@ -612,7 +612,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_flow_time_towers
     (uniqueDiffOn_Icc (neg_lt_zero.mpr (inv_pos.mpr W.eps_pos))) (modelOrder eps) eps
     A' B' hA'₀ hB'₀ (fun q s hs y _hy => hA' q s hs y)
     (fun q s hs y _hy => hB' q s hs y) hbound
-  have hcomplete : RiemannianMetricComplete (I := I3) (h 0) := by
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (h 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (P.atTime 0) (hP.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   have htime : (0 : ℝ) ∈ Icc (-modelDepth eps) 0 :=
@@ -664,22 +664,22 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-private local instance perturbationFlowC1 : IsManifold I3 1 M :=
+private local instance perturbationFlowC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
-    {S₀ : SolutionOn (I := I3) (M := M) D} (hS₀ : IsSolutionOn S₀)
-    {S : ℕ → SolutionOn (I := I3) (M := M) D} (hS : ∀ n, IsSolutionOn (S n))
+    {S₀ : SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS₀ : IsSolutionOn S₀)
+    {S : ℕ → SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS : ∀ n, IsSolutionOn (S n))
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S₀ x t)
     (hwindow : Icc (t - (eps * S₀.scalar t x)⁻¹) t ⊆ D.regular)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
           (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps)
-    (R : SmoothRiemannianMetric I3 M)
+    (R : SmoothRiemannianMetric ThreeSpaceModel M)
     (hconv : ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop,
       ∀ τ ∈ D.carrier, metricDerivNormSupOn K p ((S n).base.metric τ) (S₀.base.metric τ) R < e)
     {x' : ℕ → M} (hx' : Tendsto x' atTop (𝓝 x))
@@ -687,10 +687,10 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
     ∀ᶠ n in atTop, Icc (t - (eps * (S n).scalar t (x' n))⁻¹) t ⊆ D.regular ∧
       ∃ W' : WindowedModelWitness eps kappa (S n) (x' n) t,
         (∀ (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M),
-          (∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv I3 I3 W.embedding y),
+          (∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y),
             PreservesTangentOrientationAt oN o W.embedding y hf) →
           ∃ oN' : TangentOrientationSection W'.model.M, ∀ y ∈ W'.embedding.source,
-            ∃ hf : Function.Bijective (mfderiv I3 I3 W'.embedding y),
+            ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W'.embedding y),
               PreservesTangentOrientationAt oN' o W'.embedding y hf) ∧
         ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
           ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint
@@ -698,7 +698,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
             tensor02CovDerivNormWith a (W'.comparison.jet b s)
               (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
   classical
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I3 M
+  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace ThreeSpaceModel M
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   obtain ⟨a, c, b, hac, hclo, htb, hslab, hreg⟩ := W.exists_common_source_slab hwindow
   have hback : t - (eps * S₀.scalar t x)⁻¹ < t :=
@@ -709,19 +709,19 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
   let L := Icc (-2 * modelDepth eps - 1) 0
   let K := riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
     (modelRadius eps + 1)
-  have hcomplete : RiemannianMetricComplete (I := I3) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   have hK : IsCompact K := RiemannianMetricComplete.closedEBall_isCompact hcomplete _ _
   obtain ⟨chi, hchi, _hcompact, hchiOne, hsupp, _hrange⟩ :=
-    DifferentialGeometry.Analysis.exists_mfd_bump (I := I3) hK W.embedding.open_source
+    DifferentialGeometry.Analysis.exists_mfd_bump (I := ThreeSpaceModel) hK W.embedding.open_source
       W.buffered_ball
   obtain ⟨V, hV, hKV, hVone⟩ := mem_nhdsSet_iff_exists.mp hchiOne
   let U : TopologicalSpace.Opens W.model.M :=
     ⟨V ∩ W.embedding.source, hV.inter W.embedding.open_source⟩
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
   have hKU : K ⊆ U := fun y hy => ⟨hKV hy, W.buffered_ball hy⟩
   have hU : (U : Set W.model.M) ⊆ W.embedding.source := fun _ hy => hy.2
   have hOne (y : W.model.M) (hy : y ∈ U) : chi y = 1 := hVone hy.1
@@ -729,13 +729,13 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
     hac hcb hslab hreg W.embedding chi hchi hsupp
   choose A' hA'₀' _hA'out hA' using fun n => exists_closedWindow_pullback_metric_time_tower
     (S n) (hS n) hac hcb hslab hreg W.embedding chi hchi hsupp
-  have hA₀ (s : ℝ) (y : W.model.M) (hy : y ∈ U) (v : Fin 2 → TangentSpace I3 y) :
+  have hA₀ (s : ℝ) (y : W.model.M) (hy : y ∈ U) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
       A 0 s y v = (S₀.base.metric s).inner (W.embedding y)
-        (mfderiv I3 I3 W.embedding y (v 0)) (mfderiv I3 I3 W.embedding y (v 1)) := by
+        (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 1)) := by
     simpa only [hOne y hy, one_mul] using hA₀' s y (hU hy) v
-  have hA'₀ (n : ℕ) (s : ℝ) (y : W.model.M) (hy : y ∈ U) (v : Fin 2 → TangentSpace I3 y) :
+  have hA'₀ (n : ℕ) (s : ℝ) (y : W.model.M) (hy : y ∈ U) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
       A' n 0 s y v = ((S n).base.metric s).inner (W.embedding y)
-        (mfderiv I3 I3 W.embedding y (v 0)) (mfderiv I3 I3 W.embedding y (v 1)) := by
+        (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 1)) := by
     simpa only [hOne y hy, one_mul] using hA'₀' n s y (hU hy) v
   have hmodelSlab : Icc (-2 * modelDepth eps - 2) 0 ⊆ ancientTimeInterval.carrier :=
     fun _ hr => hr.2
@@ -776,19 +776,19 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
     hsourceMap₀ hmodelSub hstrict
   have hAreg := partial_pullback_time_tower_contDiffOn_closed S₀ hS₀ hac hcb hslab hreg
     W.embedding U hU A (fun s y hy v => hA₀ s y hy v) (fun q s hs y _hy => hA q s hs y)
-  let F := PartialDiffeomorph.refl (I := I3) W.model.M
-  have hBzero (s : ℝ) (y : W.model.M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace I3 y) :
+  let F := PartialDiffeomorph.refl (I := ThreeSpaceModel) W.model.M
+  have hBzero (s : ℝ) (y : W.model.M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
       B 0 s y v = (W.model.S.base.metric s).inner (F y)
-        (mfderiv I3 I3 F y (v 0)) (mfderiv I3 I3 F y (v 1)) := by
+        (mfderiv ThreeSpaceModel ThreeSpaceModel F y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel F y (v 1)) := by
     change B 0 s y v = (W.model.S.base.metric s).inner y
-      (mfderiv I3 I3 (id : W.model.M → W.model.M) y (v 0))
-      (mfderiv I3 I3 (id : W.model.M → W.model.M) y (v 1))
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (id : W.model.M → W.model.M) y (v 0))
+      (mfderiv ThreeSpaceModel ThreeSpaceModel (id : W.model.M → W.model.M) y (v 1))
     simp only [hB₀, metricTensorField_apply, mfderiv_id, ContinuousLinearMap.id_apply]
   have hBreg := partial_pullback_time_tower_contDiffOn_closed W.model.S W.model.isSolution
     (a := -2 * modelDepth eps - 2) (c := -2 * modelDepth eps - 1) (b := 0)
     (by linarith) (by linarith) hmodelSlab hmodelReg F U (Set.subset_univ _) B hBzero
     (fun q s hs y _hy => hB q s hs y)
-  have hscaleOne (g : SmoothRiemannianMetric I3 W.model.M) :
+  have hscaleOne (g : SmoothRiemannianMetric ThreeSpaceModel W.model.M) :
       scaleMetric 1 zero_lt_one g = g :=
     SmoothRiemannianMetric.ext_inner (fun y v w => by simp only [scaleMetric_inner, one_mul])
   let center (n : ℕ) := W.embedding.symm (x' n)
@@ -863,10 +863,10 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
   let Good (n : ℕ) : Prop := Icc (t - (eps * (S n).scalar t (x' n))⁻¹) t ⊆ D.regular ∧
     ∃ W' : WindowedModelWitness eps kappa (S n) (x' n) t,
       (∀ (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M),
-        (∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv I3 I3 W.embedding y),
+        (∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y),
           PreservesTangentOrientationAt oN o W.embedding y hf) →
         ∃ oN' : TangentOrientationSection W'.model.M, ∀ y ∈ W'.embedding.source,
-          ∃ hf : Function.Bijective (mfderiv I3 I3 W'.embedding y),
+          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W'.embedding y),
             PreservesTangentOrientationAt oN' o W'.embedding y hf) ∧
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint
@@ -966,15 +966,15 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
   exact hnew
 
 theorem WindowedModelWitness.eventually_of_tendsto_flows
-    {S₀ : SolutionOn (I := I3) (M := M) D} (hS₀ : IsSolutionOn S₀)
-    {S : ℕ → SolutionOn (I := I3) (M := M) D} (hS : ∀ n, IsSolutionOn (S n))
+    {S₀ : SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS₀ : IsSolutionOn S₀)
+    {S : ℕ → SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS : ∀ n, IsSolutionOn (S n))
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S₀ x t)
     (hwindow : Icc (t - (eps * S₀.scalar t x)⁻¹) t ⊆ D.regular)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
           (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps)
-    (R : SmoothRiemannianMetric I3 M)
+    (R : SmoothRiemannianMetric ThreeSpaceModel M)
     (hconv : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ D.carrier, ∀ i ≤ p, ∀ v : M,
       metricDerivNorm i ((S n).base.metric τ) (S₀.base.metric τ) R v < e)
     {x' : ℕ → M} (hx' : Tendsto x' atTop (𝓝 x))
@@ -993,18 +993,18 @@ theorem WindowedModelWitness.eventually_of_tendsto_flows
   exact ⟨hwin, ⟨W'⟩⟩
 
 theorem orientedWitness_eventually_of_tendsto_flows
-    {S₀ : SolutionOn (I := I3) (M := M) D} (hS₀ : IsSolutionOn S₀)
-    {S : ℕ → SolutionOn (I := I3) (M := M) D} (hS : ∀ n, IsSolutionOn (S n))
+    {S₀ : SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS₀ : IsSolutionOn S₀)
+    {S : ℕ → SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS : ∀ n, IsSolutionOn (S n))
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S₀ x t)
     (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M)
-    (hO : ∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv I3 I3 W.embedding y),
+    (hO : ∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y),
       PreservesTangentOrientationAt oN o W.embedding y hf)
     (hwindow : Icc (t - (eps * S₀.scalar t x)⁻¹) t ⊆ D.regular)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
           (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps)
-    (R : SmoothRiemannianMetric I3 M)
+    (R : SmoothRiemannianMetric ThreeSpaceModel M)
     (hconv : ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop,
       ∀ τ ∈ D.carrier, metricDerivNormSupOn K p ((S n).base.metric τ) (S₀.base.metric τ) R < e)
     {x' : ℕ → M} (hx' : Tendsto x' atTop (𝓝 x))

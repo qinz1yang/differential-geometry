@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityHGI
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityAtPositiveRadius
 
 set_option autoImplicit false
 

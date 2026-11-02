@@ -9,7 +9,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Relativ
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalGroupedPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgame
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.Interfaces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.TorusMappingClassConsumers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.GoodBlockUnionGeometry
 
 set_option autoImplicit false
 

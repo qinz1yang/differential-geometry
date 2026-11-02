@@ -126,7 +126,7 @@ theorem eventually_almost_euclidean_ball [∀ i, ProperSpace (X i)]
   have : CompleteSpace Y := hconv.complete_space
   have hcurves := hconv.arbitrarily_short_curves (fun i x y ε hε =>
     Geometry.Metric.exists_arbitrarily_short_riemannian_curve (g i) (hmetric i) x y hε)
-  obtain ⟨z, hz, a, b, hp⟩ := exists_rank_three_packet_near_of_dimH_gt_two hcurves hcomp
+  obtain ⟨z, hz, a, b, hp⟩ := exists_rank_three_pairedAngleComparison_near_of_dimH_gt_two hcurves hcomp
     hdimlo hdimhi q (r := 1 / 4) (ε := θ / 20) (by norm_num) (by positivity)
   obtain ⟨a₀, A, ha₀, -, hb⟩ := hp.exists_positive_anchor_bounds (by positivity)
     (by linarith [Real.pi_gt_three])

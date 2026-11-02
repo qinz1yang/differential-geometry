@@ -17,7 +17,7 @@ def LemmaTwoStatement : Prop :=
     T.basepoint = T.boundaryLoop 0 →
     Nonempty (NormalSystem.EmbeddedDisk T) → Nonempty (NormalSystem.EmbeddedDisk S)
 
-theorem moise304_of_lemmaTwo (lemmaTwo : LemmaTwoStatement) : Moise304 :=
+theorem moise304_of_lemmaTwo (lemmaTwo : LemmaTwoStatement) : SphericalShellContainsSeparatingPLSphere :=
   moise304_of_moise252 (moise252_of_lemmaTwo lemmaTwo)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

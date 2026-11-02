@@ -2,7 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifoldOBD
+import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifold
 
 set_option autoImplicit false
 noncomputable section

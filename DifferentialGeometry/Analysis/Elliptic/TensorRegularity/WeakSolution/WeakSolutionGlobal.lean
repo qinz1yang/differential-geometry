@@ -39,7 +39,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-noncomputable def lowerOrderRotationLOCoeff
+noncomputable def lowerOrderRotationCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : CompIdx E r s)
     (l : Fin (Module.finrank ℝ E)) (Q : CompIdx E r s) :
@@ -94,14 +94,14 @@ noncomputable def covLowerOrderRotationValueCoeff
                       (chartPushedRaw I α
                         (tensorChartComponentRaw (I := I) (M := M)
                           g r s T α P.1 P.2)) y *
-                    lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y
+                    lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y
                   + covDerivLowerOrderTerm (I := I) (M := M)
                         g r s T α k P.1 P.2 y *
                       euclidPartial (E := E) l
                         (gramInvEntry (I := I) (M := M) g r s α Q P₀) y
                   + covDerivLowerOrderTerm (I := I) (M := M)
                         g r s T α k P.1 P.2 y *
-                      lowerOrderRotationLOCoeff (I := I) (M := M)
+                      lowerOrderRotationCoeff (I := I) (M := M)
                         g r s α P₀ l Q y)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -121,7 +121,7 @@ lemma covLowerOrderRotationValueCoeff_def
                         (chartPushedRaw I α
                           (tensorChartComponentRaw (I := I) (M := M)
                             g r s T α P.1 P.2)) y *
-                      lowerOrderRotationLOCoeff (I := I) (M := M)
+                      lowerOrderRotationCoeff (I := I) (M := M)
                         g r s α P₀ l Q y
                     + covDerivLowerOrderTerm (I := I) (M := M)
                           g r s T α k P.1 P.2 y *
@@ -129,7 +129,7 @@ lemma covLowerOrderRotationValueCoeff_def
                           (gramInvEntry (I := I) (M := M) g r s α Q P₀) y
                     + covDerivLowerOrderTerm (I := I) (M := M)
                           g r s T α k P.1 P.2 y *
-                        lowerOrderRotationLOCoeff (I := I) (M := M)
+                        lowerOrderRotationCoeff (I := I) (M := M)
                           g r s α P₀ l Q y) := rfl
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -144,10 +144,10 @@ lemma covDerivLowerOrderTerm_rotatedTestSection_eq
     covDerivLowerOrderTerm (I := I) (M := M) g r s
         (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)
         α l Q.1 Q.2 y =
-      lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y *
+      lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y *
         chartPushedRaw I α χ y := by
   classical
-  rw [covDerivLowerOrderTerm_def, lowerOrderRotationLOCoeff, Finset.sum_mul]
+  rw [covDerivLowerOrderTerm_def, lowerOrderRotationCoeff, Finset.sum_mul]
   refine Finset.sum_congr rfl (fun p _ => ?_)
   rw [rotatedTestSection_chartComp (I := I) (M := M) g r s α P₀ hχs hχt p hy]
   ring
@@ -208,14 +208,14 @@ theorem covLowerOrderIntegrand_rotated_collapse
                   (chartPushedRaw I α
                     (tensorChartComponentRaw (I := I) (M := M)
                       g r s T α P.1 P.2)) y *
-                lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y
+                lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y
               + covDerivLowerOrderTerm (I := I) (M := M)
                     g r s T α k P.1 P.2 y *
                   euclidPartial (E := E) l
                     (gramInvEntry (I := I) (M := M) g r s α Q P₀) y
               + covDerivLowerOrderTerm (I := I) (M := M)
                     g r s T α k P.1 P.2 y *
-                  lowerOrderRotationLOCoeff (I := I) (M := M)
+                  lowerOrderRotationCoeff (I := I) (M := M)
                     g r s α P₀ l Q y) * chartPushedRaw I α χ y +
           chartInvGramEuclid (I := I) g α k l y *
               covDerivLowerOrderTerm (I := I) (M := M) g r s T α k P.1 P.2 y *
@@ -236,14 +236,14 @@ theorem covLowerOrderIntegrand_rotated_collapse
                     (chartPushedRaw I α
                       (tensorChartComponentRaw (I := I) (M := M)
                         g r s T α P.1 P.2)) y *
-                  lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y
+                  lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y
                 + covDerivLowerOrderTerm (I := I) (M := M)
                       g r s T α k P.1 P.2 y *
                     euclidPartial (E := E) l
                       (gramInvEntry (I := I) (M := M) g r s α Q P₀) y
                 + covDerivLowerOrderTerm (I := I) (M := M)
                       g r s T α k P.1 P.2 y *
-                    lowerOrderRotationLOCoeff (I := I) (M := M)
+                    lowerOrderRotationCoeff (I := I) (M := M)
                       g r s α P₀ l Q y) * chartPushedRaw I α χ y +
             chartInvGramEuclid (I := I) g α k l y *
                 covDerivLowerOrderTerm (I := I) (M := M) g r s T α k P.1 P.2 y *
@@ -256,14 +256,14 @@ theorem covLowerOrderIntegrand_rotated_collapse
                     (chartPushedRaw I α
                       (tensorChartComponentRaw (I := I) (M := M)
                         g r s T α P.1 P.2)) y *
-                  lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y
+                  lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q y
                 + covDerivLowerOrderTerm (I := I) (M := M)
                       g r s T α k P.1 P.2 y *
                     euclidPartial (E := E) l
                       (gramInvEntry (I := I) (M := M) g r s α Q P₀) y
                 + covDerivLowerOrderTerm (I := I) (M := M)
                       g r s T α k P.1 P.2 y *
-                    lowerOrderRotationLOCoeff (I := I) (M := M)
+                    lowerOrderRotationCoeff (I := I) (M := M)
                       g r s α P₀ l Q y)) * chartPushedRaw I α χ y +
           ∑ l : Fin (Module.finrank ℝ E),
             (∑ k : Fin (Module.finrank ℝ E),
@@ -393,11 +393,11 @@ lemma euclidPartial_contDiffOn_target
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma lowerOrderRotationLOCoeff_contDiffOn
+lemma lowerOrderRotationCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : CompIdx E r s)
     (l : Fin (Module.finrank ℝ E)) (Q : CompIdx E r s) :
-    ContDiffOn ℝ ∞ (lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q)
+    ContDiffOn ℝ ∞ (lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   refine ContDiffOn.sum (fun p _ => ?_)
@@ -459,9 +459,9 @@ theorem covLowerOrderRotationValueCoeff_contDiffOn
       (chartTargetEuclid (I := I) (M := M) α) :=
     covDerivLowerOrderTerm_contDiffOn (I := I) (M := M) g r s T α k P.1 P.2
   have hloVc : ContDiffOn ℝ ∞
-      (lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q)
+      (lowerOrderRotationCoeff (I := I) (M := M) g r s α P₀ l Q)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    lowerOrderRotationLOCoeff_contDiffOn (I := I) (M := M) g r s α P₀ l Q
+    lowerOrderRotationCoeff_contDiffOn (I := I) (M := M) g r s α P₀ l Q
   have hdkT : ContDiffOn ℝ ∞
       (euclidPartial (E := E) k
         (chartPushedRaw I α

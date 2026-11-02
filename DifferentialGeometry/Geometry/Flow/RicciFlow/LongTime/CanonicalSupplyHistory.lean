@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

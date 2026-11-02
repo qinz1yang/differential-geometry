@@ -40,7 +40,7 @@ lemma chartTensor0SParallelExtend_apply
             (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt ℝ b T₀) := rfl
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma chartTensor0SE_section_repr_chartTensor0SParallelExtend
+lemma chartTensor0SParallelExtend_repr_eq
     (r : ℕ) (α b : M) (T₀ : Tensor0SSpace r I b) {b' : M}
     (hb' : b' ∈ (trivializationAt (Tensor0SModel r ℝ E)
         (fun y : M => Tensor0SSpace r I y) α).baseSet) :
@@ -92,7 +92,7 @@ lemma chartTensor0SParallelExtend_repr_eventuallyEq_const
   change tensor0SChartESectionRepr (I := I) r α
       (chartTensor0SParallelExtend (I := I) r α b T₀)
       ((extChartAt I α).symm y) = e.continuousLinearMapAt ℝ b T₀
-  exact chartTensor0SE_section_repr_chartTensor0SParallelExtend
+  exact chartTensor0SParallelExtend_repr_eq
     (I := I) r α b T₀ hy
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in

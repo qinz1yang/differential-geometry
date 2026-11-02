@@ -147,7 +147,7 @@ theorem crossPlane_finrank (x : crossCentres) : Module.finrank ℝ (crossPlane x
   · rw [crossPlane, ite_eq_right hx]
     exact finrank_span_singleton Complex.I_ne_zero
 
-theorem cross_packet_bounds {δ : ℝ} (hδ : 0 < δ) :
+theorem cross_bounds {δ : ℝ} (hδ : 0 < δ) :
     IsCompact (crossSet δ) ∧ crossCentres ⊆ crossSet δ ∧
       0 < crossSmall δ ∧ crossSmall δ < 1 / 10000 ∧
       (∀ z : ℂ, crossSmall δ ≤ crossRadius δ z ∧ crossRadius δ z ≤ 1) ∧

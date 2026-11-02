@@ -19,10 +19,10 @@ universe u
 theorem exists_uniform_spatial_neck_image_radius {beta alpha : ℝ}
     (hbeta : 0 < beta) (hba : beta < alpha) :
     ∃ R : ℝ, 0 < R ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-        (gm : SmoothRiemannianMetric I3 M) (x : M) (nk : SpatialNeck gm beta x),
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+        (gm : SmoothRiemannianMetric ThreeSpaceModel M) (x : M) (nk : SpatialNeck gm beta x),
         ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-          riemannianEDistOf (I := I3)
+          riemannianEDistOf (I := ThreeSpaceModel)
             (scaleMetric (metricScalarAt gm x) nk.Q_pos gm) x (nk.map y) ≤ ENNReal.ofReal R := by
   let U : TopologicalSpace.Opens Cylinder :=
     ⟨univ ×ˢ Ioo (-beta⁻¹) beta⁻¹, isOpen_univ.prod isOpen_Ioo⟩
@@ -53,22 +53,22 @@ theorem exists_uniform_spatial_neck_image_radius {beta alpha : ℝ}
   intro M _ _ _ gm x nk y hy
   have hU : (U : Set Cylinder) ⊆ nk.map.source := nk.domain
   let f : U → M := fun z => nk.map (z : Cylinder)
-  have hf : IsLocalDiffeomorph IC I3 ∞ f :=
+  have hf : IsLocalDiffeomorph CylinderModel ThreeSpaceModel ∞ f :=
     DifferentialGeometry.isLocalDiffeomorph_restrict_open U
       (fun z => ⟨nk.map, hU z.property, fun _ _ => rfl⟩)
-  have hdf (z : U) (v : TangentSpace IC z) :
-      mfderiv IC I3 f z v = mfderiv IC I3 nk.map (z : Cylinder) v := by
-    have hmap : MDifferentiableAt IC I3 nk.map (z : Cylinder) :=
+  have hdf (z : U) (v : TangentSpace CylinderModel z) :
+      mfderiv CylinderModel ThreeSpaceModel f z v = mfderiv CylinderModel ThreeSpaceModel nk.map (z : Cylinder) v := by
+    have hmap : MDifferentiableAt CylinderModel ThreeSpaceModel nk.map (z : Cylinder) :=
       (nk.map.contMDiffOn_toFun.contMDiffAt
         (nk.map.open_source.mem_nhds (hU z.property))).mdifferentiableAt
         (by simp)
     have hh := mfderiv_comp_apply z hmap
-      (hasMFDerivAt_subtype_val (I := IC) U z).mdifferentiableAt v
+      (hasMFDerivAt_subtype_val (I := CylinderModel) U z).mdifferentiableAt v
     rw [mfderiv_subtype_val_apply] at hh
     exact hh
-  have hquad (z : U) (v : TangentSpace IC z) :
+  have hquad (z : U) (v : TangentSpace CylinderModel z) :
       (scaleMetric (metricScalarAt gm x) nk.Q_pos gm).inner (f z)
-        (mfderiv IC I3 f z v) (mfderiv IC I3 f z v) ≤ (1 + beta) * g.inner z v v := by
+        (mfderiv CylinderModel ThreeSpaceModel f z v) (mfderiv CylinderModel ThreeSpaceModel f z v) ≤ (1 + beta) * g.inner z v v := by
     have hh := (nk.comparison.equivalence 0 (by norm_num) (z : Cylinder) z.property v).2
     rw [nk.comparison.pullback_eq 0 (z : Cylinder) z.property (fun _ => v)] at hh
     rw [hdf z v]
@@ -83,7 +83,7 @@ theorem exists_uniform_spatial_neck_image_radius {beta alpha : ℝ}
   have hyK : y ∈ K := ⟨hy.1, hy.2.1.le, hy.2.2.le⟩
   let p : U := ⟨(nk.center, 0), hKU hpK⟩
   let q : U := ⟨y, hKU hyK⟩
-  have href : riemannianEDistOf (I := IC) g p q ≤ ENNReal.ofReal B := by
+  have href : riemannianEDistOf (I := CylinderModel) g p q ≤ ENNReal.ofReal B := by
     rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist g]
     rw [edist_dist]
     exact ENNReal.ofReal_le_ofReal
@@ -101,11 +101,11 @@ theorem exists_uniform_spatial_neck_image_radius {beta alpha : ℝ}
 theorem exists_uniform_neck_image_radius {beta alpha : ℝ}
     (hbeta : 0 < beta) (hba : beta < alpha) :
     ∃ R : ℝ, 0 < R ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
         (x : M) (t : ℝ) (nk : StrongNeck S beta x t),
         ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-          riemannianEDistOf (I := I3)
+          riemannianEDistOf (I := ThreeSpaceModel)
             (rescaledMetric S t (S.scalar t x) nk.Q_pos 0) x (nk.map y) ≤ ENNReal.ofReal R := by
   obtain ⟨R, hR, hbound⟩ := exists_uniform_spatial_neck_image_radius hbeta hba
   refine ⟨R, hR, ?_⟩

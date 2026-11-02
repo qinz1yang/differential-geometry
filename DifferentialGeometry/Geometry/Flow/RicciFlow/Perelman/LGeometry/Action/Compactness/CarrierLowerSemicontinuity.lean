@@ -80,7 +80,7 @@ variable {N : Type u} [UniformSpace N] [ChartedSpace H N]
 theorem lRegularizedAction_lim_compact_of_carrier
     (S : SolutionOn (I := I) (M := N) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := N) S)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S)
     (T a b : Real) (hab : a ≤ b)
     (p : N) (alpha : ℕ → Real → N)
     (u : ℕ → timeH1 E (b - a))
@@ -185,7 +185,7 @@ theorem lRegularizedAction_lim_compact_of_carrier
 theorem lRegularizedAction_fin_compact_of_carrier
     (S : SolutionOn (I := I) (M := N) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := N) S)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -425,7 +425,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem exists_chartH1_representation_of_tendstoUniformly_of_lRegularizedAction_le_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S)
     (T a b A : ℝ) (hab : a ≤ b)
     (alpha : ℕ → ℝ → M)
     (halpha : ∀ n, ContMDiffOn 𝓘(ℝ, ℝ) I 1 (alpha n) (Icc a b))

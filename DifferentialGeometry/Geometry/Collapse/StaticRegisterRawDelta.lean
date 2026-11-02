@@ -45,14 +45,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-def Tcp02RawBufferOutC
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+def circleChartsRawBuffer
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (δraw : ℝ) : Prop :=
   ∀ i (hi : i ∈ P.circle.centres), klRawBufferC (P.circleAdapted i hi).split δraw
 
 theorem raw_buffer_of_β
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {δraw : ℝ} (h3 : 3 * β 2 < δraw) (hβ : β 2 ≤ 1 / 10 ^ 6) : Tcp02RawBufferOutC P δraw := by
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {δraw : ℝ} (h3 : 3 * β 2 < δraw) (hβ : β 2 ≤ 1 / 10 ^ 6) : circleChartsRawBuffer P δraw := by
   intro i hi
   exact kl_raw_buffer (P.circleAdapted i hi).split h3 hβ
 
@@ -72,7 +72,7 @@ theorem ClosedStaticThresholds.withRawβ₂_below {D : ClosedEarlyData} (U : Clo
   ΔLow_ge := fun _ _ _ _ => le_rfl
   errorsUp_le := fun _ _ _ => le_rfl
   sectionUp_le := fun _ _ _ _ => le_rfl
-  lfr29W_le := fun _ _ _ _ _ => le_rfl
+  coarseBorderScale_le := fun _ _ _ _ _ => le_rfl
   endpointUp_le := fun _ _ _ _ _ _ => le_rfl
   σcolUp_le := fun _ _ _ _ _ _ _ => le_rfl
   scaleUp_le := fun _ _ _ _ => le_rfl
@@ -101,7 +101,7 @@ theorem ClosedFamilyInstanceAtRegister.raw_buffer {K : ℕ} {D : ClosedEarlyData
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
-    Tcp02RawBufferOutC F.family.toLocalChartPackets R.later.circle.δ := by
+    circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ := by
   refine raw_buffer_of_β _ ?_ ?_
   · rw [R.β_two]
     exact R.three_mul_β₂_lt_δ_of_below h
@@ -113,7 +113,7 @@ theorem ClosedFamilyInstanceDensity.raw_buffer {K : ℕ} {D : ClosedEarlyData}
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceDensity K R M δ εr Λz) :
-    Tcp02RawBufferOutC F.family.toLocalChartPackets R.later.circle.δ :=
+    circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ :=
   F.toUnorientedInstance.raw_buffer h
 
 theorem closedFamilyAtDensity.three_deltas {K : ℕ} {Wseq : ℕ → CompactCarrier.{u}}
@@ -125,7 +125,7 @@ theorem closedFamilyAtDensity.three_deltas {K : ℕ} {Wseq : ℕ → CompactCarr
     ∃ εr δ'cone Λz : ℝ, 0 < δ'cone ∧ 0 < εr ∧ εr < R.later.err.co.ε₀ ∧ 0 < Λz ∧
       ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δcone εr Λz,
-          Tcp02RawBufferOutC F.family.toLocalChartPackets R.later.circle.δ := by
+          circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ := by
   refine ⟨⟨R.later.δ_pos, R.later.δ_lt.trans_le (min_le_left _ _),
     R.three_mul_β₂_lt_δ_of_below h⟩, ?_⟩
   obtain ⟨εrF, δ'F, ΛzF, hF⟩ := hfam

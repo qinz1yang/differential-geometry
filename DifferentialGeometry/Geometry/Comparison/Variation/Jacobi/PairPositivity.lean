@@ -120,7 +120,7 @@ theorem jacobi_pair_pos
           fun t ht => (hode t ht).2.hasDerivWithinAt⟩
       have hexp t (ht : t ∈ Icc a b) : (∑ i, y t i • F i t) = J t := by
         simpa only [y, perpCoeff_apply] using
-          (gON_expand (I := I) g (γ t) (fun i => F i t) (hON t ht)
+          (eq_sum_inner_smul_of_orthonormal (I := I) g (γ t) (fun i => F i t) (hON t ht)
             (by simp only [Fintype.card_fin, hrank]) (J t)).symm
       have hinner t (ht : t ∈ Icc a b) :
           g.inner (γ t) (J t) (J t) = (inner ℝ (y t) (y t)) := by

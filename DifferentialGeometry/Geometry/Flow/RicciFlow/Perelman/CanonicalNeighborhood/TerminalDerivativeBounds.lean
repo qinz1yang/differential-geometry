@@ -20,8 +20,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem NormalizedSequence.exists_terminal_curvDerivNorm_bound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (i m : ℕ) : ∃ C : ℝ, ∀ y : (X.term i).M,
-      curvDerivNorm (I := I3) m ((X.term i).S.base.metric 0) y ≤ C := by
-  haveI : IsManifold I3 1 (X.term i).M := IsManifold.of_le (n := ∞) (by decide)
+      curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C := by
+  haveI : IsManifold ThreeSpaceModel 1 (X.term i).M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨K0, hK0⟩ := X.source_bound i
   let T := X.depth i
   let K := max K0 1
@@ -38,13 +38,13 @@ theorem NormalizedSequence.exists_terminal_curvDerivNorm_bound
     rw [X.regular_eq i]
     intro t ht
     exact ⟨lt_of_le_of_lt (neg_le_neg hT2) ht.1, ht.2⟩
-  have hcomplete : RiemannianMetricComplete (I := I3)
+  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel)
       ((X.term i).S.base.metric (-(T / 2))) :=
     ⟨X.complete i (-(T / 2)) (hcarrier ⟨by linarith only [hT], by linarith only [hT]⟩)⟩
   have hrm : ∀ t ∈ Icc (-T) 0, ∀ y : (X.term i).M,
-      curvDerivNormSq (I := I3) 0 ((X.term i).S.base.metric t) y ≤ K ^ 2 := by
+      curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ K ^ 2 := by
     intro t ht y
-    have hbound : curvDerivNormSq (I := I3) 0 ((X.term i).S.base.metric t) y ≤ K0 :=
+    have hbound : curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ K0 :=
       hK0 t (hcarrier ht) y
     have hK0le : K0 ≤ K := le_max_left _ _
     have hKone : 1 ≤ K := le_max_right _ _
@@ -65,7 +65,7 @@ theorem NormalizedSequence.exists_terminal_curvDerivNorm_bound
 private theorem exists_terminal_derivative_bound_on_prefix
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (N m : ℕ) : ∃ C : ℝ, ∀ i, i < N → ∀ y : (X.term i).M,
-      curvDerivNorm (I := I3) m ((X.term i).S.base.metric 0) y ≤ C := by
+      curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C := by
   induction N with
   | zero => exact ⟨0, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
   | succ N ih =>

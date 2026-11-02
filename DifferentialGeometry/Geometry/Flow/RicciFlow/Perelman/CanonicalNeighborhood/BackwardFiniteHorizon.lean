@@ -37,7 +37,7 @@ theorem BackwardExtension.metricDistance_sub_terminal_le_of_left_endpoint_ge
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
       (B.solution.base.metric r) z (by simp [ThreeSpace])).mpr
     intro v w
-    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+    have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> simp [vec4]
     simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using

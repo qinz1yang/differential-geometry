@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u uE uH
 
 theorem euclideanFlatFlow_scalarBounded :
-    PointedFlowScalarBounded (I := I3) euclideanFlatFlow 0 := by
+    PointedFlowScalarBounded (I := ThreeSpaceModel) euclideanFlatFlow 0 := by
   intro t _ht x
   have h : euclideanFlatFlow.S.scalar t x = 0 := by
     simp only [euclideanFlatFlow, SolutionOn.const, SolutionOn.scalar, SolutionFamily.scalar]
@@ -31,8 +31,8 @@ theorem euclideanFlatFlow_scalarBounded :
   exact ⟨le_rfl, le_rfl⟩
 
 theorem euclideanFlatFlow_scalarBounded_and_nonnegativeCurvatureOperator :
-    PointedFlowScalarBounded (I := I3) euclideanFlatFlow 0 ∧
-      ∀ t : ℝ, PointedFlowNonnegativeCurvatureOperator (I := I3) euclideanFlatFlow t :=
+    PointedFlowScalarBounded (I := ThreeSpaceModel) euclideanFlatFlow 0 ∧
+      ∀ t : ℝ, PointedFlowNonnegativeCurvatureOperator (I := ThreeSpaceModel) euclideanFlatFlow t :=
   ⟨euclideanFlatFlow_scalarBounded, euclideanFlatFlow_nonnegativeCurvatureOperator⟩
 
 theorem exists_scalarBounded_and_nonnegativeCurvatureOperator_of_isAncientKappaSolution

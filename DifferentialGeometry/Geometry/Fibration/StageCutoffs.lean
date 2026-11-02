@@ -33,37 +33,37 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 def gafEdgeVector (j : L.edge.finite_centres.toFinset) :
-    BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inr (.inl j)))
+    BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ² :=
+  blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inr (.inl j)))
 
 def gafEdgeMarker (j : L.edge.finite_centres.toFinset) :
-    BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inr (.inl j)))
+    BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
+  blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inr (.inl j)))
 
 def gafSlimVector (j : L.slim.finite_centres.toFinset) :
-    BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inl j))
+    BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ² :=
+  blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inl j))
 
 def gafSlimMarker (j : L.slim.finite_centres.toFinset) :
-    BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) (.inr (.inl j))
+    BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
+  blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inl j))
 
-def gafScaleMarker : BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) (cgpScaleTag L Z)
+def gafScaleMarker : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
+  blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (cgpScaleTag L Z)
 
-def gafHeightVector : BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) (cgpEdgeTag L Z)
+def gafHeightVector : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ² :=
+  blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (cgpEdgeTag L Z)
 
-def gafHeightMarker : BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : CGPTag L Z => ℝ²) (cgpEdgeTag L Z)
+def gafHeightMarker : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
+  blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (cgpEdgeTag L Z)
 
-def gafStageTwoCutoff : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ :=
-  cfsBufferedEdgeCutoff lc87EdgeTransition Δ (fun j : L.edge.finite_centres.toFinset => ρ j.1)
+def gafStageTwoCutoff : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → ℝ :=
+  cfsBufferedEdgeCutoff edgeTransition Δ (fun j : L.edge.finite_centres.toFinset => ρ j.1)
     (gafEdgeVector L Z) (gafEdgeMarker L Z) (gafScaleMarker L Z) (gafHeightVector L Z)
     (gafHeightMarker L Z)
 
-def gafStageThreeCutoff : BlockSpace (fun _ : CGPTag L Z => ℝ²) → ℝ :=
-  cfsUniformAxisCutoff lc87EdgeTransition (10 ^ 5 * Δ)
+def gafStageThreeCutoff : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → ℝ :=
+  cfsUniformAxisCutoff edgeTransition (10 ^ 5 * Δ)
     (fun j : L.slim.finite_centres.toFinset => ρ j.1) (gafSlimVector L Z) (gafSlimMarker L Z)
 
 theorem gafEdge_block (j : L.edge.finite_centres.toFinset) (p : X) :
@@ -85,39 +85,39 @@ theorem gafScaleMarker_globalMap (p : X) :
 
 theorem gafHeight_block (p : X) :
     ‖gafHeightVector L Z (cgpGlobalMap L Z p)‖ = ρ p * cgpHeight L p *
-        (cgpEdgeH (cgpHeight L p / Δ) * cfsRamp lc87EdgeTransition (1 / 2) 1
+        (cgpEdgeH (cgpHeight L p / Δ) * cfsRamp edgeTransition (1 / 2) 1
           (∑ j : L.edge.finite_centres.toFinset, L.edge.cutoff j.1 p)) ∧
       gafHeightMarker L Z (cgpGlobalMap L Z p) = ρ p *
-        (cgpEdgeH (cgpHeight L p / Δ) * cfsRamp lc87EdgeTransition (1 / 2) 1
+        (cgpEdgeH (cgpHeight L p / Δ) * cfsRamp edgeTransition (1 / 2) 1
           (∑ j : L.edge.finite_centres.toFinset, L.edge.cutoff j.1 p)) :=
   ⟨norm_cgpGlobalMap_edgeCoord L Z p, cgpGlobalMap_edgeMarker L Z p⟩
 
 end Blocks
 
 local instance instMetricNST
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedNST
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricCST
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem gafEdge_count
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (p : X) :
     (Finset.univ.filter fun j : P.edge.finite_centres.toFinset =>
       0 < P.edge.cutoff j.1 p).card ≤ gafMultiplicity := by
   classical
-  have h := cgp_active_edge_card_le_fc07 P hΛ hΔ hμ hτ hLΛ hLmax he hT p
+  have h := cgp_active_edge_card_le_active_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT p
   have hsub : (Finset.univ.filter fun j : P.edge.finite_centres.toFinset =>
       0 < P.edge.cutoff j.1 p) ⊆ (Finset.univ.filter fun j : P.edge.finite_centres.toFinset =>
       p ∈ tsupport (P.edge.cutoff j)) := by
@@ -130,34 +130,34 @@ theorem gafEdge_count
         0 < P.edge.cutoff j.1 p).card : ℝ) ≤
       ((Finset.univ.filter fun j : P.edge.finite_centres.toFinset =>
         p ∈ tsupport (P.edge.cutoff j)).card : ℝ) := by exact_mod_cast hcard
-    _ ≤ fc07ActiveBound := h
+    _ ≤ activeSupportBound := h
 
 theorem gafSlim_count
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (p : X) :
     (Finset.univ.filter fun j : P.slim.finite_centres.toFinset =>
       0 < P.slim.cutoff j.1 p).card ≤ gafMultiplicity := by
-  have hN := cgp_active_tags_ncard_le_fc07 P hΛ hΔ hμ hτ hLΛ hLmax he hT p
-  set A : Set (CGPTag P.toLocalChartFamily P.zero) :=
+  have hN := cgp_active_tags_ncard_le_active_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT p
+  set A : Set (GlobalBlockIndex P.toLocalChartFamily P.zero) :=
     {i | i ≠ cgpScaleTag P.toLocalChartFamily P.zero ∧
       i ≠ cgpEdgeTag P.toLocalChartFamily P.zero ∧
       p ∈ tsupport (cgpCutoff P.toLocalChartFamily P.zero i)} with hA
   let S := Finset.univ.filter fun j : P.slim.finite_centres.toFinset => 0 < P.slim.cutoff j.1 p
-  let emb : P.slim.finite_centres.toFinset ↪ CGPTag P.toLocalChartFamily P.zero :=
+  let emb : P.slim.finite_centres.toFinset ↪ GlobalBlockIndex P.toLocalChartFamily P.zero :=
     ⟨fun j => .inr (.inl j), fun a b h => by
       simp only [Sum.inr.injEq, Sum.inl.injEq] at h
       exact h⟩
-  have hsub : ((S.map emb : Finset (CGPTag P.toLocalChartFamily P.zero)) : Set _) ⊆ A := by
+  have hsub : ((S.map emb : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero)) : Set _) ⊆ A := by
     intro i hi
     simp only [Finset.coe_map, Set.mem_image, Finset.mem_coe] at hi
     obtain ⟨j, hjS, rfl⟩ := hi
     have hpos : 0 < P.slim.cutoff j.1 p := (Finset.mem_filter.mp hjS).2
     refine ⟨fun h => ?_, fun h => ?_, subset_tsupport _ ?_⟩
-    · change (Sum.inr (Sum.inl j) : CGPTag P.toLocalChartFamily P.zero) = _ at h
+    · change (Sum.inr (Sum.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero) = _ at h
       simp at h
-    · change (Sum.inr (Sum.inl j) : CGPTag P.toLocalChartFamily P.zero) = _ at h
+    · change (Sum.inr (Sum.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero) = _ at h
       simp at h
     · exact hpos.ne'
   have hcard : (S.card : ℝ) ≤ A.ncard := by
@@ -167,11 +167,11 @@ theorem gafSlim_count
   exact Nat.le_floor (hcard.trans hN)
 
 theorem stageTwo_cutoff
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
-    (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hpert : ∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤
       4 * gafKappa / 5 * ρ p)
     (hZM : ∀ (j : P.edge.finite_centres.toFinset) p, P.edge.cutoff j.1 p = 0 →
@@ -212,7 +212,7 @@ theorem stageTwo_cutoff
     exact h3.le
   have hedge : ∀ (j : P.edge.finite_centres.toFinset) p, p ∈ ball j.1 (100 * Δ * ρ j.1) →
       ‖planeAxis (P.edge.coord j.1 p)‖ < 8 * Δ →
-      P.edge.cutoff j.1 p = 1 - cfsRamp lc87EdgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ) := by
+      P.edge.cutoff j.1 p = 1 - cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ) := by
     intro j p hp hη
     rw [norm_planeAxis] at hη
     exact edge_identity P.toLocalChartFamily ((Set.Finite.mem_toFinset _).mp j.2) hp hη hΔ0
@@ -223,10 +223,10 @@ theorem stageTwo_cutoff
   obtain ⟨h1, h2, h3, h4, h5⟩ := bufferedEdgeCutoff_row (fun j : P.edge.finite_centres.toFinset => ρ j.1)
     (gafEdgeVector P.toLocalChartFamily P.zero) (gafEdgeMarker P.toLocalChartFamily P.zero)
     (gafScaleMarker P.toLocalChartFamily P.zero) (gafHeightVector P.toLocalChartFamily P.zero)
-    (gafHeightMarker P.toLocalChartFamily P.zero) lc87EdgeTransition_contDiff
-    (fun _ ht => lc87EdgeTransition_eq_zero ht) (fun _ ht => lc87EdgeTransition_eq_one ht)
-    lc87EdgeTransition_mem_Icc lc87EdgeTransition_monotone cgpProfileBound_spec.1
-    abs_deriv_lc87EdgeTransition_le_cgp gafMultiplicity (fun _ => norm_blockVectorCLM_le _)
+    (gafHeightMarker P.toLocalChartFamily P.zero) edgeTransition_contDiff
+    (fun _ ht => edgeTransition_eq_zero ht) (fun _ ht => edgeTransition_eq_one ht)
+    edgeTransition_mem_Icc edgeTransition_monotone cgpProfileBound_spec.1
+    abs_deriv_edgeTransition_le_cgpProfileBound gafMultiplicity (fun _ => norm_blockVectorCLM_le _)
     (fun _ => norm_blockMarkerCLM_le _) (norm_blockMarkerCLM_le _) (norm_blockVectorCLM_le _)
     (norm_blockMarkerCLM_le _) hΔ (fun _ => hρ _) ρ hρ
     (fun j => ball j.1 (100 * Δ * ρ j.1)) (fun j p => planeAxis (P.edge.coord j.1 p))
@@ -247,11 +247,11 @@ theorem stageTwo_cutoff
     exact ⟨ha, by rw [hC]; exact hb⟩
 
 theorem stageThree_cutoff
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
-    (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (hpert : ∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤
       4 * gafKappa / 5 * ρ p)
     (hZM : ∀ (j : P.slim.finite_centres.toFinset) p, P.slim.cutoff j.1 p = 0 →
@@ -313,9 +313,9 @@ theorem stageThree_cutoff
   have hC : gafCutoffConstant = 10 ^ 4 * ((gafMultiplicity : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4 :=
     rfl
   rw [hkappa] at hpert
-  obtain ⟨h1, h2, h3, h4, h5⟩ := uniformAxisCutoff_plateau_support_derivative_bound lc87EdgeTransition_contDiff
-    (fun _ ht => lc87EdgeTransition_eq_zero ht) (fun _ ht => lc87EdgeTransition_eq_one ht)
-    lc87EdgeTransition_mem_Icc cgpProfileBound_spec.1 abs_deriv_lc87EdgeTransition_le_cgp
+  obtain ⟨h1, h2, h3, h4, h5⟩ := uniformAxisCutoff_plateau_support_derivative_bound edgeTransition_contDiff
+    (fun _ ht => edgeTransition_eq_zero ht) (fun _ ht => edgeTransition_eq_one ht)
+    edgeTransition_mem_Icc cgpProfileBound_spec.1 abs_deriv_edgeTransition_le_cgpProfileBound
     gafMultiplicity (gafSlimVector P.toLocalChartFamily P.zero)
     (gafSlimMarker P.toLocalChartFamily P.zero) (fun _ => norm_blockVectorCLM_le _)
     (fun _ => norm_blockMarkerCLM_le _) hℓ (fun j : P.slim.finite_centres.toFinset => ρ j.1)

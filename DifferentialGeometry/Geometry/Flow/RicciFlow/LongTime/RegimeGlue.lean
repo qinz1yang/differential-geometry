@@ -118,11 +118,11 @@ theorem regime_glue {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem fine_constants_for_spine {Γ Γf : ClosedBirthConstants}
     (hfine : FineOf.{u} Γf Γ) :
-    C1ceil.{u} Γf ≤ C1P6.{u} p6X1std.{u} Γ ∧
-      C2ceil.{u} Γf ≤ C2P6.{u} p6X2std.{u} Γ ∧
+    surgeryFirstCeiling.{u} Γf ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
+      surgerySecondCeiling.{u} Γf ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ∧
       Γf.Ctime ≤ p6Ctime.{u} Γ ∧ Γ.epsilon ≤ coneAccuracy :=
-  ⟨hfine.2.1.trans (first_ceiling_le_first_closed_term_ceiling p6X1std.{u} Γ),
-    hfine.2.2.1.trans (second_ceiling_le_second_closed_term_ceiling p6X2std.{u} Γ),
+  ⟨hfine.2.1.trans (first_ceiling_le_first_closed_term_ceiling firstStandardAdditionalCeiling.{u} Γ),
+    hfine.2.2.1.trans (second_ceiling_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ),
     hfine.2.2.2.trans (Ctime_le_p6Ctime Γ), Γ.epsilon_cone⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

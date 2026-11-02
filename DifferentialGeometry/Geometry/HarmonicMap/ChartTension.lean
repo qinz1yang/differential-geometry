@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Analytic.ChristoffelBridgeF3A
+import DifferentialGeometry.Geometry.Analytic.ChristoffelBridge
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
 
 section
@@ -251,7 +251,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-theorem metricCoeff_F3C_symm (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem metricCoeff_symm (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : OpenPartialHomeomorph M E) (u w y : E) :
     metricCoeff G e u w y = metricCoeff G e w u y :=
   G.symm _ _ _
@@ -260,7 +260,7 @@ def coordForm {ι : Type*} (b : Module.Basis ι ℝ E) (i j : ι) : E →L[ℝ] 
   (LinearMap.toContinuousLinearMap (b.coord i)).smulRight
     (LinearMap.toContinuousLinearMap (b.coord j))
 
-theorem coordForm_F3C_apply {ι : Type*} (b : Module.Basis ι ℝ E) (i j : ι) (u w : E) :
+theorem coordForm_apply {ι : Type*} (b : Module.Basis ι ℝ E) (i j : ι) (u w : E) :
     coordForm b i j u w = b.repr u i * b.repr w j := by
   rfl
 
@@ -269,11 +269,11 @@ def metricForm (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeo
   ∑ i, ∑ j, metricCoeff G e (Module.finBasis ℝ E i) (Module.finBasis ℝ E j) y •
     coordForm (Module.finBasis ℝ E) i j
 
-theorem metricForm_F3C_apply (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem metricForm_apply (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : OpenPartialHomeomorph M E) (y u w : E) :
     metricForm G e y u w = metricCoeff G e u w y := by
-  rw [metricCoeff_F3A_eq_sum_basis G e (Module.finBasis ℝ E)]
-  simp only [metricForm, _root_.sum_apply, smul_apply, smul_eq_mul, coordForm_F3C_apply]
+  rw [metricCoeff_eq_sum_basis G e (Module.finBasis ℝ E)]
+  simp only [metricForm, _root_.sum_apply, smul_apply, smul_eq_mul, coordForm_apply]
   refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
   ring
 
@@ -338,7 +338,7 @@ theorem contDiffAt_metricCoeff (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     exact ((hrepr u i).mul (hrepr w j)).mul ((hgram i j).comp y hτ)
   refine hR.congr_of_eventuallyEq ?_
   filter_upwards [(e.isOpen_inter_preimage_symm e₀.open_source).mem_nhds ⟨hy, hya⟩] with x hx
-  rw [metricCoeff_F3A_eq_transition G he he₀ hx.1 hx.2, metricCoeff_F3A_eq_sum_basis G e₀ b]
+  rw [metricCoeff_eq_transition G he he₀ hx.1 hx.2, metricCoeff_eq_sum_basis G e₀ b]
 
 theorem contDiffAt_metricForm (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {y : E}
@@ -354,7 +354,7 @@ def christoffelBilin {ι : Type*} [Fintype ι] [DecidableEq ι]
     (LinearMap.toContinuousLinearMap (b.coord i)).smulRight
       ((LinearMap.toContinuousLinearMap (b.coord j)).smulRight (b k))
 
-theorem christoffelBilin_F3C_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem christoffelBilin_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
     (b : Module.Basis ι ℝ E) (y ξ η : E) :
     christoffelBilin G e b y ξ η =
@@ -366,11 +366,11 @@ theorem christoffelBilin_F3C_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
   congr 1
   ring
 
-theorem christoffelBilin_F3C_basis {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem christoffelBilin_basis {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
     (b : Module.Basis ι ℝ E) (y : E) (i j : ι) :
     christoffelBilin G e b y (b i) (b j) = ∑ k, christoffel G e b i j k y • b k := by
-  rw [christoffelBilin_F3C_apply]
+  rw [christoffelBilin_apply]
   simp only [Module.Basis.repr_self, Finsupp.single_apply]
   simp
 
@@ -402,7 +402,7 @@ def koszulCLM (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeom
     (ContinuousLinearMap.flipₗᵢ ℝ E E ℝ).toContinuousLinearMap.comp
       (fderiv ℝ (metricForm G e) y).flip)
 
-theorem koszulCLM_F3C_apply (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem koszulCLM_apply (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : OpenPartialHomeomorph M E) (y ξ η ζ : E) :
     koszulCLM G e y ξ η ζ = (1 / 2 : ℝ) * (fderiv ℝ (metricForm G e) y ξ η ζ +
       fderiv ℝ (metricForm G e) y η ξ ζ - fderiv ℝ (metricForm G e) y ζ ξ η) := by
@@ -417,7 +417,7 @@ theorem fderiv_metricCoeff (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   have hfun : metricCoeff G e u w = fun x => L (metricForm G e x) := by
     funext x
     simp only [L, ContinuousLinearMap.coe_comp, Function.comp_apply,
-      ContinuousLinearMap.apply_apply, metricForm_F3C_apply]
+      ContinuousLinearMap.apply_apply, metricForm_apply]
   have h := L.hasFDerivAt.comp y hd.hasFDerivAt
   rw [hfun, show (fun x => L (metricForm G e x)) = ⇑L ∘ metricForm G e from rfl, h.fderiv]
   rfl
@@ -430,7 +430,7 @@ theorem metricCoeff_christoffelBilin {ι : Type*} [Fintype ι] [DecidableEq ι]
   have hd : DifferentiableAt ℝ (metricForm G e) y :=
     (contDiffAt_metricForm G he hy).differentiableAt (by simp)
   set A := metricGram G e b y with hA
-  have hdet : IsUnit A.det := (metricGram_F3A_det_ne_zero G he b hy).isUnit
+  have hdet : IsUnit A.det := (metricGram_det_ne_zero G he b hy).isUnit
   have hAinv : A * A⁻¹ = 1 := Matrix.mul_nonsing_inv A hdet
   have hT : (ContinuousLinearMap.compL ℝ E E (E →L[ℝ] ℝ) (metricForm G e y)).comp
       (christoffelBilin G e b y) = koszulCLM G e y := by
@@ -440,14 +440,14 @@ theorem metricCoeff_christoffelBilin {ι : Type*} [Fintype ι] [DecidableEq ι]
     have hd₁ := fderiv_metricCoeff G hd (b j) (b m) (b i)
     have hd₂ := fderiv_metricCoeff G hd (b i) (b m) (b j)
     have hd₃ := fderiv_metricCoeff G hd (b i) (b j) (b m)
-    rw [metricForm_F3C_apply, christoffelBilin_F3C_basis, koszulCLM_F3C_apply,
+    rw [metricForm_apply, christoffelBilin_basis, koszulCLM_apply,
       ← hd₁, ← hd₂, ← hd₃]
     have hlin : metricCoeff G e (∑ k, christoffel G e b i j k y • b k) (b m) y =
         ∑ k, christoffel G e b i j k y * A m k := by
-      rw [← metricForm_F3C_apply]
+      rw [← metricForm_apply]
       simp only [map_sum, map_smul, _root_.sum_apply, smul_apply, smul_eq_mul]
       refine sum_congr rfl fun k _ => ?_
-      rw [metricForm_F3C_apply, metricCoeff_F3C_symm]
+      rw [metricForm_apply, metricCoeff_symm]
       rfl
     rw [hlin]
     simp only [christoffel]
@@ -480,20 +480,20 @@ theorem metricCoeff_christoffelBilin {ι : Type*} [Fintype ι] [DecidableEq ι]
             simp only [hrow, ite_mul, one_mul, zero_mul, sum_ite_eq, Finset.mem_univ, ite_true]
     have hs1 : metricCoeff G e (b j) (b m) = metricCoeff G e (b m) (b j) := by
       funext x
-      exact metricCoeff_F3C_symm G e _ _ _
+      exact metricCoeff_symm G e _ _ _
     have hs2 : metricCoeff G e (b i) (b m) = metricCoeff G e (b m) (b i) := by
       funext x
-      exact metricCoeff_F3C_symm G e _ _ _
+      exact metricCoeff_symm G e _ _ _
     rw [hs1, hs2, ← hcollapse]
   have := congrArg (fun T : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ => T ξ η ζ) hT
   simp only [ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.compL_apply] at this
-  rw [← this, metricForm_F3C_apply]
+  rw [← this, metricForm_apply]
 
-theorem metricForm_F3C_symm (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem metricForm_symm (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : OpenPartialHomeomorph M E) (y u w : E) :
     metricForm G e y u w = metricForm G e y w u := by
-  rw [metricForm_F3C_apply, metricForm_F3C_apply, metricCoeff_F3C_symm]
+  rw [metricForm_apply, metricForm_apply, metricCoeff_symm]
 
 theorem fderiv_metricForm_transition (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e e' : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
@@ -528,7 +528,7 @@ theorem fderiv_metricForm_transition (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   have heq : metricCoeff G e u w =ᶠ[𝓝 y]
       fun x => metricForm G e' (φ x) (fderiv ℝ φ x u) (fderiv ℝ φ x w) := by
     filter_upwards [(e.isOpen_inter_preimage_symm e'.open_source).mem_nhds ⟨hy, hy'⟩] with x hx
-    rw [metricCoeff_F3A_eq_transition G he he' hx.1 hx.2, metricForm_F3C_apply]
+    rw [metricCoeff_eq_transition G he he' hx.1 hx.2, metricForm_apply]
   rw [heq.fderiv_eq, h2.fderiv]
   simp only [add_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.flip_apply, ContinuousLinearMap.apply_apply]
@@ -549,13 +549,13 @@ theorem koszul_transition (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     fun a c => (hφ.isSymmSndFDerivAt (by simp)) a c
   have hT := fun (a : E) (b : E) (c : E) =>
     fderiv_metricForm_transition G he he' hy hy' a b c
-  rw [koszulCLM_F3C_apply, koszulCLM_F3C_apply, hT ξ η ζ, hT η ξ ζ, hT ζ ξ η,
-    ← metricForm_F3C_apply]
+  rw [koszulCLM_apply, koszulCLM_apply, hT ξ η ζ, hT η ξ ζ, hT ζ ξ η,
+    ← metricForm_apply]
   set g' := metricForm G e' (φ y) with hg'
   set D := fderiv ℝ φ y with hD
   set D2 := fderiv ℝ (fderiv ℝ φ) y with hD2
   have s1 : g' (D η) (D2 ξ ζ) = g' (D2 ζ ξ) (D η) := by
-    rw [hg', metricForm_F3C_symm, hsym]
+    rw [hg', metricForm_symm, hsym]
   have s2 : g' (D ξ) (D2 η ζ) = g' (D ξ) (D2 ζ η) := by rw [hsym]
   have s3 : g' (D2 η ξ) (D ζ) = g' (D2 ξ η) (D ζ) := by rw [hsym]
   rw [s1, s2, s3]
@@ -615,15 +615,15 @@ theorem christoffelBilin_transition {ι ι' : Type*} [Fintype ι] [DecidableEq �
     intro ζ
     have hK := metricCoeff_christoffelBilin G he b hy ξ η ζ
     have hTrans := koszul_transition G he he' hy hy' ξ η ζ
-    rw [metricCoeff_F3A_eq_transition G he he' hy hy', hTrans,
+    rw [metricCoeff_eq_transition G he he' hy hy', hTrans,
       ← metricCoeff_christoffelBilin G he' b' hφy] at hK
     rw [hV, map_sub, map_add, sub_apply, add_apply,
-      metricForm_F3C_apply, metricForm_F3C_apply, metricForm_F3C_apply]
+      metricForm_apply, metricForm_apply, metricForm_apply]
     rw [hφdef] at hK ⊢
     linarith
   obtain ⟨ζ, hζ⟩ := fderiv_transition_surjective he he' hy hy' V
   have h0 : metricCoeff G e' V V (φ y) = 0 := by
-    rw [← metricForm_F3C_apply]
+    rw [← metricForm_apply]
     have := horth ζ
     rwa [hζ] at this
   by_contra hne
@@ -651,7 +651,7 @@ theorem chartChristoffelContraction_eq_christoffelBilin
     (v w : E) :
     chartChristoffelContraction (I := 𝓘(ℝ, E)) G a v w y =
       christoffelBilin G (chartAt E a) (chartModelBasis E) y v w := by
-  rw [chartChristoffelContraction_def, christoffelBilin_F3C_apply]
+  rw [chartChristoffelContraction_def, christoffelBilin_apply]
   simp only [sum_smul]
   rw [sum_comm]
   refine sum_congr rfl fun i _ => ?_

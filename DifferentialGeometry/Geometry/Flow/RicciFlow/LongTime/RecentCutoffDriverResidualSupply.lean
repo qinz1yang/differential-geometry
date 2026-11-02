@@ -230,7 +230,7 @@ theorem drvResE_records_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [div_le_iff₀ ha₀] at h1
     linarith
   · intro n x
-    exact (F.tower.history (ind n)).hHI_rescale (hc n) (fun x' => hHI (ind n) x') x
+    exact (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (fun x' => hHI (ind n) x') x
 
 theorem t0K_tail {T₀ c σ L R a : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
     (hT₀a : ∀ n, T₀ n ≤ c n * a n) (h1 : ∀ n, 1 ≤ a n)

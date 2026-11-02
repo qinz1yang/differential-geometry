@@ -1820,7 +1820,7 @@ private theorem palatiniCovDerivTermDiff_eq_pairTrace
   rw [hS]
   exact palatiniCovDerivTerm_neg_sub_scalar _ _
 
-theorem palatiniPureDT_tgrid (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
+theorem cometricDoubleTrace_iteratedCovGrad_gridWindow (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
@@ -1898,7 +1898,7 @@ theorem palatiniPureDT_tgrid (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
                 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) = 0 := by
     intro i' _ hi'0
     obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi'0
-    rw [iteratedCovGrad_succ_cometricDT_zero_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ s m]
+    rw [iteratedCovGrad_positive_cometricDoubleTraceField_eq_zero (I := I) (M := M) g₀ s m]
     rw [palatiniRiemannianFiberNormSq_zero_toSection, zero_mul]
   have hsum_eq : (∑ i' ∈ Finset.range (j + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) (s + i') x
@@ -1969,8 +1969,8 @@ theorem palatiniPairTraceOp_tgrid (g₀ : SmoothRiemannianMetric I M)
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x)) (j + 1) := by
   classical
-  obtain ⟨C2, hC2_nn, hC2⟩ := palatiniPureDT_tgrid (I := I) (M := M) g₀ 2 hδ₀
-  obtain ⟨C4, hC4_nn, hC4⟩ := palatiniPureDT_tgrid (I := I) (M := M) g₀ 4 hδ₀
+  obtain ⟨C2, hC2_nn, hC2⟩ := cometricDoubleTrace_iteratedCovGrad_gridWindow (I := I) (M := M) g₀ 2 hδ₀
+  obtain ⟨C4, hC4_nn, hC4⟩ := cometricDoubleTrace_iteratedCovGrad_gridWindow (I := I) (M := M) g₀ 4 hδ₀
   refine ⟨fun j => diagonalGridGrowthFactor (E := E) j * ∑ i' ∈ Finset.range (j + 1),
       C2 i' * ∑ l ∈ Finset.range (j + 1 - i'),
         C4 l * Combinatorics.antidiagonalTupleGridWindowMulConst i' l,

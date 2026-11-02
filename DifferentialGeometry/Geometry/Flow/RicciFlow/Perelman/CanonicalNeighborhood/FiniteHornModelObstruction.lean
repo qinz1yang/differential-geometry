@@ -84,11 +84,11 @@ open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
 
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
   [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem not_completeSpace_of_nonempty_finiteHorn {g : SmoothRiemannianMetric I3 W}
+theorem not_completeSpace_of_nonempty_finiteHorn {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (h : Nonempty (FiniteHorn g)) : ¬ CompleteSpace W := by
   rintro hcomplete
   obtain ⟨H⟩ := h
@@ -105,18 +105,18 @@ theorem not_completeSpace_of_nonempty_finiteHorn {g : SmoothRiemannianMetric I3 
 
 omit [SigmaCompactSpace W] in
 theorem not_nonempty_finiteHorn_of_completeSpace [CompleteSpace W]
-    {g : SmoothRiemannianMetric I3 W} : ¬ Nonempty (FiniteHorn g) :=
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} : ¬ Nonempty (FiniteHorn g) :=
   fun h => not_completeSpace_of_nonempty_finiteHorn h inferInstance
 
 omit [SigmaCompactSpace W] in
-theorem exists_axial_metricScalarAt_gt {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
+theorem exists_axial_metricScalarAt_gt {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
     (C : ℝ) : ∃ s ∈ Set.Ioc 0 H.axial.length, C < metricScalarAt g (H.axial.point s) := by
   obtain ⟨i, hi⟩ := H.curvature_diverges C
   obtain ⟨d, hd, hdle, htail⟩ := H.cofinal_axial i
   exact ⟨d / 2, ⟨by linarith, by linarith⟩, hi _ (htail _ ⟨by linarith, by linarith⟩)⟩
 
 omit [SigmaCompactSpace W] in
-theorem exists_metricScalarAt_gt_of_nonempty_finiteHorn {g : SmoothRiemannianMetric I3 W}
+theorem exists_metricScalarAt_gt_of_nonempty_finiteHorn {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (h : Nonempty (FiniteHorn g)) (C : ℝ) : ∃ x : W, C < metricScalarAt g x := by
   obtain ⟨H⟩ := h
   obtain ⟨s, _hs, hsc⟩ := exists_axial_metricScalarAt_gt H C
@@ -137,7 +137,7 @@ theorem deriv_hornHeightProfile (delta : ℝ) :
   rw [mul_one] at h
   exact h
 
-def conformalCylinderMetric (delta : ℝ) : SmoothRiemannianMetric IC Cylinder :=
+def conformalCylinderMetric (delta : ℝ) : SmoothRiemannianMetric CylinderModel Cylinder :=
   conformalMetricOfContDiff (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
     (fun y : Cylinder => hornHeightProfile delta y.2)
     ((contDiff_hornHeightProfile delta).contMDiff.comp contMDiff_snd)
@@ -179,7 +179,7 @@ theorem metricScalarAt_conformalCylinderMetric_pos {delta : ℝ} (hdelta : delta
   exact mul_pos (Real.exp_pos _) (by linarith)
 
 theorem metricScalarAt_mul_inner_conformalCylinderMetric (delta : ℝ) (x : Cylinder)
-    (v w : TangentSpace IC x) :
+    (v w : TangentSpace CylinderModel x) :
     metricScalarAt (conformalCylinderMetric delta) x *
         (conformalCylinderMetric delta).inner x v w =
       (1 - 2 * delta ^ 2) *

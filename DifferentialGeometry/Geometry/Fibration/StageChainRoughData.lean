@@ -37,13 +37,13 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-structure Gaf02RoughData
+structure RoughStratumCharts
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-    (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) : Prop where
-  circle : Tcp05Out P (eg 0)
-  edge : Egp06Out P.toLocalChartPacketsRVZ (eg 1)
-  slim : Sgp04Out P.toLocalChartPacketsRVZ (eg 2)
+    (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) : Prop where
+  circle : circleGraphApproximation P (eg 0)
+  edge : edgeGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (eg 1)
+  slim : slimGraphApproximation P.toLocalChartAtlasWithSlimValueAndZeroShell (eg 2)
   os : ∀ j, Ξ j < 1 / (1000 * (gafGraphOmega + 1)) ∧ eg j < S j / 1000 ∧
     2 * eg j < 1 / (48 * gafGraphOmega)
   one_sheet : ∀ j (Rr rx : ℝ), 0 < Rr → 9 / 20 * S j * Rr ≤ rx →
@@ -53,13 +53,13 @@ structure Gaf02RoughData
   sigma_le : ∀ j, S j < Ξ j / 10000
   cw_nonneg : ∀ j, 0 ≤ cw j
 
-namespace Gaf02RoughData
+namespace RoughStratumCharts
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-  {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw}
+  {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw}
 
-theorem eps_lt_margin (R : Gaf02RoughData C) (j : Fin 3) :
+theorem eps_lt_margin (R : RoughStratumCharts C) (j : Fin 3) :
     Ξ j < 1 / (2 * gafGraphOmega) ∧ Ξ j / 3 < 1 / (2 * gafGraphOmega) := by
   have hΩ := one_le_gafGraphOmega
   obtain ⟨hΞ, -, -⟩ := R.os j
@@ -68,12 +68,12 @@ theorem eps_lt_margin (R : Gaf02RoughData C) (j : Fin 3) :
     one_div_le_one_div_of_le (by positivity) (by linarith)
   exact ⟨hΞ.trans_le h1, by linarith⟩
 
-theorem normal_add_rough_le (R : Gaf02RoughData C) (j : Fin 3) {ν : ℝ} (hν : ν ≤ eg j) :
+theorem normal_add_rough_le (R : RoughStratumCharts C) (j : Fin 3) {ν : ℝ} (hν : ν ≤ eg j) :
     ν + eg j ≤ 1 / (48 * gafGraphOmega) := by
   obtain ⟨-, -, h2⟩ := R.os j
   linarith
 
-theorem one_sheet_BAS (R : Gaf02RoughData C) (j : Fin 3) {Rr rx : ℝ} (hR : 0 < Rr)
+theorem one_sheet_budget (R : RoughStratumCharts C) (j : Fin 3) {Rr rx : ℝ} (hR : 0 < Rr)
     (hrx : 9 / 20 * S j * Rr ≤ rx) :
     (2 * eg j + 25 / 12 * (1 + gafGraphOmega) * Ξ j * S j) * Rr < S j * Rr / 100 ∧
       S j * Rr / 100 < rx / 4 ∧ Ξ j < 1 / (2 * gafGraphOmega) := by
@@ -81,6 +81,6 @@ theorem one_sheet_BAS (R : Gaf02RoughData C) (j : Fin 3) {Rr rx : ℝ} (hR : 0 <
   exact one_sheet_proximity_budget one_le_gafGraphOmega (C.numbers.1 j).2.1 hR he.le
     (C.numbers.1 j).1.le hΞ.le hrx
 
-end Gaf02RoughData
+end RoughStratumCharts
 
 end DifferentialGeometry.Geometry.Collapse

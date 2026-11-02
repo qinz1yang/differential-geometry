@@ -26,8 +26,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-variable {X : PointedRiemannianSeq.{u, 0, 0} I3}
-  {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+  {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
   {F : PointedRiemannianConvergenceMaps X P f}
 
 theorem eventually_exists_minimizingArms_comparisonAngle_lt

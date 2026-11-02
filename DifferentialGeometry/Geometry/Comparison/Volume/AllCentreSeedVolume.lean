@@ -83,7 +83,7 @@ theorem localBishopGromov_cross_of_compact_three (g : SmoothRiemannianMetric Thr
 
 end Closed
 
-theorem A13_all_centre_volume_of_seed_explicit {r₀ w Λ R a : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
+theorem _root_.DifferentialGeometry.Geometry.Riemannian.VolumeComparison.all_centre_volume_lower_bound_of_seed_explicit {r₀ w Λ R a : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
     (hΛ : 0 ≤ Λ) (hR : r₀ ≤ R) (ha : 0 < a) (haR : a ≤ R) :
     0 < w * r₀ ^ 3 * modelVolume (-Λ) 3 a / (a ^ 3 * modelVolume (-Λ) 3 (2 * R)) ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -217,7 +217,7 @@ theorem A13_all_centre_volume_of_seed_explicit {r₀ w Λ R a : ℝ} (hr₀ : 0 
   rw [← hcoef]
   simpa only [DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ballVolume,
     riemannianBallOf, riemannianEDistOf] using hxmain
-theorem A13_all_centre_volume_of_seed {r₀ w Λ R a : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
+theorem _root_.DifferentialGeometry.Geometry.Riemannian.VolumeComparison.all_centre_volume_lower_bound_of_seed {r₀ w Λ R a : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
     (hΛ : 0 ≤ Λ) (hR : r₀ ≤ R) (ha : 0 < a) (haR : a ≤ R) :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -230,7 +230,7 @@ theorem A13_all_centre_volume_of_seed {r₀ w Λ R a : ℝ} (hr₀ : 0 < r₀) (
         ∀ x ∈ riemannianClosedBallOf g p R,
           ENNReal.ofReal (κ * a ^ 3) ≤
             Integral.Measure.riemannianVolumeMeasure ThreeModel X g (riemannianBallOf g x a) :=
-  ⟨_, (A13_all_centre_volume_of_seed_explicit.{u} hr₀ hw hΛ hR ha haR).1,
-    (A13_all_centre_volume_of_seed_explicit.{u} hr₀ hw hΛ hR ha haR).2⟩
+  ⟨_, (all_centre_volume_lower_bound_of_seed_explicit.{u} hr₀ hw hΛ hR ha haR).1,
+    (all_centre_volume_lower_bound_of_seed_explicit.{u} hr₀ hw hΛ hR ha haR).2⟩
 
 end FILL910

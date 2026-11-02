@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
+import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
 import DifferentialGeometry.Geometry.Fibration.BorderWitness
 import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 import DifferentialGeometry.Geometry.Boundary.Distance
@@ -32,8 +32,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem LocalPacketsOnB.exists_edgeB_border_chart
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem LocalChartFamilyWithEdgeFamilyOn.exists_edgeB_border_chart
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) {j : X} (hj : j ∈ F.edgeB.centres) :
     ∃ Q : X → WithLp 2 (ℝ × ℝ), Q j = 0 ∧ (∀ x, 0 ≤ (Q x).snd) ∧
@@ -47,7 +47,7 @@ theorem LocalPacketsOnB.exists_edgeB_border_chart
       (∀ x, (ρ j)⁻¹ * dist x j < 100 * Δ → |F.edgeB.coord j x - (Q x).fst| < μ * Δ) := by
   have hco := F.edgeB_coarse j hj
   have hcen := F.edgeB.chart_center j hj
-  have hcoordeq := F.edgeB.coord_BAUGA_of_mem hj
+  have hcoordeq := F.edgeB.coord_eq_coordOfMem_of_mem hj
   let C := F.edgeB.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -91,8 +91,8 @@ theorem LocalPacketsOnB.exists_edgeB_border_chart
     unfold EdgeFamilyOn.coordOfMem
     exact hv
 
-theorem LocalPacketsOnB.edgeB_enclosure
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem LocalChartFamilyWithEdgeFamilyOn.edgeB_enclosure
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8)
     {j : X} (hj : j ∈ F.edgeB.centres) {x : X} {a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 5)
@@ -101,8 +101,8 @@ theorem LocalPacketsOnB.edgeB_enclosure
     dist x j < 8 * Δ * ρ j ∧ (a ≤ 21 / 5 → dist x j < 6 * Δ * ρ j) :=
   dist_lt_of_coord_height_le F hΔ hμ hτ hlam hj ha0 ha hx hfx htx
 
-theorem LocalPacketsOnB.border_witness
-    (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem LocalChartFamilyWithEdgeFamilyOn.border_witness
+    (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) {i : X} (hi : i ∈ F.edgeB.centres) {q : X}
@@ -117,8 +117,8 @@ theorem LocalPacketsOnB.border_witness
     (F := F.edgeB) (Λ := Λ) (hlip := F.lipschitz_scale) (hi := hi) (Q := Q)
     hQ0 hQnn hQd hQlow hQcov hQval hΔ hμ hτ hlam hq hηq htq) hΛ
 
-theorem LocalPacketsOnBFRZ.strong_candidate
-    (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strong_candidate
+    (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8)
     (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) {i : X} (hi : i ∈ F.edgeB.centres)
     (h1 : i ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1)
@@ -138,7 +138,7 @@ theorem LocalPacketsOnBFRZ.strong_candidate
   have hΔ0 : 0 < Δ := by linarith
   have hri := hρ i
   obtain ⟨q', hq'E, hq'i, hqq', hcoord, htq'⟩ :=
-    F.toLocalPacketsOnB.border_witness hΔ0 hΛ hμ hτ hlam hi hq hηq htq
+    F.toLocalChartFamilyWithEdgeFamilyOn.border_witness hΔ0 hΛ hμ hτ hlam hi hq hηq htq
   have hiU : i ∈ U₁ := F.edgeB_domain i hi (mem_ball_self (by positivity))
   have hq'i10 : dist q' i < 10 * Δ * ρ i := by nlinarith
   obtain ⟨a, haE, hq'a⟩ := F.weak_edge_density i hiU h1 hns q' hq'E hq'i10
@@ -213,7 +213,7 @@ theorem distance_to_boundary_gt_of_dist_lt (W : CompactCarrier.{0}) [ConnectedSp
   exact DifferentialGeometry.Geometry.Boundary.distance_to_boundary_gt_of_dist_lt
     (fun x : W.pieceInterior ⊤ => distanceToBoundary W g x.val) hD q a hΔ hqa hρ hreq h35
 
-theorem LocalPacketsOnBFRZ.strong_witness (W : CompactCarrier.{0})
+theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strong_witness (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
@@ -229,7 +229,7 @@ theorem LocalPacketsOnBFRZ.strong_witness (W : CompactCarrier.{0})
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3) :
     letI := inducedMetricSpace ĝ
     ∀ [CompleteSpace (W.pieceInterior ⊤)]
-      (F : LocalPacketsOnBFRZ (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+      (F : BoundaryLocalChartFamilyWithZeroSublevelTypes (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
         (fun x => ρ x) (fun x => hρ x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
         {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}

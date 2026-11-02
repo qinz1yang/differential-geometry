@@ -94,10 +94,10 @@ open DifferentialGeometry.Tensor0SBundle _root_.MeasureTheory
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem CapCore.isCompact_carrier {X : Set M} (c : CapCore X) : IsCompact X := by
   cases c with
   | ball F h hx =>
@@ -116,7 +116,7 @@ theorem CapCore.isCompact_carrier {X : Set M} (c : CapCore X) : IsCompact X := b
     exact (hopen.isClosed_compl.isCompact).image_of_continuousOn
       (F.contMDiffOn_toFun.continuousOn.mono hc)
 
-omit [IsManifold I3 ∞ M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [SigmaCompactSpace M] in
 open Metric in
 theorem CapCore.closure_interior_carrier {X : Set M} (cap : CapCore X) :
     closure (interior X) = X := by
@@ -144,7 +144,7 @@ theorem CapCore.closure_interior_carrier {X : Set M} (cap : CapCore X) :
     rw [← hX] at hXclosed ⊢
     exact F.toOpenPartialHomeomorph.closure_interior_image_of_subset_source hF hbreg hXclosed
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem CapCore.nonempty_carrier {X : Set M} (c : CapCore X) : X.Nonempty := by
   cases c with
   | ball F h hx =>
@@ -175,10 +175,10 @@ theorem CapCore.nonempty_carrier {X : Set M} (c : CapCore X) : X.Nonempty := by
     exact ⟨F (ball (EuclideanSpace.single 0 (2 : ℝ) : ThreeSpace)), _,
       ⟨hnot, rfl⟩⟩
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem CapCore.image_of_partialDiffeomorph
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    {X : Set M} (c : CapCore X) (e : PartialDiffeomorph I3 I3 M N ∞) (he : X ⊆ e.source) :
+    {X : Set M} (c : CapCore X) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (he : X ⊆ e.source) :
     Nonempty (CapCore (e '' X)) := by
   cases c with
   | ball F h hx =>
@@ -209,7 +209,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
   {D : RealTimeInterval} 
   {eps t : ℝ} {p : M} {U : Set M}
 

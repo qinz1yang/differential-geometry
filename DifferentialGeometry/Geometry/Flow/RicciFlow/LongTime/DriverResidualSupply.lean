@@ -20,13 +20,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem drvResF_DT_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem driverResidualOnTerminalSlabWithNeckRadiusBound_of_recentCutoffSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hε' : ε < 1 / 11) (hεle : ε ≤ coneAccuracy)
-    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C2)
-    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C2)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
@@ -49,18 +49,18 @@ theorem drvResF_DT_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) :
     DrvResF F q records ε C1 C2 Ctime T₀ Qt :=
-  drvResF_DT_of_ThS hεle hC2 hanti hder hfresh records hfine ha₀ hHI0 hT₀δ
+  driverResidual_of_timeDerivativeDriverResidualWithThreshold hεle hC2 hanti hder hfresh records hfine ha₀ hHI0 hT₀δ
     (drvResF_ThS_of_engine hε hε' hC1 hC2' hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT hTr
       hΛ)
 
-theorem drvResF_DT_Cg_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBoundAndNeckRadiusBound_of_recentCutoffSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hCg : 4 ≤ Cg) (hεle : ε ≤ coneAccuracy)
     (hεb : 0 < εb) (hεb' : εb < 1 / 11)
-    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} εb ≤ C1b) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} εb ≤ C2b)
-    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} εb ≤ C1b) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} εb ≤ C2b)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
@@ -82,19 +82,19 @@ theorem drvResF_DT_Cg_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hT : ∀ n, thetaF.{u} records hrcs hanti hδq hfine ha₀ hHI0 hεb hεb' Ctime n ≤ T₀ n)
     (hTr : ∀ n, recentThrN hrcs (fun m : ℕ => (m : ℝ) + 1) n ≤ T₀ n)
     (hΛ : ∀ n, lateLambdaThr q hδq ≤ T₀ n) :
-    DrvResF_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
-  drvResF_DT_Cg_of_ThS hCg hεle hC2 hanti hder hfresh records hfine ha₀ hHI0 hT₀δ
-    (drvResF_DT_Cg_ThS_of_engine hεb hεb' hC1 hC2' hCt hC2 hanti hder hrcs hδq hfine ha₀
+    driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
+  driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivativeDriverResidualWithThreshold hCg hεle hC2 hanti hder hfresh records hfine ha₀ hHI0 hT₀δ
+    (driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_recentCutoff hεb hεb' hC1 hC2' hCt hC2 hanti hder hrcs hδq hfine ha₀
       hHI0 hT hTr hΛ)
 
-theorem hDextJF_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlab {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hε' : ε < 1 / 11) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
     (hεN : ε ≤ crossingNeckAccuracy.{u}) (hεle : ε ≤ coneAccuracy)
-    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} ε ≤ C2)
-    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} ε ≤ C2)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
@@ -176,11 +176,11 @@ theorem hDextJF_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
           ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDextJF_of_drvResF hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (drvResF_DT_of_engine (Qt := Qt) hε hε' hεle hC1 hC2' hCt hC2 hanti hder hfresh hrcs hδq
+  exists_subseq_forall_depthExtendable_of_driverResidual hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (driverResidualOnTerminalSlabWithNeckRadiusBound_of_recentCutoffSupply (Qt := Qt) hε hε' hεle hC1 hC2' hCt hC2 hanti hder hfresh hrcs hδq
       hfine ha₀ hHI0 hT₀δ hT hTr hΛ)
 
-theorem hDextJF8_of_engine {Cg : ℝ} (hCg : 4 ≤ Cg) {P : OrientedThreeStage.{u}}
+theorem forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlabWithCurvatureLowerBound {Cg : ℝ} (hCg : 4 ≤ Cg) {P : OrientedThreeStage.{u}}
     {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -188,8 +188,8 @@ theorem hDextJF8_of_engine {Cg : ℝ} (hCg : 4 ≤ Cg) {P : OrientedThreeStage.{
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u})
     (hεN : ε ≤ crossingNeckAccuracy.{u}) (hεle : ε ≤ coneAccuracy)
     (hεb : 0 < εb) (hεb' : εb < 1 / 11)
-    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} εb ≤ C1b) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csHN.{u} εb ≤ C2b)
-    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctHN.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} εb ≤ C1b) (hC2' : DifferentialGeometry.RicciFlow.LongTime.combinedSpatialCeiling.{u} εb ≤ C2b)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.combinedTimeCeiling.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,
@@ -271,8 +271,8 @@ theorem hDextJF8_of_engine {Cg : ℝ} (hCg : 4 ≤ Cg) {P : OrientedThreeStage.{
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
           ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDextJF_of_drvResF_DT_Cg hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (drvResF_DT_Cg_of_engine (Qt := Qt) hCg hεle hεb hεb' hC1 hC2' hCt hC2 hanti hder hfresh
+  forall_subseq_depthExtendable_of_driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBound hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBoundAndNeckRadiusBound_of_recentCutoffSupply (Qt := Qt) hCg hεle hεb hεb' hC1 hC2' hCt hC2 hanti hder hfresh
       hrcs hδq hfine ha₀ hHI0 hT₀δ hT hTr hΛ)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

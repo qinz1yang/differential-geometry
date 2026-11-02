@@ -15,19 +15,19 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASMSPH : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance closedCellBallChartedSpace : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmooth_ASMSPH : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance closedCellBallIsManifold : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance ballChartsSucc_ASMSPH : ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell (2 + 1)) :=
+local instance closedCellBallChartedSpaceSucc : ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
 local instance ballSmoothSucc : IsManifold (𝓡∂ (2 + 1)) ∞ (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance sphereDim_ASMSPH : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
+local instance euclideanSpaceFinrankThree : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by simp⟩
 
 local instance sphereDimFour :

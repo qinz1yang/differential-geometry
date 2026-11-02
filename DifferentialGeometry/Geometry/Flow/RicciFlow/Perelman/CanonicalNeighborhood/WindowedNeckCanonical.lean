@@ -30,8 +30,8 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck_of_radial_res
       ∀ a b margin : ℝ, 5 / 4 < a → a ≤ max C1 2 → 0 < margin →
         b < (2 - margin) * a → ∃ delta0 : ℝ, 0 < delta0 ∧
           ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-            {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+            [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
             {delta kappa : ℝ} {x : M} {t : ℝ}
             (W : WindowedModelWitness delta kappa S x t), delta ≤ delta0 →
             IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -61,7 +61,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck_of_radial_res
   refine ⟨delta0, lt_min hd (lt_min (by norm_num)
     (lt_min (by positivity) (lt_min (inv_pos.mpr hE) (sq_pos_of_pos (inv_pos.mpr hB))))), ?_⟩
   intro M _ _ _ _ _ D S delta kappa x t W hdelta hS hregular K hKneck hinner houter
-  let _ : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hdd : delta ≤ d := hdelta.trans (min_le_left _ _)
   have hdrest := hdelta.trans (min_le_right _ _)
   have hd8 : delta ≤ 1 / 8 := hdrest.trans (min_le_left _ _)
@@ -156,8 +156,8 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck
     ∃ C : ℝ, 1 ≤ C ∧ ∀ eps : ℝ, 0 < eps → eps < 1 / 16 →
       ∃ delta0 : ℝ, 0 < delta0 ∧
         ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-          {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
           {delta kappa C1 : ℝ} {x : M} {t : ℝ}
           (W : WindowedModelWitness delta kappa S x t), delta ≤ delta0 →
           IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →

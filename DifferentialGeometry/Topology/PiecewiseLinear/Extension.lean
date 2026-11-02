@@ -101,7 +101,7 @@ theorem IsHandleDecompositionOfTube.exists_small_radius
     have hslack := h5' v hv x hx y hy
     linarith [min_le_right δ₁ δ₂]
 
-theorem IsHandleDecompositionOfTube.exists_plDisks (h324 : Moise324)
+theorem IsHandleDecompositionOfTube.exists_plDisks (h324 : PseudoCellLocalDisk)
     {K : Geometry.SimplicialComplex ℝ E3} {N N' : Set E3} {C Cpp : E3 → Set E3}
     {D Dbd Ec Eint Ebd : Finset E3 → Set E3} {h : E3 → E3}
     {XK : Geometry.SimplicialComplex ℝ E3}
@@ -143,7 +143,7 @@ variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {XK : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {AK : EuclideanSpace ℝ (Fin 3) → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 
-theorem exists_section33Extension (h324 : Moise324)
+theorem exists_section33Extension (h324 : PseudoCellLocalDisk)
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (h2 : IsPolyhedralTubeNeighborhood K h N' Ec Eint Ebd XK)
     (h34 : HasSinglePolygonTraces K h Ec XK.space)

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTSBarrierEvent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
 import DifferentialGeometry.Topology.ThreeManifold.EventData

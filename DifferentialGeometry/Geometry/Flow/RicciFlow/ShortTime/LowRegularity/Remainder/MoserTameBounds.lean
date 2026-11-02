@@ -852,7 +852,7 @@ theorem HasMoserTameBounds.deTurckMetricPrincipalDefectDifference
   set ρA : Equiv.Perm (Fin 4) :=
     traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA with hρA
   set ρAT : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT with hρAT
+    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose with hρAT
   set ATH : ℕ → ℝ :=
     fun n => (∑ i ∈ Finset.range (n + 1), CTj i) * AG n with hATH
   set STH : ℝ := Real.sqrt (CTp 0) * SG with hSTH

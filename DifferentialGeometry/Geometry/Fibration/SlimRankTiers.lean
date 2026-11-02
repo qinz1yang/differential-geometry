@@ -45,7 +45,7 @@ theorem planeAxis_injective : Function.Injective planeAxis := by
 theorem slim_cutoff_and_coord_eq_of_cgpProjMap_eq (i : L.slim.finite_centres.toFinset) {p q : X}
     (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 8 * 10 ^ 5 * Δ)
-    (hpq : cgpProjMap L Z (cgpQ3Tags L Z) q = cgpProjMap L Z (cgpQ3Tags L Z) p) :
+    (hpq : cgpProjMap L Z (cgpSlimProjectionTags L Z) q = cgpProjMap L Z (cgpSlimProjectionTags L Z) p) :
     L.slim.cutoff i.1 q = 1 ∧
       (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q =
         (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p := by
@@ -54,8 +54,8 @@ theorem slim_cutoff_and_coord_eq_of_cgpProjMap_eq (i : L.slim.finite_centres.toF
     rw [slimFamily_cutoff_eq L hi]
     exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp hη
   have hblk : cgpGlobalMap L Z q (.inr (.inl i)) = cgpGlobalMap L Z p (.inr (.inl i)) := by
-    have h1 := cgpProjMap_apply_of_mem L Z (slim_mem_cgpQ3Tags L Z i) q
-    have h2 := cgpProjMap_apply_of_mem L Z (slim_mem_cgpQ3Tags L Z i) p
+    have h1 := cgpProjMap_apply_of_mem L Z (slim_marker_mem_cgpSlimProjectionTags L Z i) q
+    have h2 := cgpProjMap_apply_of_mem L Z (slim_marker_mem_cgpSlimProjectionTags L Z i) p
     rw [hpq] at h1
     exact h1.symm.trans h2
   have hmark := blockMap_marker_one (R := cgpRadius L Z) (ζ := cgpCutoff L Z)
@@ -65,7 +65,7 @@ theorem slim_cutoff_and_coord_eq_of_cgpProjMap_eq (i : L.slim.finite_centres.toF
 
 theorem coordinate_coverage (hΔ : 0 ≤ Δ) (i : L.slim.finite_centres.toFinset) {u : ℝ}
     (hu : |u| ≤ 8 * 10 ^ 5 * Δ) :
-    ∃ q ∈ fc27SlimSet L 8, q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
+    ∃ q ∈ slimCloudSet L 8, q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
       (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q = u ∧
       L.slim.cutoff i.1 q = 1 := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
@@ -83,7 +83,7 @@ theorem slim_marker_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toF
     (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
       7 * (10 ^ 5 * Δ))
     {R : ℝ} (hR0 : 0 ≤ R) (hR : R < 1 / 100)
-    (hpq : dist (cgpProjMap L Z (cgpQ3Tags L Z) q) (cgpProjMap L Z (cgpQ3Tags L Z) p) ≤
+    (hpq : dist (cgpProjMap L Z (cgpSlimProjectionTags L Z) q) (cgpProjMap L Z (cgpSlimProjectionTags L Z) p) ≤
       R * ρ i.1) :
     q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧ L.slim.cutoff i.1 q = 1 ∧
       |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q -
@@ -99,7 +99,7 @@ theorem slim_marker_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toF
   have he'0 : 0 < e' := by rw [he'def]; linarith
   have he'R : R < e' := by rw [he'def]; linarith
   have he'1 : e' < 1 / 100 := by rw [he'def]; linarith
-  have hblk := dist_block_le_projMap L Z (slim_mem_cgpQ3Tags L Z i) q p
+  have hblk := dist_block_le_projMap L Z (slim_marker_mem_cgpSlimProjectionTags L Z i) q p
   have hblk' : dist (WithLp.toLp 2 ((ρ i.1 * L.slim.cutoff i.1 q) •
       planeAxis ((L.slim.centre i.1 hi).coord q), ρ i.1 * L.slim.cutoff i.1 q))
       (WithLp.toLp 2 ((ρ i.1 * 1) • planeAxis ((L.slim.centre i.1 hi).coord p), ρ i.1 * 1)) <

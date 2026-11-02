@@ -150,9 +150,9 @@ theorem augIntProj_stageProj_boundaryOriginalMap (Φ : BoundaryInteriorSlots S)
     S.boundaryOriginalMap_interior_projection, S.interiorMapW_val]
 
 theorem stageProj_boundaryOriginalMap_inr (Φ : BoundaryInteriorSlots S) (st : Fin 3)
-    (p : W.Carrier) (i : Fin S.packet.cusp.count) :
+    (p : W.Carrier) (i : Fin S.boundaryCollar.cusp.count) :
     Φ.stageProj st (S.boundaryOriginalMap p) (Sum.inr i) =
-      planeBlockEmbed (S.packet.toBoundaryCollar.block i p) := by
+      planeBlockEmbed (S.boundaryCollar.toBoundaryCollar.block i p) := by
   rw [BoundaryInteriorSlots.stageProj_inr]
   rfl
 
@@ -182,22 +182,22 @@ theorem rho_ratio_of_dist_lt (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
 theorem block_eq_boundaryBlock_of_mem (hsep : S.SeparatedCollarZero) (hΛ : 0 ≤ Λ)
     (hΔ : 1 ≤ Δ) (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hreq : β 1 ^ 3 * (1000000 * Δ) < 1) {st : Fin 3} {a q : W.pieceInterior ⊤}
-    {i : Fin S.packet.cusp.count} (hi : i ∈ S.boundaryList st a)
+    {i : Fin S.boundaryCollar.cusp.count} (hi : i ∈ S.boundaryList st a)
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q a < boundaryStageDomain Δ st * S.rho a) :
-    S.packet.toBoundaryCollar.block i q.val =
-      boundaryBlock (S.packet.toBoundaryCollar.height i q.val) := by
+    S.boundaryCollar.toBoundaryCollar.block i q.val =
+      boundaryBlock (S.boundaryCollar.toBoundaryCollar.height i q.val) := by
   obtain ⟨q', -, hqx, hq2, hq98⟩ :=
     ((S.boundaryList_facts hsep hΛ hΔ hβ1 hΛΔ hreq st a).2 i hi).2 q hq
-  have hmem : q.val ∈ (S.packet.toBoundaryCollar.cusp.collar i).toFun ''
+  have hmem : q.val ∈ (S.boundaryCollar.toBoundaryCollar.cusp.collar i).toFun ''
       {q : CuspHalfSpace | 2 < q.2.val 0 ∧ q.2.val 0 < 98} := ⟨q', ⟨hq2, hq98⟩, hqx⟩
   exact indicator_of_mem hmem _
 
 theorem block_eq_zero_of_notMem {st : Fin 3} {a q : W.pieceInterior ⊤}
-    {i : Fin S.packet.cusp.count} (hi : i ∉ S.boundaryList st a)
+    {i : Fin S.boundaryCollar.cusp.count} (hi : i ∉ S.boundaryList st a)
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q a < boundaryStageDomain Δ st * S.rho a) :
-    S.packet.toBoundaryCollar.block i q.val = 0 :=
+    S.boundaryCollar.toBoundaryCollar.block i q.val = 0 :=
   image_eq_zero_of_notMem_tsupport (S.notMem_tsupport_block_of_notMem hi hq)
 
 end BoundarySupply
@@ -212,7 +212,7 @@ theorem cloud_local (Φ : BoundaryInteriorSlots S) (st : Fin 3) {E : Type}
     (core : W.pieceInterior ⊤ → Prop) (Pca : BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] E)
     (hOWN : ∀ y, core y →
       Pca ((S.rho a)⁻¹ • blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) = eta y)
-    {C ρc r Γ : ℝ} (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    {C ρc r Γ : ℝ} (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hLOC : ∀ y ∈ Φ.stageCloudEnlarged st, ‖augIntProjCLM (y - x)‖ ≤ ρc →
       ∃ q : W.pieceInterior ⊤, core q ∧
         (letI := inducedMetricSpace S.completion.metric; dist q a < C * S.rho a) ∧
@@ -244,7 +244,7 @@ theorem cloudy_at_point (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
     (hsep : S.SeparatedCollarZero) (hθ : 0 ≤ θ) (Φ : BoundaryInteriorSlots S)
     (st : Fin 3) {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-    (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ)
+    (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ)
     (hrow : ∀ a i, ‖row a i‖ ≤ 1) (a : W.pieceInterior ⊤) (core : W.pieceInterior ⊤ → Prop)
     (Pca : BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] E)
     (Ψa : E → BlockSpace (fun _ : S.IntTag => ℝ²)) {Cj eg' Γ sg : ℝ} (hCj : 0 < Cj)
@@ -257,9 +257,9 @@ theorem cloudy_at_point (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
     (hBAv : ∀ i ∈ S.boundaryList st a,
       letI := inducedMetricSpace S.completion.metric
       ∀ y : W.pieceInterior ⊤, dist y a < boundaryStageDomain Δ st * S.rho a →
-        |(S.packet.height i y - S.packet.height i a) / S.rho a -
+        |(S.boundaryCollar.height i y - S.boundaryCollar.height i a) / S.rho a -
           row a i (eta a y - eta a a)| < θ)
-    (x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hxT : x ∈ Φ.stageCloudEnlarged st) (z : E)
     (hz : Pca (augIntProjCLM ((S.rho a)⁻¹ • x)) = z) (selx : W.pieceInterior ⊤)
     (hsel : letI := inducedMetricSpace S.completion.metric;
@@ -278,19 +278,19 @@ theorem cloudy_at_point (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 250)
     (hsgC : sg < Γ ^ 3 / (125 * (Cj + 2 * bmConst))) (heg' : 0 ≤ eg')
     (heΓ : eg' + 2 * (bmConst * θ) < Γ * sg / 100)
-    (Kp : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
+    (Kp : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)))
     (hK : Kp = LinearMap.range (fderiv ℝ (augmentedModel Ψa (S.boundaryList st a)
-      (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a))) z :
-        E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) :
+      (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a))) z :
+        E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) :
     hausdorffEDist (Φ.stageCloudEnlarged st ∩ ball x (sg * S.rho selx / Γ))
       ((AffineSubspace.mk' x Kp :
-          Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) ∩
+          Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) ∩
         ball x (sg * S.rho selx / Γ)) ≤ ENNReal.ofReal (Γ * (sg * S.rho selx)) := by
   have hρa := S.rho_pos a
   have hρs := S.rho_pos selx
   have hP1 := one_le_bmConst
   have hfacts := S.boundaryList_facts hsep hΛ hΔ1 hβ1 hΛΔ hreq st a
-  have hC := (stageDomain_BIF_bounds hΔ1 st).2
+  have hC := (boundaryStageDomain_bounds hΔ1 st).2
   have hrat := S.rho_ratio_of_dist_lt hΛ hΔ1 hΛΔ hC hsel
   have hrlo : 3 * sg / 4 ≤ sg * S.rho selx / S.rho a := by
     rw [le_div_iff₀ hρa]
@@ -313,12 +313,12 @@ theorem cloudy_at_point (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
     (fun q : W.pieceInterior ⊤ => Φ.stageProj st (S.boundaryOriginalMap q.val)) (eta a)
     {q : W.pieceInterior ⊤ | core q ∧
       (letI := inducedMetricSpace S.completion.metric; dist q a < boundaryStageDomain Δ st * S.rho a)}
-    Ψa _ hfacts.1 (fun i => S.packet.height i a) hρa (fun ⟨i, hi⟩ => (hfacts.2 i hi).1) (row a)
+    Ψa _ hfacts.1 (fun i => S.boundaryCollar.height i a) hρa (fun ⟨i, hi⟩ => (hfacts.2 i hi).1) (row a)
     (eta a a) (fun i _ => hrow a i) Pca hPc hgraph _ hxT hΓ hΓ1 hsg
     (by linarith only [hsgΓ, hΓ]) hCj hsgC' heg' hθ
     heΓ hrlo hrhi (fun u _ => hΨa.contDiffAt) (fun u _ => ?_)
     (cloud_local Φ st (eta a) a core Pca hOWN x hLOC hrloc) (fun q hq i hi => ?_)
-    (fun q hq => ?_) (fun i q => S.packet.toBoundaryCollar.height i q.val)
+    (fun q hq => ?_) (fun i q => S.boundaryCollar.toBoundaryCollar.height i q.val)
     (fun q hq i hi => ?_) (fun q hq i hi => hBAv i hi q hq.2) (fun u hu => ?_)
   · rw [← norm_iteratedFDeriv_fderiv, norm_iteratedFDeriv_one]
     exact hΨa2 u
@@ -340,7 +340,7 @@ section Cloud
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots S) (st : Fin 3) {E : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-  (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ)
+  (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ)
   (Ψ : W.pieceInterior ⊤ → E → BlockSpace (fun _ : S.IntTag => ℝ²))
   (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
     BlockSpace (fun _ : S.IntTag => ℝ²))
@@ -353,14 +353,14 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
      dist (pre x) (ref x) < boundaryStageDomain Δ st * S.rho (ref x)))
 
 theorem portTable_plane_eq_model
-    {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st) :
+    {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ Φ.stageCloud st) :
     (portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x =
       LinearMap.range (fderiv ℝ (augmentedModel (Kint (ref ⟨x, hx⟩) ∘ Ψ (ref ⟨x, hx⟩))
         (S.boundaryList st (ref ⟨x, hx⟩))
-        (bmBlocks (fun i => S.packet.height i (ref ⟨x, hx⟩)) (S.rho (ref ⟨x, hx⟩))
+        (bmBlocks (fun i => S.boundaryCollar.height i (ref ⟨x, hx⟩)) (S.rho (ref ⟨x, hx⟩))
           (row (ref ⟨x, hx⟩)) (eta (ref ⟨x, hx⟩) (ref ⟨x, hx⟩))))
         (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) :
-          E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) := by
+          E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) := by
   rw [portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
   simp only [portModel]
   rw [augmentedPrune_comp_model]
@@ -403,15 +403,15 @@ theorem portTable_cloudy (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
     (hBAv : ∀ a ∈ S.stageCentres st, ∀ i ∈ S.boundaryList st a,
       letI := inducedMetricSpace S.completion.metric
       ∀ y : W.pieceInterior ⊤, dist y a < boundaryStageDomain Δ st * S.rho a →
-        |(S.packet.height i y - S.packet.height i a) / S.rho a -
+        |(S.boundaryCollar.height i y - S.boundaryCollar.height i a) / S.rho a -
           row a i (eta a y - eta a a)| < θ) :
-    ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+    ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
       (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
       ∀ x ∈ Φ.stageCloud st,
         hausdorffEDist (Φ.stageCloudEnlarged st ∩ ball x (sg * S.rho (sel x) / Γ))
           ((AffineSubspace.mk' x
               ((portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x) :
-              Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) ∩
+              Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) ∩
             ball x (sg * S.rho (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * S.rho (sel x))) := by
   intro sel hsel x hx
   have ha := href ⟨x, hx⟩

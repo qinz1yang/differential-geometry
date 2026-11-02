@@ -21,7 +21,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-theorem ObservedHistory.hUVCF_of_selection_Cg_guarded {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem ObservedHistory.terminal_slab_canonical_control_of_selection_guarded {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -416,7 +416,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded {eps C1' C2' : ℝ} {Ctime
         hτv' hτ1') τ le_rfl hτv hτ1 hτ2 z ⟨hz, hg⟩
   · intro x hx v' hv' hBv' hRx hg
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
-    exact (K n).deriv_of_hgood_final_P6SD (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
+    exact (K n).abs_deriv_within_scalar_le_of_good_terminal_slab (hfin n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
       (R n) (L n) (hgood n) v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hg hv'.2.le hv'.1) hRx.le
   · intro i first hf z hz Btr v' hv' hBv' hg hRx
@@ -433,7 +433,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded {eps C1' C2' : ℝ} {Ctime
       exact (K n).toHistory.activeStage_mono (show aSeed n ≤ vI from ha)
     have h2' : i.castSucc ≤ (K n).toHistory.activeStage (Tn n) :=
       (Fin.castSucc_lt_last i).le.trans h2
-    exact (K n).toHistory.deriv_of_hgood_slab_Cg_P6SD (haT n) (hsT n) (has n) (seedTrace n)
+    exact (K n).toHistory.scalar_deriv_le_of_good_slab (haT n) (hsT n) (has n) (seedTrace n)
       (y n) (R n) (L n) (hgood n) i v' hv'.1 hv'.2 ha (hv'v.le.trans hvσ) hLτ h1' h2' _
       (hst' i first hf z hz Btr v' hv' hBv' hg hRx h1' h2') hRx.le
 
@@ -655,7 +655,7 @@ theorem ObservedHistory.hbcadC_of_guarded
     (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
     hroom hdistσ hκR rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hT₀ hrX hsmall hclock
     aP haP hpin hRa T₀X hT₀X hOldX hdfin
-  have hUVCF := Topology.ObservedHistory.hUVCF_of_selection_Cg_guarded (Ctime' := Ctime') (Cg := Cg) hC2
+  have hUVCF := Topology.ObservedHistory.terminal_slab_canonical_control_of_selection_guarded (Ctime' := Ctime') (Cg := Cg) hC2
     hfin hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF
     hstaySlCF hCg hRn1 hrX hsmall hclock aP haP hpin hRa
   exact Topology.ObservedHistory.scalar_comparison_at_distance_last_slab hεle hκ hphi hCg hfin hG

@@ -17,8 +17,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {q : M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {q : M}
 
 theorem canonical_neck_radius_le_of_mem_domain (W : SpatialCanonicalWitness g eps C1 C2 q)
     {z : M} (hz : z ∈ W.domain.carrier) (hRz : 0 < metricScalarAt g z) :
@@ -135,8 +135,8 @@ theorem exists_ball_volume_deficit_of_metricDistance
 theorem exists_ball_volume_deficit (eps C1 C2 : ℝ) (heps : eps ≤ 1 / 100) :
     ∃ A_can η_can : ℝ, 0 < A_can ∧ 0 < η_can ∧ η_can < 1 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {g : SmoothRiemannianMetric I3 M} {q : M}
+        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {g : SmoothRiemannianMetric ThreeSpaceModel M} {q : M}
         (W : SpatialCanonicalWitness g eps C1 C2 q),
         W.capTubeHasNeckChart eps →
         (∃ y ∈ connectedComponent q, ¬ SectionalBoundedBelowAt g y 0) →

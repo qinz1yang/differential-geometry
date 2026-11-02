@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceRemoval
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimEndCoordOCLConsumer
+import DifferentialGeometry.Geometry.Collapse.SlimEndCircleFibre
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesHoriz
 
 set_option autoImplicit false
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedChainEZRowsSource
+namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
@@ -27,27 +27,27 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 section At
 
-variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
   (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
   (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
 
 theorem circle_fibre_E_eq (zero : ZeroDomainExit S)
-    (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
+    (Rw : CutRows (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
     (x y : Rw.circle.domain) (hxy : Rw.circle.proj y = Rw.circle.proj x) :
     S.chain.toChain.E (M.ψ.symm x) = S.chain.toChain.E (M.ψ.symm y) := by
   have hπ0 := gafStageQ_zero_starProjection
-    S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets
+    S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas
   have hxp : (x : W.Carrier) ∈ (S.closedStagesAt B hT hεr A zero).A.circle.parent :=
     (S.closedStagesAt B hT hεr A zero).A.circle.restrictParent_le _ x.2
   have hyp : (y : W.Carrier) ∈ (S.closedStagesAt B hT hεr A zero).A.circle.parent :=
     (S.closedStagesAt B hT hεr A zero).A.circle.restrictParent_le _ y.2
   have hqx := (S.closedStagesAt B hT hεr A zero).circle_ident.proj_eq ⟨x, hxp⟩
   have hqy := (S.closedStagesAt B hT hεr A zero).circle_ident.proj_eq ⟨y, hyp⟩
-  have hq : S.chain.toGaf02ChainE.cutQ 0 (M.ψ.symm y) =
-      S.chain.toGaf02ChainE.cutQ 0 (M.ψ.symm x) :=
+  have hq : S.chain.toStageChainWithPlanes.cutQ 0 (M.ψ.symm y) =
+      S.chain.toStageChainWithPlanes.cutQ 0 (M.ψ.symm x) :=
     hqy.symm.trans ((congrArg (fun v : (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen =>
       (S.closedStagesAt B hT hεr A zero).ιcircle v.1) hxy).trans hqx)
   have h : (gafStageQ S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
@@ -61,6 +61,6 @@ theorem circle_fibre_E_eq (zero : ZeroDomainExit S)
 
 end At
 
-end ClosedChainEZRowsSource
+end ClosedChainOrientedRowsSource
 
 end DifferentialGeometry.Geometry.Collapse

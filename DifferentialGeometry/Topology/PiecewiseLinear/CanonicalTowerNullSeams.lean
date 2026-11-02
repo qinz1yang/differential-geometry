@@ -54,7 +54,7 @@ theorem exists_initialSurface_orientable_nullTraceCount_eq_zero
         initialSurface S'' T'' P')
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h u})
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h v}))
-    (h303 : Moise303) (i : ℤ) :
+    (h303 : SeparationPreservingAnnularSplit) (i : ℤ) :
     ∃ (M : Set E3) (Q : Geometry.SimplicialComplex ℝ E3) (hQfin : Q.faces.Finite),
       letI := hQfin.to_subtype
       IsCombinatorialManifoldWithBoundary 2 Q ∧ IsOrientable 2 Q ∧
@@ -206,7 +206,7 @@ theorem exists_initialSurface_nullTraceCount_eq_zero (ht : IsTube K N C D Dbd h 
         initialSurface S'' T'' P')
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h u})
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h v}))
-    (h303 : Moise303) (i : ℤ) :
+    (h303 : SeparationPreservingAnnularSplit) (i : ℤ) :
     ∃ M L' : Set E3, HasFiniteCollaredTrace L' (T'' (2 * i)) ∧
       nullTraceCount L' (T'' (2 * i)) = 0 ∧
       IsSeparatorIn (interior (h '' C u ∪ h '' C v)) M {h u} {h v} ∧

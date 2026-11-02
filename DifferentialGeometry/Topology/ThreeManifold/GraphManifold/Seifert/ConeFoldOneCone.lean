@@ -274,7 +274,7 @@ theorem foldE_local_cone {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.trian
         (σ.wallTwo_nonneg_of_mem_triangle hz))
 
 include hθ h₁ in
-theorem foldE_local_J1_lens {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
+theorem foldE_local_of_cuspZeroHeight_eq_foldH_and_sinhN_lt_one_tenth {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
     (he : cuspZeroHeight z = σ.foldH) (hs : σ.sinhN z < 1 / 10) :
     ∃ g : ℂ → ℂ, ∃ D : Set ℂ, IsOpen D ∧ z ∈ D ∧ ContDiffOn ℝ ∞ g D ∧
       σ.foldE p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
@@ -307,7 +307,7 @@ theorem foldE_local_J1_lens {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
         (σ.wallTwo_nonneg_of_mem_triangle hz))
 
 include hθ h₁ in
-theorem foldE_local_J1_wall {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
+theorem foldE_local_of_cuspZeroHeight_eq_foldH_and_seven_fiftieths_lt_sinhN {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
     (he : cuspZeroHeight z = σ.foldH) (hs : 7 / 50 < σ.sinhN z) :
     ∃ g : ℂ → ℂ, ∃ D : Set ℂ, IsOpen D ∧ z ∈ D ∧ ContDiffOn ℝ ∞ g D ∧
       σ.foldE p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
@@ -352,7 +352,7 @@ theorem foldE_local_J1_wall {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
         (σ.wallTwo_nonneg_of_mem_triangle hz))
 
 include hθ h₁ in
-theorem foldE_local_J2_lens {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
+theorem foldE_local_of_etaOne_eq_foldH_and_sinhN_lt_one_tenth {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
     (he : σ.etaOne z = σ.foldH) (hs : σ.sinhN z < 1 / 10) :
     ∃ g : ℂ → ℂ, ∃ D : Set ℂ, IsOpen D ∧ z ∈ D ∧ ContDiffOn ℝ ∞ g D ∧
       σ.foldE p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
@@ -390,7 +390,7 @@ theorem foldE_local_J2_lens {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tr
         (σ.wallTwo_nonneg_of_mem_triangle hz))
 
 include hθ h₁ in
-theorem foldE_local_J2_wall {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
+theorem foldE_local_of_etaOne_eq_foldH_and_seven_fiftieths_lt_sinhN {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
     (he : σ.etaOne z = σ.foldH) (hs : 7 / 50 < σ.sinhN z) :
     ∃ g : ℂ → ℂ, ∃ D : Set ℂ, IsOpen D ∧ z ∈ D ∧ ContDiffOn ℝ ∞ g D ∧
       σ.foldE p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
@@ -508,18 +508,18 @@ theorem foldE_local {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
   rcases lt_trichotomy (cuspZeroHeight z) σ.foldH with h0 | h0 | h0
   · exact σ.foldE_local_zero hθ h₁ hz h0
   · rcases lt_or_ge (σ.sinhN z) (1 / 10) with hs | hs
-    · exact σ.foldE_local_J1_lens hθ h₁ hz h0 hs
+    · exact σ.foldE_local_of_cuspZeroHeight_eq_foldH_and_sinhN_lt_one_tenth hθ h₁ hz h0 hs
     rcases lt_or_ge (7 / 50) (σ.sinhN z) with hs' | hs'
-    · exact σ.foldE_local_J1_wall hθ h₁ hz h0 hs'
+    · exact σ.foldE_local_of_cuspZeroHeight_eq_foldH_and_seven_fiftieths_lt_sinhN hθ h₁ hz h0 hs'
     · exact absurd (σ.inner_core_of_windowTwo hθ hz h0 hs hs') hc
   · rcases lt_or_ge (σ.etaOne z) σ.foldA₁ with ha | ha
     · exact σ.foldE_local_apex hθ h₁ (by omega) hz.1 ha
     rcases lt_trichotomy (σ.etaOne z) σ.foldH with h1 | h1 | h1
     · exact σ.foldE_local_cone hθ h₁ hp hz ha h1
     · rcases lt_or_ge (σ.sinhN z) (1 / 10) with hs | hs
-      · exact σ.foldE_local_J2_lens hθ h₁ hp hz h1 hs
+      · exact σ.foldE_local_of_etaOne_eq_foldH_and_sinhN_lt_one_tenth hθ h₁ hp hz h1 hs
       rcases lt_or_ge (7 / 50) (σ.sinhN z) with hs' | hs'
-      · exact σ.foldE_local_J2_wall hθ h₁ hp hz h1 hs'
+      · exact σ.foldE_local_of_etaOne_eq_foldH_and_seven_fiftieths_lt_sinhN hθ h₁ hp hz h1 hs'
       · exact absurd (σ.inner_core_of_windowOne h₁ h₂ hz h1 hs hs') hc
     · rcases lt_trichotomy |σ.sinhN z| (1 / 10) with hL | hL | hL
       · exact σ.foldE_local_lens hθ h₁ hz h0 h1 hL

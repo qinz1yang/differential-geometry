@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCoverFixedDerivativeBounds
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReorderedApplications
 
 set_option autoImplicit false
@@ -86,7 +86,7 @@ theorem eventually_slim_zero_fibres_sphere_or_torus_reordered
             Nonempty ({x // (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ ∧ η x = 0} ≃ₜ
               (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) := by
   obtain ⟨a₂, ha₂, h⟩ :=
-    eventually_simultaneous_slim_packets_with_models_reordered.{u} hσs hσs1 K hK A hA
+    eventually_simultaneous_slim_cover_with_product_models.{u} hσs hσs1 K hK A hA
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩

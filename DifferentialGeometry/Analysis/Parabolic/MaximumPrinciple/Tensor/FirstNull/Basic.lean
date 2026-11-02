@@ -106,11 +106,11 @@ theorem firstNullKernel_left
       (hsym d.t1 ht1_slab d.x1)
   have hAsym :
       ∀ u w : TangentSpace I d.x1,
-        eval02 (I := I) (M := M) A u w =
-          eval02 (I := I) (M := M) A w u := by
+        tensorBilinearEval (I := I) (M := M) A u w =
+          tensorBilinearEval (I := I) (M := M) A w u := by
     intro u w
     calc
-      eval02 (I := I) (M := M) A u w =
+      tensorBilinearEval (I := I) (M := M) A u w =
           twoTensorSecToFamily (I := I) (M := M) Bsec d.t1 d.x1 u w := by
             exact sec_eq (I := I) (M := M) Bsec d.t1 d.x1 u w
       _ =
@@ -127,10 +127,10 @@ theorem firstNullKernel_left
           twoTensorSecToFamily (I := I) (M := M) Bsec d.t1 d.x1 w u := by
             exact (tensorBarrierSec_apply (I := I) (M := M) G S epsilon delta t0
               d.t1 d.x1 w u).symm
-      _ = eval02 (I := I) (M := M) A w u := by
+      _ = tensorBilinearEval (I := I) (M := M) A w u := by
             exact (sec_eq (I := I) (M := M) Bsec d.t1 d.x1 w u).symm
   have hApsd : ∀ u : TangentSpace I d.x1,
-      0 ≤ quad02 (I := I) (M := M) A u := by
+      0 ≤ tensorQuadraticForm (I := I) (M := M) A u := by
     intro u
     have hraw := d.nonnegative_until d.t1
       ⟨le_of_lt d.t1_mem.1, le_rfl⟩ d.x1 u
@@ -139,13 +139,13 @@ theorem firstNullKernel_left
           tensorBarrierFamily (I := I) (M := M) G
             (twoTensorSecToFamily (I := I) (M := M) S)
             epsilon delta t0 d.t1 d.x1 u u := hraw
-      _ = quad02 (I := I) (M := M) A u := by
+      _ = tensorQuadraticForm (I := I) (M := M) A u := by
           rw [← tensorBarrierSec_apply (I := I) (M := M) G S epsilon delta t0
             d.t1 d.x1 u u]
           exact (quadraticForm_eq_twoTensorSecToFamily (I := I) (M := M) Bsec d.t1 d.x1 u).symm
-  have hAnull : quad02 (I := I) (M := M) A d.v = 0 := by
+  have hAnull : tensorQuadraticForm (I := I) (M := M) A d.v = 0 := by
     calc
-      quad02 (I := I) (M := M) A d.v =
+      tensorQuadraticForm (I := I) (M := M) A d.v =
           twoTensorSecToFamily (I := I) (M := M) Bsec d.t1 d.x1 d.v d.v :=
             quadraticForm_eq_twoTensorSecToFamily (I := I) (M := M) Bsec d.t1 d.x1 d.v
       _ =
@@ -159,10 +159,10 @@ theorem firstNullKernel_left
   have hsymB : B.IsSymm := ⟨fun u w => hAsym u w⟩
   have hpsdB : ∀ u, 0 ≤ B u u := by
     intro u
-    simpa [B, tensor02BilinForm, vec2_self_eq_const, quad02] using hApsd u
+    simpa [B, tensor02BilinForm, vec2_self_eq_const, tensorQuadraticForm] using hApsd u
   have hkernel :=
     LinearMap.BilinForm.apply_eq_zero_of_nonneg_of_self_eq_zero
-      hsymB hpsdB (by simpa [B, tensor02BilinForm, vec2_self_eq_const, quad02] using hAnull)
+      hsymB hpsdB (by simpa [B, tensor02BilinForm, vec2_self_eq_const, tensorQuadraticForm] using hAnull)
   intro w
   calc
     tensorBarrierFamily (I := I) (M := M) G
@@ -171,7 +171,7 @@ theorem firstNullKernel_left
         twoTensorSecToFamily (I := I) (M := M) Bsec d.t1 d.x1 d.v w := by
           exact (tensorBarrierSec_apply (I := I) (M := M) G S epsilon delta t0
             d.t1 d.x1 d.v w).symm
-    _ = eval02 (I := I) (M := M) A d.v w := by
+    _ = tensorBilinearEval (I := I) (M := M) A d.v w := by
           exact (sec_eq (I := I) (M := M) Bsec d.t1 d.x1 d.v w).symm
     _ = 0 := by
           change A (vec2 (I := I) d.v w) = 0

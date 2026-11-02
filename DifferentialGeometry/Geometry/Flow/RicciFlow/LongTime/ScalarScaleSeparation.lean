@@ -64,7 +64,7 @@ theorem div_eq_origScalar (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
   rw [hR, K.scalar_uncastRescale hc σ y, mul_div_cancel_left₀ _ hc.ne']
   rfl
 
-theorem hJ10_iff_origSep (Ho : ℕ → RetainedCoreHistory.{u}) {c : ℕ → ℝ}
+theorem rescaled_scalar_lt_iff_original_scalar_lt (Ho : ℕ → RetainedCoreHistory.{u}) {c : ℕ → ℝ}
     (hc : ∀ n, 0 < c n) {Θ : ℕ → ℝ}
     (σ : ∀ n, Icc (0 : ℝ) ((Ho n).rescale (c n) (hc n)).toHistory.horizon)
     (y : ∀ n, (((Ho n).rescale (c n) (hc n)).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ)
@@ -74,7 +74,7 @@ theorem hJ10_iff_origSep (Ho : ℕ → RetainedCoreHistory.{u}) {c : ℕ → ℝ
   refine forall_congr' fun n => ?_
   rw [mul_lt_iff_lt_div (hc n), div_eq_origScalar (Ho n) (hc n) (σ n) (y n) (hRdef n)]
 
-theorem hJ10_of_scaleSeparation {pBase : CutoffParameters}
+theorem rescaled_qcanSup_lt_scalar_of_qcanSup_lt_original_scalar {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
     (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
@@ -85,14 +85,14 @@ theorem hJ10_of_scaleSeparation {pBase : CutoffParameters}
     (hsep : ∀ n, DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon <
       origScalar (Ho n) (hc n) (σ n) (y n)) :
     ∀ n, c n * DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon < R n :=
-  (hJ10_iff_origSep Ho hc σ y R hRdef).2 hsep
+  (rescaled_scalar_lt_iff_original_scalar_lt Ho hc σ y R hRdef).2 hsep
 
-theorem hJ10_of_envelope {c Θ R Qt : ℕ → ℝ} (hQt : ∀ n, Qt n < R n)
+theorem mul_lt_of_le_max {c Θ R Qt : ℕ → ℝ} (hQt : ∀ n, Qt n < R n)
     (hR1 : ∀ n : ℕ, (n : ℝ) + 1 < R n) (henv : ∀ n, c n * Θ n ≤ max (Qt n) ((n : ℝ) + 1)) :
     ∀ n, c n * Θ n < R n :=
   fun n => (henv n).trans_lt (max_lt (hQt n) (hR1 n))
 
-theorem eventually_hJ10_of_bounded {c Θ R : ℕ → ℝ} (hR : Tendsto R atTop atTop) {B : ℝ}
+theorem eventually_mul_lt_of_tendsto_atTop_of_bounded {c Θ R : ℕ → ℝ} (hR : Tendsto R atTop atTop) {B : ℝ}
     (hB : ∀ᶠ n in atTop, c n * Θ n ≤ B) : ∀ᶠ n in atTop, c n * Θ n < R n :=
   (hB.and (hR.eventually_gt_atTop B)).mono fun _ h => h.1.trans_lt h.2
 

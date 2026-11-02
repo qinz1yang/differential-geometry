@@ -67,7 +67,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
 def tcpListedPred (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
-    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : CGPTag L Z → Prop
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : GlobalBlockIndex L Z → Prop
   | .inl j => j.1 = i ∨ (tsupport (L.circle.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
   | .inr (.inl j) => (tsupport (L.slim.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
   | .inr (.inr (.inl _)) => False
@@ -77,7 +77,7 @@ def tcpListedPred (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
 
 open Classical in
 def tcpListedTags (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
-    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : Finset (CGPTag L Z) :=
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X) : Finset (GlobalBlockIndex L Z) :=
   Finset.univ.filter (tcpListedPred L Z i)
 
 open Classical in
@@ -87,7 +87,7 @@ def tcpListedEdges (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
 
 theorem mem_tcpListedTags
     {L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc}
-    {Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V} {i : X} {t : CGPTag L Z} :
+    {Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V} {i : X} {t : GlobalBlockIndex L Z} :
     t ∈ tcpListedTags L Z i ↔ tcpListedPred L Z i t := by
   classical
   simp [tcpListedTags]
@@ -109,9 +109,9 @@ theorem tcpListed_card
           (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         {j | j ∈ L.edge.centres ∧
           (tsupport (L.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
-        (zeroMeetingList Z i 10).ncard ≤ fc07ActiveBound) :
-    ((tcpListedTags L Z i).card : ℝ) + (tcpListedEdges L i).card ≤ fc07ActiveBound + 1 ∧
-      ((tcpListedEdges L i).card : ℝ) ≤ fc07ActiveBound := by
+        (zeroMeetingList Z i 10).ncard ≤ activeSupportBound) :
+    ((tcpListedTags L Z i).card : ℝ) + (tcpListedEdges L i).card ≤ activeSupportBound + 1 ∧
+      ((tcpListedEdges L i).card : ℝ) ≤ activeSupportBound := by
   set Sown : Finset L.circle.finite_centres.toFinset := Finset.univ.filter (fun j => j.1 = i)
     with hSown
   set Sc : Finset L.circle.finite_centres.toFinset := Finset.univ.filter
@@ -142,9 +142,9 @@ theorem tcpListed_card
         ((Z.zero k hk).radial y)) ∩ ball i (10 * ρ i)).Nonempty)]
     rfl
   have hsub : tcpListedTags L Z i ⊆
-      ((Sown.image (fun j => (.inl j : CGPTag L Z)) ∪ Sc.image (fun j => (.inl j : CGPTag L Z))) ∪
-        Ss.image (fun j => (.inr (.inl j) : CGPTag L Z))) ∪
-        Sz.image (fun k => (.inr (.inr (.inr (.inl k))) : CGPTag L Z)) := by
+      ((Sown.image (fun j => (.inl j : GlobalBlockIndex L Z)) ∪ Sc.image (fun j => (.inl j : GlobalBlockIndex L Z))) ∪
+        Ss.image (fun j => (.inr (.inl j) : GlobalBlockIndex L Z))) ∪
+        Sz.image (fun k => (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex L Z)) := by
     intro t ht
     rw [mem_tcpListedTags] at ht
     simp only [Finset.mem_union, Finset.mem_image]
@@ -158,19 +158,19 @@ theorem tcpListed_card
     · exact ht.elim
   have hcard := Finset.card_le_card hsub
   have h1 := Finset.card_union_le
-    ((Sown.image (fun j => (.inl j : CGPTag L Z)) ∪ Sc.image (fun j => (.inl j : CGPTag L Z))) ∪
-      Ss.image (fun j => (.inr (.inl j) : CGPTag L Z)))
-    (Sz.image (fun k => (.inr (.inr (.inr (.inl k))) : CGPTag L Z)))
+    ((Sown.image (fun j => (.inl j : GlobalBlockIndex L Z)) ∪ Sc.image (fun j => (.inl j : GlobalBlockIndex L Z))) ∪
+      Ss.image (fun j => (.inr (.inl j) : GlobalBlockIndex L Z)))
+    (Sz.image (fun k => (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex L Z)))
   have h2 := Finset.card_union_le
-    (Sown.image (fun j => (.inl j : CGPTag L Z)) ∪ Sc.image (fun j => (.inl j : CGPTag L Z)))
-    (Ss.image (fun j => (.inr (.inl j) : CGPTag L Z)))
-  have h3 := Finset.card_union_le (Sown.image (fun j => (.inl j : CGPTag L Z)))
-    (Sc.image (fun j => (.inl j : CGPTag L Z)))
-  have i1 := Finset.card_image_le (s := Sown) (f := fun j => (.inl j : CGPTag L Z))
-  have i2 := Finset.card_image_le (s := Sc) (f := fun j => (.inl j : CGPTag L Z))
-  have i3 := Finset.card_image_le (s := Ss) (f := fun j => (.inr (.inl j) : CGPTag L Z))
+    (Sown.image (fun j => (.inl j : GlobalBlockIndex L Z)) ∪ Sc.image (fun j => (.inl j : GlobalBlockIndex L Z)))
+    (Ss.image (fun j => (.inr (.inl j) : GlobalBlockIndex L Z)))
+  have h3 := Finset.card_union_le (Sown.image (fun j => (.inl j : GlobalBlockIndex L Z)))
+    (Sc.image (fun j => (.inl j : GlobalBlockIndex L Z)))
+  have i1 := Finset.card_image_le (s := Sown) (f := fun j => (.inl j : GlobalBlockIndex L Z))
+  have i2 := Finset.card_image_le (s := Sc) (f := fun j => (.inl j : GlobalBlockIndex L Z))
+  have i3 := Finset.card_image_le (s := Ss) (f := fun j => (.inr (.inl j) : GlobalBlockIndex L Z))
   have i4 := Finset.card_image_le (s := Sz)
-    (f := fun k => (.inr (.inr (.inr (.inl k))) : CGPTag L Z))
+    (f := fun k => (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex L Z))
   have htot : (tcpListedTags L Z i).card ≤ 1 + Sc.card + Ss.card + Sz.card := by omega
   have htotR : ((tcpListedTags L Z i).card : ℝ) ≤ 1 + Sc.card + Ss.card + Sz.card := by
     exact_mod_cast htot
@@ -197,17 +197,17 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_TCP05D_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP05D_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP05D_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
@@ -215,21 +215,21 @@ def tcpAcOf (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (Acf : X → ℝ² →L[ℝ] ℝ²) : CGPTag L Z → ℝ² →L[ℝ] ℝ²
+    (Acf : X → ℝ² →L[ℝ] ℝ²) : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²
   | .inl j => Acf j.1
   | .inr _ => 0
 
 def tcpCcOf
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (i : X) : CGPTag P.toLocalChartFamily P.zero → ℝ²
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (i : X) : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²
   | .inl j => (ρ j.1 / ρ i) • circleRaw P j.1 i
   | .inr _ => 0
 
-def tcpA1Of (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+def affineBlockRow (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (i : X) (Asf Aef Azf : X → ℝ² →L[ℝ] ℝ¹) : CGPTag L Z → ℝ² →L[ℝ] ℝ
+    (i : X) (Asf Aef Azf : X → ℝ² →L[ℝ] ℝ¹) : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ
   | .inl _ => 0
   | .inr (.inl j) => (EuclideanSpace.proj (0 : Fin 1)).comp (Asf j.1)
   | .inr (.inr (.inl j)) => (ρ j.1 / ρ i)⁻¹ • (EuclideanSpace.proj (0 : Fin 1)).comp (Aef j.1)
@@ -240,7 +240,7 @@ def tcpC1Of (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-    (i : X) : CGPTag L Z → ℝ
+    (i : X) : GlobalBlockIndex L Z → ℝ
   | .inl _ => 0
   | .inr (.inl j) => ρ j.1 / ρ i * slimRawFirstCoord L j.1 i
   | .inr (.inr (.inl j)) => edgeRaw L j.1 i
@@ -287,7 +287,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 theorem height_data
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 ≤ θ)
     (hball : ∀ j ∈ P.edge.centres, (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ball i (10 * ρ i) ⊆ ball j (100 * Δ * ρ j))
@@ -396,7 +396,7 @@ theorem height_data
         unfold cgpEdgeSum
         exact Finset.sum_eq_zero fun j _ => hH.1 hnone j.1 y hy
       rw [cgpEdgeMarker, hsum,
-        cfsRamp_eq_zero (fun t ht => lc87EdgeTransition_eq_zero ht) (by norm_num) (by norm_num),
+        cfsRamp_eq_zero (fun t ht => edgeTransition_eq_zero ht) (by norm_num) (by norm_num),
         mul_zero]
 
 end Height

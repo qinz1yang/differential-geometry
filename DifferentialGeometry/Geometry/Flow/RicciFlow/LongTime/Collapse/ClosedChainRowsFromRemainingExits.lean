@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFdcFacts74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCutOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecomposition
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainTransport74
+import DifferentialGeometry.Geometry.Collapse.ClosedCutTransport
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsAtGoodCut
 
 set_option autoImplicit false
@@ -21,7 +21,7 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem register_yields_closed_rows_atDR_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_closed_rows_and_rimProduct_certificate_of_remainingRowExits (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -29,8 +29,8 @@ theorem register_yields_closed_rows_atDR_of_rows (K : ℕ) (hK : 10 ≤ K) (A : 
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
-          ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            ∃ N : ClosedRowsNumericsAt74 S, ∀ B : ClosedBases74 S,
+          ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
+            ∃ N : ClosedRowsNumerics S, ∀ B : ClosedStageBases S,
               RemainingRowExits S B (S.goodCut B N.strategy_below N.eps_lt) →
                 ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
                   ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧
@@ -48,6 +48,6 @@ theorem register_yields_closed_rows_atDR_of_rows (K : ℕ) (hK : 10 ≤ K) (A : 
   refine (hM.2 x₀).elim fun S hS => ?_
   refine hS.2.1.elim fun N => ?_
   exact ⟨S, hS.1, N, fun B Hrows =>
-    closed_rows_atDR_of_numerics S B N (hS.2.2 B) Hrows⟩
+    exists_rows_link_of_numerics S B N (hS.2.2 B) Hrows⟩
 
 end DifferentialGeometry.Geometry.Collapse

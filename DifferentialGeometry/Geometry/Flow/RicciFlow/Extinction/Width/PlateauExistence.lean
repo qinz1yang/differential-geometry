@@ -50,7 +50,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [FiniteDimensional ℝ E] [boundarylessI : I.Boundaryless] [t2Q : T2Space Q]
   [compactQ : CompactSpace Q]
 
-theorem conformal_disk_producer (g : SmoothRiemannianMetric I Q)
+theorem exists_conformal_harmonic_minimizing_disk_of_isContractibleLoop (g : SmoothRiemannianMetric I Q)
     (hdim : Module.finrank ℝ E = 3) (γ : RegularLoop I Q)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))
     (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → Q))

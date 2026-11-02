@@ -3,7 +3,7 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.Covering.SmoothLift
-import DifferentialGeometry.Topology.Manifold.AddCircle.CircleSimpHGI
+import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 
 noncomputable section
 open Set Filter Topology

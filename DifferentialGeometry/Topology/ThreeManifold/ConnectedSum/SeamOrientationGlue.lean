@@ -244,7 +244,7 @@ theorem contMDiff_gR (hRq : AtlasRight c d aD) : ContMDiff (𝓡 3) (𝓡 3) ∞
 
 section ChainRules
 
-theorem mfderiv_IL_comp_gL (hLq : AtlasLeft c d aD) (x : qL c d aD hLq) :
+theorem mfderiv_interiorLeft_comp_section (hLq : AtlasLeft c d aD) (x : qL c d aD hLq) :
     (mfderiv (𝓡 3) (𝓡 3) (interiorLeft c.toBallChart d.toBallChart aD) (gL c d aD hLq x)).comp
       (mfderiv (𝓡 3) (𝓡 3) (gL c d aD hLq) x) = ContinuousLinearMap.id ℝ csModel := by
   have hdiffIL : MDifferentiableAt (𝓡 3) (𝓡 3) (interiorLeft c.toBallChart d.toBallChart aD)
@@ -263,7 +263,7 @@ theorem mfderiv_IL_comp_gL (hLq : AtlasLeft c d aD) (x : qL c d aD hLq) :
   rw [heq, DifferentialGeometry.mfderiv_subtype_val] at hcomp
   exact hcomp.symm
 
-theorem mfderiv_IR_comp_gR (hRq : AtlasRight c d aD) (x : qR c d aD hRq) :
+theorem mfderiv_interiorRight_comp_section (hRq : AtlasRight c d aD) (x : qR c d aD hRq) :
     (mfderiv (𝓡 3) (𝓡 3) (interiorRight c.toBallChart d.toBallChart aD) (gR c d aD hRq x)).comp
       (mfderiv (𝓡 3) (𝓡 3) (gR c d aD hRq) x) = ContinuousLinearMap.id ℝ csModel := by
   have hdiffIR : MDifferentiableAt (𝓡 3) (𝓡 3) (interiorRight c.toBallChart d.toBallChart aD)
@@ -289,10 +289,10 @@ def leftDifferential (hLq : AtlasLeft c d aD) (x : qL c d aD hLq) :
   invFun := mfderiv (𝓡 3) (𝓡 3) (interiorLeft c.toBallChart d.toBallChart aD) (gL c d aD hLq x)
   left_inv := by
     intro v
-    exact DFunLike.congr_fun (mfderiv_IL_comp_gL c d aD hLq x) v
+    exact DFunLike.congr_fun (mfderiv_interiorLeft_comp_section c d aD hLq x) v
   right_inv := by
     intro w
-    have hAB := mfderiv_IL_comp_gL c d aD hLq x
+    have hAB := mfderiv_interiorLeft_comp_section c d aD hLq x
     have hinj : Function.Injective
         (mfderiv (𝓡 3) (𝓡 3) (interiorLeft c.toBallChart d.toBallChart aD) (gL c d aD hLq x)) := by
       have h := (((interiorLeft_isLocalDiffeomorph c.toBallChart d.toBallChart aD hLq)
@@ -326,10 +326,10 @@ def rightDifferential (hRq : AtlasRight c d aD) (x : qR c d aD hRq) :
   invFun := mfderiv (𝓡 3) (𝓡 3) (interiorRight c.toBallChart d.toBallChart aD) (gR c d aD hRq x)
   left_inv := by
     intro v
-    exact DFunLike.congr_fun (mfderiv_IR_comp_gR c d aD hRq x) v
+    exact DFunLike.congr_fun (mfderiv_interiorRight_comp_section c d aD hRq x) v
   right_inv := by
     intro w
-    have hAB := mfderiv_IR_comp_gR c d aD hRq x
+    have hAB := mfderiv_interiorRight_comp_section c d aD hRq x
     have hinj : Function.Injective
         (mfderiv (𝓡 3) (𝓡 3) (interiorRight c.toBallChart d.toBallChart aD) (gR c d aD hRq x)) := by
       have h := (((interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hRq)

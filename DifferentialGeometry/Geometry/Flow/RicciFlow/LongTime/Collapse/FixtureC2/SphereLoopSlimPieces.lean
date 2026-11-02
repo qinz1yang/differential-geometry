@@ -22,8 +22,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -32,14 +32,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 variable {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem slim_pieces_nonempty
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.slim.centres)
     (h0 : P.zero.centres = ∅) :
     ∃ (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
@@ -66,7 +66,7 @@ theorem slim_pieces_nonempty
   have hpc := C.slim_pieces hεr hK K₃ D₃ hD hKs hKF hDreg hdD
   refine ⟨hpc, ?_⟩
   have hjc : j ∈ P.toLocalChartFamily.slim.centres := hj
-  have hjS : j ∈ zsp04SlimSlabs P.toLocalChartPackets := by
+  have hjS : j ∈ slimSlabCover P.toLocalChartAtlas := by
     refine mem_iUnion.mpr ⟨⟨j, (Set.Finite.mem_toFinset _).mpr hjc⟩, ?_, ?_⟩
     · exact mem_ball_self (by have := hρ j; positivity)
     · rw [_root_.DifferentialGeometry.Geometry.Collapse.SlimCentre.coord_self, abs_zero]
@@ -92,6 +92,6 @@ theorem slim_pieces_nonempty
   · obtain ⟨k, -⟩ := mem_iUnion.mp h
     exact absurd k.2 (by omega)
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse

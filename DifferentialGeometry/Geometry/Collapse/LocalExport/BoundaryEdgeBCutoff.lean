@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
 
 set_option autoImplicit false
 
@@ -37,7 +37,7 @@ def coord (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc
     X → ℝ :=
   if hj : j ∈ F.centres then F.coordOfMem j hj else 0
 
-theorem coord_BAUGA_of_mem (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
+theorem coord_eq_coordOfMem_of_mem (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {j : X} (hj : j ∈ F.centres) : F.coord j = F.coordOfMem j hj := by
   unfold coord
   rw [dite_eq_left hj]
@@ -71,7 +71,7 @@ theorem contMDiffOn_coord {j : X} (hj : j ∈ F.centres) :
   have hsub : ∀ x ∈ ball j (100 * Δ * ρ j), (ρ j)⁻¹ * @dist X mX.toDist x j ≤ 100 * Δ := by
     intro x hx
     exact (inv_mul_dist_lt_of_mem_ball hrj hx).le
-  rw [F.coord_BAUGA_of_mem hj]
+  rw [F.coord_eq_coordOfMem_of_mem hj]
   unfold EdgeFamilyOn.coordOfMem
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -98,7 +98,7 @@ theorem cutoff_eq_formula {j : X} (hj : j ∈ F.centres) {x : X}
   let Fs := F.smoothing
   have hq : Fs x / ρ j / (Δ * (ρ x / ρ j)) = Fs x / ρ x / Δ := by
     field_simp
-  rw [F.coord_BAUGA_of_mem hj]
+  rw [F.coord_eq_coordOfMem_of_mem hj]
   unfold EdgeFamilyOn.coordOfMem
   unfold EdgeFamilyOn.cutoff
   rw [dite_eq_left hj]
@@ -135,7 +135,7 @@ theorem contMDiffAt_height_of_collar {j : X} (hj : j ∈ F.centres) {x : X}
   have hq : ∀ y, Fs y / ρ j / (ρ y / ρ j) = Fs y / ρ y := fun y => by
     have := hρ y
     field_simp
-  rw [F.coord_BAUGA_of_mem hj] at hcoord
+  rw [F.coord_eq_coordOfMem_of_mem hj] at hcoord
   unfold EdgeFamilyOn.coordOfMem at hcoord
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -181,7 +181,7 @@ theorem mem_of_cutoff_ne_zero (hΔ : 0 < Δ) {j x : X} (h : F.cutoff j x ≠ 0) 
   let Fs := F.smoothing
   have hq : Fs x / ρ j / (Δ * (ρ x / ρ j)) = Fs x / ρ x / Δ := by
     field_simp
-  rw [F.coord_BAUGA_of_mem hj]
+  rw [F.coord_eq_coordOfMem_of_mem hj]
   unfold EdgeFamilyOn.coordOfMem
   unfold EdgeFamilyOn.cutoff at h
   rw [dite_eq_left hj] at h
@@ -345,9 +345,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-namespace LocalPacketsOnB
+namespace LocalChartFamilyWithEdgeFamilyOn
 
-variable (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+variable (F : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
   V vs U₁ U₂ Ue₁ Ue₂)
 
 theorem exists_edgeB_link (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ < 1 / 10) {j : X}
@@ -360,7 +360,7 @@ theorem exists_edgeB_link (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ < 1 / 
       (∀ x, (ρ j)⁻¹ * dist x j < 100 * Δ → |F.edgeB.coord j x - (Q x).fst| ≤ Δ / 100) := by
   have hco := F.edgeB_coarse j hj
   have hcen := F.edgeB.chart_center j hj
-  have hcoordeq := F.edgeB.coord_BAUGA_of_mem hj
+  have hcoordeq := F.edgeB.coord_eq_coordOfMem_of_mem hj
   let C := F.edgeB.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -472,7 +472,7 @@ theorem contMDiff_edgeB_cutoff (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
     rw [h0]
     exact contMDiff_const
 
-end LocalPacketsOnB
+end LocalChartFamilyWithEdgeFamilyOn
 
 end LinkB
 

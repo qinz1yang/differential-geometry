@@ -1057,7 +1057,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     have hw0' : w ≠ 0 := hw0
     obtain ⟨u, hwu, hu, hdu, hO⟩ := hOU y hyD w hw0' hSgw
     have hland' : D.landing p hq ε c ε w ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' :=
-      (D.chart p hp).image_lt_subset_image_ball (D.chart p hp).hRR'.le hland
+      (D.chart p hp).image_lt_subset_image_ball (D.chart p hp).normalFormRadius_lt_chartBallRadius.le hland
     let X : (Fin (D.chart q hq).k → ℝ) → (Fin n → ℝ) :=
       fun w => (D.chart p hp).χ.symm (D.landing p hq ε c ε w)
     have hXd : DifferentiableAt ℝ X w := by

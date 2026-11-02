@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimBundleEFE
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces74
+import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimArcs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimBundleEFE
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
 
 set_option autoImplicit false
 
@@ -27,8 +27,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -37,16 +37,16 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-namespace Gaf02ChainEJA
+namespace StageChainWithAdjustmentBound
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
 theorem slim_arc_pieces74
-    (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) {W : CompactCarrier.{0}} (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier)
-    (D : CutChoiceOn74 C.toGaf02ChainE) (k : Fin D.D₃.m) :
+    (D : StageChainCutChoice C.toStageChainWithPlanes) (k : Fin D.D₃.m) :
     ∃ (Pc : PieceEmbedding W) (mo : SlimModel Pc), slimModelIsInterval mo ∧
       range Pc.map = φ '' (C.slimMap ⁻¹' (D.D₃.arc k '' Icc 0 1)) ∧
       ∀ b : Bool, Pc.map '' slimModelEnd mo b =
@@ -57,17 +57,17 @@ theorem slim_arc_pieces74
   · obtain ⟨Pc, mo, hi, -, hr, he⟩ := Wp.exists_slimPiece_torus74 φ
     exact ⟨Pc, mo, hi, hr, he⟩
 
-end Gaf02ChainEJA
+end StageChainWithAdjustmentBound
 
-theorem ClosedCutChoice74.slim_arc_pieces {K : ℕ}
+theorem ClosedCutChoice.slim_arc_pieces {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    {M : ClosedModel W g} {δ εr Λz : ℝ} {S : ClosedChainEZRowsSource K R M δ εr Λz}
-    {B : ClosedBases74 S} (D : ClosedCutChoice74 S B) (hK : 5 ≤ K) (k : Fin D.D₃.m) :
+    {M : ClosedModel W g} {δ εr Λz : ℝ} {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
+    {B : ClosedStageBases S} (D : ClosedCutChoice S B) (hK : 5 ≤ K) (k : Fin D.D₃.m) :
     ∃ (Pc : PieceEmbedding W) (mo : SlimModel Pc), slimModelIsInterval mo ∧
       range Pc.map = M.ψ '' (S.chain.slimMap ⁻¹' (D.D₃.arc k '' Icc 0 1)) ∧
       ∀ b : Bool, Pc.map '' slimModelEnd mo b =
         M.ψ '' (S.chain.slimMap ⁻¹' {D.D₃.arc k (iccEnd b)}) :=
-  S.chain.slim_arc_pieces74 hK M.ψ D.toCutChoiceOn74 k
+  S.chain.slim_arc_pieces74 hK M.ψ D.toStageChainCutChoice k
 
 end DifferentialGeometry.Geometry.Collapse

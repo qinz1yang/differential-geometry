@@ -32,7 +32,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 def StaticTerminalLimit.windowSequence {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (hdepth : 0 ≤ depthBound) :
-    PointedFlowSeq.{u, 0, 0} I3 :=
+    PointedFlowSeq.{u, 0, 0} ThreeSpaceModel :=
   X.timeRestrict (RealTimeInterval.closed (-depthBound) 0 (neg_nonpos.mpr hdepth))
     L.carrier_window L.regular_window
 
@@ -52,11 +52,11 @@ theorem StaticTerminalLimit.exists_metric_extensions_on_window
       (∀ K : Set L.space.M, IsCompact K → ∀ᶠ i in atTop,
         ∃ U : Set L.space.M, IsOpen U ∧ K ⊆ U ∧
           U ⊆ (L.maps.partialDiffeomorph i).source ∧
-          ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I3 x,
+          ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace ThreeSpaceModel x,
             (G i t).inner x v w = ((X.term (L.subseq i)).S.base.metric t).inner
               (L.maps.partialDiffeomorph i x)
-              (mfderiv I3 I3 (L.maps.partialDiffeomorph i) x v)
-              (mfderiv I3 I3 (L.maps.partialDiffeomorph i) x w)) ∧
+              (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph i) x v)
+              (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph i) x w)) ∧
       ∀ i : ℕ, ∀ K : Set L.space.M, IsCompact K → ∀ p : ℕ,
         ∃ C : ℝ, 0 ≤ C ∧ ∀ s ∈ Icc (-width) 0, ∀ t ∈ Icc (-width) 0,
           ∀ q ≤ p, ∀ x ∈ K,
@@ -65,9 +65,9 @@ theorem StaticTerminalLimit.exists_metric_extensions_on_window
   let Y := L.windowSequence (hw.le.trans hwd.le)
   let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
   have hsrc : SourceIsSigmaCompact Phi := fun i =>
-    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (Phi.source_open i)
+    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (Phi.source_open i)
   have htgt : TargetIsSigmaCompact Phi := fun i =>
-    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (Phi.target_open i)
+    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (Phi.target_open i)
   obtain ⟨bf⟩ := nonempty_bumpFamily Phi
   refine ⟨bf, hsrc, htgt, ?_, ?_⟩
   · intro K hK

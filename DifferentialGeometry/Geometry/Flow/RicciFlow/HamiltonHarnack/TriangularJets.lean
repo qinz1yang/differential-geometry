@@ -23,7 +23,7 @@ def hamiltonTriangularA
     (a b c : Idx) : Real :=
   (1 / 2 : Real) * (S a b * W c - S a c * W b)
 
-def hamiltonTestJetDU
+def hamiltonTestJetDerivU
     (clock : HarnackClock)
     (Ric h : Idx -> Idx -> Real) (W : Idx -> Real)
     (a b c : Idx) : Real :=
@@ -46,24 +46,24 @@ theorem hamiltonTriangularA_skew
   unfold hamiltonTriangularA
   ring
 
-theorem hamiltonTestJetDU_skew
+theorem hamiltonTestJetDerivU_skew
     (clock : HarnackClock)
     (Ric h : Idx -> Idx -> Real) (W : Idx -> Real)
     (a b c : Idx) :
-    hamiltonTestJetDU clock Ric h W a b c =
-      -hamiltonTestJetDU clock Ric h W a c b := by
-  unfold hamiltonTestJetDU
+    hamiltonTestJetDerivU clock Ric h W a b c =
+      -hamiltonTestJetDerivU clock Ric h W a c b := by
+  unfold hamiltonTestJetDerivU
   ring
 
-theorem hamiltonTestJetDU_eq_triangularA
+theorem hamiltonTestJetDerivU_eq_triangularA
     (clock : HarnackClock)
     (Ric h : Idx -> Idx -> Real) (W : Idx -> Real)
     (a b c : Idx) :
-    hamiltonTestJetDU clock Ric h W a b c =
+    hamiltonTestJetDerivU clock Ric h W a b c =
       hamiltonTriangularA
         (fun i j => Ric i j + (1 / (2 * clock.elapsed) : Real) * h i j)
         W a b c := by
-  unfold hamiltonTestJetDU hamiltonTriangularA
+  unfold hamiltonTestJetDerivU hamiltonTriangularA
   field_simp [HarnackClock.elapsed_ne_zero clock]
   ring
 
@@ -73,9 +73,9 @@ theorem hamiltonTriangularConnectionU_zero_of_testJet
     (a b c : Idx) :
     hamiltonTriangularConnectionU
         (fun i j => Ric i j + (1 / (2 * clock.elapsed) : Real) * h i j)
-        W (hamiltonTestJetDU clock Ric h W) a b c = 0 := by
+        W (hamiltonTestJetDerivU clock Ric h W) a b c = 0 := by
   unfold hamiltonTriangularConnectionU
-  rw [hamiltonTestJetDU_eq_triangularA]
+  rw [hamiltonTestJetDerivU_eq_triangularA]
   ring
 
 theorem hamiltonTriangularConnectionW_zero_of_testJet
@@ -84,23 +84,23 @@ theorem hamiltonTriangularConnectionW_zero_of_testJet
     hamiltonTriangularConnectionW DW a b = 0 := by
   exact hDW
 
-theorem hamiltonTestJetDU_clock_coefficient
+theorem hamiltonTestJetDerivU_clock_coefficient
     (clock : HarnackClock) :
     (1 / (4 * clock.elapsed) : Real) =
       (1 / 2 : Real) * (1 / (2 * clock.elapsed) : Real) := by
   field_simp [HarnackClock.elapsed_ne_zero clock]
   ring
 
-theorem hamiltonTestJetDU_clock_coefficient_pos
+theorem hamiltonTestJetDerivU_clock_coefficient_pos
     (clock : HarnackClock) :
     0 < (1 / (4 * clock.elapsed) : Real) := by
   exact one_div_pos.mpr (mul_pos (by norm_num) clock.elapsed_pos)
 
-theorem hamiltonTestJetDU_zero_of_zero_W
+theorem hamiltonTestJetDerivU_zero_of_zero_W
     (clock : HarnackClock)
     (Ric h : Idx -> Idx -> Real) (a b c : Idx) :
-    hamiltonTestJetDU clock Ric h (fun _ => 0) a b c = 0 := by
-  unfold hamiltonTestJetDU
+    hamiltonTestJetDerivU clock Ric h (fun _ => 0) a b c = 0 := by
+  unfold hamiltonTestJetDerivU
   simp
 
 private theorem hamiltonTriangularA_sq_sum_le
@@ -163,13 +163,13 @@ private theorem hamiltonTriangularA_sq_sum_le
       rw [hfirst, hsecond]
       ring
 
-theorem hamiltonTestJetDU_sq_sum_le
+theorem hamiltonTestJetDerivU_sq_sum_le
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (clock : HarnackClock) (Ric : Idx -> Idx -> Real)
     (W : Idx -> Real) (B : Real) (hB : 0 <= B)
     (hRic : forall a b, |Ric a b| <= B) :
     (∑ e, ∑ a, ∑ b,
-        (hamiltonTestJetDU clock Ric
+        (hamiltonTestJetDerivU clock Ric
           (fun i j => if i = j then 1 else 0) W e a b) ^ 2) <=
       (2 * B ^ 2 + 1 / (2 * clock.elapsed ^ 2)) *
         (Fintype.card Idx : Real) ^ 2 *
@@ -195,11 +195,11 @@ theorem hamiltonTestJetDU_sq_sum_le
             exact hclock)
   have htri := hamiltonTriangularA_sq_sum_le S W D hD hS
   have hrewrite : forall e a b,
-      hamiltonTestJetDU clock Ric
+      hamiltonTestJetDerivU clock Ric
           (fun i j => if i = j then 1 else 0) W e a b =
         hamiltonTriangularA S W e a b := by
     intro e a b
-    rw [hamiltonTestJetDU_eq_triangularA]
+    rw [hamiltonTestJetDerivU_eq_triangularA]
   simp_rw [hrewrite] at ⊢
   calc
     (∑ e, ∑ a, ∑ b, (hamiltonTriangularA S W e a b) ^ 2) <=
@@ -230,7 +230,7 @@ private def hamiltonTestUCoordinate
     (D2U : Idx -> Idx -> Idx -> Real)
     (p : Real × (Idx -> Real)) (b c : Idx) : Real :=
   U b c +
-    (∑ a : Idx, p.2 a * hamiltonTestJetDU clock Ric h W a b c) +
+    (∑ a : Idx, p.2 a * hamiltonTestJetDerivU clock Ric h W a b c) +
     (1 / 2 : Real) * (∑ a : Idx, (p.2 a) ^ 2 * D2U a b c) +
     (p.1 - clock.time) * ∑ a : Idx, D2U a b c
 
@@ -291,7 +291,7 @@ private theorem hamiltonTestUCoordinate_spatial_formula
     (D2U : Idx -> Idx -> Idx -> Real) (e b c : Idx) (r : Real) :
     hamiltonTestUCoordinate clock Ric h U W D2U
         (clock.time, fun a => if a = e then r else 0) b c =
-      U b c + r * hamiltonTestJetDU clock Ric h W e b c +
+      U b c + r * hamiltonTestJetDerivU clock Ric h W e b c +
         (1 / 2 : Real) * r ^ 2 * D2U e b c := by
   simp [hamiltonTestUCoordinate]
   ring
@@ -314,17 +314,17 @@ private theorem hamiltonTestUCoordinate_spatial_at
     HasDerivAt
       (fun s : Real => hamiltonTestUCoordinate clock Ric h U W D2U
         (clock.time, fun a => if a = e then s else 0) b c)
-      (hamiltonTestJetDU clock Ric h W e b c + r * D2U e b c) r := by
+      (hamiltonTestJetDerivU clock Ric h W e b c + r * D2U e b c) r := by
   have hfun :
       (fun s : Real => hamiltonTestUCoordinate clock Ric h U W D2U
         (clock.time, fun a => if a = e then s else 0) b c) =
-      fun s : Real => U b c + s * hamiltonTestJetDU clock Ric h W e b c +
+      fun s : Real => U b c + s * hamiltonTestJetDerivU clock Ric h W e b c +
         (1 / 2 : Real) * s ^ 2 * D2U e b c := by
     funext s
     exact hamiltonTestUCoordinate_spatial_formula clock Ric h U W D2U e b c s
   rw [hfun]
   have hid : HasDerivAt (fun s : Real => s) 1 r := hasDerivAt_id r
-  have hlin := hid.mul_const (hamiltonTestJetDU clock Ric h W e b c)
+  have hlin := hid.mul_const (hamiltonTestJetDerivU clock Ric h W e b c)
   have hquad : HasDerivAt
       (fun s : Real => (1 / 2 : Real) * s ^ 2 * D2U e b c)
       (r * D2U e b c) r := by
@@ -347,7 +347,7 @@ private theorem hamiltonTestUCoordinate_spatial
     HasDerivAt
       (fun r : Real => hamiltonTestUCoordinate clock Ric h U W D2U
         (clock.time, fun a => if a = e then r else 0) b c)
-      (hamiltonTestJetDU clock Ric h W e b c) 0 := by
+      (hamiltonTestJetDerivU clock Ric h W e b c) 0 := by
   simpa using hamiltonTestUCoordinate_spatial_at clock Ric h U W D2U e b c 0
 
 private theorem hamiltonTestWCoordinate_spatial_at
@@ -393,10 +393,10 @@ private theorem hamiltonTestUCoordinate_spatialSecond
     (Ric h : Idx -> Idx -> Real) (W : Idx -> Real)
     (D2U : Idx -> Idx -> Idx -> Real) (e b c : Idx) (r : Real) :
     HasDerivAt
-      (fun s : Real => hamiltonTestJetDU clock Ric h W e b c + s * D2U e b c)
+      (fun s : Real => hamiltonTestJetDerivU clock Ric h W e b c + s * D2U e b c)
       (D2U e b c) r := by
   simpa using (hasDerivAt_id r).mul_const (D2U e b c) |>.const_add
-    (hamiltonTestJetDU clock Ric h W e b c)
+    (hamiltonTestJetDerivU clock Ric h W e b c)
 
 private theorem hamiltonTestWCoordinate_spatialSecond
     (D2W : Idx -> Idx -> Real) (e b : Idx) (r : Real) :
@@ -469,11 +469,11 @@ private theorem hamiltonTestUCoordinate_skew
       -hamiltonTestUCoordinate clock Ric h U W D2U p c b := by
   unfold hamiltonTestUCoordinate
   have hsum :
-      (∑ a : Idx, p.2 a * hamiltonTestJetDU clock Ric h W a b c) =
-        -∑ a : Idx, p.2 a * hamiltonTestJetDU clock Ric h W a c b := by
+      (∑ a : Idx, p.2 a * hamiltonTestJetDerivU clock Ric h W a b c) =
+        -∑ a : Idx, p.2 a * hamiltonTestJetDerivU clock Ric h W a c b := by
     rw [← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun a _ => ?_
-    rw [hamiltonTestJetDU_skew clock Ric h W a b c]
+    rw [hamiltonTestJetDerivU_skew clock Ric h W a b c]
     ring
   have hsum2 :
       (∑ a : Idx, (p.2 a) ^ 2 * D2U a b c) =
@@ -505,21 +505,21 @@ private theorem hamilton_coordinate_test_jet_realization_with_spatial_second
       (∀ e b c,
         HasDerivAt
           (fun r : Real => u (clock.time, fun a => if a = e then r else 0) b c)
-          (hamiltonTestJetDU clock Ric h W e b c) 0) ∧
+          (hamiltonTestJetDerivU clock Ric h W e b c) 0) ∧
       (∀ e b,
         HasDerivAt
           (fun r : Real => w (clock.time, fun a => if a = e then r else 0) b) 0 0) ∧
       (∀ e b c r,
         HasDerivAt
           (fun s : Real => u (clock.time, fun a => if a = e then s else 0) b c)
-          (hamiltonTestJetDU clock Ric h W e b c + r * D2U e b c) r) ∧
+          (hamiltonTestJetDerivU clock Ric h W e b c + r * D2U e b c) r) ∧
       (∀ e b r,
         HasDerivAt
           (fun s : Real => w (clock.time, fun a => if a = e then s else 0) b)
           (r * D2W e b) r) ∧
       (∀ e b c r,
         HasDerivAt
-          (fun s : Real => hamiltonTestJetDU clock Ric h W e b c + s * D2U e b c)
+          (fun s : Real => hamiltonTestJetDerivU clock Ric h W e b c + s * D2U e b c)
           (D2U e b c) r) ∧
       (∀ e b r,
         HasDerivAt (fun s : Real => s * D2W e b) (D2W e b) r) ∧
@@ -540,7 +540,7 @@ private theorem hamilton_coordinate_test_jet_realization_with_spatial_second
       (∀ a b c,
         hamiltonTriangularConnectionU
           (fun i j => Ric i j + (1 / (2 * clock.elapsed) : Real) * h i j)
-          W (hamiltonTestJetDU clock Ric h W) a b c = 0) ∧
+          W (hamiltonTestJetDerivU clock Ric h W) a b c = 0) ∧
       (∀ a b, hamiltonTriangularConnectionW (Idx := Idx)
         (fun _ _ : Idx => (0 : Real)) a b = 0) := by
   refine ⟨hamiltonTestUCoordinate clock Ric h U W D2U,
@@ -582,19 +582,19 @@ private theorem hamilton_coordinate_test_jet_realization
       (∀ e b c,
         HasDerivAt
           (fun r : Real => u (clock.time, fun a => if a = e then r else 0) b c)
-          (hamiltonTestJetDU clock Ric h W e b c) 0) ∧
+          (hamiltonTestJetDerivU clock Ric h W e b c) 0) ∧
       (∀ e b,
         HasDerivAt
           (fun r : Real => w (clock.time, fun a => if a = e then r else 0) b) 0 0) ∧
       (∀ e b c r,
         HasDerivAt
           (fun s : Real => u (clock.time, fun a => if a = e then s else 0) b c)
-          (hamiltonTestJetDU clock Ric h W e b c) r) ∧
+          (hamiltonTestJetDerivU clock Ric h W e b c) r) ∧
       (∀ e b r,
         HasDerivAt
           (fun s : Real => w (clock.time, fun a => if a = e then s else 0) b) 0 r) ∧
       (∀ e b c r,
-        HasDerivAt (fun _ : Real => hamiltonTestJetDU clock Ric h W e b c) 0 r) ∧
+        HasDerivAt (fun _ : Real => hamiltonTestJetDerivU clock Ric h W e b c) 0 r) ∧
       (∀ (_ _ : Idx) (r : Real), HasDerivAt (fun _ : Real => (0 : Real)) 0 r) ∧
       (∀ b c, HasDerivAt (fun s : Real => u (s, 0) b c) 0 clock.time) ∧
       (∀ b,
@@ -612,7 +612,7 @@ private theorem hamilton_coordinate_test_jet_realization
       (∀ a b c,
         hamiltonTriangularConnectionU
           (fun i j => Ric i j + (1 / (2 * clock.elapsed) : Real) * h i j)
-          W (hamiltonTestJetDU clock Ric h W) a b c = 0) ∧
+          W (hamiltonTestJetDerivU clock Ric h W) a b c = 0) ∧
       (∀ a b, hamiltonTriangularConnectionW (Idx := Idx)
         (fun _ _ : Idx => (0 : Real)) a b = 0) := by
   simpa using hamilton_coordinate_test_jet_realization_with_spatial_second
@@ -649,20 +649,20 @@ private theorem hamilton_carrier_coordinate_test_jet_realization
       (∀ e b c,
         HasDerivAt
           (fun r : Real => u (clock.time, fun a => if a = e then r else 0) b c)
-          (hamiltonTestJetDU clock RicCoord hCoord WCoord e b c) 0) ∧
+          (hamiltonTestJetDerivU clock RicCoord hCoord WCoord e b c) 0) ∧
       (∀ e b,
         HasDerivAt
           (fun r : Real => w (clock.time, fun a => if a = e then r else 0) b) 0 0) ∧
       (∀ e b c r,
         HasDerivAt
           (fun s : Real => u (clock.time, fun a => if a = e then s else 0) b c)
-          (hamiltonTestJetDU clock RicCoord hCoord WCoord e b c) r) ∧
+          (hamiltonTestJetDerivU clock RicCoord hCoord WCoord e b c) r) ∧
       (∀ e b r,
         HasDerivAt
           (fun s : Real => w (clock.time, fun a => if a = e then s else 0) b) 0 r) ∧
       (∀ e b c r,
         HasDerivAt
-          (fun _ : Real => hamiltonTestJetDU clock RicCoord hCoord WCoord e b c) 0 r) ∧
+          (fun _ : Real => hamiltonTestJetDerivU clock RicCoord hCoord WCoord e b c) 0 r) ∧
       (∀ (_ _ : Idx) (r : Real), HasDerivAt (fun _ : Real => (0 : Real)) 0 r) ∧
       (∀ b c, HasDerivAt (fun s : Real => u (s, 0) b c) 0 clock.time) ∧
       (∀ b,
@@ -680,7 +680,7 @@ private theorem hamilton_carrier_coordinate_test_jet_realization
       (∀ a b c,
         hamiltonTriangularConnectionU
           (fun i j => RicCoord i j + (1 / (2 * clock.elapsed) : Real) * hCoord i j)
-          WCoord (hamiltonTestJetDU clock RicCoord hCoord WCoord) a b c = 0) ∧
+          WCoord (hamiltonTestJetDerivU clock RicCoord hCoord WCoord) a b c = 0) ∧
       (∀ a b, hamiltonTriangularConnectionW (Idx := Idx)
         (fun _ _ : Idx => (0 : Real)) a b = 0) := by
   dsimp only

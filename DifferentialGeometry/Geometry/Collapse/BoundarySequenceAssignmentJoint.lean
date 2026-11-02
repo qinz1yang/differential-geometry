@@ -24,38 +24,38 @@ attribute [local instance] interiorCharted interiorManifold
 
 attribute [local instance] BoundaryStandingSequence.conn
 
-structure BoundaryRegisterOverXBA {Θ : BoundaryProducerThresholdsBA} {θ ν : ℝ}
-    {χ : BoundaryChainThresholds} (E : BoundaryEarlyOverXBA Θ θ ν χ) (V : ℝ) extends
+structure BoundaryRegisterOverChainScale {Θ : BoundaryStratumThresholds} {θ ν : ℝ}
+    {χ : BoundaryChainThresholds} (E : BoundaryEarlyChainScale Θ θ ν χ) (V : ℝ) extends
     BoundaryRegisterOverX E.toBoundaryEarlyOverX V where
   Lmax_ge_σC : Θ.σC⁻¹ ≤ Lmax
-  Lmax_ge_σE : (Θ.SE E.toBdryParamsScale)⁻¹ ≤ Lmax
-  Lmax_ge_σS : (Θ.SS E.toBdryParamsScale)⁻¹ ≤ Lmax
+  Lmax_ge_σE : (Θ.sigmaEdge E.toBdryParamsScale)⁻¹ ≤ Lmax
+  Lmax_ge_σS : (Θ.sigmaSlim E.toBdryParamsScale)⁻¹ ≤ Lmax
   εN_le_θ : εN ≤ θ ^ 2 / 40000000
 
-def BoundaryMemberOutputXBA {Θ : BoundaryProducerThresholdsBA} {θ ν : ℝ}
+def BoundaryMemberOutputWithChainScale {Θ : BoundaryStratumThresholds} {θ ν : ℝ}
     {χ : BoundaryChainThresholds} {K : ℕ} {A : ℝ → ℝ}
-    {E : BoundaryEarlyOverXBA Θ θ ν χ} {V : ℝ}
+    {E : BoundaryEarlyChainScale Θ θ ν χ} {V : ℝ}
     (S : BoundaryStandingSequence K A Θ.δStar) (n : ℕ)
-    (R : BoundaryRegisterOverXBA E V) : Prop :=
+    (R : BoundaryRegisterOverChainScale E V) : Prop :=
   BoundaryMemberOutputX S n R.toBoundaryRegisterOverX ∧
-    BoundaryPacketsOutBA (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+    BoundaryCollarLinearCompletion (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
       (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
       R.Lmax E.τ E.γ R.δlocal E.εr E.e E.T V E.vs E.ζ E.Λz R.βd R.εN θ
 
 section Output
 
-variable {Θ : BoundaryProducerThresholdsBA} {θ ν : ℝ} {χ : BoundaryChainThresholds}
-  {K : ℕ} {A : ℝ → ℝ} {E : BoundaryEarlyOverXBA Θ θ ν χ} {V : ℝ}
-  {S : BoundaryStandingSequence K A Θ.δStar} {n : ℕ} {R : BoundaryRegisterOverXBA E V}
+variable {Θ : BoundaryStratumThresholds} {θ ν : ℝ} {χ : BoundaryChainThresholds}
+  {K : ℕ} {A : ℝ → ℝ} {E : BoundaryEarlyChainScale Θ θ ν χ} {V : ℝ}
+  {S : BoundaryStandingSequence K A Θ.δStar} {n : ℕ} {R : BoundaryRegisterOverChainScale E V}
 
-theorem BoundaryMemberOutputXBA.supply (h : BoundaryMemberOutputXBA S n R)
+theorem BoundaryMemberOutputWithChainScale.supply (h : BoundaryMemberOutputWithChainScale S n R)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) ((S.W n).pieceInterior ⊤) 3) :
     Nonempty (BoundarySupply K A E.β R.βd R.εN E.Λ E.w E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε
       E.γc E.βc R.Lmax E.τ E.γ R.δlocal E.εr E.e E.T V E.vs E.ζ E.Λz θ (S.W n) (S.g n)
       (boundaryCounterexampleRatio S.δ₀ (n + 1)) (n + 1) (S.B n) oM) :=
   h.2.supply oM
 
-theorem BoundaryMemberOutputXBA.premises (h : BoundaryMemberOutputXBA S n R) :
+theorem BoundaryMemberOutputWithChainScale.premises (h : BoundaryMemberOutputWithChainScale S n R) :
     BoundaryRegisterPremisesX E.toBoundaryEarlyOverX R.toBoundaryRegisterOverX
       (n + 1) :=
   h.1.premises

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -126,7 +126,7 @@ theorem hMicro_of_pointwise (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
           ∀ k : ℕ, curvatureDerivativeNorm s.metric k q ≤ B k * (ρ ^ (k + 2))⁻¹)
     (Ctime : ℝ≥0) :
     hasUniformScalarTimeDerivativeBound Hp Ctime → (∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-        Perelman.AdmissiblePinchingFunction phi → W4Output Hp κ Ctime Cgrad phi) →
+        Perelman.AdmissiblePinchingFunction phi → scalarBoundAtDistance Hp κ Ctime Cgrad phi) →
       (∀ N : ℕ, capWindowJets Hp N) → MicroWholeBall Hp :=
   fun _ _ _ => microWholeBall_of_pointwise Hp hpt
 

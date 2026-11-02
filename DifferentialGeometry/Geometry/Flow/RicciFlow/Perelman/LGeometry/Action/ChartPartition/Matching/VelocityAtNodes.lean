@@ -92,7 +92,7 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes
       have hr2 : r ≤ t k.succ - t k.castSucc := by
         simpa only [partitionIntervalLength] using hr.2
       linarith⟩
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hlocal1 : IsLocalMinOn
       (lChartAction S T (t j.castSucc) (p j))
       (sameTimeEnds (u j)) (u j) :=

@@ -6,7 +6,7 @@ noncomputable section
 open Set Metric
 namespace DifferentialGeometry.MetricGeometry
 
-theorem original_packet_marker_scale_binding
+theorem retained_marker_scale_binding
     {M H I : Type*} [MetricSpace M]
     (f : M → H) (ρ : M → ℝ) {Λ : NNReal} (hρ : LipschitzWith Λ ρ)
     (center : I → M) (D : I → ℝ) (Δ : ℝ) (hΔ : 1 ≤ Δ)
@@ -57,7 +57,7 @@ theorem original_packet_marker_scale_binding
   exact (scale_comparison_of_retained_marker f ρ marker (fun i => ρ (center i))
     hpos hs heq i hi).2
 
-theorem original_packet_closed_support_scale_bounds
+theorem closed_support_scale_bounds
     {M : Type*} [MetricSpace M] (ρ : M → ℝ) {Λ : NNReal}
     (hρ : LipschitzWith Λ ρ) (center : M) {D : ℝ}
     (hpos : 0 < ρ center) (hsmall : (Λ : ℝ) * D ≤ 1 / 4)
@@ -74,7 +74,7 @@ theorem original_packet_closed_support_scale_bounds
   intro p hp
   exact scale_bounds_on_closedBall hρ hpos hsmall (hs hp)
 
-theorem original_small_packet_block_zero
+theorem small_scale_block_zero
     {M V : Type*} [MetricSpace M] [AddCommGroup V] [Module ℝ V]
     (ρ : M → ℝ) {Λ : NNReal} (hρ : LipschitzWith Λ ρ)
     (a i p : M) {Da Di : ℝ} (ha : 0 < ρ a) (hi : 0 < ρ i)

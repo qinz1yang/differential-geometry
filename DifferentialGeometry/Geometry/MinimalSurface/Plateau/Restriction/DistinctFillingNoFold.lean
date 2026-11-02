@@ -13,7 +13,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-theorem IMS03Embeddedness.ConsumerAudit.distinct_morrey_filling_has_no_regular_fold
+theorem Embeddedness.distinct_morrey_filling_has_no_regular_fold
     (U : TopologicalSpace.Opens M)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) U} {γ : freeLoop U} {u : C(closedDisk, U)}
     (hu : IsMorreyDisk g γ u) (d qAlt : C(closedDisk, U)) {L C CAlt : ℝ≥0}

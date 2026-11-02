@@ -48,7 +48,7 @@ theorem exists_closed_realization_rawBuffer (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
           ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
             ∃ M : ClosedModel (Wseq m) (gseq m),
               ∃ F : ClosedFamilyInstanceDensity K R M δcone εr Λz,
-                Tcp02RawBufferOutC F.family.toLocalChartPackets R.later.circle.δ := by
+                circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ := by
   obtain ⟨T, hTU, -, -, hfam⟩ :=
     exists_closed_realization_density K hK A hA Wseq gseq hf hg U.withRawβ₂
   have hb : ClosedStrategyBelow T U.withRawβ₂ := hTU.below

@@ -23,8 +23,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
-  LocalChartPackets.instMetricC
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 theorem chart_comparison_family {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧
@@ -35,7 +35,7 @@ theorem chart_comparison_family {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h�
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
       {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-      (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
+      (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
         e T V vs ζ Λz oM),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
@@ -48,13 +48,13 @@ theorem chart_comparison_family {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h�
           (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
           ∃ A : ℝ² →L[ℝ] ℝ², A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             (∀ x, dist x i < 1000 * ρ i →
-              ‖(ρ j / ρ i) • circleRaw P.toLocalChartPackets j x -
-                A (circleRaw P.toLocalChartPackets i x) -
-                (ρ j / ρ i) • circleRaw P.toLocalChartPackets j i‖ < θ ^ 2 / 1000) ∧
+              ‖(ρ j / ρ i) • circleRaw P.toLocalChartAtlas j x -
+                A (circleRaw P.toLocalChartAtlas i x) -
+                (ρ j / ρ i) • circleRaw P.toLocalChartAtlas j i‖ < θ ^ 2 / 1000) ∧
             ∀ x ∈ ball i (10 * ρ i),
               ‖(ρ j / ρ i) • cgpCircleCoord P.toLocalChartFamily j hj x -
                   A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-                  (ρ j / ρ i) • circleRaw P.toLocalChartPackets j i‖ ≤ θ / 2 ∧
+                  (ρ j / ρ i) • circleRaw P.toLocalChartAtlas j i‖ ≤ θ / 2 ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x,
                 ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w -
                     A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
@@ -63,7 +63,7 @@ theorem chart_comparison_family {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h�
           ∃ A : ℝ² →L[ℝ] E1, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             (∀ x, dist x i < 1000 * ρ i →
               ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
-                A (circleRaw P.toLocalChartPackets i x) -
+                A (circleRaw P.toLocalChartAtlas i x) -
                 (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
                 θ ^ 2 / 1000) ∧
             ∀ x ∈ ball i (10 * ρ i),
@@ -80,7 +80,7 @@ theorem chart_comparison_family {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h�
           ∃ A : ℝ² →L[ℝ] E1, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             (∀ x, dist x i < 1000 * ρ i →
               ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j x) -
-                A (circleRaw P.toLocalChartPackets i x) -
+                A (circleRaw P.toLocalChartAtlas i x) -
                 (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw P.toLocalChartFamily j i)‖ <
                 θ ^ 2 / 1000) ∧
             ∀ x ∈ ball i (10 * ρ i),
@@ -99,7 +99,7 @@ theorem chart_comparison_family {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h�
           ∃ A : ℝ² →L[ℝ] E1, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             (∀ x, dist x i < 1000 * ρ i →
               ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * dist k x) -
-                A (circleRaw P.toLocalChartPackets i x) -
+                A (circleRaw P.toLocalChartAtlas i x) -
                 EuclideanSpace.single 0 ((ρ i)⁻¹ * dist k i)‖ < θ ^ 2 / 1000) ∧
             ∀ x ∈ ball i (10 * ρ i),
               ‖EuclideanSpace.single 0
@@ -135,16 +135,16 @@ theorem chart_comparison_family {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h�
     hΛ hμ hτ hLΛ hLmax he hT hσcθ hμΔ hν3 hβ3 h3β2 hβ2 hγ hb hβ1 hσs hσsθ hvs hζ hζθ hεr hΛz hσL
     i hi
   have hinv : ∀ σ' : ℝ, σ ≤ σ' → σ'⁻¹ ≤ Lmax := fun σ' h => (inv_anti₀ hσ0 h).trans hσL
-  have hCrow := hcirc P.toLocalChartPackets hΛ hΔ1 hμ hτ hLΛ hLmax he hT hν3 hβ3
+  have hCrow := hcirc P.toLocalChartAtlas hΛ hΔ1 hμ hτ hLΛ hLmax he hT hν3 hβ3
     (h3β2.trans hσle1) (hβ2.trans (min_le_left _ _)) (hγ.trans (min_le_left _ _)) (hinv _ hσle1)
     i hi
-  have hSrow := hslimΔ P.toLocalChartPacketsRVZ.toLocalChartPacketsRV hΛ hμ hτ hLΛ hLmax he hT hν3
+  have hSrow := hslimΔ P.toLocalChartAtlasWithSlimValueAndZeroShell.toLocalChartAtlasWithSlimValue hΛ hμ hτ hLΛ hLmax he hT hν3
     hβ3 (h3β2.trans hσle2) (hγ.trans ((min_le_right _ _).trans (min_le_left _ _)))
     (hβ1.trans (min_le_left _ _)) hσs hσsθ hvs (hinv _ hσle2) i hi
-  have hErow := hedgeΔ P.toLocalChartPackets hΛ hμ hτ hLΛ hLmax he hT hν3 hβ3 (h3β2.trans hσle3)
+  have hErow := hedgeΔ P.toLocalChartAtlas hΛ hμ hτ hLΛ hLmax he hT hν3 hβ3 (h3β2.trans hσle3)
     (hγ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))
     (hb.trans ((min_le_right _ _).trans (min_le_left _ _))) hσcθ hμΔ (hinv _ hσle3) i hi
-  have hZrow := hzero P.toLocalChartPacketsRVZ.toLocalChartPacketsZ hΛ hΔ1 hLΛ he hT hν3 hβ3
+  have hZrow := hzero P.toLocalChartAtlasWithSlimValueAndZeroShell.toLocalChartAtlasWithZeroShell hΛ hΔ1 hLΛ he hT hν3 hβ3
     (h3β2.trans hσle4) (hβ2.trans (min_le_right _ _))
     (hγ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))))
     (hβ1.trans ((min_le_right _ _).trans (min_le_right _ _))) hζ hζθ hεr hΛz (hinv _ hσle4) i hi
@@ -173,7 +173,7 @@ theorem chart_comparison_family_strict {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
       {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {K : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
       {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
-      (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
+      (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
         e T V vs ζ Λz oM),
       0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →

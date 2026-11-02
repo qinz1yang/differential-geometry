@@ -39,8 +39,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric I3 M} {eps C C1 C2 : ℝ} {x : M} {U : Set M}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C C1 C2 : ℝ} {x : M} {U : Set M}
 
 def SpatialCanonicalAlternative.isWholeComponent :
     SpatialCanonicalAlternative g eps C x U → Prop
@@ -60,14 +60,14 @@ theorem SpatialCanonicalAlternative.eq_connectedComponent_of_isWholeComponent
 
 theorem SpatialCanonicalWitness.scalar_bounds_of_mem_ball
     (W : SpatialCanonicalWitness g eps C1 C2 x) {z : M}
-    (hz : z ∈ riemannianBallOf (I := I3) g x (Real.sqrt (metricScalarAt g x))⁻¹) :
+    (hz : z ∈ riemannianBallOf (I := ThreeSpaceModel) g x (Real.sqrt (metricScalarAt g x))⁻¹) :
     C2⁻¹ * metricScalarAt g x ≤ metricScalarAt g z ∧
       metricScalarAt g z ≤ C2 * metricScalarAt g x :=
   W.scalar_bounds z (W.ball_inside (riemannianBallOf_mono g x W.radius_lower hz))
 
 theorem SpatialCanonicalWitness.scalar_bounds_of_isWholeComponent
     (W : SpatialCanonicalWitness g eps C1 C2 x) (h : W.alternative.isWholeComponent) {z : M}
-    (hz : riemannianEDistOf (I := I3) g x z < ⊤) :
+    (hz : riemannianEDistOf (I := ThreeSpaceModel) g x z < ⊤) :
     C2⁻¹ * metricScalarAt g x ≤ metricScalarAt g z ∧
       metricScalarAt g z ≤ C2 * metricScalarAt g x := by
   apply W.scalar_bounds z
@@ -129,7 +129,7 @@ theorem scalar_bounds_of_riemannianEDistOf_lt_of_spatialCanonicalWitness {q : �
     (hC2 : 1 ≤ C2)
     (hW : ∀ x : M, q < metricScalarAt g x → Nonempty (SpatialCanonicalWitness g eps C1 C2 x)) :
     ∀ (n : ℕ) {y z : M}, C2 ^ n * q < metricScalarAt g y →
-      riemannianEDistOf (I := I3) g y z < ENNReal.ofReal
+      riemannianEDistOf (I := ThreeSpaceModel) g y z < ENNReal.ofReal
         ((∑ k ∈ Finset.range n, (Real.sqrt C2 ^ k)⁻¹) / Real.sqrt (metricScalarAt g y)) →
       (C2 ^ n)⁻¹ * metricScalarAt g y ≤ metricScalarAt g z ∧
         metricScalarAt g z ≤ C2 ^ n * metricScalarAt g y :=
@@ -142,7 +142,7 @@ theorem ofReal_le_riemannianEDistOf_of_scalar_lt_of_spatialCanonicalWitness {q :
     (n : ℕ) {y z : M} (hz : C2 ^ n * q < metricScalarAt g z)
     (hyz : C2 ^ n * metricScalarAt g y < metricScalarAt g z) :
     ENNReal.ofReal ((∑ k ∈ Finset.range n, (Real.sqrt C2 ^ k)⁻¹) /
-      Real.sqrt (metricScalarAt g z)) ≤ riemannianEDistOf (I := I3) g y z := by
+      Real.sqrt (metricScalarAt g z)) ≤ riemannianEDistOf (I := ThreeSpaceModel) g y z := by
   by_contra hlt
   rw [not_le] at hlt
   rw [riemannianEDistOf_comm] at hlt
@@ -157,15 +157,15 @@ theorem ofReal_le_riemannianEDistOf_of_scalar_lt_of_spatialCanonicalWitness {q :
 theorem exists_scalar_bound_at_distance_of_spatialCanonicalWitness (hC2 : 1 ≤ C2) {A : ℝ}
     (hA : A * (Real.sqrt C2 - 1) < Real.sqrt C2) :
     ∃ Q : ℝ, 1 ≤ Q ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (g : SmoothRiemannianMetric I3 M) (eps C1 q : ℝ), 0 ≤ q →
+      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps C1 q : ℝ), 0 ≤ q →
       (∀ x : M, q < metricScalarAt g x → Nonempty (SpatialCanonicalWitness g eps C1 C2 x)) →
       ∀ y : M, Q * q < metricScalarAt g y →
-      ∀ z ∈ riemannianBallOf (I := I3) g y (A / Real.sqrt (metricScalarAt g y)),
+      ∀ z ∈ riemannianBallOf (I := ThreeSpaceModel) g y (A / Real.sqrt (metricScalarAt g y)),
         Q⁻¹ * metricScalarAt g y ≤ metricScalarAt g z ∧
           metricScalarAt g z ≤ Q * metricScalarAt g y := by
   obtain ⟨Q, hQ, hQb⟩ :=
-    exists_scalar_bound_at_distance_of_local_scalar_pinching (I := I3) hC2 hA
+    exists_scalar_bound_at_distance_of_local_scalar_pinching (I := ThreeSpaceModel) hC2 hA
   refine ⟨Q, hQ, ?_⟩
   intro M _ _ _ _ _ g eps C1 q hq hW y hy z hz
   exact hQb g q hq
@@ -185,7 +185,7 @@ theorem scalar_bounds_of_riemannianEDistOf_lt_of_spatiallyCanonicalBefore
     {ε C1 C2 q t₀ t : ℝ} (ht : t ∈ Ioo a t₀) (hq : 0 ≤ q) (hC2 : 1 ≤ C2)
     (hG : G.SpatiallyCanonicalBefore ε C1 C2 q t₀) (n : ℕ) {y z : P.Carrier}
     (hy : C2 ^ n * q < G.flow.scalar t y)
-    (hz : riemannianEDistOf (I := I3) (G.flow.base.metric t) y z < ENNReal.ofReal
+    (hz : riemannianEDistOf (I := ThreeSpaceModel) (G.flow.base.metric t) y z < ENNReal.ofReal
       ((∑ k ∈ Finset.range n, (Real.sqrt C2 ^ k)⁻¹) / Real.sqrt (G.flow.scalar t y))) :
     (C2 ^ n)⁻¹ * G.flow.scalar t y ≤ G.flow.scalar t z ∧
       G.flow.scalar t z ≤ C2 ^ n * G.flow.scalar t y :=

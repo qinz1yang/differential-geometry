@@ -672,7 +672,7 @@ theorem hgridTr_of_tracedRegion {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact (Kh k).hgrid_of_isTracedRegion (hRpos k) (hK r T) (ht tt htt y' hy') hzy hat hτa A w
     haw hwt
 
-theorem hderivL_of_hgood_firstExit_deepTR :
+theorem scalar_derivWithin_abs_le_of_first_exit_deep_traced_region :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cball : ℝ → ℝ} {qp : CutoffParameters}

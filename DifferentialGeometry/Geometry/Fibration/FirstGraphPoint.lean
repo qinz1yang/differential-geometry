@@ -71,33 +71,33 @@ end Generic
 section Budget
 
 def tcpTagBudget (θ Δ Λ : ℝ) : ℝ :=
-  5 * tcpBlockBound * (fc07ActiveBound + 1) * θ +
-    200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ
+  5 * tcpBlockBound * (activeSupportBound + 1) * θ +
+    200 * tcpBlockBound * Real.sqrt (activeSupportBound + 1) * Δ * Λ
 
 theorem tcpTagBudget_nonneg {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) :
     0 ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   have hΔ0 : 0 ≤ Δ := le_trans zero_le_one hΔ
   rw [tcpTagBudget]
-  have h1 : 0 ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ :=
+  have h1 : 0 ≤ 5 * tcpBlockBound * (activeSupportBound + 1) * θ :=
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith only [hB]))
       (by linarith only [hN])) hθ
-  have h2 : 0 ≤ 200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ :=
+  have h2 : 0 ≤ 200 * tcpBlockBound * Real.sqrt (activeSupportBound + 1) * Δ * Λ :=
     mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith only [hB]))
       (Real.sqrt_nonneg _)) hΔ0) hΛ
   linarith only [h1, h2]
 
 theorem tcpTagBudget_ge {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) :
-    5 * tcpBlockBound * (fc07ActiveBound + 1) * θ ≤ tcpTagBudget θ Δ Λ ∧
-      200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ ≤ tcpTagBudget θ Δ Λ := by
+    5 * tcpBlockBound * (activeSupportBound + 1) * θ ≤ tcpTagBudget θ Δ Λ ∧
+      200 * tcpBlockBound * Real.sqrt (activeSupportBound + 1) * Δ * Λ ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   have hΔ0 : 0 ≤ Δ := le_trans zero_le_one hΔ
-  have h1 : 0 ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ :=
+  have h1 : 0 ≤ 5 * tcpBlockBound * (activeSupportBound + 1) * θ :=
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith only [hB]))
       (by linarith only [hN])) hθ
-  have h2 : 0 ≤ 200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ :=
+  have h2 : 0 ≤ 200 * tcpBlockBound * Real.sqrt (activeSupportBound + 1) * Δ * Λ :=
     mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith only [hB]))
       (Real.sqrt_nonneg _)) hΔ0) hΛ
   rw [tcpTagBudget]
@@ -106,23 +106,23 @@ theorem tcpTagBudget_ge {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ 
 theorem tcpTagBudget_fixed {θ Δ Λ c : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hc : c ≤ 5) : c * tcpBlockBound * θ ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   have hle := (tcpTagBudget_ge hθ hΔ hΛ).1
   have h1 : c * tcpBlockBound * θ ≤ 5 * tcpBlockBound * θ :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hc (by linarith only [hB])) hθ
-  have h2 : 5 * tcpBlockBound * θ ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by
+  have h2 : 5 * tcpBlockBound * θ ≤ 5 * tcpBlockBound * (activeSupportBound + 1) * θ := by
     have h5C : (0 : ℝ) ≤ 5 * tcpBlockBound := mul_nonneg (by norm_num) (by linarith only [hB])
-    have hN1 : (1 : ℝ) ≤ fc07ActiveBound + 1 := by linarith only [hN]
+    have hN1 : (1 : ℝ) ≤ activeSupportBound + 1 := by linarith only [hN]
     simpa only [mul_one] using mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hN1 h5C) hθ
   linarith only [h1, h2, hle]
 
 theorem tcpTagBudget_edge {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hn : 0 ≤ n)
-    (hnN : n ≤ fc07ActiveBound) :
+    (hnN : n ≤ activeSupportBound) :
     tcpBlockBound * (Real.sqrt (n + 1) * θ) ≤ tcpTagBudget θ Δ Λ ∧
       (tcpBlockBound + tcpBlockBound * (4 * Real.sqrt (n + 1))) * (Real.sqrt (n + 1) * θ) ≤
         tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   have hle := (tcpTagBudget_ge hθ hΔ hΛ).1
   set q := Real.sqrt (n + 1) with hq
   have hq1 : 1 ≤ q := by rw [hq, Real.one_le_sqrt]; linarith only [hn]
@@ -130,31 +130,31 @@ theorem tcpTagBudget_edge {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (
   have hqq : q ≤ q ^ 2 := by
     have hq0 : (0 : ℝ) ≤ q := le_trans zero_le_one hq1
     simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hq1 hq0
-  have hq2N : q ^ 2 ≤ fc07ActiveBound + 1 := by linarith only [hq2, hnN]
+  have hq2N : q ^ 2 ≤ activeSupportBound + 1 := by linarith only [hq2, hnN]
   have hBθ : 0 ≤ tcpBlockBound * θ := mul_nonneg (by linarith only [hB]) hθ
   have e1 : (tcpBlockBound + tcpBlockBound * (4 * q)) * (q * θ) =
       tcpBlockBound * θ * q + 4 * (tcpBlockBound * θ) * q ^ 2 := by ring
-  have h1 : tcpBlockBound * θ * q ≤ tcpBlockBound * θ * (fc07ActiveBound + 1) :=
+  have h1 : tcpBlockBound * θ * q ≤ tcpBlockBound * θ * (activeSupportBound + 1) :=
     mul_le_mul_of_nonneg_left (hqq.trans hq2N) hBθ
-  have h2 : 4 * (tcpBlockBound * θ) * q ^ 2 ≤ 4 * (tcpBlockBound * θ) * (fc07ActiveBound + 1) :=
+  have h2 : 4 * (tcpBlockBound * θ) * q ^ 2 ≤ 4 * (tcpBlockBound * θ) * (activeSupportBound + 1) :=
     mul_le_mul_of_nonneg_left hq2N
       (mul_nonneg (by norm_num) (mul_nonneg (by linarith only [hB]) hθ))
   constructor
   · have : tcpBlockBound * (q * θ) = tcpBlockBound * θ * q := by ring
     rw [this]
-    have h3 : tcpBlockBound * θ * (fc07ActiveBound + 1) ≤
-        5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by
+    have h3 : tcpBlockBound * θ * (activeSupportBound + 1) ≤
+        5 * tcpBlockBound * (activeSupportBound + 1) * θ := by
       nlinarith only [mul_nonneg hBθ
-        (show 0 ≤ fc07ActiveBound + 1 by linarith only [hN])]
+        (show 0 ≤ activeSupportBound + 1 by linarith only [hN])]
     linarith only [h1, h3, hle]
   · rw [e1]
-    have h3 : tcpBlockBound * θ * (fc07ActiveBound + 1) +
-        4 * (tcpBlockBound * θ) * (fc07ActiveBound + 1) =
-        5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by ring
+    have h3 : tcpBlockBound * θ * (activeSupportBound + 1) +
+        4 * (tcpBlockBound * θ) * (activeSupportBound + 1) =
+        5 * tcpBlockBound * (activeSupportBound + 1) * θ := by ring
     linarith only [h1, h2, h3, hle]
 
 theorem tcpTagBudget_marker {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1) (hΔ : 1 ≤ Δ)
-    (hΛ : 0 ≤ Λ) (hn : 0 ≤ n) (hnN : n ≤ fc07ActiveBound) :
+    (hΛ : 0 ≤ Λ) (hn : 0 ≤ n) (hnN : n ≤ activeSupportBound) :
     10 * Λ * (20 * Real.sqrt (n + 1) * Δ) + tcpBlockBound * (Real.sqrt (n + 1) * θ) ≤
         tcpTagBudget θ Δ Λ ∧
       Λ * (20 * Real.sqrt (n + 1) * Δ) +
@@ -162,20 +162,20 @@ theorem tcpTagBudget_marker {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1
           (tcpBlockBound + tcpBlockBound * (4 * Real.sqrt (n + 1))) * (Real.sqrt (n + 1) * θ) ≤
         tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
-  have hN := one_le_fc07ActiveBound
+  have hN := one_le_activeSupportBound
   set q := Real.sqrt (n + 1) with hq
-  set qN := Real.sqrt (fc07ActiveBound + 1) with hqN
+  set qN := Real.sqrt (activeSupportBound + 1) with hqN
   have hqqN : q ≤ qN := Real.sqrt_le_sqrt (by linarith only [hnN])
   have hq1 : 1 ≤ q := by rw [hq, Real.one_le_sqrt]; linarith only [hn]
   have hq2 : q ^ 2 = n + 1 := Real.sq_sqrt (by linarith only [hn])
-  have hq2N : q ^ 2 ≤ fc07ActiveBound + 1 := by linarith only [hq2, hnN]
+  have hq2N : q ^ 2 ≤ activeSupportBound + 1 := by linarith only [hq2, hnN]
   have hqq : q ≤ q ^ 2 := by
     have hq0 : (0 : ℝ) ≤ q := le_trans zero_le_one hq1
     simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hq1 hq0
   have hΔ0 : 0 ≤ Δ := le_trans zero_le_one hΔ
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ0 hΛ
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
-  have hθq : tcpBlockBound * (q * θ) ≤ tcpBlockBound * (fc07ActiveBound + 1) * θ := by
+  have hθq : tcpBlockBound * (q * θ) ≤ tcpBlockBound * (activeSupportBound + 1) * θ := by
     have : tcpBlockBound * (q * θ) = tcpBlockBound * θ * q := by ring
     rw [this]
     have h := mul_le_mul_of_nonneg_left (hqq.trans hq2N)
@@ -208,18 +208,18 @@ theorem tcpTagBudget_marker {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1
   have e200 : 200 * tcpBlockBound * qN * Δ * Λ = 200 * (tcpBlockBound * qN * (Δ * Λ)) := by ring
   have hpos : 0 ≤ tcpBlockBound * qN * (Δ * Λ) :=
     mul_nonneg (mul_nonneg (by linarith only [hB]) (Real.sqrt_nonneg _)) hΔΛ
-  have hfix : 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ +
+  have hfix : 5 * tcpBlockBound * (activeSupportBound + 1) * θ +
       200 * tcpBlockBound * qN * Δ * Λ = tcpTagBudget θ Δ Λ := by
     rw [tcpTagBudget]
   constructor
-  · have h3 : tcpBlockBound * (fc07ActiveBound + 1) * θ ≤
-        5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by
-      have : 0 ≤ tcpBlockBound * (fc07ActiveBound + 1) * θ :=
+  · have h3 : tcpBlockBound * (activeSupportBound + 1) * θ ≤
+        5 * tcpBlockBound * (activeSupportBound + 1) * θ := by
+      have : 0 ≤ tcpBlockBound * (activeSupportBound + 1) * θ :=
         mul_nonneg (mul_nonneg (by linarith only [hB]) (by linarith only [hN])) hθ
       linarith only [this]
     linarith only [hv, hθq, h3, hfix]
   · have h4 : (tcpBlockBound + tcpBlockBound * (4 * q)) * (q * θ) ≤
-        5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by
+        5 * tcpBlockBound * (activeSupportBound + 1) * θ := by
       have := (tcpTagBudget_edge hθ hΔ hΛ hn hnN).2
       rw [tcpTagBudget] at this
       have h5 : (tcpBlockBound + tcpBlockBound * (4 * q)) * (q * θ) =
@@ -236,13 +236,13 @@ theorem tcpTagBudget_marker {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1
 theorem tcpTagBudget_scale {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) :
     10 * Λ ≤ tcpTagBudget θ Δ Λ ∧ Λ ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
-  have hN := one_le_fc07ActiveBound
-  have hqN : 1 ≤ Real.sqrt (fc07ActiveBound + 1) := by rw [Real.one_le_sqrt]; linarith only [hN]
+  have hN := one_le_activeSupportBound
+  have hqN : 1 ≤ Real.sqrt (activeSupportBound + 1) := by rw [Real.one_le_sqrt]; linarith only [hN]
   have hge := (tcpTagBudget_ge hθ hΔ hΛ).2
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
-  have h1 : 10 * Λ ≤ 200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ := by
-    have h2 : 1 ≤ tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) := by nlinarith only [hB, hqN]
-    have h3 : Δ * Λ ≤ tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * (Δ * Λ) :=
+  have h1 : 10 * Λ ≤ 200 * tcpBlockBound * Real.sqrt (activeSupportBound + 1) * Δ * Λ := by
+    have h2 : 1 ≤ tcpBlockBound * Real.sqrt (activeSupportBound + 1) := by nlinarith only [hB, hqN]
+    have h3 : Δ * Λ ≤ tcpBlockBound * Real.sqrt (activeSupportBound + 1) * (Δ * Λ) :=
       le_mul_of_one_le_left (mul_nonneg (by linarith only [hΔ]) hΛ) h2
     linarith only [h3, hΛΔ, hΛ]
   constructor <;> linarith only [h1, hge, hΛ]
@@ -258,22 +258,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_TCP05A_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP05A_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP05A_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 theorem tg_slim_tag
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) {i : X} (j : P.slim.finite_centres.toFinset) {x : X}
     (hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1)) (hs : 99 / 100 ≤ ρ j.1 / ρ i)
     (hcd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
@@ -311,7 +311,7 @@ theorem tg_slim_tag
     hder hηi
 
 theorem tg_zero_tag
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i : X} (k : P.zero.finite_centres.toFinset) {x : X}
     (hs : 1 ≤ (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
     (hrd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
@@ -359,31 +359,31 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_TCP05B_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP05B_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP05B_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
 theorem circle_case
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero))
     (Se : Finset P.toLocalChartFamily.edge.finite_centres.toFinset)
-    (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-    (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-    (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
+    (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+    (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+    (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
     {θ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (j : P.circle.finite_centres.toFinset)
-    (hji : j.1 ≠ i) (hjS : (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S) {x : X}
+    (hji : j.1 ≠ i) (hjS : (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S) {x : X}
     (hxi : x ∈ ball i (200 * ρ i)) (hxj : x ∈ ball j.1 (200 * ρ j.1))
     (hs : ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2) (hA : ‖Ac (.inl j)‖ ≤ 1)
     (hval : ‖(ρ j.1 / ρ i) • cgpCircleCoord P.toLocalChartFamily j.1
@@ -424,13 +424,13 @@ theorem circle_case
 
 open Classical in
 theorem own_case
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero))
     (Se : Finset P.toLocalChartFamily.edge.finite_centres.toFinset)
-    (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-    (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-    (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
+    (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+    (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+    (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
     {θ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (j : P.circle.finite_centres.toFinset)
     (hji : j.1 = i) {x : X} (hxi : x ∈ ball i (200 * ρ i))
     (h8 : ‖cgpCircleCoord P.toLocalChartFamily i hi x‖ ≤ 8) :
@@ -456,15 +456,15 @@ theorem own_case
 
 open Classical in
 theorem slim_case
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero))
     (Se : Finset P.toLocalChartFamily.edge.finite_centres.toFinset)
-    (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-    (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-    (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
+    (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+    (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+    (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
     {θ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (j : P.slim.finite_centres.toFinset)
-    (hjS : (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero) ∈ S) {x : X}
+    (hjS : (.inr (.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S) {x : X}
     (hxi : x ∈ ball i (200 * ρ i)) (hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1))
     (hs : 99 / 100 ≤ ρ j.1 / ρ i)
     (hcd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
@@ -503,15 +503,15 @@ theorem slim_case
 
 open Classical in
 theorem zero_case
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero))
     (Se : Finset P.toLocalChartFamily.edge.finite_centres.toFinset)
-    (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-    (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-    (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
+    (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+    (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+    (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
     {θ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (k : P.zero.finite_centres.toFinset)
-    (hkS : (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero) ∈ S) {x : X}
+    (hkS : (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S) {x : X}
     (hxi : x ∈ ball i (200 * ρ i))
     (hs : 1 ≤ (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
     (hrd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
@@ -554,20 +554,20 @@ theorem zero_case
 
 open Classical in
 theorem edge_case
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero))
     (Se : Finset P.toLocalChartFamily.edge.finite_centres.toFinset)
-    (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-    (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-    (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (τf : X → ℝ)
+    (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+    (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+    (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (τf : X → ℝ)
     {θ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (j : P.toLocalChartFamily.edge.finite_centres.toFinset) (hj : j ∈ Se) {x : X}
     (hx : x ∈ ball i (10 * ρ i))
     (hcut : ∀ y ∈ ball i (10 * ρ i), ∀ k ∈ Se, P.edge.cutoff k.1 y =
       edgeCoordinateProfile (P.edge.coord k.1 y / Δ) * edgeHeightProfile (τf y / Δ))
     (hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hcard : (Se.card : ℝ) ≤ fc07ActiveBound)
+    (hcard : (Se.card : ℝ) ≤ activeSupportBound)
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
       (tcpEdge P.toLocalChartFamily Se τf) x)
     (hval : ‖tcpEdge P.toLocalChartFamily Se τf x -
@@ -603,13 +603,13 @@ theorem edge_case
 
 open Classical in
 theorem marker_case
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero))
     (Se : Finset P.toLocalChartFamily.edge.finite_centres.toFinset)
-    (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-    (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-    (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (τf : X → ℝ)
+    (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+    (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+    (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (τf : X → ℝ)
     {θ : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) {x : X}
     (hx : x ∈ ball i (10 * ρ i))
     (hcut : ∀ y ∈ ball i (10 * ρ i), ∀ k ∈ Se, P.edge.cutoff k.1 y =
@@ -619,7 +619,7 @@ theorem marker_case
       τf y = cgpHeight P.toLocalChartFamily y ∨
         (τf y = 0 ∧ cgpEdgeMarker P.toLocalChartFamily y = 0))
     (hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2)
-    (hcard : (Se.card : ℝ) ≤ fc07ActiveBound)
+    (hcard : (Se.card : ℝ) ≤ activeSupportBound)
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
       (tcpEdge P.toLocalChartFamily Se τf) x)
     (hval : ‖tcpEdge P.toLocalChartFamily Se τf x -
@@ -659,13 +659,13 @@ theorem marker_case
 
 open Classical in
 theorem scale_case
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero))
     (Se : Finset P.toLocalChartFamily.edge.finite_centres.toFinset)
-    (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-    (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-    (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
+    (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+    (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+    (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
     {θ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) {x : X} (hx : x ∈ ball i (10 * ρ i)) :
     ‖(ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x
           (cgpScaleTag P.toLocalChartFamily P.zero) -
@@ -692,16 +692,16 @@ theorem scale_case
 
 open Classical in
 theorem off_case
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero))
     (Se : Finset P.toLocalChartFamily.edge.finite_centres.toFinset)
-    (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-    (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-    (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
+    (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+    (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+    (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
     (hown : ∀ j : P.circle.finite_centres.toFinset, j.1 = i →
-      (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S)
-    (t : CGPTag P.toLocalChartFamily P.zero)
+      (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S)
+    (t : GlobalBlockIndex P.toLocalChartFamily P.zero)
     (ht : t ∉ tcpModelActive P.toLocalChartFamily P.zero S Se) {x : X}
     (hx : x ∉ tsupport (cgpCutoff P.toLocalChartFamily P.zero t)) :
     (ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x t -
@@ -733,41 +733,41 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
 local instance instMetricN_TCP05C_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
 local instance instChartedN_TCP05C_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
 local instance instMetricC_TCP05C_KA7
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
 open Classical in
 theorem firstGraph_point
-    (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (CGPTag P.toLocalChartFamily P.zero))
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {i : X} (hi : i ∈ P.circle.centres) (S : Finset (GlobalBlockIndex P.toLocalChartFamily P.zero))
     (Se : Finset P.toLocalChartFamily.edge.finite_centres.toFinset)
-    (Ac : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
-    (cc : CGPTag P.toLocalChartFamily P.zero → ℝ²)
-    (A1 : CGPTag P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
-    (c1 : CGPTag P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (τf : X → ℝ)
+    (Ac : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ²)
+    (cc : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ²)
+    (A1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ² →L[ℝ] ℝ)
+    (c1 : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (τf : X → ℝ)
     {θ : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) {x : X}
     (hF : MDifferentiableAt 𝓘(ℝ, E3)
-      𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+      𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
       (cgpGlobalMap P.toLocalChartFamily P.zero) x)
     (hx : x ∈ ball i (10 * ρ i)) (hxi : x ∈ ball i (200 * ρ i))
     (h8 : ‖cgpCircleCoord P.toLocalChartFamily i hi x‖ ≤ 8)
     (hown : ∀ j : P.circle.finite_centres.toFinset, j.1 = i →
-      (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S)
+      (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S)
     (hSe : ∀ j : P.toLocalChartFamily.edge.finite_centres.toFinset,
-      (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero) ∉ S)
+      (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∉ S)
     (hC : ∀ j : P.circle.finite_centres.toFinset, j.1 ≠ i →
-      (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S →
+      (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S →
       x ∈ ball j.1 (200 * ρ j.1) ∧ ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2 ∧ ‖Ac (.inl j)‖ ≤ 1 ∧
         ‖(ρ j.1 / ρ i) • cgpCircleCoord P.toLocalChartFamily j.1
             ((Set.Finite.mem_toFinset _).mp j.2) x -
@@ -778,7 +778,7 @@ theorem firstGraph_point
             Ac (.inl j) (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
             θ / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
     (hS : ∀ j : P.slim.finite_centres.toFinset,
-      (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero) ∈ S →
+      (.inr (.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S →
       x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧ 99 / 100 ≤ ρ j.1 / ρ i ∧
         MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
           (P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x ∧
@@ -792,7 +792,7 @@ theorem firstGraph_point
               (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)| ≤
             θ / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
     (hZ : ∀ k : P.zero.finite_centres.toFinset,
-      (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero) ∈ S →
+      (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S →
       1 ≤ (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i ∧
         MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
           (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ∧
@@ -826,13 +826,13 @@ theorem firstGraph_point
     (hτm : ∀ y ∈ ball i (10 * ρ i),
       τf y = cgpHeight P.toLocalChartFamily y ∨
         (τf y = 0 ∧ cgpEdgeMarker P.toLocalChartFamily y = 0))
-    (hcard : (Se.card : ℝ) ≤ fc07ActiveBound)
+    (hcard : (Se.card : ℝ) ≤ activeSupportBound)
     (hunlC : ∀ j : P.circle.finite_centres.toFinset, j.1 ≠ i →
-      (.inl j : CGPTag P.toLocalChartFamily P.zero) ∉ S → x ∉ tsupport (P.circle.cutoff j.1))
+      (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∉ S → x ∉ tsupport (P.circle.cutoff j.1))
     (hunlS : ∀ j : P.slim.finite_centres.toFinset,
-      (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero) ∉ S → x ∉ tsupport (P.slim.cutoff j.1))
+      (.inr (.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∉ S → x ∉ tsupport (P.slim.cutoff j.1))
     (hunlZ : ∀ k : P.zero.finite_centres.toFinset,
-      (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero) ∉ S →
+      (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∉ S →
       x ∉ tsupport (cgpCutoff P.toLocalChartFamily P.zero (.inr (.inr (.inr (.inl k)))))) :
     ‖(ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
         tcpModelGraph P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ
@@ -880,7 +880,7 @@ theorem firstGraph_point
     rcases t with j | j | j | k | q
     · by_cases hji : j.1 = i
       · exact own_case P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hxi h8
-      · have hjS : (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S := by
+      · have hjS : (.inl j : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S := by
           simpa only [tcpModelActive, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
             Finset.mem_singleton, cgpScaleTag, cgpEdgeTag, Sum.inl.injEq, Sum.inr.injEq,
             Sum.inl_ne_inr, Sum.inr_ne_inl, and_false, exists_false, or_false] using ht
@@ -888,7 +888,7 @@ theorem firstGraph_point
         obtain ⟨h1, h2, h3, h4, h5⟩ := hCj
         exact circle_case P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hjS hxi h1 h2 h3
           h4 h5
-    · have hjS : (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero) ∈ S := by
+    · have hjS : (.inr (.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S := by
         simpa only [tcpModelActive, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
           Finset.mem_singleton, cgpScaleTag, cgpEdgeTag, Sum.inl.injEq, Sum.inr.injEq,
           Sum.inl_ne_inr, Sum.inr_ne_inl, and_false, exists_false, or_false] using ht
@@ -906,7 +906,7 @@ theorem firstGraph_point
         · rcases h with h | h <;> cases h
       exact edge_case P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hΔ hΛ j hj hx hcut hs hcard hV
         hcv hcd hcb
-    · have hkS : (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero) ∈ S := by
+    · have hkS : (.inr (.inr (.inr (.inl k))) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈ S := by
         simpa only [tcpModelActive, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
           Finset.mem_singleton, cgpScaleTag, cgpEdgeTag, Sum.inl.injEq, Sum.inr.injEq,
           Sum.inl_ne_inr, Sum.inr_ne_inl, and_false, exists_false, or_false] using ht
@@ -950,7 +950,7 @@ theorem firstGraph_point
   dsimp only [tcpModelGraph]
   refine ⟨?_, fun w => ?_⟩
   · have h := norm_le_of_active_blocks
-      (V := fun _ : CGPTag P.toLocalChartFamily P.zero => WithLp 2 (ℝ² × ℝ))
+      (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => WithLp 2 (ℝ² × ℝ))
       (b := tcpTagBudget θ Δ Λ)
       ((ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
         orthogonalBlocks (tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ)
@@ -962,7 +962,7 @@ theorem firstGraph_point
     · rw [PiLp.sub_apply, PiLp.smul_apply]
       exact (hout t ht).1
   · have h := norm_le_of_active_blocks
-      (V := fun _ : CGPTag P.toLocalChartFamily P.zero => WithLp 2 (ℝ² × ℝ))
+      (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => WithLp 2 (ℝ² × ℝ))
       (b := tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
       ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w -
         fderiv ℝ (orthogonalBlocks

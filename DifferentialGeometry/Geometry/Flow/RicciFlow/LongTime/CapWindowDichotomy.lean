@@ -52,7 +52,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded
       (∀ x ∈ U, ∀ v' ∈ Ioo (K.time j.castSucc) v,
         v - θ / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
         q < (K.toHistory.event j).incoming.flow.scalar v' x →
-        GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
+        ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v v' x →
         ∀ ξ : TangentSpace ThreeModel x,
           |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
             Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
@@ -61,7 +61,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded
       (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
         v - θ / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
         K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
-        ∀ z ∈ U, GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v τ z →
+        ∀ z ∈ U, ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v τ z →
         ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -102,13 +102,13 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded
         h2, h3⟩)
   intro T hT hTs hTt hTa _ _ z hz hg
   have hncT := K.tested_noncollapse_eventPrefix j (κ := κ) (ρ := ρ) (a := T) (t := v)
-    {x | x ∈ U ∧ GuardKX ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v T x}
+    {x | x ∈ U ∧ ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) q Ctime v T x}
     (fun τ h1 h2 h3 h4 z' hz' => hnc τ (hTa.trans h1) h2 h3 h4 z' hz'.1
       (hz'.2.mono Ctime.coe_nonneg hq.le h1))
     (K.prefixAt_time_last _)
   exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
 
-def KSWGuarded (θ₀ : ℝ) : Prop :=
+def guardedKappaScalarWindow (θ₀ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
     0 < η₃ → 0 < Lc →
@@ -157,7 +157,7 @@ def KSWGuarded (θ₀ : ℝ) : Prop :=
           ∀ v' ∈ Ioo (K.time j.castSucc) v,
           v - θ₀ / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
           Cg * Rn < (K.toHistory.event j).incoming.flow.scalar v' x →
-          GuardKX ((K.toHistory.event j).incoming.flow.scalar v) (Cg * Rn) Ctime v v' x →
+          ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) (Cg * Rn) Ctime v v' x →
           ∀ ξ : TangentSpace ThreeModel x,
             |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
               Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
@@ -168,7 +168,7 @@ def KSWGuarded (θ₀ : ℝ) : Prop :=
           K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
           ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
                 (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
-          GuardKX ((K.toHistory.event j).incoming.flow.scalar v) (Cg * Rn) Ctime v τ z →
+          ScalarBackwardTimeGuard ((K.toHistory.event j).incoming.flow.scalar v) (Cg * Rn) Ctime v τ z →
           ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -199,8 +199,8 @@ def KSWGuarded (θ₀ : ℝ) : Prop :=
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                 (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
-theorem kswGuarded_of_shortSLTGuarded {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
-    (hS : ShortSLTGuarded.{u} θ₀) : KSWGuarded.{u} θ₀ := by
+theorem guardedKappaScalarWindow_of_guarded_short_window_scalar_lower {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
+    (hS : ShortSLTGuarded.{u} θ₀) : guardedKappaScalarWindow.{u} θ₀ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
   obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
@@ -255,11 +255,11 @@ theorem kswGuarded_of_shortSLTGuarded {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀
         (mul_le_mul_of_nonneg_right hθ₀2
           (inv_nonneg.mpr ((records i hT).static b).neck.scale_pos.le))⟩
 
-theorem kswGuarded {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) : KSWGuarded.{u} θ₀ :=
-  kswGuarded_of_shortSLTGuarded hθ₀ hθ₀2 (shortSLT_guarded hθ₀)
+theorem kswGuarded {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) : guardedKappaScalarWindow.{u} θ₀ :=
+  guardedKappaScalarWindow_of_guarded_short_window_scalar_lower hθ₀ hθ₀2 (shortSLT_guarded hθ₀)
 
-theorem ObservedHistory.hsliceR_lateHI_core_short_guarded
-    {θ₀ : ℝ} (hK : KSWGuarded.{u} θ₀)
+theorem ObservedHistory.slice_scalar_dichotomy_of_guardedKappaScalarWindow
+    {θ₀ : ℝ} (hK : guardedKappaScalarWindow.{u} θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -347,7 +347,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - θ₀ / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
             Cg * R n < ((Kh n).event j').incoming.flow.scalar v' x →
-            GuardKX (((Kh n).event j').incoming.flow.scalar v) (Cg * R n) Ctime v v' x →
+            ScalarBackwardTimeGuard (((Kh n).event j').incoming.flow.scalar v) (Cg * R n) Ctime v v' x →
             ∀ ξ : TangentSpace ThreeModel x,
               |scalarDifferential ((Kh n).event j').incoming.flow v' x ξ| ≤
                 Cgrad * ((Kh n).event j').incoming.flow.scalar v' x *
@@ -358,7 +358,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded
             (Kh n).time j'.castSucc < τ → (τ : ℝ) < (Kh n).time j'.succ →
             ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
                   (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
-            GuardKX (((Kh n).event j').incoming.flow.scalar v) (Cg * R n) Ctime v τ z →
+            ScalarBackwardTimeGuard (((Kh n).event j').incoming.flow.scalar v) (Cg * R n) Ctime v τ z →
             ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
             ∀ b : ℝ, 0 < b → b ≤ ρV n → (Kh n).isParabolicallyRmControlledBall τ zz b →
               ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤

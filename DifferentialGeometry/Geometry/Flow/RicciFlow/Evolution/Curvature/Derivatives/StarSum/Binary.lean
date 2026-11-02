@@ -826,7 +826,7 @@ def σD2 : Fin (((4 + 0) + (4 + 0)) + 2 * 0) ≃ Fin ((4 + 0) + 2 * (2 + 0)) :=
 def σD3 : Fin (((4 + 0) + (4 + 0)) + 2 * 0) ≃ Fin ((4 + 0) + 2 * (2 + 0)) :=
   Equiv.ofBijective ![6, 0, 2, 1, 4, 5, 3, 7] (by decide)
 
-def σD4 : Fin (((4 + 0) + (4 + 0)) + 2 * 0) ≃ Fin ((4 + 0) + 2 * (2 + 0)) :=
+def driftTermFourStarPermutation : Fin (((4 + 0) + (4 + 0)) + 2 * 0) ≃ Fin ((4 + 0) + 2 * (2 + 0)) :=
   Equiv.ofBijective ![7, 0, 2, 1, 4, 5, 6, 3] (by decide)
 
 def e0Field (S : SolutionOn (I := I) (M := M) D) (t : Real) :
@@ -839,7 +839,7 @@ def e0Field (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     + starBaseField (I := I) S t 0 0 0 0 σD1
     + starBaseField (I := I) S t 0 0 0 0 σD2
     + starBaseField (I := I) S t 0 0 0 0 σD3
-    + starBaseField (I := I) S t 0 0 0 0 σD4
+    + starBaseField (I := I) S t 0 0 0 0 driftTermFourStarPermutation
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -855,7 +855,7 @@ theorem e0Field_mem (S : SolutionOn (I := I) (M := M) D) (t : Real) :
   · exact StarSum2.base 0 0 0 0 σD1
   · exact StarSum2.base 0 0 0 0 σD2
   · exact StarSum2.base 0 0 0 0 σD3
-  · exact StarSum2.base 0 0 0 0 σD4
+  · exact StarSum2.base 0 0 0 0 driftTermFourStarPermutation
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -871,7 +871,7 @@ theorem e0Field_cost (S : SolutionOn (I := I) (M := M) D) (t : Real) :
       (StarSum2Cost.base 0 0 0 0 σD1))
       (StarSum2Cost.base 0 0 0 0 σD2))
       (StarSum2Cost.base 0 0 0 0 σD3))
-      (StarSum2Cost.base 0 0 0 0 σD4) using 1
+      (StarSum2Cost.base 0 0 0 0 driftTermFourStarPermutation) using 1
   all_goals try norm_num
   all_goals infer_instance
 
@@ -1080,25 +1080,25 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem drStar4
     :
-    starBaseField (I := I) S t 0 0 0 0 σD4 x (fun p => basis (m p))
+    starBaseField (I := I) S t 0 0 0 0 driftTermFourStarPermutation x (fun p => basis (m p))
       = ∑ e : Idx, ∑ f : Idx,
           nablaKRm04Field (I := I) S t 0 x (fun p => basis (![m 3, e, f, e] p))
             * nablaKRm04Field (I := I) S t 0 x (fun p => basis (![m 0, m 1, m 2, f] p)) := by
   classical
-  rw [starBaseProd_eq (I := I) S t 0 0 0 basis horth σD4 m, Finset.sum_comm]
+  rw [starBaseProd_eq (I := I) S t 0 0 0 basis horth driftTermFourStarPermutation m, Finset.sum_comm]
   refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun f _ => ?_
   have hL : (fun p => metricTraceInput (I := I) (basis e) (basis e)
         (metricTraceInput (I := I) (basis f) (basis f) (fun p => basis (m p)))
-        (σD4 (Fin.castAdd (4 + 0) p))) = (fun p => basis (![m 3, e, f, e] p)) := by
+        (driftTermFourStarPermutation (Fin.castAdd (4 + 0) p))) = (fun p => basis (![m 3, e, f, e] p)) := by
     funext p
     fin_cases p <;>
-      simp [σD4, Equiv.ofBijective, Fin.castAdd, Fin.castLE, metricTraceInput_apply]
+      simp [driftTermFourStarPermutation, Equiv.ofBijective, Fin.castAdd, Fin.castLE, metricTraceInput_apply]
   have hR : (fun p => metricTraceInput (I := I) (basis e) (basis e)
         (metricTraceInput (I := I) (basis f) (basis f) (fun p => basis (m p)))
-        (σD4 (Fin.natAdd (4 + 0) p))) = (fun p => basis (![m 0, m 1, m 2, f] p)) := by
+        (driftTermFourStarPermutation (Fin.natAdd (4 + 0) p))) = (fun p => basis (![m 0, m 1, m 2, f] p)) := by
     funext p
     fin_cases p <;>
-      simp [σD4, Equiv.ofBijective, Fin.natAdd, metricTraceInput_apply]
+      simp [driftTermFourStarPermutation, Equiv.ofBijective, Fin.natAdd, metricTraceInput_apply]
   rw [hL, hR]
 
 end TermIdentities
@@ -1130,7 +1130,7 @@ theorem e0Field_comp
         + starBaseField (I := I) S t 0 0 0 0 σD1 x (fun p => basis (n p))
         + starBaseField (I := I) S t 0 0 0 0 σD2 x (fun p => basis (n p))
         + starBaseField (I := I) S t 0 0 0 0 σD3 x (fun p => basis (n p))
-        + starBaseField (I := I) S t 0 0 0 0 σD4 x (fun p => basis (n p)) := rfl
+        + starBaseField (I := I) S t 0 0 0 0 driftTermFourStarPermutation x (fun p => basis (n p)) := rfl
   rw [hev, btStar_eq (I := I) S t basis horth n, btStar2 (I := I) S t basis horth n,
     btStar3 (I := I) S t basis horth n, btStar4 (I := I) S t basis horth n,
     drStar1 (I := I) S t basis horth n, drStar2 (I := I) S t basis horth n,

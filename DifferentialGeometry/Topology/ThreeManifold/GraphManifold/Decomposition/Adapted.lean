@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-structure ProducerSafeNeighbourhoods (Rw : Rows W E) where
+structure SafeNeighbourhoods (Rw : Rows W E) where
   shared : Rw.SharedFace → TopologicalSpace.Opens W.Carrier
   shared_safe : SharedSafe Rw shared
   cornerBase : Rw.edge.EdgeEnd → TopologicalSpace.Opens Rw.circle.Base
@@ -29,12 +29,12 @@ structure ProducerSafeNeighbourhoods (Rw : Rows W E) where
   corner_off_shared : ∀ e σ,
     Disjoint (closure (Rw.circle.tube (cornerBase e))) (closure (shared σ : Set W.Carrier))
 
-def ProducerSafeNeighbourhoods.corner {Rw : Rows W E} (safe : ProducerSafeNeighbourhoods Rw)
+def SafeNeighbourhoods.corner {Rw : Rows W E} (safe : SafeNeighbourhoods Rw)
     (e : Rw.edge.EdgeEnd) : Set W.Carrier :=
   Rw.circle.tube (safe.cornerBase e)
 
 structure AdaptedEdgeRimData (Pr : Prepared W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) where
+    (safe : SafeNeighbourhoods Pr.rows) where
   edges : EdgeLayer W
   circ : CircleRegion W
   components : EdgeComponentsLink Pr.rows.edge Pr.rows.edgeModels edges
@@ -51,7 +51,7 @@ structure AdaptedEdgeRimData (Pr : Prepared W E)
       ⋃ e, safe.corner e
 
 theorem AdaptedEdgeRimData.rim_in_safe {Pr : Prepared W E}
-    {safe : ProducerSafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
+    {safe : SafeNeighbourhoods Pr.rows} (A : AdaptedEdgeRimData Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (A.rims.rimChart h b).target ⊆ safe.corner (A.labelled.edgeLink.endOfHandle h b) :=
   subset_closure.trans (A.rim_closure_in_safe h b)

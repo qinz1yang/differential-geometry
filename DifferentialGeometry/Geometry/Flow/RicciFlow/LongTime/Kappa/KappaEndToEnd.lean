@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedBlock
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Consumer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesFromWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlue
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem stageScalarDeriv_of_native {H : ℕ → ObservedHistory.{u}}
-    (N : Pre841NativeData H) (n : ℕ) (j : Fin ((H n).eventCount + 1))
+    (N : CanonicalCurvatureHypotheses H) (n : ℕ) (j : Fin ((H n).eventCount + 1))
     (y : ((H n).stage j).Carrier) (s : ℝ) (hs : s ∈ Ioo ((H n).time j) ((H n).stageEndTime j))
     (hq : (N.params.neckRadius s ^ 2)⁻¹ < metricScalarAt ((H n).stageMetric j s) y) :
     |derivWithin (fun z => metricScalarAt ((H n).stageMetric j z) y) (Iic s) s| ≤
@@ -45,7 +45,7 @@ theorem stageScalarDeriv_of_native {H : ℕ → ObservedHistory.{u}}
 
 theorem surgeryActionBarrier_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hδ : ∀ s, 0 ≤ s → N.params.delta s ≤ δ s) (hΛ : ∀ A, 0 < A → 0 < Λ A)
     (hscale : KappaWindowScale P g N.params α N.params.neckRadius Λ
       (fun t => (N.params.neckRadius t ^ 2)⁻¹) (fun t => N.params.neckRadius (t / 2)) N.Ctime) :
@@ -70,7 +70,7 @@ theorem surgeryActionBarrier_of_native {P : OrientedThreeStage.{u}} {g : P.Metri
 
 theorem localKappaWideSupply_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hW : WeightedMinBound F δ α N.params.neckRadius C)
     (hB : SeedRegularBlock F δ α N.params.neckRadius (weightedMinLengthConst C) D κ)
     (hκ : ∀ A, 0 < A → 0 < κ A)
@@ -84,9 +84,9 @@ theorem localKappaWideSupply_of_native {P : OrientedThreeStage.{u}} {g : P.Metri
       hscale)
     (fun _ _ => le_rfl) hB hκ
 
-theorem nonempty_pre841Data_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_kappaNoncollapsing_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
-    (N : Pre841NativeData (fun n => (F.tower.history n).toHistory))
+    (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hW : WeightedMinBound F δ α N.params.neckRadius C)
     (hB : SeedRegularBlock F δ α N.params.neckRadius (weightedMinLengthConst C) D κ)
     (hκ : ∀ A, 0 < A → 0 < κ A)
@@ -155,13 +155,13 @@ theorem nonempty_pre841Data_of_native {P : OrientedThreeStage.{u}} {g : P.Metric
           (tr.point ((F.tower.history (ind n)).toHistory.activeStage w) le_rfl
             ((F.tower.history (ind n)).toHistory.activeStage_mono hws)) <
           ENNReal.ofReal (A * r n)) :
-    Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
+    Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
   have hloc : LocalKappaSupply F δ α N.params.neckRadius :=
     (localKappaWideSupply_of_native N hW hB hκ hδ hscale).toLocalKappaSupply
   obtain ⟨κ₁, hκ₁, hW₁⟩ :=
     localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA
   have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
-  exact ⟨pre841Data_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+  exact ⟨noncollapsedCanonicalHypotheses_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

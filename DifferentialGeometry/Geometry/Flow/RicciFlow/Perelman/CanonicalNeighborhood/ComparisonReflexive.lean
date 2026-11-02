@@ -13,12 +13,12 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surg
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def metricComparisonOnSelf (g : ℝ → SmoothRiemannianMetric I3 M)
+def metricComparisonOnSelf (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
     (U : Set M) (times : Set ℝ) (order : ℕ) {eps : ℝ} (heps : 0 < eps) :
     MetricComparisonOn g g (id : M → M) U times order eps where
-  pullback s := metricTensorField (I := I3) (g s)
+  pullback s := metricTensorField (I := ThreeSpaceModel) (g s)
   pullback_eq := by
     intro s y hy v
     rw [metricTensorField_apply, mfderiv_id]
@@ -37,17 +37,17 @@ def metricComparisonOnSelf (g : ℝ → SmoothRiemannianMetric I3 M)
     constructor <;> nlinarith
   close := by
     intro a b hab s hs y hy
-    have hz : tensor02CovDerivNormWith (I := I3) a 0 (g s) (g s) y = 0 := by
+    have hz : tensor02CovDerivNormWith (I := ThreeSpaceModel) a 0 (g s) (g s) y = 0 := by
       rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
         covDerivOfField_zero_tensor]
       simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
         MetricFiberData.inner, map_zero, Real.sqrt_zero]
     exact hz.le.trans heps.le
 
-def metricComparisonOnRefl (g : ℝ → SmoothRiemannianMetric I3 M)
+def metricComparisonOnRefl (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
     (U : Set M) (times : Set ℝ) (order : ℕ) {eps : ℝ} (heps : 0 < eps) :
-    MetricComparisonOn g g (PartialDiffeomorph.refl (I := I3) M : M → M) U times order eps := by
-  have hid : (↑(PartialDiffeomorph.refl (I := I3) M) : M → M) = id := by
+    MetricComparisonOn g g (PartialDiffeomorph.refl (I := ThreeSpaceModel) M : M → M) U times order eps := by
+  have hid : (↑(PartialDiffeomorph.refl (I := ThreeSpaceModel) M) : M → M) = id := by
     funext x
     rfl
   rw [hid]

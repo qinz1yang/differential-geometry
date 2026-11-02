@@ -199,7 +199,7 @@ private theorem exists_principalDefect_path_bound_h2
   let ρA : Equiv.Perm (Fin 4) :=
     traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
   let ρAT : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
+    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
   have hdev_eq : Dev =
       reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρA +
         reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρAT -
@@ -615,7 +615,7 @@ private theorem exists_principalDefect_path_bound_h3
   let ρA : Equiv.Perm (Fin 4) :=
     traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
   let ρAT : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
+    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
   have hdev_eq : Dev =
       reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρA +
         reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρAT -

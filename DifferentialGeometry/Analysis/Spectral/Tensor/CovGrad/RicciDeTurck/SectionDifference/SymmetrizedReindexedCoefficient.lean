@@ -691,7 +691,7 @@ theorem palatini_tracedPrincipal_Zslot_cross_eq_combinedTrace
               (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![V x, W x] i))
         + palatiniTracedPrincipalZRemainderCross (I := I) (M := M) g₀ gop gcov S' V W x := by
   classical
-  rw [← alignedPrincipalEndoCZ_trace_eq (I := I) (M := M) g₀ gop S' V W x]
+  rw [← alignedPrincipalEndo_metricPerturbation_trace_eq (I := I) (M := M) g₀ gop S' V W x]
   rw [← trace_eq_basis_repr_sum (alignedPrincipalEndoZSlot (I := I) (M := M) g₀ gop S' V W x)]
   rw [palatiniTracedPrincipalZRemainderCross]
   have hsumeq : ∀ i : Fin (Module.finrank ℝ E),
